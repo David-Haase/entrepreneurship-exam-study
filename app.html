@@ -253,6 +253,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-variant-numeric: tabular-nums;
     }
     .question-meta { min-width: 0; max-width: 100%; }
+    .question-position { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .retry-label { color: var(--secondary); font-weight: 620; }
     .question-meta summary { padding-block: 0.25rem; cursor: pointer; color: var(--action); font-weight: 580; overflow-wrap: anywhere; }
     .question-meta[open] { flex-basis: 100%; }
@@ -657,7 +658,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div id="context-source-row" hidden><dt>Related material</dt><dd id="context-source"></dd></div>
               </dl>
             </details>
-            <span id="retry-label" class="retry-label" hidden>Retry</span>
+            <div class="question-position">
+              <span id="lecture-label"></span>
+              <span id="retry-label" class="retry-label" hidden>Retry</span>
+            </div>
           </div>
           <h2 id="question-title" class="question" tabindex="-1"></h2>
           <figure id="figure-wrap" class="question-figure" hidden>
@@ -1454,14 +1458,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return eligible(question, "practice") && (isDue(question) || isUnseen(question));
     }
 
-    function startPracticeSession() {
-      const due = [];
+    function lecturePage(question) {
+      const lecture = question.lecture;
+      const explanationLecture = question.slideLecture ?? lecture;
+      const promptLecture = question.slideSourceLecture ?? explanationLecture;
+      if (promptLecture === lecture && question.slideSourcePage) return question.slideSourcePage;
+      if (explanationLecture === lecture && question.page) return question.page;
+      const additionalPages = (question.additionalSlideSources || [])
+        .filter(source => source.lecture === lecture).map(source => source.page);
+      return additionalPages.length ? Math.min(...additionalPages) : Number.MAX_SAFE_INTEGER;
+    }
+
+    function compareLectureOrder(a, b) {
+      const lectureA = a.lecture > 0 ? a.lecture : Number.MAX_SAFE_INTEGER;
+      const lectureB = b.lecture > 0 ? b.lecture : Number.MAX_SAFE_INTEGER;
+      return lectureA - lectureB || lecturePage(a) - lecturePage(b);
+    }
+
+    function updateSavedStudyOrder(session) {
+      if (session.lectureOrdered) return;
+      const positions = [];
       const unseen = [];
-      const available = diversify(scopedQuestions().filter(readyForStudy));
-      for (const question of available) {
-        if (isDue(question)) due.push(question);
-        else unseen.push(question);
+      const start = session.index + (session.feedback ? 1 : 0);
+      for (let index = start; index < session.items.length; index += 1) {
+        const item = session.items[index];
+        const question = questionById.get(item.id);
+        if (!item.retry && question && isUnseen(question) && eligible(question, "practice")) {
+          positions.push(index);
+          unseen.push(item);
+        }
       }
+      unseen.sort((a, b) => compareLectureOrder(questionById.get(a.id), questionById.get(b.id)));
+      positions.forEach((index, offset) => { session.items[index] = unseen[offset]; });
+      session.lectureOrdered = true;
+    }
+
+    function startPracticeSession() {
+      const available = scopedQuestions().filter(readyForStudy);
+      const due = diversify(available.filter(isDue));
+      const unseen = available.filter(question => !isDue(question)).sort(compareLectureOrder);
       due.sort((a, b) => state.records[a.id].due.localeCompare(state.records[b.id].due));
       const items = [];
       for (let index = 0; index < Math.max(due.length, unseen.length); index += 1) {
@@ -1469,7 +1504,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (unseen[index]) items.push({ id: unseen[index].id, retry: false });
       }
 
-      const session = { continuous: true, items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
+      const session = { continuous: true, lectureOrdered: true, items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
       state.sessions[currentKey()] = session;
       return session;
     }
@@ -1493,7 +1528,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!session) return startSession();
       if (state.mode !== "parked") {
         if (!session.continuous) return startPracticeSession();
-        if (session.index < session.items.length) return session;
+        if (session.index < session.items.length) {
+          updateSavedStudyOrder(session);
+          return session;
+        }
         if (session.items.length || scopedQuestions().some(readyForStudy)) return startPracticeSession();
         return session;
       }
@@ -1685,6 +1723,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         displayedQuestion = entry;
       }
       elements["retry-label"].hidden = !entry.retry;
+      const page = lecturePage(question);
+      elements["lecture-label"].textContent = question.lecture > 0
+        ? `Lecture ${question.lecture}${page < Number.MAX_SAFE_INTEGER ? ` · Slide ${page}` : ""}`
+        : "Historical exam material";
       addCitation(question);
       elements["question-title"].textContent = question.stem;
       elements["figure-wrap"].hidden = !question.figure;
