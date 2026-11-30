@@ -253,6 +253,7 @@
       margin-top: 1.45rem;
       padding-top: 1.15rem;
       border-top: 1px solid var(--line);
+      touch-action: pan-y pinch-zoom;
     }
 
     .feedback-title, .empty-title {
@@ -262,6 +263,10 @@
 
     .feedback-title { color: var(--action); }
     .feedback-title.incorrect { color: var(--error-ink); }
+    .feedback-answers { margin-top: 0.6rem; }
+    .feedback-answers .choice-row { min-height: auto; align-items: start; }
+    .written-answer { margin: 0.65rem 0 0; padding-left: 0.65rem; border-left: 2px solid var(--line); }
+    .written-answer p:last-child { white-space: pre-wrap; overflow-wrap: anywhere; }
     button.unknown-choice { margin-top: 0.6rem; color: var(--secondary); border-style: dashed; }
     .unknown-choice .choice-letter { font-size: 0.88rem; }
     .explanation { margin-top: 0.48rem; max-width: 72ch; white-space: pre-line; }
@@ -399,6 +404,9 @@
       .choice-letter { width: 1.32rem; height: 1.32rem; }
       button.unknown-choice { margin-top: 0.34rem; align-items: center; }
       .question-actions { gap: 0.6rem; margin-top: 0.45rem; }
+      .feedback { margin-top: 0.7rem; padding-top: 0.7rem; }
+      .feedback-title { font: 700 1rem/1.3 system-ui, sans-serif; letter-spacing: normal; }
+      .feedback .explanation, .feedback .feedback-note { font-size: 0.89rem; line-height: 1.42; }
       .study-settings summary, .daily-plan-details summary { padding-block: 0.35rem; }
     }
   </style>
@@ -557,6 +565,11 @@
 
             <section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
               <h3 id="feedback-title" class="feedback-title" tabindex="-1"></h3>
+              <div id="feedback-answers" class="feedback-answers" hidden></div>
+              <div id="written-answer" class="written-answer" hidden>
+                <p class="feedback-note">Your response</p>
+                <p id="written-answer-text"></p>
+              </div>
               <p id="explanation-label" class="feedback-note" hidden></p>
               <p id="explanation" class="explanation"></p>
               <p id="dispute-note" class="feedback-note" hidden></p>
@@ -568,9 +581,9 @@
             </section>
 
             <div class="question-actions">
-              <button id="reveal-response" class="button reveal-action" type="button" hidden>Reveal expected response</button>
-              <button id="continue-self-study" class="button" type="button" hidden>Continue</button>
               <button id="park-question" class="text-button" type="button">Park for later</button>
+              <button id="reveal-response" class="button reveal-action" type="button" hidden>Reveal expected response</button>
+              <button id="next-question" class="button reveal-action" type="button" aria-keyshortcuts="Enter" hidden>Next question</button>
             </div>
           </form>
         </section>
@@ -1634,18 +1647,22 @@
         elements["figure-caption"].hidden = !question.figureCaption;
       }
       const freeResponse = isFreeResponse(question);
-      elements["choices"].hidden = freeResponse;
-      elements["recall-box"].hidden = !freeResponse || Boolean(session.feedback);
+      const answered = Boolean(session.feedback);
+      elements["choices"].hidden = freeResponse || answered;
+      elements["recall-box"].hidden = !freeResponse || answered;
       const responseDraft = state.drafts?.[question.id];
       elements["recall-response"].value = responseDraft?.cleared ? "" : responseDraft?.text ?? session.response ?? "";
-      elements["choices-legend"].textContent = session.feedback ? "Answers" : "Choose one answer";
-      elements["choices"].replaceChildren(elements["choices-legend"], ...question.options.map((_, index) => makeOption(question, index, session)));
-      const answered = Boolean(session.feedback);
+      if (!answered) {
+        elements["choices"].replaceChildren(elements["choices-legend"], ...question.options.map((_, index) => makeOption(question, index, session)));
+      } else {
+        elements["choices"].replaceChildren(elements["choices-legend"]);
+      }
       const unscored = isUnscored(question);
       elements["unknown-choice"].hidden = answered || freeResponse;
       elements["unknown-label"].textContent = unscored ? "Reveal answer" : "I don’t know";
       elements["reveal-response"].hidden = answered || !freeResponse;
-      elements["continue-self-study"].hidden = !session.feedback?.selfStudy;
+      elements["next-question"].hidden = !answered || Boolean(session.feedback.awaitingSelfRating);
+      elements["next-question"].textContent = session.index + 1 < session.items.length ? "Next question" : "Finish session";
       elements["park-question"].textContent = state.mode === "parked" ? "Unpark question" : "Park for later";
       elements["park-question"].hidden = Boolean(session.feedback?.awaitingSelfRating);
       if (answered) renderFeedback(question, session);
@@ -1657,6 +1674,14 @@
       elements.feedback.hidden = false;
       elements["feedback-title"].classList.toggle("incorrect", Boolean(feedback.hard));
       elements["feedback-title"].textContent = feedback.title;
+      const visibleOptions = question.options.map((_, index) => index).filter(index =>
+        question.answer === null || index === session.selected || index === question.answer
+      );
+      elements["feedback-answers"].replaceChildren(...visibleOptions.map(index => makeOption(question, index, session)));
+      elements["feedback-answers"].hidden = visibleOptions.length === 0;
+      const response = isFreeResponse(question) ? session.response?.trim() : "";
+      elements["written-answer"].hidden = !response;
+      elements["written-answer-text"].textContent = response || "";
       elements.explanation.textContent = question.explanation;
       elements["explanation-label"].hidden = !isFreeResponse(question);
       elements["explanation-label"].textContent = isFreeResponse(question) ? "Expected response" : "";
@@ -1675,8 +1700,11 @@
 
     function clearFeedback() {
       elements.feedback.hidden = true;
+      elements["feedback-answers"].replaceChildren();
+      elements["feedback-answers"].hidden = true;
+      elements["written-answer"].hidden = true;
       elements["self-rating"].hidden = true;
-      for (const id of ["feedback-title", "explanation", "explanation-label", "dispute-note", "schedule"]) {
+      for (const id of ["feedback-title", "written-answer-text", "explanation", "explanation-label", "dispute-note", "schedule"]) {
         elements[id].textContent = "";
       }
     }
@@ -1716,7 +1744,6 @@
       if (isUnscored(question)) {
         session.viewed += 1;
         session.feedback = {
-          selfStudy: true,
           title: question.disputed ? "Official key · disputed question" : "Self-study question",
           schedule: "This question is ungraded."
         };
@@ -1729,8 +1756,8 @@
       saveProgress(question, hard, correct ? "correct" : unknown ? "needs-review" : "incorrect");
       if (!unknown && hard && session.index + 1 < session.items.length) addRetry(session, entry);
       session.results.push({ correct, hard, retry: entry.retry });
-      nextQuestion(session);
-      render("question-title");
+      session.feedback = { title: unknown ? "Answer revealed" : correct ? "Correct" : "Incorrect", hard };
+      render("feedback-title");
       queueProgressSync();
     }
 
@@ -1741,12 +1768,10 @@
       const question = entry && questionById.get(entry.id);
       if (!question || !isFreeResponse(question) || session.feedback) return;
       session.response = elements["recall-response"].value;
-      if (!question.selfAssess || question.ungraded || question.disputed) clearQuestionDraft(question.id, session);
       session.viewed += 1;
       const awaitingSelfRating = Boolean(question.selfAssess && !question.ungraded && !question.disputed);
       session.feedback = {
         awaitingSelfRating,
-        selfStudy: !awaitingSelfRating,
         title: awaitingSelfRating ? "Compare your response" : "Self-study question",
         hard: false,
         schedule: awaitingSelfRating ? "" : "No score or spaced-review progress is recorded for this self-study item."
@@ -1851,7 +1876,6 @@
       if (!state || resumePending) return;
       changeDay();
       const session = sessionForCurrentMode();
-      if (session.feedback && !session.feedback.awaitingSelfRating && !session.feedback.selfStudy) nextQuestion(session);
       skipUnavailable(session);
       const entry = session.items[session.index];
       const question = entry && questionById.get(entry.id);
@@ -1911,12 +1935,32 @@
     });
     selfRatingButtons.forEach(button => button.addEventListener("click", () => finishSelfAssessment(button.dataset.selfRating)));
     elements["reveal-response"].addEventListener("click", revealExpectedResponse);
-    elements["continue-self-study"].addEventListener("click", () => {
+    function continueAfterFeedback() {
       if (refreshBeforeAction()) return;
       const session = currentSession();
-      if (!session.feedback?.selfStudy) return;
+      if (!session.feedback || session.feedback.awaitingSelfRating) return;
       nextQuestion(session);
       render("question-title");
+    }
+    elements["next-question"].addEventListener("click", continueAfterFeedback);
+    elements["feedback-title"].addEventListener("keydown", event => {
+      if (event.key !== "Enter" || event.repeat || elements["next-question"].hidden) return;
+      event.preventDefault();
+      continueAfterFeedback();
+    });
+    let reviewTouch = null;
+    elements.feedback.addEventListener("touchstart", event => {
+      const touch = event.touches.length === 1 && event.touches[0];
+      reviewTouch = touch && !elements["next-question"].hidden ? { x: touch.clientX, y: touch.clientY } : null;
+    }, { passive: true });
+    elements.feedback.addEventListener("touchcancel", () => { reviewTouch = null; });
+    elements.feedback.addEventListener("touchend", event => {
+      const start = reviewTouch;
+      reviewTouch = null;
+      if (!start || event.touches.length || event.changedTouches.length !== 1) return;
+      const touch = event.changedTouches[0];
+      const distance = start.x - touch.clientX;
+      if (distance >= 72 && distance > 1.5 * Math.abs(start.y - touch.clientY)) continueAfterFeedback();
     });
     elements["park-question"].addEventListener("click", parkCurrentQuestion);
     modeButtons.forEach(button => button.addEventListener("click", () => {
