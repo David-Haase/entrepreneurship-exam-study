@@ -28,7 +28,7 @@
     button { color: inherit; cursor: pointer; }
     button:disabled { cursor: default; }
     p, h1, h2, h3 { margin: 0; }
-    button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .choice-input:focus-visible + label {
+    button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible {
       outline: 2px solid var(--action);
       outline-offset: 3px;
     }
@@ -57,7 +57,6 @@
 
     .site-head p { color: var(--secondary); font-size: 0.875rem; }
     .site-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.1rem 0.75rem; }
-    .site-meta a { color: var(--action); font-size: 0.875rem; text-underline-offset: 0.15em; }
     .layout {
       display: grid;
       grid-template-columns: minmax(10.5rem, 13rem) minmax(0, 1fr);
@@ -188,9 +187,8 @@
       overflow-wrap: anywhere;
     }
 
-    .choice label { cursor: pointer; }
-    .choice label:hover, .choice-input:checked + label { background: var(--soft); }
-    .choice-input:checked + label { border-color: var(--action); }
+    button.choice-row { width: 100%; color: var(--ink); text-align: left; }
+    button.choice-row:hover { background: var(--soft); border-color: var(--action); }
     .choice-letter {
       display: inline-grid;
       place-items: center;
@@ -203,11 +201,6 @@
       font-weight: 650;
     }
 
-    .choice-input:checked + label .choice-letter {
-      border-color: var(--action);
-      background: var(--action);
-      color: white;
-    }
 
     .choice-correct { background: var(--soft); border-color: #78917d; }
     .choice-incorrect { background: var(--error-paper); border-color: #d2aca2; }
@@ -229,9 +222,6 @@
       margin-top: 1.35rem;
     }
 
-    .confidence { display: grid; gap: 0.35rem; }
-    .confidence p { color: var(--secondary); font-size: 0.825rem; }
-    .check-buttons { display: flex; flex-wrap: wrap; gap: 0.46rem; }
     .button {
       min-height: 2.75rem;
       padding: 0.48rem 0.88rem;
@@ -278,6 +268,11 @@
 
     .feedback-title { color: var(--action); }
     .feedback-title.incorrect { color: var(--error-ink); }
+    .review-view { margin-bottom: 1.6rem; padding-bottom: 1.45rem; border-bottom: 1px solid var(--line); }
+    .review-view .feedback { margin-top: 0.9rem; padding-top: 0; border-top: 0; }
+    .review-stem { margin-bottom: 0.6rem; font-weight: 650; white-space: pre-line; }
+    .unknown-choice { margin-top: 0.55rem; }
+    .unknown-choice .choice-letter { font-size: 0.88rem; }
     .explanation { margin-top: 0.48rem; max-width: 72ch; white-space: pre-line; }
     .citations { display: grid; gap: 0.26rem; margin: 0.85rem 0 0; color: var(--secondary); }
     .citations div { display: grid; grid-template-columns: 5.3rem minmax(0, 1fr); gap: 0.45rem; }
@@ -405,9 +400,6 @@
       .sheet { padding-top: 1rem; }
       .question-origin { margin-top: 0.5rem; }
       .question-actions { gap: 0.6rem; }
-      .confidence, .check-buttons { width: 100%; }
-      .check-buttons .button { flex: 1; }
-      #next-question { flex: 1; }
       .study-settings summary, .daily-plan-details summary { padding-block: 0.35rem; }
     }
   </style>
@@ -419,7 +411,8 @@
       <h1 id="bank-title">Entrepreneurship</h1>
       <div class="site-meta">
         <p id="exam-date-caption">Exam 11 December 2026</p>
-        <a id="progress-link" href="#progress-tools">Devices</a>
+        <button id="progress-link" class="text-button" type="button">Devices</button>
+        <button id="copy-resume" class="text-button" type="button" hidden>Copy resume link</button>
       </div>
     </header>
 
@@ -478,16 +471,11 @@
           <div id="online-progress" class="progress-tools" hidden>
             <p id="sync-status" class="bank-status" role="status"></p>
             <div class="bank-controls">
-              <button id="enable-sync" class="button button-secondary" type="button">Turn on sync</button>
-              <button id="confirm-pair" class="button" type="button" hidden>Connect this device</button>
-              <button id="pair-device" class="button button-secondary" type="button" hidden>Add another device</button>
               <div id="pair-panel" class="field" hidden>
-                <label for="pair-url">Open this personal link on your other device.</label>
+                <label for="pair-url">Copy this link to continue on your other device.</label>
                 <input id="pair-url" type="url" readonly spellcheck="false">
-                <button id="copy-pair" class="button button-secondary" type="button">Copy personal link</button>
-                <p class="bank-status">Anyone with your personal link can access your progress.</p>
               </div>
-              <button id="sync-now" class="button button-secondary" type="button" hidden>Sync now</button>
+              <p class="bank-status">Keep your resume link private. It opens your personal progress.</p>
             </div>
           </div>
           <div class="bank-controls">
@@ -535,6 +523,11 @@
 
       <main id="quiz" class="sheet" tabindex="-1">
         <noscript>Enable JavaScript to use this quiz.</noscript>
+        <section id="review-view" class="review-view" aria-labelledby="review-stem" hidden>
+          <h2 id="review-stem" class="review-stem"></h2>
+          <div id="review-choices"></div>
+          <div id="review-feedback-slot"></div>
+        </section>
         <section id="question-view" hidden>
           <div class="progress-line">
             <span id="question-count"></span>
@@ -551,12 +544,13 @@
             <fieldset id="choices" class="choices">
               <legend id="choices-legend" class="sr-only">Choose one answer</legend>
             </fieldset>
+            <button id="unknown-choice" class="choice-row unknown-choice" type="button" hidden><span class="choice-letter" aria-hidden="true">?</span><span id="unknown-label">I don’t know</span></button>
             <div id="recall-box" class="recall-box" hidden>
               <label for="recall-response">Think of your response, then reveal the expected response.</label>
               <textarea id="recall-response" rows="3" autocomplete="off" spellcheck="true"></textarea>
             </div>
 
-            <section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
+            <div id="question-feedback-slot"><section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
               <h3 id="feedback-title" class="feedback-title" tabindex="-1"></h3>
               <p id="explanation-label" class="feedback-note" hidden></p>
               <p id="explanation" class="explanation"></p>
@@ -575,19 +569,10 @@
                 <button class="button button-secondary" type="button" data-self-rating="hard">Need more review</button>
                 <button class="button button-secondary" type="button" data-self-rating="easy">I knew it</button>
               </div>
-            </section>
+            </section></div>
 
             <div class="question-actions">
-              <div id="confidence" class="confidence">
-                <p id="confidence-label">Select an answer, then say how sure you are.</p>
-                <div class="check-buttons" role="group" aria-labelledby="confidence-label">
-                  <button class="button button-secondary" type="button" data-confidence="guessed" disabled>Guessed</button>
-                  <button class="button button-secondary" type="button" data-confidence="confident" disabled>Confident</button>
-                </div>
-              </div>
-              <button id="reveal-button" class="button reveal-action" type="button" hidden>Reveal for self-study</button>
               <button id="reveal-response" class="button reveal-action" type="button" hidden>Reveal expected response</button>
-              <button id="next-question" class="button" type="button" hidden>Next question</button>
               <button id="park-question" class="text-button" type="button">Park for later</button>
             </div>
           </form>
@@ -609,7 +594,6 @@
     const elements = {};
     for (const element of document.querySelectorAll("[id]")) elements[element.id] = element;
     const modeButtons = [...document.querySelectorAll("[data-mode]")];
-    const confidenceButtons = [...document.querySelectorAll("[data-confidence]")];
     const selfRatingButtons = [...document.querySelectorAll("[data-self-rating]")];
     const modes = ["daily", "practice", "parked"];
     const defaultDeadline = null;
@@ -635,13 +619,15 @@
       "13": "Market entry and growth", "14": "Course wrap-up"
     };
     const embeddedBank = JSON.parse(elements.questions.textContent);
+    let defaultBank = embeddedBank;
     const customBankKey = "tum-entrepreneurship-custom-bank-v1";
     const syncKeyStorage = "tum-entrepreneurship-device-sync-v1";
+    const legacySyncOwnerStorage = "tum-entrepreneurship-legacy-sync-owner-v1";
+    const profileProgressPrefix = "tum-entrepreneurship-study-profile-v1/";
     const syncKeyPattern = /^[0-9a-f]{64}$/;
     const syncEnabled = document.documentElement?.dataset.progressSync === "enabled";
     let syncKey = "";
-    let pendingSyncKey = "";
-    let syncStatus = "";
+    let legacySyncOwner = "";
     let syncTimer = null;
     let syncing = false;
     let syncQueued = false;
@@ -656,6 +642,7 @@
     let state = null;
     let storageKey = "";
     let activeBankRevision = "";
+    let resumePending = false;
     let revisionNotice = "";
     let lastStoredStateKey = null;
     let lastStoredStateText;
@@ -855,7 +842,10 @@
       const paperOptions = [new Option("All exam papers", "all"), ...paperValues.map(paper => new Option(paperNames[paper] ? `${paperNames[paper]} (${paper})` : paper, paper))];
       elements["paper-filter"].replaceChildren(...paperOptions);
       activeBankRevision = bankIdentity(activeBank);
-      storageKey = `${progressStoragePrefix}${encodeStorageId(activeBank.id)}`;
+      const bankStorageId = encodeStorageId(activeBank.id);
+      storageKey = syncKey
+        ? `${profileProgressPrefix}${syncKey}/${bankStorageId}`
+        : `${progressStoragePrefix}${bankStorageId}`;
       blockedByExternalRevision = false;
       state = loadState();
       elements["bank-title"].textContent = activeBank.title;
@@ -924,6 +914,12 @@
     function readSavedProgress() {
       const current = localStorage.getItem(storageKey);
       if (current !== null) return JSON.parse(current);
+
+      if (syncKey) {
+        if (syncKey !== legacySyncOwner) return null;
+        const beforeProfiles = localStorage.getItem(`${progressStoragePrefix}${encodeStorageId(activeBank.id)}`);
+        if (beforeProfiles !== null) return JSON.parse(beforeProfiles);
+      }
 
       const legacy = localStorage.getItem(legacyStorageKey(activeBank.id));
       if (legacy === null) return null;
@@ -1072,7 +1068,8 @@
       }
       if (changed) {
         state.dailyAssignedIds = [];
-        if (!state.sessions[currentKey()]?.feedback) {
+        const session = state.sessions[currentKey()];
+        if (!session?.feedback && !session?.previousAnswer) {
           for (const key of Object.keys(state.sessions)) if (key.startsWith("daily/")) delete state.sessions[key];
         }
       }
@@ -1080,19 +1077,13 @@
     }
 
     function renderSyncStatus(message) {
-      if (message !== undefined) syncStatus = message;
-      elements["online-progress"].hidden = !syncEnabled;
-      elements["enable-sync"].hidden = Boolean(syncKey || pendingSyncKey);
-      elements["confirm-pair"].hidden = !pendingSyncKey;
-      elements["pair-device"].hidden = !syncKey;
-      elements["sync-now"].hidden = !syncKey;
-      elements["sync-status"].textContent = syncStatus;
+      elements["sync-status"].textContent = message;
     }
 
-    function queueProgressSync(delay = 600) {
+    function queueProgressSync() {
       if (!syncKey) return;
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(syncProgress, delay);
+      syncTimer = setTimeout(syncProgress, 0);
     }
 
     async function syncProgress() {
@@ -1109,11 +1100,15 @@
       const isCurrent = () => key === syncKey && bank === activeBank.id && revision === activeBankRevision;
       const endpoint = new URL("/api/progress", window.location.href);
       endpoint.searchParams.set("bank", bank);
-      const request = async (method, body) => fetch(endpoint, {
-        method, cache: "no-store", signal: AbortSignal.timeout(8000),
-        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-        ...(body ? { body: JSON.stringify(body) } : {})
-      });
+      const request = async (method, body) => {
+        const payload = body ? JSON.stringify(body) : undefined;
+        return fetch(endpoint, {
+          method, cache: "no-store", signal: AbortSignal.timeout(8000),
+          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+          body: payload,
+          keepalive: Boolean(payload && new Blob([payload]).size <= 64 * 1024)
+        });
+      };
       renderSyncStatus("Syncing…");
       try {
         for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -1133,7 +1128,7 @@
             if (uploaded.status === 409) continue;
             if (!uploaded.ok) throw new Error("Progress could not sync");
           }
-          if (isCurrent()) renderSyncStatus("Synced across your connected devices.");
+          if (isCurrent()) renderSyncStatus("Progress synced.");
           return;
         }
         throw new Error("Other device is still saving");
@@ -1146,46 +1141,56 @@
     }
 
     function connectProgress() {
-      if (!syncEnabled) return;
+      if (!syncEnabled) return false;
       const url = new URL(window.location.href);
-      try { syncKey = localStorage.getItem(syncKeyStorage) || ""; } catch { /* Study remains available. */ }
-      if (!syncKeyPattern.test(syncKey)) syncKey = "";
       const supplied = new URLSearchParams(url.hash.slice(1)).get("pair");
-      if (supplied) {
+      const validLink = supplied !== null && syncKeyPattern.test(supplied);
+      let savedKey = "";
+      try {
+        savedKey = localStorage.getItem(syncKeyStorage) || "";
+        legacySyncOwner = localStorage.getItem(legacySyncOwnerStorage) || "";
+      } catch { /* The active profile can still sync in this tab. */ }
+      if (!syncKeyPattern.test(savedKey)) {
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        savedKey = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+      }
+      if (!syncKeyPattern.test(legacySyncOwner)) legacySyncOwner = savedKey;
+      syncKey = validLink ? supplied : savedKey;
+      try {
+        localStorage.setItem(legacySyncOwnerStorage, legacySyncOwner);
+        localStorage.setItem(syncKeyStorage, syncKey);
+      } catch { /* Copying the resume link still lets the user reopen this profile. */ }
+      if (supplied !== null) {
         url.hash = "";
         window.history.replaceState(null, "", url);
-        elements["progress-tools"].open = true;
-        if (!syncKeyPattern.test(supplied)) renderSyncStatus("This personal link is incomplete.");
-        else if (syncKey && supplied !== syncKey) renderSyncStatus("This device already has its own sync connection.");
-        else if (syncKey) renderSyncStatus("Connecting to your progress…");
-        else {
-          pendingSyncKey = supplied;
-          renderSyncStatus("Connect this device to merge its saved progress with the device that gave you this link.");
+        if (!validLink) {
+          elements["progress-tools"].open = true;
+          elements["progress-status"].textContent = "This resume link is incomplete.";
         }
-      } else {
-        renderSyncStatus(syncKey ? "Connecting to your progress…" : "Saved on this device. Turn on sync to continue on another device.");
       }
-      queueProgressSync(0);
+      elements["online-progress"].hidden = false;
+      renderSyncStatus("Syncing…");
+      return validLink;
     }
 
-    function rememberSyncKey(key) {
-      try {
-        localStorage.setItem(syncKeyStorage, key);
-        syncKey = key;
-        pendingSyncKey = "";
-        renderSyncStatus("Connecting to your progress…");
-        queueProgressSync(0);
-      } catch {
-        renderSyncStatus("Allow browser storage to connect this device.");
-      }
-    }
-
-    function showPersonalLink() {
-      const url = new URL(window.location.href);
+    async function copyResumeLink() {
+      if (!syncKey) return;
+      const url = new URL("/", window.location.href);
       url.hash = new URLSearchParams({ pair: syncKey }).toString();
-      elements["pair-url"].value = url.href;
-      elements["pair-panel"].hidden = false;
-      elements["pair-url"].select();
+      try {
+        await navigator.clipboard.writeText(url.href);
+        elements["copy-resume"].textContent = "Resume link copied";
+        elements.announcement.textContent = "Resume link copied. Keep it private.";
+        setTimeout(() => { elements["copy-resume"].textContent = "Copy resume link"; }, 2000);
+      } catch {
+        const input = elements["pair-url"];
+        input.value = url.href;
+        elements["progress-tools"].open = true;
+        elements["pair-panel"].hidden = false;
+        input.focus();
+        input.select();
+      }
+      queueProgressSync();
     }
 
     function localDay(date = new Date()) {
@@ -1467,6 +1472,12 @@
       if (elements["recall-response"]) elements["recall-response"].value = "";
     }
 
+    function advanceAfterFeedback(session) {
+      const entry = session.items[session.index];
+      if (entry) session.previousAnswer = { id: entry.id, selected: session.selected, feedback: session.feedback };
+      nextQuestion(session);
+    }
+
     function skipUnavailable(session) {
       if (session.feedback) return;
       while (session.index < session.items.length) {
@@ -1478,22 +1489,18 @@
       }
     }
 
-    function appendSourceLink(container, label, href) {
-      const link = document.createElement("a");
-      link.className = "source-link";
-      link.href = href;
-      link.textContent = label;
-      container.replaceChildren(link);
-    }
-
-    function appendContextLink(container, label, href) {
+    function makeSourceLink(label, href) {
       const link = document.createElement("a");
       link.className = "source-link";
       link.href = href;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = label;
-      container.replaceChildren(link);
+      return link;
+    }
+
+    function appendSourceLink(container, label, href) {
+      container.replaceChildren(makeSourceLink(label, href));
     }
 
     function appendAdditionalSlides(sources) {
@@ -1503,10 +1510,8 @@
         if (index) container.append(document.createTextNode(" · "));
         const name = lectureDisplayName(source.lecture);
         const title = source.title || `${name}, PDF page ${source.page}`;
-        const link = document.createElement("a");
-        link.className = "source-link";
-        link.href = sourcePath("slides", source.lecture, `slides/L${source.lecture}.pdf`) + `#page=${source.page}`;
-        link.textContent = title;
+        const href = sourcePath("slides", source.lecture, `slides/L${source.lecture}.pdf`) + `#page=${source.page}`;
+        const link = makeSourceLink(title, href);
         container.append(link);
       }
       elements["additional-source-row"].hidden = !sources.length;
@@ -1539,7 +1544,7 @@
       elements["context-source-row"].hidden = !question.contextUrl;
       if (question.contextUrl) {
         const video = /(?:youtube\.com|youtu\.be)/i.test(question.contextUrl);
-        appendContextLink(elements["context-source"], question.contextTitle || (video ? "Watch the related video" : "Open related exercise"), question.contextUrl);
+        appendSourceLink(elements["context-source"], question.contextTitle || (video ? "Watch the related video" : "Open related exercise"), question.contextUrl);
       }
     }
 
@@ -1548,21 +1553,15 @@
       row.className = "choice";
       const checked = session.selected === index;
       const answered = Boolean(session.feedback);
-      const choice = document.createElement(answered ? "div" : "label");
+      const choice = document.createElement(answered ? "div" : "button");
       choice.className = "choice-row";
       if (!answered) {
-        const radio = document.createElement("input");
-        radio.className = "choice-input sr-only";
-        radio.type = "radio";
-        radio.name = "answer";
-        radio.id = `answer-${index}`;
-        radio.value = String(index);
-        radio.checked = checked;
-        choice.htmlFor = radio.id;
-        row.append(radio);
+        choice.type = "button";
+        choice.dataset.answer = String(index);
       }
       const letter = document.createElement("span");
       letter.className = "choice-letter";
+      letter.setAttribute("aria-hidden", "true");
       letter.textContent = String.fromCharCode(65 + index);
       const copy = document.createElement("span");
       copy.className = "choice-text";
@@ -1587,10 +1586,6 @@
       }
       row.append(choice);
       return row;
-    }
-
-    function updateConfidence(selected) {
-      confidenceButtons.forEach(button => { button.disabled = selected === null; });
     }
 
     function renderRail(question) {
@@ -1642,14 +1637,11 @@
       elements["choices"].replaceChildren(elements["choices-legend"], ...question.options.map((_, index) => makeOption(question, index, session)));
       const answered = Boolean(session.feedback);
       const unscored = isUnscored(question);
-      const isSelfAssess = freeResponse && question.selfAssess && !question.ungraded;
-      elements.confidence.hidden = answered || unscored || isSelfAssess || freeResponse;
-      elements["reveal-button"].hidden = answered || freeResponse || !unscored;
+      elements["unknown-choice"].hidden = answered || freeResponse;
+      elements["unknown-label"].textContent = unscored ? "Reveal answer" : "I don’t know";
       elements["reveal-response"].hidden = answered || !freeResponse;
-      elements["next-question"].hidden = !answered || Boolean(session.feedback?.awaitingSelfRating);
       elements["park-question"].textContent = state.mode === "parked" ? "Unpark question" : "Park for later";
       elements["park-question"].hidden = Boolean(session.feedback?.awaitingSelfRating);
-      updateConfidence(session.selected);
       if (answered) renderFeedback(question, session);
       else clearFeedback();
     }
@@ -1674,7 +1666,6 @@
         elements["self-rating"].hidden = true;
         elements["schedule"].textContent = feedback.schedule || "";
       }
-      elements["next-question"].textContent = session.index + 1 >= session.items.length ? "Finish session" : "Next question";
     }
 
     function clearFeedback() {
@@ -1704,11 +1695,10 @@
       const due = scheduleReview(record, hard);
       record.lastResult = result;
       record.syncReviewedAt = Date.now();
-      queueProgressSync();
       return due;
     }
 
-    function scheduleText(due, hard, retry) {
+    function scheduleText(due, retry) {
       const dueDate = calendarDate(due);
       let text = due === state.day ? "Review again today." : due === localDay(calendarDate(state.day, 1)) ? "Review again tomorrow." : `Review again on ${dayFormatter.format(dueDate)}.`;
       if (retry) text += " This question will also return in this session.";
@@ -1721,41 +1711,36 @@
       return true;
     }
 
-    function submitAnswer(guessed) {
-      if (refreshBeforeAction()) return;
-      const session = currentSession();
-      const entry = session.items[session.index];
-      if (!entry || session.selected === null || session.feedback) return;
-      const question = questionById.get(entry.id);
-      if (isUnscored(question)) return;
-      const correct = session.selected === question.answer;
-      const hard = guessed || !correct;
-      const due = saveProgress(question, hard, correct ? "correct" : "incorrect");
-      clearQuestionDraft(question.id, session);
-      const retry = hard && addRetry(session, entry);
-      session.feedback = {
-        correct, hard, awaitingSelfRating: false,
-        title: correct ? (guessed ? "Correct, with a guess" : "Correct") : "Incorrect",
-        schedule: scheduleText(due, hard, retry)
-      };
-      session.results.push({ correct, hard, retry: entry.retry });
-      render("feedback-title");
-    }
-
-    function revealUnscored() {
+    function submitAnswer(selected) {
       if (refreshBeforeAction()) return;
       const session = currentSession();
       const entry = session.items[session.index];
       const question = entry && questionById.get(entry.id);
-      if (!question || session.feedback || !isUnscored(question)) return;
-      clearQuestionDraft(question.id, session);
-      session.viewed += 1;
-      session.feedback = {
-        correct: null, hard: false, awaitingSelfRating: false,
-        title: question.disputed ? "Official key · disputed question" : "Self-study question",
-        schedule: question.disputed ? "No score or spaced-review progress is recorded for disputed items." : "No score or spaced-review progress is recorded for this self-study item."
-      };
+      if (!question || isFreeResponse(question) || session.feedback) return;
+      if (selected !== null && (!Number.isInteger(selected) || selected < 0 || selected >= question.options.length)) return;
+      session.selected = selected;
+      if (isUnscored(question)) {
+        session.viewed += 1;
+        session.feedback = {
+          title: question.disputed ? "Official key · disputed question" : "Self-study question",
+          schedule: "This question is ungraded."
+        };
+      } else {
+        const unknown = selected === null;
+        const correct = selected === question.answer;
+        const hard = !correct;
+        const due = saveProgress(question, hard, correct ? "correct" : unknown ? "needs-review" : "incorrect");
+        const retry = !unknown && hard && session.index + 1 < session.items.length && addRetry(session, entry);
+        session.feedback = {
+          correct, hard,
+          title: unknown ? "Marked for review" : correct ? "Correct" : "Incorrect",
+          schedule: scheduleText(due, retry)
+        };
+        session.results.push({ correct, hard, retry: entry.retry });
+      }
+      advanceAfterFeedback(session);
       render("feedback-title");
+      if (isProgressQuestion(question)) queueProgressSync();
     }
 
     function revealExpectedResponse() {
@@ -1774,6 +1759,7 @@
         hard: false,
         schedule: awaitingSelfRating ? "" : "No score or spaced-review progress is recorded for this self-study item."
       };
+      if (!awaitingSelfRating) advanceAfterFeedback(session);
       render("feedback-title");
     }
 
@@ -1786,13 +1772,15 @@
       const hard = rating === "hard";
       const due = saveProgress(question, hard, hard ? "needs-review" : "self-assessed");
       clearQuestionDraft(question.id, session);
-      const retry = hard && addRetry(session, entry);
+      const retry = hard && session.index + 1 < session.items.length && addRetry(session, entry);
       session.feedback.awaitingSelfRating = false;
       session.feedback.hard = hard;
       session.feedback.title = hard ? "Marked for another review" : "Self-assessed · ready";
-      session.feedback.schedule = scheduleText(due, hard, retry);
+      session.feedback.schedule = scheduleText(due, retry);
       session.results.push({ correct: !hard, hard, selfAssessed: true, retry: entry.retry });
+      advanceAfterFeedback(session);
       render("feedback-title");
+      queueProgressSync();
     }
 
     function renderEmpty(session) {
@@ -1874,9 +1862,10 @@
     }
 
     function render(focus) {
-      if (!state) return;
+      if (!state || resumePending) return;
       changeDay();
-      let session = sessionForCurrentMode();
+      const session = sessionForCurrentMode();
+      if (session.feedback && !session.feedback.awaitingSelfRating) advanceAfterFeedback(session);
       skipUnavailable(session);
       const entry = session.items[session.index];
       const question = entry && questionById.get(entry.id);
@@ -1889,8 +1878,20 @@
         clearFeedback();
         renderEmpty(session);
       }
+      const previous = session.previousAnswer;
+      const reviewed = !session.feedback && previous && questionById.get(previous.id);
+      elements["review-view"].hidden = !reviewed;
+      if (reviewed) {
+        elements["review-stem"].textContent = reviewed.stem;
+        const visibleOptions = new Set([previous.selected, reviewed.answer].filter(Number.isInteger));
+        elements["review-choices"].replaceChildren(...[...visibleOptions].map(index => makeOption(reviewed, index, previous)));
+        if (elements.feedback.parentElement !== elements["review-feedback-slot"]) elements["review-feedback-slot"].append(elements.feedback);
+        renderFeedback(reviewed, previous);
+      } else if (elements.feedback.parentElement !== elements["question-feedback-slot"]) {
+        elements["question-feedback-slot"].append(elements.feedback);
+      }
       storeState();
-      if (focus) elements[question ? focus : "empty-title"].focus();
+      if (focus) elements[question || (reviewed && focus === "feedback-title") ? focus : "empty-title"].focus();
     }
 
     function parkCurrentQuestion() {
@@ -1912,14 +1913,11 @@
     }
 
     elements["question-form"].addEventListener("submit", event => event.preventDefault());
-    elements.choices.addEventListener("change", event => {
-      if (!event.target.matches('input[name="answer"]')) return;
-      if (refreshBeforeAction()) return;
-      const session = currentSession();
-      session.selected = Number(event.target.value);
-      updateConfidence(session.selected);
-      storeState();
+    elements.choices.addEventListener("click", event => {
+      const choice = event.target.closest("button[data-answer]");
+      if (choice) submitAnswer(Number(choice.dataset.answer));
     });
+    elements["unknown-choice"].addEventListener("click", () => submitAnswer(null));
     elements["recall-response"].addEventListener("input", event => {
       const session = currentSession();
       const entry = session.items[session.index];
@@ -1937,16 +1935,8 @@
       }
       storeState();
     });
-    confidenceButtons.forEach(button => button.addEventListener("click", () => submitAnswer(button.dataset.confidence === "guessed")));
     selfRatingButtons.forEach(button => button.addEventListener("click", () => finishSelfAssessment(button.dataset.selfRating)));
-    elements["reveal-button"].addEventListener("click", revealUnscored);
     elements["reveal-response"].addEventListener("click", revealExpectedResponse);
-    elements["next-question"].addEventListener("click", () => {
-      if (refreshBeforeAction()) return;
-      const session = currentSession();
-      nextQuestion(session);
-      render("question-title");
-    });
     elements["park-question"].addEventListener("click", parkCurrentQuestion);
     modeButtons.forEach(button => button.addEventListener("click", () => {
       if (refreshBeforeAction()) return;
@@ -1983,6 +1973,7 @@
           elements["bank-status"].textContent += " This browser could not persist the imported bank; it remains available in this tab.";
         }
         render();
+        queueProgressSync();
       } catch (error) {
         elements["bank-status"].textContent = `Bank not loaded: ${error.message || "invalid JSON"}`;
       } finally {
@@ -1993,27 +1984,12 @@
       try { localStorage.removeItem(customBankKey); } catch { /* Reload still restores the embedded bank if storage is unavailable. */ }
       window.location.reload();
     });
-    elements["enable-sync"].addEventListener("click", () => {
-      if (!syncEnabled || syncKey) return;
-      const bytes = crypto.getRandomValues(new Uint8Array(32));
-      rememberSyncKey(Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join(""));
+    elements["progress-link"].addEventListener("click", () => {
+      const panel = elements["progress-tools"];
+      panel.open = true;
+      panel.querySelector("summary").focus();
     });
-    elements["progress-link"].addEventListener("click", () => { elements["progress-tools"].open = true; });
-    elements["confirm-pair"].addEventListener("click", () => {
-      if (pendingSyncKey) rememberSyncKey(pendingSyncKey);
-    });
-    elements["pair-device"].addEventListener("click", showPersonalLink);
-    elements["copy-pair"].addEventListener("click", async () => {
-      const input = elements["pair-url"];
-      try {
-        await navigator.clipboard.writeText(input.value);
-        renderSyncStatus("Personal link copied.");
-      } catch {
-        input.select();
-        renderSyncStatus("Copy the selected link and open it on your other device.");
-      }
-    });
-    elements["sync-now"].addEventListener("click", () => queueProgressSync(0));
+    elements["copy-resume"].addEventListener("click", copyResumeLink);
     elements["export-progress"].addEventListener("click", () => {
       if (!state) return;
       syncStudyStateFromStorage();
@@ -2043,7 +2019,7 @@
         elements["progress-status"].textContent = result.matched
           ? `Merged progress for ${result.matched} question${result.matched === 1 ? "" : "s"}.`
           : "No question records in this file match the current bank.";
-        queueProgressSync(0);
+        queueProgressSync();
       } catch (error) {
         elements["progress-status"].textContent = error instanceof SyntaxError ? "Choose a valid progress JSON file." : error.message;
       } finally {
@@ -2053,19 +2029,27 @@
     function refreshStudyView() {
       syncStudyStateFromStorage();
       render();
-      queueProgressSync(0);
+      queueProgressSync();
     }
-    window.addEventListener("online", () => queueProgressSync(0));
+    window.addEventListener("online", queueProgressSync);
+    window.addEventListener("hashchange", () => {
+      if (syncEnabled && new URLSearchParams(window.location.hash.slice(1)).has("pair")) window.location.reload();
+    });
     window.addEventListener("focus", () => refreshStudyView());
     document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshStudyView(); });
     window.addEventListener("storage", event => {
       if (event.key === customBankKey || event.key === null) {
         try {
+          if (!event.newValue && syncEnabled && defaultBank === embeddedBank) {
+            initializeBank();
+            return;
+          }
           const imported = event.newValue
             ? validateBank(withCompatibleEmbeddedFigures(JSON.parse(event.newValue)))
-            : embeddedBank;
+            : defaultBank;
           configureBank(imported, Boolean(event.newValue));
           render();
+          queueProgressSync();
         } catch (error) {
           blockedByExternalRevision = true;
           elements["bank-status"].textContent = `Question bank changed in another tab and could not be loaded (${error.message || "invalid JSON"}). Reload this page to continue.`;
@@ -2079,7 +2063,7 @@
     adaptFilters();
 
     async function initializeBank() {
-      let selected = embeddedBank;
+      let selected = defaultBank;
       let custom = false;
       let status = "";
       try {
@@ -2091,10 +2075,13 @@
       } catch (error) {
         status = `Saved bank could not be loaded (${error.message || "invalid JSON"}); using the default bank.`;
       }
-      if (!custom && !status && ["http:", "https:"].includes(window.location.protocol)) {
+      if (!custom && ["http:", "https:"].includes(window.location.protocol)) {
         try {
           const response = await fetch(new URL("questions.json", window.location.href), { cache: "no-store" });
-          if (response.ok) selected = validateBank(withCompatibleEmbeddedFigures(await response.json()));
+          if (response.ok) {
+            defaultBank = validateBank(withCompatibleEmbeddedFigures(await response.json()));
+            selected = defaultBank;
+          }
           else status = "Adjacent questions.json was unavailable; using the embedded default bank.";
         } catch (error) {
           status = `Adjacent questions.json could not be loaded (${error.message || "network error"}); using the embedded default bank.`;
@@ -2108,9 +2095,19 @@
       }
       configureBank(selected, custom);
       if (status) elements["bank-status"].textContent += ` ${status}`;
+      if (resumePending) {
+        elements["empty-view"].hidden = false;
+        elements["empty-title"].textContent = "Opening your study progress";
+        elements["empty-message"].textContent = "";
+        await syncProgress();
+        resumePending = false;
+      } else {
+        queueProgressSync();
+      }
       render();
-      connectProgress();
+      elements["copy-resume"].hidden = !syncKey;
     }
+    resumePending = connectProgress();
     initializeBank();
   </script>
 </body>
