@@ -18,9 +18,18 @@ export default async function progress(request) {
     });
   }
 
+  const search = new URL(request.url).searchParams;
+  if (search.get("generation") !== "2") {
+    return Response.json({ error: "reload_after_progress_reset" }, { status: 410, headers: responseHeaders });
+  }
+  search.delete("generation");
   const target = new URL(progressEndpoint);
-  target.search = new URL(request.url).search;
+  target.search = search.toString();
   try {
+    // Keep existing resume links valid while using a separate upstream profile for the reset.
+    const profile = new TextEncoder().encode(`study-progress-v2:${authorization.slice(7)}`);
+    const digest = await crypto.subtle.digest("SHA-256", profile);
+    const upstreamKey = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
     const body = request.method === "PUT" ? await request.arrayBuffer() : undefined;
     if (body && body.byteLength > maxBody) {
       return Response.json({ error: "progress_too_large" }, { status: 413, headers: responseHeaders });
@@ -28,7 +37,7 @@ export default async function progress(request) {
     const upstream = await fetch(target, {
       method: request.method,
       headers: {
-        Authorization: authorization,
+        Authorization: `Bearer ${upstreamKey}`,
         "Content-Type": request.headers.get("Content-Type") || "application/json"
       },
       body,
