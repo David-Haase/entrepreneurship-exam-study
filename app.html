@@ -126,12 +126,17 @@
 
     .progress-line {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.85rem;
       align-items: center;
       color: var(--secondary);
       font-size: 0.865rem;
       font-variant-numeric: tabular-nums;
     }
+    .question-meta { margin-left: auto; }
+    .question-meta summary { padding-block: 0.25rem; cursor: pointer; color: var(--action); }
+    .question-meta[open] { flex-basis: 100%; }
+    .question-origin { margin-block: 0.2rem 0.4rem; color: var(--secondary); }
 
     #question-progress {
       appearance: none;
@@ -157,20 +162,7 @@
       overflow-wrap: anywhere;
     }
 
-    .question-origin {
-      display: inline-block;
-      margin-top: 0.95rem;
-      padding: 0.12rem 0.48rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--secondary);
-      font-size: 0.75rem;
-      font-weight: 650;
-      line-height: 1.45;
-    }
-
-    .question:focus, .feedback-title:focus, .empty-title:focus { outline: none; }
+    .question:focus, .feedback-title:focus, .empty-title:focus, .review-result:focus { outline: none; }
     .choices { border: 0; margin: 0; padding: 0; min-width: 0; }
     .choice { position: relative; margin-bottom: 0.55rem; }
     .choice:last-child { margin-bottom: 0; }
@@ -188,7 +180,9 @@
     }
 
     button.choice-row { width: 100%; color: var(--ink); text-align: left; }
-    button.choice-row:hover { background: var(--soft); border-color: var(--action); }
+    @media (hover: hover) and (pointer: fine) {
+      button.choice-row:hover { border-color: var(--action); }
+    }
     .choice-letter {
       display: inline-grid;
       place-items: center;
@@ -268,10 +262,27 @@
 
     .feedback-title { color: var(--action); }
     .feedback-title.incorrect { color: var(--error-ink); }
-    .review-view { margin-bottom: 1.6rem; padding-bottom: 1.45rem; border-bottom: 1px solid var(--line); }
-    .review-view .feedback { margin-top: 0.9rem; padding-top: 0; border-top: 0; }
-    .review-stem { margin-bottom: 0.6rem; font-weight: 650; white-space: pre-line; }
-    .unknown-choice { margin-top: 0.55rem; }
+    .review-view {
+      margin-bottom: 1.2rem;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--action);
+      border-radius: 3px;
+      background: var(--canvas);
+      scroll-margin-top: 0.6rem;
+    }
+    .review-view[data-outcome="review"] { border-left-color: var(--error-ink); }
+    .review-line { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.1rem 0.65rem; }
+    .review-result { color: var(--action); font-size: 0.95rem; font-weight: 720; }
+    .review-view[data-outcome="review"] .review-result { color: var(--error-ink); }
+    .review-due { color: var(--secondary); font-size: 0.82rem; }
+    .review-answer { margin-top: 0.23rem; max-width: 72ch; font-size: 0.92rem; overflow-wrap: anywhere; }
+    .review-details summary { width: fit-content; padding-block: 0.15rem; color: var(--action); cursor: pointer; font-size: 0.86rem; }
+    .review-details[open] summary { margin-bottom: 0.6rem; }
+    .review-view .feedback { margin-top: 0.55rem; padding-top: 0; border-top: 0; }
+    .review-view #feedback-title, .review-view #schedule { display: none; }
+    .review-stem { margin-bottom: 0.55rem; font-weight: 650; white-space: pre-line; }
+    button.unknown-choice { margin-top: 0.6rem; color: var(--secondary); border-style: dashed; }
     .unknown-choice .choice-letter { font-size: 0.88rem; }
     .explanation { margin-top: 0.48rem; max-width: 72ch; white-space: pre-line; }
     .citations { display: grid; gap: 0.26rem; margin: 0.85rem 0 0; color: var(--secondary); }
@@ -307,7 +318,7 @@
     .skip-link:focus { transform: none; }
 
     @media (max-width: 47rem) {
-      .site { width: min(100% - 1.5rem, 39rem); padding-bottom: 2rem; }
+      .site { width: min(100% - 1.5rem, 39rem); padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
       .site-head { padding-bottom: 0.82rem; }
       .layout { grid-template-columns: 1fr; gap: 1rem; margin-top: 0.7rem; }
       .rail { padding: 0; }
@@ -387,6 +398,7 @@
     .daily-plan-details p { color: var(--secondary); font-size: 0.8rem; margin-top: 0.25rem; }
     @media (max-width: 47rem) {
       .site-head { padding-block: 0.85rem 0.55rem; }
+      .site-head h1 { font-size: 1.35rem; }
       .site-head p { font-size: 0.8rem; }
       .layout { gap: 0.6rem; }
       .rail { display: contents; }
@@ -397,9 +409,20 @@
       .plan-metrics dd { line-height: 1.2; }
       .daily-plan-details { margin-block: 0.2rem 0; }
       .mode { min-height: 2.75rem; }
-      .sheet { padding-top: 1rem; }
-      .question-origin { margin-top: 0.5rem; }
-      .question-actions { gap: 0.6rem; }
+      .sheet { padding: 0.85rem 0.8rem 1rem; }
+      .progress-line { gap: 0.5rem; font-size: 0.78rem; }
+      #question-progress { width: 2rem; }
+      .question { margin: 0.4rem 0 0.8rem; font: 650 1.03rem/1.32 system-ui, sans-serif; letter-spacing: normal; }
+      .choice { margin-bottom: 0.34rem; }
+      .choice-row { min-height: 2.75rem; padding: 0.43rem 0.58rem; gap: 0.42rem; align-items: start; font-size: 0.89rem; line-height: 1.32; }
+      .choice-letter { width: 1.32rem; height: 1.32rem; }
+      button.unknown-choice { margin-top: 0.34rem; align-items: center; }
+      .review-view { margin-bottom: 0.55rem; padding: 0.42rem 0.55rem; }
+      .review-result { font-size: 0.83rem; }
+      .review-due { font-size: 0.74rem; }
+      .review-answer { font-size: 0.81rem; line-height: 1.35; }
+      .review-details summary { padding-block: 0.25rem; font-size: 0.78rem; }
+      .question-actions { gap: 0.6rem; margin-top: 0.45rem; }
       .study-settings summary, .daily-plan-details summary { padding-block: 0.35rem; }
     }
   </style>
@@ -475,7 +498,8 @@
                 <label for="pair-url">Copy this link to continue on your other device.</label>
                 <input id="pair-url" type="url" readonly spellcheck="false">
               </div>
-              <p class="bank-status">Keep your resume link private. It opens your personal progress.</p>
+              <p class="bank-status">This browser remembers your progress. Use your personal resume link on another device to continue there.</p>
+              <p class="bank-status">Share the main site address with classmates. Keep your resume link private.</p>
             </div>
           </div>
           <div class="bank-controls">
@@ -523,17 +547,28 @@
 
       <main id="quiz" class="sheet" tabindex="-1">
         <noscript>Enable JavaScript to use this quiz.</noscript>
-        <section id="review-view" class="review-view" aria-labelledby="review-stem" hidden>
-          <h2 id="review-stem" class="review-stem"></h2>
-          <div id="review-choices"></div>
-          <div id="review-feedback-slot"></div>
+        <section id="review-view" class="review-view" aria-labelledby="review-result" hidden>
+          <div class="review-line">
+            <h2 id="review-result" class="review-result" tabindex="-1"></h2>
+            <p id="review-due" class="review-due"></p>
+          </div>
+          <p id="review-answer" class="review-answer" hidden></p>
+          <details id="review-details" class="review-details">
+            <summary>Explanation and sources</summary>
+            <p id="review-stem" class="review-stem"></p>
+            <div id="review-choices"></div>
+            <div id="review-feedback-slot"></div>
+          </details>
         </section>
         <section id="question-view" hidden>
           <div class="progress-line">
             <span id="question-count"></span>
             <progress id="question-progress" aria-label="Session progress" value="0" max="1"></progress>
+            <details id="question-meta" class="question-meta">
+              <summary>Question source</summary>
+              <p id="question-origin" class="question-origin"></p>
+            </details>
           </div>
-          <p id="question-origin" class="question-origin"></p>
           <h2 id="question-title" class="question" tabindex="-1"></h2>
           <figure id="figure-wrap" class="question-figure" hidden>
               <img id="question-figure" alt="Question illustration" decoding="async">
@@ -644,6 +679,8 @@
     let storageKey = "";
     let activeBankRevision = "";
     let resumePending = false;
+    let displayedReview = null;
+    let displayedQuestion = null;
     let revisionNotice = "";
     let lastStoredStateKey = null;
     let lastStoredStateText;
@@ -1621,6 +1658,10 @@
     }
 
     function renderQuestion(question, session, entry) {
+      if (displayedQuestion !== entry) {
+        elements["question-meta"].open = false;
+        displayedQuestion = entry;
+      }
       const count = session.items.filter(item => !item.retry).length;
       const retries = session.items.length - count;
       elements["question-count"].textContent = entry.retry
@@ -1870,6 +1911,29 @@
       return scopedQuestions().filter(question => eligible(question, mode));
     }
 
+    function renderPreviousAnswer(question, previous) {
+      const feedback = previous.feedback;
+      const review = elements["review-view"];
+      review.dataset.outcome = feedback.hard ? "review" : "complete";
+      elements["review-result"].textContent = feedback.title;
+      elements["review-due"].textContent = feedback.schedule || "";
+      const answer = elements["review-answer"];
+      answer.hidden = !Number.isInteger(question.answer) || previous.selected === question.answer;
+      if (!answer.hidden) {
+        const label = question.disputed ? "Official answer" : "Correct answer";
+        answer.textContent = `${label} · ${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}`;
+      }
+      if (displayedReview !== previous) {
+        elements["review-details"].open = isFreeResponse(question) && isUnscored(question);
+        displayedReview = previous;
+      }
+      elements["review-stem"].textContent = question.stem;
+      const options = new Set([previous.selected, question.answer].filter(Number.isInteger));
+      elements["review-choices"].replaceChildren(...[...options].map(index => makeOption(question, index, previous)));
+      if (elements.feedback.parentElement !== elements["review-feedback-slot"]) elements["review-feedback-slot"].append(elements.feedback);
+      renderFeedback(question, previous);
+    }
+
     function render(focus) {
       if (!state || resumePending) return;
       changeDay();
@@ -1891,16 +1955,17 @@
       const reviewed = !session.feedback && previous && questionById.get(previous.id);
       elements["review-view"].hidden = !reviewed;
       if (reviewed) {
-        elements["review-stem"].textContent = reviewed.stem;
-        const visibleOptions = new Set([previous.selected, reviewed.answer].filter(Number.isInteger));
-        elements["review-choices"].replaceChildren(...[...visibleOptions].map(index => makeOption(reviewed, index, previous)));
-        if (elements.feedback.parentElement !== elements["review-feedback-slot"]) elements["review-feedback-slot"].append(elements.feedback);
-        renderFeedback(reviewed, previous);
+        renderPreviousAnswer(reviewed, previous);
       } else if (elements.feedback.parentElement !== elements["question-feedback-slot"]) {
         elements["question-feedback-slot"].append(elements.feedback);
       }
       storeState();
-      if (focus) elements[question || (reviewed && focus === "feedback-title") ? focus : "empty-title"].focus();
+      if (focus === "feedback-title" && reviewed) {
+        elements["review-result"].focus({ preventScroll: true });
+        elements["review-view"].scrollIntoView({ block: "start" });
+      } else if (focus) {
+        elements[question ? focus : "empty-title"].focus();
+      }
     }
 
     function parkCurrentQuestion() {
@@ -2036,8 +2101,7 @@
       }
     });
     function refreshStudyView() {
-      syncStudyStateFromStorage();
-      render();
+      if (syncStudyStateFromStorage() || (state && state.day !== localDay())) render();
       queueProgressSync();
     }
     window.addEventListener("online", queueProgressSync);
