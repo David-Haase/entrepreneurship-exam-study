@@ -242,35 +242,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       box-shadow: 0 8px 26px rgb(28 48 84 / 5%);
     }
 
-    .progress-line {
+    .question-context {
       display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
       gap: 0.85rem;
       align-items: center;
       color: var(--secondary);
       font-size: 0.865rem;
       font-variant-numeric: tabular-nums;
     }
-    .question-meta { max-width: 100%; margin-left: auto; }
-    #question-count { font-weight: 620; }
+    .question-meta { min-width: 0; max-width: 100%; }
+    .retry-label { color: var(--secondary); font-weight: 620; }
     .question-meta summary { padding-block: 0.25rem; cursor: pointer; color: var(--action); font-weight: 580; overflow-wrap: anywhere; }
     .question-meta[open] { flex-basis: 100%; }
     .question-meta .citations { margin: 0.25rem 0 0.65rem; }
-
-    #question-progress {
-      appearance: none;
-      width: 4.35rem;
-      height: 4px;
-      border: 0;
-      border-radius: 999px;
-      background: var(--line);
-      color: var(--action);
-      vertical-align: middle;
-    }
-
-    #question-progress::-webkit-progress-bar { border-radius: 999px; background: var(--line); }
-    #question-progress::-webkit-progress-value { border-radius: 999px; background: var(--action); }
-    #question-progress::-moz-progress-bar { border-radius: 999px; background: var(--action); }
 
     .question {
       max-width: 53ch;
@@ -429,7 +415,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .site-head { padding-bottom: 0.82rem; }
       .layout { grid-template-columns: 1fr; gap: 1rem; margin-top: 0.7rem; }
       .rail { padding: 0; }
-      .modes { grid-template-columns: repeat(3, 1fr); gap: 0.15rem; padding: 0.18rem; border: 1px solid var(--line); border-radius: 12px; background: #e9eef6; }
+      .modes { grid-template-columns: repeat(2, 1fr); gap: 0.15rem; padding: 0.18rem; border: 1px solid var(--line); border-radius: 12px; background: #e9eef6; }
       .mode { justify-content: center; padding-inline: 0.25rem; white-space: nowrap; }
       .mode[aria-pressed="true"] { background: var(--paper); border-color: var(--line); }
       .filter-panel { margin-top: 0.35rem; }
@@ -452,8 +438,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     .daily-plan { margin-top: 1rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
-    .daily-plan h2 { font-size: 0.82rem; font-weight: 690; }
-    .daily-plan p { margin-top: 0.28rem; color: var(--secondary); font-size: 0.78rem; line-height: 1.45; }
     .daily-plan-details progress { width: 100%; height: 4px; margin-top: 0.55rem; appearance: none; border: 0; border-radius: 999px; background: var(--line); color: var(--action); }
     .daily-plan-details progress::-webkit-progress-bar { border-radius: 999px; background: var(--line); }
     .daily-plan-details progress::-webkit-progress-value { border-radius: 999px; background: var(--action); }
@@ -510,15 +494,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .rail { display: contents; }
       .study-settings { grid-row: 3; padding: 0.55rem 0.2rem; }
       .daily-plan { margin-top: 0.45rem; padding: 0.5rem 0.65rem; }
-      .daily-plan[data-ordinary-day="true"] h2 { display: none; }
       .daily-plan .plan-metrics { margin: 0; }
       .plan-metrics dd { line-height: 1.2; }
       .daily-plan-details { margin-block: 0.2rem 0; }
       .mode { min-height: 2.75rem; }
       .sheet { padding: 0.85rem 0.8rem 1rem; border-radius: 13px; }
-      .progress-line { gap: 0.5rem; font-size: 0.78rem; }
-      #question-progress { width: 2rem; }
-      .question-meta { flex-basis: 100%; margin-left: 0; }
+      .question-context { gap: 0.5rem; font-size: 0.78rem; }
       .question { margin: 0.4rem 0 0.8rem; font: 680 1.03rem/1.34 var(--sans); letter-spacing: -0.018em; }
       .choice { margin-bottom: 0.34rem; }
       .choice-row { min-height: 2.75rem; padding: 0.43rem 0.58rem; gap: 0.42rem; align-items: start; font-size: 0.89rem; line-height: 1.32; }
@@ -548,14 +529,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <aside class="rail" aria-label="Study settings">
         <div class="study-nav">
         <nav class="modes" aria-label="Study mode">
-          <button class="mode" type="button" data-mode="daily" aria-pressed="true">Daily review</button>
-          <button class="mode" type="button" data-mode="practice" aria-pressed="false">Practice</button>
+          <button class="mode" type="button" data-mode="practice" aria-pressed="true">Study</button>
           <button class="mode" type="button" data-mode="parked" aria-pressed="false">Parked <span id="parked-count" class="mode-number" hidden></span></button>
         </nav>
-        <section id="daily-plan" class="daily-plan">
-          <h2 id="daily-plan-title">Study plan</h2>
+        <section id="daily-plan" class="daily-plan" aria-label="Study progress">
           <dl class="plan-metrics">
-            <div><dd id="daily-new">0</dd><dt>New today</dt></div>
+            <div><dd id="questions-seen">0</dd><dt>Seen</dt></div>
             <div><dd id="daily-due">0</dd><dt>Due now</dt></div>
             <div><dd id="daily-recalled">0</dd><dt>Recalled 2+ days</dt></div>
           </dl>
@@ -590,8 +569,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="study-settings">
         <details class="daily-plan-details">
           <summary>Study progress</summary>
-          <p id="daily-plan-summary"></p>
-          <progress id="daily-plan-progress" aria-label="Graded questions seen" value="0" max="1"></progress>
+          <progress id="daily-plan-progress" aria-label="Questions seen" value="0" max="1"></progress>
           <p id="daily-plan-detail"></p>
         </details>
         <details id="progress-tools">
@@ -653,9 +631,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <main id="quiz" class="sheet" tabindex="-1">
         <noscript>Enable JavaScript to use this quiz.</noscript>
         <section id="question-view" hidden>
-          <div class="progress-line">
-            <span id="question-count"></span>
-            <progress id="question-progress" aria-label="Session progress" value="0" max="1"></progress>
+          <div class="question-context">
             <details id="question-meta" class="question-meta">
               <summary id="origin">Question source</summary>
               <dl class="citations">
@@ -667,6 +643,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div id="context-source-row" hidden><dt>Related material</dt><dd id="context-source"></dd></div>
               </dl>
             </details>
+            <span id="retry-label" class="retry-label" hidden>Retry</span>
           </div>
           <h2 id="question-title" class="question" tabindex="-1"></h2>
           <figure id="figure-wrap" class="question-figure" hidden>
@@ -712,7 +689,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <section id="empty-view" class="empty" aria-labelledby="empty-title" hidden>
           <h2 id="empty-title" class="empty-title" tabindex="-1"></h2>
           <p id="empty-message"></p>
-          <button id="empty-action" class="button" type="button" hidden></button>
+          <button id="empty-action" class="button" type="button" hidden>Review parked again</button>
         </section>
       </main>
     </div>
@@ -726,15 +703,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (const element of document.querySelectorAll("[id]")) elements[element.id] = element;
     const modeButtons = [...document.querySelectorAll("[data-mode]")];
     const selfRatingButtons = [...document.querySelectorAll("[data-self-rating]")];
-    const modes = ["daily", "practice", "parked"];
     const defaultDeadline = null;
     let deadline = defaultDeadline;
     let consolidationDay = null;
     const intervals = [2, 4, 7, 14, 21];
     const establishedRecallDays = 2;
-    const dailyDueChunk = 12;
-    const dailyNewChunk = 12;
-    const practiceChunk = 30;
     const narrowScreen = window.matchMedia("(max-width: 47rem)");
     const dayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
     const paperNames = {
@@ -846,10 +819,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
       return merged;
-    }
-
-    function countUnseenWith(records) {
-      return questions.filter(question => !question.ungraded && !question.disputed && !records[question.id]?.firstSeen && !records[question.id]?.parked).length;
     }
 
     function safeRelativePath(path) {
@@ -991,9 +960,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function loadState() {
       const signatures = questionSignatures();
       const initial = {
-        records: Object.create(null), sessions: {}, drafts: {}, day: "", dayUnseenAtStart: null,
-        dailyAssignedIds: [], practiceCursors: {},
-        lecture: "all", origin: "all", paper: "all", mode: "daily"
+        records: Object.create(null), sessions: {}, drafts: {}, day: "",
+        lecture: "all", origin: "all", paper: "all", mode: "practice"
       };
       try {
         revisionNotice = "";
@@ -1025,19 +993,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           ? `Bank updated: ${preserved} unchanged question records preserved; ${Math.max(0, changed)} changed or removed records reset, and queues/filters cleared.`
           : "";
         return {
-          ...initial, ...saved,
+          ...initial,
           records,
           drafts,
-          sessions: !revised && saved.sessions && typeof saved.sessions === "object" ? saved.sessions : {},
-          dailyAssignedIds: !revised && Array.isArray(saved.dailyAssignedIds) ? saved.dailyAssignedIds : [],
-          practiceCursors: !revised && saved.practiceCursors && typeof saved.practiceCursors === "object" ? saved.practiceCursors : {},
-          mode: !revised && modes.includes(saved.mode) ? saved.mode : initial.mode,
+          day: typeof saved.day === "string" ? saved.day : "",
+          sessions: revised ? {} : Object.fromEntries(Object.entries(saved.sessions || {}).filter(([key, session]) =>
+            session && (key.startsWith("parked/") || (key.startsWith("practice/") && session.continuous === true))
+          )),
+          mode: !revised && saved.mode === "parked" ? "parked" : initial.mode,
           lecture: !revised && ["all", ...lectureValues].includes(saved.lecture) ? saved.lecture : "all",
           origin: !revised && ["all", "original", "generated", "lecture"].includes(saved.origin) ? saved.origin : "all",
           paper: !revised && ["all", ...paperValues].includes(saved.paper) ? saved.paper : "all",
           questionSignatures: signatures,
-          bankRevision: activeBankRevision,
-          dayUnseenAtStart: revised && saved.day === localDay() ? countUnseenWith(records) : saved.dayUnseenAtStart
+          bankRevision: activeBankRevision
         };
       } catch {
         return initial;
@@ -1199,13 +1167,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         Object.defineProperty(state.records, id, { value: merged, enumerable: true, writable: true, configurable: true });
         changed = true;
       }
-      if (changed) {
-        state.dailyAssignedIds = [];
-        const session = state.sessions[currentKey()];
-        if (!session?.feedback) {
-          for (const key of Object.keys(state.sessions)) if (key.startsWith("daily/")) delete state.sessions[key];
-        }
-      }
       return { changed, matched };
     }
 
@@ -1343,19 +1304,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return new Date(year, month - 1, date + offset);
     }
 
-    function dayDistance(from, to) {
-      const [fy, fm, fd] = from.split("-").map(Number);
-      const [ty, tm, td] = to.split("-").map(Number);
-      return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
-    }
-
     function changeDay() {
       const today = localDay();
       if (state.day !== today) {
         state.day = today;
-        state.sessions = {};
-        state.dailyAssignedIds = [];
-        state.dayUnseenAtStart = countUnseen(questions);
+        state.sessions = Object.fromEntries(Object.entries(state.sessions).filter(([, session]) => session.feedback));
       }
     }
 
@@ -1377,29 +1330,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function isUnseen(question) {
-      return isProgressQuestion(question) && !state.records[question.id]?.firstSeen;
-    }
-
-    function countUnseen(items) {
-      return items.filter(question => isUnseen(question) && !state.records[question.id]?.parked).length;
-    }
-
-    function remainingStudyDays() {
-      if (!consolidationDay) return 0;
-      const distance = dayDistance(state.day, consolidationDay);
-      return distance > 0 ? distance : 0;
-    }
-
-    function requiredNewTarget() {
-      const unseenAtStart = Number.isFinite(state.dayUnseenAtStart)
-        ? state.dayUnseenAtStart
-        : countUnseen(questions) + firstSeenTodayCount();
-      if (!deadline) return Math.min(unseenAtStart, 15);
-      const days = remainingStudyDays();
-      if (days > 0) return unseenAtStart ? Math.ceil(unseenAtStart / days) : 0;
-      if (state.day === consolidationDay) return unseenAtStart;
-      if (state.day > deadline) return unseenAtStart ? Math.ceil(unseenAtStart / 7) : 0;
-      return 0;
+      return !state.records[question.id]?.firstSeen;
     }
 
     function scopedQuestions() {
@@ -1410,8 +1341,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return true;
       });
     }
-
-    function questionOrigin(question) { return question.kind; }
 
     function originText(question) {
       if (question.kind === "original") {
@@ -1443,39 +1372,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return ordered;
     }
 
-    function dailyPlanCounts() {
+    function updateStudyProgress() {
       const graded = questions.filter(isProgressQuestion);
-      const seen = graded.filter(question => state.records[question.id]?.firstSeen).length;
+      const seen = questions.filter(question => !isUnseen(question)).length;
       const due = graded.filter(question => isDue(question) && !state.records[question.id]?.parked).length;
-      const unseen = countUnseen(graded);
-      const newToday = graded.filter(question => state.records[question.id]?.firstSeenDay === state.day).length;
-      const target = requiredNewTarget();
       const recallAttempts = graded.reduce((sum, question) => sum + (Number(state.records[question.id]?.recallAttempts) || 0), 0);
       const recallCorrect = graded.reduce((sum, question) => sum + (Number(state.records[question.id]?.recallCorrect) || 0), 0);
       const recalledOnMultipleDays = graded.filter(question => state.records[question.id]?.recallStreak >= establishedRecallDays).length;
-      return { graded, seen, due, unseen, newToday, target, recallAttempts, recallCorrect, recalledOnMultipleDays };
-    }
 
-    function updateDailyPlan() {
-      const plan = dailyPlanCounts();
-      const days = remainingStudyDays();
-      const missed = Boolean(deadline && dayDistance(deadline, state.day) > 0);
-      elements["daily-plan"].hidden = state.mode !== "daily";
-      elements["daily-plan"].dataset.ordinaryDay = String(!missed && state.day !== consolidationDay && state.day !== deadline);
-      elements["daily-plan-title"].textContent = missed ? "Catch-up review" : deadline && state.day === consolidationDay ? "Final consolidation day" : deadline && state.day === deadline ? "Exam day" : "Daily study plan";
-      const doneText = `${plan.newToday} of ${plan.target} new today`;
-      const remainingText = plan.due ? `${plan.due} due for review` : "No questions due now";
-      elements["daily-plan-summary"].textContent = `${doneText} · ${remainingText}`;
-      elements["daily-new"].textContent = `${plan.newToday}/${plan.target}`;
-      elements["daily-due"].textContent = plan.due;
-      elements["daily-recalled"].textContent = plan.recalledOnMultipleDays;
-      elements["daily-plan-progress"].max = Math.max(plan.graded.length, 1);
-      elements["daily-plan-progress"].value = plan.seen;
-      const overall = plan.graded.length ? `${plan.seen} of ${plan.graded.length} graded questions seen` : "No graded questions in this bank";
-      const accuracy = plan.recallAttempts ? `${plan.recallCorrect} of ${plan.recallAttempts} recall attempts correct (${Math.round(100 * plan.recallCorrect / plan.recallAttempts)}%)` : "No scored recall attempts yet";
-      let timing = !deadline ? "No exam date is set; regular spaced review continues." : missed ? "The exam date has passed; spaced review continues." : state.day === deadline ? `Exam date: ${dayFormatter.format(calendarDate(deadline))}.` : state.day === consolidationDay ? "Exam tomorrow. Use today to consolidate due and recently missed questions." : `${days} new-study day${days === 1 ? "" : "s"} remain before consolidation day.`;
-      if (plan.unseen && deadline && state.day === consolidationDay) timing += ` ${plan.unseen} unseen question${plan.unseen === 1 ? "" : "s"} remain as catch-up work.`;
-      elements["daily-plan-detail"].textContent = `${overall}. Recall: ${accuracy}. ${timing}`;
+      elements["daily-plan"].hidden = state.mode === "parked";
+      elements["questions-seen"].textContent = `${seen}/${questions.length}`;
+      elements["daily-due"].textContent = due;
+      elements["daily-recalled"].textContent = recalledOnMultipleDays;
+      elements["daily-plan-progress"].max = Math.max(questions.length, 1);
+      elements["daily-plan-progress"].value = seen;
+      const overall = `${seen} of ${questions.length} questions seen.`;
+      const accuracy = recallAttempts ? `${recallCorrect} of ${recallAttempts} recall attempts correct (${Math.round(100 * recallCorrect / recallAttempts)}%).` : "No scored recall attempts yet.";
+      elements["daily-plan-detail"].textContent = `${overall} ${accuracy}`;
     }
 
     function dueDateFor(days, recallStreak) {
@@ -1503,74 +1416,59 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function eligible(question, mode) {
-      const record = state.records[question.id] || {};
-      if (mode === "parked") return Boolean(record.parked);
-      if (record.parked) return false;
-      if (mode === "practice") return true;
-      if (!isProgressQuestion(question)) return false;
-      return isUnseen(question) || isDue(question);
+      const parked = Boolean(state.records[question.id]?.parked);
+      return mode === "parked" ? parked : !parked;
     }
 
-    function startDailySession() {
-      ensureDailyAssignments();
-      const scoped = scopedQuestions();
-      const due = diversify(scoped.filter(question => eligible(question, "daily") && isDue(question)))
-        .sort((a, b) => state.records[a.id].due.localeCompare(state.records[b.id].due))
-        .slice(0, dailyDueChunk);
-      const unseen = new Set(scoped.filter(question => isUnseen(question) && !state.records[question.id]?.parked).map(question => question.id));
-      const fresh = state.dailyAssignedIds.filter(id => unseen.has(id)).slice(0, dailyNewChunk);
-      const entries = [];
-      for (let index = 0; index < Math.max(due.length, fresh.length); index += 1) {
-        if (due[index]) entries.push({ id: due[index].id, retry: false, newToday: false });
-        if (index < fresh.length) entries.push({ id: fresh[index], retry: false, newToday: true });
-      }
-      const session = { items: entries, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
-      state.sessions[currentKey()] = session;
-      return session;
+    function readyForStudy(question) {
+      return eligible(question, "practice") && (isDue(question) || isUnseen(question));
     }
 
     function startPracticeSession() {
-      const eligibleItems = scopedQuestions().filter(question => eligible(question, "practice"));
-      if (!eligibleItems.length) return { items: [], index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
-      const key = currentKey();
-      const ordered = diversify(eligibleItems);
-      const start = (Number(state.practiceCursors[key]) || 0) % ordered.length;
-      const rotated = [...ordered.slice(start), ...ordered.slice(0, start)];
-      const items = rotated.slice(0, practiceChunk).map(question => ({ id: question.id, retry: false, newToday: false }));
-      state.practiceCursors[key] = (start + items.length) % eligibleItems.length;
-      const session = { items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
-      state.sessions[key] = session;
+      const due = [];
+      const unseen = [];
+      const available = diversify(scopedQuestions().filter(readyForStudy));
+      for (const question of available) {
+        if (isDue(question)) due.push(question);
+        else unseen.push(question);
+      }
+      due.sort((a, b) => state.records[a.id].due.localeCompare(state.records[b.id].due));
+      const items = [];
+      for (let index = 0; index < Math.max(due.length, unseen.length); index += 1) {
+        if (due[index]) items.push({ id: due[index].id, retry: false });
+        if (unseen[index]) items.push({ id: unseen[index].id, retry: false });
+      }
+
+      const session = { continuous: true, items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
+      state.sessions[currentKey()] = session;
       return session;
     }
 
     function startParkedSession(firstId) {
       const parked = scopedQuestions().filter(question => eligible(question, "parked"));
       const first = firstId ? parked.find(question => question.id === firstId) : null;
-      const items = diversify(parked.filter(question => question.id !== firstId)).slice(0, practiceChunk).map(question => ({ id: question.id, retry: false, newToday: false }));
-      if (first) items.unshift({ id: first.id, retry: false, newToday: false });
+      const items = diversify(parked.filter(question => question.id !== firstId)).map(question => ({ id: question.id, retry: false }));
+      if (first) items.unshift({ id: first.id, retry: false });
       const session = { items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
       state.sessions[currentKey()] = session;
       return session;
     }
 
     function startSession(firstId) {
-      if (state.mode === "daily") return startDailySession();
-      if (state.mode === "practice") return startPracticeSession();
-      return startParkedSession(firstId);
+      return state.mode === "parked" ? startParkedSession(firstId) : startPracticeSession();
     }
 
     function sessionForCurrentMode() {
       const session = state.sessions[currentKey()];
       if (!session) return startSession();
+      if (state.mode !== "parked") {
+        if (!session.continuous) return startPracticeSession();
+        if (session.index < session.items.length) return session;
+        if (session.items.length || scopedQuestions().some(readyForStudy)) return startPracticeSession();
+        return session;
+      }
       const hasNoCompletionSummary = !session.results.length && !session.viewed && !session.parked;
-      const emptyUnstartedParkedSession = session.items.length === 0 && session.index === 0;
-      const exhaustedUnscoredParkedSession = session.items.length > 0 && session.index >= session.items.length && hasNoCompletionSummary;
-      if (
-        state.mode === "parked"
-        && hasNoCompletionSummary
-        && (emptyUnstartedParkedSession || exhaustedUnscoredParkedSession)
-        && scopedQuestions().some(question => eligible(question, "parked"))
-      ) {
+      if (hasNoCompletionSummary && session.index >= session.items.length && scopedQuestions().some(question => eligible(question, "parked"))) {
         return startParkedSession();
       }
       return session;
@@ -1598,7 +1496,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function refreshBeforeAction() {
-      if (!syncStudyStateFromStorage()) return false;
+      const refreshed = syncStudyStateFromStorage();
+      if (!refreshed && state?.day === localDay()) return false;
       render();
       return true;
     }
@@ -1613,13 +1512,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (elements["recall-response"]) elements["recall-response"].value = "";
     }
 
+    function availableInSession(item) {
+      const question = questionById.get(item.id);
+      if (!question) return false;
+      return state.mode === "parked" || item.retry ? eligible(question, state.mode) : readyForStudy(question);
+    }
+
     function skipUnavailable(session) {
       if (session.feedback) return;
       while (session.index < session.items.length) {
         const item = session.items[session.index];
-        const question = questionById.get(item.id);
-        const dailyRetry = state.mode === "daily" && item.retry && !state.records[item.id]?.parked;
-        if (question && (dailyRetry || state.mode === "practice" || eligible(question, state.mode))) return;
+        if (availableInSession(item)) return;
         nextQuestion(session);
       }
     }
@@ -1751,13 +1654,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         elements["question-meta"].open = false;
         displayedQuestion = entry;
       }
-      const count = session.items.filter(item => !item.retry).length;
-      const retries = session.items.length - count;
-      elements["question-count"].textContent = entry.retry
-        ? `Retry ${session.items.slice(count, session.index + 1).filter(item => item.retry).length} of ${retries}`
-        : `Question ${session.index + 1} of ${count}`;
-      elements["question-progress"].max = Math.max(count, 1);
-      elements["question-progress"].value = Math.min(session.index + (session.feedback ? 1 : 0), count);
+      elements["retry-label"].hidden = !entry.retry;
       addCitation(question);
       elements["question-title"].textContent = question.stem;
       elements["figure-wrap"].hidden = !question.figure;
@@ -1783,7 +1680,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["unknown-label"].textContent = unscored ? "Reveal answer" : "I don’t know";
       elements["reveal-response"].hidden = answered || !freeResponse;
       elements["next-question"].hidden = !answered || Boolean(session.feedback.awaitingSelfRating);
-      elements["next-question"].textContent = session.index + 1 < session.items.length ? "Next question" : "Finish session";
+      elements["next-question"].textContent = state.mode === "parked" && session.index + 1 >= session.items.length ? "Finish review" : "Next question";
       elements["park-question"].textContent = state.mode === "parked" ? "Unpark question" : "Park for later";
       elements["park-question"].hidden = Boolean(session.feedback?.awaitingSelfRating);
       if (answered) renderFeedback(question, session);
@@ -1832,19 +1729,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
 
-    function firstSeenTodayCount() {
-      return questions.filter(question => isProgressQuestion(question) && state.records[question.id]?.firstSeenDay === state.day).length;
-    }
-
-    function saveProgress(question, hard, result) {
-      if (!isProgressQuestion(question)) return null;
+    function markSeen(question) {
       const record = state.records[question.id] ||= {};
       if (!record.firstSeen) {
         record.firstSeen = state.day;
         record.firstSeenDay = state.day;
-      } else {
-        record.firstSeenDay = record.firstSeenDay === state.day ? state.day : record.firstSeenDay;
       }
+      return record;
+    }
+
+    function saveProgress(question, hard, result) {
+      if (!isProgressQuestion(question)) return;
+      const record = markSeen(question);
       record.recallAttempts = (Number(record.recallAttempts) || 0) + 1;
       if (result === "correct" || result === "self-assessed") record.recallCorrect = (Number(record.recallCorrect) || 0) + 1;
       scheduleReview(record, hard);
@@ -1853,7 +1749,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function addRetry(session, entry) {
-      if (!entry.retry) session.items.push({ id: entry.id, retry: true, newToday: false });
+      if (entry.retry) return;
+      const retry = { id: entry.id, retry: true };
+      if (!session.continuous) {
+        if (session.index + 1 < session.items.length) session.items.push(retry);
+        return;
+      }
+      let delay = 4;
+      let index = session.index + 1;
+      for (; index < session.items.length && delay > 0; index += 1) {
+        if (availableInSession(session.items[index])) delay -= 1;
+      }
+      session.items.splice(index, 0, retry);
     }
 
     function submitAnswer(selected) {
@@ -1866,18 +1773,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       session.selected = selected;
       if (isUnscored(question)) {
         session.viewed += 1;
+        markSeen(question);
         session.feedback = {
           title: question.disputed ? "Official key · disputed question" : "Self-study question",
           schedule: "This question is ungraded."
         };
         render("feedback-title");
+        queueProgressSync();
         return;
       }
       const unknown = selected === null;
       const correct = !unknown && selected === question.answer;
       const hard = !correct;
       saveProgress(question, hard, correct ? "correct" : unknown ? "needs-review" : "incorrect");
-      if (!unknown && hard && session.index + 1 < session.items.length) addRetry(session, entry);
+      if (hard && (session.continuous || !unknown)) addRetry(session, entry);
       session.results.push({ correct, hard, retry: entry.retry });
       session.feedback = { title: unknown ? "Answer revealed" : correct ? "Correct" : "Incorrect", hard };
       render("feedback-title");
@@ -1899,7 +1808,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         hard: false,
         schedule: awaitingSelfRating ? "" : "No score or spaced-review progress is recorded for this self-study item."
       };
+      if (!awaitingSelfRating) markSeen(question);
       render("feedback-title");
+      if (!awaitingSelfRating) queueProgressSync();
     }
 
     function finishSelfAssessment(rating) {
@@ -1910,7 +1821,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!question || !session.feedback?.awaitingSelfRating) return;
       const hard = rating === "hard";
       saveProgress(question, hard, hard ? "needs-review" : "self-assessed");
-      if (hard && session.index + 1 < session.items.length) addRetry(session, entry);
+      if (hard) addRetry(session, entry);
       session.results.push({ correct: !hard, hard, selfAssessed: true, retry: entry.retry });
       nextQuestion(session);
       render("question-title");
@@ -1920,7 +1831,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function renderEmpty(session) {
       const title = elements["empty-title"];
       const message = elements["empty-message"];
-      const gradedResults = session.results.filter(result => !result.retry);
       const matching = scopedQuestions();
       elements["empty-action"].hidden = true;
       if (!questions.length) {
@@ -1928,82 +1838,46 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         message.textContent = "This copy has no questions.";
         return;
       }
-      if (gradedResults.length || session.viewed || session.parked) {
-        const correct = gradedResults.filter(result => result.correct).length;
-        const summary = gradedResults.length ? `You answered ${correct} of ${gradedResults.length} graded questions correctly on the first attempt.` : "No graded progress was recorded in this session.";
-        const parked = session.parked ? ` You parked ${session.parked} ${session.parked === 1 ? "question" : "questions"}.` : "";
-        title.textContent = `${state.mode === "daily" ? "Daily review" : state.mode === "parked" ? "Parked review" : "Practice"} complete`;
-        message.textContent = `${summary}${parked}`;
-      } else if (!matching.length) {
+      if (!matching.length) {
         title.textContent = "No questions match";
         message.textContent = "Choose another lecture, origin or exam paper.";
       } else if (state.mode === "parked") {
-        title.textContent = "No parked questions here";
-        message.textContent = "Park a question during review or practice to find it here.";
-      } else if (state.mode === "daily" && !matching.some(isProgressQuestion)) {
-        title.textContent = "No graded questions in this selection";
-        message.textContent = "Switch to Practice to read ungraded or disputed questions for self-study.";
-      } else if (state.mode === "daily" && !availableDailyWork()) {
-        title.textContent = "No questions due today";
-        message.textContent = "Your new-question target is met. Continue when more questions are due, or practice any question now.";
+        const hasParked = matching.some(question => eligible(question, "parked"));
+        const graded = session.results.filter(result => !result.retry);
+        const correct = graded.filter(result => result.correct).length;
+        title.textContent = hasParked ? "Parked review complete" : "No parked questions here";
+        message.textContent = hasParked
+          ? graded.length ? `You answered ${correct} of ${graded.length} graded questions correctly on the first attempt.` : "You reached the end of these parked questions."
+          : "Park a question during study to find it here.";
+        elements["empty-action"].hidden = !hasParked;
       } else {
-        title.textContent = "No questions available";
-        message.textContent = "Change the filters or continue with another study mode.";
+        const active = matching.filter(question => eligible(question, "practice"));
+        if (active.length) {
+          const nextDue = active.map(question => state.records[question.id]?.due)
+            .filter(due => due && due > state.day).sort()[0];
+          title.textContent = "Caught up for now";
+          message.textContent = nextDue
+            ? `Next review on ${dayFormatter.format(calendarDate(nextDue))}.`
+            : "You’ve seen every available question in this selection.";
+        } else {
+          title.textContent = "All matching questions are parked";
+          message.textContent = "Open Parked to review or unpark them, or change your filters.";
+        }
       }
-      const hasNext = state.mode === "daily" ? availableDailyWork() : state.mode === "practice" ? matching.some(question => eligible(question, "practice")) : matching.some(question => eligible(question, "parked"));
-      if (hasNext) {
-        elements["empty-action"].textContent = state.mode === "daily" ? "Continue daily work" : state.mode === "practice" ? "More practice" : "Next parked questions";
-        elements["empty-action"].dataset.modeToStart = state.mode;
-        elements["empty-action"].hidden = false;
-      } else if (state.mode === "daily" && matching.length) {
-        elements["empty-action"].textContent = "Practice these questions";
-        elements["empty-action"].dataset.modeToStart = "practice";
-        elements["empty-action"].hidden = false;
-      }
-    }
-
-    function availableDailyWork() {
-      ensureDailyAssignments();
-      const scoped = scopedQuestions().filter(question => !state.records[question.id]?.parked);
-      const due = scoped.some(question => isProgressQuestion(question) && isDue(question));
-      const assignedUnseen = scoped.some(question => isUnseen(question) && state.dailyAssignedIds.includes(question.id));
-      return due || assignedUnseen;
-    }
-
-    function ensureDailyAssignments(scope = scopedQuestions()) {
-      const target = requiredNewTarget();
-      const seenToday = dailyPlanCounts().newToday;
-      const outstanding = state.dailyAssignedIds.filter(id => {
-        const question = questionById.get(id);
-        return question && !state.records[id]?.firstSeen && !state.records[id]?.parked;
-      }).length;
-      const slots = Math.max(0, target - seenToday - outstanding);
-      if (!slots) return;
-      const assigned = new Set(state.dailyAssignedIds);
-      const remaining = diversify(scope.filter(question => isUnseen(question) && !state.records[question.id]?.parked && !assigned.has(question.id)));
-      state.dailyAssignedIds.push(...remaining.slice(0, slots).map(question => question.id));
-    }
-
-    function resetDailyQueuesForFilterChange() {
-      state.dailyAssignedIds = [];
-      for (const key of Object.keys(state.sessions)) {
-        if (key.startsWith("daily/")) delete state.sessions[key];
-      }
-    }
-
-    function availableQuestions(mode = state.mode) {
-      return scopedQuestions().filter(question => eligible(question, mode));
     }
 
     function render(focus) {
       if (!state || resumePending) return;
       changeDay();
-      const session = sessionForCurrentMode();
+      let session = sessionForCurrentMode();
       skipUnavailable(session);
+      if (state.mode === "practice" && session.items.length && session.index >= session.items.length) {
+        session = sessionForCurrentMode();
+      }
       const entry = session.items[session.index];
       const question = entry && questionById.get(entry.id);
       renderRail(question);
-      updateDailyPlan();
+      updateStudyProgress();
       elements["question-view"].hidden = !question;
       elements["empty-view"].hidden = Boolean(question);
       if (question) renderQuestion(question, session, entry);
@@ -2023,9 +1897,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const record = state.records[entry.id] ||= {};
       record.parked = state.mode !== "parked";
       record.syncParkedAt = Date.now();
-      if (state.mode !== "parked" && entry.newToday) {
-        state.dailyAssignedIds = state.dailyAssignedIds.filter(id => id !== entry.id);
-      }
       if (record.parked) session.parked += 1;
       elements.announcement.textContent = record.parked ? "Question parked." : "Question unparked.";
       nextQuestion(session);
@@ -2091,21 +1962,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       state.mode = button.dataset.mode;
       render();
     }));
-    elements["lecture-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.lecture = event.target.value; resetDailyQueuesForFilterChange(); render(); });
-    elements["origin-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.origin = event.target.value; resetDailyQueuesForFilterChange(); render(); });
-    elements["paper-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.paper = event.target.value; resetDailyQueuesForFilterChange(); render(); });
+    elements["lecture-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.lecture = event.target.value; render(); });
+    elements["origin-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.origin = event.target.value; render(); });
+    elements["paper-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.paper = event.target.value; render(); });
     elements["parked-select"].addEventListener("change", event => {
       if (refreshBeforeAction()) return;
       if (!event.target.value) return;
       state.sessions[currentKey()] = startParkedSession(event.target.value);
       render("question-title");
     });
-    elements["empty-action"].addEventListener("click", event => {
+    elements["empty-action"].addEventListener("click", () => {
       if (refreshBeforeAction()) return;
-      state.mode = event.target.dataset.modeToStart;
-      state.sessions[currentKey()] = null;
-      const session = startSession();
-      state.sessions[currentKey()] = session;
+      if (state.mode !== "parked") return;
+      startParkedSession();
       render("question-title");
     });
     elements["import-bank"].addEventListener("click", () => elements["bank-file"].click());
