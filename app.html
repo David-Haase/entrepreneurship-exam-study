@@ -626,6 +626,7 @@
     const profileProgressPrefix = "tum-entrepreneurship-study-profile-v1/";
     const syncKeyPattern = /^[0-9a-f]{64}$/;
     const syncEnabled = document.documentElement?.dataset.progressSync === "enabled";
+    const moveToOrigin = document.documentElement?.dataset.moveToOrigin;
     let syncKey = "";
     let legacySyncOwner = "";
     let syncTimer = null;
@@ -1128,8 +1129,11 @@
             if (uploaded.status === 409) continue;
             if (!uploaded.ok) throw new Error("Progress could not sync");
           }
-          if (isCurrent()) renderSyncStatus("Progress synced.");
-          return;
+          if (isCurrent()) {
+            renderSyncStatus("Progress synced.");
+            return true;
+          }
+          return false;
         }
         throw new Error("Other device is still saving");
       } catch {
@@ -1173,10 +1177,15 @@
       return validLink;
     }
 
+    function resumeURL() {
+      const url = new URL("/", moveToOrigin || window.location.href);
+      url.hash = new URLSearchParams({ pair: syncKey }).toString();
+      return url;
+    }
+
     async function copyResumeLink() {
       if (!syncKey) return;
-      const url = new URL("/", window.location.href);
-      url.hash = new URLSearchParams({ pair: syncKey }).toString();
+      const url = resumeURL();
       try {
         await navigator.clipboard.writeText(url.href);
         elements["copy-resume"].textContent = "Resume link copied";
@@ -2095,11 +2104,16 @@
       }
       configureBank(selected, custom);
       if (status) elements["bank-status"].textContent += ` ${status}`;
-      if (resumePending) {
+      if (resumePending || moveToOrigin) {
+        resumePending = true;
         elements["empty-view"].hidden = false;
         elements["empty-title"].textContent = "Opening your study progress";
         elements["empty-message"].textContent = "";
-        await syncProgress();
+        const synced = await syncProgress();
+        if (moveToOrigin && synced) {
+          window.location.replace(resumeURL());
+          return;
+        }
         resumePending = false;
       } else {
         queueProgressSync();

@@ -3,9 +3,20 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const [flag, pdfDirectory, ...extra] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const netlify = args[0] === "--netlify";
+if (netlify) args.shift();
+let moveToOrigin = "";
+if (args[0] === "--move-to") {
+  const target = new URL(args.splice(0, 2)[1]);
+  if (netlify || target.protocol !== "https:" || target.href !== target.origin + "/") {
+    throw new Error("The old site can only hand off to an HTTPS origin.");
+  }
+  moveToOrigin = target.origin;
+}
+const [flag, pdfDirectory, ...extra] = args;
 if (extra.length || (flag !== undefined && (flag !== "--source-pdfs" || !pdfDirectory))) {
-  throw new Error("Usage: node scripts/build.mjs [--source-pdfs <study directory>]");
+  throw new Error("Usage: node scripts/build.mjs [--netlify | --move-to <HTTPS origin>] [--source-pdfs <study directory>]");
 }
 
 const sourceHtml = readFileSync(path.join(root, "app.html"), "utf8");
@@ -15,8 +26,10 @@ if (!embeddedBank) throw new Error("The study app does not contain its question 
 const { figureFallbacks = {}, ...bank } = JSON.parse(embeddedBank[2]);
 const bankJson = JSON.stringify(bank);
 const bootstrapBankJson = JSON.stringify({ ...bank, questions: [] }).replaceAll("<", "\\u003c");
+const hostingAttributes = 'data-progress-sync="enabled"' +
+  (moveToOrigin ? ` data-move-to-origin="${moveToOrigin}"` : "");
 const html = sourceHtml
-  .replace(/<html(?=[\s>])/, '<html data-progress-sync="enabled"')
+  .replace(/<html(?=[\s>])/, `<html ${hostingAttributes}`)
   .replace(embeddedBankPattern, (_match, open, _json, close) => `${open}${bootstrapBankJson}${close}`);
 
 const figures = {};
@@ -63,6 +76,7 @@ mkdirSync(path.join(dist, "server"), { recursive: true });
 mkdirSync(path.join(dist, ".openai"), { recursive: true });
 writeFileSync(path.join(dist, "server/index.js"), entrypoint);
 writeFileSync(path.join(assets, "questions.json"), bankJson);
+if (netlify) writeFileSync(path.join(assets, "index.html"), html);
 cpSync(hosting, path.join(dist, ".openai/hosting.json"));
 cpSync(path.join(root, "drizzle"), path.join(dist, ".openai/drizzle"), { recursive: true });
 
