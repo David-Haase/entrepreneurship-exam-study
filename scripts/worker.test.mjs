@@ -1,0 +1,120 @@
+import assert from "node:assert/strict";
+import { createHash, randomBytes } from "node:crypto";
+import test from "node:test";
+import { createWorker } from "../worker/index.js";
+import { createLocalD1 } from "./local-d1.mjs";
+
+const bank = "Études am Montag 📝";
+const records = { "S23-1": { signature: "question-v1", record: { recallAttempts: 1, parked: true } } };
+
+function setup(t) {
+  const { sqlite: database, binding } = createLocalD1();
+  t.after(() => database.close());
+  const env = { DB: binding };
+
+  const worker = createWorker("<html>Study app</html>", "{\"questions\":[]}", {
+    "/assets/test.png": { type: "image/png", data: "AQID" }
+  }, ["/slides/L1.pdf"]);
+  const key = randomBytes(32).toString("hex");
+
+  function progress({ method = "GET", token = key, bankId = bank, body, headers = {} } = {}) {
+    const url = new URL("https://study.example/api/progress");
+    if (bankId !== null) url.searchParams.set("bank", bankId);
+    const requestHeaders = new Headers(headers);
+    if (token !== null) requestHeaders.set("Authorization", `Bearer ${token}`);
+    if (body !== undefined && !requestHeaders.has("Content-Type")) {
+      requestHeaders.set("Content-Type", "application/json");
+    }
+    const requestBody = typeof body === "string" || body instanceof ReadableStream ? body : JSON.stringify(body);
+    return worker.fetch(new Request(url, {
+      method, headers: requestHeaders, body: requestBody, duplex: "half"
+    }), env);
+  }
+
+  return { database, env, worker, key, progress };
+}
+
+test("saves progress under the hashed key and isolates profiles and banks", async t => {
+  const { database, key, progress } = setup(t);
+  const initial = await progress();
+  assert.equal(initial.headers.get("Cache-Control"), "no-store");
+  assert.deepEqual(await initial.json(), { revision: 0, records: {} });
+  assert.equal(database.prepare("SELECT COUNT(*) AS count FROM study_progress").get().count, 0);
+
+  const created = await progress({ method: "PUT", body: { revision: 0, records } });
+  assert.deepEqual(await created.json(), { revision: 1, records });
+  const saved = database.prepare("SELECT profile_hash, bank_id FROM study_progress").get();
+  assert.equal(saved.profile_hash, createHash("sha256").update(key).digest("hex"));
+  assert.equal(saved.bank_id, bank);
+
+  for (const options of [{ bankId: "Other Bank" }, { token: randomBytes(32).toString("hex") }]) {
+    assert.deepEqual(await (await progress(options)).json(), { revision: 0, records: {} });
+    assert.equal((await progress({ ...options, method: "PUT", body: { revision: 1, records } })).status, 409);
+  }
+  assert.deepEqual(await (await progress()).json(), { revision: 1, records });
+});
+
+test("accepts at most one writer from each revision and leaves stale writes unapplied", async t => {
+  const { progress } = setup(t);
+  const recordA = records;
+  const recordB = { "question A": { signature: "v1", record: { parked: false } } };
+  for (const revision of [0, 1]) {
+    const result = await Promise.all([recordA, recordB].map(records =>
+      progress({ method: "PUT", body: { revision, records } })
+    ));
+    assert.deepEqual(result.map(response => response.status).sort(), [200, 409]);
+    const saved = await result.find(response => response.ok).json();
+    assert.equal(saved.revision, revision + 1);
+    assert.deepEqual(await (await progress()).json(), saved);
+  }
+  assert.equal((await progress({ method: "PUT", body: { revision: 0, records: {} } })).status, 409);
+  assert.equal((await (await progress()).json()).revision, 2);
+});
+
+test("validates the request and bounds a chunked body without Content-Length", async t => {
+  const { database, progress } = setup(t);
+  assert.equal((await progress({ token: null })).status, 401);
+  assert.equal((await progress({ token: "A".repeat(64) })).status, 401);
+  assert.equal((await progress({ bankId: null })).status, 400);
+  assert.equal((await progress({ bankId: "x".repeat(257) })).status, 400);
+  assert.equal((await progress({ method: "POST" })).status, 405);
+  assert.equal((await progress({ method: "PUT", body: "{}", headers: { "Content-Type": "text/plain" } })).status, 415);
+  for (const body of [
+    "{", { revision: -1, records }, { revision: 0, records: [] },
+    { revision: 0, records: { "S23-1": { signature: "", record: {} } } },
+    '{"revision":0,"records":{"__proto__":{"signature":"valid","record":{}}}}'
+  ]) {
+    assert.equal((await progress({ method: "PUT", body })).status, 400);
+  }
+  const oversized = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(1024 * 1024));
+      controller.enqueue(new Uint8Array(1));
+      controller.close();
+    }
+  });
+  assert.equal((await progress({ method: "PUT", body: oversized })).status, 413);
+  assert.equal(database.prepare("SELECT COUNT(*) AS count FROM study_progress").get().count, 0);
+});
+
+test("serves embedded resources and forwards known PDFs with Range and HEAD intact", async t => {
+  const { env, worker } = setup(t);
+  const fetch = (route, init) => worker.fetch(new Request(new URL(route, "https://study.example"), init), env);
+  assert.equal(await (await fetch("/")).text(), "<html>Study app</html>");
+  assert.deepEqual(await (await fetch("/questions.json")).json(), { questions: [] });
+  assert.equal(await (await fetch("/assets/test.png", { method: "HEAD" })).text(), "");
+  assert.deepEqual(Array.from(new Uint8Array(await (await fetch("/assets/test.png")).arrayBuffer())), [1, 2, 3]);
+  assert.equal((await fetch("/slides/L1.pdf")).status, 404);
+
+  const calls = [];
+  env.ASSETS = { fetch: request => {
+    calls.push(request);
+    return new Response(null, { status: 206 });
+  } };
+  assert.equal((await fetch("/slides/L1.pdf", { headers: { Range: "bytes=0-99" } })).status, 206);
+  assert.equal(calls[0].headers.get("Range"), "bytes=0-99");
+  await fetch("/slides/L1.pdf", { method: "HEAD" });
+  assert.equal(calls[1].method, "HEAD");
+  assert.equal((await fetch("/slides/other.pdf")).status, 404);
+  assert.equal(calls.length, 2);
+});
