@@ -253,8 +253,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-variant-numeric: tabular-nums;
     }
     .question-meta { min-width: 0; max-width: 100%; }
-    .question-position { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .retry-label { color: var(--secondary); font-weight: 620; }
+    .question-position { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .question-status {
+      padding: 0.12rem 0.5rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 650;
+    }
+    .question-status[data-repeat] {
+      border-color: var(--action);
+      color: var(--action);
+    }
     .question-meta summary { padding-block: 0.25rem; cursor: pointer; color: var(--action); font-weight: 580; overflow-wrap: anywhere; }
     .question-meta[open] { flex-basis: 100%; }
     .question-meta .citations { margin: 0.25rem 0 0.65rem; }
@@ -660,7 +670,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </details>
             <div class="question-position">
               <span id="lecture-label"></span>
-              <span id="retry-label" class="retry-label" hidden>Retry</span>
+              <span id="question-status" class="question-status" hidden></span>
             </div>
           </div>
           <h2 id="question-title" class="question" tabindex="-1"></h2>
@@ -1707,7 +1717,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         elements["question-meta"].open = false;
         displayedQuestion = entry;
       }
-      elements["retry-label"].hidden = !entry.retry;
+      const status = elements["question-status"];
+      status.hidden = Boolean(session.feedback);
+      if (!status.hidden) {
+        const repeated = entry.retry || !isUnseen(question);
+        status.textContent = entry.retry ? "Retry" : repeated ? "Review" : "New";
+        status.toggleAttribute("data-repeat", repeated);
+      }
       const page = lecturePage(question);
       elements["lecture-label"].textContent = question.lecture > 0
         ? `Lecture ${question.lecture}${page < Number.MAX_SAFE_INTEGER ? ` · Slide ${page}` : ""}`
