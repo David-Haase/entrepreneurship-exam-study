@@ -141,8 +141,8 @@ function serve(request, body, contentType) {
   });
 }
 
-export function createWorker(appHtml, questionBank, figures = {}, pdfPaths = []) {
-  const pdfs = new Set(pdfPaths);
+export function createWorker(appHtml, questionBank, figures = {}, assetPaths = []) {
+  const assets = new Set(assetPaths);
   return {
     async fetch(request, env) {
       const url = new URL(request.url);
@@ -158,7 +158,7 @@ export function createWorker(appHtml, questionBank, figures = {}, pdfPaths = [])
         return serve(request, questionBank, "application/json; charset=utf-8");
       }
       const figure = Object.hasOwn(figures, url.pathname) ? figures[url.pathname] : undefined;
-      if (env.ASSETS && (figure || pdfs.has(url.pathname))) {
+      if (env.ASSETS && (figure || assets.has(url.pathname))) {
         const asset = await env.ASSETS.fetch(request);
         if (asset.status !== 404 || !figure) return asset;
       }

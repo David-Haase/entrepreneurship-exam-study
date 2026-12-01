@@ -1,4 +1,4 @@
-import { cpSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,6 +47,7 @@ for (const question of bank.questions) {
 }
 
 const pdfPaths = [];
+const previewPaths = [];
 if (pdfDirectory) {
   for (const group of ["slides", "papers"]) {
     for (const filename of Object.values(bank.sourceFiles[group])) {
@@ -57,7 +58,16 @@ if (pdfDirectory) {
       pdfPaths.push(filename);
     }
   }
+  const previewDirectory = path.resolve(pdfDirectory, "slide-previews");
+  if (existsSync(previewDirectory)) {
+    for (const entry of readdirSync(previewDirectory, { withFileTypes: true })) {
+      if (entry.isFile() && /^[A-Za-z0-9_-]+-\d+\.webp$/.test(entry.name)) {
+        previewPaths.push(`slide-previews/${entry.name}`);
+      }
+    }
+  }
 }
+const staticPaths = [...pdfPaths, ...previewPaths];
 
 const hosting = path.join(root, ".openai/hosting.json");
 const manifest = JSON.parse(readFileSync(hosting, "utf8"));
@@ -65,7 +75,7 @@ if (!manifest.project_id || manifest.d1 !== "DB" || manifest.static != null) {
   throw new Error("The Worker requires a Sites project id and the DB binding.");
 }
 const worker = readFileSync(path.join(root, "worker/index.js"), "utf8");
-const workerArguments = [html, bankJson, figures, pdfPaths.map(filename => `/${filename}`)];
+const workerArguments = [html, bankJson, figures, staticPaths.map(filename => `/${filename}`)];
 const entrypoint = `${worker}\nexport default createWorker(${workerArguments.map(value => JSON.stringify(value)).join(", ")});\n`;
 
 const dist = path.join(root, "dist");
@@ -83,10 +93,10 @@ cpSync(path.join(root, "drizzle"), path.join(dist, ".openai/drizzle"), { recursi
 for (const [route, figure] of Object.entries(figures)) {
   writeFileSync(path.join(assets, route.slice(1)), Buffer.from(figure.data, "base64"));
 }
-for (const filename of pdfPaths) {
+for (const filename of staticPaths) {
   const destination = path.join(assets, filename);
   mkdirSync(path.dirname(destination), { recursive: true });
   cpSync(path.resolve(pdfDirectory, filename), destination);
 }
 
-console.log(`Built Worker, ${bank.questions.length} questions, ${Object.keys(figures).length} figures, and ${pdfPaths.length} course PDFs.`);
+console.log(`Built Worker, ${bank.questions.length} questions, ${Object.keys(figures).length} figures, ${pdfPaths.length} course PDFs, and ${previewPaths.length} slide previews.`);

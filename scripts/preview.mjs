@@ -13,7 +13,7 @@ const types = { ".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/j
 
 async function serveAsset(request) {
   const route = new URL(request.url).pathname;
-  if (!/^\/(?:assets|slides|papers)\/[A-Za-z0-9._-]+$/.test(route) || !Object.hasOwn(types, path.extname(route))) {
+  if (!/^\/(?:assets|slides|papers|slide-previews)\/[A-Za-z0-9._-]+$/.test(route) || !Object.hasOwn(types, path.extname(route))) {
     return new Response(null, { status: 404 });
   }
   const filename = path.join(webRoot, route.slice(1));
