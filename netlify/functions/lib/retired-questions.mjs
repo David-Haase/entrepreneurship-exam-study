@@ -1,5 +1,5 @@
 export const questionBankId = "tum-entrepreneurship-study-ws2627-reviewed";
-export const questionBankRevision = "df8f946f7e201e5d";
+export const questionBankRevision = "c5916b224d14428b";
 export const retiredQuestionIds = new Set([
   "G1-10", "G1-16", "G1-18", "G1-2", "G1-29", "G1-31", "G1-32",
   "G1-34", "G1-35", "G1-38", "G1-NEW-01", "G1-NEW-02", "G10-1", "G10-11",
