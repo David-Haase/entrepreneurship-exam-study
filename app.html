@@ -154,12 +154,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       flex-wrap: wrap;
       column-gap: 1rem;
       row-gap: 0.18rem;
-      padding-block: clamp(1.6rem, 5vw, 3.6rem) 1.15rem;
+      padding-block: clamp(0.85rem, 2.3vw, 1.9rem) 0.8rem;
       border-bottom: 1px solid var(--line);
     }
 
     .site-head h1 {
-      font: 745 clamp(1.65rem, 3.2vw, 2.25rem)/1.12 var(--sans);
+      font: 745 clamp(1.6rem, 2.65vw, 2.05rem)/1.12 var(--sans);
       letter-spacing: -0.047em;
     }
 
@@ -179,7 +179,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       grid-template-columns: minmax(10.5rem, 13rem) minmax(0, 1fr);
       align-items: start;
       gap: clamp(1.65rem, 5vw, 4.25rem);
-      margin-top: clamp(1.2rem, 4vw, 2.65rem);
+      margin-top: clamp(0.9rem, 3vw, 1.65rem);
     }
 
     .rail { padding-top: 0.45rem; min-width: 0; }
@@ -235,7 +235,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .sheet {
       min-width: 0;
       min-height: 26rem;
-      padding: clamp(1.2rem, 4.4vw, 3rem);
+      padding: clamp(1.05rem, 3.8vw, 2.5rem);
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 17px;
@@ -279,10 +279,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     #slide-preview-toggle[aria-pressed="true"] { border-color: var(--action); background: var(--soft); }
 
     .question {
-      max-width: 53ch;
-      margin: 0.65rem 0 1.15rem;
+      max-width: 62ch;
+      margin: 0.52rem 0 0.95rem;
       color: var(--ink);
-      font: 690 clamp(1.35rem, 2.3vw, 1.8rem)/1.32 var(--sans);
+      font: 690 clamp(1.17rem, 1.85vw, 1.58rem)/1.31 var(--sans);
       letter-spacing: -0.033em;
       white-space: pre-line;
       overflow-wrap: anywhere;
@@ -453,6 +453,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .empty p { max-width: 56ch; margin-top: 0.75rem; color: var(--secondary); }
     .empty .button { margin-top: 1.25rem; }
 
+    .history-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+    .history-heading input {
+      width: min(100%, 16rem);
+      min-height: 2.4rem;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: var(--control-radius);
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 0.87rem;
+    }
+    .history-meta { margin-top: 0.45rem; color: var(--secondary); font-size: 0.83rem; }
+    .history-list { display: grid; gap: 0.4rem; margin: 0.65rem 0 0; padding: 0; list-style: none; }
+    .history-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: start;
+      gap: 0.2rem 0.7rem;
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--control-radius);
+      text-align: left;
+      background: var(--paper);
+    }
+    .history-row:hover { border-color: var(--action); background: var(--hover); }
+    .history-stem {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      color: var(--ink);
+      font-weight: 630;
+    }
+    .history-row .history-meta { grid-column: 1 / -1; margin: 0; }
+    .history-result { color: var(--secondary); font-size: 0.78rem; font-weight: 650; }
+    .history-result[data-result="correct"] { color: var(--correct-ink); }
+    .history-result[data-result="incorrect"] { color: var(--error-ink); }
+    .history-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+    .history-actions button:disabled { color: var(--secondary); background: var(--canvas); }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -481,7 +523,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .site-head { padding-bottom: 0.82rem; }
       .layout { grid-template-columns: 1fr; gap: 1rem; margin-top: 0.7rem; }
       .rail { padding: 0; }
-      .modes { grid-template-columns: repeat(2, 1fr); gap: 0.15rem; padding: 0.18rem; border: 1px solid var(--line); border-radius: 12px; background: #e9eef6; }
+      .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.15rem; padding: 0.18rem; border: 1px solid var(--line); border-radius: 12px; background: #e9eef6; }
       .mode { justify-content: center; padding-inline: 0.25rem; white-space: nowrap; }
       .mode[aria-pressed="true"] { background: var(--paper); border-color: var(--line); }
       .filter-panel { margin-top: 0.35rem; }
@@ -494,6 +536,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.25rem; }
       .field select { font-size: 1rem; }
+      #question-order-field { grid-column: 1 / -1; }
       .parked-question { margin-top: 0.65rem; }
       .sheet { min-height: 23rem; }
     }
@@ -564,11 +607,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .daily-plan-details p { color: var(--secondary); font-size: 0.8rem; margin-top: 0.25rem; }
     @media (max-width: 47rem) {
-      .site-head { padding-block: 0.85rem 0.55rem; gap: 0.28rem 0.7rem; }
-      .site-head h1 { font-size: 1.35rem; }
+      .site-head { padding-block: 0.55rem 0.32rem; gap: 0.14rem 0.7rem; }
+      .site-head h1 { font-size: 1.26rem; }
       .site-head p { font-size: 0.8rem; }
       .site-meta { gap: 0.1rem 0.55rem; }
-      .site-meta .text-button { min-height: 2.25rem; padding-block: 0.24rem; font-size: 0.78rem; }
+      .site-meta .text-button { min-height: 2rem; padding-block: 0.2rem; font-size: 0.78rem; }
       .layout { gap: 0.6rem; }
       .rail { display: contents; }
       .study-settings { grid-row: 3; padding: 0.55rem 0.2rem; }
@@ -584,7 +627,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .source-controls .sources-toggle { padding-inline: 0.4rem; }
       .slide-preview { margin-top: 0.65rem; padding: 0.45rem; }
       .slide-preview img { max-height: 10.5rem; }
-      .question { margin: 0.4rem 0 0.8rem; font: 680 1.03rem/1.34 var(--sans); letter-spacing: -0.018em; }
+      .history-heading input { width: 100%; }
+      .history-row { padding: 0.52rem 0.6rem; font-size: 0.9rem; }
+      .question { margin: 0.35rem 0 0.7rem; font: 680 1rem/1.32 var(--sans); letter-spacing: -0.018em; }
       .choice { margin-bottom: 0.34rem; }
       .choice-row { min-height: 2.75rem; padding: 0.43rem 0.58rem; gap: 0.42rem; align-items: start; font-size: 0.89rem; line-height: 1.32; }
       .choice-letter { width: 1.32rem; height: 1.32rem; }
@@ -615,10 +660,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <nav class="modes" aria-label="Study mode">
           <button class="mode" type="button" data-mode="practice" aria-pressed="true">Study</button>
           <button class="mode" type="button" data-mode="parked" aria-pressed="false">Parked <span id="parked-count" class="mode-number" hidden></span></button>
+          <button class="mode" type="button" data-mode="history" aria-pressed="false">History</button>
         </nav>
         <section id="daily-plan" class="daily-plan" aria-label="Study progress">
           <dl class="plan-metrics">
-            <div><dd id="questions-seen">0</dd><dt>Seen or parked</dt></div>
+            <div><dd id="questions-done">0</dd><dt>Done</dt></div>
             <div><dd id="daily-due">0</dd><dt>Due now</dt></div>
             <div><dd id="daily-recalled">0</dd><dt>Recalled 2+ days</dt></div>
           </dl>
@@ -643,6 +689,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <label for="paper-filter">Exam paper</label>
               <select id="paper-filter"><option value="all">All exam papers</option></select>
             </div>
+            <div class="field" id="question-order-field">
+              <label for="question-order">New question order</label>
+              <select id="question-order">
+                <option value="slide">Slide order</option>
+                <option value="shuffle">Shuffle within lectures</option>
+              </select>
+            </div>
           </div>
         </details>
         <div id="parked-picker" class="field parked-question" hidden>
@@ -653,7 +706,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="study-settings">
         <details class="daily-plan-details">
           <summary>Study progress</summary>
-          <progress id="daily-plan-progress" aria-label="Questions seen or parked" value="0" max="1"></progress>
+          <progress id="daily-plan-progress" aria-label="Questions done" value="0" max="1"></progress>
           <p id="daily-plan-detail"></p>
         </details>
         <details id="progress-tools">
@@ -716,6 +769,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <main id="quiz" class="sheet" tabindex="-1">
         <noscript>Enable JavaScript to use this quiz.</noscript>
         <section id="question-view" hidden>
+          <div id="history-actions" class="history-actions" hidden>
+            <button id="history-back" class="sources-toggle" type="button">Back to history</button>
+            <button id="queue-history-question" class="sources-toggle" type="button">Queue for review</button>
+          </div>
           <div class="question-context">
             <span id="origin" class="question-origin"></span>
             <div class="question-position">
@@ -785,6 +842,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </form>
         </section>
 
+        <section id="history-view" aria-labelledby="history-title" hidden>
+          <div class="history-heading">
+            <h2 id="history-title" class="empty-title" tabindex="-1">Answered questions</h2>
+            <input id="history-search" type="search" placeholder="Search questions" aria-label="Search answered questions">
+          </div>
+          <p id="history-count" class="history-meta" role="status"></p>
+          <ul id="history-list" class="history-list"></ul>
+        </section>
+
         <section id="empty-view" class="empty" aria-labelledby="empty-title" hidden>
           <h2 id="empty-title" class="empty-title" tabindex="-1"></h2>
           <p id="empty-message"></p>
@@ -821,6 +887,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let consolidationDay = null;
     const intervals = [2, 4, 7, 14, 21];
     const establishedRecallDays = 2;
+    const retryDelay = 15;
+    const minimumRetryDelay = 10;
     const narrowScreen = window.matchMedia("(max-width: 47rem)");
     const desktopSlideScreen = window.matchMedia("(min-width: 64rem)");
     const dayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -860,6 +928,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let storageKey = "";
     let activeBankRevision = "";
     let resumePending = false;
+    let historyQuestionId = null;
     const sourcesPreferenceKey = "tum-entrepreneurship-show-sources-v1";
     const slidePreviewPreferenceKey = "tum-entrepreneurship-slide-preview-v1";
     let slidePreviewPreference = null;
@@ -1071,7 +1140,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const signatures = questionSignatures();
       const initial = {
         records: Object.create(null), sessions: {}, drafts: {}, day: "",
-        lecture: "all", origin: "all", paper: "all", mode: "practice"
+        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide"
       };
       try {
         revisionNotice = "";
@@ -1109,10 +1178,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           drafts,
           day: typeof saved.day === "string" ? saved.day : "",
           sessions: Object.fromEntries(sessions),
-          mode: keepFilters && saved.mode === "parked" ? "parked" : initial.mode,
+          mode: keepFilters && ["parked", "history"].includes(saved.mode) ? saved.mode : initial.mode,
           lecture: keepFilters && ["all", ...lectureValues].includes(saved.lecture) ? saved.lecture : "all",
           origin: keepFilters && ["all", "original", "generated", "lecture"].includes(saved.origin) ? saved.origin : "all",
           paper: keepFilters && ["all", ...paperValues].includes(saved.paper) ? saved.paper : "all",
+          questionOrder: saved.questionOrder === "shuffle" ? "shuffle" : initial.questionOrder,
           questionSignatures: signatures,
           bankRevision: activeBankRevision
         };
@@ -1211,7 +1281,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       for (const name of ["firstSeen", "firstSeenDay", "lastReviewed", "due"]) {
         if (typeof source[name] === "string" && isCalendarDate(source[name])) record[name] = source[name];
       }
-      for (const name of ["stage", "recallStreak", "recallAttempts", "recallCorrect", "syncReviewedAt", "syncParkedAt"]) {
+      for (const name of ["stage", "recallStreak", "recallAttempts", "recallCorrect", "syncReviewedAt", "syncParkedAt", "reviewRequestedAt"]) {
         if (Number.isSafeInteger(source[name]) && source[name] >= 0) record[name] = source[name];
       }
       if (["correct", "incorrect", "needs-review", "self-assessed"].includes(source.lastResult)) record.lastResult = source.lastResult;
@@ -1252,6 +1322,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         merged.parked = parkRecord.parked;
         if (parkRecord.syncParkedAt) merged.syncParkedAt = parkRecord.syncParkedAt;
       }
+      const requestTime = Math.max(local.reviewRequestedAt || 0, incoming.reviewRequestedAt || 0);
+      if (requestTime) merged.reviewRequestedAt = requestTime;
       return merged;
     }
 
@@ -1298,6 +1370,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       endpoint.searchParams.set("bank", bank);
       endpoint.searchParams.set("generation", "2");
       endpoint.searchParams.set("bankRevision", embeddedBank.revision || "");
+      endpoint.searchParams.set("progressVersion", "2");
       const request = async (method, body) => {
         const payload = body ? JSON.stringify(body) : undefined;
         return fetch(endpoint, {
@@ -1431,9 +1504,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return !isUnscored(question);
     }
 
+    function reviewRequested(record) {
+      return (record?.reviewRequestedAt || 0) > (record?.syncReviewedAt || 0);
+    }
+
     function isDue(question) {
       const record = state.records[question.id] || {};
-      return Boolean(record.due && record.due <= state.day && record.lastReviewed !== state.day);
+      return reviewRequested(record) || Boolean(record.due && record.due <= state.day && record.lastReviewed !== state.day);
     }
 
     function isUnseen(question) {
@@ -1481,19 +1558,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function updateStudyProgress() {
       const graded = questions.filter(isProgressQuestion);
-      const covered = questions.filter(question => !isUnseen(question) || eligible(question, "parked")).length;
-      const due = graded.filter(question => isDue(question) && eligible(question, "practice")).length;
+      const done = questions.filter(question => {
+        const record = state.records[question.id];
+        return record?.parked || record?.lastResult === "correct" || record?.lastResult === "self-assessed";
+      }).length;
+      const due = questions.filter(question => isDue(question) && eligible(question, "practice")).length;
       const recallAttempts = graded.reduce((sum, question) => sum + (Number(state.records[question.id]?.recallAttempts) || 0), 0);
       const recallCorrect = graded.reduce((sum, question) => sum + (Number(state.records[question.id]?.recallCorrect) || 0), 0);
       const recalledOnMultipleDays = graded.filter(question => state.records[question.id]?.recallStreak >= establishedRecallDays).length;
 
-      elements["daily-plan"].hidden = state.mode === "parked";
-      elements["questions-seen"].textContent = `${covered}/${questions.length}`;
+      elements["daily-plan"].hidden = state.mode !== "practice";
+      elements["questions-done"].textContent = `${done}/${questions.length}`;
       elements["daily-due"].textContent = due;
       elements["daily-recalled"].textContent = recalledOnMultipleDays;
       elements["daily-plan-progress"].max = Math.max(questions.length, 1);
-      elements["daily-plan-progress"].value = covered;
-      const overall = `${covered} of ${questions.length} questions seen or parked.`;
+      elements["daily-plan-progress"].value = done;
+      const overall = `${done} of ${questions.length} questions done (correct, known, or parked).`;
       const accuracy = recallAttempts ? `${recallCorrect} of ${recallAttempts} recall attempts correct (${Math.round(100 * recallCorrect / recallAttempts)}%).` : "No scored recall attempts yet.";
       elements["daily-plan-detail"].textContent = `${overall} ${accuracy}`;
     }
@@ -1542,14 +1622,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return additionalPages.length ? Math.min(...additionalPages) : Number.MAX_SAFE_INTEGER;
     }
 
-    function compareLectureOrder(a, b) {
+    function compareLectures(a, b) {
       const lectureA = a.lecture > 0 ? a.lecture : Number.MAX_SAFE_INTEGER;
       const lectureB = b.lecture > 0 ? b.lecture : Number.MAX_SAFE_INTEGER;
-      return lectureA - lectureB || lecturePage(a) - lecturePage(b);
+      return lectureA - lectureB;
+    }
+
+    function orderNewQuestions(unseen) {
+      if (state.questionOrder !== "shuffle") {
+        return unseen.sort((a, b) => compareLectures(a, b) || lecturePage(a) - lecturePage(b));
+      }
+      for (let index = unseen.length - 1; index > 0; index -= 1) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [unseen[index], unseen[other]] = [unseen[other], unseen[index]];
+      }
+      return unseen.sort(compareLectures);
     }
 
     function updateSavedStudyOrder(session) {
-      if (session.lectureOrdered) return;
+      if (session.questionOrder === state.questionOrder) return;
+      if (!session.questionOrder && session.lectureOrdered && state.questionOrder === "slide") {
+        session.questionOrder = "slide";
+        return;
+      }
       const positions = [];
       const unseen = [];
       const start = session.index + (session.feedback ? 1 : 0);
@@ -1558,28 +1653,42 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const question = questionById.get(item.id);
         if (!item.retry && question && isUnseen(question) && eligible(question, "practice")) {
           positions.push(index);
-          unseen.push(item);
+          unseen.push(question);
         }
       }
-      unseen.sort((a, b) => compareLectureOrder(questionById.get(a.id), questionById.get(b.id)));
-      positions.forEach((index, offset) => { session.items[index] = unseen[offset]; });
-      session.lectureOrdered = true;
+      orderNewQuestions(unseen);
+      positions.forEach((index, offset) => { session.items[index] = { id: unseen[offset].id, retry: false }; });
+      session.questionOrder = state.questionOrder;
     }
 
     function startPracticeSession() {
       const available = scopedQuestions().filter(readyForStudy);
       const due = diversify(available.filter(isDue));
-      const unseen = available.filter(question => !isDue(question)).sort(compareLectureOrder);
-      due.sort((a, b) => state.records[a.id].due.localeCompare(state.records[b.id].due));
+      const unseen = orderNewQuestions(available.filter(question => !isDue(question)));
+      const dueDate = question => state.records[question.id].due || state.day;
+      due.sort((a, b) => dueDate(a).localeCompare(dueDate(b)));
       const items = [];
       for (let index = 0; index < Math.max(due.length, unseen.length); index += 1) {
         if (due[index]) items.push({ id: due[index].id, retry: false });
         if (unseen[index]) items.push({ id: unseen[index].id, retry: false });
       }
 
-      const session = { continuous: true, lectureOrdered: true, items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
+      const session = { continuous: true, questionOrder: state.questionOrder, retryDelay, items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
+      prioritizeRequestedReviews(session);
       state.sessions[currentKey()] = session;
       return session;
+    }
+
+    function prioritizeRequestedReviews(session) {
+      const requested = scopedQuestions().filter(question =>
+        eligible(question, "practice") && reviewRequested(state.records[question.id])
+      ).sort((a, b) => state.records[a.id].reviewRequestedAt - state.records[b.id].reviewRequestedAt);
+      if (!requested.length) return;
+      const ids = new Set(requested.map(question => question.id));
+      const pending = session.index + Number(Boolean(session.feedback));
+      const items = requested.map(question => ({ id: question.id, retry: false }));
+      const remaining = session.items.slice(pending).filter(item => !ids.has(item.id));
+      session.items = [...session.items.slice(0, pending), ...items, ...remaining];
     }
 
     function startParkedSession(firstId) {
@@ -1587,7 +1696,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const first = firstId ? parked.find(question => question.id === firstId) : null;
       const items = diversify(parked.filter(question => question.id !== firstId)).map(question => ({ id: question.id, retry: false }));
       if (first) items.unshift({ id: first.id, retry: false });
-      const session = { items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
+      const session = { retryDelay, items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
       state.sessions[currentKey()] = session;
       return session;
     }
@@ -1599,10 +1708,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function sessionForCurrentMode() {
       const session = state.sessions[currentKey()];
       if (!session) return startSession();
+      if (session.retryDelay !== retryDelay) {
+        const firstPending = session.index + Number(Boolean(session.feedback));
+        session.items = session.items.filter((item, index) => index < firstPending || !item.retry);
+        session.retryDelay = retryDelay;
+      }
       if (state.mode !== "parked") {
         if (!session.continuous) return startPracticeSession();
         if (session.index < session.items.length) {
           updateSavedStudyOrder(session);
+          prioritizeRequestedReviews(session);
           return session;
         }
         if (session.items.length || scopedQuestions().some(readyForStudy)) return startPracticeSession();
@@ -1772,6 +1887,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["lecture-filter"].value = state.lecture;
       elements["origin-filter"].value = state.origin;
       elements["paper-filter"].value = state.paper;
+      elements["question-order"].value = state.questionOrder;
+      elements["question-order-field"].hidden = state.mode !== "practice";
       const active = [state.lecture, state.origin, state.paper].filter(value => value !== "all").length;
       elements["filter-summary"].textContent = active ? `Filters (${active} active)` : "Filters";
       const parked = questions.filter(item => state.records[item.id]?.parked);
@@ -1872,10 +1989,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["unknown-choice"].hidden = answered || freeResponse;
       elements["unknown-label"].textContent = unscored ? "Reveal answer" : "I don’t know";
       elements["reveal-response"].hidden = answered || !freeResponse;
-      elements["next-question"].hidden = !answered || Boolean(session.feedback.awaitingSelfRating);
+      elements["next-question"].hidden = session.history === true || !answered || Boolean(session.feedback.awaitingSelfRating);
       elements["next-question"].textContent = state.mode === "parked" && session.index + 1 >= session.items.length ? "Finish review" : "Next question";
       elements["park-question"].textContent = state.mode === "parked" ? "Unpark question" : "Park for later";
-      elements["park-question"].hidden = Boolean(session.feedback?.awaitingSelfRating);
+      elements["park-question"].hidden = session.history === true || Boolean(session.feedback?.awaitingSelfRating);
       if (answered) renderFeedback(question, session);
       else clearFeedback();
       renderSlidePreview(answered);
@@ -1889,7 +2006,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["feedback-title"].classList.toggle("correct", gradedChoice && session.selected === question.answer);
       elements["feedback-title"].textContent = feedback.title;
       const visibleOptions = question.options.map((_, index) => index).filter(index =>
-        question.answer === null || index === session.selected || index === question.answer
+        session.history || question.answer === null || index === session.selected || index === question.answer
       );
       elements["feedback-answers"].replaceChildren(...visibleOptions.map(index => makeOption(question, index, session)));
       elements["feedback-answers"].hidden = visibleOptions.length === 0;
@@ -1929,6 +2046,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         record.firstSeen = state.day;
         record.firstSeenDay = state.day;
       }
+      record.syncReviewedAt = Math.max(Date.now(), record.reviewRequestedAt || 0);
       return record;
     }
 
@@ -1939,22 +2057,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (result === "correct" || result === "self-assessed") record.recallCorrect = (Number(record.recallCorrect) || 0) + 1;
       scheduleReview(record, hard);
       record.lastResult = result;
-      record.syncReviewedAt = Date.now();
     }
 
     function addRetry(session, entry) {
       if (entry.retry) return;
-      const retry = { id: entry.id, retry: true };
-      if (!session.continuous) {
-        if (session.index + 1 < session.items.length) session.items.push(retry);
-        return;
-      }
-      let delay = 4;
+      let intervening = 0;
       let index = session.index + 1;
-      for (; index < session.items.length && delay > 0; index += 1) {
-        if (availableInSession(session.items[index])) delay -= 1;
+      for (; index < session.items.length && intervening < retryDelay; index += 1) {
+        if (availableInSession(session.items[index])) intervening += 1;
       }
-      session.items.splice(index, 0, retry);
+      if (intervening >= minimumRetryDelay) {
+        session.items.splice(index, 0, { id: entry.id, retry: true });
+      }
     }
 
     function submitAnswer(selected) {
@@ -2060,9 +2174,89 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
 
+    function historyResultLabel(record) {
+      return {
+        correct: "Correct",
+        incorrect: "Incorrect",
+        "needs-review": "Needs review",
+        "self-assessed": "Self-assessed"
+      }[record.lastResult] || "Seen";
+    }
+
+    function renderHistoryList() {
+      const query = elements["history-search"].value.trim().toLowerCase();
+      const answered = scopedQuestions().filter(question => !isUnseen(question));
+      const matching = answered.filter(question =>
+        !query || `${question.stem} ${question.concept || ""} ${originText(question)}`.toLowerCase().includes(query)
+      );
+      const reviewTime = question => {
+        const record = state.records[question.id];
+        return record.syncReviewedAt || Date.parse(record.lastReviewed || record.firstSeen) || 0;
+      };
+      matching.sort((left, right) => reviewTime(right) - reviewTime(left));
+      const rows = matching.map(question => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "history-row";
+        button.dataset.historyQuestion = question.id;
+        const record = state.records[question.id];
+        const stem = document.createElement("span");
+        stem.className = "history-stem";
+        stem.textContent = question.stem;
+        const result = document.createElement("span");
+        result.className = "history-result";
+        result.dataset.result = record.lastResult || "";
+        result.textContent = historyResultLabel(record);
+        const origin = document.createElement("span");
+        origin.className = "history-meta";
+        origin.textContent = originText(question);
+        button.append(stem, result, origin);
+        item.append(button);
+        return item;
+      });
+      elements["history-list"].replaceChildren(...rows);
+      elements["history-count"].textContent = rows.length
+        ? `${rows.length} ${rows.length === 1 ? "question" : "questions"}`
+        : query || questions.some(question => !isUnseen(question))
+          ? "No answered questions match."
+          : "Questions you work through will appear here.";
+    }
+
+    function renderHistory(focus) {
+      const question = historyQuestionId && scopedQuestions().find(item => item.id === historyQuestionId && !isUnseen(item));
+      renderRail(question);
+      updateStudyProgress();
+      elements["empty-view"].hidden = true;
+      elements["question-view"].hidden = !question;
+      elements["history-actions"].hidden = !question;
+      elements["history-view"].hidden = Boolean(question);
+      if (question) {
+        const record = state.records[question.id];
+        const queued = reviewRequested(record) && !record.parked;
+        const button = elements["queue-history-question"];
+        button.disabled = queued;
+        button.textContent = queued ? "Queued for review" : "Queue for review";
+        const title = historyResultLabel(record);
+        renderQuestion(question, { history: true, selected: null, feedback: { title } }, { retry: false });
+      } else {
+        historyQuestionId = null;
+        renderSlidePreview(false);
+        renderHistoryList();
+      }
+      if (focus) elements[question ? "question-title" : "history-title"].focus();
+    }
+
     function render(focus) {
       if (!state || resumePending) return;
       changeDay();
+      if (state.mode === "history") {
+        renderHistory(focus);
+        storeState();
+        return;
+      }
+      elements["history-view"].hidden = true;
+      elements["history-actions"].hidden = true;
       let session = sessionForCurrentMode();
       skipUnavailable(session);
       if (state.mode === "practice" && session.items.length && session.index >= session.items.length) {
@@ -2140,6 +2334,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     selfRatingButtons.forEach(button => button.addEventListener("click", () => finishSelfAssessment(button.dataset.selfRating)));
     elements["reveal-response"].addEventListener("click", revealExpectedResponse);
     function continueAfterFeedback() {
+      if (state?.mode === "history") return;
       if (refreshBeforeAction()) return;
       const session = currentSession();
       if (!session.feedback || session.feedback.awaitingSelfRating) return;
@@ -2167,14 +2362,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (distance >= 72 && distance > 1.5 * Math.abs(start.y - touch.clientY)) continueAfterFeedback();
     });
     elements["park-question"].addEventListener("click", parkCurrentQuestion);
+    elements["history-search"].addEventListener("input", renderHistoryList);
+    elements["history-list"].addEventListener("click", event => {
+      const question = event.target.closest("button[data-history-question]");
+      if (!question) return;
+      historyQuestionId = question.dataset.historyQuestion;
+      render("question-title");
+    });
+    elements["history-back"].addEventListener("click", () => {
+      historyQuestionId = null;
+      render("history-title");
+    });
+    elements["queue-history-question"].addEventListener("click", () => {
+      if (refreshBeforeAction() || state.mode !== "history") return;
+      const record = state.records[historyQuestionId];
+      if (!record?.firstSeen || (reviewRequested(record) && !record.parked)) return;
+      record.reviewRequestedAt = Math.max(Date.now(), (record.syncReviewedAt || 0) + 1);
+      if (record.parked) {
+        record.parked = false;
+        record.syncParkedAt = Math.max(Date.now(), (record.syncParkedAt || 0) + 1);
+      }
+      elements.announcement.textContent = "Question added to Study.";
+      render();
+      queueProgressSync();
+    });
     modeButtons.forEach(button => button.addEventListener("click", () => {
       if (refreshBeforeAction()) return;
+      if (state.mode !== button.dataset.mode) historyQuestionId = null;
       state.mode = button.dataset.mode;
       render();
     }));
     elements["lecture-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.lecture = event.target.value; render(); });
     elements["origin-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.origin = event.target.value; render(); });
     elements["paper-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.paper = event.target.value; render(); });
+    elements["question-order"].addEventListener("change", event => {
+      if (refreshBeforeAction()) return;
+      state.questionOrder = event.target.value;
+      render();
+    });
     elements["parked-select"].addEventListener("change", event => {
       if (refreshBeforeAction()) return;
       if (!event.target.value) return;

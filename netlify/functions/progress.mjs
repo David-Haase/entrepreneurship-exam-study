@@ -62,10 +62,12 @@ export default async function progress(request) {
   }
   search.delete("generation");
   const prune = search.getAll("bank").length === 1 && search.get("bank") === questionBankId;
-  if (prune && request.method === "PUT" && search.get("bankRevision") !== questionBankRevision) {
+  const currentClient = search.get("bankRevision") === questionBankRevision && search.get("progressVersion") === "2";
+  if (prune && request.method === "PUT" && !currentClient) {
     return Response.json({ error: "reload_after_bank_update" }, { status: 410, headers: responseHeaders });
   }
   search.delete("bankRevision");
+  search.delete("progressVersion");
   const target = new URL(progressEndpoint);
   target.search = search.toString();
   try {
