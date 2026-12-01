@@ -243,16 +243,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     .question-context {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.85rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 0.35rem 0.75rem;
       align-items: center;
       color: var(--secondary);
       font-size: 0.865rem;
       font-variant-numeric: tabular-nums;
     }
-    .question-meta { min-width: 0; max-width: 100%; }
+    .question-origin { color: var(--ink); font-weight: 650; overflow-wrap: anywhere; }
     .question-position { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .question-status {
       padding: 0.12rem 0.5rem;
@@ -265,9 +264,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       border-color: var(--action);
       color: var(--action);
     }
-    .question-meta summary { padding-block: 0.25rem; cursor: pointer; color: var(--action); font-weight: 580; overflow-wrap: anywhere; }
-    .question-meta[open] { flex-basis: 100%; }
-    .question-meta .citations { margin: 0.25rem 0 0.65rem; }
+    .sources-toggle {
+      min-height: 2rem;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: var(--control-radius);
+      background: var(--paper);
+      color: var(--action);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .sources-toggle:hover, .sources-toggle[aria-expanded="true"] { border-color: var(--action); background: var(--soft); }
 
     .question {
       max-width: 53ch;
@@ -390,6 +397,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .unknown-choice .choice-letter { font-size: 0.88rem; }
     .explanation { margin-top: 0.48rem; max-width: 72ch; white-space: pre-line; }
     .citations { display: grid; gap: 0.26rem; margin: 0.85rem 0 0; color: var(--secondary); }
+    .citations.question-citations {
+      margin: 0.55rem 0 0.7rem;
+      padding: 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: var(--control-radius);
+      background: var(--canvas);
+    }
     .citations div { display: grid; grid-template-columns: 5.3rem minmax(0, 1fr); gap: 0.45rem; }
     .citations dt, .citations dd { margin: 0; font-size: 0.85rem; overflow-wrap: anywhere; }
     .citations dt { font-weight: 650; }
@@ -523,7 +537,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .daily-plan-details { margin-block: 0.2rem 0; }
       .mode { min-height: 2.75rem; }
       .sheet { padding: 0.85rem 0.8rem 1rem; border-radius: 13px; }
-      .question-context { gap: 0.5rem; font-size: 0.78rem; }
+      .question-context { grid-template-columns: minmax(0, 1fr) auto; gap: 0.28rem 0.5rem; font-size: 0.78rem; }
+      .question-origin { grid-column: 1 / -1; }
       .question { margin: 0.4rem 0 0.8rem; font: 680 1.03rem/1.34 var(--sans); letter-spacing: -0.018em; }
       .choice { margin-bottom: 0.34rem; }
       .choice-row { min-height: 2.75rem; padding: 0.43rem 0.58rem; gap: 0.42rem; align-items: start; font-size: 0.89rem; line-height: 1.32; }
@@ -558,7 +573,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </nav>
         <section id="daily-plan" class="daily-plan" aria-label="Study progress">
           <dl class="plan-metrics">
-            <div><dd id="questions-seen">0</dd><dt>Seen</dt></div>
+            <div><dd id="questions-seen">0</dd><dt>Seen or parked</dt></div>
             <div><dd id="daily-due">0</dd><dt>Due now</dt></div>
             <div><dd id="daily-recalled">0</dd><dt>Recalled 2+ days</dt></div>
           </dl>
@@ -593,7 +608,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="study-settings">
         <details class="daily-plan-details">
           <summary>Study progress</summary>
-          <progress id="daily-plan-progress" aria-label="Questions seen" value="0" max="1"></progress>
+          <progress id="daily-plan-progress" aria-label="Questions seen or parked" value="0" max="1"></progress>
           <p id="daily-plan-detail"></p>
         </details>
         <details id="progress-tools">
@@ -657,22 +672,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <noscript>Enable JavaScript to use this quiz.</noscript>
         <section id="question-view" hidden>
           <div class="question-context">
-            <details id="question-meta" class="question-meta">
-              <summary id="origin">Question source</summary>
-              <dl class="citations">
-                <div><dt>Lecture source</dt><dd id="lecture-source"></dd></div>
-                <div id="prompt-source-row" hidden><dt>Prompt slide</dt><dd id="prompt-source"></dd></div>
-                <div id="additional-source-row" hidden><dt>More slides</dt><dd id="additional-source"></dd></div>
-                <div id="exam-source-row" hidden><dt>Exam page</dt><dd id="exam-source"></dd></div>
-                <div id="key-source-row" hidden><dt>Key page</dt><dd id="key-source"></dd></div>
-                <div id="context-source-row" hidden><dt>Related material</dt><dd id="context-source"></dd></div>
-              </dl>
-            </details>
+            <span id="origin" class="question-origin"></span>
             <div class="question-position">
               <span id="lecture-label"></span>
               <span id="question-status" class="question-status" hidden></span>
             </div>
+            <button type="button" class="sources-toggle" id="question-meta-toggle" aria-expanded="false" aria-controls="question-meta">Show sources</button>
           </div>
+          <dl id="question-meta" class="citations question-citations" hidden>
+            <div><dt>Lecture source</dt><dd id="lecture-source"></dd></div>
+            <div id="prompt-source-row" hidden><dt>Prompt slide</dt><dd id="prompt-source"></dd></div>
+            <div id="additional-source-row" hidden><dt>More slides</dt><dd id="additional-source"></dd></div>
+            <div id="exam-source-row" hidden><dt>Exam page</dt><dd id="exam-source"></dd></div>
+            <div id="key-source-row" hidden><dt>Key page</dt><dd id="key-source"></dd></div>
+            <div id="context-source-row" hidden><dt>Related material</dt><dd id="context-source"></dd></div>
+          </dl>
           <h2 id="question-title" class="question" tabindex="-1"></h2>
           <figure id="figure-wrap" class="question-figure" hidden>
               <img id="question-figure" alt="Question illustration" decoding="async">
@@ -1403,19 +1417,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function updateStudyProgress() {
       const graded = questions.filter(isProgressQuestion);
-      const seen = questions.filter(question => !isUnseen(question)).length;
-      const due = graded.filter(question => isDue(question) && !state.records[question.id]?.parked).length;
+      const covered = questions.filter(question => !isUnseen(question) || eligible(question, "parked")).length;
+      const due = graded.filter(question => isDue(question) && eligible(question, "practice")).length;
       const recallAttempts = graded.reduce((sum, question) => sum + (Number(state.records[question.id]?.recallAttempts) || 0), 0);
       const recallCorrect = graded.reduce((sum, question) => sum + (Number(state.records[question.id]?.recallCorrect) || 0), 0);
       const recalledOnMultipleDays = graded.filter(question => state.records[question.id]?.recallStreak >= establishedRecallDays).length;
 
       elements["daily-plan"].hidden = state.mode === "parked";
-      elements["questions-seen"].textContent = `${seen}/${questions.length}`;
+      elements["questions-seen"].textContent = `${covered}/${questions.length}`;
       elements["daily-due"].textContent = due;
       elements["daily-recalled"].textContent = recalledOnMultipleDays;
       elements["daily-plan-progress"].max = Math.max(questions.length, 1);
-      elements["daily-plan-progress"].value = seen;
-      const overall = `${seen} of ${questions.length} questions seen.`;
+      elements["daily-plan-progress"].value = covered;
+      const overall = `${covered} of ${questions.length} questions seen or parked.`;
       const accuracy = recallAttempts ? `${recallCorrect} of ${recallAttempts} recall attempts correct (${Math.round(100 * recallCorrect / recallAttempts)}%).` : "No scored recall attempts yet.";
       elements["daily-plan-detail"].textContent = `${overall} ${accuracy}`;
     }
@@ -1712,9 +1726,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
 
+    function setQuestionSourcesOpen(open) {
+      const toggle = elements["question-meta-toggle"];
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Hide sources" : "Show sources";
+      elements["question-meta"].hidden = !open;
+    }
+
     function renderQuestion(question, session, entry) {
       if (displayedQuestion !== entry) {
-        elements["question-meta"].open = false;
+        setQuestionSourcesOpen(false);
         displayedQuestion = entry;
       }
       const status = elements["question-status"];
@@ -1977,6 +1998,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       queueProgressSync();
     }
 
+    elements["question-meta-toggle"].addEventListener("click", () => {
+      setQuestionSourcesOpen(elements["question-meta"].hidden);
+    });
     elements["question-form"].addEventListener("submit", event => event.preventDefault());
     elements.choices.addEventListener("click", event => {
       const choice = event.target.closest("button[data-answer]");
