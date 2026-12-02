@@ -3,6 +3,8 @@ import { createHash, randomBytes } from "node:crypto";
 import test from "node:test";
 import { createWorker } from "../worker/index.js";
 import { createLocalD1 } from "./local-d1.mjs";
+import netlifyProgress from "../netlify/functions/progress.mjs";
+import { questionBankId, questionBankRevision } from "../netlify/functions/lib/retired-questions.mjs";
 
 const bank = "Études am Montag 📝";
 const records = { "S23-1": { signature: "question-v1", record: { recallAttempts: 1, parked: true } } };
@@ -69,6 +71,33 @@ test("accepts at most one writer from each revision and leaves stale writes unap
   }
   assert.equal((await progress({ method: "PUT", body: { revision: 0, records: {} } })).status, 409);
   assert.equal((await (await progress()).json()).revision, 2);
+});
+
+test("legacy Netlify clients save progress without dropping recall history", async t => {
+  const { env, key, worker } = setup(t);
+  t.mock.method(globalThis, "fetch", (url, init) => worker.fetch(new Request(url, init), env));
+  const url = new URL("https://study.example/api/progress");
+  url.searchParams.set("bank", questionBankId);
+  url.searchParams.set("bankRevision", questionBankRevision);
+  url.searchParams.set("generation", "2");
+  function sync(version, body) {
+    url.searchParams.set("progressVersion", version);
+    return netlifyProgress(new Request(url, {
+      method: body === undefined ? "GET" : "PUT",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body)
+    }));
+  }
+  const analytics = { everIncorrect: true, firstRecallByDay: { "2026-12-02": [1796217600000, false] } };
+  const entry = { signature: "question-v1", record: { recallAttempts: 1, ...analytics } };
+  const id = "W23-24";
+  assert.equal((await sync("3", { revision: 0, records: { [id]: entry } })).status, 200);
+  const legacy = await (await sync("2")).json();
+  assert.deepEqual(legacy.records[id].record, { recallAttempts: 1 });
+  legacy.records[id].record.recallAttempts += 1;
+  assert.equal((await sync("2", legacy)).status, 200);
+  assert.equal((await sync("2", legacy)).status, 409);
+  assert.deepEqual((await (await sync("3")).json()).records[id].record, { recallAttempts: 2, ...analytics });
 });
 
 test("validates the request and bounds a chunked body without Content-Length", async t => {

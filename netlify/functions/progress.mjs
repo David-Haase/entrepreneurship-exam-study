@@ -27,6 +27,28 @@ function relay(upstream) {
   });
 }
 
+async function withoutAnalytics(response) {
+  if (!response.ok) return response;
+  const progress = await response.json();
+  for (const { record } of Object.values(progress.records || {})) {
+    delete record.everIncorrect;
+    delete record.firstRecallByDay;
+  }
+  return Response.json(progress, { headers: responseHeaders });
+}
+
+function preserveAnalytics(progress, stored) {
+  for (const [id, entry] of Object.entries(progress.records || {})) {
+    const previous = stored.records?.[id];
+    if (!previous?.record || !entry?.record || typeof entry.record !== "object" ||
+        Array.isArray(entry.record) || entry.signature !== previous.signature) continue;
+    if (previous.record.everIncorrect || previous.record.lastResult === "incorrect") {
+      entry.record.everIncorrect = true;
+    }
+    if (previous.record.firstRecallByDay) entry.record.firstRecallByDay = previous.record.firstRecallByDay;
+  }
+}
+
 async function pruneStoredProgress(upstream, send) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     if (!upstream.ok) return relay(upstream);
@@ -62,7 +84,9 @@ export default async function progress(request) {
   }
   search.delete("generation");
   const prune = search.getAll("bank").length === 1 && search.get("bank") === questionBankId;
-  const currentClient = search.get("bankRevision") === questionBankRevision && search.get("progressVersion") === "2";
+  const version = search.get("progressVersion");
+  const legacy = version !== "3";
+  const currentClient = search.get("bankRevision") === questionBankRevision && (version === "2" || version === "3");
   if (prune && request.method === "PUT" && !currentClient) {
     return Response.json({ error: "reload_after_bank_update" }, { status: 410, headers: responseHeaders });
   }
@@ -80,14 +104,6 @@ export default async function progress(request) {
       return Response.json({ error: "progress_too_large" }, { status: 413, headers: responseHeaders });
     }
     const contentType = request.headers.get("Content-Type") || "application/json";
-    if (prune && body && contentType.split(";", 1)[0].trim().toLowerCase() === "application/json") {
-      try {
-        const progress = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
-        const retained = withoutObsoleteRecords(progress);
-        if (retained !== progress) body = JSON.stringify(retained);
-      } catch { /* Leave invalid payloads for the upstream validator. */ }
-    }
-
     const signal = AbortSignal.timeout(6000);
     const send = (method, body, type = contentType) => fetch(target, {
       method,
@@ -99,8 +115,26 @@ export default async function progress(request) {
       redirect: "error",
       signal
     });
+    if ((prune || legacy) && body && contentType.split(";", 1)[0].trim().toLowerCase() === "application/json") {
+      let progress;
+      try {
+        progress = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
+      } catch { /* Leave invalid payloads for the upstream validator. */ }
+      if (progress?.records && typeof progress.records === "object" && Number.isSafeInteger(progress.revision)) {
+        const retained = prune ? withoutObsoleteRecords(progress) : progress;
+        if (legacy) {
+          // A legacy client sends the whole profile without the fields it cannot read.
+          const previous = await send("GET");
+          if (!previous.ok) return relay(previous);
+          const stored = await previous.json();
+          if (stored.revision === retained.revision) preserveAnalytics(retained, stored);
+        }
+        if (legacy || retained !== progress) body = JSON.stringify(retained);
+      }
+    }
     const upstream = await send(request.method, body);
-    return prune && request.method === "GET" ? await pruneStoredProgress(upstream, send) : relay(upstream);
+    const response = prune && request.method === "GET" ? await pruneStoredProgress(upstream, send) : relay(upstream);
+    return legacy ? await withoutAnalytics(response) : response;
   } catch {
     return Response.json({ error: "progress_unavailable" }, { status: 503, headers: responseHeaders });
   }

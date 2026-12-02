@@ -466,10 +466,46 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .empty p { max-width: 56ch; margin-top: 0.75rem; color: var(--secondary); }
     .empty .button { margin-top: 1.25rem; }
 
-    .history-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
-    .history-heading input {
-      width: min(100%, 16rem);
-      min-height: 2.4rem;
+    .progress-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin: 0.9rem 0 0;
+      padding: 0.8rem 0;
+      border-block: 1px solid var(--line);
+    }
+    .progress-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; }
+    .progress-metrics dt { color: var(--secondary); font-size: 0.78rem; }
+    .progress-metrics dd {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.035em;
+    }
+    .recall-trend { margin-top: 0.9rem; padding: 0.85rem 0.95rem 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); }
+    .recall-trend-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.2rem 0.65rem; }
+    .recall-trend-head h3 { font-size: 0.96rem; font-weight: 690; }
+    .recall-trend-total { color: var(--secondary); font-size: 0.8rem; }
+    .recall-trend-total strong { color: var(--ink); margin-right: 0.32rem; font-size: 1.15rem; }
+    .recall-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.42rem; padding: 0; margin: 0.65rem 0 0; list-style: none; }
+    .recall-chart li { display: grid; grid-template-rows: 1.05rem 3.65rem auto auto; min-width: 0; text-align: center; color: var(--secondary); font-size: 0.7rem; font-variant-numeric: tabular-nums; }
+    .recall-chart li strong { color: var(--ink); font-size: 0.74rem; }
+    .recall-bar { position: relative; display: flex; align-items: end; justify-content: center; border-bottom: 1px solid var(--line); background: linear-gradient(transparent 49%, var(--line) 49%, var(--line) 50%, transparent 50%); }
+    .recall-bar::after { content: ""; width: min(60%, 2.8rem); height: var(--bar-height, 0); background: var(--action); border-radius: 4px 4px 0 0; }
+    .recall-chart time { margin-top: 0.2rem; white-space: nowrap; }
+    .recall-chart li:last-child time { color: var(--ink); font-weight: 680; }
+    .recall-trend-note { margin-top: 0.52rem; color: var(--secondary); font-size: 0.75rem; }
+    .history-lectures { margin-top: 0.6rem; }
+    .history-lectures summary { padding-block: 0.4rem; color: var(--action); font-size: 0.86rem; cursor: pointer; }
+    .history-lectures table { border-collapse: collapse; width: 100%; margin-top: 0.3rem; font-size: 0.8rem; }
+    .history-lectures th, .history-lectures td { padding: 0.38rem 0.42rem; border-bottom: 1px solid var(--line); text-align: right; }
+    .history-lectures th:first-child { padding-left: 0; text-align: left; }
+    .history-lectures td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .history-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin-top: 0.75rem; }
+    .history-filters input[type="search"], .history-filters select {
+      min-width: 0;
+      min-height: 2.75rem;
       padding: 0.35rem 0.6rem;
       border: 1px solid var(--line);
       border-radius: var(--control-radius);
@@ -477,6 +513,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       background: var(--paper);
       font-size: 0.87rem;
     }
+    .history-filters input[type="search"] { flex: 1 1 12rem; }
+    .history-filters select { flex: 0 1 auto; max-width: 100%; }
+    .history-wrong-filter { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-size: 0.86rem; cursor: pointer; }
+    .history-wrong-filter input { margin: 0; accent-color: var(--action); }
     .history-meta { margin-top: 0.45rem; color: var(--secondary); font-size: 0.83rem; }
     .history-list { display: grid; gap: 0.4rem; margin: 0.65rem 0 0; padding: 0; list-style: none; }
     .history-row {
@@ -491,7 +531,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       text-align: left;
       background: var(--paper);
     }
-    .history-row:hover { border-color: var(--action); background: var(--hover); }
+    button.history-row:hover { border-color: var(--action); background: var(--hover); }
     .history-stem {
       display: -webkit-box;
       -webkit-box-orient: vertical;
@@ -501,10 +541,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       color: var(--ink);
       font-weight: 630;
     }
-    .history-row .history-meta { grid-column: 1 / -1; margin: 0; }
-    .history-result { color: var(--secondary); font-size: 0.78rem; font-weight: 650; }
-    .history-result[data-result="correct"] { color: var(--correct-ink); }
-    .history-result[data-result="incorrect"] { color: var(--error-ink); }
+    .history-row .history-meta { margin: 0; }
+    .history-attempts { text-align: right; font-variant-numeric: tabular-nums; }
+    .history-status { color: var(--secondary); font-size: 0.78rem; font-weight: 650; text-align: right; }
+    .history-status[data-status="recalled"] { color: var(--correct-ink); }
+    .history-status[data-status="due"] { color: var(--action); }
     .history-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
     .history-actions button:disabled { color: var(--secondary); background: var(--canvas); }
 
@@ -641,7 +682,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .slide-preview { margin-top: 0.65rem; padding: 0.45rem; }
       .slide-preview img { max-height: 10.5rem; }
       .slide-peek-open .slide-preview img { max-height: none; }
-      .history-heading input { width: 100%; }
+      .progress-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.65rem; }
+      .recall-trend { padding-inline: 0.62rem; }
+      .recall-chart { gap: 0.2rem; }
+      .recall-chart time { font-size: clamp(0.62rem, 3vw, 0.7rem); }
+      .history-filters input[type="search"] { flex-basis: 100%; }
       .history-row { padding: 0.52rem 0.6rem; font-size: 0.9rem; }
       .question { margin: 0.35rem 0 0.7rem; font: 680 1rem/1.32 var(--sans); letter-spacing: -0.018em; }
       .choice { margin-bottom: 0.34rem; }
@@ -674,7 +719,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <nav class="modes" aria-label="Study mode">
           <button class="mode" type="button" data-mode="practice" aria-pressed="true">Study</button>
           <button class="mode" type="button" data-mode="parked" aria-pressed="false">Parked <span id="parked-count" class="mode-number" hidden></span></button>
-          <button class="mode" type="button" data-mode="history" aria-pressed="false">History</button>
+          <button class="mode" type="button" data-mode="history" aria-pressed="false">Progress</button>
         </nav>
         <section id="daily-plan" class="daily-plan" aria-label="Study progress">
           <dl class="plan-metrics">
@@ -784,7 +829,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <noscript>Enable JavaScript to use this quiz.</noscript>
         <section id="question-view" hidden>
           <div id="history-actions" class="history-actions" hidden>
-            <button id="history-back" class="sources-toggle" type="button">Back to history</button>
+            <button id="history-back" class="sources-toggle" type="button">Back to progress</button>
             <button id="queue-history-question" class="sources-toggle" type="button">Queue for review</button>
           </div>
           <div class="question-context">
@@ -870,11 +915,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </section>
 
         <section id="history-view" aria-labelledby="history-title" hidden>
-          <div class="history-heading">
-            <h2 id="history-title" class="empty-title" tabindex="-1">Answered questions</h2>
-            <input id="history-search" type="search" placeholder="Search questions" aria-label="Search answered questions">
+          <h2 id="history-title" class="empty-title" tabindex="-1">Progress</h2>
+          <dl class="progress-metrics">
+            <div><dt>Cards seen</dt><dd id="history-seen"></dd></div>
+            <div><dt>Overall accuracy</dt><dd id="history-accuracy"></dd></div>
+            <div><dt>Cards with 2+ attempts</dt><dd id="history-repeat"></dd></div>
+            <div><dt>Recalled on 2+ days</dt><dd id="history-recalled"></dd></div>
+          </dl>
+          <section class="recall-trend" aria-labelledby="recall-trend-title">
+            <div class="recall-trend-head">
+              <h3 id="recall-trend-title">Recall over the last 7 days</h3>
+              <p class="recall-trend-total" id="recall-trend-total" hidden><strong id="recall-recent-accuracy"></strong><span id="recall-recent-attempts"></span></p>
+            </div>
+            <ol id="recall-chart" class="recall-chart" aria-label="Daily recall accuracy" hidden></ol>
+            <p id="recall-trend-note" class="recall-trend-note"></p>
+          </section>
+          <details id="history-lectures" class="history-lectures">
+            <summary>By lecture</summary>
+            <table aria-label="Progress by lecture">
+              <thead><tr><th scope="col">Lecture</th><th scope="col">Seen</th><th scope="col">Due</th><th scope="col">Accuracy</th></tr></thead>
+              <tbody id="history-lecture-rows"></tbody>
+            </table>
+          </details>
+          <div class="history-filters">
+            <input id="history-search" type="search" placeholder="Search questions" aria-label="Search questions">
+            <select id="history-status" aria-label="Card status"><option value="seen">Seen</option></select>
+            <label class="history-wrong-filter">
+              <input id="history-wrong" type="checkbox" aria-describedby="history-wrong-note">
+              Wrong before
+            </label>
           </div>
           <p id="history-count" class="history-meta" role="status"></p>
+          <p id="history-wrong-note" class="history-meta" hidden>Some mistakes from older sessions may be missing.</p>
           <ul id="history-list" class="history-list"></ul>
         </section>
 
@@ -914,11 +986,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let consolidationDay = null;
     const intervals = [2, 4, 7, 14, 21];
     const establishedRecallDays = 2;
+    const recallTrendDays = 7;
     const retryDelay = 15;
     const minimumRetryDelay = 10;
     const narrowScreen = window.matchMedia("(max-width: 47rem)");
     const desktopSlideScreen = window.matchMedia("(min-width: 64rem)");
     const dayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const shortDayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
     const paperNames = {
       W22: "Winter 2022/23", S23: "Summer 2023", W23: "Winter 2023/24",
       S24: "Summer 2024", W24: "Winter 2024/25", S25: "Summer 2025"
@@ -1311,6 +1385,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
 
+    function hadIncorrectAnswer(record) {
+      return record?.everIncorrect === true || record?.lastResult === "incorrect";
+    }
+
+    function mergeFirstRecalls(...sources) {
+      const byDay = {};
+      for (const source of sources) {
+        for (const [day, attempt] of Object.entries(source || {})) {
+          if (!isCalendarDate(day) || !Array.isArray(attempt) || attempt.length !== 2 ||
+              !Number.isSafeInteger(attempt[0]) || attempt[0] <= 0 || typeof attempt[1] !== "boolean") continue;
+          const previous = byDay[day];
+          if (!previous || attempt[0] < previous[0] || (attempt[0] === previous[0] && !attempt[1])) byDay[day] = attempt;
+        }
+      }
+      const days = Object.keys(byDay).sort().slice(-recallTrendDays);
+      return Object.fromEntries(days.map(day => [day, byDay[day]]));
+    }
+
     function normalizeProgressRecord(source) {
       const record = {};
       for (const name of ["firstSeen", "firstSeenDay", "lastReviewed", "due"]) {
@@ -1321,6 +1413,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       if (["correct", "incorrect", "needs-review", "self-assessed", "assisted"].includes(source.lastResult)) record.lastResult = source.lastResult;
       if (typeof source.parked === "boolean") record.parked = source.parked;
+      if (hadIncorrectAnswer(source)) record.everIncorrect = true;
+      if (source.firstRecallByDay) {
+        const byDay = mergeFirstRecalls(source.firstRecallByDay);
+        if (Object.keys(byDay).length) record.firstRecallByDay = byDay;
+      }
       return record;
     }
 
@@ -1359,6 +1456,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       const requestTime = Math.max(local.reviewRequestedAt || 0, incoming.reviewRequestedAt || 0);
       if (requestTime) merged.reviewRequestedAt = requestTime;
+      if (hadIncorrectAnswer(local) || hadIncorrectAnswer(incoming)) merged.everIncorrect = true;
+      if (local.firstRecallByDay || incoming.firstRecallByDay) {
+        merged.firstRecallByDay = mergeFirstRecalls(local.firstRecallByDay, incoming.firstRecallByDay);
+      }
       return merged;
     }
 
@@ -1405,7 +1506,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       endpoint.searchParams.set("bank", bank);
       endpoint.searchParams.set("generation", "2");
       endpoint.searchParams.set("bankRevision", embeddedBank.revision || "");
-      endpoint.searchParams.set("progressVersion", "2");
+      endpoint.searchParams.set("progressVersion", "3");
       const request = async (method, body) => {
         const payload = body ? JSON.stringify(body) : undefined;
         return fetch(endpoint, {
@@ -2130,6 +2231,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         record.firstSeen = state.day;
         record.firstSeenDay = state.day;
       }
+      if (record.lastResult === "incorrect") record.everIncorrect = true;
       record.syncReviewedAt = Math.max(Date.now(), record.reviewRequestedAt || 0);
       return record;
     }
@@ -2139,6 +2241,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const record = markSeen(question);
       record.recallAttempts = (Number(record.recallAttempts) || 0) + 1;
       if (result === "correct" || result === "self-assessed") record.recallCorrect = (Number(record.recallCorrect) || 0) + 1;
+      if (result === "incorrect") record.everIncorrect = true;
+      if (!isFreeResponse(question) && !record.firstRecallByDay?.[state.day]) {
+        record.firstRecallByDay = mergeFirstRecalls(record.firstRecallByDay, {
+          [state.day]: [record.syncReviewedAt, result === "correct"]
+        });
+      }
       scheduleReview(record, hard);
       record.lastResult = result;
     }
@@ -2327,44 +2435,175 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }[record.lastResult] || "Seen";
     }
 
-    function renderHistoryList() {
-      const query = elements["history-search"].value.trim().toLowerCase();
-      const answered = scopedQuestions().filter(question => !isUnseen(question));
-      const matching = answered.filter(question =>
-        !query || `${question.stem} ${question.concept || ""} ${originText(question)}`.toLowerCase().includes(query)
-      );
-      const reviewTime = question => {
+    const progressStatusLabels = {
+      new: "New", learning: "Learning", due: "Due now", recalled: "Recalled", parked: "Parked", ungraded: "Ungraded"
+    };
+
+    function progressStatus(question) {
+      const record = state.records[question.id];
+      if (record?.parked) return "parked";
+      if (isUnseen(question)) return "new";
+      if (isDue(question)) return "due";
+      if (isUnscored(question)) return "ungraded";
+      return record.recallStreak >= establishedRecallDays ? "recalled" : "learning";
+    }
+
+    function progressStats(cards) {
+      const stats = { seen: 0, due: 0, attempts: 0, correct: 0, repeated: 0, recalled: 0 };
+      for (const question of cards) {
         const record = state.records[question.id];
-        return record.syncReviewedAt || Date.parse(record.lastReviewed || record.firstSeen) || 0;
-      };
-      matching.sort((left, right) => reviewTime(right) - reviewTime(left));
-      const rows = matching.map(question => {
+        if (!record) continue;
+        if (record.firstSeen) stats.seen += 1;
+        if (!record.parked && isDue(question)) stats.due += 1;
+        const attempts = Number(record.recallAttempts) || 0;
+        stats.attempts += attempts;
+        stats.correct += Number(record.recallCorrect) || 0;
+        if (attempts >= 2) stats.repeated += 1;
+        if (record.recallStreak >= establishedRecallDays) stats.recalled += 1;
+      }
+      return stats;
+    }
+
+    function recallAccuracy(stats) {
+      return stats.attempts ? `${Math.round(100 * stats.correct / stats.attempts)}%` : "—";
+    }
+
+    function renderRecallTrend(cards) {
+      const byDay = new Map();
+      for (let offset = 1 - recallTrendDays; offset <= 0; offset += 1) {
+        byDay.set(localDay(calendarDate(state.day, offset)), { attempts: 0, correct: 0 });
+      }
+      const recent = { attempts: 0, correct: 0 };
+      for (const question of cards) {
+        for (const [day, attempt] of Object.entries(state.records[question.id]?.firstRecallByDay || {})) {
+          const stats = byDay.get(day);
+          if (!stats) continue;
+          stats.attempts += 1;
+          recent.attempts += 1;
+          if (attempt[1]) {
+            stats.correct += 1;
+            recent.correct += 1;
+          }
+        }
+      }
+
+      const chart = elements["recall-chart"];
+      chart.hidden = !recent.attempts;
+      elements["recall-trend-total"].hidden = !recent.attempts;
+      elements["recall-recent-accuracy"].textContent = recallAccuracy(recent);
+      elements["recall-recent-attempts"].textContent = `${recent.correct}/${recent.attempts} correct`;
+      elements["recall-trend-note"].textContent = recent.attempts
+        ? "First multiple-choice attempt per card each day. Slide practice is excluded."
+        : "Your first multiple-choice answer without slides will appear here.";
+      chart.replaceChildren(...[...byDay].map(([day, stats]) => {
         const item = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "history-row";
-        button.dataset.historyQuestion = question.id;
+        const accuracy = document.createElement("strong");
+        accuracy.textContent = recallAccuracy(stats);
+        const bar = document.createElement("span");
+        bar.className = "recall-bar";
+        bar.setAttribute("aria-hidden", "true");
+        if (stats.attempts) bar.style.setProperty("--bar-height", accuracy.textContent);
+        const date = document.createElement("time");
+        date.dateTime = day;
+        date.textContent = shortDayFormatter.format(calendarDate(day));
+        const sample = document.createElement("span");
+        sample.textContent = stats.attempts ? `n=${stats.attempts}` : "";
+        sample.setAttribute("aria-label", `${stats.attempts} attempts`);
+        item.append(accuracy, bar, date, sample);
+        return item;
+      }));
+    }
+
+    function renderProgressStats(cards) {
+      const stats = progressStats(cards);
+      elements["history-seen"].textContent = `${stats.seen} / ${cards.length}`;
+      elements["history-accuracy"].textContent = recallAccuracy(stats);
+      elements["history-accuracy"].title = stats.attempts
+        ? `${stats.correct} of ${stats.attempts} scored attempts correct`
+        : "No scored attempts yet";
+      elements["history-repeat"].textContent = stats.repeated;
+      elements["history-recalled"].textContent = stats.recalled;
+      renderRecallTrend(cards);
+
+      const lectures = new Map();
+      for (const question of cards) {
+        if (!lectures.has(question.lecture)) lectures.set(question.lecture, []);
+        lectures.get(question.lecture).push(question);
+      }
+      elements["history-lectures"].hidden = lectures.size < 2;
+      const orderedLectures = [...lectures].sort(([left], [right]) => (left || Infinity) - (right || Infinity));
+      elements["history-lecture-rows"].replaceChildren(...orderedLectures.map(([lecture, group]) => {
+        const stats = progressStats(group);
+        const row = document.createElement("tr");
+        const title = document.createElement("th");
+        title.scope = "row";
+        title.textContent = lectureDisplayName(lecture);
+        row.append(title);
+        for (const value of [`${stats.seen}/${group.length}`, stats.due, recallAccuracy(stats)]) {
+          row.insertCell().textContent = value;
+        }
+        return row;
+      }));
+    }
+
+    function renderHistoryList() {
+      const cards = scopedQuestions();
+      const select = elements["history-status"];
+      const selected = select.value;
+      const query = elements["history-search"].value.trim().toLowerCase();
+      const wrongOnly = elements["history-wrong"].checked;
+      const counts = { seen: 0, all: cards.length };
+      const matching = [];
+      for (const question of cards) {
         const record = state.records[question.id];
+        const seen = Boolean(record?.firstSeen);
+        const status = progressStatus(question);
+        counts[status] = (counts[status] || 0) + 1;
+        if (seen) counts.seen += 1;
+        if (selected === "seen" ? !seen : selected !== "all" && selected !== status) continue;
+        if (wrongOnly && !hadIncorrectAnswer(record)) continue;
+        if (query && !`${question.stem} ${question.concept || ""} ${originText(question)}`.toLowerCase().includes(query)) continue;
+        const reviewedAt = record?.syncReviewedAt || Date.parse(record?.lastReviewed || record?.firstSeen) || 0;
+        matching.push({ question, record, seen, status, reviewedAt });
+      }
+      select.replaceChildren(...Object.entries({ seen: "Seen", all: "All cards", ...progressStatusLabels })
+        .map(([value, name]) => new Option(`${name} (${counts[value] || 0})`, value, false, value === selected)));
+      elements["history-wrong-note"].hidden = !wrongOnly;
+      matching.sort((left, right) => right.reviewedAt - left.reviewedAt);
+      const rows = matching.map(({ question, record, seen, status }) => {
+        const item = document.createElement("li");
+        const row = document.createElement(seen ? "button" : "div");
+        row.className = "history-row";
+        if (seen) {
+          row.type = "button";
+          row.dataset.historyQuestion = question.id;
+        }
         const stem = document.createElement("span");
         stem.className = "history-stem";
         stem.textContent = question.stem;
-        const result = document.createElement("span");
-        result.className = "history-result";
-        result.dataset.result = record.lastResult || "";
-        result.textContent = historyResultLabel(record);
+        const badge = document.createElement("span");
+        badge.className = "history-status";
+        badge.dataset.status = status;
+        badge.textContent = progressStatusLabels[status];
         const origin = document.createElement("span");
         origin.className = "history-meta";
-        origin.textContent = originText(question);
-        button.append(stem, result, origin);
-        item.append(button);
+        origin.textContent = record?.lastResult
+          ? `${originText(question)} · ${historyResultLabel(record)}`
+          : originText(question);
+        const attempts = document.createElement("span");
+        attempts.className = "history-meta history-attempts";
+        const count = record?.recallAttempts || 0;
+        attempts.textContent = `${count} ${count === 1 ? "attempt" : "attempts"}`;
+        row.append(stem, badge, origin, attempts);
+        item.append(row);
         return item;
       });
       elements["history-list"].replaceChildren(...rows);
       elements["history-count"].textContent = rows.length
         ? `${rows.length} ${rows.length === 1 ? "question" : "questions"}`
-        : query || questions.some(question => !isUnseen(question))
-          ? "No answered questions match."
-          : "Questions you work through will appear here.";
+        : selected === "seen" && !query && !wrongOnly && !counts.seen
+          ? "Questions you work through will appear here."
+          : "No questions match these filters.";
     }
 
     function renderHistory(focus) {
@@ -2382,10 +2621,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         button.disabled = queued;
         button.textContent = queued ? "Queued for review" : "Queue for review";
         const title = historyResultLabel(record);
-        renderQuestion(question, { history: true, selected: null, feedback: { title } }, { retry: false });
+        const schedule = !record.parked && record.due
+          ? isDue(question) ? "Due now." : `Next review on ${dayFormatter.format(calendarDate(record.due))}.`
+          : "";
+        renderQuestion(question, { history: true, selected: null, feedback: { title, schedule } }, { retry: false });
       } else {
         historyQuestionId = null;
         renderSlidePreview(false);
+        renderProgressStats(scopedQuestions());
         renderHistoryList();
       }
       if (focus) elements[question ? "question-title" : "history-title"].focus();
@@ -2550,6 +2793,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
     elements["park-question"].addEventListener("click", parkCurrentQuestion);
     elements["history-search"].addEventListener("input", renderHistoryList);
+    elements["history-status"].addEventListener("change", renderHistoryList);
+    elements["history-wrong"].addEventListener("change", renderHistoryList);
     elements["history-list"].addEventListener("click", event => {
       const question = event.target.closest("button[data-history-question]");
       if (!question) return;
