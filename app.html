@@ -421,7 +421,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .answer-help { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.7rem; }
     .answer-help .unknown-choice { flex: 1 1 11rem; }
     .answer-help .text-button { flex: 0 0 auto; margin-top: 0.35rem; color: var(--action); }
-    .peek-action-label { margin-left: auto; font-size: 0.77rem; text-decoration: underline; text-underline-offset: 0.14em; }
     @media (min-width: 70rem) {
       .slide-preview-enabled .site { width: min(100% - 3rem, 86rem); }
       .slide-preview-enabled .layout { gap: clamp(2rem, 3.2vw, 3rem); }
@@ -825,7 +824,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <button id="unknown-choice" class="choice-row unknown-choice" type="button" hidden>
                   <span class="choice-letter" aria-hidden="true">?</span>
                   <span id="unknown-label">I don’t know</span>
-                  <span id="peek-action-label" class="peek-action-label" hidden>Peek at slide</span>
                 </button>
                 <button id="assisted-reveal" class="text-button" type="button" hidden>Reveal answer</button>
               </div>
@@ -2050,9 +2048,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         unknownChoice.removeAttribute("aria-expanded");
       }
       elements["unknown-label"].textContent = canPeek && assisted ? "Show slide again"
-        : canPeek && (freeResponse || unscored) ? "Peek at slide"
+        : canPeek ? "Practice with slide"
         : unscored ? "Reveal answer" : "I don’t know";
-      elements["peek-action-label"].hidden = !canPeek || assisted || freeResponse || unscored;
       elements["assisted-reveal"].hidden = answered || freeResponse || !assisted;
       elements["slide-peek-note"].textContent = unscored || state.mode === "parked"
         ? "Read the slide, then try the question."
