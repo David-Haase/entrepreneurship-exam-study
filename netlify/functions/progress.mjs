@@ -27,25 +27,31 @@ function relay(upstream) {
   });
 }
 
-async function withoutAnalytics(response) {
+async function withoutUnsupportedAnalytics(response, version) {
   if (!response.ok) return response;
   const progress = await response.json();
   for (const { record } of Object.values(progress.records || {})) {
-    delete record.everIncorrect;
-    delete record.firstRecallByDay;
+    delete record.activityByDay;
+    if (version !== "3") {
+      delete record.everIncorrect;
+      delete record.firstRecallByDay;
+    }
   }
   return Response.json(progress, { headers: responseHeaders });
 }
 
-function preserveAnalytics(progress, stored) {
+function preserveAnalytics(progress, stored, version) {
   for (const [id, entry] of Object.entries(progress.records || {})) {
     const previous = stored.records?.[id];
     if (!previous?.record || !entry?.record || typeof entry.record !== "object" ||
         Array.isArray(entry.record) || entry.signature !== previous.signature) continue;
-    if (previous.record.everIncorrect || previous.record.lastResult === "incorrect") {
-      entry.record.everIncorrect = true;
+    if (previous.record.activityByDay) entry.record.activityByDay = previous.record.activityByDay;
+    if (version !== "3") {
+      if (previous.record.everIncorrect || previous.record.lastResult === "incorrect") {
+        entry.record.everIncorrect = true;
+      }
+      if (previous.record.firstRecallByDay) entry.record.firstRecallByDay = previous.record.firstRecallByDay;
     }
-    if (previous.record.firstRecallByDay) entry.record.firstRecallByDay = previous.record.firstRecallByDay;
   }
 }
 
@@ -85,8 +91,8 @@ export default async function progress(request) {
   search.delete("generation");
   const prune = search.getAll("bank").length === 1 && search.get("bank") === questionBankId;
   const version = search.get("progressVersion");
-  const legacy = version !== "3";
-  const currentClient = search.get("bankRevision") === questionBankRevision && (version === "2" || version === "3");
+  const legacy = version !== "4";
+  const currentClient = search.get("bankRevision") === questionBankRevision && ["2", "3", "4"].includes(version);
   if (prune && request.method === "PUT" && !currentClient) {
     return Response.json({ error: "reload_after_bank_update" }, { status: 410, headers: responseHeaders });
   }
@@ -127,14 +133,14 @@ export default async function progress(request) {
           const previous = await send("GET");
           if (!previous.ok) return relay(previous);
           const stored = await previous.json();
-          if (stored.revision === retained.revision) preserveAnalytics(retained, stored);
+          if (stored.revision === retained.revision) preserveAnalytics(retained, stored, version);
         }
         if (legacy || retained !== progress) body = JSON.stringify(retained);
       }
     }
     const upstream = await send(request.method, body);
     const response = prune && request.method === "GET" ? await pruneStoredProgress(upstream, send) : relay(upstream);
-    return legacy ? await withoutAnalytics(response) : response;
+    return legacy ? await withoutUnsupportedAnalytics(response, version) : response;
   } catch {
     return Response.json({ error: "progress_unavailable" }, { status: 503, headers: responseHeaders });
   }

@@ -490,6 +490,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .recall-trend-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.12rem 0.65rem; }
     .recall-trend-total { color: #b6c8e8; font-size: 0.78rem; }
     .recall-trend-total strong { margin-right: 0.35rem; color: #9cdaff; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .recall-view-controls { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.6rem; }
+    .recall-view-controls button { min-height: 1.9rem; padding: 0.17rem 0.48rem; border: 1px solid #ffffff27; border-radius: 6px; background: transparent; color: #c4d5ef; font-size: 0.72rem; }
+    .recall-view-controls button[aria-pressed="true"], .recall-view-controls button:hover { border-color: #9cdaff80; background: #d3e6ff18; color: #fff; }
+    .recall-view-controls button:focus-visible { outline-color: #9cdaff; }
     .recall-plot { --plot-height: 7rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem; margin-top: 0.65rem; }
     .recall-scale { display: flex; flex-direction: column; justify-content: space-between; height: var(--plot-height); color: #b6c8e8; text-align: right; font-size: 0.66rem; font-variant-numeric: tabular-nums; }
     .recall-plot-body { position: relative; min-width: 0; }
@@ -498,7 +502,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .recall-guide::after { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px dashed #ffffff29; }
     .recall-chart-grid canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; animation: recall-draw 720ms cubic-bezier(0.25, 0.6, 0.3, 1) both; }
     @keyframes recall-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-    .recall-chart { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .recall-chart { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--chart-points, 7), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .recall-chart li { min-width: 0; }
     .recall-day { display: grid; align-content: end; justify-content: center; width: 100%; height: 100%; padding: 0 0 0.2rem; border: 0; border-radius: 5px; background: transparent; color: #b6c8e8; font-size: 0.68rem; white-space: nowrap; }
     .recall-day:hover, .recall-day[aria-pressed="true"] { color: #fff; background: #d3e6ff10; }
@@ -508,6 +512,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .recall-day-detail { min-height: 1.2em; margin: 0.25rem 0 0; color: #e0edff; font-size: 0.78rem; }
     .recall-trend-note { margin-top: 0.37rem; color: #b6c8e8; font-size: 0.72rem; }
     .recall-trend[data-empty] .recall-trend-note { display: none; }
+    .activity-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; margin-top: 0.4rem; color: #d8e7ff; font-size: 0.72rem; }
+    .activity-legend span { display: flex; align-items: center; gap: 0.28rem; }
+    .activity-legend span::before { content: ""; width: 0.53rem; height: 0.53rem; border-radius: 2px; background: var(--activity-color); }
     .status-chart { border: 1px solid var(--line); background: #f7f9fd; }
     .status-chart-body { display: grid; grid-template-columns: minmax(5.2rem, 0.85fr) minmax(0, 1fr); align-items: center; gap: 0.65rem; margin-top: 0.35rem; }
     .status-viz { display: grid; place-items: center; aspect-ratio: 1; width: min(100%, 8.5rem); margin-inline: auto; }
@@ -963,12 +970,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </dl>
           <div class="dashboard-charts">
             <section id="recall-trend" class="recall-trend" aria-labelledby="recall-trend-title">
+              <div id="recall-view-controls" class="recall-view-controls" role="group" aria-label="Progress chart">
+                <button type="button" data-chart-view="today" aria-pressed="false">Today</button>
+                <button type="button" data-chart-view="week" aria-pressed="true">7-day accuracy</button>
+                <button type="button" data-chart-view="activity" aria-pressed="false">Activity</button>
+              </div>
               <div class="recall-trend-head">
                 <h3 id="recall-trend-title">Recall over the last 7 days</h3>
                 <p class="recall-trend-total" id="recall-trend-total" hidden><strong id="recall-recent-accuracy"></strong><span id="recall-recent-attempts"></span></p>
               </div>
               <div class="recall-plot">
-                <div class="recall-scale" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+                <div class="recall-scale" aria-hidden="true"><span id="recall-scale-top">100%</span><span id="recall-scale-middle">50%</span><span id="recall-scale-zero">0%</span></div>
                 <div class="recall-plot-body">
                   <div class="recall-chart-grid" aria-hidden="true">
                     <div class="recall-guide"></div>
@@ -979,7 +991,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 </div>
               </div>
               <p id="recall-day-detail" class="recall-day-detail" aria-live="polite"></p>
-              <p class="recall-trend-note">First multiple-choice try per card each day, without slides.</p>
+              <p id="recall-trend-note" class="recall-trend-note">First multiple-choice try per card each day, without slides.</p>
+              <div id="activity-legend" class="activity-legend" hidden></div>
             </section>
             <section class="status-chart" aria-labelledby="status-chart-title">
               <h3 id="status-chart-title">Card status</h3>
@@ -1057,6 +1070,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const intervals = [2, 4, 7, 14, 21];
     const establishedRecallDays = 2;
     const recallTrendDays = 7;
+    const activityTypes = {
+      new: { label: "New", color: "#90d5ff" },
+      recall: { label: "Recall", color: "#c5afff" },
+      retry: { label: "Retry", color: "#f7bd83" }
+    };
+    const chartViewTitles = {
+      today: "Accuracy today", week: "Recall over the last 7 days", activity: "Study activity over the last 7 days"
+    };
     const retryDelay = 15;
     const minimumRetryDelay = 10;
     const narrowScreen = window.matchMedia("(max-width: 47rem)");
@@ -1064,6 +1085,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const dayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
     const shortDayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
     const weekdayFormatter = new Intl.DateTimeFormat("en-GB", { weekday: "short" });
+    const timeFormatter = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" });
     const paperNames = {
       W22: "Winter 2022/23", S23: "Summer 2023", W23: "Winter 2023/24",
       S24: "Summer 2024", W24: "Winter 2024/25", S25: "Summer 2025"
@@ -1109,6 +1131,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let lastStoredStateText;
     let blockedByExternalRevision = false;
     const draftWriterId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    let studyAttemptSequence = 0;
 
     function stableStringify(value) {
       if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
@@ -1317,7 +1340,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const signatures = questionSignatures();
       const initial = {
         records: Object.create(null), sessions: {}, drafts: {}, pendingPeeks: Object.create(null), day: "",
-        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent"
+        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent", historyChart: ""
       };
       try {
         revisionNotice = "";
@@ -1364,6 +1387,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           paper: keepFilters && ["all", ...paperValues].includes(saved.paper) ? saved.paper : "all",
           questionOrder: saved.questionOrder === "shuffle" ? "shuffle" : initial.questionOrder,
           historySort: Object.hasOwn(historyComparators, saved.historySort) ? saved.historySort : initial.historySort,
+          historyChart: Object.hasOwn(chartViewTitles, saved.historyChart) ? saved.historyChart : initial.historyChart,
           questionSignatures: signatures,
           bankRevision: activeBankRevision
         };
@@ -1475,6 +1499,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return Object.fromEntries(days.map(day => [day, byDay[day]]));
     }
 
+    function mergeStudyActivity(...sources) {
+      const byDay = {};
+      for (const source of sources) {
+        for (const [day, events] of Object.entries(source || {})) {
+          if (!isCalendarDate(day) || !events || typeof events !== "object" || Array.isArray(events)) continue;
+          for (const [id, type] of Object.entries(events)) {
+            if (!/^[a-z0-9-]{1,48}$/.test(id) || typeof type !== "string" || !Object.hasOwn(activityTypes, type)) continue;
+            (byDay[day] ||= {})[id] = type;
+          }
+        }
+      }
+      return Object.fromEntries(Object.keys(byDay).sort().slice(-recallTrendDays).map(day => [day, byDay[day]]));
+    }
+
     function normalizeProgressRecord(source) {
       const record = {};
       for (const name of ["firstSeen", "firstSeenDay", "lastReviewed", "due"]) {
@@ -1489,6 +1527,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (source.firstRecallByDay) {
         const byDay = mergeFirstRecalls(source.firstRecallByDay);
         if (Object.keys(byDay).length) record.firstRecallByDay = byDay;
+      }
+      if (source.activityByDay) {
+        const byDay = mergeStudyActivity(source.activityByDay);
+        if (Object.keys(byDay).length) record.activityByDay = byDay;
       }
       return record;
     }
@@ -1531,6 +1573,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (hadIncorrectAnswer(local) || hadIncorrectAnswer(incoming)) merged.everIncorrect = true;
       if (local.firstRecallByDay || incoming.firstRecallByDay) {
         merged.firstRecallByDay = mergeFirstRecalls(local.firstRecallByDay, incoming.firstRecallByDay);
+      }
+      if (local.activityByDay || incoming.activityByDay) {
+        merged.activityByDay = mergeStudyActivity(local.activityByDay, incoming.activityByDay);
       }
       return merged;
     }
@@ -1578,7 +1623,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       endpoint.searchParams.set("bank", bank);
       endpoint.searchParams.set("generation", "2");
       endpoint.searchParams.set("bankRevision", embeddedBank.revision || "");
-      endpoint.searchParams.set("progressVersion", "3");
+      endpoint.searchParams.set("progressVersion", "4");
       const request = async (method, body) => {
         const payload = body ? JSON.stringify(body) : undefined;
         return fetch(endpoint, {
@@ -2297,8 +2342,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
 
-    function markSeen(question) {
+    function markSeen(question, entry) {
       const record = state.records[question.id] ||= {};
+      if (state.mode === "practice") {
+        const type = entry.retry ? "retry" : record.firstSeen ? "recall" : "new";
+        const id = `${draftWriterId}-${(++studyAttemptSequence).toString(36)}`;
+        record.activityByDay = mergeStudyActivity(record.activityByDay, { [state.day]: { [id]: type } });
+      }
       if (!record.firstSeen) {
         record.firstSeen = state.day;
         record.firstSeenDay = state.day;
@@ -2308,9 +2358,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return record;
     }
 
-    function saveProgress(question, hard, result) {
+    function saveProgress(question, entry, hard, result) {
       if (!isProgressQuestion(question)) return;
-      const record = markSeen(question);
+      const record = markSeen(question, entry);
       record.recallAttempts = (Number(record.recallAttempts) || 0) + 1;
       if (result === "correct" || result === "self-assessed") record.recallCorrect = (Number(record.recallCorrect) || 0) + 1;
       if (result === "incorrect") record.everIncorrect = true;
@@ -2367,7 +2417,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       delete state.pendingPeeks[question.id];
       session.openPeekId = null;
       session.viewed += 1;
-      const record = markSeen(question);
+      const record = markSeen(question, entry);
       record.lastResult = "assisted";
       let schedule = "";
       if (isProgressQuestion(question)) {
@@ -2395,7 +2445,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (finishAssistedAttempt(question, session, entry)) return;
       if (isUnscored(question)) {
         session.viewed += 1;
-        markSeen(question);
+        markSeen(question, entry);
         session.feedback = {
           title: question.disputed ? "Official key · disputed question" : "Self-study question",
           schedule: "This question is ungraded."
@@ -2407,7 +2457,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const unknown = selected === null;
       const correct = !unknown && selected === question.answer;
       const hard = !correct;
-      saveProgress(question, hard, correct ? "correct" : unknown ? "needs-review" : "incorrect");
+      saveProgress(question, entry, hard, correct ? "correct" : unknown ? "needs-review" : "incorrect");
       if (hard && (session.continuous || !unknown)) addRetry(session, entry);
       session.results.push({ correct, hard, retry: entry.retry });
       session.feedback = { title: unknown ? "Answer revealed" : correct ? "Correct" : "Incorrect", hard };
@@ -2431,7 +2481,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         hard: false,
         schedule: awaitingSelfRating ? "" : "No score or spaced-review progress is recorded for this self-study item."
       };
-      if (!awaitingSelfRating) markSeen(question);
+      if (!awaitingSelfRating) markSeen(question, entry);
       render("feedback-title");
       if (!awaitingSelfRating) queueProgressSync();
     }
@@ -2443,7 +2493,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const question = entry && questionById.get(entry.id);
       if (!question || !session.feedback?.awaitingSelfRating) return;
       const hard = rating === "hard";
-      saveProgress(question, hard, hard ? "needs-review" : "self-assessed");
+      saveProgress(question, entry, hard, hard ? "needs-review" : "self-assessed");
       if (hard) addRetry(session, entry);
       session.results.push({ correct: !hard, hard, selfAssessed: true, retry: entry.retry });
       nextQuestion(session);
@@ -2526,6 +2576,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     };
     let recallSeries = [];
     let selectedRecallDay = "";
+    let activeChartView = "week";
+    let activityScale = 4;
+    let chartTransition;
 
     function progressStatus(question) {
       const record = state.records[question.id];
@@ -2556,6 +2609,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return stats.attempts ? `${Math.round(100 * stats.correct / stats.attempts)}%` : "—";
     }
 
+    function drawActivityBars(context, columnWidth, inset, baseline) {
+      const barWidth = Math.min(columnWidth * 0.62, 33);
+      recallSeries.forEach(([, stats], index) => {
+        const x = (index + 0.5) * columnWidth - barWidth / 2;
+        let y = baseline;
+        for (const [type, { color }] of Object.entries(activityTypes)) {
+          const height = (baseline - inset) * (stats[type] / activityScale);
+          context.fillStyle = color;
+          context.fillRect(x, y - height, barWidth, height);
+          y -= height;
+        }
+      });
+    }
+
     function drawRecallChart() {
       const canvas = elements["recall-canvas"];
       const { width, height } = canvas.getBoundingClientRect();
@@ -2568,7 +2635,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       context.scale(density, density);
       const inset = 7;
       const baseline = height - inset;
-      const dayWidth = width / recallTrendDays;
+      const dayWidth = width / Math.max(1, recallSeries.length);
       const selectedIndex = recallSeries.findIndex(([day]) => day === selectedRecallDay);
       if (selectedIndex >= 0) {
         const x = (selectedIndex + 0.5) * dayWidth;
@@ -2579,6 +2646,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         context.lineTo(x, baseline);
         context.stroke();
         context.setLineDash([]);
+      }
+      if (activeChartView === "activity") {
+        drawActivityBars(context, dayWidth, inset, baseline);
+        return;
       }
 
       const points = recallSeries.map(([day, stats], index) => {
@@ -2627,18 +2698,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
 
+    function chartPointLabel(stats) {
+      const date = shortDayFormatter.format(calendarDate(stats.day));
+      if (activeChartView === "activity" && stats.attempts) {
+        return `${date} · ${stats.attempts} ${stats.attempts === 1 ? "attempt" : "attempts"} across ${stats.cards} ${stats.cards === 1 ? "card" : "cards"} · ${stats.new} new, ${stats.recall} recall, ${stats.retry} retry`;
+      }
+      const label = stats.time ? `Attempt ${stats.attempts} at ${timeFormatter.format(stats.time)}` : date;
+      return stats.attempts
+        ? `${label} · ${recallAccuracy(stats)} · ${stats.correct}/${stats.attempts} correct`
+        : `${label} · No recorded attempts`;
+    }
+
     function selectRecallDay(day) {
       selectedRecallDay = day;
       const stats = recallSeries.find(([date]) => date === day)?.[1];
       const detail = elements["recall-day-detail"];
-      if (!stats) {
-        detail.textContent = "The timeline starts with your first multiple-choice answer without slides.";
-      } else {
-        const label = shortDayFormatter.format(calendarDate(day));
-        detail.textContent = stats.attempts
-          ? `${label} · ${recallAccuracy(stats)} · ${stats.correct}/${stats.attempts} correct`
-          : `${label} · No recorded attempts`;
-      }
+      detail.textContent = stats ? chartPointLabel(stats) : activeChartView === "activity"
+        ? "Activity starts with attempts recorded after this update."
+        : "The timeline starts with your first multiple-choice answer without slides.";
       for (const button of elements["recall-chart"].querySelectorAll("button")) {
         button.setAttribute("aria-pressed", String(button.dataset.recallDay === day));
       }
@@ -2648,51 +2725,116 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function renderRecallTrend(cards) {
       const byDay = new Map();
       for (let offset = 1 - recallTrendDays; offset <= 0; offset += 1) {
-        byDay.set(localDay(calendarDate(state.day, offset)), { attempts: 0, correct: 0 });
+        const day = localDay(calendarDate(state.day, offset));
+        byDay.set(day, { day, attempts: 0, correct: 0, cards: 0, new: 0, recall: 0, retry: 0 });
       }
       const recent = { attempts: 0, correct: 0 };
+      const today = [];
+      const activity = state.historyChart === "activity";
       for (const question of cards) {
-        for (const [day, attempt] of Object.entries(state.records[question.id]?.firstRecallByDay || {})) {
+        const record = state.records[question.id];
+        const stored = activity ? record?.activityByDay : record?.firstRecallByDay;
+        for (const [day, value] of Object.entries(stored || {})) {
           const stats = byDay.get(day);
           if (!stats) continue;
+          if (activity) {
+            const attempts = Object.values(value);
+            if (attempts.length) stats.cards += 1;
+            stats.attempts += attempts.length;
+            recent.attempts += attempts.length;
+            for (const type of attempts) stats[type] += 1;
+            continue;
+          }
           stats.attempts += 1;
           recent.attempts += 1;
-          if (attempt[1]) {
+          if (value[1]) {
             stats.correct += 1;
             recent.correct += 1;
           }
+          if (day === state.day) today.push(value);
         }
       }
 
       recallSeries = [...byDay];
+      const measuredDays = recallSeries.filter(([, stats]) => stats.attempts).length;
+      const view = state.historyChart || (measuredDays === 1 && today.length ? "today" : "week");
+      if (view !== activeChartView) selectedRecallDay = "";
+      activeChartView = view;
+      if (view === "today") {
+        const sampleCount = Math.min(today.length, recallTrendDays);
+        const sampleIndices = new Set(Array.from({ length: sampleCount }, (_, index) =>
+          sampleCount === 1 ? 0 : Math.round(index * (today.length - 1) / (sampleCount - 1))
+        ));
+        today.sort(([left], [right]) => left - right);
+        recent.correct = 0;
+        recent.attempts = today.length;
+        recallSeries = [];
+        today.forEach(([time, correct], index) => {
+          if (correct) recent.correct += 1;
+          if (sampleIndices.has(index)) {
+            const attempts = index + 1;
+            recallSeries.push([String(attempts), { day: state.day, time, attempts, correct: recent.correct }]);
+          }
+        });
+      }
+      activityScale = Math.max(4, Math.ceil(Math.max(...recallSeries.map(([, stats]) => stats.attempts), 0) / 4) * 4);
+      elements["recall-scale-top"].textContent = activity ? activityScale : "100%";
+      elements["recall-scale-middle"].textContent = activity ? activityScale / 2 : "50%";
+      elements["recall-scale-zero"].textContent = activity ? "0" : "0%";
+      elements["recall-trend-title"].textContent = chartViewTitles[view];
+      for (const button of elements["recall-view-controls"].querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button.dataset.chartView === view));
+      }
       elements["recall-trend"].toggleAttribute("data-empty", !recent.attempts);
       elements["recall-trend-total"].hidden = !recent.attempts;
-      elements["recall-recent-accuracy"].textContent = recallAccuracy(recent);
-      elements["recall-recent-attempts"].textContent = `${recent.correct}/${recent.attempts} correct`;
-      elements["recall-chart"].replaceChildren(...recallSeries.map(([day, stats]) => {
+      elements["recall-trend-note"].hidden = activity;
+      elements["recall-trend-note"].textContent = view === "today"
+        ? "Running accuracy by attempt. First multiple-choice tries without slides."
+        : "First multiple-choice try per card each day, without slides.";
+      const legend = elements["activity-legend"];
+      legend.hidden = !activity;
+      if (activity && !legend.children.length) {
+        for (const { label, color } of Object.values(activityTypes)) {
+          const key = document.createElement("span");
+          key.style.setProperty("--activity-color", color);
+          key.textContent = label;
+          legend.append(key);
+        }
+      }
+      elements["recall-recent-accuracy"].textContent = activity ? recent.attempts : recallAccuracy(recent);
+      elements["recall-recent-attempts"].textContent = activity
+        ? recent.attempts === 1 ? "attempt" : "attempts"
+        : `${recent.correct}/${recent.attempts} correct`;
+      const chart = elements["recall-chart"];
+      chart.style.setProperty("--chart-points", Math.max(1, recallSeries.length));
+      chart.setAttribute("aria-label", activity ? "Daily study activity" : "Recall accuracy");
+      chart.replaceChildren(...recallSeries.map(([key, stats]) => {
         const item = document.createElement("li");
         const button = document.createElement("button");
         button.type = "button";
         button.className = "recall-day";
-        button.dataset.recallDay = day;
-        const fullDate = dayFormatter.format(calendarDate(day));
-        const result = stats.attempts ? `${recallAccuracy(stats)}, ${stats.correct} of ${stats.attempts} correct` : "No recorded attempts";
-        button.setAttribute("aria-label", `${fullDate}, ${result}`);
-        const date = document.createElement("time");
-        date.dateTime = day;
-        const label = document.createElement("span");
-        label.className = "recall-date";
-        label.textContent = shortDayFormatter.format(calendarDate(day));
-        const weekday = document.createElement("span");
-        weekday.className = "recall-weekday";
-        weekday.textContent = weekdayFormatter.format(calendarDate(day));
-        date.append(label, weekday);
-        button.append(date);
+        button.dataset.recallDay = key;
+        button.setAttribute("aria-label", chartPointLabel(stats));
+        if (view === "today") {
+          button.textContent = key;
+        } else {
+          const date = document.createElement("time");
+          date.dateTime = stats.day;
+          const label = document.createElement("span");
+          label.className = "recall-date";
+          label.textContent = shortDayFormatter.format(calendarDate(stats.day));
+          const weekday = document.createElement("span");
+          weekday.className = "recall-weekday";
+          weekday.textContent = weekdayFormatter.format(calendarDate(stats.day));
+          date.append(label, weekday);
+          button.append(date);
+        }
         item.append(button);
         return item;
       }));
       const latest = recallSeries.findLast(([, stats]) => stats.attempts);
-      selectRecallDay(byDay.get(selectedRecallDay)?.attempts ? selectedRecallDay : latest?.[0] || "");
+      const previous = recallSeries.find(([key, stats]) => key === selectedRecallDay && stats.attempts);
+      selectRecallDay(previous?.[0] || latest?.[0] || "");
     }
 
     function renderStatusChart(counts, selected) {
@@ -3034,6 +3176,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const status = button.dataset.progressStatus;
       select.value = select.value === status ? "seen" : status;
       renderHistoryList();
+    });
+    elements["recall-view-controls"].addEventListener("click", event => {
+      const button = event.target.closest("button[data-chart-view]");
+      if (!button || state.historyChart === button.dataset.chartView) return;
+      state.historyChart = button.dataset.chartView;
+      renderRecallTrend(scopedQuestions());
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        chartTransition?.cancel();
+        chartTransition = elements["recall-canvas"].animate(
+          [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
+          { duration: 540, easing: "cubic-bezier(0.25, 0.6, 0.3, 1)" }
+        );
+      }
+      storeState();
     });
     for (const type of ["click", "focusin", "pointerover"]) {
       elements["recall-chart"].addEventListener(type, event => {

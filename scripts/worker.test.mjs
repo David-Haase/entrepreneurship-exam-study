@@ -73,7 +73,7 @@ test("accepts at most one writer from each revision and leaves stale writes unap
   assert.equal((await (await progress()).json()).revision, 2);
 });
 
-test("legacy Netlify clients save progress without dropping recall history", async t => {
+test("legacy Netlify clients save progress without dropping recall history or activity", async t => {
   const { env, key, worker } = setup(t);
   t.mock.method(globalThis, "fetch", (url, init) => worker.fetch(new Request(url, init), env));
   const url = new URL("https://study.example/api/progress");
@@ -89,15 +89,20 @@ test("legacy Netlify clients save progress without dropping recall history", asy
     }));
   }
   const analytics = { everIncorrect: true, firstRecallByDay: { "2026-12-02": [1796217600000, false] } };
-  const entry = { signature: "question-v1", record: { recallAttempts: 1, ...analytics } };
+  const activityByDay = { "2026-12-02": { "device-1": "new", "device-2": "retry" } };
+  const entry = { signature: "question-v1", record: { recallAttempts: 1, ...analytics, activityByDay } };
   const id = "W23-24";
-  assert.equal((await sync("3", { revision: 0, records: { [id]: entry } })).status, 200);
+  assert.equal((await sync("4", { revision: 0, records: { [id]: entry } })).status, 200);
   const legacy = await (await sync("2")).json();
   assert.deepEqual(legacy.records[id].record, { recallAttempts: 1 });
   legacy.records[id].record.recallAttempts += 1;
   assert.equal((await sync("2", legacy)).status, 200);
   assert.equal((await sync("2", legacy)).status, 409);
-  assert.deepEqual((await (await sync("3")).json()).records[id].record, { recallAttempts: 2, ...analytics });
+  const recallClient = await (await sync("3")).json();
+  assert.deepEqual(recallClient.records[id].record, { recallAttempts: 2, ...analytics });
+  recallClient.records[id].record.recallAttempts += 1;
+  assert.equal((await sync("3", recallClient)).status, 200);
+  assert.deepEqual((await (await sync("4")).json()).records[id].record, { recallAttempts: 3, ...analytics, activityByDay });
 });
 
 test("validates the request and bounds a chunked body without Content-Length", async t => {
