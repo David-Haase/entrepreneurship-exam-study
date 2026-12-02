@@ -414,20 +414,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       object-fit: contain;
     }
     .slide-preview-unavailable { margin-top: 0.35rem; color: var(--secondary); font-size: 0.8rem; }
+    .slide-peek-tools { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .slide-peek-tools p { color: var(--secondary); font-size: 0.8rem; }
+    .slide-peek-tools .text-button { flex: 0 0 auto; color: var(--action); }
+    .slide-peek-open .slide-preview { margin: 0 0 0.7rem; }
+    .answer-help { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.7rem; }
+    .answer-help .unknown-choice { flex: 1 1 11rem; }
+    .answer-help .text-button { flex: 0 0 auto; margin-top: 0.35rem; color: var(--action); }
+    .peek-action-label { margin-left: auto; font-size: 0.77rem; text-decoration: underline; text-underline-offset: 0.14em; }
     @media (min-width: 70rem) {
       .slide-preview-enabled .site { width: min(100% - 3rem, 86rem); }
       .slide-preview-enabled .layout { gap: clamp(2rem, 3.2vw, 3rem); }
+      #question-form.slide-peek-open:not(.with-slide-preview),
       #question-form.with-slide-preview {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
         align-items: start;
         column-gap: clamp(1.05rem, 2.4vw, 2rem);
+      }
+      #question-form.with-slide-preview {
         margin-top: 1.45rem;
         padding-top: 1.15rem;
         border-top: 1px solid var(--line);
       }
+      .slide-peek-open .question-inputs { grid-area: 1 / 1; min-width: 0; }
       .with-slide-preview .feedback { grid-area: 1 / 1; margin: 0; padding: 0; border: 0; }
-      .with-slide-preview .slide-preview { grid-area: 1 / 2; margin-top: 0; }
+      .with-slide-preview .slide-preview, .slide-peek-open .slide-preview { grid-area: 1 / 2; margin: 0; }
+      .slide-peek-open .question-actions,
       .with-slide-preview .question-actions { grid-column: 1 / -1; }
     }
     .feedback-answers { margin-top: 0.6rem; }
@@ -627,6 +640,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .source-controls .sources-toggle { padding-inline: 0.4rem; }
       .slide-preview { margin-top: 0.65rem; padding: 0.45rem; }
       .slide-preview img { max-height: 10.5rem; }
+      .slide-peek-open .slide-preview img { max-height: none; }
       .history-heading input { width: 100%; }
       .history-row { padding: 0.52rem 0.6rem; font-size: 0.9rem; }
       .question { margin: 0.35rem 0 0.7rem; font: 680 1rem/1.32 var(--sans); letter-spacing: -0.018em; }
@@ -799,13 +813,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </figure>
 
           <form id="question-form">
-            <fieldset id="choices" class="choices">
-              <legend id="choices-legend" class="sr-only">Choose one answer</legend>
-            </fieldset>
-            <button id="unknown-choice" class="choice-row unknown-choice" type="button" hidden><span class="choice-letter" aria-hidden="true">?</span><span id="unknown-label">I don’t know</span></button>
-            <div id="recall-box" class="recall-box" hidden>
-              <label for="recall-response">Think of your response, then reveal the expected response.</label>
-              <textarea id="recall-response" rows="3" autocomplete="off" spellcheck="true"></textarea>
+            <div id="question-inputs" class="question-inputs">
+              <fieldset id="choices" class="choices">
+                <legend id="choices-legend" class="sr-only">Choose one answer</legend>
+              </fieldset>
+              <div id="recall-box" class="recall-box" hidden>
+                <label for="recall-response">Think of your response, then reveal the expected response.</label>
+                <textarea id="recall-response" rows="3" autocomplete="off" spellcheck="true"></textarea>
+              </div>
+              <div class="answer-help">
+                <button id="unknown-choice" class="choice-row unknown-choice" type="button" hidden>
+                  <span class="choice-letter" aria-hidden="true">?</span>
+                  <span id="unknown-label">I don’t know</span>
+                  <span id="peek-action-label" class="peek-action-label" hidden>Peek at slide</span>
+                </button>
+                <button id="assisted-reveal" class="text-button" type="button" hidden>Reveal answer</button>
+              </div>
             </div>
 
             <section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
@@ -833,11 +856,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <button id="next-question" class="button reveal-action" type="button" aria-keyshortcuts="Enter" hidden>Next question</button>
             </div>
             <figure id="slide-preview" class="slide-preview" hidden>
+              <div id="slide-peek-tools" class="slide-peek-tools" hidden>
+                <p id="slide-peek-note"></p>
+                <button id="hide-slide" class="text-button" type="button" aria-controls="slide-preview">Hide slide</button>
+              </div>
               <a id="slide-preview-link" class="slide-preview-link" target="_blank" rel="noopener noreferrer">
                 <span class="slide-preview-caption"><strong id="slide-preview-label"></strong><span>Open PDF</span></span>
                 <img id="slide-preview-image" alt="" loading="eager" decoding="async">
               </a>
-              <p id="slide-preview-unavailable" class="slide-preview-unavailable" hidden>Preview unavailable.</p>
+              <p id="slide-preview-unavailable" class="slide-preview-unavailable" hidden>Preview unavailable. Open the PDF to see the slide.</p>
             </figure>
           </form>
         </section>
@@ -1144,7 +1171,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function loadState() {
       const signatures = questionSignatures();
       const initial = {
-        records: Object.create(null), sessions: {}, drafts: {}, day: "",
+        records: Object.create(null), sessions: {}, drafts: {}, pendingPeeks: Object.create(null), day: "",
         lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide"
       };
       try {
@@ -1181,6 +1208,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           ...initial,
           records,
           drafts,
+          pendingPeeks: Object.fromEntries(Object.keys(saved.pendingPeeks || {}).filter(id =>
+            signatures[id] && previousSignatures[id] === signatures[id]
+          ).map(id => [id, true])),
           day: typeof saved.day === "string" ? saved.day : "",
           sessions: Object.fromEntries(sessions),
           mode: keepFilters && ["parked", "history"].includes(saved.mode) ? saved.mode : initial.mode,
@@ -1289,7 +1319,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       for (const name of ["stage", "recallStreak", "recallAttempts", "recallCorrect", "syncReviewedAt", "syncParkedAt", "reviewRequestedAt"]) {
         if (Number.isSafeInteger(source[name]) && source[name] >= 0) record[name] = source[name];
       }
-      if (["correct", "incorrect", "needs-review", "self-assessed"].includes(source.lastResult)) record.lastResult = source.lastResult;
+      if (["correct", "incorrect", "needs-review", "self-assessed", "assisted"].includes(source.lastResult)) record.lastResult = source.lastResult;
       if (typeof source.parked === "boolean") record.parked = source.parked;
       return record;
     }
@@ -1769,6 +1799,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       session.index += 1;
       session.selected = null;
       session.feedback = null;
+      session.openPeekId = null;
       session.response = "";
       if (elements["recall-response"]) elements["recall-response"].value = "";
     }
@@ -1919,20 +1950,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["question-meta"].hidden = !open;
     }
 
-    function renderSlidePreview(answered) {
-      const image = elements["slide-preview-image"];
-      const toggle = elements["slide-preview-toggle"];
-      const canPreview = toggle.getAttribute("aria-pressed") === "true" && !elements["question-view"].hidden;
-      const source = canPreview && (
-        elements["lecture-source"].firstElementChild ||
+    function referencedSlide() {
+      return elements["lecture-source"].firstElementChild ||
         (!elements["prompt-source-row"].hidden && elements["prompt-source"].firstElementChild) ||
-        elements["additional-source"].firstElementChild
-      );
+        elements["additional-source"].firstElementChild;
+    }
+
+    function renderSlidePreview(answered, peekOpen = false) {
+      const image = elements["slide-preview-image"];
+      const autoPreview = elements["slide-preview-toggle"].getAttribute("aria-pressed") === "true";
+      const source = !elements["question-view"].hidden && (autoPreview || peekOpen) && referencedSlide();
       const match = source && /^slides\/([A-Za-z0-9_-]+)\.pdf#page=(\d+)$/.exec(source.getAttribute("href"));
-      const visible = Boolean(answered && match);
-      elements["slide-preview"].hidden = !visible;
-      elements["question-form"].classList.toggle("with-slide-preview", visible);
-      if (!match) {
+      const figure = elements["slide-preview"];
+      const peekVisible = Boolean(peekOpen && source);
+      figure.hidden = !(peekVisible || (answered && match));
+      elements["question-form"].classList.toggle("with-slide-preview", answered && !figure.hidden);
+      elements["question-form"].classList.toggle("slide-peek-open", peekVisible);
+      elements["slide-peek-tools"].hidden = !peekVisible;
+      if (peekVisible) {
+        if (figure.nextElementSibling !== elements["question-inputs"]) elements["question-inputs"].before(figure);
+      } else if (figure !== elements["question-form"].lastElementChild) {
+        elements["question-form"].append(figure);
+      }
+      if (!source) {
         image.removeAttribute("src");
         return;
       }
@@ -1941,6 +1981,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       label.textContent = source.textContent;
       label.title = source.textContent;
       elements["slide-preview-link"].href = source.href;
+      if (!match) {
+        image.removeAttribute("src");
+        image.hidden = true;
+        elements["slide-preview-unavailable"].hidden = false;
+        return;
+      }
       image.alt = `Lecture slide ${match[2]}`;
       const preview = `slide-previews/${match[1]}-${match[2]}.webp`;
       if (image.getAttribute("src") !== preview) {
@@ -1955,16 +2001,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const enabled = slidePreviewPreference ?? desktopSlideScreen.matches;
       elements["slide-preview-toggle"].setAttribute("aria-pressed", String(enabled));
       document.body.classList.toggle("slide-preview-enabled", enabled);
-      renderSlidePreview(!elements.feedback.hidden);
+      renderSlidePreview(!elements.feedback.hidden, !elements["slide-peek-tools"].hidden);
     }
 
     function renderQuestion(question, session, entry) {
       const status = elements["question-status"];
+      const assisted = state.pendingPeeks[question.id] === true;
       status.hidden = Boolean(session.feedback);
       if (!status.hidden) {
         const repeated = entry.retry || !isUnseen(question);
-        status.textContent = entry.retry ? "Retry" : repeated ? "Review" : "New";
-        status.toggleAttribute("data-repeat", repeated);
+        status.textContent = assisted ? "Assisted" : entry.retry ? "Retry" : repeated ? "Review" : "New";
+        status.toggleAttribute("data-repeat", assisted || repeated);
       }
       const page = lecturePage(question);
       elements["lecture-label"].textContent = question.lecture > 0
@@ -1991,8 +2038,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         elements["choices"].replaceChildren(elements["choices-legend"]);
       }
       const unscored = isUnscored(question);
-      elements["unknown-choice"].hidden = answered || freeResponse;
-      elements["unknown-label"].textContent = unscored ? "Reveal answer" : "I don’t know";
+      const canPeek = !answered && Boolean(referencedSlide());
+      const peekOpen = canPeek && session.openPeekId === question.id;
+      const unknownChoice = elements["unknown-choice"];
+      unknownChoice.hidden = answered || peekOpen || (freeResponse && !canPeek);
+      if (canPeek) {
+        unknownChoice.setAttribute("aria-controls", "slide-preview");
+        unknownChoice.setAttribute("aria-expanded", String(peekOpen));
+      } else {
+        unknownChoice.removeAttribute("aria-controls");
+        unknownChoice.removeAttribute("aria-expanded");
+      }
+      elements["unknown-label"].textContent = canPeek && assisted ? "Show slide again"
+        : canPeek && (freeResponse || unscored) ? "Peek at slide"
+        : unscored ? "Reveal answer" : "I don’t know";
+      elements["peek-action-label"].hidden = !canPeek || assisted || freeResponse || unscored;
+      elements["assisted-reveal"].hidden = answered || freeResponse || !assisted;
+      elements["slide-peek-note"].textContent = unscored || state.mode === "parked"
+        ? "Read the slide, then try the question."
+        : "No score. You’ll see this question again.";
       elements["reveal-response"].hidden = answered || !freeResponse;
       elements["next-question"].hidden = session.history === true || !answered || Boolean(session.feedback.awaitingSelfRating);
       elements["next-question"].textContent = state.mode === "parked" && session.index + 1 >= session.items.length ? "Finish review" : "Next question";
@@ -2000,13 +2064,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["park-question"].hidden = session.history === true || Boolean(session.feedback?.awaitingSelfRating);
       if (answered) renderFeedback(question, session);
       else clearFeedback();
-      renderSlidePreview(answered);
+      renderSlidePreview(answered, peekOpen);
     }
 
     function renderFeedback(question, session) {
       const feedback = session.feedback;
       elements.feedback.hidden = false;
-      const gradedChoice = session.selected !== null && !isUnscored(question);
+      const gradedChoice = !feedback.assisted && session.selected !== null && !isUnscored(question);
       elements["feedback-title"].classList.toggle("incorrect", gradedChoice && Boolean(feedback.hard));
       elements["feedback-title"].classList.toggle("correct", gradedChoice && session.selected === question.answer);
       elements["feedback-title"].textContent = feedback.title;
@@ -2065,7 +2129,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function addRetry(session, entry) {
-      if (entry.retry) return;
+      if (entry.retry) return false;
       let intervening = 0;
       let index = session.index + 1;
       for (; index < session.items.length && intervening < retryDelay; index += 1) {
@@ -2073,7 +2137,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       if (intervening >= minimumRetryDelay) {
         session.items.splice(index, 0, { id: entry.id, retry: true });
+        return true;
       }
+      return false;
+    }
+
+    function finishAssistedAttempt(question, session, entry) {
+      if (state.pendingPeeks[question.id] !== true) return false;
+      delete state.pendingPeeks[question.id];
+      session.openPeekId = null;
+      session.viewed += 1;
+      const record = markSeen(question);
+      record.lastResult = "assisted";
+      let schedule = "";
+      if (isProgressQuestion(question)) {
+        record.due = dueDateFor(1, record.recallStreak || 0);
+        if (session.continuous) {
+          schedule = addRetry(session, entry)
+            ? "Try it from memory after 10–15 other questions."
+            : "Try it from memory tomorrow.";
+        }
+      }
+      session.feedback = { title: "Practiced with slide", assisted: true, schedule };
+      render("feedback-title");
+      queueProgressSync();
+      return true;
     }
 
     function submitAnswer(selected) {
@@ -2084,6 +2172,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!question || isFreeResponse(question) || session.feedback) return;
       if (selected !== null && (!Number.isInteger(selected) || selected < 0 || selected >= question.options.length)) return;
       session.selected = selected;
+      if (finishAssistedAttempt(question, session, entry)) return;
       if (isUnscored(question)) {
         session.viewed += 1;
         markSeen(question);
@@ -2113,6 +2202,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const question = entry && questionById.get(entry.id);
       if (!question || !isFreeResponse(question) || session.feedback) return;
       session.response = elements["recall-response"].value;
+      if (finishAssistedAttempt(question, session, entry)) return;
       session.viewed += 1;
       const awaitingSelfRating = Boolean(question.selfAssess && !question.ungraded && !question.disputed);
       session.feedback = {
@@ -2184,7 +2274,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         correct: "Correct",
         incorrect: "Incorrect",
         "needs-review": "Needs review",
-        "self-assessed": "Self-assessed"
+        "self-assessed": "Self-assessed",
+        assisted: "Practiced with slide"
       }[record.lastResult] || "Seen";
     }
 
@@ -2318,7 +2409,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const choice = event.target.closest("button[data-answer]");
       if (choice) submitAnswer(Number(choice.dataset.answer));
     });
-    elements["unknown-choice"].addEventListener("click", () => submitAnswer(null));
+    elements["unknown-choice"].addEventListener("click", () => {
+      if (refreshBeforeAction()) return;
+      const session = currentSession();
+      const entry = session.items[session.index];
+      if (!entry || session.feedback) return;
+      if (!referencedSlide()) {
+        submitAnswer(null);
+        return;
+      }
+      state.pendingPeeks[entry.id] = true;
+      session.openPeekId = entry.id;
+      render("hide-slide");
+    });
+    elements["hide-slide"].addEventListener("click", () => {
+      if (refreshBeforeAction()) return;
+      currentSession().openPeekId = null;
+      render("unknown-choice");
+    });
+    elements["assisted-reveal"].addEventListener("click", () => submitAnswer(null));
     elements["recall-response"].addEventListener("input", event => {
       const session = currentSession();
       const entry = session.items[session.index];
