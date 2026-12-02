@@ -483,19 +483,59 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.035em;
     }
-    .recall-trend { margin-top: 0.9rem; padding: 0.85rem 0.95rem 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); }
-    .recall-trend-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.2rem 0.65rem; }
-    .recall-trend-head h3 { font-size: 0.96rem; font-weight: 690; }
-    .recall-trend-total { color: var(--secondary); font-size: 0.8rem; }
-    .recall-trend-total strong { color: var(--ink); margin-right: 0.32rem; font-size: 1.15rem; }
-    .recall-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.42rem; padding: 0; margin: 0.65rem 0 0; list-style: none; }
-    .recall-chart li { display: grid; grid-template-rows: 1.05rem 3.65rem auto auto; min-width: 0; text-align: center; color: var(--secondary); font-size: 0.7rem; font-variant-numeric: tabular-nums; }
-    .recall-chart li strong { color: var(--ink); font-size: 0.74rem; }
-    .recall-bar { position: relative; display: flex; align-items: end; justify-content: center; border-bottom: 1px solid var(--line); background: linear-gradient(transparent 49%, var(--line) 49%, var(--line) 50%, transparent 50%); }
-    .recall-bar::after { content: ""; width: min(60%, 2.8rem); height: var(--bar-height, 0); background: var(--action); border-radius: 4px 4px 0 0; }
-    .recall-chart time { margin-top: 0.2rem; white-space: nowrap; }
-    .recall-chart li:last-child time { color: var(--ink); font-weight: 680; }
-    .recall-trend-note { margin-top: 0.52rem; color: var(--secondary); font-size: 0.75rem; }
+    .dashboard-charts { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 0.85rem; margin-top: 0.9rem; }
+    .recall-trend, .status-chart { min-width: 0; padding: 0.95rem; border-radius: 13px; }
+    .recall-trend { color: #f7fbff; background: linear-gradient(126deg, #162440, #21375f); }
+    .dashboard-charts h3 { font-size: 0.94rem; font-weight: 680; }
+    .recall-trend-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.12rem 0.65rem; }
+    .recall-trend-total { color: #b6c8e8; font-size: 0.78rem; }
+    .recall-trend-total strong { margin-right: 0.35rem; color: #9cdaff; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .recall-plot { --plot-height: 7rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem; margin-top: 0.65rem; }
+    .recall-scale { display: flex; flex-direction: column; justify-content: space-between; height: var(--plot-height); color: #b6c8e8; text-align: right; font-size: 0.66rem; font-variant-numeric: tabular-nums; }
+    .recall-plot-body { position: relative; min-width: 0; }
+    .recall-chart-grid { position: relative; height: var(--plot-height); }
+    .recall-guide { position: absolute; inset: 0.45rem 0; border-block: 1px solid #ffffff29; }
+    .recall-guide::after { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px dashed #ffffff29; }
+    .recall-chart-grid canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; animation: recall-draw 720ms cubic-bezier(0.25, 0.6, 0.3, 1) both; }
+    @keyframes recall-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    .recall-chart { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .recall-chart li { min-width: 0; }
+    .recall-day { display: grid; align-content: end; justify-content: center; width: 100%; height: 100%; padding: 0 0 0.2rem; border: 0; border-radius: 5px; background: transparent; color: #b6c8e8; font-size: 0.68rem; white-space: nowrap; }
+    .recall-day:hover, .recall-day[aria-pressed="true"] { color: #fff; background: #d3e6ff10; }
+    .recall-day:focus-visible { outline-color: #9cdaff; outline-offset: -2px; }
+    .recall-weekday { display: none; }
+    .recall-date-space { height: 1.65rem; }
+    .recall-day-detail { min-height: 1.2em; margin: 0.25rem 0 0; color: #e0edff; font-size: 0.78rem; }
+    .recall-trend-note { margin-top: 0.37rem; color: #b6c8e8; font-size: 0.72rem; }
+    .recall-trend[data-empty] .recall-trend-note { display: none; }
+    .status-chart { border: 1px solid var(--line); background: #f7f9fd; }
+    .status-chart-body { display: grid; grid-template-columns: minmax(5.2rem, 0.85fr) minmax(0, 1fr); align-items: center; gap: 0.65rem; margin-top: 0.35rem; }
+    .status-viz { display: grid; place-items: center; aspect-ratio: 1; width: min(100%, 8.5rem); margin-inline: auto; }
+    .status-ring, .status-center { grid-area: 1 / 1; }
+    @property --ring-reveal { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+    .status-ring {
+      width: 100%; aspect-ratio: 1; border-radius: 50%;
+      background: conic-gradient(var(--ring-stops, #dce5f4 0 100%));
+      mask: radial-gradient(transparent 53%, #000 54%), conic-gradient(#000 var(--ring-reveal, 360deg), transparent 0);
+      mask-composite: intersect;
+      animation: ring-sweep 760ms cubic-bezier(0.25, 0.6, 0.3, 1) both;
+    }
+    @keyframes ring-sweep { from { --ring-reveal: 0deg; } to { --ring-reveal: 360deg; } }
+    .status-center { display: grid; text-align: center; color: var(--secondary); font-size: 0.74rem; }
+    .status-center strong { color: var(--ink); font-size: 1.35rem; font-weight: 740; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .status-legend { display: grid; gap: 0.04rem; }
+    .status-legend button { display: grid; grid-template-columns: 0.56rem minmax(0, 1fr) auto; align-items: center; gap: 0.4rem; min-height: 1.75rem; padding: 0.15rem 0.35rem; border: 1px solid transparent; border-radius: 5px; background: transparent; text-align: left; font-size: 0.75rem; }
+    .status-legend button:hover, .status-legend button[aria-pressed="true"] { border-color: var(--line); background: var(--paper); }
+    .status-legend button::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--status-color); }
+    .status-legend strong { color: var(--secondary); font-variant-numeric: tabular-nums; }
+    @media (max-width: 62rem) { .dashboard-charts { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 27rem) {
+      .recall-date { display: none; }
+      .recall-weekday { display: inline; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .recall-chart-grid canvas, .status-ring { animation: none; }
+    }
     .history-lectures { margin-top: 0.6rem; }
     .history-lectures summary { padding-block: 0.4rem; color: var(--action); font-size: 0.86rem; cursor: pointer; }
     .history-lectures table { border-collapse: collapse; width: 100%; margin-top: 0.3rem; font-size: 0.8rem; }
@@ -683,9 +723,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .slide-preview img { max-height: 10.5rem; }
       .slide-peek-open .slide-preview img { max-height: none; }
       .progress-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.65rem; }
-      .recall-trend { padding-inline: 0.62rem; }
-      .recall-chart { gap: 0.2rem; }
-      .recall-chart time { font-size: clamp(0.62rem, 3vw, 0.7rem); }
+      .recall-trend, .status-chart { padding-inline: 0.65rem; }
+      .recall-day { font-size: 0.62rem; }
       .history-filters input[type="search"] { flex-basis: 100%; }
       .history-row { padding: 0.52rem 0.6rem; font-size: 0.9rem; }
       .question { margin: 0.35rem 0 0.7rem; font: 680 1rem/1.32 var(--sans); letter-spacing: -0.018em; }
@@ -922,14 +961,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <div><dt>Cards with 2+ attempts</dt><dd id="history-repeat"></dd></div>
             <div><dt>Recalled on 2+ days</dt><dd id="history-recalled"></dd></div>
           </dl>
-          <section class="recall-trend" aria-labelledby="recall-trend-title">
-            <div class="recall-trend-head">
-              <h3 id="recall-trend-title">Recall over the last 7 days</h3>
-              <p class="recall-trend-total" id="recall-trend-total" hidden><strong id="recall-recent-accuracy"></strong><span id="recall-recent-attempts"></span></p>
-            </div>
-            <ol id="recall-chart" class="recall-chart" aria-label="Daily recall accuracy" hidden></ol>
-            <p id="recall-trend-note" class="recall-trend-note"></p>
-          </section>
+          <div class="dashboard-charts">
+            <section id="recall-trend" class="recall-trend" aria-labelledby="recall-trend-title">
+              <div class="recall-trend-head">
+                <h3 id="recall-trend-title">Recall over the last 7 days</h3>
+                <p class="recall-trend-total" id="recall-trend-total" hidden><strong id="recall-recent-accuracy"></strong><span id="recall-recent-attempts"></span></p>
+              </div>
+              <div class="recall-plot">
+                <div class="recall-scale" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+                <div class="recall-plot-body">
+                  <div class="recall-chart-grid" aria-hidden="true">
+                    <div class="recall-guide"></div>
+                    <canvas id="recall-canvas"></canvas>
+                  </div>
+                  <div class="recall-date-space" aria-hidden="true"></div>
+                  <ol id="recall-chart" class="recall-chart" aria-label="Daily recall accuracy"></ol>
+                </div>
+              </div>
+              <p id="recall-day-detail" class="recall-day-detail" aria-live="polite"></p>
+              <p class="recall-trend-note">First multiple-choice try per card each day, without slides.</p>
+            </section>
+            <section class="status-chart" aria-labelledby="status-chart-title">
+              <h3 id="status-chart-title">Card status</h3>
+              <div class="status-chart-body">
+                <div class="status-viz">
+                  <div id="status-ring" class="status-ring" aria-hidden="true"></div>
+                  <div class="status-center"><strong id="status-seen-percent"></strong><span>seen</span></div>
+                </div>
+                <div id="status-legend" class="status-legend" role="group" aria-label="Filter questions by card status"></div>
+              </div>
+            </section>
+          </div>
           <details id="history-lectures" class="history-lectures">
             <summary>By lecture</summary>
             <table aria-label="Progress by lecture">
@@ -940,6 +1002,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="history-filters">
             <input id="history-search" type="search" placeholder="Search questions" aria-label="Search questions">
             <select id="history-status" aria-label="Card status"><option value="seen">Seen</option></select>
+            <select id="history-sort" aria-label="Sort questions">
+              <option value="recent">Most recent</option>
+              <option value="most-attempts">Most attempts</option>
+              <option value="fewest-attempts">Fewest attempts</option>
+              <option value="accuracy">Lowest accuracy</option>
+              <option value="due">Next review</option>
+              <option value="lecture">Lecture order</option>
+            </select>
             <label class="history-wrong-filter">
               <input id="history-wrong" type="checkbox" aria-describedby="history-wrong-note">
               Wrong before
@@ -993,6 +1063,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const desktopSlideScreen = window.matchMedia("(min-width: 64rem)");
     const dayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
     const shortDayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
+    const weekdayFormatter = new Intl.DateTimeFormat("en-GB", { weekday: "short" });
     const paperNames = {
       W22: "Winter 2022/23", S23: "Summer 2023", W23: "Winter 2023/24",
       S24: "Summer 2024", W24: "Winter 2024/25", S25: "Summer 2025"
@@ -1246,7 +1317,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const signatures = questionSignatures();
       const initial = {
         records: Object.create(null), sessions: {}, drafts: {}, pendingPeeks: Object.create(null), day: "",
-        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide"
+        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent"
       };
       try {
         revisionNotice = "";
@@ -1292,6 +1363,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           origin: keepFilters && ["all", "original", "generated", "lecture"].includes(saved.origin) ? saved.origin : "all",
           paper: keepFilters && ["all", ...paperValues].includes(saved.paper) ? saved.paper : "all",
           questionOrder: saved.questionOrder === "shuffle" ? "shuffle" : initial.questionOrder,
+          historySort: Object.hasOwn(historyComparators, saved.historySort) ? saved.historySort : initial.historySort,
           questionSignatures: signatures,
           bankRevision: activeBankRevision
         };
@@ -2438,6 +2510,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const progressStatusLabels = {
       new: "New", learning: "Learning", due: "Due now", recalled: "Recalled", parked: "Parked", ungraded: "Ungraded"
     };
+    const progressStatusColors = {
+      new: "#b5c5df", learning: "#7458e6", due: "#df764e",
+      recalled: "#1d9a83", parked: "#586c96", ungraded: "#6eb4d2"
+    };
+    const reviewedMostRecently = (left, right) => right.reviewedAt - left.reviewedAt;
+    const historyComparators = {
+      recent: reviewedMostRecently,
+      "most-attempts": (left, right) => right.attempts - left.attempts,
+      "fewest-attempts": (left, right) => left.attempts - right.attempts,
+      accuracy: (left, right) => left.accuracy - right.accuracy,
+      due: (left, right) => left.nextReview.localeCompare(right.nextReview),
+      lecture: (left, right) => compareLectures(left.question, right.question) ||
+        lecturePage(left.question) - lecturePage(right.question)
+    };
+    let recallSeries = [];
+    let selectedRecallDay = "";
 
     function progressStatus(question) {
       const record = state.records[question.id];
@@ -2468,6 +2556,95 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return stats.attempts ? `${Math.round(100 * stats.correct / stats.attempts)}%` : "—";
     }
 
+    function drawRecallChart() {
+      const canvas = elements["recall-canvas"];
+      const { width, height } = canvas.getBoundingClientRect();
+      if (!width || !height) return;
+      const density = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * density);
+      canvas.height = Math.round(height * density);
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      context.scale(density, density);
+      const inset = 7;
+      const baseline = height - inset;
+      const dayWidth = width / recallTrendDays;
+      const selectedIndex = recallSeries.findIndex(([day]) => day === selectedRecallDay);
+      if (selectedIndex >= 0) {
+        const x = (selectedIndex + 0.5) * dayWidth;
+        context.strokeStyle = "#b9d9ff55";
+        context.setLineDash([3, 4]);
+        context.beginPath();
+        context.moveTo(x, inset);
+        context.lineTo(x, baseline);
+        context.stroke();
+        context.setLineDash([]);
+      }
+
+      const points = recallSeries.map(([day, stats], index) => {
+        if (!stats.attempts) return null;
+        return { day, x: (index + 0.5) * dayWidth, y: baseline - (baseline - inset) * (stats.correct / stats.attempts) };
+      });
+      const segments = [];
+      let segment = [];
+      for (const point of [...points, null]) {
+        if (point) segment.push(point);
+        else {
+          if (segment.length > 1) segments.push(segment);
+          segment = [];
+        }
+      }
+      const fill = context.createLinearGradient(0, inset, 0, baseline);
+      fill.addColorStop(0, "#7ac7ff54");
+      fill.addColorStop(1, "#7ac7ff0c");
+      context.strokeStyle = "#a0dfff";
+      context.lineWidth = 2.4;
+      context.fillStyle = fill;
+      for (const segment of segments) {
+        context.beginPath();
+        context.moveTo(segment[0].x, segment[0].y);
+        for (let index = 1; index < segment.length; index += 1) {
+          const previous = segment[index - 1];
+          const point = segment[index];
+          const middle = (previous.x + point.x) / 2;
+          context.bezierCurveTo(middle, previous.y, middle, point.y, point.x, point.y);
+        }
+        context.stroke();
+        context.lineTo(segment.at(-1).x, baseline);
+        context.lineTo(segment[0].x, baseline);
+        context.closePath();
+        context.fill();
+      }
+      for (const point of points.filter(Boolean)) {
+        const selected = point.day === selectedRecallDay;
+        context.fillStyle = selected ? "#f5fbff" : "#a0dfff";
+        context.strokeStyle = "#1c2f50";
+        context.lineWidth = 1.5;
+        context.beginPath();
+        context.arc(point.x, point.y, selected ? 5 : 3.8, 0, 2 * Math.PI);
+        context.fill();
+        context.stroke();
+      }
+    }
+
+    function selectRecallDay(day) {
+      selectedRecallDay = day;
+      const stats = recallSeries.find(([date]) => date === day)?.[1];
+      const detail = elements["recall-day-detail"];
+      if (!stats) {
+        detail.textContent = "The timeline starts with your first multiple-choice answer without slides.";
+      } else {
+        const label = shortDayFormatter.format(calendarDate(day));
+        detail.textContent = stats.attempts
+          ? `${label} · ${recallAccuracy(stats)} · ${stats.correct}/${stats.attempts} correct`
+          : `${label} · No recorded attempts`;
+      }
+      for (const button of elements["recall-chart"].querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button.dataset.recallDay === day));
+      }
+      drawRecallChart();
+    }
+
     function renderRecallTrend(cards) {
       const byDay = new Map();
       for (let offset = 1 - recallTrendDays; offset <= 0; offset += 1) {
@@ -2487,31 +2664,68 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
 
-      const chart = elements["recall-chart"];
-      chart.hidden = !recent.attempts;
+      recallSeries = [...byDay];
+      elements["recall-trend"].toggleAttribute("data-empty", !recent.attempts);
       elements["recall-trend-total"].hidden = !recent.attempts;
       elements["recall-recent-accuracy"].textContent = recallAccuracy(recent);
       elements["recall-recent-attempts"].textContent = `${recent.correct}/${recent.attempts} correct`;
-      elements["recall-trend-note"].textContent = recent.attempts
-        ? "First multiple-choice attempt per card each day. Slide practice is excluded."
-        : "Your first multiple-choice answer without slides will appear here.";
-      chart.replaceChildren(...[...byDay].map(([day, stats]) => {
+      elements["recall-chart"].replaceChildren(...recallSeries.map(([day, stats]) => {
         const item = document.createElement("li");
-        const accuracy = document.createElement("strong");
-        accuracy.textContent = recallAccuracy(stats);
-        const bar = document.createElement("span");
-        bar.className = "recall-bar";
-        bar.setAttribute("aria-hidden", "true");
-        if (stats.attempts) bar.style.setProperty("--bar-height", accuracy.textContent);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "recall-day";
+        button.dataset.recallDay = day;
+        const fullDate = dayFormatter.format(calendarDate(day));
+        const result = stats.attempts ? `${recallAccuracy(stats)}, ${stats.correct} of ${stats.attempts} correct` : "No recorded attempts";
+        button.setAttribute("aria-label", `${fullDate}, ${result}`);
         const date = document.createElement("time");
         date.dateTime = day;
-        date.textContent = shortDayFormatter.format(calendarDate(day));
-        const sample = document.createElement("span");
-        sample.textContent = stats.attempts ? `n=${stats.attempts}` : "";
-        sample.setAttribute("aria-label", `${stats.attempts} attempts`);
-        item.append(accuracy, bar, date, sample);
+        const label = document.createElement("span");
+        label.className = "recall-date";
+        label.textContent = shortDayFormatter.format(calendarDate(day));
+        const weekday = document.createElement("span");
+        weekday.className = "recall-weekday";
+        weekday.textContent = weekdayFormatter.format(calendarDate(day));
+        date.append(label, weekday);
+        button.append(date);
+        item.append(button);
         return item;
       }));
+      const latest = recallSeries.findLast(([, stats]) => stats.attempts);
+      selectRecallDay(byDay.get(selectedRecallDay)?.attempts ? selectedRecallDay : latest?.[0] || "");
+    }
+
+    function renderStatusChart(counts, selected) {
+      const legend = elements["status-legend"];
+      if (!legend.children.length) {
+        for (const [status, label] of Object.entries(progressStatusLabels)) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.progressStatus = status;
+          button.style.setProperty("--status-color", progressStatusColors[status]);
+          const title = document.createElement("span");
+          title.textContent = label;
+          button.append(title, document.createElement("strong"));
+          legend.append(button);
+        }
+      }
+      let cumulative = 0;
+      const stops = [];
+      for (const button of legend.children) {
+        const status = button.dataset.progressStatus;
+        const count = counts[status] || 0;
+        button.lastElementChild.textContent = count;
+        button.setAttribute("aria-pressed", String(selected === status));
+        if (!count) continue;
+        const start = cumulative / counts.all * 100;
+        cumulative += count;
+        const end = cumulative / counts.all * 100;
+        stops.push(`${progressStatusColors[status]} ${start}% ${end}%`);
+      }
+      const ring = elements["status-ring"];
+      if (stops.length) ring.style.setProperty("--ring-stops", stops.join(", "));
+      else ring.style.removeProperty("--ring-stops");
+      elements["status-seen-percent"].textContent = counts.all ? `${Math.round(counts.seen / counts.all * 100)}%` : "—";
     }
 
     function renderProgressStats(cards) {
@@ -2550,6 +2764,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const cards = scopedQuestions();
       const select = elements["history-status"];
       const selected = select.value;
+      elements["history-sort"].value = state.historySort;
       const query = elements["history-search"].value.trim().toLowerCase();
       const wrongOnly = elements["history-wrong"].checked;
       const counts = { seen: 0, all: cards.length };
@@ -2564,13 +2779,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (wrongOnly && !hadIncorrectAnswer(record)) continue;
         if (query && !`${question.stem} ${question.concept || ""} ${originText(question)}`.toLowerCase().includes(query)) continue;
         const reviewedAt = record?.syncReviewedAt || Date.parse(record?.lastReviewed || record?.firstSeen) || 0;
-        matching.push({ question, record, seen, status, reviewedAt });
+        const attempts = Number(record?.recallAttempts) || 0;
+        const accuracy = attempts ? Number(record.recallCorrect || 0) / attempts : Infinity;
+        const nextReview = status === "due" ? state.day : record?.parked ? "" : record?.due;
+        matching.push({ question, record, seen, status, reviewedAt, attempts, accuracy, nextReview: nextReview || "9999-12-31" });
       }
       select.replaceChildren(...Object.entries({ seen: "Seen", all: "All cards", ...progressStatusLabels })
         .map(([value, name]) => new Option(`${name} (${counts[value] || 0})`, value, false, value === selected)));
       elements["history-wrong-note"].hidden = !wrongOnly;
-      matching.sort((left, right) => right.reviewedAt - left.reviewedAt);
-      const rows = matching.map(({ question, record, seen, status }) => {
+      renderStatusChart(counts, selected);
+      const comparator = historyComparators[state.historySort];
+      matching.sort((left, right) => comparator(left, right) || reviewedMostRecently(left, right));
+      const rows = matching.map(({ question, record, seen, status, attempts: count, nextReview }) => {
         const item = document.createElement("li");
         const row = document.createElement(seen ? "button" : "div");
         row.className = "history-row";
@@ -2592,8 +2812,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           : originText(question);
         const attempts = document.createElement("span");
         attempts.className = "history-meta history-attempts";
-        const count = record?.recallAttempts || 0;
         attempts.textContent = `${count} ${count === 1 ? "attempt" : "attempts"}`;
+        if (state.historySort === "accuracy" && count) {
+          attempts.textContent = `${record.recallCorrect || 0}/${count} correct`;
+        } else if (state.historySort === "due" && nextReview !== "9999-12-31") {
+          attempts.textContent = shortDayFormatter.format(calendarDate(nextReview));
+          attempts.title = "Next review";
+        } else if (state.historySort === "lecture" && question.lecture > 0) {
+          attempts.textContent = `Lecture ${question.lecture}`;
+        }
         row.append(stem, badge, origin, attempts);
         item.append(row);
         return item;
@@ -2795,6 +3022,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     elements["history-search"].addEventListener("input", renderHistoryList);
     elements["history-status"].addEventListener("change", renderHistoryList);
     elements["history-wrong"].addEventListener("change", renderHistoryList);
+    elements["history-sort"].addEventListener("change", event => {
+      state.historySort = event.currentTarget.value;
+      renderHistoryList();
+      storeState();
+    });
+    elements["status-legend"].addEventListener("click", event => {
+      const button = event.target.closest("button[data-progress-status]");
+      if (!button) return;
+      const select = elements["history-status"];
+      const status = button.dataset.progressStatus;
+      select.value = select.value === status ? "seen" : status;
+      renderHistoryList();
+    });
+    for (const type of ["click", "focusin", "pointerover"]) {
+      elements["recall-chart"].addEventListener(type, event => {
+        if (type === "pointerover" && event.pointerType !== "mouse") return;
+        const button = event.target.closest("button[data-recall-day]");
+        if (button && selectedRecallDay !== button.dataset.recallDay) selectRecallDay(button.dataset.recallDay);
+      });
+    }
+    new ResizeObserver(drawRecallChart).observe(elements["recall-canvas"]);
     elements["history-list"].addEventListener("click", event => {
       const question = event.target.closest("button[data-history-question]");
       if (!question) return;
