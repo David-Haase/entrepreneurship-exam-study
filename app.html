@@ -1204,6 +1204,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const sourcesPreferenceKey = "tum-entrepreneurship-show-sources-v1";
     const slidePreviewPreferenceKey = "tum-entrepreneurship-slide-preview-v1";
     const tourPreferenceKey = "tum-entrepreneurship-quick-tour-v1";
+    const chartViewPreferenceKey = "tum-entrepreneurship-chart-view-v1";
+    let chartViewPreference = "";
     let slidePreviewPreference = null;
     let revisionNotice = "";
     let lastStoredStateKey = null;
@@ -1408,6 +1410,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         : `${progressStoragePrefix}${bankStorageId}`;
       blockedByExternalRevision = false;
       state = loadState();
+      if (!chartViewPreference) {
+        try {
+          const savedView = localStorage.getItem(chartViewPreferenceKey) || readSavedProgress()?.historyChart;
+          if (Object.hasOwn(chartViewTitles, savedView)) setChartViewPreference(savedView);
+        } catch { /* Choose the default chart until the user picks a view. */ }
+      }
       elements["bank-title"].textContent = activeBank.title;
       elements["exam-date-caption"].textContent = deadline
         ? `Exam ${dayFormatter.format(calendarDate(deadline))}`
@@ -1419,7 +1427,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const signatures = questionSignatures();
       const initial = {
         records: Object.create(null), sessions: {}, drafts: {}, pendingPeeks: Object.create(null), day: "",
-        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent", historyChart: ""
+        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent"
       };
       try {
         revisionNotice = "";
@@ -1466,7 +1474,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           paper: keepFilters && ["all", ...paperValues].includes(saved.paper) ? saved.paper : "all",
           questionOrder: saved.questionOrder === "shuffle" ? "shuffle" : initial.questionOrder,
           historySort: Object.hasOwn(historyComparators, saved.historySort) ? saved.historySort : initial.historySort,
-          historyChart: Object.hasOwn(chartViewTitles, saved.historyChart) ? saved.historyChart : initial.historyChart,
           questionSignatures: signatures,
           bankRevision: activeBankRevision
         };
@@ -2312,6 +2319,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       renderSlidePreview(!elements.feedback.hidden, !elements["slide-peek-tools"].hidden);
     }
 
+    function setChartViewPreference(view) {
+      chartViewPreference = view;
+      try { localStorage.setItem(chartViewPreferenceKey, view); } catch { /* Keep the choice in this tab. */ }
+    }
+
     function renderQuestion(question, session, entry) {
       const status = elements["question-status"];
       const assisted = state.pendingPeeks[question.id] === true;
@@ -2867,7 +2879,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       const recent = { attempts: 0, correct: 0 };
       const today = [];
-      const activity = state.historyChart === "activity";
+      const activity = chartViewPreference === "activity";
       for (const question of cards) {
         const record = state.records[question.id];
         const stored = activity ? record?.activityByDay : record?.firstRecallByDay;
@@ -2894,7 +2906,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       recallSeries = [...byDay];
       const measuredDays = recallSeries.filter(([, stats]) => stats.attempts).length;
-      const view = state.historyChart || (measuredDays === 1 && today.length ? "today" : "week");
+      const view = chartViewPreference || (measuredDays === 1 && today.length ? "today" : "week");
       if (view !== activeChartView) selectedRecallDay = "";
       activeChartView = view;
       if (view === "today") {
@@ -3316,17 +3328,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
     elements["recall-view-controls"].addEventListener("click", event => {
       const button = event.target.closest("button[data-chart-view]");
-      if (!button || state.historyChart === button.dataset.chartView) return;
-      state.historyChart = button.dataset.chartView;
+      if (!button || chartViewPreference === button.dataset.chartView) return;
+      setChartViewPreference(button.dataset.chartView);
       renderRecallTrend(scopedQuestions());
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const canvas = elements["recall-canvas"];
+      if (typeof canvas.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         chartTransition?.cancel();
-        chartTransition = elements["recall-canvas"].animate(
+        chartTransition = canvas.animate(
           [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
           { duration: 540, easing: "cubic-bezier(0.25, 0.6, 0.3, 1)" }
         );
       }
-      storeState();
     });
     for (const type of ["click", "focusin", "pointerover"]) {
       elements["recall-chart"].addEventListener(type, event => {
