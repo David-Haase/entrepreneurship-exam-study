@@ -851,6 +851,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
             <div class="question-actions">
               <button id="park-question" class="text-button" type="button">Park for later</button>
+              <button id="review-again" class="text-button" type="button" aria-keyshortcuts="R" title="Press R to review again" hidden>Review again</button>
               <button id="reveal-response" class="button reveal-action" type="button" hidden>Reveal expected response</button>
               <button id="next-question" class="button reveal-action" type="button" aria-keyshortcuts="Enter Space" title="Enter or Space" hidden>Next question</button>
             </div>
@@ -2061,6 +2062,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ? "Read the slide, then try the question."
         : "No score. You’ll see this question again.";
       elements["reveal-response"].hidden = answered || !freeResponse;
+      elements["review-again"].hidden = !canReviewAgain(question, session);
       elements["next-question"].hidden = session.history === true || !answered || Boolean(session.feedback.awaitingSelfRating);
       elements["next-question"].textContent = state.mode === "parked" && session.index + 1 >= session.items.length ? "Finish review" : "Next question";
       elements["park-question"].textContent = state.mode === "parked" ? "Unpark question" : "Park for later";
@@ -2143,6 +2145,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return true;
       }
       return false;
+    }
+
+    function canReviewAgain(question, session) {
+      return state.mode === "practice" && session.feedback && !session.feedback.assisted &&
+        session.selected !== null && session.selected === question.answer &&
+        state.records[question.id]?.lastResult === "correct";
+    }
+
+    function reviewCorrectAnswerAgain() {
+      if (state?.mode !== "practice" || refreshBeforeAction()) return;
+      const session = currentSession();
+      const entry = session.items[session.index];
+      const question = entry && questionById.get(entry.id);
+      if (!question || !canReviewAgain(question, session)) return;
+
+      const record = state.records[question.id];
+      scheduleReview(record, true);
+      record.lastResult = "needs-review";
+      record.syncReviewedAt = Math.max(Date.now(), (record.syncReviewedAt || 0) + 1);
+      elements.announcement.textContent = addRetry(session, entry)
+        ? "Review again later in this session."
+        : "Review again tomorrow.";
+      nextQuestion(session);
+      render("question-title");
+      queueProgressSync();
     }
 
     function finishAssistedAttempt(question, session, entry) {
@@ -2459,6 +2486,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       render("question-title");
     }
     elements["next-question"].addEventListener("click", continueAfterFeedback);
+    elements["review-again"].addEventListener("click", reviewCorrectAnswerAgain);
     document.addEventListener("keydown", event => {
       if (event.defaultPrevented || event.repeat || event.isComposing ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -2479,6 +2507,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       } else if (event.key === "5" && elements.feedback.hidden) {
         action = [elements["unknown-choice"], elements["assisted-reveal"], elements["reveal-response"]]
           .find(button => !button.hidden);
+      } else if (event.key === "r") {
+        action = elements["review-again"];
       }
 
       if (action && !action.hidden) {
