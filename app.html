@@ -2479,16 +2479,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function canReviewAgain(question, session) {
+      const record = state.records[question.id];
       return state.mode === "practice" && session.feedback && !session.feedback.assisted &&
         session.selected !== null && session.selected === question.answer &&
-        state.records[question.id]?.lastResult === "correct";
+        record?.lastResult === "correct" && !record.parked;
     }
 
     function reviewCorrectAnswerAgain() {
-      if (state?.mode !== "practice" || refreshBeforeAction()) return;
+      if (state?.mode !== "practice") return;
+      const displayedSession = state.sessions[currentKey()];
+      const displayedId = displayedSession?.items[displayedSession.index]?.id;
+      if (!displayedId || !displayedSession.feedback) return;
+      const displayedReview = state.records[displayedId]?.syncReviewedAt;
+      const displayedBank = activeBankRevision;
+
+      refreshBeforeAction();
+      if (blockedByExternalRevision || state.mode !== "practice" || activeBankRevision !== displayedBank) return;
       const session = currentSession();
       const entry = session.items[session.index];
-      const question = entry && questionById.get(entry.id);
+      if (entry?.id !== displayedId || state.records[displayedId]?.syncReviewedAt !== displayedReview) return;
+      const question = questionById.get(displayedId);
       if (!question || !canReviewAgain(question, session)) return;
 
       const record = state.records[question.id];
