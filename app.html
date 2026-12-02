@@ -1543,6 +1543,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return (record?.reviewRequestedAt || 0) > (record?.syncReviewedAt || 0);
     }
 
+    function tomorrowReviews() {
+      const tomorrow = localDay(calendarDate(state.day, 1));
+      const todayStartedAt = calendarDate(state.day).getTime();
+      return scopedQuestions().filter(question => {
+        const record = state.records[question.id];
+        return record?.due === tomorrow && eligible(question, "practice") &&
+          !reviewRequested(record) && (record.reviewRequestedAt || 0) < todayStartedAt;
+      });
+    }
+
     function isDue(question) {
       const record = state.records[question.id] || {};
       return reviewRequested(record) || Boolean(record.due && record.due <= state.day && record.lastReviewed !== state.day);
@@ -2282,6 +2292,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         message.textContent = hasParked
           ? graded.length ? `You answered ${correct} of ${graded.length} graded questions correctly on the first attempt.` : "You reached the end of these parked questions."
           : "Park a question during study to find it here.";
+        elements["empty-action"].textContent = "Review parked again";
         elements["empty-action"].hidden = !hasParked;
       } else {
         const active = matching.filter(question => eligible(question, "practice"));
@@ -2292,6 +2303,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           message.textContent = nextDue
             ? `Next review on ${dayFormatter.format(calendarDate(nextDue))}.`
             : "You’ve seen every available question in this selection.";
+          const earlyCount = tomorrowReviews().length;
+          if (earlyCount) {
+            elements["empty-action"].textContent = earlyCount === 1
+              ? "Review tomorrow’s card"
+              : `Review tomorrow’s cards (${earlyCount})`;
+            elements["empty-action"].hidden = false;
+          }
         } else {
           title.textContent = "All matching questions are parked";
           message.textContent = "Open Parked to review or unpark them, or change your filters.";
@@ -2577,9 +2595,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
     elements["empty-action"].addEventListener("click", () => {
       if (refreshBeforeAction()) return;
-      if (state.mode !== "parked") return;
-      startParkedSession();
-      render("question-title");
+      if (state.mode === "parked") {
+        startParkedSession();
+        render("question-title");
+      } else if (state.mode === "practice" && !elements["empty-view"].hidden) {
+        const early = tomorrowReviews();
+        if (!early.length) return;
+        const now = Date.now();
+        for (const question of early) {
+          const record = state.records[question.id];
+          record.reviewRequestedAt = Math.max(now, (record.syncReviewedAt || 0) + 1);
+        }
+        elements.announcement.textContent = early.length === 1
+          ? "Tomorrow’s review is ready."
+          : `${early.length} reviews moved to today’s queue.`;
+        render("question-title");
+        queueProgressSync();
+      }
     });
     elements["import-bank"].addEventListener("click", () => elements["bank-file"].click());
     elements["bank-file"].addEventListener("change", async event => {
