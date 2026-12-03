@@ -409,10 +409,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       border-radius: var(--control-radius);
       background: var(--canvas);
     }
-    .slide-preview-link { display: block; color: var(--action); text-decoration: none; }
-    .slide-preview-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; font-size: 0.78rem; }
+    .slide-preview-caption { display: flex; align-items: center; gap: 0.65rem; font-size: 0.78rem; }
     .slide-preview-caption strong { min-width: 0; overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
-    .slide-preview-caption span { flex: 0 0 auto; text-decoration: underline; text-underline-offset: 0.14em; }
+    .slide-preview-caption strong, .slide-viewer-header h2 { margin-right: auto; }
+    .slide-preview-link, .slide-viewer-header a { flex: 0 0 auto; color: var(--action); text-underline-offset: 0.14em; }
+    .slide-expand, .slide-viewer-close {
+      flex: 0 0 auto;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--action);
+      font-weight: 650;
+    }
+    .slide-expand:hover, .slide-viewer-close:hover { background: var(--soft); }
     .slide-preview img {
       display: block;
       width: 100%;
@@ -423,6 +433,62 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       object-fit: contain;
     }
     .slide-preview-unavailable { margin-top: 0.35rem; color: var(--secondary); font-size: 0.8rem; }
+    .slide-viewer {
+      --slide-ratio: 1.3333;
+      position: fixed;
+      inset: 0;
+      width: min(90vw, calc((90dvh - 3.25rem) * var(--slide-ratio)));
+      max-width: none;
+      max-height: 90dvh;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 18px 70px rgb(3 12 32 / 45%);
+      overscroll-behavior: contain;
+    }
+    .slide-viewer::backdrop { background: rgb(12 22 42 / 77%); }
+    html:has(.slide-viewer[open]) { overflow: hidden; }
+    .slide-viewer-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 3.25rem;
+      padding: 0.2rem 0.65rem 0.2rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--canvas);
+      font-size: 0.8rem;
+    }
+    .slide-viewer-header h2 {
+      min-width: 0;
+      overflow: hidden;
+      font-size: 0.85rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .slide-viewer-close {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .slide-viewer img {
+      display: block;
+      width: 100%;
+      max-height: calc(90dvh - 3.25rem);
+      aspect-ratio: var(--slide-ratio);
+      object-fit: contain;
+    }
+    .slide-viewer-error { padding: 1rem; text-align: center; }
+    .slide-viewer[open] { animation: slide-viewer-enter 180ms ease-out both; }
+    .slide-viewer[open]::backdrop { animation: slide-backdrop-enter 180ms ease-out both; }
+    @keyframes slide-viewer-enter { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+    @keyframes slide-backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .slide-viewer[open], .slide-viewer[open]::backdrop { animation: none; }
+    }
     .slide-peek-tools { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
     .slide-peek-tools p { color: var(--secondary); font-size: 0.8rem; }
     .slide-peek-tools .text-button { flex: 0 0 auto; color: var(--action); }
@@ -754,6 +820,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .tour-example { margin-bottom: 0.55rem; }
     .tour-feedback { margin-top: 0.55rem; }
     .tour-note { margin-top: 0.55rem; color: var(--secondary); font-size: 0.81rem; }
+    #tour-expand-slide { margin-top: 0.45rem; }
     .tour-note kbd { display: inline-block; padding: 0 0.24rem; border: 1px solid var(--line); border-radius: 4px; background: var(--canvas); color: var(--ink); font: inherit; font-weight: 650; }
     .tour-review-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
     .tour-sample-labels { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.4rem; }
@@ -785,6 +852,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .question-origin { grid-column: 1 / -1; }
       #question-meta-toggle { padding-inline: 0.4rem; }
       .slide-preview { margin-top: 0.65rem; padding: 0.45rem; }
+      .slide-expand { min-height: 2.75rem; }
+      .slide-viewer { width: min(94vw, calc((90dvh - 3.25rem) * var(--slide-ratio))); }
       .slide-preview img { max-height: 10.5rem; }
       .slide-peek-open .slide-preview img { max-height: none; }
       .progress-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.65rem; }
@@ -947,14 +1016,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <button id="next-question" class="button reveal-action" type="button" aria-keyshortcuts="Enter Space" title="Enter or Space" hidden>Next question</button>
             </div>
             <figure id="slide-preview" class="slide-preview" hidden>
+              <figcaption class="slide-preview-caption">
+                <strong id="slide-preview-label"></strong>
+                <a id="slide-preview-link" class="slide-preview-link" target="_blank" rel="noopener noreferrer">Open PDF</a>
+                <button id="expand-slide" class="slide-expand" type="button" aria-label="Expand slide" aria-haspopup="dialog" aria-controls="slide-viewer" hidden>Expand</button>
+              </figcaption>
               <div id="slide-peek-tools" class="slide-peek-tools" hidden>
                 <p id="slide-peek-note"></p>
                 <button id="hide-slide" class="text-button" type="button" aria-controls="slide-preview">Hide slide</button>
               </div>
-              <a id="slide-preview-link" class="slide-preview-link" target="_blank" rel="noopener noreferrer">
-                <span class="slide-preview-caption"><strong id="slide-preview-label"></strong><span>Open PDF</span></span>
-                <img id="slide-preview-image" alt="" loading="eager" decoding="async">
-              </a>
+              <img id="slide-preview-image" alt="" loading="eager" decoding="async">
               <p id="slide-preview-unavailable" class="slide-preview-unavailable" hidden>Preview unavailable. Open the PDF to see the slide.</p>
             </figure>
           </form>
@@ -1154,6 +1225,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <p id="announcement" class="sr-only" role="status"></p>
   </div>
+  <dialog id="slide-viewer" class="slide-viewer" aria-labelledby="slide-viewer-title">
+    <header class="slide-viewer-header">
+      <h2 id="slide-viewer-title"></h2>
+      <a id="slide-viewer-pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+      <button id="close-slide-viewer" class="slide-viewer-close" type="button" aria-label="Close slide" autofocus>×</button>
+    </header>
+    <img id="slide-viewer-image" alt="" decoding="async">
+    <p id="slide-viewer-error" class="slide-viewer-error" role="status" hidden>Preview unavailable. Open the PDF to see the slide.</p>
+  </dialog>
   <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
     <h2 id="reset-title">Start fresh?</h2>
     <p id="reset-description">This browser will start at zero with a new resume link. To start fresh on your other devices, open the new link there.</p>
@@ -1192,6 +1272,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <p id="tour-review-note" class="tour-feedback" role="status">Missed answers come back later in the session or the next day.</p>
       <p class="tour-note">Press <kbd>R</kbd> to review again after a correct answer. Use <strong>Show sources</strong> on any study card to find the linked lecture and exam pages.</p>
+      <p class="tour-note">Choose <strong>Expand</strong> or press <kbd>F</kbd> to read a slide in large view. Press <kbd>F</kbd> again, click outside or use the close button to return.</p>
+      <button id="tour-expand-slide" class="button button-secondary" type="button" aria-haspopup="dialog" aria-controls="slide-viewer">Try expanding a slide</button>
     </section>
     <section data-tour-step data-tour-mode="settings" data-tour-title="See how samples rotate" data-tour-entry="Show sampling" data-tour-target="sample-settings" hidden>
       <p class="tour-prompt">Some cards have three versions. You start with Sample 1/3 and move on after a correct answer. Missed and slide-assisted attempts keep the same sample.</p>
@@ -1229,6 +1311,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     const elements = {};
     for (const element of document.querySelectorAll("[id]")) elements[element.id] = element;
+    const slideViewer = elements["slide-viewer"];
     const modeButtons = [...document.querySelectorAll("[data-mode]")];
     const selfRatingButtons = [...document.querySelectorAll("[data-self-rating]")];
     const defaultDeadline = null;
@@ -2545,13 +2628,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return slidePreviewPreference ?? desktopSlideScreen.matches;
     }
 
+    function slidePreviewAsset(href) {
+      const match = /^slides\/([A-Za-z0-9_-]+)\.pdf#page=(\d+)$/.exec(href);
+      if (!match) return null;
+      const [, deck, page] = match;
+      return { src: `slide-previews/${deck}-${page}.webp`, alt: `Lecture slide ${page}` };
+    }
+
+    function openSlideViewer(href, title, preview, ratio) {
+      if (!preview || slideViewer.open) return;
+      const image = elements["slide-viewer-image"];
+      slideViewer.style.setProperty("--slide-ratio", ratio || 4 / 3);
+      elements["slide-viewer-title"].textContent = title;
+      elements["slide-viewer-pdf"].href = href;
+      elements["slide-viewer-error"].hidden = true;
+      image.hidden = false;
+      image.alt = preview.alt;
+      image.src = preview.src;
+      slideViewer.showModal();
+    }
+
     function renderSlidePreview(answered, peekOpen = false) {
       const image = elements["slide-preview-image"];
-      const source = !elements["question-view"].hidden && (automaticSlidePreviewEnabled() || peekOpen) && referencedSlide();
-      const match = source && /^slides\/([A-Za-z0-9_-]+)\.pdf#page=(\d+)$/.exec(source.getAttribute("href"));
+      const source = !elements["question-view"].hidden && (automaticSlidePreviewEnabled() || peekOpen) ? referencedSlide() : null;
+      const href = source?.getAttribute("href");
+      const preview = slidePreviewAsset(href);
       const figure = elements["slide-preview"];
+      const expand = elements["expand-slide"];
       const peekVisible = Boolean(peekOpen && source);
-      figure.hidden = !(peekVisible || (answered && match));
+      figure.hidden = !(peekVisible || (answered && preview));
+      if (slideViewer.open && !elements["quick-tour"].open &&
+          (figure.hidden || href !== elements["slide-viewer-pdf"].getAttribute("href"))) slideViewer.close();
       elements["question-form"].classList.toggle("with-slide-preview", answered && !figure.hidden);
       elements["question-form"].classList.toggle("slide-peek-open", peekVisible);
       elements["slide-peek-tools"].hidden = !peekVisible;
@@ -2562,26 +2669,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       if (!source) {
         image.removeAttribute("src");
+        expand.hidden = true;
         return;
       }
 
       const label = elements["slide-preview-label"];
       label.textContent = source.textContent;
       label.title = source.textContent;
-      elements["slide-preview-link"].href = source.href;
-      if (!match) {
+      elements["slide-preview-link"].href = href;
+      if (!preview) {
         image.removeAttribute("src");
         image.hidden = true;
-        elements["slide-preview-unavailable"].hidden = false;
-        return;
-      }
-      image.alt = `Lecture slide ${match[2]}`;
-      const preview = `slide-previews/${match[1]}-${match[2]}.webp`;
-      if (image.getAttribute("src") !== preview) {
+      } else if (image.getAttribute("src") !== preview.src) {
         image.hidden = false;
-        elements["slide-preview-unavailable"].hidden = true;
-        image.src = preview;
+        image.alt = preview.alt;
+        image.src = preview.src;
       }
+      expand.hidden = figure.hidden || image.hidden;
+      elements["slide-preview-unavailable"].hidden = !image.hidden;
     }
 
     function setSlidePreviewPreference(saved) {
@@ -3670,6 +3775,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const helpKey = elements["unknown-key"].textContent;
       for (const [id, key, title] of [
         ["unknown-choice", helpKey], ["assisted-reveal", helpKey],
+        ["expand-slide", "F", "Expand slide (F)"], ["tour-expand-slide", "F", "Expand slide (F)"],
         ["review-again", "R", "Press R to review again"], ["next-question", "Enter Space", "Enter or Space"]
       ]) {
         const button = elements[id];
@@ -3735,7 +3841,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     elements["slide-preview-image"].addEventListener("error", event => {
       if (!event.currentTarget.hasAttribute("src")) return;
       event.currentTarget.hidden = true;
+      elements["expand-slide"].hidden = true;
       elements["slide-preview-unavailable"].hidden = false;
+    });
+    elements["expand-slide"].addEventListener("click", () => {
+      if (elements["expand-slide"].hidden) return;
+      const image = elements["slide-preview-image"];
+      const href = elements["slide-preview-link"].getAttribute("href");
+      openSlideViewer(href, elements["slide-preview-label"].textContent, slidePreviewAsset(href),
+        image.naturalWidth / image.naturalHeight);
+    });
+    elements["slide-viewer-image"].addEventListener("load", event => {
+      const image = event.currentTarget;
+      if (image.naturalHeight) slideViewer.style.setProperty("--slide-ratio", image.naturalWidth / image.naturalHeight);
+    });
+    elements["slide-viewer-image"].addEventListener("error", event => {
+      event.currentTarget.hidden = true;
+      elements["slide-viewer-error"].hidden = false;
+    });
+    elements["close-slide-viewer"].addEventListener("click", () => slideViewer.close());
+    let pressOnSlideBackdrop = false;
+    slideViewer.addEventListener("pointerdown", event => { pressOnSlideBackdrop = event.target === slideViewer; });
+    slideViewer.addEventListener("click", event => {
+      if (pressOnSlideBackdrop && event.target === slideViewer) slideViewer.close();
     });
     elements["question-form"].addEventListener("submit", event => event.preventDefault());
     elements.choices.addEventListener("click", event => {
@@ -3793,6 +3921,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     document.addEventListener("keydown", event => {
       if (!studyShortcutsEnabled || event.defaultPrevented || event.repeat || event.isComposing ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (slideViewer.open && event.key.toLowerCase() === "f") {
+        event.preventDefault();
+        slideViewer.close();
+        return;
+      }
       const target = event.target;
       const view = elements["question-view"];
       if (!(target instanceof Element) || view.hidden || state?.mode === "history" ||
@@ -3812,6 +3945,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       } else if (event.key === "r") {
         action = elements["review-again"];
+      } else if (event.key.toLowerCase() === "f") {
+        action = elements["expand-slide"];
       }
 
       if (action && !action.hidden) {
@@ -4048,6 +4183,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     elements["tour-review"].addEventListener("click", () => {
       elements["tour-review-note"].textContent = "Sample queued. In Study, this returns after 10–15 other questions when the queue allows.";
     });
+    elements["tour-expand-slide"].addEventListener("click", () => {
+      const href = "slides/L4.pdf#page=11";
+      openSlideViewer(href, "Opportunity development and planning", slidePreviewAsset(href));
+    });
     elements["tour-park"].addEventListener("click", () => {
       elements["tour-review-note"].textContent = "Sample parked. In Study, you can bring it back from the Parked tab.";
     });
@@ -4060,6 +4199,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (event.key === "5") action = elements["tour-peek"];
       } else if (tourStep === 1 && event.key.toLowerCase() === "r") {
         action = elements["tour-review"];
+      } else if (tourStep === 1 && studyShortcutsEnabled && event.key.toLowerCase() === "f") {
+        action = elements["tour-expand-slide"];
       }
       if (!action && (event.key === "Enter" || event.key === " ") && !event.target.closest("button")) {
         action = elements["tour-next"];
