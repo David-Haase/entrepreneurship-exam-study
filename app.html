@@ -1083,7 +1083,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div id="sample-settings" hidden>
                   <label class="settings-check"><input id="sample-questions" type="checkbox" checked aria-describedby="sample-settings-note"> Rotate question samples</label>
                   <label class="settings-check" id="sample-exam-settings"><input id="sample-exam-questions" type="checkbox" checked aria-describedby="sample-settings-note"> Include past-exam questions</label>
-                  <p id="sample-settings-note" class="settings-note">Eligible questions start with the original wording, then rotate during review. Both preferences sync with your resume link.</p>
+                  <p id="sample-settings-note" class="settings-note">Eligible questions start with the original wording. A correct answer unlocks the next sample. Both preferences sync with your resume link.</p>
                 </div>
               </div>
             </section>
@@ -1194,7 +1194,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p class="tour-note">Press <kbd>R</kbd> to review again after a correct answer. Use <strong>Show sources</strong> on any study card to find the linked lecture and exam pages.</p>
     </section>
     <section data-tour-step data-tour-mode="settings" data-tour-title="See how samples rotate" data-tour-entry="Show sampling" data-tour-target="sample-settings" hidden>
-      <p class="tour-prompt">Some cards have three versions. You start with Sample 1/3. Each graded attempt advances the rotation, and all versions share one review history.</p>
+      <p class="tour-prompt">Some cards have three versions. You start with Sample 1/3 and move on after a correct answer. Missed and slide-assisted attempts keep the same sample.</p>
       <div class="tour-example" role="status" aria-atomic="true">
         <div class="tour-sample-labels">
           <span id="tour-sample-status" class="question-status"></span>
@@ -2610,15 +2610,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (session.feedback) return session.feedback.sample || 0;
       const entry = session.items[session.index];
       if (!entry || entry.id !== question.id) return 0;
-      if (!samplingEnabledFor(question)) {
-        if (entry.sample > 1) delete entry.optionOrder;
-        entry.sample = 0;
+      const correct = state.records[question.id]?.recallCorrect;
+      const nextSample = Number.isSafeInteger(correct) && correct >= 0 ? correct % 3 + 1 : 1;
+      const previousSample = entry.sampleNumber ?? entry.sample ?? 0;
+      const sampleNumber = samplingEnabledFor(question) ? entry.sampleNumber ?? nextSample : 0;
+      if (sampleNumber !== previousSample && (sampleNumber > 1 || previousSample > 1)) {
+        delete entry.optionOrder;
       }
-      if (entry.sample === undefined) {
-        const attempts = state.records[question.id]?.recallAttempts;
-        entry.sample = Number.isSafeInteger(attempts) && attempts >= 0 ? attempts % 3 + 1 : 1;
-      }
-      return entry.sample;
+      // Older open attempts may still have a sample chosen from the total attempt count.
+      delete entry.sample;
+      entry.sampleNumber = sampleNumber;
+      return sampleNumber;
     }
 
     function sampleQuestion(question, sampleNumber) {
