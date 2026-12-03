@@ -873,6 +873,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <div class="question-position">
               <span id="lecture-label"></span>
               <span id="question-status" class="question-status" hidden></span>
+              <span id="sample-status" class="question-status" hidden></span>
             </div>
             <div class="source-controls">
               <button type="button" class="sources-toggle" id="question-meta-toggle" aria-expanded="false" aria-controls="question-meta">Show sources</button>
@@ -883,7 +884,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <div><dt>Lecture source</dt><dd id="lecture-source"></dd></div>
             <div id="prompt-source-row" hidden><dt>Prompt slide</dt><dd id="prompt-source"></dd></div>
             <div id="additional-source-row" hidden><dt>More slides</dt><dd id="additional-source"></dd></div>
-            <div id="exam-source-row" hidden><dt>Exam page</dt><dd id="exam-source"></dd></div>
+            <div id="exam-source-row" hidden><dt id="exam-source-label">Exam page</dt><dd id="exam-source"></dd></div>
             <div id="key-source-row" hidden><dt>Key page</dt><dd id="key-source"></dd></div>
             <div id="context-source-row" hidden><dt>Related material</dt><dd id="context-source"></dd></div>
           </dl>
@@ -904,7 +905,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               </div>
               <div class="answer-help">
                 <button id="unknown-choice" class="choice-row unknown-choice" type="button" aria-keyshortcuts="5" hidden>
-                  <span class="choice-letter" aria-hidden="true">5</span>
+                  <span id="unknown-key" class="choice-letter" aria-hidden="true">5</span>
                   <span id="unknown-label">I don’t know</span>
                 </button>
                 <button id="assisted-reveal" class="text-button" type="button" hidden><span id="assisted-reveal-key" class="choice-letter" aria-hidden="true" hidden>5</span>Reveal answer</button>
@@ -1070,6 +1071,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <label class="settings-check"><input id="settings-show-sources" type="checkbox"> Expand question sources</label>
                 <label class="settings-check"><input id="settings-shortcuts" type="checkbox" checked> Enable study keyboard shortcuts</label>
                 <p class="settings-note">Preview, sources and shortcuts are remembered in this browser.</p>
+                <div id="sample-settings" hidden>
+                  <label class="settings-check"><input id="sample-questions" type="checkbox" checked aria-describedby="sample-settings-note"> Rotate question samples</label>
+                  <label class="settings-check" id="sample-exam-settings"><input id="sample-exam-questions" type="checkbox" checked aria-describedby="sample-settings-note"> Include past-exam questions</label>
+                  <p id="sample-settings-note" class="settings-note">Eligible questions start with the original wording, then rotate during review. Both preferences sync with your resume link.</p>
+                </div>
               </div>
             </section>
             <details id="progress-tools" class="settings-card">
@@ -1211,6 +1217,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const defaultReviewSettings = { mode: "growing", days: intervals.at(-1), retry: true, updatedAt: 0 };
     const maximumFixedInterval = 365;
     const reviewSettingsSignature = "study-review-settings/v1";
+    const scenarioRecordId = "@study/scenario-samples";
+    const scenarioSignature = "study-scenario-samples/v1";
     const establishedRecallDays = 2;
     const recallTrendDays = 7;
     const activityTypes = {
@@ -1256,6 +1264,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const progressStoragePrefix = "tum-entrepreneurship-study-v5/";
     const retiredProgressKeys = /^tum-entrepreneurship-(?:study-(?:profile-v1|v[34])\/|legacy-sync-owner-v1$)/;
     let activeBank = embeddedBank;
+    let defaultVariants = new Map();
+    let scenarioVariants = new Map();
+    let samplingPreferences = defaultSamplingPreferences();
     let reviewSettingsRecordId = "";
     let questions = [];
     let questionById = new Map();
@@ -1405,6 +1416,66 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return bank;
     }
 
+    function validateScenarioVariants(patch, bank) {
+      if (!patch || typeof patch !== "object" || Array.isArray(patch)) throw new Error("Expected a patch keyed by question ID.");
+      const byId = new Map(bank.questions.map(question => [question.id, question]));
+      const text = value => typeof value === "string" && value.trim().length > 0;
+      return new Map(Object.entries(patch).map(([id, samples]) => {
+        const question = byId.get(id);
+        const hasSlide = question?.page || question?.slideSourcePage || question?.additionalSlideSources?.length;
+        if (!question || !hasSlide || question.lecture <= 0 || question.options.length !== 4 ||
+            question.answer === null || question.ungraded || question.disputed || question.figure || question.contextUrl) {
+          throw new Error(`${id} is ineligible for scenario samples.`);
+        }
+        if (!Array.isArray(samples) || samples.length !== 2 || !samples.every((sample, index) =>
+          sample && typeof sample === "object" && !Array.isArray(sample) && Object.keys(sample).length === 5 &&
+          sample.id === `v${index + 2}` && text(sample.stem) && text(sample.explanation) &&
+          Array.isArray(sample.options) && sample.options.length === 4 && sample.options.every(text) &&
+          Number.isInteger(sample.answer) && sample.answer >= 0 && sample.answer < 4
+        )) throw new Error(`${id} needs complete v2 and v3 samples.`);
+        return [id, samples];
+      }));
+    }
+
+    function defaultSamplingPreferences() {
+      return {
+        sampling: { enabled: true, updatedAt: 0 },
+        examSamples: { enabled: true, updatedAt: 0 }
+      };
+    }
+
+    function mergeSamplingPreferences(incoming) {
+      let changed = false;
+      for (const key of ["sampling", "examSamples"]) {
+        const preference = incoming?.[key];
+        const current = samplingPreferences[key];
+        if (typeof preference?.enabled === "boolean" && Number.isSafeInteger(preference.updatedAt) &&
+            (preference.updatedAt > current.updatedAt ||
+              (preference.updatedAt > 0 && preference.updatedAt === current.updatedAt && !preference.enabled && current.enabled))) {
+          samplingPreferences[key] = { enabled: preference.enabled, updatedAt: preference.updatedAt };
+          changed = true;
+        }
+      }
+      return changed;
+    }
+
+    function readLocalSamplingPreferences() {
+      if (!storageKey || activeBank.id !== embeddedBank.id) return false;
+      try {
+        return mergeSamplingPreferences(JSON.parse(localStorage.getItem(`${storageKey}/scenario-samples`)));
+      } catch {
+        return false;
+      }
+    }
+
+    function storeSamplingPreferences() {
+      if (activeBank.id !== embeddedBank.id) return;
+      readLocalSamplingPreferences();
+      try {
+        localStorage.setItem(`${storageKey}/scenario-samples`, JSON.stringify(samplingPreferences));
+      } catch { /* The same metadata can still sync from this tab. */ }
+    }
+
     function isCalendarDate(value) {
       if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
       const parsed = new Date(`${value}T00:00:00.000Z`);
@@ -1445,6 +1516,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function configureBank(bank, custom = false) {
       activeBank = validateBank(bank);
+      scenarioVariants = !custom && activeBank === defaultBank ? defaultVariants : new Map();
       deadline = activeBank.examDate || defaultDeadline;
       consolidationDay = deadline ? localDay(calendarDate(deadline, -1)) : null;
       questions = activeBank.questions;
@@ -1465,6 +1537,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       storageKey = syncKey
         ? `${profileProgressPrefix}${syncKey}/${bankStorageId}`
         : `${progressStoragePrefix}${bankStorageId}`;
+      samplingPreferences = defaultSamplingPreferences();
+      readLocalSamplingPreferences();
       blockedByExternalRevision = false;
       lastStoredStateText = undefined;
       state = loadState();
@@ -1582,14 +1656,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function syncStudyStateFromStorage() {
       if (!state || !storageKey) return false;
+      const scenarioChanged = readLocalSamplingPreferences();
       let savedText;
       let saved;
       try {
         savedText = localStorage.getItem(storageKey);
-        if (savedText === lastStoredStateText) return false;
+        if (savedText === lastStoredStateText) return scenarioChanged;
         saved = JSON.parse(savedText);
       } catch {
-        return false;
+        return scenarioChanged;
       }
       lastStoredStateText = savedText;
       if (saved?.bankRevision && saved.bankRevision !== activeBankRevision) {
@@ -1608,7 +1683,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return true;
       }
       blockedByExternalRevision = false;
-      return mergeStoredProgress(saved);
+      return mergeStoredProgress(saved) || scenarioChanged;
     }
 
     function sharedProgress() {
@@ -1723,6 +1798,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         // Older clients ignore this entry and retain it when saving their other progress.
         records[reviewSettingsRecordId] = { signature: reviewSettingsSignature, record: state.reviewSettings };
       }
+      if (activeBank.id === embeddedBank.id && (samplingPreferences.sampling.updatedAt || samplingPreferences.examSamples.updatedAt)) {
+        records[scenarioRecordId] = { signature: scenarioSignature, record: samplingPreferences };
+      }
       return records;
     }
 
@@ -1787,7 +1865,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         state.reviewSettings = latestReviewSettings(previousSettings, incomingSettings.record);
       }
       const settingsChanged = previousSettings !== state.reviewSettings;
-      let changed = settingsChanged;
+      const samples = snapshot[scenarioRecordId];
+      const scenarioChanged = activeBank.id === embeddedBank.id && samples?.signature === scenarioSignature &&
+        mergeSamplingPreferences(samples.record);
+      if (scenarioChanged) storeSamplingPreferences();
+      let changed = settingsChanged || scenarioChanged;
       let matched = 0;
       for (const [id, item] of Object.entries(snapshot)) {
         if (!questionById.has(id) || item?.signature !== signatures[id] || !item.record ||
@@ -1828,7 +1910,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       endpoint.searchParams.set("bank", bank);
       endpoint.searchParams.set("generation", "2");
       endpoint.searchParams.set("bankRevision", embeddedBank.revision || "");
-      endpoint.searchParams.set("progressVersion", "4");
+      endpoint.searchParams.set("progressVersion", "5");
       const request = async (method, body) => {
         const payload = body ? JSON.stringify(body) : undefined;
         return fetch(endpoint, {
@@ -2155,13 +2237,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function prioritizeRequestedReviews(session) {
+      const current = session.items[session.index];
+      const inProgress = !session.feedback && current?.optionOrder && availableInSession(current);
       const requested = scopedQuestions().filter(question =>
-        eligible(question, "practice") && reviewRequested(state.records[question.id])
+        eligible(question, "practice") && reviewRequested(state.records[question.id]) &&
+        !(inProgress && question.id === current.id)
       ).sort((a, b) => state.records[a.id].reviewRequestedAt - state.records[b.id].reviewRequestedAt);
       if (!requested.length) return;
       const ids = new Set(requested.map(question => question.id));
-      const pending = session.index + Number(Boolean(session.feedback));
-      const items = requested.map(question => ({ id: question.id, retry: false }));
+      const pending = session.index + Number(Boolean(session.feedback || inProgress));
+      const next = session.items[pending];
+      const items = requested.map(question => next?.id === question.id ? next : { id: question.id, retry: false });
       const remaining = session.items.slice(pending).filter(item => !ids.has(item.id));
       session.items = [...session.items.slice(0, pending), ...items, ...remaining];
     }
@@ -2230,8 +2316,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function refreshBeforeAction() {
       const previous = state;
+      const { sampling, examSamples } = samplingPreferences;
       const changed = syncStudyStateFromStorage();
-      if (!state || state !== previous || blockedByExternalRevision) {
+      if (!state || state !== previous || blockedByExternalRevision ||
+          sampling.enabled !== samplingPreferences.sampling.enabled ||
+          examSamples.enabled !== samplingPreferences.examSamples.enabled) {
         if (changed) render();
         return true;
       }
@@ -2293,9 +2382,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["additional-source-row"].hidden = !sources.length;
     }
 
-    function addCitation(question) {
+    function addCitation(question, adaptedExam) {
       const originTextNode = elements.origin;
-      originTextNode.textContent = originText(question);
+      originTextNode.textContent = adaptedExam
+        ? `Adapted from ${paperNames[question.paper] || question.paper} · Q${question.number}`
+        : originText(question);
       const lecture = Number(question.slideLecture ?? question.lecture);
       if (question.page) {
         const name = lectureDisplayName(lecture);
@@ -2313,8 +2404,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       appendAdditionalSlides(question.additionalSlideSources || []);
       const isOriginal = question.kind === "original" && question.paper;
+      elements["exam-source-label"].textContent = adaptedExam ? "Original exam page" : "Exam page";
       elements["exam-source-row"].hidden = !isOriginal || !question.examPage;
-      elements["key-source-row"].hidden = !isOriginal || !question.keyPage;
+      elements["key-source-row"].hidden = !isOriginal || !question.keyPage || adaptedExam;
       if (isOriginal && question.examPage) appendSourceLink(elements["exam-source"], `${paperNames[question.paper] || question.paper}, PDF page ${question.examPage}`, sourcePath("papers", question.paper, `papers/${encodeURIComponent(question.paper)}.pdf`) + `#page=${question.examPage}`);
       if (isOriginal && question.keyPage) appendSourceLink(elements["key-source"], `${paperNames[question.paper] || question.paper}, PDF page ${question.keyPage}`, sourcePath("papers", question.paper, `papers/${encodeURIComponent(question.paper)}.pdf`) + `#page=${question.keyPage}`);
       elements["context-source-row"].hidden = !question.contextUrl;
@@ -2324,22 +2416,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
 
-    function makeOption(question, index, session) {
+    function shuffleOptionOrder(options) {
+      const order = [];
+      const pinned = [];
+      for (const [index, option] of options.entries()) {
+        (/^(All|None) of the above\b/i.test(option) ? pinned : order).push(index);
+      }
+      for (let index = order.length - 1; index > 0; index -= 1) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [order[index], order[other]] = [order[other], order[index]];
+      }
+      return [...order, ...pinned];
+    }
+
+    function displayOptionOrder(question, session, entry) {
+      if (session.history || (session.feedback && !entry.optionOrder)) {
+        return question.options.map((_, index) => index);
+      }
+      entry.optionOrder ??= shuffleOptionOrder(question.options);
+      return entry.optionOrder;
+    }
+
+    function makeOption(question, index, position, session) {
       const row = document.createElement("div");
       row.className = "choice";
-      const checked = session.selected === index;
+      const checked = selectedOption(session) === index;
       const answered = Boolean(session.feedback);
       const choice = document.createElement(answered ? "div" : "button");
       choice.className = "choice-row";
       if (!answered) {
         choice.type = "button";
         choice.dataset.answer = String(index);
-        if (studyShortcutsEnabled) choice.setAttribute("aria-keyshortcuts", String(index + 1));
+        choice.dataset.position = String(position + 1);
+        if (studyShortcutsEnabled && position < 5) choice.setAttribute("aria-keyshortcuts", String(position + 1));
       }
       const letter = document.createElement("span");
       letter.className = "choice-letter";
       letter.setAttribute("aria-hidden", "true");
-      letter.textContent = answered ? String.fromCharCode(65 + index) : String(index + 1);
+      letter.textContent = session.history || (answered && !session.items[session.index].optionOrder)
+        ? String.fromCharCode(65 + index) : String(position + 1);
       const copy = document.createElement("span");
       copy.className = "choice-text";
       copy.textContent = question.options[index];
@@ -2459,7 +2574,57 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       try { localStorage.setItem(chartViewPreferenceKey, view); } catch { /* Keep the choice in this tab. */ }
     }
 
+    function selectedOption(session) {
+      return session.feedback?.sample > 1 ? session.feedback.sampleSelected : session.selected;
+    }
+
+    function samplingEnabledFor(question) {
+      return samplingPreferences.sampling.enabled &&
+        (question?.kind !== "original" || samplingPreferences.examSamples.enabled);
+    }
+
+    function studySampleNumber(question, session) {
+      if (!scenarioVariants.has(question.id) || state.mode !== "practice" || tour.open) return 0;
+      if (session.feedback) return session.feedback.sample || 0;
+      const entry = session.items[session.index];
+      if (!entry || entry.id !== question.id) return 0;
+      if (!samplingEnabledFor(question)) {
+        if (entry.sample > 1) delete entry.optionOrder;
+        entry.sample = 0;
+      }
+      if (entry.sample === undefined) {
+        const attempts = state.records[question.id]?.recallAttempts;
+        entry.sample = Number.isSafeInteger(attempts) && attempts >= 0 ? attempts % 3 + 1 : 1;
+      }
+      return entry.sample;
+    }
+
+    function sampleQuestion(question, sampleNumber) {
+      const sample = scenarioVariants.get(question.id)?.[sampleNumber - 2];
+      if (!sample) return question;
+      const { stem, options, answer, explanation } = sample;
+      return { ...question, stem, options, answer, explanation };
+    }
+
+    function setSampleFeedback(session, sampleNumber) {
+      if (!sampleNumber) return;
+      session.feedback.sample = sampleNumber;
+      if (sampleNumber > 1) {
+        session.feedback.sampleTitle = session.feedback.title;
+        session.feedback.title = "Practice sample completed";
+        session.feedback.sampleSelected = session.selected;
+        session.selected = null;
+      }
+    }
+
     function renderQuestion(question, session, entry) {
+      const sampleNumber = studySampleNumber(question, session);
+      question = sampleQuestion(question, sampleNumber);
+      const optionOrder = displayOptionOrder(question, session, entry);
+      const adaptedExam = question.kind === "original" && sampleNumber > 1;
+      const sampleBadge = elements["sample-status"];
+      sampleBadge.hidden = !sampleNumber;
+      sampleBadge.textContent = sampleNumber ? `${adaptedExam ? "Practice sample" : "Sample"} ${sampleNumber}/3` : "";
       const status = elements["question-status"];
       const assisted = state.pendingPeeks[question.id] === true;
       status.hidden = Boolean(session.feedback);
@@ -2472,7 +2637,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["lecture-label"].textContent = question.lecture > 0
         ? `Lecture ${question.lecture}${page < Number.MAX_SAFE_INTEGER ? ` · Slide ${page}` : ""}`
         : "Historical exam material";
-      addCitation(question);
+      addCitation(question, adaptedExam);
       elements["question-title"].textContent = question.stem;
       elements["figure-wrap"].hidden = !question.figure;
       if (question.figure) {
@@ -2488,7 +2653,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const responseDraft = state.drafts?.[question.id];
       elements["recall-response"].value = responseDraft?.cleared ? "" : responseDraft?.text ?? session.response ?? "";
       if (!answered) {
-        elements["choices"].replaceChildren(elements["choices-legend"], ...question.options.map((_, index) => makeOption(question, index, session)));
+        elements["choices"].replaceChildren(elements["choices-legend"],
+          ...optionOrder.map((index, position) => makeOption(question, index, position, session)));
       } else {
         elements["choices"].replaceChildren(elements["choices-legend"]);
       }
@@ -2496,6 +2662,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const canPeek = !answered && Boolean(referencedSlide());
       const peekOpen = canPeek && session.openPeekId === question.id;
       const unknownChoice = elements["unknown-choice"];
+      const helpKey = question.options.length === 5 ? "6" : "5";
+      elements["unknown-key"].textContent = helpKey;
+      elements["assisted-reveal-key"].textContent = helpKey;
+      if (studyShortcutsEnabled) unknownChoice.setAttribute("aria-keyshortcuts", helpKey);
       unknownChoice.hidden = answered || peekOpen || (freeResponse && !canPeek);
       if (canPeek) {
         unknownChoice.setAttribute("aria-controls", "slide-preview");
@@ -2508,9 +2678,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         : canPeek ? "Practice with slide"
         : unscored ? "Reveal answer" : "I don’t know";
       elements["assisted-reveal"].hidden = answered || freeResponse || !assisted;
-      const revealWithFive = peekOpen && !elements["assisted-reveal"].hidden;
-      elements["assisted-reveal-key"].hidden = !revealWithFive;
-      if (revealWithFive && studyShortcutsEnabled) elements["assisted-reveal"].setAttribute("aria-keyshortcuts", "5");
+      const revealWithHelpKey = peekOpen && !elements["assisted-reveal"].hidden;
+      elements["assisted-reveal-key"].hidden = !revealWithHelpKey;
+      if (revealWithHelpKey && studyShortcutsEnabled) elements["assisted-reveal"].setAttribute("aria-keyshortcuts", helpKey);
       else elements["assisted-reveal"].removeAttribute("aria-keyshortcuts");
       elements["slide-peek-note"].textContent = unscored || state.mode === "parked"
         ? "Read the slide, then try the question."
@@ -2521,27 +2691,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["next-question"].textContent = state.mode === "parked" && session.index + 1 >= session.items.length ? "Finish review" : "Next question";
       elements["park-question"].textContent = state.mode === "parked" ? "Unpark question" : "Park for later";
       elements["park-question"].hidden = session.history === true || Boolean(session.feedback?.awaitingSelfRating);
-      if (answered) renderFeedback(question, session);
+      if (answered) renderFeedback(question, session, entry, optionOrder);
       else clearFeedback();
       renderSlidePreview(answered, peekOpen);
     }
 
-    function renderFeedback(question, session) {
+    function explanationForDisplay(question, optionOrder) {
+      const number = letter => optionOrder.indexOf(letter.charCodeAt(0) - 65) + 1;
+      const explanation = question.explanation.replace(/(\b[Oo]ptions? )([A-E])(?: (and|or) ([A-E]))?\b/g,
+        (text, label, first, join, second) => !number(first) || (second && !number(second)) ? text :
+          `${label}${number(first)}${second ? ` ${join} ${number(second)}` : ""}`);
+      if (question.id === "W23-24") {
+        return explanation.replace("novelty in C", `novelty in option ${number("C")}`)
+          .replace("B captures the three activities", `Option ${number("B")} captures the three activities`);
+      }
+      if (question.id === "S25-1") {
+        return explanation.replace("Both B and C", `Both options ${number("B")} and ${number("C")}`);
+      }
+      return explanation;
+    }
+
+    function renderFeedback(question, session, entry, optionOrder) {
       const feedback = session.feedback;
+      const selected = selectedOption(session);
       elements.feedback.hidden = false;
-      const gradedChoice = !feedback.assisted && session.selected !== null && !isUnscored(question);
+      const gradedChoice = !feedback.assisted && selected !== null && !isUnscored(question);
       elements["feedback-title"].classList.toggle("incorrect", gradedChoice && Boolean(feedback.hard));
-      elements["feedback-title"].classList.toggle("correct", gradedChoice && session.selected === question.answer);
-      elements["feedback-title"].textContent = feedback.title;
-      const visibleOptions = question.options.map((_, index) => index).filter(index =>
-        session.history || question.answer === null || index === session.selected || index === question.answer
-      );
-      elements["feedback-answers"].replaceChildren(...visibleOptions.map(index => makeOption(question, index, session)));
-      elements["feedback-answers"].hidden = visibleOptions.length === 0;
+      elements["feedback-title"].classList.toggle("correct", gradedChoice && selected === question.answer);
+      elements["feedback-title"].textContent = feedback.sampleTitle || feedback.title;
+      const visibleOptions = optionOrder.flatMap((index, position) =>
+        session.history || question.answer === null || index === selected || index === question.answer
+          ? [makeOption(question, index, position, session)] : []);
+      elements["feedback-answers"].replaceChildren(...visibleOptions);
+      elements["feedback-answers"].hidden = !visibleOptions.length;
       const response = isFreeResponse(question) ? session.response?.trim() : "";
       elements["written-answer"].hidden = !response;
       elements["written-answer-text"].textContent = response || "";
-      elements.explanation.textContent = question.explanation;
+      elements.explanation.textContent = entry.optionOrder ? explanationForDisplay(question, optionOrder) : question.explanation;
       elements["explanation-label"].hidden = !isFreeResponse(question);
       elements["explanation-label"].textContent = isFreeResponse(question) ? "Expected response" : "";
       elements["dispute-note"].hidden = !question.disputed;
@@ -2615,9 +2801,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function canReviewAgain(question, session) {
       const record = state.records[question.id];
+      const selected = selectedOption(session);
       return state.mode === "practice" && session.feedback && !session.feedback.assisted &&
-        session.selected !== null && session.selected === question.answer &&
-        record && !record.parked;
+        selected !== null && selected === question.answer && record && !record.parked;
     }
 
     function reviewCorrectAnswerAgain() {
@@ -2629,7 +2815,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const session = currentSession();
       const entry = session.items[session.index];
       if (entry?.id !== displayedId) return;
-      const question = questionById.get(displayedId);
+      const canonical = questionById.get(displayedId);
+      const question = canonical && sampleQuestion(canonical, studySampleNumber(canonical, session));
       if (!question || !canReviewAgain(question, session)) return;
 
       const record = state.records[question.id];
@@ -2646,7 +2833,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     const tour = elements["quick-tour"];
     const tourSections = [...tour.querySelectorAll("[data-tour-step]")];
-    const tourAnswers = [...tour.querySelectorAll("[data-tour-answer]")];
+    let tourAnswers = [...tour.querySelectorAll("[data-tour-answer]")];
     const tourHeadings = ["Try a sample question", "Choose what comes back", "Find your progress", "Return to parked cards", "Continue on another device"];
     const tourReviewHint = "Missed answers come back later in the session or the next day.";
     let tourStep = 0;
@@ -2683,10 +2870,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       tourOpener = opener;
       tourScrollY = window.scrollY;
       tourDevicePanelWasOpen = elements["progress-tools"].open;
-      for (const button of tourAnswers) {
+      const answers = tourAnswers;
+      tourAnswers = shuffleOptionOrder(answers.map(button => button.textContent)).map(index => answers[index]);
+      tourAnswers.forEach((button, index) => {
         button.disabled = false;
         button.classList.remove("choice-correct", "choice-incorrect");
-      }
+        button.setAttribute("aria-keyshortcuts", String(index + 1));
+        button.querySelector(".choice-letter").textContent = String(index + 1);
+      });
+      elements["tour-peek"].before(...tourAnswers);
       elements["tour-slide"].hidden = true;
       elements["tour-peek"].hidden = false;
       elements["tour-peek-label"].textContent = "Practice with slide";
@@ -2734,7 +2926,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       feedback.focus();
     }
 
-    function finishAssistedAttempt(question, session, entry) {
+    function finishAssistedAttempt(question, session, entry, sampleNumber = 0) {
       if (state.pendingPeeks[question.id] !== true) return false;
       delete state.pendingPeeks[question.id];
       session.openPeekId = null;
@@ -2751,6 +2943,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
       session.feedback = { title: "Practiced with slide", assisted: true, schedule };
+      setSampleFeedback(session, sampleNumber);
       render("feedback-title");
       queueProgressSync();
       return true;
@@ -2760,11 +2953,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (refreshBeforeAction()) return;
       const session = currentSession();
       const entry = session.items[session.index];
-      const question = entry && questionById.get(entry.id);
-      if (!question || isFreeResponse(question) || session.feedback) return;
+      const canonical = entry && questionById.get(entry.id);
+      if (!canonical || isFreeResponse(canonical) || session.feedback) return;
+      const sampleNumber = studySampleNumber(canonical, session);
+      const question = sampleQuestion(canonical, sampleNumber);
       if (selected !== null && (!Number.isInteger(selected) || selected < 0 || selected >= question.options.length)) return;
       session.selected = selected;
-      if (finishAssistedAttempt(question, session, entry)) return;
+      if (finishAssistedAttempt(question, session, entry, sampleNumber)) return;
       if (isUnscored(question)) {
         session.viewed += 1;
         markSeen(question, entry);
@@ -2783,6 +2978,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (hard && (session.continuous || !unknown)) addRetry(session, entry);
       session.results.push({ correct, hard, retry: entry.retry });
       session.feedback = { title: unknown ? "Answer revealed" : correct ? "Correct" : "Incorrect", hard };
+      setSampleFeedback(session, sampleNumber);
       render("feedback-title");
       queueProgressSync();
     }
@@ -3356,6 +3552,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         renderSlidePreview(false);
         renderRail();
         updateStudyProgress();
+        elements["sample-settings"].hidden = !scenarioVariants.size;
+        elements["sample-exam-questions"].disabled = !samplingPreferences.sampling.enabled;
+        elements["sample-questions"].checked = samplingPreferences.sampling.enabled;
+        elements["sample-exam-questions"].checked = samplingPreferences.examSamples.enabled;
         if (!reviewFormDirty) {
           const { mode, days, retry } = state.reviewSettings;
           elements["review-mode"].value = mode;
@@ -3373,6 +3573,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["history-view"].hidden = true;
       elements["history-actions"].hidden = true;
       let session = sessionForCurrentMode();
+      if (session.feedback?.sample > 1) {
+        const answered = questionById.get(session.items[session.index]?.id);
+        if (!scenarioVariants.has(answered?.id) || !samplingEnabledFor(answered)) nextQuestion(session);
+      }
       skipUnavailable(session);
       if (state.mode === "practice" && session.items.length && session.index >= session.items.length) {
         session = sessionForCurrentMode();
@@ -3416,8 +3620,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function setStudyShortcuts(saved) {
       studyShortcutsEnabled = saved !== "false";
       elements["settings-shortcuts"].checked = studyShortcutsEnabled;
+      const helpKey = elements["unknown-key"].textContent;
       for (const [id, key, title] of [
-        ["unknown-choice", "5"], ["assisted-reveal", "5"],
+        ["unknown-choice", helpKey], ["assisted-reveal", helpKey],
         ["review-again", "R", "Press R to review again"], ["next-question", "Enter Space", "Enter or Space"]
       ]) {
         const button = elements[id];
@@ -3430,7 +3635,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
       for (const button of elements.choices.querySelectorAll("button[data-answer]")) {
-        if (studyShortcutsEnabled) button.setAttribute("aria-keyshortcuts", String(Number(button.dataset.answer) + 1));
+        if (studyShortcutsEnabled && Number(button.dataset.position) <= 5) button.setAttribute("aria-keyshortcuts", button.dataset.position);
         else button.removeAttribute("aria-keyshortcuts");
       }
     }
@@ -3555,11 +3760,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const next = elements["next-question"];
         if (target !== next && target.closest("button, a[href], summary")) return;
         action = next;
-      } else if (/^[1-4]$/.test(event.key) && !elements.choices.hidden) {
-        action = elements.choices.querySelector(`button[data-answer="${Number(event.key) - 1}"]`);
-      } else if (event.key === "5" && elements.feedback.hidden) {
-        action = [elements["unknown-choice"], elements["assisted-reveal"], elements["reveal-response"]]
-          .find(button => !button.hidden);
+      } else if (/^[1-6]$/.test(event.key) && elements.feedback.hidden) {
+        action = !elements.choices.hidden && elements.choices.querySelector(`button[data-position="${event.key}"]`);
+        if (!action && event.key === elements["unknown-key"].textContent) {
+          action = [elements["unknown-choice"], elements["assisted-reveal"], elements["reveal-response"]]
+            .find(button => !button.hidden);
+        }
       } else if (event.key === "r") {
         action = elements["review-again"];
       }
@@ -3698,6 +3904,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       render();
       queueProgressSync();
     });
+    for (const [id, key] of [["sample-questions", "sampling"], ["sample-exam-questions", "examSamples"]]) {
+      elements[id].addEventListener("change", event => {
+        const enabled = event.target.checked;
+        syncStudyStateFromStorage();
+        if (!scenarioVariants.size || blockedByExternalRevision) return;
+        const updatedAt = Math.max(Date.now(), samplingPreferences[key].updatedAt + 1);
+        mergeSamplingPreferences({ [key]: { enabled, updatedAt } });
+        storeSamplingPreferences();
+        render();
+        queueProgressSync();
+      });
+    }
     elements["parked-select"].addEventListener("change", event => {
       if (refreshBeforeAction()) return;
       if (!event.target.value) return;
@@ -3922,7 +4140,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         return;
       }
-      if (event.key === storageKey) {
+      if (event.key === storageKey || event.key === `${storageKey}/scenario-samples`) {
         const previous = state;
         if (syncStudyStateFromStorage()) {
           if (state !== previous) render();
@@ -3951,6 +4169,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         status = `Saved bank could not be loaded (${error.message || "invalid JSON"}); using the default bank.`;
       }
       if (!custom && ["http:", "https:"].includes(window.location.protocol)) {
+        const variants = document.documentElement.hasAttribute("data-scenario-variants")
+          ? fetch(new URL("variants_patch.json", window.location.href), { cache: "no-store" })
+              .then(response => response.ok ? response.json() : null)
+              .catch(() => null)
+          : Promise.resolve(null);
         try {
           const response = await fetch(new URL("questions.json", window.location.href), { cache: "no-store" });
           if (response.ok) {
@@ -3961,6 +4184,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         } catch (error) {
           status = `Adjacent questions.json could not be loaded (${error.message || "network error"}); using the embedded default bank.`;
         }
+        try {
+          const patch = await variants;
+          if (patch && selected === defaultBank && selected.revision === embeddedBank.revision) {
+            defaultVariants = validateScenarioVariants(patch, selected);
+          }
+        } catch { /* Continue with the canonical bank if a sample patch is incompatible. */ }
       }
       if (status && !selected.questions.length) {
         elements["empty-view"].hidden = false;

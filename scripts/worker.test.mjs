@@ -105,6 +105,44 @@ test("legacy Netlify clients save progress without dropping recall history or ac
   assert.deepEqual((await (await sync("4")).json()).records[id].record, { recallAttempts: 3, ...analytics, activityByDay });
 });
 
+test("scenario settings survive saves from versions 2 through 4", async t => {
+  const { env, key, worker } = setup(t);
+  t.mock.method(globalThis, "fetch", (url, init) => worker.fetch(new Request(url, init), env));
+  const url = new URL("https://study.example/api/progress");
+  url.searchParams.set("bank", questionBankId);
+  url.searchParams.set("bankRevision", questionBankRevision);
+  url.searchParams.set("generation", "2");
+  function sync(version, body) {
+    url.searchParams.set("progressVersion", version);
+    return netlifyProgress(new Request(url, {
+      method: body === undefined ? "GET" : "PUT",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body)
+    }));
+  }
+  const id = "W23-24";
+  const scenarioId = "@study/scenario-samples";
+  const scenario = {
+    signature: "study-scenario-samples/v1",
+    record: { sampling: { enabled: false, updatedAt: 123 }, examSamples: { enabled: true, updatedAt: 124 } }
+  };
+  const entry = { signature: "question-v1", record: { recallAttempts: 3, parked: true } };
+  const seeded = { [id]: entry, S24: { signature: "other-v1", record: { due: "2026-12-10" } }, [scenarioId]: scenario };
+  assert.equal((await sync("5", { revision: 0, records: seeded })).status, 200);
+  for (const version of ["2", "3", "4"]) {
+    const snapshot = await (await sync(version)).json();
+    delete snapshot.records[scenarioId];
+    snapshot.records[id].record.recallAttempts += 1;
+    assert.equal((await sync(version, snapshot)).status, 200);
+    assert.equal((await sync(version, snapshot)).status, 409);
+  }
+  const current = await (await sync("5")).json();
+  assert.deepEqual(current.records, { ...seeded, [id]: { ...entry, record: { recallAttempts: 6, parked: true } } });
+  current.records[scenarioId].record.examSamples = { enabled: false, updatedAt: 125 };
+  assert.equal((await sync("5", current)).status, 200);
+  assert.deepEqual((await (await sync("5")).json()).records, current.records);
+});
+
 test("validates the request and bounds a chunked body without Content-Length", async t => {
   const { database, progress } = setup(t);
   assert.equal((await progress({ token: null })).status, 401);
@@ -136,6 +174,11 @@ test("serves embedded resources and forwards known PDFs with Range and HEAD inta
   const fetch = (route, init) => worker.fetch(new Request(new URL(route, "https://study.example"), init), env);
   assert.equal(await (await fetch("/")).text(), "<html>Study app</html>");
   assert.deepEqual(await (await fetch("/questions.json")).json(), { questions: [] });
+  assert.equal((await fetch("/variants_patch.json")).status, 404);
+  const sidecar = '{"G1-1":[{"id":"v2"},{"id":"v3"}]}';
+  const variantsWorker = createWorker("<html>Study app</html>", '{"questions":[]}', {}, [], sidecar);
+  const patch = await variantsWorker.fetch(new Request("https://study.example/variants_patch.json"), env);
+  assert.equal(await patch.text(), sidecar);
   assert.equal(await (await fetch("/assets/test.png", { method: "HEAD" })).text(), "");
   assert.deepEqual(Array.from(new Uint8Array(await (await fetch("/assets/test.png")).arrayBuffer())), [1, 2, 3]);
   assert.equal((await fetch("/slides/L1.pdf")).status, 404);

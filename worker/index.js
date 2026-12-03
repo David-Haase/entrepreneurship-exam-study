@@ -141,7 +141,7 @@ function serve(request, body, contentType) {
   });
 }
 
-export function createWorker(appHtml, questionBank, figures = {}, assetPaths = []) {
+export function createWorker(appHtml, questionBank, figures = {}, assetPaths = [], scenarioVariants = null) {
   const assets = new Set(assetPaths);
   return {
     async fetch(request, env) {
@@ -156,6 +156,9 @@ export function createWorker(appHtml, questionBank, figures = {}, assetPaths = [
       }
       if (url.pathname === "/questions.json") {
         return serve(request, questionBank, "application/json; charset=utf-8");
+      }
+      if (url.pathname === "/variants_patch.json" && scenarioVariants !== null) {
+        return serve(request, scenarioVariants, "application/json; charset=utf-8");
       }
       const figure = Object.hasOwn(figures, url.pathname) ? figures[url.pathname] : undefined;
       if (env.ASSETS && (figure || assets.has(url.pathname))) {

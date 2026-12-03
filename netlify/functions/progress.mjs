@@ -3,6 +3,8 @@ import { questionBankId, questionBankRevision, retiredQuestionIds, revisedQuesti
 const progressEndpoint = "https://entrepreneurship-study.johannakrickow.chatgpt.site/api/progress";
 const maxBody = 1024 * 1024;
 const responseHeaders = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
+const scenarioRecordId = "@study/scenario-samples";
+const scenarioSignature = "study-scenario-samples/v1";
 
 export const config = { path: "/api/progress" };
 
@@ -91,8 +93,9 @@ export default async function progress(request) {
   search.delete("generation");
   const prune = search.getAll("bank").length === 1 && search.get("bank") === questionBankId;
   const version = search.get("progressVersion");
-  const legacy = version !== "4";
-  const currentClient = search.get("bankRevision") === questionBankRevision && ["2", "3", "4"].includes(version);
+  const legacyAnalytics = !["4", "5"].includes(version);
+  const legacyScenarios = prune && version !== "5";
+  const currentClient = search.get("bankRevision") === questionBankRevision && ["2", "3", "4", "5"].includes(version);
   if (prune && request.method === "PUT" && !currentClient) {
     return Response.json({ error: "reload_after_bank_update" }, { status: 410, headers: responseHeaders });
   }
@@ -121,26 +124,32 @@ export default async function progress(request) {
       redirect: "error",
       signal
     });
-    if ((prune || legacy) && body && contentType.split(";", 1)[0].trim().toLowerCase() === "application/json") {
+    if ((prune || legacyAnalytics) && body && contentType.split(";", 1)[0].trim().toLowerCase() === "application/json") {
       let progress;
       try {
         progress = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
       } catch { /* Leave invalid payloads for the upstream validator. */ }
       if (progress?.records && typeof progress.records === "object" && Number.isSafeInteger(progress.revision)) {
         const retained = prune ? withoutObsoleteRecords(progress) : progress;
-        if (legacy) {
-          // A legacy client sends the whole profile without the fields it cannot read.
+        if (legacyAnalytics || legacyScenarios) {
+          // A legacy client may send the whole profile without fields it cannot read.
           const previous = await send("GET");
           if (!previous.ok) return relay(previous);
           const stored = await previous.json();
-          if (stored.revision === retained.revision) preserveAnalytics(retained, stored, version);
+          if (stored.revision === retained.revision) {
+            if (legacyAnalytics) preserveAnalytics(retained, stored, version);
+            if (legacyScenarios && stored.records?.[scenarioRecordId]?.signature === scenarioSignature) {
+              retained.records[scenarioRecordId] = stored.records[scenarioRecordId];
+            }
+          }
+          body = JSON.stringify(retained);
         }
-        if (legacy || retained !== progress) body = JSON.stringify(retained);
+        else if (retained !== progress) body = JSON.stringify(retained);
       }
     }
     const upstream = await send(request.method, body);
     const response = prune && request.method === "GET" ? await pruneStoredProgress(upstream, send) : relay(upstream);
-    return legacy ? await withoutUnsupportedAnalytics(response, version) : response;
+    return legacyAnalytics ? await withoutUnsupportedAnalytics(response, version) : response;
   } catch {
     return Response.json({ error: "progress_unavailable" }, { status: 503, headers: responseHeaders });
   }

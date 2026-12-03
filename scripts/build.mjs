@@ -14,9 +14,16 @@ if (args[0] === "--move-to") {
   }
   moveToOrigin = target.origin;
 }
+const patchArgument = args.indexOf("--variants-patch");
+const patchPath = patchArgument < 0
+  ? path.join(root, "variants_patch.json")
+  : path.resolve(args.splice(patchArgument, 2)[1] || "");
+const variantsJson = patchArgument >= 0 || existsSync(patchPath)
+  ? JSON.stringify(JSON.parse(readFileSync(patchPath, "utf8")))
+  : null;
 const [flag, pdfDirectory, ...extra] = args;
 if (extra.length || (flag !== undefined && (flag !== "--source-pdfs" || !pdfDirectory))) {
-  throw new Error("Usage: node scripts/build.mjs [--netlify | --move-to <HTTPS origin>] [--source-pdfs <study directory>]");
+  throw new Error("Usage: node scripts/build.mjs [--netlify | --move-to <HTTPS origin>] [--source-pdfs <study directory>] [--variants-patch <file>]");
 }
 
 const sourceHtml = readFileSync(path.join(root, "app.html"), "utf8");
@@ -27,7 +34,8 @@ const { figureFallbacks = {}, ...bank } = JSON.parse(embeddedBank[2]);
 const bankJson = JSON.stringify(bank);
 const bootstrapBankJson = JSON.stringify({ ...bank, questions: [] }).replaceAll("<", "\\u003c");
 const hostingAttributes = 'data-progress-sync="enabled"' +
-  (moveToOrigin ? ` data-move-to-origin="${moveToOrigin}"` : "");
+  (moveToOrigin ? ` data-move-to-origin="${moveToOrigin}"` : "") +
+  (variantsJson ? " data-scenario-variants" : "");
 const html = sourceHtml
   .replace(/<html(?=[\s>])/, `<html ${hostingAttributes}`)
   .replace(embeddedBankPattern, (_match, open, _json, close) => `${open}${bootstrapBankJson}${close}`);
@@ -75,7 +83,7 @@ if (!manifest.project_id || manifest.d1 !== "DB" || manifest.static != null) {
   throw new Error("The Worker requires a Sites project id and the DB binding.");
 }
 const worker = readFileSync(path.join(root, "worker/index.js"), "utf8");
-const workerArguments = [html, bankJson, figures, staticPaths.map(filename => `/${filename}`)];
+const workerArguments = [html, bankJson, figures, staticPaths.map(filename => `/${filename}`), variantsJson];
 const entrypoint = `${worker}\nexport default createWorker(${workerArguments.map(value => JSON.stringify(value)).join(", ")});\n`;
 
 const dist = path.join(root, "dist");
@@ -86,6 +94,7 @@ mkdirSync(path.join(dist, "server"), { recursive: true });
 mkdirSync(path.join(dist, ".openai"), { recursive: true });
 writeFileSync(path.join(dist, "server/index.js"), entrypoint);
 writeFileSync(path.join(assets, "questions.json"), bankJson);
+if (variantsJson) writeFileSync(path.join(assets, "variants_patch.json"), variantsJson);
 if (netlify) writeFileSync(path.join(assets, "index.html"), html);
 cpSync(hosting, path.join(dist, ".openai/hosting.json"));
 cpSync(path.join(root, "drizzle"), path.join(dist, ".openai/drizzle"), { recursive: true });
