@@ -2,7 +2,7 @@
 
 Live tracker for the `restructure/architecture` branch. Updated at every checkpoint; removed when the branch merges.
 
-**Updated:** 2026-12-03 20:57 CET
+**Updated:** 2026-12-03 21:23 CET
 
 **Production:** untouched. Nothing pushed or deployed. Lambda redeploys only with David's go-ahead.
 
@@ -39,11 +39,12 @@ Live tracker for the `restructure/architecture` branch. Updated at every checkpo
 - `npm run check` is the full gate (D17): format, lint, types, server tests, build, and the browser suite against its own fresh build on port 4175. Green; mutation check catches all 5 breaks.
 - Pre-Vite leftovers deleted (`app.html`, `scripts/build.mjs`, `scripts/preview.mjs`, `course-pdfs/`, the two one-off e2e skills); moved client code formatted with Prettier (minified JS and CSS identical before and after).
 
+- Two-tab spec (`tests/e2e/tabs.spec.ts`), green on the baseline and the new build.
 - `README.md` (run, check, structure, editing questions; slide-preview command proven) and CI (`.github/workflows/ci.yml`: `npm run check` on macOS because the screenshots are macOS renders; actions pinned by commit). The leftover Sites section in `aws/README.md` is gone.
 
 ## In progress
 
-- Design agent `96576c82`: module plan for the client split (module map, state model, ESLint constraints, `course.json`, step sequence, unit tests). Gemini critiques the plan before implementation starts.
+- Client split per [client-split-plan.md](client-split-plan.md) (designed by an agent, critiqued by Gemini: "proceed with listed changes", all applied). Step 0 next: protocol-path specs proven on the baseline.
 
 ## Next, in order
 
