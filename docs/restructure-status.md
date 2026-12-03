@@ -2,7 +2,7 @@
 
 Live tracker for the `restructure/architecture` branch. Updated at every checkpoint; removed when the branch merges.
 
-**Updated:** 2026-12-03 21:23 CET
+**Updated:** 2026-12-03 21:43 CET
 
 **Production:** untouched. Nothing pushed or deployed. Lambda redeploys only with David's go-ahead.
 
@@ -44,7 +44,9 @@ Live tracker for the `restructure/architecture` branch. Updated at every checkpo
 
 ## In progress
 
-- Client split per [client-split-plan.md](client-split-plan.md) (designed by an agent, critiqued by Gemini: "proceed with listed changes", all applied). Step 0 next: protocol-path specs proven on the baseline.
+- Client split per [client-split-plan.md](client-split-plan.md) (designed by an agent, critiqued by Gemini: "proceed with listed changes", all applied).
+  - Step 0 done: `tests/e2e/protocol.spec.ts` (409 retry, 410, invalid resume link, block by a newer bank in another tab), green on the baseline and the new build; suite now 81 tests. Found that the block is silent in the study view (F6).
+  - Step 1 running (agent `e38eccbb`): lint guard rails, `core/types`, `core/fingerprint`, `core/dates`, pinned fingerprint and content tests, import-cycle test. Files are written; the agent is running the gate. Then: re-run `npm run check`, commit, start step 2.
 
 ## Next, in order
 
