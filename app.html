@@ -424,11 +424,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-weight: 650;
     }
     .slide-expand:hover, .slide-viewer-close:hover { background: var(--soft); }
+    .slide-preview-media { position: relative; margin-top: 0.45rem; }
+    .slide-preview-media > a { display: block; }
+    .slide-preview-media > a:has(img[hidden]) { display: none; }
+    .slide-preview-media .slide-expand {
+      position: absolute;
+      inset: 0.5rem 0.5rem auto auto;
+      box-shadow: 0 1px 5px rgb(23 38 60 / 16%);
+      font-size: 0.78rem;
+    }
     .slide-preview img {
       display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
-      margin-top: 0.45rem;
       border: 1px solid var(--line);
       background: var(--paper);
       object-fit: contain;
@@ -1098,13 +1106,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <figcaption class="slide-preview-caption">
                 <strong id="slide-preview-label"></strong>
                 <a id="slide-preview-link" class="slide-preview-link" target="_blank" rel="noopener noreferrer">Open PDF</a>
-                <button id="expand-slide" class="slide-expand" type="button" aria-label="Expand slide" aria-haspopup="dialog" aria-controls="slide-viewer" hidden>Expand</button>
               </figcaption>
               <div id="slide-peek-tools" class="slide-peek-tools" hidden>
                 <p id="slide-peek-note"></p>
                 <button id="hide-slide" class="text-button" type="button" aria-controls="slide-preview">Hide slide</button>
               </div>
-              <img id="slide-preview-image" alt="" loading="eager" decoding="async">
+              <div class="slide-preview-media">
+                <a id="slide-preview-image-link" aria-label="Open slide PDF in a new tab" target="_blank" rel="noopener noreferrer">
+                  <img id="slide-preview-image" alt="" loading="eager" decoding="async">
+                </a>
+                <button id="expand-slide" class="slide-expand" type="button" aria-label="Expand slide" aria-haspopup="dialog" aria-controls="slide-viewer" hidden>Expand</button>
+              </div>
               <p id="slide-preview-unavailable" class="slide-preview-unavailable" hidden>Preview unavailable. Open the PDF to see the slide.</p>
             </figure>
           </form>
@@ -2771,6 +2783,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       label.textContent = source.textContent;
       label.title = source.textContent;
       elements["slide-preview-link"].href = href;
+      elements["slide-preview-image-link"].href = href;
       if (!preview) {
         image.removeAttribute("src");
         image.hidden = true;
