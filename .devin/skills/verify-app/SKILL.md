@@ -67,7 +67,7 @@ agent-browser --session verify-app close   # when you opened it
 - `node scripts/verify/serve.ts start|stop|status [--port N] [--no-build]`: instance lifecycle (sections 1 and 5); `status` prints the pid, log and doctor line.
 - `node scripts/verify/doctor.ts [--port N]`: the health check (section 2).
 - `node scripts/verify/drive.ts <spec.js> [--port N] [playwright args]`: doctor, then `playwright test` on one drive with `scripts/verify/playwright.drive.config.ts` (the suite's config with trace and screenshots on and output in the run).
-- `node scripts/verify/mutation-check.ts`: the suite's own verification, about 2 minutes. A control build must pass the whole suite; then each mutation in the `mutations` list at the top of the file is built into a temp outDir, served on a free port, and must make the suite fail. Prints one line per mutation (`caught`, `MISSED` or `error`, with the failing count) and exits 1 on any miss or error.
+- `node scripts/verify/mutation-check.ts`: the suite's own verification, about 7 minutes. A control build must pass the whole suite; then each mutation in the `mutations` list at the top of the file is built into a temp outDir, served on a free port, and must make the suite fail. Prints one line per mutation (`caught`, `MISSED` or `error`, with the failing count) and exits 1 on any miss or error.
 - `scripts/verify/lib.ts`: shared pidfile, port and doctor code.
 
 Run the mutation check after changing the suite or code a mutation targets. An `error` line saying a search string was found 0 or 2 times means the code moved: point the mutation at the equivalent code, keeping the same break. A `MISSED` line is a gap in the suite; report it.

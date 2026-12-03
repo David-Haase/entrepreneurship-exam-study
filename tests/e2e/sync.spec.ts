@@ -82,7 +82,7 @@ test("sync sends versioned, authorised requests: GET on load, then GET and PUT a
   const key = await deviceKey(page);
   expect(key).toMatch(/^[0-9a-f]{64}$/);
   // A fresh profile has nothing to upload, so loading only reads.
-  expect(calls.length).toBeGreaterThan(0);
+  expect(calls).toHaveLength(1);
   expect(calls.every(call => call.method() === "GET")).toBe(true);
   await expectProgressRequest(requireValue(calls[0], "initial progress request"), key, "GET");
 

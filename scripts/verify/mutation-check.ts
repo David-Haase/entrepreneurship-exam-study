@@ -39,6 +39,72 @@ const mutations = [
     file: "src/client/styles/question.css",
     search: "padding: 0.62rem 0.8rem;",
     replace: "padding: 0.7rem 0.8rem;"
+  },
+  {
+    name: "sync gives up after a 409 instead of retrying",
+    file: "src/client/main.js",
+    search: "if (uploaded.status === 409) continue;",
+    replace: "if (uploaded.status === 409) break;"
+  },
+  {
+    name: "sync no longer recognises a 410",
+    file: "src/client/main.js",
+    search: "if (uploaded.status === 410) {",
+    replace: "if (uploaded.status === 411) {"
+  },
+  {
+    name: "progress saves skip the cross-tab Web Lock",
+    file: "src/client/main.js",
+    search: "if (!navigator.locks) {",
+    replace: "if (true) {"
+  },
+  {
+    name: "no pending-progress copy while a save waits",
+    file: "src/client/main.js",
+    search: "if (needsSave) sessionStorage.setItem(pendingKey, progress);",
+    replace: "if (false && needsSave) sessionStorage.setItem(pendingKey, progress);"
+  },
+  {
+    name: "a reload ignores pending-progress",
+    file: "src/client/main.js",
+    search: "if (pending?.bankRevision === activeBankRevision) mergeStoredProgress(pending);",
+    replace: "if (false && pending?.bankRevision === activeBankRevision) mergeStoredProgress(pending);"
+  },
+  {
+    name: "other tabs' progress writes are ignored",
+    file: "src/client/main.js",
+    search: "if (event.key === storageKey || event.key === `${storageKey}/scenario-samples`) {",
+    replace: "if (event.key === `${storageKey}/scenario-samples`) {"
+  },
+  {
+    name: "other tabs' bank imports are ignored",
+    file: "src/client/main.js",
+    search: "if (event.key === customBankKey || event.key === null) {",
+    replace: "if (event.key === null) {"
+  },
+  {
+    name: "any non-empty pair link is accepted",
+    file: "src/client/main.js",
+    search: "const validLink = supplied !== null && syncKeyPattern.test(supplied);",
+    replace: "const validLink = supplied !== null && supplied.length > 0;"
+  },
+  {
+    name: "sync uploads despite an external bank revision",
+    file: "src/client/main.js",
+    search: "if (!isCurrent() || blockedByExternalRevision) return;",
+    replace: "if (!isCurrent()) return;"
+  },
+  {
+    name: "sync sends an empty bankRevision",
+    file: "src/client/main.js",
+    search: 'endpoint.searchParams.set("bankRevision", embeddedBank.revision || "");',
+    replace: 'endpoint.searchParams.set("bankRevision", "");'
+  },
+  {
+    name: "sync does not merge the server's records",
+    file: "src/client/main.js",
+    search: "const { changed } = mergeProgress(remote.records);",
+    replace: "const { changed } = { changed: false };"
   }
 ] as const;
 

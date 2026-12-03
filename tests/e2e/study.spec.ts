@@ -55,7 +55,7 @@ test("multiple-choice answers show feedback, sources and update the counters", a
   await expect(page.locator("#feedback-title")).toHaveText("Correct");
   await expect(page.locator("#feedback-title")).toHaveClass(/(^|\s)correct(\s|$)/);
   await expect(page.locator("#feedback-answers .choice-status")).toHaveText(["Your correct answer"]);
-  await expectExplanation(page, first);
+  await expectExplanation(page, first, order);
   await expect(page.locator("#card-stats span")).toHaveText(["1 practice", "1/1 correct (100%)", "Review 3 Dec"]);
   await expect(page.locator("#question-status")).toBeHidden();
   await expect(page.locator("#review-again")).toBeVisible();

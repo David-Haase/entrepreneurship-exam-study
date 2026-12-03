@@ -3,6 +3,7 @@ import {
   answer,
   currentCard,
   deviceKey,
+  displayedOrder,
   expect,
   expectExplanation,
   expectSnapshot,
@@ -59,10 +60,11 @@ test("eligible practice cards rotate to the next scenario sample after a correct
   await expect(page.locator("#origin")).toHaveText("Generated practice question");
   await expectSnapshot(page, "scenario-sample-2.png");
 
+  const order = await displayedOrder(page);
   await answer(page, "correct");
   await expect(page.locator("#feedback-title")).toHaveText("Correct");
   await expect(badge).toHaveText("Sample 2/3");
-  await expectExplanation(page, sample);
+  await expectExplanation(page, sample, order);
   await expect(page.locator("#review-again")).toBeVisible();
   await expect
     .poll(async () => (await savedProgress(page))?.records?.[card.id])

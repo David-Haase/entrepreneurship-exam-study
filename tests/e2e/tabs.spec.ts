@@ -99,11 +99,23 @@ test("each tab keeps its own mode, filters and queue position", async ({ page })
     expect(nextFirstCard.id).not.toBe(firstCard.id);
     await switchMode(page, "history");
 
+    await expect(second.locator('[data-mode="practice"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(second.locator("#origin-filter")).toHaveValue("generated");
+    expect((await currentCard(second)).id).toBe(secondCard.id);
+
+    // Progress is shared, but each tab restores its own view after a reload.
+    await expect
+      .poll(async () => (await savedProgress(page))?.records?.[firstCard.id])
+      .toMatchObject({ lastResult: "correct" });
+    await reloadApp(page);
+    await reloadApp(second);
     await expect(page.locator('[data-mode="history"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#origin-filter")).toHaveValue("original");
     await expect(second.locator('[data-mode="practice"]')).toHaveAttribute("aria-pressed", "true");
     await expect(second.locator("#origin-filter")).toHaveValue("generated");
     expect((await currentCard(second)).id).toBe(secondCard.id);
+    await switchMode(page, "practice");
+    expect((await currentCard(page)).id).toBe(nextFirstCard.id);
   } finally {
     await second.close();
   }
@@ -130,6 +142,18 @@ test("a custom bank imported in one tab reconfigures the other tab", async ({ pa
 
 test("a reload restores an answer from pending-progress while another tab holds the save lock", async ({ page }) => {
   const { bank } = await studyData();
+  // The progress API accepts uploads but never returns them, so after the reload the answer can only come from
+  // this tab's pending-progress copy.
+  const uploads: unknown[] = [];
+  await page.context().route("**/api/progress**", async route => {
+    const request = route.request();
+    if (request.method() === "PUT") uploads.push(request.postDataJSON());
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(request.method() === "PUT" ? { revision: 1 } : { revision: 0, records: {} })
+    });
+  });
   await openApp(page);
   const second = await openSecondTab(page);
   const key = await progressKey(page);
@@ -173,6 +197,7 @@ test("a reload restores an answer from pending-progress while another tab holds 
         return pending;
       }, pendingKey);
     await expect.poll(readPending).not.toBeNull();
+    await expect.poll(() => uploads.length).toBe(1);
     expect((await savedProgress(page))?.records).toEqual({});
     expect(await readPending()).toMatchObject({
       records: {
@@ -190,6 +215,9 @@ test("a reload restores an answer from pending-progress while another tab holds 
     await expect(page.locator("#questions-done")).toHaveText(`1/${String(bank.questions.length)}`);
     expect((await savedProgress(page))?.records).toEqual({});
     expect(await readPending()).toMatchObject({ records: { [card.id]: { lastResult: "correct" } } });
+    // The restored answer is uploaded again, since the server still has nothing.
+    expect(uploads).toHaveLength(2);
+    expect(uploads[1]).toMatchObject({ revision: 0, records: { [card.id]: { record: { lastResult: "correct" } } } });
 
     await second.evaluate(() => {
       (window as Window & { releasePendingSaveLock?: () => void }).releasePendingSaveLock?.();

@@ -85,6 +85,7 @@ export interface StudyData {
 
 export interface StoredProgress {
   records?: Record<string, unknown>;
+  questionSignatures?: Record<string, string>;
   reviewSettings?: { mode: string; days: number; retry: boolean };
   sampling?: { enabled: boolean };
   examSamples?: { enabled: boolean };
@@ -241,9 +242,9 @@ export async function currentCard(page: Page): Promise<Card> {
   let matches = cards.filter(
     card =>
       card.stem === shown.stem &&
-      (!shown.options.length ||
-        (shown.options.length === card.options.length &&
-          shown.options.every(({ index, text }) => card.options[index] === text)))
+      // Only free-response cards render without choice buttons.
+      shown.options.length === card.options.length &&
+      shown.options.every(({ index, text }) => card.options[index] === text)
   );
   if (new Set(matches.map(card => card.id)).size > 1) {
     matches = matches.filter(
@@ -297,17 +298,47 @@ export async function advanceUntil(page: Page, wanted: (card: Card) => boolean, 
   throw new Error(`No matching card within ${String(limit)} cards`);
 }
 
-/** The app renumbers "Option B" references to the shuffled positions, so only compare plain explanations. */
-export async function expectExplanation(page: Page, card: Card) {
-  const explanation = page.locator("#explanation");
-  if (/\b[Oo]ptions? [A-E]\b/.test(card.explanation) || ["W23-24", "S25-1"].includes(card.id)) {
-    await expect(explanation).not.toBeEmpty();
-  } else {
-    await expect(explanation).toHaveText(card.explanation);
+/** Original option indices in the order the choice buttons are displayed; read it before answering. */
+export const displayedOrder = (page: Page) =>
+  page
+    .locator("#choices button[data-answer]")
+    .evaluateAll(buttons => buttons.map(button => Number((button as HTMLElement).dataset.answer)));
+
+/** Explanations that name answer letters without "Option", and the wording the app shows for each phrase. */
+const letterPhrases: Record<string, [string, (position: (letter: string) => number) => string][]> = {
+  "W23-24": [
+    ["novelty in C", at => `novelty in option ${String(at("C"))}`],
+    ["B captures the three activities", at => `Option ${String(at("B"))} captures the three activities`]
+  ],
+  "S25-1": [["Both B and C", at => `Both options ${String(at("B"))} and ${String(at("C"))}`]]
+};
+
+/**
+ * The shown explanation. References to answer letters ("Option B") are shown as the 1-based positions of the
+ * shuffled options, so a card with such references needs the `order` read with `displayedOrder` before answering.
+ */
+export async function expectExplanation(page: Page, card: Card, order?: number[]) {
+  const phrases = (letterPhrases[card.id] ?? []).filter(([phrase]) => card.explanation.includes(phrase));
+  if (!/\b[Oo]ptions? [A-E]\b/.test(card.explanation) && !phrases.length) {
+    await expect(page.locator("#explanation")).toHaveText(card.explanation);
+    return;
   }
+  if (!order) throw new Error(`${card.id} refers to answer letters; pass the displayed option order`);
+  const position = (letter: string) => order.indexOf(letter.charCodeAt(0) - 65) + 1;
+  let expected = card.explanation.replace(
+    /(\b[Oo]ptions? )([A-E])(?: (and|or) ([A-E]))?\b/g,
+    (text, label: string, first: string, join: string | undefined, second: string | undefined) =>
+      !position(first) || (second && !position(second))
+        ? text
+        : `${label}${String(position(first))}${second ? ` ${String(join)} ${String(position(second))}` : ""}`
+  );
+  for (const [phrase, shown] of phrases) expected = expected.replace(phrase, shown(position));
+  await expect(page.locator("#explanation")).toHaveText(expected);
 }
 
-export const deviceKey = (page: Page) => page.evaluate(key => localStorage.getItem(key) ?? "", KEYS.device);
+/** The device key this browser stores; fails when there is none. */
+export const deviceKey = async (page: Page) =>
+  requireValue(await page.evaluate(key => localStorage.getItem(key), KEYS.device), "stored device key");
 
 export async function progressKey(page: Page, bankId?: string) {
   const id = bankId ?? (await studyData()).bank.id;
@@ -328,13 +359,23 @@ export async function savedProgress(page: Page, suffix = "") {
   }, key);
 }
 
+/** Web Locks are granted in request order, so once this request is granted every progress save queued before it ran. */
+export async function progressSavesSettled(page: Page) {
+  await page.evaluate(name => navigator.locks.request(name, () => undefined), await progressKey(page));
+}
+
 export const localStorageKeys = (page: Page) => page.evaluate(() => Object.keys(localStorage).sort());
 
 /** What the progress API holds for a device key. */
 export async function serverProgress(request: APIRequestContext, key: string): Promise<ServerProgress> {
   const { bank } = await studyData();
   const response = await request.get("/api/progress", {
-    params: { bank: bank.id, generation: "2", bankRevision: bank.revision ?? "", progressVersion: "6" },
+    params: {
+      bank: bank.id,
+      generation: "2",
+      bankRevision: requireValue(bank.revision, "bank revision"),
+      progressVersion: "6"
+    },
     headers: { Authorization: `Bearer ${key}` }
   });
   expect(response.status()).toBe(200);
@@ -349,7 +390,7 @@ export async function expectProgressRequest(request: Request, key: string, metho
   expect(Object.fromEntries(url.searchParams)).toEqual({
     bank: bank.id,
     generation: "2",
-    bankRevision: bank.revision ?? "",
+    bankRevision: requireValue(bank.revision, "bank revision"),
     progressVersion: "6"
   });
   const headers = await request.allHeaders();
@@ -399,7 +440,12 @@ export async function chooseFile(page: Page, trigger: Locator, file: Download | 
 export async function expectSnapshot(page: Page, name: string, { fullPage = true, mask = [] as Locator[] } = {}) {
   await page.mouse.move(0, 0);
   await expect
-    .poll(() => page.evaluate(() => [...document.images].every(image => !image.checkVisibility() || image.complete)))
+    .poll(() =>
+      page.evaluate(() =>
+        // `complete` is also true for a broken image, so a loaded one needs a decoded width.
+        [...document.images].every(image => !image.checkVisibility() || (image.complete && image.naturalWidth > 0))
+      )
+    )
     .toBe(true);
   await expect(page).toHaveScreenshot(name, {
     fullPage,

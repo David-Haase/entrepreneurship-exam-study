@@ -22,12 +22,13 @@ test.describe("first run", () => {
 
   test("quick tour opens once, walks through every step and stays closed after reload", async ({ page }) => {
     const { bank, variants } = await studyData();
-    const exampleId =
-      "W23-27" in variants ? "W23-27" : requireValue(Object.keys(variants)[0], "sampled example question id");
+    // course.json names W23-27, an exam question with scenario samples, as the tour's example.
+    const exampleId = "W23-27";
     const example = requireValue(
       bank.questions.find(question => question.id === exampleId),
       "sampled example question"
     );
+    expect(example.kind).toBe("original");
     const samples = requireValue(variants[exampleId], `scenario samples for ${exampleId}`);
     const tour = page.locator("#quick-tour");
     const next = page.locator("#tour-next");
@@ -79,14 +80,13 @@ test.describe("first run", () => {
     await expect(tour).toHaveAttribute("data-walkthrough", "");
     await expect(page.locator("#settings-view")).toBeVisible();
     await expect(page.locator("#sample-settings")).toHaveAttribute("data-tour-highlight", "");
-    const exam = example.kind === "original";
     await expect(page.locator("#tour-sample-status")).toHaveText("Sample 1/3");
     await expect(page.locator("#tour-sample-stem")).toHaveText(example.stem);
-    if (exam) await expect(page.locator("#tour-exam-wording")).toHaveText("Original wording");
+    await expect(page.locator("#tour-exam-wording")).toHaveText("Original wording");
     await page.locator("#tour-next-sample").click();
-    await expect(page.locator("#tour-sample-status")).toHaveText(exam ? "Practice sample 2/3" : "Sample 2/3");
+    await expect(page.locator("#tour-sample-status")).toHaveText("Practice sample 2/3");
     await expect(page.locator("#tour-sample-stem")).toHaveText(requireValue(samples[0], "first tour sample").stem);
-    if (exam) await expect(page.locator("#tour-exam-wording")).toHaveText("Modified");
+    await expect(page.locator("#tour-exam-wording")).toHaveText("Modified");
     await expectSnapshot(page, "tour-sample-rotation.png", { fullPage: false });
     await page.locator("#tour-next-sample").click();
     await expect(page.locator("#tour-sample-stem")).toHaveText(requireValue(samples[1], "second tour sample").stem);
