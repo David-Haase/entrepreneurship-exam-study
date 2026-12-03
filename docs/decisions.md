@@ -64,6 +64,7 @@ One entry per decision: what was chosen, why, what was rejected, and its state o
 
 - TS 6.0.3 pinned (typescript-eslint does not support TS 7 yet). `strict`, `noUncheckedIndexedAccess`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `.ts` import extensions.
 - Node 22.18+ runs `.ts` tests directly with `node --test`; no test transpiler.
+- Scripts are TypeScript too, with no Python or system tools. `scripts/render-slide-previews.ts` replaced the pypdfium2 + Pillow script: it renders with the PDFium WebAssembly build in `@hyzyla/pdfium` 3.0.0 and encodes with libwebp from `@jsquash/webp` 1.5.0, and reproduces all 160 committed previews byte for byte (the Python script, rerun with pypdfium2 5.15.2, reproduced 155). `@embedpdf/pdfium` 2.15.1 was rejected: its PDFium build differs in 155 of 160 previews. `tests/content/slide-previews.test.ts` fails when an upgrade of either package changes the output.
 
 ## D10 Lambda packaging
 

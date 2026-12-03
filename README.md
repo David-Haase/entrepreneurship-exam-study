@@ -32,9 +32,9 @@ Runs formatting, lint, type checks, the unit and server tests, the production bu
 
 ## Editing questions
 
-Every change to `questions.json` is a new question-bank revision: open tabs ask to reload, and a question whose text changes starts over unless the release migrates its progress. See the contract in `docs/architecture.md` before editing. Slide previews are rendered from the lecture PDFs:
+Every change to `questions.json` is a new question-bank revision: open tabs ask to reload, and a question whose text changes starts over unless the release migrates its progress. See the contract in `docs/architecture.md` before editing. Slide previews are rendered from the lecture PDFs into `public/slide-previews/`:
 
 ```sh
-uv run scripts/render-slide-previews.py \
+npm run render:slide-previews -- \
   content/courses/tum-entrepreneurship/questions.json content/courses/tum-entrepreneurship/public
 ```

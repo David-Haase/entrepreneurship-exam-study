@@ -10,6 +10,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "build:lambda": "node scripts/build-lambda.ts",
+    "render:slide-previews": "node scripts/render-slide-previews.ts",
     "test": "node --test \"tests/{unit,server,content}/**/*.test.ts\"",
     "test:e2e": "playwright test",
     "verify:serve": "node scripts/verify/serve.ts",
@@ -29,6 +30,8 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@hyzyla/pdfium": "3.0.0",
+    "@jsquash/webp": "1.5.0",
     "@netlify/zip-it-and-ship-it": "16.6.0",
     "@playwright/test": "1.65.1",
     "@types/node": "22.20.7",
