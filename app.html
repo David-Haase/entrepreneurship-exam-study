@@ -285,8 +285,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       white-space: nowrap;
     }
     .sources-toggle:hover, .sources-toggle[aria-expanded="true"] { border-color: var(--action); background: var(--soft); }
-    .source-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem; }
-    #slide-preview-toggle[aria-pressed="true"] { border-color: var(--action); background: var(--soft); }
+    #question-meta-toggle { justify-self: end; }
 
     .question {
       max-width: 62ch;
@@ -783,8 +782,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .sheet { padding: 0.85rem 0.8rem 1rem; border-radius: 13px; }
       .question-context { grid-template-columns: minmax(0, 1fr) auto; gap: 0.28rem 0.5rem; font-size: 0.78rem; }
       .question-origin { grid-column: 1 / -1; }
-      .source-controls { gap: 0.24rem; }
-      .source-controls .sources-toggle { padding-inline: 0.4rem; }
+      #question-meta-toggle { padding-inline: 0.4rem; }
       .slide-preview { margin-top: 0.65rem; padding: 0.45rem; }
       .slide-preview img { max-height: 10.5rem; }
       .slide-peek-open .slide-preview img { max-height: none; }
@@ -888,10 +886,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span id="question-status" class="question-status" hidden></span>
               <span id="sample-status" class="question-status" hidden></span>
             </div>
-            <div class="source-controls">
-              <button type="button" class="sources-toggle" id="question-meta-toggle" aria-expanded="false" aria-controls="question-meta">Show sources</button>
-              <button type="button" class="sources-toggle" id="slide-preview-toggle" aria-pressed="false" aria-controls="slide-preview" title="Show the referenced slide after answering">Slide preview</button>
-            </div>
+            <button type="button" class="sources-toggle" id="question-meta-toggle" aria-expanded="false" aria-controls="question-meta">Show sources</button>
           </div>
           <dl id="question-meta" class="citations question-citations" hidden>
             <div><dt>Lecture source</dt><dd id="lecture-source"></dd></div>
@@ -2533,10 +2528,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         elements["additional-source"].firstElementChild;
     }
 
+    function automaticSlidePreviewEnabled() {
+      return slidePreviewPreference ?? desktopSlideScreen.matches;
+    }
+
     function renderSlidePreview(answered, peekOpen = false) {
       const image = elements["slide-preview-image"];
-      const autoPreview = elements["slide-preview-toggle"].getAttribute("aria-pressed") === "true";
-      const source = !elements["question-view"].hidden && (autoPreview || peekOpen) && referencedSlide();
+      const source = !elements["question-view"].hidden && (automaticSlidePreviewEnabled() || peekOpen) && referencedSlide();
       const match = source && /^slides\/([A-Za-z0-9_-]+)\.pdf#page=(\d+)$/.exec(source.getAttribute("href"));
       const figure = elements["slide-preview"];
       const peekVisible = Boolean(peekOpen && source);
@@ -2576,9 +2574,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function setSlidePreviewPreference(saved) {
       slidePreviewPreference = saved === "true" || saved === "false" ? saved === "true" : null;
       elements["settings-slide-preview"].value = slidePreviewPreference === null ? "auto" : String(slidePreviewPreference);
-      const enabled = slidePreviewPreference ?? desktopSlideScreen.matches;
-      elements["slide-preview-toggle"].setAttribute("aria-pressed", String(enabled));
-      document.body.classList.toggle("slide-preview-enabled", enabled);
+      document.body.classList.toggle("slide-preview-enabled", automaticSlidePreviewEnabled());
       renderSlidePreview(!elements.feedback.hidden, !elements["slide-peek-tools"].hidden);
     }
 
@@ -3693,9 +3689,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       } catch { /* Keep this tab usable. */ }
     }
     elements["question-meta-toggle"].addEventListener("click", () => saveSourcesPreference(elements["question-meta"].hidden));
-    elements["slide-preview-toggle"].addEventListener("click", event => {
-      saveSlidePreviewPreference(String(event.currentTarget.getAttribute("aria-pressed") !== "true"));
-    });
     elements["settings-show-sources"].addEventListener("change", event => saveSourcesPreference(event.target.checked));
     elements["settings-slide-preview"].addEventListener("change", event => {
       saveSlidePreviewPreference(event.target.value === "auto" ? null : event.target.value);
