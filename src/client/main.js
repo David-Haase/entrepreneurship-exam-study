@@ -9,6 +9,21 @@ import "./styles/accessibility.css";
 import "./styles/settings.css";
 import "./styles/tour.css";
 import "./styles/responsive.css";
+import {
+  calendarDate,
+  dayFormatter,
+  isCalendarDate,
+  localDay as dayOf,
+  shortDayFormatter,
+  timeFormatter,
+  weekdayFormatter
+} from "./core/dates.ts";
+import {
+  bankIdentity,
+  encodeStorageId,
+  questionSignatures as signaturesOf,
+  stableStringify
+} from "./core/fingerprint.ts";
 
 const elements = {};
 for (const element of document.querySelectorAll("[id]")) elements[element.id] = element;
@@ -40,10 +55,6 @@ const retryDelay = 15;
 const minimumRetryDelay = 10;
 const narrowScreen = window.matchMedia("(max-width: 47rem)");
 const desktopSlideScreen = window.matchMedia("(min-width: 64rem)");
-const dayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
-const shortDayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
-const weekdayFormatter = new Intl.DateTimeFormat("en-GB", { weekday: "short" });
-const timeFormatter = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" });
 const paperNames = {
   W22: "Winter 2022/23",
   S23: "Summer 2023",
@@ -128,43 +139,11 @@ let blockedByExternalRevision = false;
 const draftWriterId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 let studyAttemptSequence = 0;
 
-function stableStringify(value) {
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
-  if (value && typeof value === "object") {
-    return `{${Object.keys(value)
-      .sort()
-      .map(key => `${JSON.stringify(key)}:${stableStringify(value[key])}`)
-      .join(",")}}`;
-  }
-  return JSON.stringify(value);
-}
-
-function bankIdentity(bank) {
-  const source = stableStringify(bank);
-  let hash = 2166136261;
-  for (let index = 0; index < source.length; index += 1) {
-    hash ^= source.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-  return `${String(bank.id).replace(/[^A-Za-z0-9_-]/g, "_")}-${(hash >>> 0).toString(16)}`;
-}
-
-function encodeStorageId(id) {
-  const codeUnits = [];
-  for (let index = 0; index < id.length; index += 1) {
-    codeUnits.push(id.charCodeAt(index).toString(16).padStart(4, "0"));
-  }
-  return codeUnits.join("");
-}
-
 function questionSignatures() {
   // Only the shipped bank can keep progress for an exact, reviewed wording change.
-  const aliases = activeBank.id === embeddedBank.id ? embeddedBank.preservedProgressSignatures : undefined;
-  return Object.fromEntries(
-    questions.map(question => {
-      const signature = bankIdentity({ id: question.id, question });
-      return [question.id, aliases?.[signature] || signature];
-    })
+  return signaturesOf(
+    questions,
+    activeBank.id === embeddedBank.id ? embeddedBank.preservedProgressSignatures : undefined
   );
 }
 
@@ -454,12 +433,6 @@ function storeSamplingPreferences() {
   } catch {
     /* The same metadata can still sync from this tab. */
   }
-}
-
-function isCalendarDate(value) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const parsed = new Date(`${value}T00:00:00.000Z`);
-  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
 function lectureDisplayName(number) {
@@ -1156,12 +1129,7 @@ async function copyResumeLink(event) {
 }
 
 function localDay(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
-
-function calendarDate(day, offset = 0) {
-  const [year, month, date] = day.split("-").map(Number);
-  return new Date(year, month - 1, date + offset);
+  return dayOf(date);
 }
 
 function changeDay() {

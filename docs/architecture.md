@@ -32,7 +32,7 @@ scripts/                             build-lambda.ts, render-slide-previews.py, 
 tests/
   e2e/                               [exists] Playwright characterization suite
   server/                            [exists] node --test server tests
-  unit/                              [planned] node --test client core tests
+  unit/                              [exists] node --test client core tests
 docs/
 ```
 
