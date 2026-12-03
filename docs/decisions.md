@@ -1,0 +1,161 @@
+# Architecture decisions
+
+One entry per decision: what was chosen, why, what was rejected, and its state on the `restructure/architecture` branch. New decisions are appended; superseded ones are marked, not deleted.
+
+| #   | Decision                                                                        | Agreed by                         | State                                                                             |
+| --- | ------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------- |
+| D1  | Strict TypeScript + Vite, no UI framework for now                               | David, Gemini audit               | Vite build works; client still the original JS, TS split next                     |
+| D2  | Keep Netlify Function → private Lambda → S3                                     | David, Gemini audit               | Backend rewritten in TS; 22 server tests pass; audit pending                      |
+| D3  | No infrastructure-as-code yet; document AWS resources instead                   | Gemini audit                      | Planned (`docs/deployment.md`)                                                    |
+| D4  | Remove the ChatGPT Sites / Cloudflare Worker / D1 path                          | David (migration done, site down) | Files deleted on branch                                                           |
+| D5  | One content folder per course; course metadata outside the bank                 | David, Gemini audit               | Folder done; metadata extraction with TS split                                    |
+| D6  | Compatibility contract is fixed (see architecture.md); narrowed by D15          | Gemini audit, David               | Verified for content; enforced by tests                                           |
+| D7  | Client layers core → state → ui, enforced by ESLint                             | Gemini audit                      | Lint rules in place; code split next                                              |
+| D8  | Build output: `static/` for Vite files, CSS not minified                        | own finding                       | Done                                                                              |
+| D9  | TypeScript 6.0.3, strict settings, Node 22 runs `.ts` tests directly            | own decision                      | Done                                                                              |
+| D10 | Lambda shipped as one esbuild ESM bundle                                        | Gemini audit (risk flagged)       | Script + smoke test written; no deploy without David's go-ahead                   |
+| D11 | Prove "nothing changed" with a characterization suite against a frozen baseline | own decision                      | Suite green 3/3 on baseline; mutation check 4/5                                   |
+| D12 | Only these deliberate behavior changes                                          | David (D4), own findings          | See list below                                                                    |
+| D13 | "New question order" is remembered like the other settings                      | David                             | After parity                                                                      |
+| D14 | Remove the "disputed" question category                                         | David                             | After parity, as a content update                                                 |
+| D15 | No compatibility layers anywhere: one client version, one data format           | David, Gemini inventory           | 27 mechanisms found (findings.md); phase A in TS split, phase C clean-cut release |
+| D16 | Proof-driven development after poteto's pstack                                  | David                             | Verification skill + tools being built; rules in AGENTS.md                        |
+
+## D1 Frontend stack
+
+- **Chosen:** strict TypeScript, Vite for dev server and build, plain DOM modules.
+- **Why:** the 3,250-line script is being split into modules anyway; types catch broken references and wrong progress-record shapes at the module boundaries. Vite needs no framework and handles TS natively.
+- **Rejected:** Next.js. All state is client-side (localStorage + one API), so server rendering adds hydration problems and no benefit; it would also force a full rewrite. React/Svelte now: same rewrite risk. Keeping `core/` framework-free means a framework can replace one screen at a time later.
+- **How the conversion stays safe:** stage 1 moved code verbatim (done). Stage 2 splits it into typed modules behind the same e2e suite.
+
+## D2 Backend
+
+- **Chosen:** keep the live topology. One shared TS progress core (`src/shared`, `src/server/progress`) with thin adapters for Netlify and Lambda, plus an in-memory store for local dev and tests.
+- **Why:** it costs close to nothing, conditional S3 writes prevent lost updates, and Netlify's credentials can only invoke the Lambda, not read S3.
+- **Rejected:** FastAPI (second language, no gain for one JSON document per user), DynamoDB (S3 already does the job), Netlify → S3 directly (loses the isolation).
+
+## D3 Infrastructure
+
+- **Chosen:** document the existing bucket, Lambda, IAM role and invoke-only user with exact policies, deploy and rollback steps.
+- **Rejected for now:** Terraform/CDK/SAM. Importing live resources risks replacing them; they rarely change.
+
+## D4 Sites removal
+
+- Deleted: `worker/`, `drizzle/`, `.openai/hosting.json`, migration scripts and tests, the `--move-to` handoff build, the client's `moveToOrigin` path (pending with TS split), the Netlify function's fallback to the Sites endpoint.
+
+## D5 Course layout
+
+- `content/courses/<course-id>/` holds the bank, scenario variants, retired-question list and public files (figures, slides, papers, previews).
+- Lecture names, paper names and exam date currently hard-coded in the client move to a separate course file. They must not go into `questions.json`: any change to the served bank changes its fingerprint and resets saved progress.
+
+## D7 Client layers
+
+- `core/` pure logic, no DOM: bank identity, scheduling, sampling, option order, dates, progress merge.
+- `state/` storage, sync client, shared app context.
+- `ui/` one module per screen. `state` reaches the UI only through hooks, never by importing `ui/`.
+- `src/server` and `src/shared` never import client code.
+
+## D8 Build output
+
+- Vite's generated files go to `/static/` because `/assets/` is already the product's figure path. Only `/static/*` gets immutable caching.
+- CSS minification is off: the minifier dropped the Inter font licence and rewrote media queries into range syntax older Safari ignores. JS is still minified.
+
+## D9 TypeScript conventions
+
+- TS 6.0.3 pinned (typescript-eslint does not support TS 7 yet). `strict`, `noUncheckedIndexedAccess`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `.ts` import extensions.
+- Node 22.18+ runs `.ts` tests directly with `node --test`; no test transpiler.
+
+## D10 Lambda packaging
+
+- `scripts/build-lambda.ts` bundles `aws/progress.ts` into `dist/lambda/aws/progress.mjs` (handler string `aws/progress.handler` unchanged) and zips it.
+- Gemini flagged that AWS SDK code can fail inside an ESM bundle; the script prefers the SDK's ESM builds and adds a `createRequire` banner. `tests/server/lambda-bundle.test.ts` imports the built bundle to prove it loads.
+
+- The Netlify function (V2 API) is always bundled by Netlify's NFT bundler, which leaves `@aws-sdk/*` out and relies on the copy built into the AWS Lambda runtime; that is how b773c7e ran. The function now ships the pinned `@aws-sdk/client-lambda` through `[functions] included_files` in `netlify.toml`, so production runs the version the tests run. `tests/server/netlify-bundle.test.ts` bundles with `@netlify/zip-it-and-ship-it` 16.6.0, unzips and invokes a local Lambda stub through the real SDK. Netlify's build uses its own bundler version, so the first deploy preview is the final check.
+
+## D11 Verification
+
+- Frozen baseline: commit `b773c7e` built in `/tmp/eship-baseline`, served at `http://127.0.0.1:4101`.
+- Playwright suite (`tests/e2e`, 32 tests × desktop + mobile, 43 screenshots) with fixed clock, seeded `Math.random` and stubbed clipboard. The same suite must pass unchanged on the new build.
+- Mutation check: five deliberate breaks of the baseline; the suite must fail on each. Result so far in `docs/restructure-status.md`.
+
+## D12 Deliberate behavior changes
+
+Only these; everything else must stay identical.
+
+1. Netlify function returns 503 when the Lambda settings are missing, instead of silently falling back to the dead Sites database.
+2. Bank IDs whose S3 key would exceed S3's 1024-byte limit get 400 instead of a 503 from S3. Not reachable with the current bank.
+3. The `file://` standalone mode of `app.html` with the full embedded bank is dropped; production never served it.
+4. Edge cases of the backend rewrite that production cannot reach, recorded for completeness:
+   - the D1-only "frozen" 503 with `Retry-After: 30` is gone (the proxy still relays `Retry-After` from the Lambda);
+   - the impossible 400 for a failed `JSON.stringify` is gone;
+   - a non-object analytics field from storage is treated as empty instead of being indexed character by character;
+   - malformed upstream analytics entries are skipped instead of causing 503; a 2xx `null` upstream body no longer throws;
+   - a Lambda result with non-string headers is rejected with 503;
+   - an over-long bank ID is rejected with 400 before the body is checked.
+5. Bug fixes, each added here with its test once confirmed (candidates in `docs/restructure-status.md`).
+
+## D13 Question order setting
+
+- **Chosen:** the "New question order" setting (Slide order / Shuffle within lectures) is remembered like the other settings instead of per tab.
+- **Why:** it sits in Settings, next to settings that are remembered; per-tab storage resets it in every new tab and on other devices.
+- **When:** after the new build matches the baseline, as its own change with a test.
+
+## D14 No disputed category
+
+- **Chosen:** S25-1, S25-16 and S25-19 become normal scored questions with the official answer, which the app already uses (checked against the S25 answer sheet). Their explanations are rewritten to explain the official answer; David reviews the text first. The client code for disputed questions (note, "Official key" labels, validation rules) is removed.
+- **Why:** the exam key is the authority; "disputed" was the bank author's own judgement and kept 3 real exam questions out of scoring.
+- **Cost:** a new bank revision. Progress on those 3 cards resets; open tabs have to reload. Progress on the other 498 questions is kept.
+
+## D15 No compatibility layers
+
+- **Chosen:** the code supports exactly one app version, one stored-data format and one question-bank revision at a time. No code paths for older clients, older stored progress, older browser storage or the old Sites origin, on the client, the server or in the content.
+- **Why:** the "old clients" are browser tabs left open since one of five protocol versions released between 1 and 3 Dec 2026; a reload always loads the newest app. All stored progress is in one S3 bucket (59 profiles, versioning on), so it can be converted once instead of being patched on every request.
+- **What replaces the layers:**
+  - Tabs running an older app: the server refuses them (410). Every app version since 1 Dec keeps unsynced changes in the browser and asks for a reload; after the reload the current app uploads them. This is the existing question-bank update mechanism, which stays.
+  - Stored progress: migrated once by a script (dry run first; real run only with David's go-ahead; S3 versioning keeps every previous object version for rollback).
+  - Browser copies of progress: the client keeps only records that belong to the current bank. One rule instead of per-version handling.
+- **What stays, because it is current behaviour and not compatibility:** the bank-revision check with reload, conditional writes, and the existing storage key names and S3 layout. Renaming those would itself require migration code.
+- **How:** legacy branches are not ported to TypeScript; they are deleted as each part is rebuilt. The e2e suite only exercises the current app with current data, so it stays the parity check.
+- **Supersedes:** D6 (legacy clients 2–5 no longer supported), D12 item 4 (those edge cases disappear with the code).
+- **The protocol rule:** reads are always allowed for a valid key; a write needs the current `progressVersion` (every bank) and the current bank revision (main bank), otherwise 410. Every app version since 1 Dec handles 410 on PUT with "Reload to sync", but treats 410 on GET as a temporary outage (finding F6), which is why reads stay open. The new client handles 410 on both. Keys are lowercase only (F5). `generation` is dropped.
+- **Two phases, one deployment:**
+  - **Phase A** (during the TS split): delete everything invisible to current users and data (C5–C7, C9–C17, C22, C24–C26 in `findings.md`). The e2e suite stays unchanged and proves it.
+  - **Phase C** (clean-cut release): one bank revision for D14, C4 and C8 together; `progressVersion` 7; server reduced to the one rule (C1–C3, C23, C27); migration-dependent fallbacks deleted (C18–C21); browser rule: keep only records whose id and signature match the current bank, tab view only from sessionStorage with a matching bank revision. The e2e suite is updated deliberately where the protocol and removed UI change.
+- **S3 migration:** prune retired and revised records, rewrite the 7 aliased signatures, backfill `practiceCount`, `everIncorrect`, `syncReviewedAt`/`syncParkedAt`, strip `firstSeenDay`/`stage`, normalise to the current record schema, conditional writes. Dry run against a copy of the real objects first. Order: deploy the new function and app, then migrate immediately, so no open old tab can write old shapes back. Rollback: S3 object versions.
+- **Accepted loss:** unsynced changes on the 7 aliased cards, made in a tab that stays open across the deploy.
+
+## D16 Proof-driven development
+
+Adopted from Lauren Tan (poteto) and her pstack skills: trust comes from agents running the software, and the environment is sharpened until recurring mistakes are hard to make.
+
+| Principle                                         | How this repo applies it                                                                                                                                                                                              |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Done means observed in the running app            | `.devin/skills/verify-app`: launch, doctor, drive the user path, save evidence, clean up; a feature map per user-facing feature. The e2e suite is the regression net; a mutation check proves the net catches breaks. |
+| Recurring operations become tools                 | `scripts/verify/` (serve, doctor, mutation check); skills say when to use them and how to judge the result.                                                                                                           |
+| Recurring mistakes become constraints             | Layer import rules, size limits per file, randomness/clock/storage only through their modules, strict content schemas, contract tests for bank fingerprint, storage keys and URLs. Added during the TS split.         |
+| Collect issues before fixing                      | `docs/findings.md`, grouped by cause.                                                                                                                                                                                 |
+| Autonomy follows verifiability and recoverability | Agents act alone on reversible, proven changes; production, data and deploys need David (AGENTS.md).                                                                                                                  |
+| Repeated corrections become rules                 | A correction David makes twice goes into AGENTS.md or a skill.                                                                                                                                                        |
+| Review after the fact                             | Sampled Gemini audits of landed work feed new constraints.                                                                                                                                                            |
+
+- `verify-app-maintain` keeps the feature map honest as the app changes.
+
+## D17 Verification layout
+
+- **Gate:** `npm run check` runs everything below except the mutation check. It passing means the change is formatted, follows the architecture rules, is typed, keeps the content contract, keeps the API contract and works for a user in a real browser. CI runs the same command.
+- **Layers, each behaviour tested once, at the lowest layer that can observe it:**
+
+  | Layer   | Tool                                                  | Covers                                                                                                                    |
+  | ------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+  | Static  | Prettier, ESLint, `tsc` (3 projects), dead-code check | Format, layer boundaries and the D16 constraints, types, unused files/exports/dependencies                                |
+  | Unit    | `node --test tests/unit`                              | Pure `core/` logic with many cases: scheduling, merging, fingerprint, sampling, option order                              |
+  | Content | `node --test tests/content`                           | Strict course schemas, pinned bank fingerprint and signatures, every referenced figure, slide and paper exists            |
+  | Server  | `node --test tests/server`                            | API contract, conditional writes, both deploy bundles end to end against local stubs                                      |
+  | User    | Playwright `tests/e2e`                                | One spec per feature in the `verify-app` feature map, desktop and mobile, against the production build with the local API |
+
+- **The net is tested too:** `scripts/verify/mutation-check.ts` breaks the app on purpose and requires the suite to fail; run it when tests or the feature map change.
+- **Live proof for new work:** an agent drives the change with `verify-app` and saves evidence. A journey worth keeping becomes an e2e spec.
+- **Lean rules:** a test earns its place by failing on a plausible regression; tests that mirror the implementation get deleted.
+- **After the restructure the characterization suite is cut down** (it exists to prove the new build is identical to the old one): about one spec per feature, 15–25 journeys that check what the user achieves (progress saved, card due again, resume link restores progress, settings kept). Elements are found by role and accessible name, not by id or CSS; wording is checked only where the words are the feature; a handful of layout screenshots at most; the mobile project runs only the specs whose behaviour differs on a phone. The baseline comparison setup and the one-off `e2e-baseline` / `e2e-new-build` skills are deleted. The cut-down suite must still catch every mutation in the mutation check. A deliberate behaviour change updates its spec in the same change.
+- **Philosophy as checks:** layers and module size through ESLint; randomness, clock and storage only through their modules (lint); one current version through strict schemas that reject unknown or old fields, plus the dead-code check; the contract through pinned content tests and the e2e protocol assertions.
+- **Deploy previews:** a read-only smoke check (the `doctor` checks against the preview URL). Full user journeys stay local, because the preview writes to the production bucket.
