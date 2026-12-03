@@ -1,3 +1,8 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pypdfium2==5.15.2", "pillow==13.0.0"]
+# ///
+
 import argparse
 from contextlib import closing
 import json
