@@ -150,16 +150,17 @@ test("free-response draft updates, reveal, self-rating, parking, unparking, and 
 });
 
 test("applyViewAction validates filter bounds and sets settings focus on mode switch", () => {
-  const { bank, study } = setup([
+  const { bank, study, context } = setup([
     question("Q1", { lecture: 2, kind: "original", paper: "S24", number: 1, examPage: 1 })
   ]);
-  assert.equal(applyViewAction(study, bank, { type: "set-lecture", lecture: "99" }).kind, "ignored");
-  assert.equal(applyViewAction(study, bank, { type: "set-lecture", lecture: "2" }).kind, "changed");
+  const viewContext = { bank, course: context.course, now: context.env.now };
+  assert.equal(applyViewAction(study, viewContext, { type: "set-lecture", lecture: "99" }).kind, "ignored");
+  assert.equal(applyViewAction(study, viewContext, { type: "set-lecture", lecture: "2" }).kind, "changed");
   assert.equal(study.lecture, "2");
-  assert.equal(applyViewAction(study, bank, { type: "set-paper", paper: "NOPE" }).kind, "ignored");
-  assert.equal(applyViewAction(study, bank, { type: "set-question-order", order: "shuffle" }).kind, "changed");
+  assert.equal(applyViewAction(study, viewContext, { type: "set-paper", paper: "NOPE" }).kind, "ignored");
+  assert.equal(applyViewAction(study, viewContext, { type: "set-question-order", order: "shuffle" }).kind, "changed");
   assert.equal(study.questionOrder, "shuffle");
-  assert.deepEqual(applyViewAction(study, bank, { type: "set-mode", mode: "settings" }), {
+  assert.deepEqual(applyViewAction(study, viewContext, { type: "set-mode", mode: "settings" }), {
     kind: "changed",
     focus: "settings-title",
     sync: false

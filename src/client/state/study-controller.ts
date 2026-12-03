@@ -10,7 +10,7 @@ import {
   type StudyEnv
 } from "../core/study-actions.ts";
 import type { FocusTarget, Mode, Random } from "../core/types.ts";
-import { applyViewAction, type ViewAction } from "../core/view-actions.ts";
+import { applyViewAction, clearParkedSession, type ViewAction } from "../core/view-actions.ts";
 import type { Clock } from "./ports.ts";
 import type { ProgressStore } from "./progress-store.ts";
 import type { SyncClient } from "./sync.ts";
@@ -89,6 +89,7 @@ function refreshBeforeAction(controller: Controller): boolean {
     return true;
   }
   if (parkedQuestionWasUnparked(study)) {
+    clearParkedSession(study);
     hooks.closeParked();
     return true;
   }
@@ -112,8 +113,13 @@ function finishOutcome(controller: Controller, outcome: ActionOutcome): void {
     return;
   }
   if (outcome.announce !== undefined) hooks.announce(outcome.announce);
-  if (outcome.closeParked) hooks.closeParked(outcome.closeParked.focusId);
-  else hooks.render(outcome.focus);
+  if (outcome.closeParked) {
+    const study = store.study();
+    if (study) clearParkedSession(study);
+    hooks.closeParked(outcome.closeParked.focusId);
+  } else {
+    hooks.render(outcome.focus);
+  }
   if (outcome.sync) sync.queue();
 }
 
@@ -140,24 +146,49 @@ function dispatchStudy(controller: Controller, action: StudyAction): void {
   finishOutcome(controller, applyStudyAction(study, context, resolvedAction));
 }
 
+type ViewRefreshPolicy = "refresh" | "reconcile" | "reconcile-stale-ok" | "none";
+
+const viewRefreshPolicy: Readonly<Record<ViewAction["type"], ViewRefreshPolicy>> = {
+  "set-lecture": "refresh",
+  "set-origin": "refresh",
+  "set-paper": "refresh",
+  "open-parked": "refresh",
+  "queue-history": "refresh",
+  "set-history-sort": "none",
+  "set-parked-sort": "none",
+  "close-parked": "none",
+  "open-settings": "reconcile-stale-ok",
+  "set-question-order": "reconcile",
+  "set-mode": "reconcile"
+};
+
 function canDispatchView(controller: Controller, action: ViewAction): boolean {
   const { store } = controller.deps;
-  if (action.type === "set-lecture" || action.type === "set-origin" || action.type === "set-paper") {
-    return !refreshBeforeAction(controller);
+  switch (viewRefreshPolicy[action.type]) {
+    case "refresh":
+      return !refreshBeforeAction(controller);
+    case "none":
+      return Boolean(store.study());
+    case "reconcile-stale-ok":
+      store.reconcile();
+      return Boolean(store.study());
+    case "reconcile":
+      store.reconcile();
+      return Boolean(store.study()) && !store.isStale();
   }
-  store.reconcile();
-  return Boolean(store.study()) && !store.isStale();
 }
 
 function dispatchView(controller: Controller, action: ViewAction): void {
   if (!canDispatchView(controller, action)) return;
-  const { store, hooks } = controller.deps;
+  const { store, hooks, course, clock } = controller.deps;
   const study = store.study();
   const bank = store.bank();
   if (!study || !bank) return;
-  if (action.type === "set-mode" && study.mode !== action.mode) hooks.leaveScreen(study.mode);
-  const outcome = applyViewAction(study, bank, action);
+  const nextMode = action.type === "set-mode" ? action.mode : action.type === "open-settings" ? "settings" : null;
+  if (nextMode !== null && study.mode !== nextMode) hooks.leaveScreen(study.mode);
+  const outcome = applyViewAction(study, { bank, course, now: () => clock.now() }, action);
   if (action.type === "set-mode" && action.mode === "parked") {
+    clearParkedSession(study);
     hooks.closeParked();
     return;
   }

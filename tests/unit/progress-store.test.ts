@@ -37,7 +37,7 @@ function setup() {
 
 const signature = (id: string) => indexOf().signatures[id] ?? "";
 
-/** What main.js does after an answer: change the study state in place, then save. */
+/** Simulates answering a card: update the study state in place, then save. */
 function record(store: ReturnType<typeof setup>["store"], id: string, value: Record<string, number>) {
   const study = store.study();
   assert.ok(study);

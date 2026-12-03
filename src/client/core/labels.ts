@@ -1,8 +1,49 @@
 import type { CourseMeta } from "../../shared/course.ts";
 import { calendarDate, dayFormatter } from "./dates.ts";
-import type { Bank, DeepReadonly, ProgressRecord, Question, ReviewResult } from "./types.ts";
+import { intervals } from "./records.ts";
+import type { ProgressStatus } from "./scheduling.ts";
+import type {
+  ActivityType,
+  Bank,
+  ChartView,
+  DeepReadonly,
+  ProgressRecord,
+  Question,
+  ReviewResult,
+  ReviewSettings
+} from "./types.ts";
 
 export type CourseLabels = Pick<CourseMeta, "lectureNames" | "nameOnlyLectures" | "paperNames">;
+
+export const progressStatusOrder: readonly ProgressStatus[] = [
+  "new",
+  "learning",
+  "due",
+  "recalled",
+  "parked",
+  "ungraded"
+];
+
+export const progressStatusLabels: Readonly<Record<ProgressStatus, string>> = {
+  new: "New",
+  learning: "Learning",
+  due: "Due now",
+  recalled: "Recalled",
+  parked: "Parked",
+  ungraded: "Ungraded"
+};
+
+export const activityTypeLabels: Readonly<Record<ActivityType, string>> = {
+  new: "New",
+  recall: "Recall",
+  retry: "Retry"
+};
+
+export const chartViewTitles: Readonly<Record<ChartView, string>> = {
+  today: "Accuracy today",
+  week: "Recall over the last 7 days",
+  activity: "Study activity over the last 7 days"
+};
 
 const resultLabels: Readonly<Record<ReviewResult, string>> = {
   correct: "Correct",
@@ -80,4 +121,11 @@ export function studyTotalsDetail(
     ? `${String(totals.correct)} of ${String(totals.attempts)} recall attempts correct (${recallAccuracy(totals)}).`
     : "No scored recall attempts yet.";
   return `${overall} ${accuracy}`;
+}
+
+export function reviewIntervalSummary(mode: ReviewSettings["mode"], days: number, valid: boolean): string {
+  if (!valid) return "Enter a whole number within the allowed range.";
+  if (mode === "fixed") return `Repeat every ${String(days)} ${plural(days, "day")} after a successful review.`;
+  const range = [...new Set(intervals.map(interval => Math.min(interval, days)))].join(" → ");
+  return `${range} ${plural(days, "day")}`;
 }

@@ -22,7 +22,7 @@ import {
   mergeSamplingPreferences,
   nextStamp
 } from "../core/records.ts";
-import type { Bank, ReviewSettings, SamplingPreference, SamplingPreferences, StudyState } from "../core/types.ts";
+import type { Bank, Mode, ReviewSettings, SamplingPreference, SamplingPreferences, StudyState } from "../core/types.ts";
 import { tabViewText } from "../core/view-state.ts";
 import {
   loadProgress,
@@ -84,7 +84,7 @@ export interface ProgressStore {
   persistStatus(): PersistStatus;
   /** Whether another tab moved to another bank revision; then nothing is saved or synced. */
   isStale(): boolean;
-  configure(source: BankSource): void;
+  configure(source: BankSource, initialMode?: Mode): void;
   save(): void;
   reconcile(): ReconcileResult;
   markStale(): void;
@@ -196,11 +196,12 @@ function save({ deps, active: target }: Store): void {
   if (needsSave) target.queue.request();
 }
 
-function configure(store: Store, source: BankSource): void {
+function configure(store: Store, source: BankSource, initialMode?: Mode): void {
   const { deps } = store;
   const bank = createBankIndex(source, deps.course);
   const keys = deps.keys.profile(deps.device.key(), bank.bank.id);
   const loaded = loadProgress(deps.storage, bank, keys);
+  if (initialMode) loaded.study.mode = initialMode;
   const next: Active = {
     bank,
     keys,
@@ -321,8 +322,8 @@ export function createProgressStore(deps: ProgressStoreDeps): ProgressStore {
     sampling: () => store.active?.sampling ?? defaultSamplingPreferences(),
     persistStatus: () => store.active?.status ?? "ok",
     isStale: () => store.active?.stale ?? false,
-    configure: source => {
-      configure(store, source);
+    configure: (source, initialMode) => {
+      configure(store, source, initialMode);
     },
     save: () => {
       save(store);

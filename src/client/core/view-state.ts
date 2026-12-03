@@ -37,7 +37,7 @@ export const historySorts: readonly HistorySort[] = [
 ];
 export const parkedSorts: readonly ParkedSort[] = ["recent", "oldest", "lecture", "attempts"];
 const restoredModes: readonly Mode[] = ["parked", "history", "settings"];
-const origins = ["all", "original", "generated", "lecture"] as const;
+export const origins = ["all", "original", "generated", "lecture"] as const;
 const questionOrders = ["slide", "shuffle"] as const;
 /** The saved fields, in the order of the stored text. */
 const viewFields = [

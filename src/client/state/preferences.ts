@@ -1,11 +1,11 @@
 // The device preferences: one typed store over their localStorage values. A failed write keeps the choice for this
 // tab; another tab's change arrives through `receive`.
 import { isOneOf } from "../../shared/decode.ts";
+import { chartViews, type ChartView } from "../core/types.ts";
 import type { KeyValueStore } from "./ports.ts";
 import type { PreferenceName, StorageKeys } from "./storage-keys.ts";
 
-export const chartViews = ["today", "week", "activity"] as const;
-export type ChartView = (typeof chartViews)[number];
+export { chartViews, type ChartView };
 
 export interface PreferenceValues {
   readonly sidebarCollapsed: boolean;

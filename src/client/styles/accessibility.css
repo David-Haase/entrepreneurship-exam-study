@@ -74,9 +74,6 @@
   .field select {
     font-size: 1rem;
   }
-  #question-order-field {
-    grid-column: 1 / -1;
-  }
   .sheet {
     min-height: 23rem;
   }

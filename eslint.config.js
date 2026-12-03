@@ -188,7 +188,7 @@ const clientRules = ({ home, tier = "ui", allowClick = false } = {}) => {
 };
 
 export default defineConfig(
-  globalIgnores(["dist/", "content/", "playwright-report/", "test-results/", ".evidence/", "src/client/main.js"]),
+  globalIgnores(["dist/", "content/", "playwright-report/", "test-results/", ".evidence/"]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {

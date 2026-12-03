@@ -1,10 +1,12 @@
-// Shapes of the question bank and of the study state, as src/client/main.js reads and writes them.
+// Domain shapes of the question bank and of this tab's study state.
 
 /** A source of numbers in [0, 1); `Math.random` in the app, a seeded function in tests. */
 export type Random = () => number;
 
 export type QuestionKind = "original" | "generated" | "lecture";
 export type Mode = "practice" | "parked" | "history" | "settings";
+export const chartViews = ["today", "week", "activity"] as const;
+export type ChartView = (typeof chartViews)[number];
 export type QuestionOrder = "slide" | "shuffle";
 export type HistorySort = "recent" | "most-attempts" | "fewest-attempts" | "accuracy" | "due" | "lecture";
 export type ParkedSort = "recent" | "oldest" | "lecture" | "attempts";
@@ -163,11 +165,9 @@ export type DeepReadonly<T> = T extends (...args: never[]) => unknown
     ? ReadonlyMap<DeepReadonly<K>, DeepReadonly<V>>
     : T extends ReadonlySet<infer V>
       ? ReadonlySet<DeepReadonly<V>>
-      : T extends readonly (infer U)[]
-        ? readonly DeepReadonly<U>[]
-        : T extends object
-          ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
-          : T;
+      : T extends object
+        ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
+        : T;
 
 export type QuestionFormat =
   | { readonly kind: "choice"; readonly options: readonly string[]; readonly answer: number | null }
@@ -223,7 +223,7 @@ export interface TabView {
   pendingPeeks: Record<string, true>;
 }
 
-/** The study state main.js works on: this tab's view plus the shared progress of the profile. */
+/** This tab's active study state: its view state plus the shared progress of the profile. */
 export interface StudyState extends TabView {
   records: Record<string, ProgressRecord>;
   reviewSettings: ReviewSettings;

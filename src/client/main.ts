@@ -1,0 +1,198 @@
+import "./styles/fonts.css";
+import "./styles/base.css";
+import "./styles/layout.css";
+import "./styles/question.css";
+import "./styles/slides.css";
+import "./styles/feedback.css";
+import "./styles/progress.css";
+import "./styles/accessibility.css";
+import "./styles/settings.css";
+import "./styles/tour.css";
+import "./styles/responsive.css";
+import { parseJson } from "../shared/decode.ts";
+import { decodeBank } from "./core/bank-schema.ts";
+import type { Bank, FocusTarget } from "./core/types.ts";
+import type { ViewAction } from "./core/view-actions.ts";
+import { createBankLoader } from "./state/bank-loader.ts";
+import { systemClock } from "./state/clock.ts";
+import { createDeviceKey } from "./state/device-key.ts";
+import { browserHttp } from "./state/http.ts";
+import { createPreferences } from "./state/preferences.ts";
+import { createProgressStore } from "./state/progress-store.ts";
+import { createWriterId, cryptoRandom, random } from "./state/random.ts";
+import { browserStorage } from "./state/storage.ts";
+import { storageKeys } from "./state/storage-keys.ts";
+import { createStudyController } from "./state/study-controller.ts";
+import { createSyncClient } from "./state/sync.ts";
+import { startApp } from "./ui/bootstrap.ts";
+import { createDevicesUi } from "./ui/devices.ts";
+import { collectDom } from "./ui/dom.ts";
+import { createLayoutUi } from "./ui/layout.ts";
+import { createParkedScreen } from "./ui/parked.ts";
+import { createProgressScreen } from "./ui/progress/screen.ts";
+import { createRenderLoop } from "./ui/render-loop.ts";
+import { createSettingsScreen } from "./ui/settings.ts";
+import { mountStudyEvents } from "./ui/study/events.ts";
+import { createPracticeScreen, createStudyCardHost } from "./ui/study/screen.ts";
+import { createSlideUi } from "./ui/study/slides.ts";
+import { createTourUi } from "./ui/tour.ts";
+import course from "virtual:course";
+
+function decodeEmbeddedBank(text: string): Bank {
+  const parsed = parseJson(text);
+  const bank = parsed.ok ? decodeBank(parsed.value) : parsed;
+  if (!bank.ok) throw new Error(`The question bank in index.html is invalid: ${bank.error.message}`);
+  return bank.value;
+}
+
+const dom = collectDom(document);
+const embeddedBank = decodeEmbeddedBank(dom.questions.textContent || "");
+const pageUrl = () => window.location.href;
+const platform = browserStorage();
+const keys = storageKeys("tum-entrepreneurship", embeddedBank.id);
+const preferences = createPreferences(platform.local, keys);
+const device = createDeviceKey(platform.local, keys, cryptoRandom);
+const loader = createBankLoader({ http: browserHttp, local: platform.local, keys, embedded: embeddedBank, pageUrl });
+const writerId = createWriterId(systemClock);
+
+const store = createProgressStore({
+  storage: platform,
+  keys,
+  device,
+  course: { id: embeddedBank.id, aliases: embeddedBank.preservedProgressSignatures },
+  clock: systemClock,
+  storedCustomBank: () => loader.storedCustomBank(),
+  report: error => {
+    reportError(error);
+  },
+  hooks: {
+    bankConfigured: (bank, report) => {
+      progress.resetOnBankChange();
+      settings.resetOnBankChange();
+      layout.showConfiguredBank(bank, report);
+    },
+    staleTab: () => {
+      const bank = store.bank();
+      dom["bank-status"].textContent =
+        `${bank ? bank.bank.title : embeddedBank.title} changed in another tab. Reload this page to continue with the current question bank.`;
+    },
+    storageSaved: saved => {
+      dom["storage-note"].hidden = saved;
+    },
+    corruptStorage: (key, message) => {
+      console.error(`Stored progress at ${key} could not be read (${message}); leaving it untouched.`);
+    }
+  }
+});
+
+const sync = createSyncClient({
+  http: browserHttp,
+  device,
+  store,
+  bankRevision: embeddedBank.revision || "",
+  pageUrl,
+  hooks: {
+    status: status => {
+      devices.renderSyncStatus(status);
+    },
+    progressMerged: () => {
+      renderLoop.refreshProgressDisplay();
+    }
+  }
+});
+
+const slides = createSlideUi(dom);
+const cardHost = createStudyCardHost(dom, slides, course);
+const render = (focus?: FocusTarget) => {
+  renderLoop.render(focus);
+};
+const dispatchView = (action: ViewAction) => {
+  controller.dispatchView(action);
+};
+
+const controller = createStudyController({
+  store,
+  sync,
+  course,
+  clock: systemClock,
+  random,
+  writerId,
+  hooks: {
+    render,
+    announce: message => {
+      dom.announcement.textContent = message;
+    },
+    closeParked: focusId => {
+      parked.closeQuestion(focusId);
+    },
+    leaveScreen: mode => {
+      renderLoop.leave(mode);
+    }
+  }
+});
+
+const layout = createLayoutUi({ dom, course, preferences, cardHost, dispatchView });
+const parked = createParkedScreen({ dom, course, store, cardHost, render, dispatchView });
+const progress = createProgressScreen({ dom, course, store, preferences, cardHost, render, dispatchView });
+const settings = createSettingsScreen({ dom, store, loader, sync, cardHost, render });
+const devices = createDevicesUi({ dom, device, store, sync, pageUrl, render, dispatchView });
+const tour = createTourUi({ dom, course, store, preferences, slides, random, render });
+const renderLoop = createRenderLoop({
+  store,
+  preferences,
+  clock: systemClock,
+  prepareEnv: () => controller.prepareEnv(),
+  screens: {
+    practice: createPracticeScreen(dom, cardHost),
+    parked: parked.screen,
+    history: progress.screen,
+    settings: settings.screen
+  },
+  hooks: {
+    isSuspended: () => devices.isResumePending(),
+    previewOverride: () => tour.previewOverride(),
+    autoSlidePreview: () => layout.autoSlidePreview(),
+    renderChrome: view => {
+      layout.renderChrome(view);
+    },
+    updateTotals: view => {
+      layout.updateTotals(view);
+    },
+    closeParked: () => {
+      parked.closeQuestion();
+    }
+  }
+});
+
+layout.bindPreferenceEvents();
+slides.bindEvents();
+mountStudyEvents({
+  dom,
+  slides,
+  shortcutsEnabled: () => preferences.get("shortcuts"),
+  currentCard: () => cardHost.currentCard(),
+  dispatch: action => {
+    controller.dispatch(action);
+  }
+});
+parked.bindEvents();
+progress.bindEvents();
+layout.bindNavigationEvents();
+settings.bindEvents();
+devices.bindEvents();
+tour.bindEvents();
+
+startApp({
+  dom,
+  keys,
+  clock: systemClock,
+  preferences,
+  device,
+  loader,
+  store,
+  sync,
+  layout,
+  devices,
+  tour,
+  renderLoop
+});

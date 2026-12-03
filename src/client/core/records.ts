@@ -43,7 +43,9 @@ export function nextStamp(now: number, previous = 0, floor = 0): number {
   return Math.max(now, previous + 1, floor);
 }
 
-export function hadIncorrectAnswer(record: ProgressRecord | undefined): boolean {
+export function hadIncorrectAnswer(
+  record: Readonly<Pick<ProgressRecord, "everIncorrect" | "lastResult">> | undefined
+): boolean {
   return record?.everIncorrect === true || record?.lastResult === "incorrect";
 }
 

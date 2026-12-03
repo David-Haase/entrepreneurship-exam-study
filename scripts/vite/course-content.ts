@@ -18,7 +18,7 @@ const escapeHtml = (text: string) =>
 const htmlPlaceholders = (meta: CourseMeta) =>
   new Map([
     ["title", meta.title],
-    // main.js writes the same caption once the bank is configured.
+    // Layout writes the same caption once the bank is configured.
     [
       "examCaption",
       meta.examDate === null ? "Lecture and exam practice" : `Exam ${dayFormatter.format(calendarDate(meta.examDate))}`

@@ -36,6 +36,16 @@
   border-radius: 13px;
 }
 .recall-trend {
+  --chart-guide: #b9d9ff55;
+  --chart-fill-top: #7ac7ff54;
+  --chart-fill-bottom: #7ac7ff0c;
+  --chart-line: #a0dfff;
+  --chart-point: #a0dfff;
+  --chart-point-selected: #f5fbff;
+  --chart-point-stroke: #1c2f50;
+  --activity-new: #90d5ff;
+  --activity-recall: #c5afff;
+  --activity-retry: #f7bd83;
   color: #f7fbff;
   background: linear-gradient(126deg, #162440, #21375f);
 }
@@ -212,6 +222,12 @@
   background: var(--activity-color);
 }
 .status-chart {
+  --status-new: #b5c5df;
+  --status-learning: #7458e6;
+  --status-due: #df764e;
+  --status-recalled: #1d9a83;
+  --status-parked: #586c96;
+  --status-ungraded: #6eb4d2;
   border: 1px solid var(--line);
   background: #f7f9fd;
 }

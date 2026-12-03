@@ -7,6 +7,7 @@ import {
   type PrepareEnv
 } from "../core/session.ts";
 import type { FocusTarget, Mode, StudyState } from "../core/types.ts";
+import { clearParkedSession } from "../core/view-actions.ts";
 import type { Clock } from "../state/ports.ts";
 import type { Preferences, PreferenceValues } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
@@ -105,6 +106,7 @@ function refreshProgressDisplay(deps: RenderLoopDeps): void {
   if (!study || deps.hooks.isSuspended()) return;
   const preview = deps.hooks.previewOverride() !== null;
   if (!preview && parkedQuestionWasUnparked(study)) {
+    clearParkedSession(study);
     deps.hooks.closeParked();
     return;
   }
