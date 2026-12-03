@@ -231,7 +231,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-size: 0.875rem;
     }
 
-    .parked-question { margin-top: 1rem; }
     .storage-note { margin-top: 1rem; color: var(--secondary); font-size: 0.78rem; }
     .sheet {
       min-width: 0;
@@ -673,6 +672,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-weight: 630;
     }
     .history-row .history-meta { margin: 0; }
+    .parked-row .history-stem, .parked-row .history-meta { grid-column: 1; }
+    .parked-row .history-meta { overflow-wrap: anywhere; }
+    .parked-row::after {
+      content: "";
+      grid-area: 1 / 2 / span 2;
+      align-self: center;
+      width: 0.45rem;
+      height: 0.45rem;
+      margin-inline: 0.25rem;
+      border-block-start: 2px solid var(--secondary);
+      border-inline-end: 2px solid var(--secondary);
+      transform: rotate(45deg);
+    }
+    @media (max-width: 47rem) {
+      #parked-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
+      #parked-search { grid-column: 1 / -1; }
+      #parked-filters input[type="search"], #parked-filters select { width: 100%; font-size: 1rem; }
+    }
     .history-attempts { text-align: right; font-variant-numeric: tabular-nums; }
     .history-status { color: var(--secondary); font-size: 0.78rem; font-weight: 650; text-align: right; }
     .history-status[data-status="recalled"] { color: var(--correct-ink); }
@@ -722,7 +739,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.25rem; }
       .field select { font-size: 1rem; }
       #question-order-field { grid-column: 1 / -1; }
-      .parked-question { margin-top: 0.65rem; }
       .sheet { min-height: 23rem; }
     }
 
@@ -1010,10 +1026,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
           </div>
         </details>
-        <div id="parked-picker" class="field parked-question" hidden>
-          <label for="parked-select">Go to parked question</label>
-          <select id="parked-select"></select>
-        </div>
         </div>
         </div>
         <div id="sidebar-progress" class="study-settings">
@@ -1029,6 +1041,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <main id="quiz" class="sheet" tabindex="-1">
         <noscript>Enable JavaScript to use this quiz.</noscript>
         <section id="question-view" hidden>
+          <div id="parked-actions" class="history-actions" hidden>
+            <button id="parked-back" class="sources-toggle" type="button">Back to Parked</button>
+          </div>
           <div id="history-actions" class="history-actions" hidden>
             <button id="history-back" class="sources-toggle" type="button">Back to progress</button>
             <button id="queue-history-question" class="sources-toggle" type="button">Queue for review</button>
@@ -1195,6 +1210,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <ul id="history-list" class="history-list"></ul>
         </section>
 
+        <section id="parked-view" aria-labelledby="parked-title" hidden>
+          <h2 id="parked-title" class="empty-title" tabindex="-1">Parked questions</h2>
+          <div id="parked-filters" class="history-filters">
+            <input id="parked-search" type="search" placeholder="Search parked questions" aria-label="Search parked questions">
+            <select id="parked-origin" aria-label="Parked question origin">
+              <option value="all">All origins</option>
+              <option value="original">Past exams</option>
+              <option value="generated">Generated</option>
+              <option value="lecture">Lecture</option>
+            </select>
+            <select id="parked-sort" aria-label="Sort parked questions">
+              <option value="recent">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="lecture">Lecture order</option>
+              <option value="attempts">Most attempts</option>
+            </select>
+          </div>
+          <p id="parked-summary" class="history-meta" role="status"></p>
+          <ul id="parked-list" class="history-list"></ul>
+        </section>
+
         <section id="settings-view" aria-labelledby="settings-title" hidden>
           <h2 id="settings-title" class="empty-title" tabindex="-1">Settings</h2>
           <div class="settings-grid">
@@ -1310,7 +1346,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <section id="empty-view" class="empty" aria-labelledby="empty-title" hidden>
           <h2 id="empty-title" class="empty-title" tabindex="-1"></h2>
           <p id="empty-message"></p>
-          <button id="empty-action" class="button" type="button" hidden>Review parked again</button>
+          <button id="empty-action" class="button" type="button" hidden>Review tomorrow’s cards</button>
         </section>
       </main>
     </div>
@@ -1384,8 +1420,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <p class="tour-note">Use <strong>Wrong before</strong> to find past mistakes. Open any seen card to read its explanation or queue it again.</p>
     </section>
-    <section data-tour-step data-tour-mode="parked" data-tour-title="Return to parked cards" data-tour-entry="Show Parked" data-tour-target="quiz" hidden>
-      <p class="tour-feature">Parked cards leave the Study queue. Here you can review them whenever you want or select <strong>Unpark question</strong> to return a card to Study.</p>
+    <section data-tour-step data-tour-mode="parked" data-tour-title="Return to parked cards" data-tour-entry="Show Parked" data-tour-target="parked-title" hidden>
+      <p class="tour-feature">Search or sort all your parked cards here. Open a question to review it or select <strong>Unpark question</strong> to return it to Study.</p>
     </section>
     <section data-tour-step data-tour-mode="settings" data-tour-title="Continue on another device" data-tour-entry="Show Devices" data-tour-target="progress-tools" hidden>
       <p id="tour-devices" class="tour-feature"></p>
@@ -1488,7 +1524,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let lastStoredStateText;
     let pendingProgressSave = null;
     const studyViewFields = [
-      "day", "mode", "lecture", "origin", "paper", "questionOrder", "historySort", "sessions", "drafts", "pendingPeeks"
+      "day", "mode", "lecture", "origin", "paper", "questionOrder", "historySort", "parkedSort", "sessions", "drafts", "pendingPeeks"
     ];
     let blockedByExternalRevision = false;
     const draftWriterId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -1757,7 +1793,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const signatures = questionSignatures();
       const initial = {
         records: Object.create(null), sessions: {}, drafts: {}, pendingPeeks: Object.create(null), day: "",
-        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent",
+        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent", parkedSort: "recent",
         reviewSettings: defaultReviewSettings, questionSignatures: signatures, bankRevision: activeBankRevision
       };
       try {
@@ -1791,7 +1827,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         revisionNotice = !progress.bankRevision || progress.bankRevision === activeBankRevision ? "" :
           `Bank updated. ${preserved} unchanged question records kept. ${changed} records for revised or removed questions cleared.`;
         const sessions = sameRevision ? Object.entries(saved.sessions || {}).filter(([key, session]) =>
-          Array.isArray(session?.items) && (key.startsWith("parked/") || (key.startsWith("practice/") && session.continuous === true))
+          Array.isArray(session?.items) && (key === "parked" || (key.startsWith("practice/") && session.continuous === true))
         ) : [];
         return {
           ...initial,
@@ -1808,7 +1844,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           paper: keepFilters && ["all", ...paperValues].includes(saved.paper) ? saved.paper : "all",
           questionOrder: saved.questionOrder === "shuffle" ? "shuffle" : initial.questionOrder,
           reviewSettings: validReviewSettings(progress.reviewSettings) ? progress.reviewSettings : defaultReviewSettings,
-          historySort: Object.hasOwn(historyComparators, saved.historySort) ? saved.historySort : initial.historySort
+          historySort: Object.hasOwn(historyComparators, saved.historySort) ? saved.historySort : initial.historySort,
+          parkedSort: Object.hasOwn(parkedComparators, saved.parkedSort) ? saved.parkedSort : initial.parkedSort
         };
       } catch {
         return initial;
@@ -2287,7 +2324,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function currentKey() {
-      return `${state.mode}/${state.lecture}/${state.origin}/${state.paper}`;
+      return state.mode === "parked" ? "parked" : `${state.mode}/${state.lecture}/${state.origin}/${state.paper}`;
     }
 
     function diversify(items) {
@@ -2426,7 +2463,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (unseen[index]) items.push({ id: unseen[index].id, retry: false });
       }
 
-      const session = { continuous: true, questionOrder: state.questionOrder, retryDelay, items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
+      const session = { continuous: true, questionOrder: state.questionOrder, retryDelay, items, index: 0, selected: null, feedback: null };
       prioritizeRequestedReviews(session);
       state.sessions[currentKey()] = session;
       return session;
@@ -2448,23 +2485,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       session.items = [...session.items.slice(0, pending), ...items, ...remaining];
     }
 
-    function startParkedSession(firstId) {
-      const parked = scopedQuestions().filter(question => eligible(question, "parked"));
-      const first = firstId ? parked.find(question => question.id === firstId) : null;
-      const items = diversify(parked.filter(question => question.id !== firstId)).map(question => ({ id: question.id, retry: false }));
-      if (first) items.unshift({ id: first.id, retry: false });
-      const session = { retryDelay, items, index: 0, selected: null, feedback: null, results: [], viewed: 0, parked: 0 };
-      state.sessions[currentKey()] = session;
-      return session;
-    }
-
-    function startSession(firstId) {
-      return state.mode === "parked" ? startParkedSession(firstId) : startPracticeSession();
-    }
-
     function sessionForCurrentMode() {
       const session = state.sessions[currentKey()];
-      if (!session) return startSession();
+      if (!session || (state.mode === "practice" && !session.continuous)) return startPracticeSession();
       if (session.retryDelay !== retryDelay || !state.reviewSettings.retry) {
         const firstPending = session.index + Number(Boolean(session.feedback));
         if (session.items.slice(firstPending).some(item => item.retry)) {
@@ -2472,20 +2495,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         session.retryDelay = retryDelay;
       }
-      if (state.mode !== "parked") {
-        if (!session.continuous) return startPracticeSession();
-        if (session.index < session.items.length) {
-          updateSavedStudyOrder(session);
-          prioritizeRequestedReviews(session);
-          return session;
-        }
-        if (session.items.length || scopedQuestions().some(readyForStudy)) return startPracticeSession();
+      if (state.mode === "parked") return session;
+      if (session.index < session.items.length) {
+        updateSavedStudyOrder(session);
+        prioritizeRequestedReviews(session);
         return session;
       }
-      const hasNoCompletionSummary = !session.results.length && !session.viewed && !session.parked;
-      if (hasNoCompletionSummary && session.index >= session.items.length && scopedQuestions().some(question => eligible(question, "parked"))) {
-        return startParkedSession();
-      }
+      if (session.items.length || scopedQuestions().some(readyForStudy)) return startPracticeSession();
       return session;
     }
 
@@ -2518,6 +2534,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           sampling.enabled !== samplingPreferences.sampling.enabled ||
           examSamples.enabled !== samplingPreferences.examSamples.enabled) {
         if (changed) render();
+        return true;
+      }
+      if (parkedQuestionWasUnparked()) {
+        closeParkedQuestion();
         return true;
       }
       changeDay();
@@ -2676,30 +2696,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return row;
     }
 
-    function renderRail(question) {
+    function renderRail() {
       modeButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode)));
       elements["lecture-filter"].value = state.lecture;
       elements["origin-filter"].value = state.origin;
       elements["paper-filter"].value = state.paper;
       elements["question-order"].value = state.questionOrder;
-      elements["filter-panel"].hidden = state.mode === "settings";
-      elements["daily-plan-details"].hidden = state.mode === "settings";
+      elements["filter-panel"].hidden = state.mode === "settings" || state.mode === "parked";
+      elements["daily-plan-details"].hidden = state.mode === "settings" || state.mode === "parked";
       const active = [state.lecture, state.origin, state.paper].filter(value => value !== "all").length;
       elements["filter-summary"].textContent = active ? `Filters (${active} active)` : "Filters";
-      const parked = questions.filter(item => state.records[item.id]?.parked);
-      elements["parked-count"].textContent = parked.length;
-      elements["parked-count"].hidden = !parked.length;
-      const scopedParked = scopedQuestions().filter(item => state.records[item.id]?.parked);
-      elements["parked-picker"].hidden = state.mode !== "parked" || scopedParked.length < 2;
-      if (state.mode === "parked" && scopedParked.length >= 2) {
-        const options = [new Option("Choose a question", "")];
-        for (const item of scopedParked) {
-          const stem = item.stem.replace(/\s+/g, " ").trim();
-          options.push(new Option(stem.length > 105 ? `${stem.slice(0, 104)}…` : stem, item.id));
-        }
-        elements["parked-select"].replaceChildren(...options);
-        elements["parked-select"].value = question?.id || "";
-      }
+      updateParkedCount();
+    }
+
+    function updateParkedCount() {
+      const parked = questions.filter(item => state.records[item.id]?.parked).length;
+      elements["parked-count"].textContent = parked;
+      elements["parked-count"].hidden = !parked;
     }
 
     function setQuestionSourcesOpen(open) {
@@ -2928,7 +2941,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["reveal-response"].hidden = answered || !freeResponse;
       elements["review-again"].hidden = !canReviewAgain(question, session);
       elements["next-question"].hidden = session.history === true || !answered || Boolean(session.feedback.awaitingSelfRating);
-      elements["next-question"].textContent = state.mode === "parked" && session.index + 1 >= session.items.length ? "Finish review" : "Next question";
+      const lastParked = state.mode === "parked" && !session.items.slice(session.index + 1).some(item => state.records[item.id]?.parked);
+      elements["next-question"].textContent = lastParked ? "Back to Parked" : "Next question";
       elements["park-question"].textContent = state.mode === "parked" ? "Unpark question" : "Park for later";
       elements["park-question"].hidden = session.history === true || Boolean(session.feedback?.awaitingSelfRating);
       if (answered) renderFeedback(question, session, entry, optionOrder);
@@ -3163,7 +3177,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       window.scrollTo({ top: tourScrollY, behavior: "instant" });
       const studyQuestion = !elements["question-view"].hidden && elements["question-title"];
       const progressHeading = !elements["history-view"].hidden && elements["history-title"];
-      (tourOpener || studyQuestion || progressHeading || elements.quiz).focus({ preventScroll: true });
+      const parkedHeading = !elements["parked-view"].hidden && elements["parked-title"];
+      (tourOpener || studyQuestion || progressHeading || parkedHeading || elements.quiz).focus({ preventScroll: true });
     }
 
     function answerTourQuestion(choice) {
@@ -3189,7 +3204,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (state.pendingPeeks[question.id] !== true) return false;
       delete state.pendingPeeks[question.id];
       session.openPeekId = null;
-      session.viewed += 1;
       const record = markSeen(question, entry);
       record.lastResult = "assisted";
       let schedule = "";
@@ -3220,7 +3234,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       session.selected = selected;
       if (finishAssistedAttempt(question, session, entry, sampleNumber)) return;
       if (isUnscored(question)) {
-        session.viewed += 1;
         markSeen(question, entry);
         session.feedback = {
           title: question.disputed ? "Official key · disputed question" : "Self-study question",
@@ -3235,7 +3248,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const hard = !correct;
       saveProgress(question, entry, hard, correct ? "correct" : unknown ? "needs-review" : "incorrect");
       if (hard && (session.continuous || !unknown)) addRetry(session, entry);
-      session.results.push({ correct, hard, retry: entry.retry });
       session.feedback = { title: unknown ? "Answer revealed" : correct ? "Correct" : "Incorrect", hard };
       setSampleFeedback(session, sampleNumber);
       render("feedback-title");
@@ -3250,7 +3262,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!question || !isFreeResponse(question) || session.feedback) return;
       session.response = elements["recall-response"].value;
       if (finishAssistedAttempt(question, session, entry)) return;
-      session.viewed += 1;
       const awaitingSelfRating = Boolean(question.selfAssess && !question.ungraded && !question.disputed);
       session.feedback = {
         awaitingSelfRating,
@@ -3272,13 +3283,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const hard = rating === "hard";
       saveProgress(question, entry, hard, hard ? "needs-review" : "self-assessed");
       if (hard) addRetry(session, entry);
-      session.results.push({ correct: !hard, hard, selfAssessed: true, retry: entry.retry });
       nextQuestion(session);
       render("question-title");
       queueProgressSync();
     }
 
-    function renderEmpty(session) {
+    function renderEmpty() {
       const title = elements["empty-title"];
       const message = elements["empty-message"];
       const matching = scopedQuestions();
@@ -3291,16 +3301,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!matching.length) {
         title.textContent = "No questions match";
         message.textContent = "Choose another lecture, origin or exam paper.";
-      } else if (state.mode === "parked") {
-        const hasParked = matching.some(question => eligible(question, "parked"));
-        const graded = session.results.filter(result => !result.retry);
-        const correct = graded.filter(result => result.correct).length;
-        title.textContent = hasParked ? "Parked review complete" : "No parked questions here";
-        message.textContent = hasParked
-          ? graded.length ? `You answered ${correct} of ${graded.length} graded questions correctly on the first attempt.` : "You reached the end of these parked questions."
-          : "Park a question during study to find it here.";
-        elements["empty-action"].textContent = "Review parked again";
-        elements["empty-action"].hidden = !hasParked;
       } else {
         const active = matching.filter(question => eligible(question, "practice"));
         if (active.length) {
@@ -3350,6 +3350,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       due: (left, right) => left.nextReview.localeCompare(right.nextReview),
       lecture: (left, right) => compareLectures(left.question, right.question) ||
         lecturePage(left.question) - lecturePage(right.question)
+    };
+    const mostRecentlyParked = (left, right) => right.parkedAt - left.parkedAt;
+    const parkedComparators = {
+      recent: mostRecentlyParked,
+      oldest: (left, right) => left.parkedAt - right.parkedAt,
+      lecture: historyComparators.lecture,
+      attempts: historyComparators["most-attempts"]
     };
     let recallSeries = [];
     let selectedRecallDay = "";
@@ -3754,7 +3761,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function renderHistory(focus) {
       const question = historyQuestionId && scopedQuestions().find(item => item.id === historyQuestionId && !isUnseen(item));
-      renderRail(question);
+      renderRail();
       updateStudyProgress();
       elements["empty-view"].hidden = true;
       elements["question-view"].hidden = !question;
@@ -3780,6 +3787,73 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (focus) elements[question ? "question-title" : "history-title"].focus();
     }
 
+    function parkedSelection() {
+      const terms = elements["parked-search"].value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const origin = elements["parked-origin"].value;
+      const rows = [];
+      let total = 0;
+      for (const question of questions) {
+        const record = state.records[question.id];
+        if (!record?.parked) continue;
+        total += 1;
+        if (origin !== "all" && origin !== question.kind) continue;
+        const lecture = question.lecture > 0 ? `Lecture ${question.lecture}` : "Historical material";
+        const format = isFreeResponse(question) ? "Written response" : "Multiple choice";
+        const source = originText(question);
+        const text = `${question.stem} ${question.concept || ""} ${source} ${lecture} ${lectureDisplayName(question.lecture)} ${format}`.toLowerCase();
+        if (!terms.every(term => text.includes(term))) continue;
+        const parkedAt = record.syncParkedAt || record.syncReviewedAt || Date.parse(record.firstSeen) || 0;
+        rows.push({ question, source, lecture, format, parkedAt, attempts: Number(record.recallAttempts) || 0 });
+      }
+      const compare = parkedComparators[state.parkedSort];
+      rows.sort((left, right) => compare(left, right) || mostRecentlyParked(left, right));
+      return { rows, total };
+    }
+
+    function parkedRowFor(id) {
+      return id && elements["parked-list"].querySelector(`[data-parked-question="${CSS.escape(id)}"]`);
+    }
+
+    function renderParkedList() {
+      const { rows, total } = parkedSelection();
+      const focusedQuestion = document.activeElement?.dataset.parkedQuestion;
+      elements["parked-sort"].value = state.parkedSort;
+      elements["parked-filters"].hidden = !total;
+      elements["parked-list"].replaceChildren(...rows.map(({ question, source, lecture, format }) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "history-row parked-row";
+        button.dataset.parkedQuestion = question.id;
+        const stem = document.createElement("span");
+        stem.className = "history-stem";
+        stem.textContent = question.stem;
+        const meta = document.createElement("span");
+        meta.className = "history-meta";
+        meta.textContent = `${source} · ${lecture} · ${format}`;
+        button.append(stem, meta);
+        item.append(button);
+        return item;
+      }));
+      elements["parked-summary"].textContent = !total ? "Park a question in Study to find it here." :
+        !rows.length ? `No matches among ${total} parked ${total === 1 ? "question" : "questions"}.` :
+        `${rows.length < total ? `${rows.length} of ` : ""}${total} parked ${total === 1 ? "question" : "questions"}`;
+      if (focusedQuestion) (parkedRowFor(focusedQuestion) || (total ? elements["parked-search"] : elements["parked-title"])).focus({ preventScroll: true });
+    }
+
+    function closeParkedQuestion(focusId) {
+      delete state.sessions.parked;
+      render(focusId ? undefined : "parked-title");
+      if (focusId) (parkedRowFor(focusId) || elements["parked-title"]).focus();
+    }
+
+    function parkedQuestionWasUnparked() {
+      if (state.mode !== "parked") return false;
+      const session = state.sessions.parked;
+      const id = session?.items[session.index]?.id;
+      return Boolean(id && !state.records[id]?.parked);
+    }
+
     function render(focus) {
       if (!state || resumePending) return;
       changeDay();
@@ -3802,7 +3876,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function renderStudyView(focus) {
+      const parkedMode = state.mode === "parked";
       elements["settings-view"].hidden = state.mode !== "settings";
+      elements["parked-view"].hidden = !parkedMode || Boolean(state.sessions.parked);
+      elements["parked-actions"].hidden = true;
       if (state.mode === "settings") {
         elements["question-view"].hidden = true;
         elements["history-view"].hidden = true;
@@ -3831,28 +3908,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       elements["history-view"].hidden = true;
       elements["history-actions"].hidden = true;
-      let session = sessionForCurrentMode();
-      if (session.feedback?.sample > 1) {
+      let session = parkedMode && !state.sessions.parked ? null : sessionForCurrentMode();
+      if (session?.feedback?.sample > 1) {
         const answered = questionById.get(session.items[session.index]?.id);
         if (!scenarioVariants.has(answered?.id) || !samplingEnabledFor(answered)) nextQuestion(session);
       }
-      skipUnavailable(session);
-      if (state.mode === "practice" && session.items.length && session.index >= session.items.length) {
+      if (session) skipUnavailable(session);
+      if (!parkedMode && session.items.length && session.index >= session.items.length) {
         session = sessionForCurrentMode();
       }
-      const entry = session.items[session.index];
+      const entry = session?.items[session.index];
       const question = entry && questionById.get(entry.id);
-      renderRail(question);
+      renderRail();
       updateStudyProgress();
       elements["question-view"].hidden = !question;
-      elements["empty-view"].hidden = Boolean(question);
-      if (question) renderQuestion(question, session, entry);
-      else {
+      elements["empty-view"].hidden = Boolean(question) || parkedMode;
+      if (question) {
+        elements["parked-actions"].hidden = !parkedMode;
+        renderQuestion(question, session, entry);
+      } else {
         clearFeedback();
         renderSlidePreview(false);
-        renderEmpty(session);
+        if (parkedMode) {
+          delete state.sessions.parked;
+          elements["parked-view"].hidden = false;
+          renderParkedList();
+        } else {
+          renderEmpty();
+        }
       }
-      if (focus) elements[question ? focus : "empty-title"].focus();
+      if (focus) elements[question ? focus : parkedMode ? "parked-title" : "empty-title"].focus();
     }
 
     function updateReviewIntervalPreview() {
@@ -3917,10 +4002,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const record = state.records[entry.id] ||= {};
       record.parked = state.mode !== "parked";
       record.syncParkedAt = Math.max(Date.now(), (record.syncParkedAt || 0) + 1);
-      if (record.parked) session.parked += 1;
       elements.announcement.textContent = record.parked ? "Question parked." : "Question unparked.";
-      nextQuestion(session);
-      render("question-title");
+      if (record.parked) {
+        nextQuestion(session);
+        render("question-title");
+      } else {
+        const nextId = session.items.slice(session.index + 1).find(item => state.records[item.id]?.parked)?.id;
+        closeParkedQuestion(nextId);
+      }
       queueProgressSync();
     }
 
@@ -4081,6 +4170,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (distance >= 72 && distance > 1.5 * Math.abs(start.y - touch.clientY)) continueAfterFeedback();
     });
     elements["park-question"].addEventListener("click", parkCurrentQuestion);
+    elements["parked-search"].addEventListener("input", renderParkedList);
+    elements["parked-origin"].addEventListener("change", renderParkedList);
+    elements["parked-sort"].addEventListener("change", event => {
+      state.parkedSort = event.currentTarget.value;
+      renderParkedList();
+      storeState();
+    });
+    elements["parked-list"].addEventListener("click", event => {
+      const button = event.target.closest("button[data-parked-question]");
+      if (!button || refreshBeforeAction() || state.mode !== "parked") return;
+      const { rows } = parkedSelection();
+      const index = rows.findIndex(({ question }) => question.id === button.dataset.parkedQuestion);
+      if (index < 0) {
+        renderParkedList();
+        return;
+      }
+      const items = rows.slice(index).map(({ question }) => ({ id: question.id, retry: false }));
+      state.sessions.parked = { retryDelay, items, index: 0, selected: null, feedback: null };
+      render("question-title");
+    });
+    elements["parked-back"].addEventListener("click", () => {
+      const session = state.sessions.parked;
+      closeParkedQuestion(session?.items[session.index]?.id);
+    });
     elements["history-search"].addEventListener("input", renderHistoryList);
     elements["history-status"].addEventListener("change", renderHistoryList);
     elements["history-wrong"].addEventListener("change", renderHistoryList);
@@ -4151,7 +4264,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         elements["review-settings-status"].textContent = "";
       }
       state.mode = button.dataset.mode;
-      render(state.mode === "settings" ? "settings-title" : undefined);
+      if (state.mode === "parked") closeParkedQuestion();
+      else render(state.mode === "settings" ? "settings-title" : undefined);
     }));
     elements["lecture-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.lecture = event.target.value; render(); });
     elements["origin-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.origin = event.target.value; render(); });
@@ -4207,18 +4321,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         queueProgressSync();
       });
     }
-    elements["parked-select"].addEventListener("change", event => {
-      if (refreshBeforeAction()) return;
-      if (!event.target.value) return;
-      state.sessions[currentKey()] = startParkedSession(event.target.value);
-      render("question-title");
-    });
     elements["empty-action"].addEventListener("click", () => {
       if (refreshBeforeAction()) return;
-      if (state.mode === "parked") {
-        startParkedSession();
-        render("question-title");
-      } else if (state.mode === "practice" && !elements["empty-view"].hidden) {
+      if (state.mode === "practice" && !elements["empty-view"].hidden) {
         const early = tomorrowReviews();
         if (!early.length) return;
         const now = Date.now();
@@ -4383,10 +4488,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function refreshProgressDisplay() {
       if (!state || resumePending) return;
       const inQuestion = ["practice", "parked"].includes(state.mode) && !elements["question-view"].hidden;
-      if (inQuestion && !tour.open && !blockedByExternalRevision) {
+      if (!tour.open && parkedQuestionWasUnparked()) {
+        closeParkedQuestion();
+      } else if (inQuestion && !tour.open && !blockedByExternalRevision) {
         // Keep the displayed question and its controls mounted while shared progress arrives.
         changeDay();
         updateStudyProgress();
+        updateParkedCount();
         storeState();
       } else {
         render();
