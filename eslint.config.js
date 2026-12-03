@@ -110,6 +110,17 @@ const clientRules = ({ home, tier = "ui" } = {}) => {
   };
 };
 const notClient = ["**/server/**", "**/scripts/**"];
+// Small, single-job functions in the typed backend, shared code, pure client core and tooling (D16). A stateful
+// factory that outgrows them keeps its helpers at module scope, taking a small deps object, and only wires them.
+const functionRules = {
+  "max-lines-per-function": ["error", { max: 50, skipBlankLines: true, skipComments: true }],
+  complexity: ["error", 10],
+  "max-statements": ["error", 25],
+  "max-params": ["error", 4],
+  "max-depth": ["error", 3],
+  "max-nested-callbacks": ["error", 3],
+  "no-empty": ["error", { allowEmptyCatch: false }]
+};
 
 export default defineConfig(
   globalIgnores(["dist/", "content/", "playwright-report/", "test-results/", ".evidence/", "src/client/main.js"]),
@@ -141,8 +152,21 @@ export default defineConfig(
     languageOptions: { globals: globals.node }
   },
   {
-    files: ["src/**/*.ts", "scripts/**/*.ts"],
+    files: ["src/**/*.ts", "scripts/**/*.ts", "aws/**/*.ts", "netlify/**/*.mts"],
     rules: { "max-lines": ["error", { max: 350, skipBlankLines: true, skipComments: true }] }
+  },
+  {
+    files: ["src/server/**", "src/shared/**", "src/client/core/**", "aws/**", "netlify/**", "scripts/**"],
+    rules: functionRules
+  },
+  // tests/e2e joins once its specs are cut down (D17); today tour.spec.ts has a 95-line test.
+  {
+    files: ["tests/**"],
+    ignores: ["tests/e2e/**"],
+    rules: {
+      "max-lines-per-function": ["error", { max: 80, skipBlankLines: true, skipComments: true }],
+      "no-empty": ["error", { allowEmptyCatch: false }]
+    }
   },
   { files: ["src/client/**/*.ts"], rules: clientRules() },
   { files: ["src/client/state/**/*.ts"], rules: clientRules({ tier: "state" }) },
@@ -152,5 +176,6 @@ export default defineConfig(
   layer(["src/client/core/**"], ["**/state/**", "**/ui/**", "**/main.ts", "virtual:*", ...notClient]),
   layer(["src/client/state/**"], ["**/ui/**", "**/main.ts", "virtual:*", ...notClient]),
   layer(["src/client/ui/**"], ["**/main.ts", "virtual:*", ...notClient]),
-  layer(["src/server/**", "src/shared/**"], ["**/client/**"])
+  layer(["src/server/**"], ["**/client/**"]),
+  layer(["src/shared/**"], ["**/client/**", "**/server/**"])
 );

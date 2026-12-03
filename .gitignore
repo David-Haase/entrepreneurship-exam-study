@@ -5,3 +5,6 @@ node_modules/
 test-results/
 playwright-report/
 .evidence/
+
+# Left behind only when tests/content/course-content.test.ts is interrupted.
+content/courses/scratch-*/

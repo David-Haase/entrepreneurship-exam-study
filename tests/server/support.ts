@@ -4,12 +4,17 @@ import { createHash, randomBytes } from "node:crypto";
 import { createServer, type IncomingHttpHeaders, type OutgoingHttpHeaders } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { TestContext } from "node:test";
-import mainBank from "../../content/courses/tum-entrepreneurship/questions.json" with { type: "json" };
+import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import type { ProgressStore } from "../../src/server/progress/api.ts";
 import { createMemoryProgressStore } from "../../src/server/progress/memory-store.ts";
-import { currentProgressVersion, type ProgressDocument, type ProgressEntry } from "../../src/shared/progress.ts";
+import {
+  currentBank,
+  currentProgressVersion,
+  type ProgressDocument,
+  type ProgressEntry
+} from "../../src/shared/progress.ts";
 
-export const { id: bankId, revision: bankRevision } = mainBank;
+export const { id: bankId, revision: bankRevision } = currentBank;
 export const bank = "Études am Montag 📝";
 
 export const newKey = () => randomBytes(32).toString("hex");
@@ -47,9 +52,9 @@ export function recordingStore(): { store: ProgressStore; saved: { profile: stri
     saved,
     store: {
       read: (...args) => store.read(...args),
-      async write(profile, bank, ...rest) {
-        const accepted = await store.write(profile, bank, ...rest);
-        if (accepted) saved.push({ profile, bank });
+      async write(slot, ...rest) {
+        const accepted = await store.write(slot, ...rest);
+        if (accepted) saved.push({ ...slot });
         return accepted;
       }
     }
@@ -94,6 +99,45 @@ export function useEnvironment(t: TestContext, values: Record<string, string | u
   t.after(() => {
     apply(previous);
   });
+}
+
+export interface StoredObject {
+  body: string;
+  /** Left out to store an object S3 would never return. */
+  etag?: string;
+}
+
+/**
+ * An in-memory S3 bucket named `test-bucket` behind `S3Client.prototype.send`, with ETags and the conditional writes
+ * of the S3 store. `fail` makes every later call reject.
+ */
+export function mockS3Bucket(t: TestContext) {
+  const objects = new Map<string, StoredObject>();
+  const puts: { Key?: string; IfMatch?: string; IfNoneMatch?: string; ContentType?: string }[] = [];
+  const signals: (AbortSignal | undefined)[] = [];
+  let version = 0;
+  let failure: Error | undefined;
+  t.mock.method(S3Client.prototype, "send", (command: unknown, options?: { abortSignal?: AbortSignal }) => {
+    signals.push(options?.abortSignal);
+    if (failure) return Promise.reject(failure);
+    assert.ok(command instanceof GetObjectCommand || command instanceof PutObjectCommand);
+    assert.equal(command.input.Bucket, "test-bucket");
+    const { Key = "" } = command.input;
+    const stored = objects.get(Key);
+    if (command instanceof GetObjectCommand) {
+      if (!stored) return Promise.reject(Object.assign(new Error("missing"), { name: "NoSuchKey" }));
+      return Promise.resolve({ Body: { transformToString: () => Promise.resolve(stored.body) }, ETag: stored.etag });
+    }
+    const { Body, IfMatch, IfNoneMatch, ContentType } = command.input;
+    puts.push({ Key, IfMatch, IfNoneMatch, ContentType });
+    if ((IfNoneMatch === "*" && stored) || (IfMatch && IfMatch !== stored?.etag)) {
+      return Promise.reject(Object.assign(new Error("precondition"), { $metadata: { httpStatusCode: 412 } }));
+    }
+    assert.ok(typeof Body === "string");
+    objects.set(Key, { body: Body, etag: String(++version) });
+    return Promise.resolve({});
+  });
+  return { objects, puts, signals, fail: (error: Error) => (failure = error) };
 }
 
 /** Keeps the AWS SDK on dummy credentials, away from local AWS configuration. */

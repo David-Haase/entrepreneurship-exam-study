@@ -22,7 +22,9 @@ src/
     core/                            [next] pure logic, no DOM
     state/                           [next] storage, sync client, app context
     ui/                              [next] one module per screen
-  shared/progress.ts                 [exists] protocol types and validation for client and server
+  shared/                            [exists] for client, server and scripts: progress protocol constants and
+                                     types (progress.ts, incl. the current bank's id and revision), course
+                                     metadata type, JSON guards
   server/progress/                   [exists] API handler, HTTP helpers, S3 + memory stores,
                                      proxy, Lambda transport, local API
 netlify/functions/progress.mts       [exists] adapter: /api/progress -> proxy -> Lambda
@@ -56,7 +58,9 @@ Enforced by ESLint import restrictions:
 - `core/` imports nothing from `state/` or `ui/` and does not touch the DOM.
 - `state/` may import `core/`; it reaches the UI only through hooks passed in at startup.
 - `ui/` may import `state/` and `core/`.
-- `src/shared/` and `src/server/` never import client code.
+- `src/server/` never imports client code; `src/shared/` imports neither client nor server code.
+
+Function limits (ESLint, D16) for `src/server/`, `src/shared/`, `src/client/core/`, `aws/`, `netlify/` and `scripts/`: 50 lines, complexity 10, 25 statements, 4 parameters, nesting depth 3, 3 nested callbacks; tests (except `tests/e2e/` for now) 80 lines per function. A stateful factory that outgrows them keeps its helpers at module scope, taking a small deps object, and only wires them (`createS3ProgressStore`, `createProgressProxy`, `courseContent`). Rules are never disabled inline.
 
 ## Contract
 

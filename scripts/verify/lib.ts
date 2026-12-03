@@ -1,8 +1,10 @@
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import { isObject } from "../../src/shared/json.ts";
 import { progressApiPath } from "../../src/shared/progress.ts";
 import { coursePaths } from "../lib/course.ts";
+import { readJson } from "../lib/json.ts";
 
 /** Shared by the verify-app helpers: where an instance's bookkeeping lives and the read-only health check. */
 export const repoRoot = path.resolve(import.meta.dirname, "../..");
@@ -36,10 +38,26 @@ export function parsePort(value: string | undefined): number {
   process.exit(1);
 }
 
+function isInstance(value: unknown): value is Instance {
+  return (
+    isObject(value) &&
+    ["pid", "port", "builtAt", "startedAt"].every(name => Number.isFinite(value[name])) &&
+    typeof value.outDir === "string" &&
+    typeof value.log === "string"
+  );
+}
+
+/** The instance recorded for the port; a pidfile serve.ts did not write is an error, since its server is unknown. */
 export function readInstance(port: number): Instance | undefined {
   const file = pidfilePath(port);
   if (!statSync(file, { throwIfNoEntry: false })) return undefined;
-  return JSON.parse(readFileSync(file, "utf8")) as Instance;
+  const instance = readJson(file);
+  if (!isInstance(instance)) {
+    throw new Error(
+      `${file} is not a pidfile from serve.ts; stop whatever serves port ${String(port)}, then delete it`
+    );
+  }
+  return instance;
 }
 
 export function isAlive(pid: number): boolean {
@@ -94,64 +112,104 @@ const buildInputs = () => {
     "scripts/lib",
     "vite.config.ts",
     course.questions,
-    course.variants
+    course.variants,
+    course.course,
+    course.publicDir
   ];
 };
 const serverInputs = ["src/server", "src/shared", "scripts/vite", "scripts/lib", "vite.config.ts"];
 
-const bankRevision = (json: string) => (JSON.parse(json) as { revision?: unknown }).revision;
+/** The `revision` of a bank's JSON text; text that is no JSON object has none. */
+function bankRevision(json: string): unknown {
+  let bank: unknown;
+  try {
+    bank = JSON.parse(json);
+  } catch {
+    return undefined;
+  }
+  return isObject(bank) ? bank.revision : undefined;
+}
+
+function contentRevision(): string {
+  const file = coursePaths().questions;
+  const bank = readJson(file);
+  if (!isObject(bank) || typeof bank.revision !== "string") throw new Error(`${file} has no revision`);
+  return bank.revision;
+}
+
+const restartCommand = (port: number) =>
+  `node scripts/verify/serve.ts stop --port ${String(port)} && node scripts/verify/serve.ts start --port ${String(port)}`;
+
+/** Why the recorded pid is not our live server on its port, or undefined when it is. */
+function checkProcess(instance: Instance): string | undefined {
+  const { pid, port } = instance;
+  if (!isAlive(pid)) return `pid ${String(pid)} from the pidfile is not running; restart: ${restartCommand(port)}`;
+  if (!isOurServer(instance))
+    return `pid ${String(pid)} is no longer our vite preview; restart: ${restartCommand(port)}`;
+  const owners = listeners(port);
+  if (owners.includes(pid)) return undefined;
+  return `port ${String(port)} is not owned by pid ${String(pid)} (listening: ${owners.join(", ") || "none"})`;
+}
+
+/** Why `/` is not the app of the content revision with its bundles, or undefined when it is. */
+async function checkPage(url: string, expected: string): Promise<string | undefined> {
+  const page = await get(`${url}/`);
+  if (page.status !== 200) return `GET / answered ${String(page.status)}`;
+  const bootstrap = /<script id="questions" type="application\/json">([\s\S]*?)<\/script>/.exec(page.text)?.[1];
+  if (bootstrap === undefined) return `GET / has no bootstrap <script id="questions">: not the app`;
+  if (bankRevision(bootstrap) !== expected) return `bootstrap bank revision differs from the content revision`;
+  const assets = [...page.text.matchAll(/(?:src|href)="(\/static\/[^"]+)"/g)].map(match => match[1] ?? "");
+  if (!assets.some(asset => asset.endsWith(".js"))) return `GET / references no /static/*.js bundle`;
+  for (const asset of assets) {
+    const response = await get(`${url}${asset}`);
+    if (response.status !== 200) return `GET ${asset} answered ${String(response.status)}`;
+  }
+  return undefined;
+}
+
+/** Why `/questions.json` or the progress API is not the current one, or undefined when both are. */
+async function checkEndpoints(url: string, expected: string): Promise<string | undefined> {
+  const bank = await get(`${url}/questions.json`);
+  if (bank.status !== 200) return `GET /questions.json answered ${String(bank.status)}`;
+  const served = bankRevision(bank.text);
+  if (served !== expected)
+    return `/questions.json revision ${String(served)} differs from content revision ${expected}`;
+  const api = await get(`${url}${progressApiPath}`);
+  if (api.status !== 401) return `GET ${progressApiPath} without auth answered ${String(api.status)}, not 401`;
+  return undefined;
+}
+
+/** Why the build or the server is older than its inputs, or undefined when neither is. */
+function checkFreshness(instance: Instance): string | undefined {
+  const restart = restartCommand(instance.port);
+  const build = newestFile(buildInputs());
+  if (build.mtime > instance.builtAt) {
+    return `stale build: ${path.relative(repoRoot, build.file)} changed after the build; restart: ${restart}`;
+  }
+  const server = newestFile(serverInputs);
+  if (server.mtime > instance.startedAt) {
+    return `stale server: ${path.relative(repoRoot, server.file)} changed after start; restart: ${restart}`;
+  }
+  return undefined;
+}
 
 /** Is the instance on this port ours, current and usable? Read-only: GET requests, lsof, ps and file stats. */
 export async function doctor(port: number): Promise<Health> {
-  const fail = (reason: string): Health => ({ ok: false, reason });
   const instance = readInstance(port);
-  const restart = `node scripts/verify/serve.ts stop --port ${String(port)} && node scripts/verify/serve.ts start --port ${String(port)}`;
-  if (!instance)
-    return fail(
-      `nothing recorded for port ${String(port)}; start: node scripts/verify/serve.ts start --port ${String(port)}`
-    );
-  const { pid } = instance;
-  if (!isAlive(pid)) return fail(`pid ${String(pid)} from the pidfile is not running; restart: ${restart}`);
-  if (!isOurServer(instance)) return fail(`pid ${String(pid)} is no longer our vite preview; restart: ${restart}`);
-  const owners = listeners(port);
-  if (!owners.includes(pid)) {
-    return fail(`port ${String(port)} is not owned by pid ${String(pid)} (listening: ${owners.join(", ") || "none"})`);
+  if (!instance) {
+    const start = `node scripts/verify/serve.ts start --port ${String(port)}`;
+    return { ok: false, reason: `nothing recorded for port ${String(port)}; start: ${start}` };
   }
-
   const url = baseUrl(port);
+  const expected = contentRevision();
+  let reason = checkProcess(instance);
   try {
-    const expected = bankRevision(readFileSync(coursePaths().questions, "utf8"));
-    const page = await get(`${url}/`);
-    if (page.status !== 200) return fail(`GET / answered ${String(page.status)}`);
-    const bootstrap = /<script id="questions" type="application\/json">([\s\S]*?)<\/script>/.exec(page.text)?.[1];
-    if (bootstrap === undefined) return fail(`GET / has no bootstrap <script id="questions">: not the app`);
-    if (bankRevision(bootstrap) !== expected) return fail(`bootstrap bank revision differs from the content revision`);
-    const assets = [...page.text.matchAll(/(?:src|href)="(\/static\/[^"]+)"/g)].map(match => match[1] ?? "");
-    if (!assets.some(asset => asset.endsWith(".js"))) return fail(`GET / references no /static/*.js bundle`);
-    for (const asset of assets) {
-      const response = await get(`${url}${asset}`);
-      if (response.status !== 200) return fail(`GET ${asset} answered ${String(response.status)}`);
-    }
-    const bank = await get(`${url}/questions.json`);
-    if (bank.status !== 200) return fail(`GET /questions.json answered ${String(bank.status)}`);
-    const served = bankRevision(bank.text);
-    if (served !== expected) {
-      return fail(`/questions.json revision ${String(served)} differs from content revision ${String(expected)}`);
-    }
-    const api = await get(`${url}${progressApiPath}`);
-    if (api.status !== 401) return fail(`GET ${progressApiPath} without auth answered ${String(api.status)}, not 401`);
-
-    const build = newestFile(buildInputs());
-    if (build.mtime > instance.builtAt) {
-      return fail(`stale build: ${path.relative(repoRoot, build.file)} changed after the build; restart: ${restart}`);
-    }
-    const server = newestFile(serverInputs);
-    if (server.mtime > instance.startedAt) {
-      return fail(`stale server: ${path.relative(repoRoot, server.file)} changed after start; restart: ${restart}`);
-    }
-    const built = new Date(instance.builtAt).toISOString();
-    return { ok: true, summary: `ok ${url} pid ${String(pid)}, bank revision ${String(expected)}, built ${built}` };
+    reason ??= (await checkPage(url, expected)) ?? (await checkEndpoints(url, expected));
   } catch (error) {
-    return fail(`${url} is not answering: ${error instanceof Error ? error.message : String(error)}`);
+    reason = `${url} is not answering: ${error instanceof Error ? error.message : String(error)}`;
   }
+  reason ??= checkFreshness(instance);
+  if (reason !== undefined) return { ok: false, reason };
+  const built = new Date(instance.builtAt).toISOString();
+  return { ok: true, summary: `ok ${url} pid ${String(instance.pid)}, bank revision ${expected}, built ${built}` };
 }

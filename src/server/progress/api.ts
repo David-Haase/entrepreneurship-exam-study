@@ -1,14 +1,19 @@
 import { Buffer } from "node:buffer";
+import { isObject } from "../../shared/json.ts";
 import type { ProgressDocument, ProgressEntry } from "../../shared/progress.ts";
 import {
   isJsonMediaType,
-  isObject,
   jsonError,
+  logError,
   maxBodyBytes,
+  parseJson,
+  progressMethod,
   readBoundedBody,
   responseHeaders,
   sha256Hex,
-  syncKey
+  syncKey,
+  unavailable,
+  type ErrorReporter
 } from "./http.ts";
 
 const maxRecords = 4096;
@@ -20,10 +25,16 @@ export const maxBankBytes = Math.floor(((1024 - "profiles//.json".length - 64) *
 const invalidIdCharacters = /[\p{Cc}\p{Cs}]/u;
 const objectPropertyNames = new Set(Object.getOwnPropertyNames(Object.prototype));
 
+/** Where one profile keeps its progress on one bank. */
+export interface ProgressSlot {
+  readonly profile: string;
+  readonly bank: string;
+}
+
 export interface ProgressStore {
-  read(profile: string, bank: string, signal: AbortSignal): Promise<ProgressDocument | null>;
+  read(slot: ProgressSlot, signal: AbortSignal): Promise<ProgressDocument | null>;
   /** Saves `revision + 1` only while the saved revision is still `revision` (0 meaning nothing saved yet). */
-  write(profile: string, bank: string, revision: number, recordsJson: string, signal: AbortSignal): Promise<boolean>;
+  write(slot: ProgressSlot, revision: number, recordsJson: string, signal: AbortSignal): Promise<boolean>;
 }
 
 export function savedProgressJson(revision: number, recordsJson: string): string {
@@ -31,7 +42,7 @@ export function savedProgressJson(revision: number, recordsJson: string): string
 }
 
 export function parseSavedProgress(json: string): ProgressDocument {
-  const progress: unknown = JSON.parse(json);
+  const progress = parseJson(json, "Saved progress");
   if (!isSavedProgress(progress)) throw new Error("Invalid saved progress");
   return progress;
 }
@@ -86,45 +97,59 @@ function isProgressDocument(value: unknown): value is ProgressDocument {
   );
 }
 
+/** The document a PUT sends, or the 415, 413 or 400 that refuses it. A body stream that fails to read throws. */
 async function readProgress(request: Request): Promise<ProgressDocument | Response> {
   if (!isJsonMediaType(request.headers.get("Content-Type"))) return jsonError(415, "expected_json");
+  const body = await readBoundedBody(request);
+  if (!body) return jsonError(413, "progress_too_large");
+  let progress: unknown;
   try {
-    const body = await readBoundedBody(request);
-    if (!body) return jsonError(413, "progress_too_large");
-    const progress: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
-    return isProgressDocument(progress) ? progress : jsonError(400, "invalid_progress");
+    progress = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
   } catch {
     return jsonError(400, "invalid_progress");
   }
+  return isProgressDocument(progress) ? progress : jsonError(400, "invalid_progress");
 }
 
-export async function handleProgress(request: Request, store: ProgressStore): Promise<Response> {
-  if (request.method !== "GET" && request.method !== "PUT") {
-    return jsonError(405, "method_not_allowed", { Allow: "GET, PUT" });
-  }
+/** The method and slot of a request, or the 405, 401 or 400 that refuses it. */
+function admit(request: Request): { method: "GET" | "PUT"; slot: ProgressSlot } | Response {
+  const method = progressMethod(request.method);
+  if (method instanceof Response) return method;
   const key = syncKey(request);
   if (key instanceof Response) return key;
   const banks = new URL(request.url).searchParams.getAll("bank");
   const [bank] = banks;
   if (banks.length !== 1 || !isBank(bank)) return jsonError(400, "invalid_bank");
+  return { method, slot: { profile: sha256Hex(key), bank } };
+}
 
+async function readSaved(store: ProgressStore, slot: ProgressSlot, signal: AbortSignal): Promise<Response> {
+  const progress = (await store.read(slot, signal)) ?? { revision: 0, records: {} };
+  return Response.json(progress, { headers: responseHeaders });
+}
+
+async function save(store: ProgressStore, slot: ProgressSlot, request: Request): Promise<Response> {
+  const progress = await readProgress(request);
+  if (progress instanceof Response) return progress;
+  const { revision, records } = progress;
+  const recordsJson = JSON.stringify(records);
+  if (Buffer.byteLength(recordsJson, "utf8") > maxBodyBytes) return jsonError(413, "progress_too_large");
+  if (!(await store.write(slot, revision, recordsJson, request.signal))) return jsonError(409, "revision_conflict");
+  return Response.json({ revision: revision + 1, records }, { headers: responseHeaders });
+}
+
+/** The progress API: GET reads a profile's progress on one bank, PUT replaces it with a conditional write. */
+export async function handleProgress(
+  request: Request,
+  store: ProgressStore,
+  onError: ErrorReporter = logError
+): Promise<Response> {
+  const admitted = admit(request);
+  if (admitted instanceof Response) return admitted;
+  const { method, slot } = admitted;
   try {
-    const profile = sha256Hex(key);
-    if (request.method === "GET") {
-      const progress = (await store.read(profile, bank, request.signal)) ?? { revision: 0, records: {} };
-      return Response.json(progress, { headers: responseHeaders });
-    }
-
-    const progress = await readProgress(request);
-    if (progress instanceof Response) return progress;
-    const { revision, records } = progress;
-    const recordsJson = JSON.stringify(records);
-    if (Buffer.byteLength(recordsJson, "utf8") > maxBodyBytes) return jsonError(413, "progress_too_large");
-    if (!(await store.write(profile, bank, revision, recordsJson, request.signal))) {
-      return jsonError(409, "revision_conflict");
-    }
-    return Response.json({ revision: revision + 1, records }, { headers: responseHeaders });
-  } catch {
-    return jsonError(503, "progress_unavailable");
+    return method === "GET" ? await readSaved(store, slot, request.signal) : await save(store, slot, request);
+  } catch (error) {
+    return unavailable(error, onError);
   }
 }

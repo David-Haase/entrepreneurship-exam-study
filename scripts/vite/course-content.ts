@@ -31,84 +31,122 @@ const acceptRanges: Connect.NextHandleFunction = (_request, response, next) => {
   next();
 };
 
+/** The course one plugin instance serves: where its files are, and the last copy that passed `courseProblems`. */
+interface CourseSource {
+  id: string;
+  paths: ReturnType<typeof coursePaths>;
+  watched: readonly string[];
+  loaded?: Course;
+}
+
+/** Loads and checks the course; only a consistent course replaces the one being served. */
+function reload(source: CourseSource): Course {
+  const course = loadCourse(source.id);
+  const problems = courseProblems(course, source.id);
+  if (problems.length) throw new Error(`Course ${source.id} is inconsistent:\n${problems.join("\n")}`);
+  source.loaded = course;
+  return course;
+}
+
+const current = (source: CourseSource) => source.loaded ?? reload(source);
+
+function renderIndexHtml(source: CourseSource, html: string) {
+  const { meta, bootstrapJson } = current(source);
+  const values = htmlPlaceholders(meta);
+  return {
+    html: html.replace(/\{\{course\.(\w+)\}\}/g, (placeholder, name: string) => {
+      const value = values.get(name);
+      if (value === undefined) throw new Error(`index.html: unknown placeholder ${placeholder}`);
+      return escapeHtml(value);
+    }),
+    tags: [
+      {
+        tag: "script",
+        attrs: { id: "questions", type: "application/json" },
+        children: bootstrapJson,
+        injectTo: "body" as const
+      }
+    ]
+  };
+}
+
+/** Serves the bank and its scenario variants on the dev server, as the build emits them. */
+function serveCourseJson(source: CourseSource): Connect.NextHandleFunction {
+  return (request, response, next) => {
+    const route = request.url?.split("?")[0];
+    const body = Object.entries(servedFiles(current(source))).find(([served]) => served === route)?.[1];
+    if (body === undefined) {
+      next();
+      return;
+    }
+    response.setHeader("Content-Type", "application/json; charset=utf-8");
+    response.end(body);
+  };
+}
+
+/** Keeps the dev server and the last good course up, and shows the problem in the terminal and the browser overlay. */
+function reportBrokenCourse(server: ViteDevServer, error: unknown) {
+  const failure = error instanceof Error ? error : new Error(String(error));
+  server.config.logger.error(failure.message, { timestamp: true, error: failure });
+  server.ws.send({ type: "error", err: { message: failure.message, stack: failure.stack ?? "" } });
+}
+
+/** After an edit to a course file: serve the new course to a reloaded page, or report why it is broken. */
+function onCourseChange(server: ViteDevServer, source: CourseSource, file: string) {
+  if (!source.watched.includes(file)) return;
+  try {
+    reload(source);
+  } catch (error) {
+    reportBrokenCourse(server, error);
+    return;
+  }
+  for (const { moduleGraph } of Object.values(server.environments)) {
+    const module = moduleGraph.getModuleById(resolvedVirtualCourse);
+    if (module) moduleGraph.invalidateModule(module);
+  }
+  server.ws.send({ type: "full-reload" });
+}
+
+function configureDevServer(server: ViteDevServer, source: CourseSource) {
+  server.middlewares.use(acceptRanges);
+  server.watcher.add([...source.watched]);
+  server.watcher.on("change", file => {
+    onCourseChange(server, source, file);
+  });
+  server.middlewares.use(serveCourseJson(source));
+}
+
 /**
  * Serves a course: its public files at the site root, its bank and scenario variants as JSON, the bank bootstrap and
  * the course placeholders in index.html, and course.json as `virtual:course`.
  */
 export function courseContent(id = defaultCourseId): Plugin {
   const paths = coursePaths(id);
-  const watched = [paths.questions, paths.variants, paths.course];
-  let course: Course | undefined;
-  const load = () => {
-    const loaded = loadCourse(id);
-    const problems = courseProblems(loaded, id);
-    if (problems.length) throw new Error(`Course ${id} is inconsistent:\n${problems.join("\n")}`);
-    course = loaded;
-    return loaded;
-  };
-  const current = () => course ?? load();
-
+  const source: CourseSource = { id, paths, watched: [paths.questions, paths.variants, paths.course] };
   return {
     name: "course-content",
     config: () => ({ publicDir: paths.publicDir }),
     buildStart() {
-      load();
-      for (const file of watched) this.addWatchFile(file);
+      reload(source);
+      for (const file of source.watched) this.addWatchFile(file);
     },
-    resolveId: source => (source === virtualCourse ? resolvedVirtualCourse : undefined),
+    resolveId: moduleId => (moduleId === virtualCourse ? resolvedVirtualCourse : undefined),
     load(moduleId) {
       if (moduleId !== resolvedVirtualCourse) return;
-      // In dev, a change to course.json invalidates this module.
+      // Rebuilds `vite build --watch` on a change; the dev server invalidates the module in onCourseChange.
       this.addWatchFile(paths.course);
-      return `export default ${JSON.stringify(current().meta)};\n`;
+      return `export default ${JSON.stringify(current(source).meta)};\n`;
     },
-    transformIndexHtml: {
-      order: "pre",
-      handler: html => {
-        const values = htmlPlaceholders(current().meta);
-        return {
-          html: html.replace(/\{\{course\.(\w+)\}\}/g, (placeholder, name: string) => {
-            const value = values.get(name);
-            if (value === undefined) throw new Error(`index.html: unknown placeholder ${placeholder}`);
-            return escapeHtml(value);
-          }),
-          tags: [
-            {
-              tag: "script",
-              attrs: { id: "questions", type: "application/json" },
-              children: current().bootstrapJson,
-              injectTo: "body"
-            }
-          ]
-        };
-      }
-    },
-    configureServer(server: ViteDevServer) {
-      server.middlewares.use(acceptRanges);
-      server.watcher.add(watched);
-      server.watcher.on("change", file => {
-        if (!watched.includes(file)) return;
-        load();
-        server.ws.send({ type: "full-reload" });
-      });
-      server.middlewares.use((request, response, next) => {
-        const body = Object.entries(servedFiles(current())).find(
-          ([route]) => route === request.url?.split("?")[0]
-        )?.[1];
-        if (body === undefined) {
-          next();
-          return;
-        }
-        response.setHeader("Content-Type", "application/json; charset=utf-8");
-        response.end(body);
-      });
+    transformIndexHtml: { order: "pre", handler: html => renderIndexHtml(source, html) },
+    configureServer(server) {
+      configureDevServer(server, source);
     },
     configurePreviewServer(server) {
       server.middlewares.use(acceptRanges);
     },
     generateBundle() {
-      for (const [route, source] of Object.entries(servedFiles(current()))) {
-        this.emitFile({ type: "asset", fileName: route.slice(1), source });
+      for (const [route, body] of Object.entries(servedFiles(current(source)))) {
+        this.emitFile({ type: "asset", fileName: route.slice(1), source: body });
       }
     }
   };

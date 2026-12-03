@@ -43,6 +43,30 @@ Fix (D15, phase C): reads are always allowed and writes require the current rele
 - "Start fresh" leaves some old localStorage entries behind (probably the retired keys of C6).
 - An invalid resume link and the first-run tour open on top of each other.
 
+### F8 Backend and tooling failures are silent or misreported (fixed)
+
+From the Gemini code-quality audit of the backend and scripts (2026-12-03, verified in code). Cause: error paths were written to answer the client correctly and nothing else, so an outage looks like a quiet 503 or a wrong status.
+
+- `catch {}` in `api.ts` and `proxy.ts` turns IAM, Blobs, S3 and corrupt-document failures into 503 without a log line.
+- The proxy invents `Content-Type: application/json` when the client sent none (bypassing the API's 415) and forwards it on GET.
+- A request-body stream that fails to read answers 400 `invalid_progress`, as if the client sent bad JSON.
+- `scripts/vite/course-content.ts` reloads the course uncaught in the watcher, so a typo in course.json crashes `vite dev`; `virtual:course` is never invalidated on change.
+- `scripts/verify/lib.ts` leaves course.json and the course public dir out of the build inputs, so `doctor` passes a stale build; a corrupt pidfile throws instead of reporting.
+
+- Found while fixing: V8's `JSON.parse` errors quote the text they fail on, so logging them would leak saved progress or the invoke credentials blob.
+
+Fix: forward Content-Type only when sent and never on GET; an `onError` dependency (default `console.error`) sees every 503, and JSON that may hold progress or credentials is parsed with an error that does not quote it; only decoding and parsing answer 400; the watcher reports through Vite's logger and error overlay and invalidates `virtual:course` before the reload; the doctor watches every build input and rejects a foreign pidfile by name. Tests: `tests/server/{api,proxy,netlify}.test.ts`, `tests/content/course-content.test.ts`.
+
+### F9 Backend and tooling functions do several jobs (fixed)
+
+Same audit. Cause: no function-level size limits, so functions grew by accretion.
+
+- `serve.ts start` (preflight, build, spawn, poll), `doctor` (process, HTTP, freshness), the `courseContent` plugin (nine inline hooks), the S3 store and the proxy factory.
+- `ProgressTransport.connect()` wraps a plain upstream function; the Lambda adapter repeats the API's method guard; `isObject`, `readJson` and the S3 mock each live twice.
+- `proxy.ts` imports the 500 KB question bank for its id and revision, which puts the whole bank into the Netlify function bundle.
+
+Fix: ESLint function limits for backend, shared, client core, adapters and scripts (D16, architecture.md); thin factories with module-scope helpers; a plain `Upstream` function; one home per helper (`src/shared/json.ts`, `scripts/lib/json.ts`, `mockS3Bucket` in `tests/server/support.ts`); `currentBank` in `src/shared/progress.ts`, pinned to questions.json by `tests/content/bank.test.ts`, which takes the Netlify function's main file from 573 KB to 8 KB.
+
 ## Compatibility inventory (D15)
 
 From the Gemini inventory of 2026-12-03 (line numbers refer to `src/client/main.js` as moved verbatim, and the TS backend). Phase **A** = deleted during the TS split, invisible to current users and data, the e2e suite stays unchanged. Phase **C** = the clean-cut release, together with the bank revision bump and the S3 migration, with deliberate e2e updates.

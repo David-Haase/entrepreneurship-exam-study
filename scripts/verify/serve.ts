@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -53,7 +53,8 @@ async function terminate(pid: number) {
   fail(`pid ${String(pid)} survived SIGKILL`);
 }
 
-async function start() {
+/** Refuses to start over our running server or a port someone else holds, and clears a stale pidfile. */
+function ensurePortFree() {
   const previous = readInstance(port);
   if (previous && isAlive(previous.pid) && isOurServer(previous)) {
     fail(`already running at ${baseUrl(port)} (pid ${String(previous.pid)}); stop it first or pick another --port`);
@@ -62,21 +63,26 @@ async function start() {
   const holders = listeners(port);
   if (holders.length)
     fail(`port ${String(port)} is in use by pid ${holders.join(", ")}, not ours; pick another --port`);
+}
 
-  const outDir = buildDir(port);
+/** Builds the checkout into the port's private build, or with --no-build checks that an earlier one exists. */
+function buildClient(outDir: string) {
   mkdirSync(scratchDir(port), { recursive: true });
   if (values["no-build"]) {
     if (!existsSync(path.join(outDir, "index.html")))
       fail(`no earlier build for port ${String(port)}; drop --no-build`);
-  } else {
-    const build = spawnSync(
-      process.execPath,
-      [viteBin, "build", "--outDir", outDir, "--emptyOutDir", "--logLevel", "warn"],
-      { cwd: repoRoot, stdio: "inherit" }
-    );
-    if (build.status !== 0) fail(`vite build failed with status ${String(build.status)}`);
+    return;
   }
+  const build = spawnSync(
+    process.execPath,
+    [viteBin, "build", "--outDir", outDir, "--emptyOutDir", "--logLevel", "warn"],
+    { cwd: repoRoot, stdio: "inherit" }
+  );
+  if (build.status !== 0) fail(`vite build failed with status ${String(build.status)}`);
+}
 
+/** Starts `vite preview` detached in its own process group, logging to the scratch dir, and records it. */
+function spawnPreview(outDir: string): { child: ChildProcess; instance: Instance } {
   const log = path.join(scratchDir(port), "server.log");
   const output = openSync(log, "w");
   const startedAt = Date.now();
@@ -89,16 +95,14 @@ async function start() {
   const { pid } = child;
   if (pid === undefined) fail(`vite preview did not start; see ${log}`);
   child.unref();
-  const instance: Instance = {
-    pid,
-    port,
-    outDir,
-    log,
-    builtAt: statSync(path.join(outDir, "index.html")).mtimeMs,
-    startedAt
-  };
+  const builtAt = statSync(path.join(outDir, "index.html")).mtimeMs;
+  const instance: Instance = { pid, port, outDir, log, builtAt, startedAt };
   writeFileSync(pidfilePath(port), `${JSON.stringify(instance, null, 2)}\n`);
+  return { child, instance };
+}
 
+/** Polls the doctor until it passes; a preview that exits or is not ready in time is cleaned up and fails. */
+async function waitUntilReady(child: ChildProcess, { pid, log, startedAt }: Instance): Promise<string> {
   let health = await doctor(port);
   while (!health.ok) {
     if (child.exitCode !== null || child.signalCode !== null || !isAlive(pid)) {
@@ -113,8 +117,17 @@ async function start() {
     await sleep(250);
     health = await doctor(port);
   }
-  console.log(`ready: ${health.summary}`);
-  console.log(`log: ${log}`);
+  return health.summary;
+}
+
+async function start() {
+  ensurePortFree();
+  const outDir = buildDir(port);
+  buildClient(outDir);
+  const { child, instance } = spawnPreview(outDir);
+  const summary = await waitUntilReady(child, instance);
+  console.log(`ready: ${summary}`);
+  console.log(`log: ${instance.log}`);
   console.log(`stop: node scripts/verify/serve.ts stop --port ${String(port)}`);
 }
 

@@ -1,23 +1,31 @@
 import { spawn } from "node:child_process";
 import { appendFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import { baseUrl, doctor, parsePort, playwrightCli, repoRoot } from "./lib.ts";
 
 const usage =
   "usage: node scripts/verify/drive.ts .evidence/<run-id>/<name>.spec.{js,ts} [--port N] [playwright test args]";
 
-// The first positional is the spec, `--port N` picks the instance, everything else goes to `playwright test`.
+// The first positional is the spec, `--port N` picks the instance, every other argument goes to `playwright test`
+// as written.
+const args = process.argv.slice(2);
+const { tokens } = parseArgs({
+  args,
+  options: { port: { type: "string" } },
+  strict: false,
+  allowPositionals: true,
+  tokens: true
+});
 let spec: string | undefined;
 let portArg: string | undefined;
-const playwrightArgs: string[] = [];
-const args = process.argv.slice(2);
-for (let index = 0; index < args.length; index += 1) {
-  const arg = args[index] ?? "";
-  if (arg === "--port") portArg = args[(index += 1)];
-  else if (arg.startsWith("--port=")) portArg = arg.slice("--port=".length);
-  else if (spec === undefined && !arg.startsWith("-")) spec = arg;
-  else playwrightArgs.push(arg);
+const passed = new Set<number>();
+for (const token of tokens) {
+  if (token.kind === "option" && token.name === "port") portArg = token.value;
+  else if (token.kind === "positional" && spec === undefined) spec = token.value;
+  else passed.add(token.index);
 }
+const playwrightArgs = [...passed].map(index => args[index] ?? "");
 if (!spec || !/\.spec\.(?:m?js|ts)$/.test(spec) || !existsSync(spec)) {
   console.error(`drive: ${usage}`);
   process.exit(1);

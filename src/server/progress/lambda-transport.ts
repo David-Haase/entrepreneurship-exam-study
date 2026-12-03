@@ -1,9 +1,10 @@
 import { Buffer } from "node:buffer";
 import { InvokeCommand, LambdaClient } from "@aws-sdk/client-lambda";
 import { getDeployStore } from "@netlify/blobs";
+import { isObject } from "../../shared/json.ts";
 import { progressApiPath } from "../../shared/progress.ts";
-import { isObject } from "./http.ts";
-import type { ProgressTransport, UpstreamRequest } from "./proxy.ts";
+import { parseJson } from "./http.ts";
+import type { Upstream, UpstreamRequest } from "./proxy.ts";
 
 export interface LambdaProgressEvent {
   rawPath: string;
@@ -67,16 +68,33 @@ async function invoke(client: LambdaClient, functionName: string, request: Upstr
   );
   if (StatusCode !== 200 || FunctionError || !Payload) throw new Error("AWS progress invocation failed");
 
-  const result: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Payload));
+  const result = parseJson(new TextDecoder("utf-8", { fatal: true }).decode(Payload), "AWS progress response");
   if (!isLambdaResult(result)) throw new Error("Invalid AWS progress response");
   return new Response(result.body, { status: result.statusCode, headers: result.headers });
 }
 
-/** Invokes the private progress Lambda with the invoke-only credentials kept in the deploy's Blobs store. */
-export function createLambdaTransport(): ProgressTransport {
-  let cached: (Credentials & { region: string; client: LambdaClient }) | undefined;
+/** The function and region of the deploy's progress Lambda; throws before any network call when either is missing. */
+function lambdaTarget(): { functionName: string; region: string } {
+  const { ESHIP_AWS_PROGRESS_FUNCTION: functionName, ESHIP_AWS_PROGRESS_REGION: region } = process.env;
+  if (!functionName) throw new Error("AWS progress function is not configured");
+  if (!region) throw new Error("AWS progress invocation region is missing");
+  return { functionName, region };
+}
 
-  function clientFor(region: string, { accessKeyId, secretAccessKey }: Credentials): LambdaClient {
+/** The invoke-only credentials kept in the deploy's Blobs store. */
+async function invokeCredentials(): Promise<Credentials> {
+  const store = getDeployStore({ name: "study-sync-private", consistency: "strong" });
+  // A missing key reads as null, although the typings promise a string.
+  const text = (await store.get("aws-lambda-invoke", { type: "text" })) as string | null;
+  const credentials = text === null ? null : parseJson(text, "The AWS invoke credentials blob");
+  if (!isCredentials(credentials)) throw new Error("AWS progress invocation credentials are missing");
+  return credentials;
+}
+
+/** One Lambda client at a time, replaced when the region or the credentials change. */
+function lambdaClients(): (region: string, credentials: Credentials) => LambdaClient {
+  let cached: (Credentials & { region: string; client: LambdaClient }) | undefined;
+  return (region, { accessKeyId, secretAccessKey }) => {
     if (cached?.region !== region || cached.accessKeyId !== accessKeyId || cached.secretAccessKey !== secretAccessKey) {
       // Release the sockets of the client for the previous credentials; Lambda runs one request per instance at a time.
       cached?.client.destroy();
@@ -84,19 +102,14 @@ export function createLambdaTransport(): ProgressTransport {
       cached = { region, accessKeyId, secretAccessKey, client };
     }
     return cached.client;
-  }
+  };
+}
 
-  return {
-    async connect() {
-      const { ESHIP_AWS_PROGRESS_FUNCTION: functionName, ESHIP_AWS_PROGRESS_REGION: region } = process.env;
-      if (!functionName) throw new Error("AWS progress function is not configured");
-      if (!region) throw new Error("AWS progress invocation region is missing");
-
-      const store = getDeployStore({ name: "study-sync-private", consistency: "strong" });
-      const credentials: unknown = await store.get("aws-lambda-invoke", { type: "json" });
-      if (!isCredentials(credentials)) throw new Error("AWS progress invocation credentials are missing");
-      const client = clientFor(region, credentials);
-      return request => invoke(client, functionName, request);
-    }
+/** Invokes the private progress Lambda, reading its configuration and credentials afresh on every call. */
+export function createLambdaUpstream(): Upstream {
+  const clientFor = lambdaClients();
+  return async request => {
+    const { functionName, region } = lambdaTarget();
+    return invoke(clientFor(region, await invokeCredentials()), functionName, request);
   };
 }

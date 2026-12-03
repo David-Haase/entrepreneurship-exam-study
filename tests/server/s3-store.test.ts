@@ -1,46 +1,24 @@
 import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
-import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { S3Client } from "@aws-sdk/client-s3";
 import { maxBankBytes } from "../../src/server/progress/api.ts";
 import { createS3ProgressStore, progressObjectKey } from "../../src/server/progress/s3-store.ts";
+import { mockS3Bucket } from "./support.ts";
 
 const profile = "a".repeat(64);
+const slot = { profile, bank: "bank" };
 const signal = new AbortController().signal;
 const utf8 = new TextEncoder();
 
-interface StoredObject {
-  body: string;
-  etag?: string;
-}
-
-function mockBucket(t: TestContext) {
-  const objects = new Map<string, StoredObject>();
-  const puts: { Key?: string; IfMatch?: string; IfNoneMatch?: string; ContentType?: string }[] = [];
-  let version = 0;
-  let failure: Error | undefined;
-  t.mock.method(S3Client.prototype, "send", (command: unknown, options?: { abortSignal?: AbortSignal }) => {
-    assert.equal(options?.abortSignal, signal);
-    if (failure) return Promise.reject(failure);
-    if (command instanceof GetObjectCommand) {
-      assert.equal(command.input.Bucket, "test-bucket");
-      const stored = objects.get(command.input.Key ?? "");
-      if (!stored) return Promise.reject(Object.assign(new Error("missing"), { name: "NoSuchKey" }));
-      return Promise.resolve({ Body: { transformToString: () => Promise.resolve(stored.body) }, ETag: stored.etag });
-    }
-    assert.ok(command instanceof PutObjectCommand);
-    const { Bucket, Key = "", Body, IfMatch, IfNoneMatch, ContentType } = command.input;
-    assert.equal(Bucket, "test-bucket");
-    puts.push({ Key, IfMatch, IfNoneMatch, ContentType });
-    const stored = objects.get(Key);
-    if ((IfNoneMatch === "*" && stored) || (IfMatch && IfMatch !== stored?.etag)) {
-      return Promise.reject(Object.assign(new Error("precondition"), { $metadata: { httpStatusCode: 412 } }));
-    }
-    assert.ok(typeof Body === "string");
-    objects.set(Key, { body: Body, etag: String(++version) });
-    return Promise.resolve({});
+function mockStore(t: TestContext) {
+  const bucket = mockS3Bucket(t);
+  t.after(() => {
+    assert.ok(
+      bucket.signals.every(passed => passed === signal),
+      "every S3 call carries the caller's signal"
+    );
   });
-  const store = createS3ProgressStore(new S3Client({ region: "eu-north-1" }), "test-bucket");
-  return { store, objects, puts, fail: (error: Error) => (failure = error) };
+  return { ...bucket, store: createS3ProgressStore(new S3Client({ region: "eu-north-1" }), "test-bucket") };
 }
 
 test("names each profile and bank as a base64url object below the S3 key limit", () => {
@@ -52,30 +30,30 @@ test("names each profile and bank as a base64url object below the S3 key limit",
 });
 
 test("writes with If-None-Match for new documents and If-Match for updates", async t => {
-  const { store, objects, puts } = mockBucket(t);
+  const { store, objects, puts } = mockStore(t);
   const key = progressObjectKey(profile, "bank");
-  assert.equal(await store.read(profile, "bank", signal), null);
-  assert.equal(await store.write(profile, "bank", 1, "{}", signal), false);
+  assert.equal(await store.read(slot, signal), null);
+  assert.equal(await store.write(slot, 1, "{}", signal), false);
   assert.equal(puts.length, 0);
 
-  assert.equal(await store.write(profile, "bank", 0, '{"Q1":{"signature":"v1","record":{}}}', signal), true);
+  assert.equal(await store.write(slot, 0, '{"Q1":{"signature":"v1","record":{}}}', signal), true);
   assert.deepEqual(puts.at(-1), { Key: key, IfMatch: undefined, IfNoneMatch: "*", ContentType: "application/json" });
   assert.equal(objects.get(key)?.body, '{"revision":1,"records":{"Q1":{"signature":"v1","record":{}}}}');
-  assert.equal(await store.write(profile, "bank", 0, "{}", signal), false);
+  assert.equal(await store.write(slot, 0, "{}", signal), false);
 
-  assert.equal(await store.write(profile, "bank", 1, "{}", signal), true);
+  assert.equal(await store.write(slot, 1, "{}", signal), true);
   assert.deepEqual(puts.at(-1), { Key: key, IfMatch: "1", IfNoneMatch: undefined, ContentType: "application/json" });
-  assert.deepEqual(await store.read(profile, "bank", signal), { revision: 2, records: {} });
+  assert.deepEqual(await store.read(slot, signal), { revision: 2, records: {} });
   const attempts = puts.length;
-  assert.equal(await store.write(profile, "bank", 1, "{}", signal), false);
+  assert.equal(await store.write(slot, 1, "{}", signal), false);
   assert.equal(puts.length, attempts);
 });
 
 test("treats a changed ETag as a conflict and other failures as errors", async t => {
-  const { store, objects, fail } = mockBucket(t);
+  const { store, objects, fail } = mockStore(t);
   const key = progressObjectKey(profile, "bank");
   objects.set(key, { body: '{"revision":1,"records":{}}', etag: "old" });
-  const concurrent = store.write(profile, "bank", 1, "{}", signal);
+  const concurrent = store.write(slot, 1, "{}", signal);
   objects.set(key, { body: '{"revision":1,"records":{}}', etag: "new" });
   assert.equal(await concurrent, false);
   assert.equal(objects.get(key)?.etag, "new");
@@ -87,14 +65,14 @@ test("treats a changed ETag as a conflict and other failures as errors", async t
     { body: "{", etag: "e" }
   ]) {
     objects.set(key, corrupt);
-    await assert.rejects(store.read(profile, "bank", signal));
+    await assert.rejects(store.read(slot, signal));
   }
   objects.set(key, { body: `{"revision":${String(Number.MAX_SAFE_INTEGER)},"records":{}}`, etag: "e" });
-  assert.equal((await store.read(profile, "bank", signal))?.revision, Number.MAX_SAFE_INTEGER);
+  assert.equal((await store.read(slot, signal))?.revision, Number.MAX_SAFE_INTEGER);
 
   fail(Object.assign(new Error("conflict"), { $metadata: { httpStatusCode: 409 } }));
-  await assert.rejects(store.read(profile, "bank", signal));
-  assert.equal(await store.write(profile, "bank", 0, "{}", signal), false);
+  await assert.rejects(store.read(slot, signal));
+  assert.equal(await store.write(slot, 0, "{}", signal), false);
   fail(Object.assign(new Error("unavailable"), { $metadata: { httpStatusCode: 503 } }));
-  await assert.rejects(store.write(profile, "bank", 0, "{}", signal));
+  await assert.rejects(store.write(slot, 0, "{}", signal));
 });

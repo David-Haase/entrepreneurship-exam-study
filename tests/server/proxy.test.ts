@@ -1,9 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createInProcessTransport, createLocalProgressApi } from "../../src/server/progress/local.ts";
+import { createInProcessUpstream, createLocalProgressApi } from "../../src/server/progress/local.ts";
 import { createMemoryProgressStore } from "../../src/server/progress/memory-store.ts";
 import { createProgressProxy, type UpstreamRequest } from "../../src/server/progress/proxy.ts";
-import { bankId, newKey, oversizedBody, readProgress, sha256, storedProfile, studyClient } from "./support.ts";
+import { currentProgressVersion } from "../../src/shared/progress.ts";
+import {
+  bankId,
+  bankRevision,
+  newKey,
+  oversizedBody,
+  readProgress,
+  sha256,
+  storedProfile,
+  studyClient
+} from "./support.ts";
 
 const signal = new AbortController().signal;
 const records = { "W23-24": { signature: "v1", record: { recallAttempts: 1 } } };
@@ -11,12 +21,13 @@ const records = { "W23-24": { signature: "v1", record: { recallAttempts: 1 } } }
 function setup() {
   const store = createMemoryProgressStore();
   const key = newKey();
-  const api = createProgressProxy(createInProcessTransport(store));
-  return { store, key, profile: storedProfile(key), api };
+  const api = createProgressProxy(createInProcessUpstream(store));
+  const profile = storedProfile(key);
+  return { store, key, slot: (bank: string = bankId) => ({ profile, bank }), api };
 }
 
 test("reads return the stored progress unchanged to every app version and bank revision", async () => {
-  const { store, key, profile, api } = setup();
+  const { store, key, slot, api } = setup();
   const stored = {
     revision: 1,
     records: {
@@ -32,7 +43,7 @@ test("reads return the stored progress unchanged to every app version and bank r
       "@study/scenario-samples": { signature: "study-scenario-samples/v1", record: { sampling: { enabled: false } } }
     }
   };
-  assert.equal(await store.write(profile, bankId, 0, JSON.stringify(stored.records), signal), true);
+  assert.equal(await store.write(slot(), 0, JSON.stringify(stored.records), signal), true);
   const olderApps: Record<string, string>[] = [
     { progressVersion: "2", bankRevision: "outdated" },
     { progressVersion: "7" },
@@ -41,11 +52,11 @@ test("reads return the stored progress unchanged to every app version and bank r
   for (const query of olderApps) {
     assert.deepEqual(await readProgress(await studyClient(api, key, query)()), stored);
   }
-  assert.deepEqual(await store.read(profile, bankId, signal), stored);
+  assert.deepEqual(await store.read(slot(), signal), stored);
 });
 
 test("saves need the current progress version on every bank and the current revision of the main bank", async () => {
-  const { store, key, profile, api } = setup();
+  const { store, key, slot, api } = setup();
   const olderApps: Record<string, string>[] = [
     { progressVersion: "5" },
     { progressVersion: "" },
@@ -58,22 +69,29 @@ test("saves need the current progress version on every bank and the current revi
     assert.equal(outdated.headers.get("Cache-Control"), "no-store");
     assert.deepEqual(await outdated.json(), { error: "reload_after_bank_update" });
   }
-  assert.equal(await store.read(profile, bankId, signal), null);
-  assert.equal(await store.read(profile, "Other Bank", signal), null);
+  assert.equal(await store.read(slot(), signal), null);
+  assert.equal(await store.read(slot("Other Bank"), signal), null);
 
   const otherBank = studyClient(api, key, { bank: "Other Bank", bankRevision: "outdated" });
   assert.deepEqual(await readProgress(await otherBank({ revision: 0, records })), { revision: 1, records });
-  assert.deepEqual(await store.read(profile, "Other Bank", signal), { revision: 1, records });
+  assert.deepEqual(await store.read(slot("Other Bank"), signal), { revision: 1, records });
 });
 
+/** A proxy whose upstream records each request and answers with `answer`. */
+function recordingProxy(answer: () => Promise<Response>) {
+  const requests: UpstreamRequest[] = [];
+  const errors: unknown[] = [];
+  const upstream = (request: UpstreamRequest) => {
+    requests.push(request);
+    return answer();
+  };
+  return { requests, errors, api: createProgressProxy(upstream, { onError: error => errors.push(error) }) };
+}
+
+const unreachable = () => Promise.reject(new Error("unreachable"));
+
 test("rejects malformed requests before contacting the upstream", async () => {
-  let connections = 0;
-  const api = createProgressProxy({
-    connect: () => {
-      connections += 1;
-      return Promise.reject(new Error("unreachable"));
-    }
-  });
+  const { requests, errors, api } = recordingProxy(unreachable);
   const key = newKey();
   // The current app's GET, changed by `init`.
   const send = (init: RequestInit) => studyClient(request => api(new Request(request, init)), key)();
@@ -96,34 +114,48 @@ test("rejects malformed requests before contacting the upstream", async () => {
   const oversized = await send({ method: "PUT", body: oversizedBody(), duplex: "half" });
   assert.equal(oversized.status, 413);
   assert.deepEqual(await oversized.json(), { error: "progress_too_large" });
-  assert.equal(connections, 0);
+  assert.deepEqual([requests.length, errors.length], [0, 0]);
+});
 
-  for (const init of [{}, { method: "PUT", body: "{}" }]) {
-    const unavailable = await send(init);
-    assert.equal(unavailable.status, 503);
-    assert.deepEqual(await unavailable.json(), { error: "progress_unavailable" });
+test("reports every outage to onError, then answers 503", async () => {
+  const brokenBody = new ReadableStream({
+    pull(controller) {
+      controller.error(new Error("connection reset"));
+    }
+  });
+  const html = () => Promise.resolve(new Response("<html>", { headers: { "Content-Type": "text/html" } }));
+  const ok = () => Promise.resolve(Response.json({ revision: 0, records: {} }));
+  for (const [answer, init, reported] of [
+    [unreachable, {}, "unreachable"],
+    [unreachable, { method: "PUT", body: "{}" }, "unreachable"],
+    [html, {}, "Invalid progress response"],
+    [ok, { method: "PUT", body: brokenBody, duplex: "half" }, "connection reset"]
+  ] as const) {
+    const { errors, api } = recordingProxy(answer);
+    const response = await studyClient(request => api(new Request(request, init)), newKey())();
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { error: "progress_unavailable" });
+    assert.deepEqual(
+      errors.map(error => (error instanceof Error ? error.message : error)),
+      [reported]
+    );
   }
-  assert.equal(connections, 2);
 });
 
 test("forwards only the bank under a derived key and relays a safe subset of the answer", async () => {
-  const requests: UpstreamRequest[] = [];
-  let answer = () =>
-    Response.json(
-      { error: "progress_unavailable" },
-      { status: 503, headers: { "Retry-After": "30", "Set-Cookie": "session=1", "X-Upstream": "lambda" } }
-    );
-  const api = createProgressProxy({
-    connect: () =>
-      Promise.resolve(request => {
-        requests.push(request);
-        return Promise.resolve(answer());
-      })
-  });
+  const { requests, api } = recordingProxy(() =>
+    Promise.resolve(
+      Response.json(
+        { error: "progress_unavailable" },
+        { status: 503, headers: { "Retry-After": "30", "Set-Cookie": "session=1", "X-Upstream": "lambda" } }
+      )
+    )
+  );
   const key = newKey();
   const url = `https://study.example/api/progress?bank=a&bank=b&progressVersion=6&ignored=1`;
+  const headers = { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
   const body = new TextEncoder().encode("x");
-  const relayed = await api(new Request(url, { method: "PUT", headers: { Authorization: `Bearer ${key}` }, body }));
+  const relayed = await api(new Request(url, { method: "PUT", headers, body }));
   assert.equal(relayed.status, 503);
   assert.deepEqual(Object.fromEntries(relayed.headers), {
     "cache-control": "no-store",
@@ -135,16 +167,48 @@ test("forwards only the bank under a derived key and relays a safe subset of the
   assert.ok(forwarded);
   assert.equal(forwarded.method, "PUT");
   assert.equal(forwarded.query, "bank=a&bank=b");
-  assert.deepEqual(forwarded.headers, {
-    Authorization: `Bearer ${sha256(`study-progress-v2:${key}`)}`,
-    "Content-Type": "application/json"
-  });
+  assert.deepEqual(forwarded.headers, { ...headers, Authorization: `Bearer ${sha256(`study-progress-v2:${key}`)}` });
   assert.equal(new TextDecoder().decode(forwarded.body), "x");
+});
 
-  answer = () => new Response("<html>", { headers: { "Content-Type": "text/html" } });
-  const unexpected = await api(new Request(url, { headers: { Authorization: `Bearer ${key}` } }));
-  assert.equal(unexpected.status, 503);
-  assert.deepEqual(await unexpected.json(), { error: "progress_unavailable" });
+test("forwards Content-Type only from a PUT that sent one, so the API still refuses a save without it", async () => {
+  const { requests, api } = recordingProxy(() => Promise.resolve(Response.json({})));
+  const key = newKey();
+  // A byte body, unlike a string, gets no Content-Type of its own.
+  const body = new TextEncoder().encode(JSON.stringify({ revision: 0, records }));
+  const send = (method: string, headers: Record<string, string>) =>
+    studyClient(
+      request =>
+        api(
+          new Request(request, {
+            method,
+            headers: { ...headers, Authorization: `Bearer ${key}` },
+            body: method === "PUT" ? body : undefined
+          })
+        ),
+      key
+    )();
+  await send("PUT", { "Content-Type": "text/plain" });
+  await send("PUT", {});
+  await send("GET", { "Content-Type": "application/json" });
+  assert.deepEqual(
+    requests.map(request => request.headers["Content-Type"]),
+    ["text/plain", undefined, undefined]
+  );
+
+  const local = createLocalProgressApi();
+  const untyped = await local(
+    new Request(
+      `https://study.example/api/progress?${new URLSearchParams({ bank: bankId, bankRevision, progressVersion: currentProgressVersion }).toString()}`,
+      {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${key}` },
+        body
+      }
+    )
+  );
+  assert.equal(untyped.status, 415);
+  assert.deepEqual(await untyped.json(), { error: "expected_json" });
 });
 
 test("the local progress API stands in for Netlify, Lambda and S3", async () => {

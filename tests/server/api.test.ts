@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { handleProgress, type ProgressStore } from "../../src/server/progress/api.ts";
+import { handleProgress, parseSavedProgress, type ProgressStore } from "../../src/server/progress/api.ts";
+import { createMemoryProgressStore } from "../../src/server/progress/memory-store.ts";
 import { bank, newKey, oversizedBody, readProgress, recordingStore, sha256 } from "./support.ts";
 
 const records = { "S23-1": { signature: "question-v1", record: { recallAttempts: 1, parked: true } } };
@@ -131,7 +132,7 @@ test("rejects banks whose storage key would exceed the S3 limit", async () => {
   }
 });
 
-test("reports an unavailable store without exposing the failure", async () => {
+test("reports an unavailable store to onError and answers 503 without the failure", async () => {
   const failing: ProgressStore = {
     read: () => Promise.reject(new Error("storage is down")),
     write: () => Promise.reject(new Error("storage is down"))
@@ -143,11 +144,53 @@ test("reports an unavailable store without exposing the failure", async () => {
       body: method === "PUT" ? JSON.stringify({ revision: 0, records }) : undefined
     });
   for (const method of ["GET", "PUT"]) {
-    const response = await handleProgress(request(method), failing);
+    const errors: unknown[] = [];
+    const response = await handleProgress(request(method), failing, error => errors.push(error));
     assert.equal(response.status, 503);
     assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
     assert.deepEqual(await response.json(), { error: "progress_unavailable" });
+    assert.deepEqual(errors, [new Error("storage is down")]);
   }
+});
+
+test("answers 503, not 400, when the request body fails to read", async () => {
+  const { store } = recordingStore();
+  const errors: unknown[] = [];
+  const body = new ReadableStream({
+    pull(controller) {
+      controller.error(new Error("connection reset"));
+    }
+  });
+  const response = await handleProgress(
+    new Request(`https://progress.invalid/api/progress?bank=${encodeURIComponent(bank)}`, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${newKey()}`, "Content-Type": "application/json" },
+      body,
+      duplex: "half"
+    }),
+    store,
+    error => errors.push(error)
+  );
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: "progress_unavailable" });
+  assert.deepEqual(errors, [new Error("connection reset")]);
+});
+
+test("reports a corrupt saved document without quoting it", async () => {
+  const errors: unknown[] = [];
+  const corrupt: ProgressStore = {
+    ...createMemoryProgressStore(),
+    read: () => Promise.resolve().then(() => parseSavedProgress('{"records": private'))
+  };
+  const response = await handleProgress(
+    new Request(`https://progress.invalid/api/progress?bank=${encodeURIComponent(bank)}`, {
+      headers: { Authorization: `Bearer ${newKey()}` }
+    }),
+    corrupt,
+    error => errors.push(error)
+  );
+  assert.equal(response.status, 503);
+  assert.deepEqual(errors, [new Error("Saved progress is not valid JSON")]);
 });
 
 async function expectError(response: Promise<Response>, status: number, error: string): Promise<void> {
