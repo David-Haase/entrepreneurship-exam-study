@@ -3282,7 +3282,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const target = event.target;
       const view = elements["question-view"];
       if (!(target instanceof Element) || view.hidden || state?.mode === "history" ||
-          (target !== document.body && !view.contains(target)) ||
           target.closest("input, textarea, select, [contenteditable]") ||
           document.querySelector("dialog[open]")) return;
 
