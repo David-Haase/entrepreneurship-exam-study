@@ -1278,8 +1278,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let studyShortcutsEnabled = true;
     let reviewFormDirty = false;
     let revisionNotice = "";
-    let lastStoredStateKey = null;
     let lastStoredStateText;
+    let pendingProgressSave = null;
+    const studyViewFields = [
+      "day", "mode", "lecture", "origin", "paper", "questionOrder", "historySort", "sessions", "drafts", "pendingPeeks"
+    ];
     let blockedByExternalRevision = false;
     const draftWriterId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     let studyAttemptSequence = 0;
@@ -1329,26 +1332,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         writer: typeof value.writer === "string" ? value.writer : "",
         signature: typeof value.signature === "string" ? value.signature : signature
       };
-    }
-
-    function mergeDrafts(...sources) {
-      const signatures = questionSignatures();
-      const merged = {};
-      for (const source of sources) {
-        if (!source || typeof source !== "object" || Array.isArray(source)) continue;
-        for (const [id, value] of Object.entries(source)) {
-          const signature = signatures[id];
-          if (!signature) continue;
-          const candidate = normalizeDraft(value, signature);
-          if (!candidate || candidate.signature !== signature) continue;
-          const current = merged[id];
-          if (!current || candidate.updatedAt > current.updatedAt ||
-              (candidate.updatedAt === current.updatedAt && candidate.writer.localeCompare(current.writer) > 0)) {
-            merged[id] = candidate;
-          }
-        }
-      }
-      return merged;
     }
 
     function safeRelativePath(path) {
@@ -1483,7 +1466,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ? `${profileProgressPrefix}${syncKey}/${bankStorageId}`
         : `${progressStoragePrefix}${bankStorageId}`;
       blockedByExternalRevision = false;
+      lastStoredStateText = undefined;
       state = loadState();
+      historyQuestionId = null;
       if (!chartViewPreference) {
         try {
           const savedView = localStorage.getItem(chartViewPreferenceKey) || readSavedProgress()?.historyChart;
@@ -1503,18 +1488,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const initial = {
         records: Object.create(null), sessions: {}, drafts: {}, pendingPeeks: Object.create(null), day: "",
         lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent",
-        reviewSettings: defaultReviewSettings
+        reviewSettings: defaultReviewSettings, questionSignatures: signatures, bankRevision: activeBankRevision
       };
       try {
         revisionNotice = "";
-        const saved = readSavedProgress();
-        if (!saved || typeof saved !== "object") return initial;
+        lastStoredStateText = localStorage.getItem(storageKey);
+        const progress = JSON.parse(lastStoredStateText) || {};
+        let tabView = null;
+        try { tabView = JSON.parse(sessionStorage.getItem(storageKey)); } catch { /* Start with the legacy view if present. */ }
+        const saved = tabView || progress;
         const sameRevision = saved.bankRevision === activeBankRevision;
         const previousSignatures = saved.questionSignatures || {};
         const keepFilters = sameRevision || activeBank.id === embeddedBank.id;
         const records = Object.create(null);
-        for (const [id, record] of Object.entries(saved.records || {})) {
-          if (signatures[id] && saved.questionSignatures?.[id] === signatures[id]) records[id] = record;
+        for (const [id, record] of Object.entries(progress.records || {})) {
+          if (questionById.has(id) && progress.questionSignatures?.[id] === signatures[id]) records[id] = record;
         }
         const drafts = {};
         for (const [id, value] of Object.entries(saved.drafts || {})) {
@@ -1529,8 +1517,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           }
         }
         const preserved = Object.keys(records).length;
-        const changed = Object.keys(saved.records || {}).length - preserved;
-        revisionNotice = sameRevision ? "" :
+        const changed = Object.keys(progress.records || {}).length - preserved;
+        revisionNotice = !progress.bankRevision || progress.bankRevision === activeBankRevision ? "" :
           `Bank updated. ${preserved} unchanged question records kept. ${changed} records for revised or removed questions cleared.`;
         const sessions = sameRevision ? Object.entries(saved.sessions || {}).filter(([key, session]) =>
           Array.isArray(session?.items) && (key.startsWith("parked/") || (key.startsWith("practice/") && session.continuous === true))
@@ -1549,10 +1537,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           origin: keepFilters && ["all", "original", "generated", "lecture"].includes(saved.origin) ? saved.origin : "all",
           paper: keepFilters && ["all", ...paperValues].includes(saved.paper) ? saved.paper : "all",
           questionOrder: saved.questionOrder === "shuffle" ? "shuffle" : initial.questionOrder,
-          reviewSettings: validReviewSettings(saved.reviewSettings) ? saved.reviewSettings : defaultReviewSettings,
-          historySort: Object.hasOwn(historyComparators, saved.historySort) ? saved.historySort : initial.historySort,
-          questionSignatures: signatures,
-          bankRevision: activeBankRevision
+          reviewSettings: validReviewSettings(progress.reviewSettings) ? progress.reviewSettings : defaultReviewSettings,
+          historySort: Object.hasOwn(historyComparators, saved.historySort) ? saved.historySort : initial.historySort
         };
       } catch {
         return initial;
@@ -1573,79 +1559,105 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       } catch { /* Retired keys are never read, even if browser storage is unavailable. */ }
     }
 
+    function mergeStoredProgress(saved) {
+      let changed = false;
+      for (const [id, incoming] of Object.entries(saved?.records || {})) {
+        if (!questionById.has(id) || saved.questionSignatures?.[id] !== state.questionSignatures[id] ||
+            !incoming || typeof incoming !== "object" || Array.isArray(incoming)) continue;
+        const current = state.records[id];
+        const merged = mergeProgressRecords(current, incoming);
+        if (stableStringify(merged) === stableStringify(current)) continue;
+        state.records[id] = merged;
+        changed = true;
+      }
+      if (validReviewSettings(saved?.reviewSettings)) {
+        const settings = latestReviewSettings(state.reviewSettings, saved.reviewSettings);
+        if (settings !== state.reviewSettings) {
+          state.reviewSettings = settings;
+          changed = true;
+        }
+      }
+      return changed;
+    }
+
     function syncStudyStateFromStorage() {
       if (!state || !storageKey) return false;
       let savedText;
-      try {
-        savedText = localStorage.getItem(storageKey);
-      } catch {
-        return false;
-      }
-      if (lastStoredStateKey !== storageKey) {
-        lastStoredStateKey = storageKey;
-        lastStoredStateText = savedText;
-        return false;
-      }
-      if (savedText === lastStoredStateText) return false;
-
       let saved;
       try {
-        saved = savedText === null ? null : JSON.parse(savedText);
+        savedText = localStorage.getItem(storageKey);
+        if (savedText === lastStoredStateText) return false;
+        saved = JSON.parse(savedText);
       } catch {
-        saved = null;
+        return false;
       }
+      lastStoredStateText = savedText;
       if (saved?.bankRevision && saved.bankRevision !== activeBankRevision) {
-        let aligned = false;
         try {
-          const importedText = localStorage.getItem(customBankKey);
-          if (importedText) {
-            const imported = validateBank(withCompatibleEmbeddedFigures(JSON.parse(importedText)));
-            if (imported.id === activeBank.id && bankIdentity(imported) === saved.bankRevision) {
-              configureBank(imported, true);
-              aligned = true;
+          const imported = JSON.parse(localStorage.getItem(customBankKey));
+          if (imported?.id === activeBank.id) {
+            const bank = validateBank(withCompatibleEmbeddedFigures(imported));
+            if (bankIdentity(bank) === saved.bankRevision) {
+              configureBank(bank, true);
+              return true;
             }
           }
-        } catch {
-          aligned = false;
-        }
-        if (aligned) {
-          lastStoredStateKey = storageKey;
-          lastStoredStateText = localStorage.getItem(storageKey);
-          return true;
-        }
+        } catch { /* Require a reload if the new bank cannot be loaded here. */ }
         blockedByExternalRevision = true;
         elements["bank-status"].textContent = `${activeBank.title} changed in another tab. Reload this page to continue with the current question bank.`;
-        lastStoredStateText = savedText;
         return true;
       }
       blockedByExternalRevision = false;
+      return mergeStoredProgress(saved);
+    }
 
-      const localDrafts = state.drafts || {};
-      const refreshed = loadState();
-      refreshed.drafts = savedText === null ? refreshed.drafts : mergeDrafts(refreshed.drafts, localDrafts);
-      if (savedText !== null) {
-        refreshed.reviewSettings = latestReviewSettings(refreshed.reviewSettings, state.reviewSettings);
-        if (state.mode === "settings" || refreshed.mode === "settings") refreshed.mode = state.mode;
-      }
-      state = refreshed;
-      lastStoredStateText = savedText;
-      return true;
+    function sharedProgress() {
+      const { records, reviewSettings, questionSignatures, bankRevision } = state;
+      return JSON.stringify({ records, reviewSettings, questionSignatures, bankRevision });
     }
 
     function storeState() {
       if (blockedByExternalRevision) return;
+      const key = storageKey;
+      const revision = activeBankRevision;
+      state.bankRevision = revision;
+      state.questionSignatures ||= questionSignatures();
+      const view = Object.fromEntries(studyViewFields.map(field => [field, state[field]]));
       try {
-        state.bankRevision = activeBankRevision;
-        state.questionSignatures = questionSignatures();
-        const serialized = JSON.stringify(state);
-        const savedText = localStorage.getItem(storageKey);
-        if (lastStoredStateKey !== storageKey) lastStoredStateKey = storageKey;
-        if (savedText !== serialized) localStorage.setItem(storageKey, serialized);
-        lastStoredStateText = serialized;
-        elements["storage-note"].hidden = true;
-      } catch {
-        elements["storage-note"].hidden = false;
+        sessionStorage.setItem(key, JSON.stringify({
+          ...view, bankRevision: revision, questionSignatures: state.questionSignatures
+        }));
+      } catch { /* Progress uses separate storage and can still be saved. */ }
+      if (pendingProgressSave?.key === key && pendingProgressSave.revision === revision) return;
+      if (sharedProgress() === lastStoredStateText) return;
+
+      const save = () => {
+        if (storageKey !== key || activeBankRevision !== revision || blockedByExternalRevision) return;
+        try {
+          // Re-read under the lock so writes from independent tabs cannot overwrite one another.
+          const savedText = localStorage.getItem(key);
+          if (savedText !== lastStoredStateText) {
+            const saved = JSON.parse(savedText);
+            if (saved?.bankRevision && saved.bankRevision !== revision) return;
+            mergeStoredProgress(saved);
+          }
+          const serialized = sharedProgress();
+          if (savedText !== serialized) localStorage.setItem(key, serialized);
+          lastStoredStateText = serialized;
+          elements["storage-note"].hidden = true;
+        } catch {
+          elements["storage-note"].hidden = false;
+        }
+      };
+      if (!navigator.locks) {
+        save();
+        return;
       }
+      const pending = { key, revision };
+      pendingProgressSave = pending;
+      navigator.locks.request(key, save).catch(save).finally(() => {
+        if (pendingProgressSave === pending) pendingProgressSave = null;
+      });
     }
 
     function hadIncorrectAnswer(record) {
@@ -1835,10 +1847,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if (!Number.isSafeInteger(remote.revision) || !remote.records ||
               typeof remote.records !== "object" || Array.isArray(remote.records)) throw new Error("Invalid sync response");
           if (!isCurrent()) return;
-          syncStudyStateFromStorage();
+          const localChanged = syncStudyStateFromStorage();
           if (!isCurrent() || blockedByExternalRevision) return;
           const { changed } = mergeProgress(remote.records);
-          if (changed) render();
+          if (changed || localChanged) refreshProgressDisplay();
           const records = { ...remote.records, ...progressSnapshot() };
           if (stableStringify(records) !== stableStringify(remote.records)) {
             const uploaded = await request("PUT", { revision: remote.revision, records });
@@ -1935,8 +1947,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function changeDay() {
       const today = localDay();
       if (state.day !== today) {
+        const current = state.sessions[currentKey()];
         state.day = today;
-        state.sessions = Object.fromEntries(Object.entries(state.sessions).filter(([, session]) => session.feedback));
+        state.sessions = Object.fromEntries(Object.entries(state.sessions).filter(([, session]) =>
+          session.feedback || (session === current && session.items[session.index])
+        ));
       }
     }
 
@@ -2194,7 +2209,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function currentSession() {
       changeDay();
-      return sessionForCurrentMode();
+      return state.sessions[currentKey()] || sessionForCurrentMode();
     }
 
     function clearQuestionDraft(questionId, session) {
@@ -2214,10 +2229,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function refreshBeforeAction() {
-      const refreshed = syncStudyStateFromStorage();
-      if (!refreshed && state?.day === localDay()) return false;
-      render();
-      return true;
+      const previous = state;
+      const changed = syncStudyStateFromStorage();
+      if (!state || state !== previous || blockedByExternalRevision) {
+        if (changed) render();
+        return true;
+      }
+      changeDay();
+      return false;
     }
 
     function nextQuestion(session) {
@@ -2561,7 +2580,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         record.firstSeenDay = state.day;
       }
       if (record.lastResult === "incorrect") record.everIncorrect = true;
-      record.syncReviewedAt = Math.max(Date.now(), record.reviewRequestedAt || 0);
+      record.syncReviewedAt = Math.max(Date.now(), (record.syncReviewedAt || 0) + 1, record.reviewRequestedAt || 0);
       return record;
     }
 
@@ -2598,7 +2617,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const record = state.records[question.id];
       return state.mode === "practice" && session.feedback && !session.feedback.assisted &&
         session.selected !== null && session.selected === question.answer &&
-        record?.lastResult === "correct" && !record.parked;
+        record && !record.parked;
     }
 
     function reviewCorrectAnswerAgain() {
@@ -2606,14 +2625,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const displayedSession = state.sessions[currentKey()];
       const displayedId = displayedSession?.items[displayedSession.index]?.id;
       if (!displayedId || !displayedSession.feedback) return;
-      const displayedReview = state.records[displayedId]?.syncReviewedAt;
-      const displayedBank = activeBankRevision;
-
-      refreshBeforeAction();
-      if (blockedByExternalRevision || state.mode !== "practice" || activeBankRevision !== displayedBank) return;
+      if (refreshBeforeAction()) return;
       const session = currentSession();
       const entry = session.items[session.index];
-      if (entry?.id !== displayedId || state.records[displayedId]?.syncReviewedAt !== displayedReview) return;
+      if (entry?.id !== displayedId) return;
       const question = questionById.get(displayedId);
       if (!question || !canReviewAgain(question, session)) return;
 
@@ -3436,7 +3451,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!entry) return;
       const record = state.records[entry.id] ||= {};
       record.parked = state.mode !== "parked";
-      record.syncParkedAt = Date.now();
+      record.syncParkedAt = Math.max(Date.now(), (record.syncParkedAt || 0) + 1);
       if (record.parked) session.parked += 1;
       elements.announcement.textContent = record.parked ? "Question parked." : "Question unparked.";
       nextQuestion(session);
@@ -3846,8 +3861,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         event.target.value = "";
       }
     });
+    function refreshProgressDisplay() {
+      if (!state || resumePending) return;
+      const inQuestion = ["practice", "parked"].includes(state.mode) && !elements["question-view"].hidden;
+      if (inQuestion && !tour.open && !blockedByExternalRevision) {
+        // Keep the displayed question and its controls mounted while shared progress arrives.
+        changeDay();
+        updateStudyProgress();
+        storeState();
+      } else {
+        render();
+      }
+    }
+
     function refreshStudyView() {
-      if (syncStudyStateFromStorage() || (state && state.day !== localDay())) render();
+      const previous = state;
+      const changed = syncStudyStateFromStorage();
+      if (state !== previous) render();
+      else if (changed || (state && state.day !== localDay())) refreshProgressDisplay();
       queueProgressSync();
     }
     window.addEventListener("online", queueProgressSync);
@@ -3891,7 +3922,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         return;
       }
-      if (event.key === storageKey) refreshStudyView();
+      if (event.key === storageKey) {
+        const previous = state;
+        if (syncStudyStateFromStorage()) {
+          if (state !== previous) render();
+          else refreshProgressDisplay();
+        }
+      }
     });
     function adaptFilters() { elements["filter-panel"].open = !narrowScreen.matches; }
     narrowScreen.addEventListener("change", adaptFilters);
