@@ -756,6 +756,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .tour-note { margin-top: 0.55rem; color: var(--secondary); font-size: 0.81rem; }
     .tour-note kbd { display: inline-block; padding: 0 0.24rem; border: 1px solid var(--line); border-radius: 4px; background: var(--canvas); color: var(--ink); font: inherit; font-weight: 650; }
     .tour-review-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+    .tour-sample-labels { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.4rem; }
     .tour-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.65rem; margin-top: 0.95rem; padding-top: 0.65rem; border-top: 1px solid var(--line); }
     .tour-footer #tour-skip { margin-right: auto; }
     @media (max-width: 47rem) {
@@ -1170,7 +1171,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <dialog id="quick-tour" class="tour-dialog" aria-labelledby="tour-title">
     <header class="tour-top"><span>Quick tour</span><span id="tour-counter"></span></header>
     <h2 id="tour-title" tabindex="-1"></h2>
-    <section data-tour-step="0" data-tour-mode="practice" data-tour-next="Review options">
+    <section data-tour-step data-tour-mode="practice" data-tour-title="Try a sample question">
       <p class="tour-prompt">Which Business Model Canvas block describes how a business earns money?</p>
       <p id="tour-slide" class="tour-example" tabindex="-1" hidden><strong>Example slide.</strong> Revenue Streams describes the money a business earns from each customer segment.</p>
       <div class="tour-choices">
@@ -1183,7 +1184,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p id="tour-score" class="tour-feedback" tabindex="-1" hidden></p>
       <p class="tour-note">Use <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>5</kbd> for slide help or <strong>I don’t know</strong>. After feedback, press <kbd>Enter</kbd> or <kbd>Space</kbd> to continue.</p>
     </section>
-    <section data-tour-step="1" data-tour-mode="practice" data-tour-next="Show Progress" hidden>
+    <section data-tour-step data-tour-mode="practice" data-tour-title="Choose what comes back" data-tour-entry="Review options" hidden>
       <p class="tour-prompt">What if you got it right and still want another try?</p>
       <div class="tour-review-actions">
         <button id="tour-review" class="button button-secondary" type="button" aria-keyshortcuts="R">Review again</button>
@@ -1192,16 +1193,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p id="tour-review-note" class="tour-feedback" role="status">Missed answers come back later in the session or the next day.</p>
       <p class="tour-note">Press <kbd>R</kbd> to review again after a correct answer. Use <strong>Show sources</strong> on any study card to find the linked lecture and exam pages.</p>
     </section>
-    <section data-tour-step="2" data-tour-mode="history" data-tour-target="history-title" data-tour-next="Show Parked" hidden>
+    <section data-tour-step data-tour-mode="settings" data-tour-title="See how samples rotate" data-tour-entry="Show sampling" data-tour-target="sample-settings" hidden>
+      <p class="tour-prompt">Some cards have three versions. You start with Sample 1/3. Each graded attempt advances the rotation, and all versions share one review history.</p>
+      <div class="tour-example" role="status" aria-atomic="true">
+        <div class="tour-sample-labels">
+          <span id="tour-sample-status" class="question-status"></span>
+          <span id="tour-exam-wording" class="question-status exam-wording" hidden></span>
+        </div>
+        <p id="tour-sample-stem"></p>
+      </div>
+      <button id="tour-next-sample" class="button button-secondary" type="button">Next sample</button>
+      <p class="tour-note">Under <strong>Study preferences</strong>, turn off <strong>Include past-exam questions</strong> to keep exam wording, or turn off <strong>Rotate question samples</strong> to use the first version of every card.</p>
+    </section>
+    <section data-tour-step data-tour-mode="history" data-tour-title="Find your progress" data-tour-entry="Show Progress" data-tour-target="history-title" hidden>
       <div class="tour-feature">
         <p>Switch between <strong>Today</strong>, <strong>7-day accuracy</strong>, and <strong>Activity</strong>. Tap a chart point for the numbers behind it.</p>
       </div>
       <p class="tour-note">Use <strong>Wrong before</strong> to find past mistakes. Open any seen card to read its explanation or queue it again.</p>
     </section>
-    <section data-tour-step="3" data-tour-mode="parked" data-tour-target="quiz" data-tour-next="Show Devices" hidden>
+    <section data-tour-step data-tour-mode="parked" data-tour-title="Return to parked cards" data-tour-entry="Show Parked" data-tour-target="quiz" hidden>
       <p class="tour-feature">Parked cards leave the Study queue. Here you can review them whenever you want or select <strong>Unpark question</strong> to return a card to Study.</p>
     </section>
-    <section data-tour-step="4" data-tour-mode="settings" data-tour-target="progress-tools" hidden>
+    <section data-tour-step data-tour-mode="settings" data-tour-title="Continue on another device" data-tour-entry="Show Devices" data-tour-target="progress-tools" hidden>
       <p id="tour-devices" class="tour-feature"></p>
     </section>
     <footer class="tour-footer">
@@ -2845,25 +2858,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     const tour = elements["quick-tour"];
-    const tourSections = [...tour.querySelectorAll("[data-tour-step]")];
+    const allTourSections = [...tour.querySelectorAll("[data-tour-step]")];
+    let tourSections = allTourSections;
     let tourAnswers = [...tour.querySelectorAll("[data-tour-answer]")];
-    const tourHeadings = ["Try a sample question", "Choose what comes back", "Find your progress", "Return to parked cards", "Continue on another device"];
     const tourReviewHint = "Missed answers come back later in the session or the next day.";
     let tourStep = 0;
+    let tourSampleQuestion = null;
+    let tourSampleNumber = 1;
     let tourOpener = null;
     let tourWasOpened = false;
     let tourScrollY = 0;
     let tourDevicePanelWasOpen = false;
     let tourHighlighted = null;
 
+    function renderTourSample() {
+      const sample = sampleQuestion(tourSampleQuestion, tourSampleNumber);
+      const isExam = sample.kind === "original";
+      const modified = isExam && tourSampleNumber > 1;
+      elements["tour-sample-status"].textContent = `${modified ? "Practice sample" : "Sample"} ${tourSampleNumber}/3`;
+      const wording = elements["tour-exam-wording"];
+      wording.hidden = !isExam;
+      wording.textContent = modified ? "Modified" : "Original wording";
+      wording.toggleAttribute("data-modified", modified);
+      elements["tour-sample-stem"].textContent = sample.stem;
+    }
+
     function showTourStep(index) {
       tourStep = index;
       const current = tourSections[index];
-      tourSections.forEach((section, step) => { section.hidden = step !== index; });
+      allTourSections.forEach(section => { section.hidden = section !== current; });
       elements["tour-counter"].textContent = `${index + 1} of ${tourSections.length}`;
-      elements["tour-title"].textContent = tourHeadings[index];
+      elements["tour-title"].textContent = current.dataset.tourTitle;
       elements["tour-back"].hidden = index === 0;
-      elements["tour-next"].textContent = current.dataset.tourNext || "Done";
+      elements["tour-next"].textContent = tourSections[index + 1]?.dataset.tourEntry || "Done";
       tourHighlighted?.removeAttribute("data-tour-highlight");
       const target = current.dataset.tourTarget;
       tourHighlighted = elements[target];
@@ -2880,6 +2907,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function openQuickTour(opener = null) {
       if (!state || tour.open || document.querySelector("dialog[open]")) return;
+      const exampleId = scenarioVariants.has("W23-27") ? "W23-27" : scenarioVariants.keys().next().value;
+      tourSampleQuestion = questionById.get(exampleId);
+      tourSections = allTourSections.filter(section => tourSampleQuestion || section.dataset.tourTarget !== "sample-settings");
+      tourSampleNumber = 1;
+      if (tourSampleQuestion) renderTourSample();
       tourOpener = opener;
       tourScrollY = window.scrollY;
       tourDevicePanelWasOpen = elements["progress-tools"].open;
@@ -3988,6 +4020,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     elements["open-tour"].addEventListener("click", event => openQuickTour(event.currentTarget));
     elements["tour-skip"].addEventListener("click", closeQuickTour);
     elements["tour-back"].addEventListener("click", () => showTourStep(tourStep - 1));
+    elements["tour-next-sample"].addEventListener("click", () => {
+      tourSampleNumber = tourSampleNumber % 3 + 1;
+      renderTourSample();
+    });
     elements["tour-next"].addEventListener("click", () => {
       if (tourStep < tourSections.length - 1) showTourStep(tourStep + 1);
       else closeQuickTour();
