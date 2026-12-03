@@ -31,9 +31,12 @@ Each preference has its own storage key and code path; "New question order" live
 - Bearer keys are accepted case-insensitively but hashed as sent, so `AAAA…` and `aaaa…` are different profiles. The app only creates and accepts lowercase keys. Fix: lowercase only.
 - Unknown `progressVersion` values get analytics stripped on GET and 410 on PUT. Disappears with the one-rule protocol (D15).
 
-### F6 Old tabs are never told to reload on GET (verified in v2–v6 by Gemini)
+### F6 Stale tabs are not clearly told to reload
 
-Every app version handles 410 only on PUT ("Reload to sync with the updated question bank"); a 410 on GET shows "Sync will retry when you return" forever. Fix (D15): reads are always allowed, writes require the current release; the new client also handles 410 on GET.
+- Every app version handles 410 only on PUT ("Reload to sync with the updated question bank"); a 410 on GET shows "Sync will retry when you return" forever (verified in v2–v6 by Gemini).
+- When another tab has stored a newer bank revision, this tab silently ignores answer clicks: the explanation is written to `#bank-status`, which is hidden in the study view (verified live, `tests/e2e/protocol.spec.ts`).
+
+Fix (D15, phase C): reads are always allowed and writes require the current release; one visible reload prompt serves every stale-tab case, including 410 on GET.
 
 ### F7 Not yet checked
 

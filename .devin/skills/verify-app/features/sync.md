@@ -25,6 +25,7 @@ Sync runs by itself. The header shows "Copy resume link"; the header "Devices" l
 - Start fresh: `reloadedBy(page, () => page.locator("#confirm-reset").click())`.
 - Spec reference: `sync.spec.ts` (reload persistence, request shape, copy, blocked clipboard, resume in a new browser, start fresh).
 - Spec reference: `tabs.spec.ts` (shared answer progress, tab-local view state, imported banks, and reload during a pending save).
+- Spec reference: `protocol.spec.ts` (409 retry, 410 local save, invalid resume link, and external bank revision block).
 
 ## Gotchas
 
