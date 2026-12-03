@@ -251,7 +251,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-size: 0.865rem;
       font-variant-numeric: tabular-nums;
     }
-    .question-origin { color: var(--ink); font-weight: 650; overflow-wrap: anywhere; }
+    .question-origin {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.2rem 0.45rem;
+      color: var(--ink);
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
     .question-position { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .question-status {
       padding: 0.12rem 0.5rem;
@@ -264,6 +272,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       border-color: var(--action);
       color: var(--action);
     }
+    .exam-wording { color: var(--secondary); font-size: 0.72rem; white-space: nowrap; }
+    .exam-wording[data-modified] { color: var(--action); background: var(--soft); }
     .sources-toggle {
       min-height: 2rem;
       padding: 0.2rem 0.6rem;
@@ -869,7 +879,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button id="queue-history-question" class="sources-toggle" type="button">Queue for review</button>
           </div>
           <div class="question-context">
-            <span id="origin" class="question-origin"></span>
+            <div class="question-origin">
+              <span id="origin"></span>
+              <span id="exam-wording" class="question-status exam-wording" hidden></span>
+            </div>
             <div class="question-position">
               <span id="lecture-label"></span>
               <span id="question-status" class="question-status" hidden></span>
@@ -2622,6 +2635,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       question = sampleQuestion(question, sampleNumber);
       const optionOrder = displayOptionOrder(question, session, entry);
       const adaptedExam = question.kind === "original" && sampleNumber > 1;
+      const examWording = elements["exam-wording"];
+      examWording.hidden = question.kind !== "original";
+      examWording.textContent = adaptedExam ? "Modified" : "Original wording";
+      examWording.toggleAttribute("data-modified", adaptedExam);
       const sampleBadge = elements["sample-status"];
       sampleBadge.hidden = !sampleNumber;
       sampleBadge.textContent = sampleNumber ? `${adaptedExam ? "Practice sample" : "Sample"} ${sampleNumber}/3` : "";
