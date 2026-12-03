@@ -286,6 +286,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .sources-toggle:hover, .sources-toggle[aria-expanded="true"] { border-color: var(--action); background: var(--soft); }
     #question-meta-toggle { justify-self: end; }
+    .card-stats {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 0.6rem;
+      row-gap: 0.1rem;
+      margin-top: 0.35rem;
+      color: var(--secondary);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-stats span { white-space: nowrap; }
+    .card-stats span + span::before { content: "·"; margin-inline-end: 0.6rem; }
 
     .question {
       max-width: 62ch;
@@ -1060,6 +1072,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
             <button type="button" class="sources-toggle" id="question-meta-toggle" aria-expanded="false" aria-controls="question-meta">Show sources</button>
           </div>
+          <p id="card-stats" class="card-stats" hidden></p>
           <dl id="question-meta" class="citations question-citations" hidden>
             <div><dt>Lecture source</dt><dd id="lecture-source"></dd></div>
             <div id="prompt-source-row" hidden><dt>Prompt slide</dt><dd id="prompt-source"></dd></div>
@@ -1774,6 +1787,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       blockedByExternalRevision = false;
       lastStoredStateText = undefined;
       state = loadState();
+      try {
+        const pending = JSON.parse(sessionStorage.getItem(`${storageKey}/pending-progress`));
+        if (pending?.bankRevision === activeBankRevision) mergeStoredProgress(pending);
+      } catch { /* Continue with the progress already saved in this browser. */ }
       historyQuestionId = null;
       if (!chartViewPreference) {
         try {
@@ -1930,14 +1947,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const revision = activeBankRevision;
       state.bankRevision = revision;
       state.questionSignatures ||= questionSignatures();
+      const progress = sharedProgress();
+      const needsSave = progress !== lastStoredStateText;
+      const pendingKey = `${key}/pending-progress`;
       const view = Object.fromEntries(studyViewFields.map(field => [field, state[field]]));
       try {
+        // A reload can interrupt a save while the browser is waiting for another tab.
+        if (needsSave) sessionStorage.setItem(pendingKey, progress);
+        else sessionStorage.removeItem(pendingKey);
         sessionStorage.setItem(key, JSON.stringify({
           ...view, bankRevision: revision, questionSignatures: state.questionSignatures
         }));
       } catch { /* Progress uses separate storage and can still be saved. */ }
       if (pendingProgressSave?.key === key && pendingProgressSave.revision === revision) return;
-      if (sharedProgress() === lastStoredStateText) return;
+      if (!needsSave) return;
 
       const save = () => {
         if (storageKey !== key || activeBankRevision !== revision || blockedByExternalRevision) return;
@@ -1953,6 +1976,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if (savedText !== serialized) localStorage.setItem(key, serialized);
           lastStoredStateText = serialized;
           elements["storage-note"].hidden = true;
+          try { sessionStorage.removeItem(pendingKey); } catch { /* The same progress is already saved. */ }
         } catch {
           elements["storage-note"].hidden = false;
         }
@@ -2005,7 +2029,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       for (const name of ["firstSeen", "firstSeenDay", "lastReviewed", "due"]) {
         if (typeof source[name] === "string" && isCalendarDate(source[name])) record[name] = source[name];
       }
-      for (const name of ["stage", "recallStreak", "recallAttempts", "recallCorrect", "syncReviewedAt", "syncParkedAt", "reviewRequestedAt"]) {
+      for (const name of ["stage", "recallStreak", "recallAttempts", "recallCorrect", "practiceCount", "syncReviewedAt", "syncParkedAt", "reviewRequestedAt"]) {
         if (Number.isSafeInteger(source[name]) && source[name] >= 0) record[name] = source[name];
       }
       if (["correct", "incorrect", "needs-review", "self-assessed", "assisted"].includes(source.lastResult)) record.lastResult = source.lastResult;
@@ -2087,6 +2111,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (local.activityByDay || incoming.activityByDay) {
         merged.activityByDay = mergeStudyActivity(local.activityByDay, incoming.activityByDay);
       }
+      const practices = Math.max(local.practiceCount || 0, incoming.practiceCount || 0);
+      if (practices) merged.practiceCount = practices;
       return merged;
     }
 
@@ -2143,7 +2169,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       endpoint.searchParams.set("bank", bank);
       endpoint.searchParams.set("generation", "2");
       endpoint.searchParams.set("bankRevision", embeddedBank.revision || "");
-      endpoint.searchParams.set("progressVersion", "5");
+      endpoint.searchParams.set("progressVersion", "6");
       const request = async (method, body) => {
         const payload = body ? JSON.stringify(body) : undefined;
         return fetch(endpoint, {
@@ -2866,6 +2892,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
 
+    function recordedPractices(record) {
+      const recent = Object.values(record.activityByDay || {}).reduce((total, day) => total + Object.keys(day).length, 0);
+      return Math.max(record.practiceCount || 0, record.recallAttempts || 0, recent, Number(Boolean(record.firstSeen)));
+    }
+
+    function renderCardStats(question, session) {
+      const row = elements["card-stats"];
+      const record = state.records[question.id];
+      const practices = record ? recordedPractices(record) : 0;
+      row.hidden = !practices;
+      if (!practices) return;
+      const stats = [`${practices} ${practices === 1 ? "practice" : "practices"}`];
+      const attempts = record.recallAttempts || 0;
+      if (attempts && !isUnscored(question)) {
+        const correct = record.recallCorrect || 0;
+        stats.push(`${correct}/${attempts} ${isFreeResponse(question) ? "marked known" : "correct"} (${recallAccuracy({ correct, attempts })})`);
+      }
+      if (state.mode === "practice" && session.feedback && !session.feedback.awaitingSelfRating && !record.parked) {
+        if (reviewRequested(record)) stats.push("Review due now");
+        else if (record.due > state.day) stats.push(`Review ${shortDayFormatter.format(calendarDate(record.due))}`);
+      }
+      row.replaceChildren(...stats.map(label => {
+        const item = document.createElement("span");
+        item.textContent = label;
+        return item;
+      }));
+    }
+
     function renderQuestion(question, session, entry) {
       const sampleNumber = studySampleNumber(question, session);
       question = sampleQuestion(question, sampleNumber);
@@ -2891,6 +2945,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ? `Lecture ${question.lecture}${page < Number.MAX_SAFE_INTEGER ? ` · Slide ${page}` : ""}`
         : "Historical exam material";
       addCitation(question, adaptedExam);
+      renderCardStats(question, session);
       elements["question-title"].textContent = question.stem;
       elements["figure-wrap"].hidden = !question.figure;
       if (question.figure) {
@@ -3010,6 +3065,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function markSeen(question, entry) {
       const record = state.records[question.id] ||= {};
+      record.practiceCount = recordedPractices(record) + 1;
       if (state.mode === "practice") {
         const type = entry.retry ? "retry" : record.firstSeen ? "recall" : "new";
         const id = `${draftWriterId}-${(++studyAttemptSequence).toString(36)}`;
@@ -4495,6 +4551,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         changeDay();
         updateStudyProgress();
         updateParkedCount();
+        const session = state.sessions[currentKey()];
+        const question = questionById.get(session?.items[session.index]?.id);
+        if (question) renderCardStats(question, session);
         storeState();
       } else {
         render();

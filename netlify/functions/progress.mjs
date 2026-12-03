@@ -42,11 +42,20 @@ async function withoutUnsupportedAnalytics(response, version) {
   return Response.json(progress, { headers: responseHeaders });
 }
 
-function preserveAnalytics(progress, stored, version) {
+function preserveAnalytics(progress, stored, version, legacyAnalytics) {
   for (const [id, entry] of Object.entries(progress.records || {})) {
     const previous = stored.records?.[id];
     if (!previous?.record || !entry?.record || typeof entry.record !== "object" ||
         Array.isArray(entry.record) || entry.signature !== previous.signature) continue;
+    const storedCount = previous.record.practiceCount;
+    if (Number.isSafeInteger(storedCount) && storedCount > 0) {
+      const attemptsAdded = (Number(entry.record.recallAttempts) || 0) - (Number(previous.record.recallAttempts) || 0);
+      const activityAdded = Object.entries(entry.record.activityByDay || {}).reduce((total, [day, events]) =>
+        total + Object.keys(events || {}).filter(id => !Object.hasOwn(previous.record.activityByDay?.[day] || {}, id)).length, 0);
+      const knownCount = storedCount + Math.max(0, attemptsAdded, activityAdded);
+      if (Number.isSafeInteger(knownCount)) entry.record.practiceCount = knownCount;
+    }
+    if (!legacyAnalytics) continue;
     if (previous.record.activityByDay) entry.record.activityByDay = previous.record.activityByDay;
     if (version !== "3") {
       if (previous.record.everIncorrect || previous.record.lastResult === "incorrect") {
@@ -93,9 +102,9 @@ export default async function progress(request) {
   search.delete("generation");
   const prune = search.getAll("bank").length === 1 && search.get("bank") === questionBankId;
   const version = search.get("progressVersion");
-  const legacyAnalytics = !["4", "5"].includes(version);
-  const legacyScenarios = prune && version !== "5";
-  const currentClient = search.get("bankRevision") === questionBankRevision && ["2", "3", "4", "5"].includes(version);
+  const legacyAnalytics = !["4", "5", "6"].includes(version);
+  const legacyScenarios = prune && !["5", "6"].includes(version);
+  const currentClient = search.get("bankRevision") === questionBankRevision && ["2", "3", "4", "5", "6"].includes(version);
   if (prune && request.method === "PUT" && !currentClient) {
     return Response.json({ error: "reload_after_bank_update" }, { status: 410, headers: responseHeaders });
   }
@@ -124,20 +133,21 @@ export default async function progress(request) {
       redirect: "error",
       signal
     });
-    if ((prune || legacyAnalytics) && body && contentType.split(";", 1)[0].trim().toLowerCase() === "application/json") {
+    const olderClient = version !== "6";
+    if ((prune || olderClient) && body && contentType.split(";", 1)[0].trim().toLowerCase() === "application/json") {
       let progress;
       try {
         progress = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
       } catch { /* Leave invalid payloads for the upstream validator. */ }
       if (progress?.records && typeof progress.records === "object" && Number.isSafeInteger(progress.revision)) {
         const retained = prune ? withoutObsoleteRecords(progress) : progress;
-        if (legacyAnalytics || legacyScenarios) {
+        if (olderClient) {
           // A legacy client may send the whole profile without fields it cannot read.
           const previous = await send("GET");
           if (!previous.ok) return relay(previous);
           const stored = await previous.json();
           if (stored.revision === retained.revision) {
-            if (legacyAnalytics) preserveAnalytics(retained, stored, version);
+            preserveAnalytics(retained, stored, version, legacyAnalytics);
             if (legacyScenarios && stored.records?.[scenarioRecordId]?.signature === scenarioSignature) {
               retained.records[scenarioRecordId] = stored.records[scenarioRecordId];
             }

@@ -105,7 +105,7 @@ test("legacy Netlify clients save progress without dropping recall history or ac
   assert.deepEqual((await (await sync("4")).json()).records[id].record, { recallAttempts: 3, ...analytics, activityByDay });
 });
 
-test("scenario settings survive saves from versions 2 through 4", async t => {
+test("scenario settings and per-card practice counts survive older clients", async t => {
   const { env, key, worker } = setup(t);
   t.mock.method(globalThis, "fetch", (url, init) => worker.fetch(new Request(url, init), env));
   const url = new URL("https://study.example/api/progress");
@@ -141,6 +141,20 @@ test("scenario settings survive saves from versions 2 through 4", async t => {
   current.records[scenarioId].record.examSamples = { enabled: false, updatedAt: 125 };
   assert.equal((await sync("5", current)).status, 200);
   assert.deepEqual((await (await sync("5")).json()).records, current.records);
+
+  const withCounts = await (await sync("6")).json();
+  withCounts.records[id].record.practiceCount = 8;
+  assert.equal((await sync("6", withCounts)).status, 200);
+  const previousClient = await (await sync("5")).json();
+  delete previousClient.records[id].record.practiceCount;
+  previousClient.records[id].record.recallAttempts += 1;
+  previousClient.records[id].record.activityByDay = { "2026-12-03": { attempt1: "recall", attempt2: "retry" } };
+  assert.equal((await sync("5", previousClient)).status, 200);
+  assert.equal((await sync("5", previousClient)).status, 409);
+  const final = await (await sync("6")).json();
+  assert.equal(final.records[id].record.practiceCount, 10);
+  assert.equal(final.records[id].record.recallAttempts, 7);
+  assert.deepEqual(final.records[scenarioId], current.records[scenarioId]);
 });
 
 test("validates the request and bounds a chunked body without Content-Length", async t => {
