@@ -73,7 +73,8 @@ export function courseProblems(course: Course, id = defaultCourseId): string[] {
   }
   for (const { id: questionId, figure } of course.bank.questions) {
     if (figure === undefined) continue;
-    if (!/^assets\/[A-Za-z0-9._-]+\.(?:png|jpe?g|webp)$/.test(figure)) problems.push(`${questionId}: invalid figure ${figure}`);
+    if (!/^assets\/[A-Za-z0-9._-]+\.(?:png|jpe?g|webp)$/.test(figure))
+      problems.push(`${questionId}: invalid figure ${figure}`);
     else if (!isFile(figure)) problems.push(`${questionId}: missing figure ${figure}`);
     expected.add(figure);
   }

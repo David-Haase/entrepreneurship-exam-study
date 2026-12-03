@@ -20,9 +20,20 @@
   letter-spacing: -0.047em;
 }
 
-.site-head p { color: var(--secondary); font-size: 0.875rem; }
-.site-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.1rem 0.75rem; }
-.site-meta .text-button { font-weight: 620; text-decoration: none; }
+.site-head p {
+  color: var(--secondary);
+  font-size: 0.875rem;
+}
+.site-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.75rem;
+}
+.site-meta .text-button {
+  font-weight: 620;
+  text-decoration: none;
+}
 #copy-resume {
   padding-inline: 0.65rem;
   border: 1px solid var(--line);
@@ -30,7 +41,9 @@
   background: var(--paper);
   color: var(--action);
 }
-#copy-resume:hover { background: var(--soft); }
+#copy-resume:hover {
+  background: var(--soft);
+}
 .layout {
   display: grid;
   grid-template-columns: minmax(10.5rem, 13rem) minmax(0, 1fr);
@@ -39,7 +52,10 @@
   margin-top: clamp(0.9rem, 3vw, 1.65rem);
 }
 
-.rail { padding-top: 0.45rem; min-width: 0; }
+.rail {
+  padding-top: 0.45rem;
+  min-width: 0;
+}
 .modes {
   display: grid;
   gap: 0.2rem;
@@ -70,13 +86,38 @@
   font-weight: 690;
 }
 
-.mode:hover { background: var(--soft); }
-.mode-number { border-radius: 5px; padding: 0.05rem 0.28rem; background: var(--paper); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
-.sidebar-toggle, .mode-icon { display: none; }
-.filter-panel summary { display: none; }
-.filters { display: grid; gap: 0.9rem; margin-top: 1.15rem; }
-.field { display: grid; gap: 0.32rem; min-width: 0; }
-.field label { color: var(--secondary); font-size: 0.8rem; font-weight: 650; }
+.mode:hover {
+  background: var(--soft);
+}
+.mode-number {
+  border-radius: 5px;
+  padding: 0.05rem 0.28rem;
+  background: var(--paper);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.sidebar-toggle,
+.mode-icon {
+  display: none;
+}
+.filter-panel summary {
+  display: none;
+}
+.filters {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.15rem;
+}
+.field {
+  display: grid;
+  gap: 0.32rem;
+  min-width: 0;
+}
+.field label {
+  color: var(--secondary);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
 .field select {
   width: 100%;
   min-height: 2.6rem;
@@ -88,4 +129,8 @@
   font-size: 0.875rem;
 }
 
-.storage-note { margin-top: 1rem; color: var(--secondary); font-size: 0.78rem; }
+.storage-note {
+  margin-top: 1rem;
+  color: var(--secondary);
+  font-size: 0.78rem;
+}

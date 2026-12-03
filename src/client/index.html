@@ -1,372 +1,561 @@
 <!doctype html>
 <html lang="en" data-progress-sync="enabled" data-scenario-variants>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entrepreneurship | Exam practice</title>
-  <script type="module" src="./main.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#quiz">Skip to content</a>
-  <div class="site">
-    <header class="site-head">
-      <h1 id="bank-title">Entrepreneurship</h1>
-      <div class="site-meta">
-        <p id="exam-date-caption">Exam 11 December 2026</p>
-        <button id="progress-link" class="text-button" type="button">Devices</button>
-        <button id="copy-resume" class="text-button" type="button" hidden>Copy resume link</button>
-      </div>
-    </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Entrepreneurship | Exam practice</title>
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#quiz">Skip to content</a>
+    <div class="site">
+      <header class="site-head">
+        <h1 id="bank-title">Entrepreneurship</h1>
+        <div class="site-meta">
+          <p id="exam-date-caption">Exam 11 December 2026</p>
+          <button id="progress-link" class="text-button" type="button">Devices</button>
+          <button id="copy-resume" class="text-button" type="button" hidden>Copy resume link</button>
+        </div>
+      </header>
 
-    <div id="study-layout" class="layout">
-      <aside class="rail" aria-label="Study settings">
-        <div class="study-nav">
-        <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true" aria-controls="sidebar-controls sidebar-progress">
-          <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/><path class="sidebar-chevron" d="m16 9-3 3 3 3"/></svg>
-        </button>
-        <nav class="modes" aria-label="Study mode">
-          <button class="mode" type="button" data-mode="practice" aria-pressed="true">
-            <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14m0-14C9 4 5 4 3 5v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-2-1-6-1-9 1Z"/></svg>
-            <span class="mode-label">Study</span>
-          </button>
-          <button class="mode" type="button" data-mode="parked" aria-pressed="false">
-            <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15l-6-4-6 4Z"/></svg>
-            <span class="mode-label">Parked</span><span id="parked-count" class="mode-number" hidden></span>
-          </button>
-          <button class="mode" type="button" data-mode="history" aria-pressed="false">
-            <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4m5 4V8m5 8V4"/></svg>
-            <span class="mode-label">Progress</span>
-          </button>
-          <button class="mode" type="button" data-mode="settings" aria-pressed="false">
-            <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h4m4 0h8M8 4v4m10 2v4M8 16v4"/></svg>
-            <span class="mode-label">Settings</span>
-          </button>
-        </nav>
-        <div id="sidebar-controls">
-        <section id="daily-plan" class="daily-plan" aria-label="Study progress">
-          <dl class="plan-metrics">
-            <div><dd id="questions-done">0</dd><dt>Done</dt></div>
-            <div><dd id="daily-due">0</dd><dt>Due now</dt></div>
-            <div><dd id="daily-recalled">0</dd><dt>Recalled 2+ days</dt></div>
-          </dl>
-        </section>
-        <details id="filter-panel" class="filter-panel" open>
-          <summary id="filter-summary">Filters</summary>
-          <div class="filters">
-            <div class="field">
-              <label for="lecture-filter">Lecture</label>
-              <select id="lecture-filter"><option value="all">All lectures</option></select>
+      <div id="study-layout" class="layout">
+        <aside class="rail" aria-label="Study settings">
+          <div class="study-nav">
+            <button
+              id="sidebar-toggle"
+              class="sidebar-toggle"
+              type="button"
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
+              aria-expanded="true"
+              aria-controls="sidebar-controls sidebar-progress"
+            >
+              <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M9 5v14" />
+                <path class="sidebar-chevron" d="m16 9-3 3 3 3" />
+              </svg>
+            </button>
+            <nav class="modes" aria-label="Study mode">
+              <button class="mode" type="button" data-mode="practice" aria-pressed="true">
+                <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 6v14m0-14C9 4 5 4 3 5v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-2-1-6-1-9 1Z" />
+                </svg>
+                <span class="mode-label">Study</span>
+              </button>
+              <button class="mode" type="button" data-mode="parked" aria-pressed="false">
+                <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15l-6-4-6 4Z" />
+                </svg>
+                <span class="mode-label">Parked</span><span id="parked-count" class="mode-number" hidden></span>
+              </button>
+              <button class="mode" type="button" data-mode="history" aria-pressed="false">
+                <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 20h16M7 16v-4m5 4V8m5 8V4" />
+                </svg>
+                <span class="mode-label">Progress</span>
+              </button>
+              <button class="mode" type="button" data-mode="settings" aria-pressed="false">
+                <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h4m4 0h8M8 4v4m10 2v4M8 16v4" />
+                </svg>
+                <span class="mode-label">Settings</span>
+              </button>
+            </nav>
+            <div id="sidebar-controls">
+              <section id="daily-plan" class="daily-plan" aria-label="Study progress">
+                <dl class="plan-metrics">
+                  <div>
+                    <dd id="questions-done">0</dd>
+                    <dt>Done</dt>
+                  </div>
+                  <div>
+                    <dd id="daily-due">0</dd>
+                    <dt>Due now</dt>
+                  </div>
+                  <div>
+                    <dd id="daily-recalled">0</dd>
+                    <dt>Recalled 2+ days</dt>
+                  </div>
+                </dl>
+              </section>
+              <details id="filter-panel" class="filter-panel" open>
+                <summary id="filter-summary">Filters</summary>
+                <div class="filters">
+                  <div class="field">
+                    <label for="lecture-filter">Lecture</label>
+                    <select id="lecture-filter">
+                      <option value="all">All lectures</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="origin-filter">Question origin</label>
+                    <select id="origin-filter">
+                      <option value="all">All question origins</option>
+                      <option value="original">Original exam questions</option>
+                      <option value="generated">Generated questions</option>
+                      <option value="lecture">Lecture questions</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="paper-filter">Exam paper</label>
+                    <select id="paper-filter">
+                      <option value="all">All exam papers</option>
+                    </select>
+                  </div>
+                </div>
+              </details>
             </div>
-            <div class="field">
-              <label for="origin-filter">Question origin</label>
-              <select id="origin-filter">
-                <option value="all">All question origins</option>
-                <option value="original">Original exam questions</option>
-                <option value="generated">Generated questions</option>
-                <option value="lecture">Lecture questions</option>
+          </div>
+          <div id="sidebar-progress" class="study-settings">
+            <details id="daily-plan-details" class="daily-plan-details">
+              <summary>Study progress</summary>
+              <progress id="daily-plan-progress" aria-label="Questions done" value="0" max="1"></progress>
+              <p id="daily-plan-detail"></p>
+            </details>
+            <p id="storage-note" class="storage-note" hidden>Progress could not be stored in this browser.</p>
+          </div>
+        </aside>
+
+        <main id="quiz" class="sheet" tabindex="-1">
+          <noscript>Enable JavaScript to use this quiz.</noscript>
+          <section id="question-view" hidden>
+            <div id="parked-actions" class="history-actions" hidden>
+              <button id="parked-back" class="sources-toggle" type="button">Back to Parked</button>
+            </div>
+            <div id="history-actions" class="history-actions" hidden>
+              <button id="history-back" class="sources-toggle" type="button">Back to progress</button>
+              <button id="queue-history-question" class="sources-toggle" type="button">Queue for review</button>
+            </div>
+            <div class="question-context">
+              <div class="question-origin">
+                <span id="origin"></span>
+                <span id="exam-wording" class="question-status exam-wording" hidden></span>
+              </div>
+              <div class="question-position">
+                <span id="lecture-label"></span>
+                <span id="question-status" class="question-status" hidden></span>
+                <span id="sample-status" class="question-status" hidden></span>
+              </div>
+              <button
+                type="button"
+                class="sources-toggle"
+                id="question-meta-toggle"
+                aria-expanded="false"
+                aria-controls="question-meta"
+              >
+                Show sources
+              </button>
+            </div>
+            <p id="card-stats" class="card-stats" hidden></p>
+            <dl id="question-meta" class="citations question-citations" hidden>
+              <div>
+                <dt>Lecture source</dt>
+                <dd id="lecture-source"></dd>
+              </div>
+              <div id="prompt-source-row" hidden>
+                <dt>Prompt slide</dt>
+                <dd id="prompt-source"></dd>
+              </div>
+              <div id="additional-source-row" hidden>
+                <dt>More slides</dt>
+                <dd id="additional-source"></dd>
+              </div>
+              <div id="exam-source-row" hidden>
+                <dt id="exam-source-label">Exam page</dt>
+                <dd id="exam-source"></dd>
+              </div>
+              <div id="key-source-row" hidden>
+                <dt>Key page</dt>
+                <dd id="key-source"></dd>
+              </div>
+              <div id="context-source-row" hidden>
+                <dt>Related material</dt>
+                <dd id="context-source"></dd>
+              </div>
+            </dl>
+            <h2 id="question-title" class="question" tabindex="-1"></h2>
+            <figure id="figure-wrap" class="question-figure" hidden>
+              <img id="question-figure" alt="Question illustration" decoding="async" />
+              <figcaption id="figure-caption"></figcaption>
+            </figure>
+
+            <form id="question-form">
+              <div id="question-inputs" class="question-inputs">
+                <fieldset id="choices" class="choices">
+                  <legend id="choices-legend" class="sr-only">Choose one answer</legend>
+                </fieldset>
+                <div id="recall-box" class="recall-box" hidden>
+                  <label for="recall-response">Think of your response, then reveal the expected response.</label>
+                  <textarea id="recall-response" rows="3" autocomplete="off" spellcheck="true"></textarea>
+                </div>
+                <div class="answer-help">
+                  <button
+                    id="unknown-choice"
+                    class="choice-row unknown-choice"
+                    type="button"
+                    aria-keyshortcuts="5"
+                    hidden
+                  >
+                    <span id="unknown-key" class="choice-letter" aria-hidden="true">5</span>
+                    <span id="unknown-label">I don’t know</span>
+                  </button>
+                  <button id="assisted-reveal" class="text-button" type="button" hidden>
+                    <span id="assisted-reveal-key" class="choice-letter" aria-hidden="true" hidden>5</span>Reveal answer
+                  </button>
+                </div>
+              </div>
+
+              <section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
+                <div class="feedback-content">
+                  <h3 id="feedback-title" class="feedback-title" tabindex="-1"></h3>
+                  <div id="feedback-answers" class="feedback-answers" hidden></div>
+                  <div id="written-answer" class="written-answer" hidden>
+                    <p class="feedback-note">Your response</p>
+                    <p id="written-answer-text"></p>
+                  </div>
+                  <p id="explanation-label" class="feedback-note" hidden></p>
+                  <p id="explanation" class="explanation"></p>
+                  <p id="dispute-note" class="feedback-note" hidden></p>
+                  <p id="schedule" class="schedule"></p>
+                  <div id="self-rating" class="self-rating" hidden role="group" aria-label="Self-assess your answer">
+                    <button class="button button-secondary" type="button" data-self-rating="hard">
+                      Need more review
+                    </button>
+                    <button class="button button-secondary" type="button" data-self-rating="easy">I knew it</button>
+                  </div>
+                </div>
+              </section>
+
+              <div class="question-actions">
+                <button id="park-question" class="text-button" type="button">Park for later</button>
+                <button
+                  id="review-again"
+                  class="text-button"
+                  type="button"
+                  aria-keyshortcuts="R"
+                  title="Press R to review again"
+                  hidden
+                >
+                  Review again
+                </button>
+                <button id="reveal-response" class="button reveal-action" type="button" hidden>
+                  Reveal expected response
+                </button>
+                <button
+                  id="next-question"
+                  class="button reveal-action"
+                  type="button"
+                  aria-keyshortcuts="Enter Space"
+                  title="Enter or Space"
+                  hidden
+                >
+                  Next question
+                </button>
+              </div>
+              <figure id="slide-preview" class="slide-preview" hidden>
+                <figcaption class="slide-preview-caption">
+                  <strong id="slide-preview-label"></strong>
+                  <a id="slide-preview-link" class="slide-preview-link" target="_blank" rel="noopener noreferrer"
+                    >Open PDF</a
+                  >
+                </figcaption>
+                <div id="slide-peek-tools" class="slide-peek-tools" hidden>
+                  <p id="slide-peek-note"></p>
+                  <button id="hide-slide" class="text-button" type="button" aria-controls="slide-preview">
+                    Hide slide
+                  </button>
+                </div>
+                <div class="slide-preview-media">
+                  <a
+                    id="slide-preview-image-link"
+                    aria-label="Open slide PDF in a new tab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img id="slide-preview-image" alt="" loading="eager" decoding="async" />
+                  </a>
+                  <button
+                    id="expand-slide"
+                    class="slide-expand"
+                    type="button"
+                    aria-label="Expand slide"
+                    aria-haspopup="dialog"
+                    aria-controls="slide-viewer"
+                    hidden
+                  >
+                    Expand
+                  </button>
+                </div>
+                <p id="slide-preview-unavailable" class="slide-preview-unavailable" hidden>
+                  Preview unavailable. Open the PDF to see the slide.
+                </p>
+              </figure>
+            </form>
+          </section>
+
+          <section id="history-view" aria-labelledby="history-title" hidden>
+            <h2 id="history-title" class="empty-title" tabindex="-1">Progress</h2>
+            <dl class="progress-metrics">
+              <div>
+                <dt>Cards seen</dt>
+                <dd id="history-seen"></dd>
+              </div>
+              <div>
+                <dt>Overall accuracy</dt>
+                <dd id="history-accuracy"></dd>
+              </div>
+              <div>
+                <dt>Cards with 2+ attempts</dt>
+                <dd id="history-repeat"></dd>
+              </div>
+              <div>
+                <dt>Recalled on 2+ days</dt>
+                <dd id="history-recalled"></dd>
+              </div>
+            </dl>
+            <div class="dashboard-charts">
+              <section id="recall-trend" class="recall-trend" aria-labelledby="recall-trend-title">
+                <div id="recall-view-controls" class="recall-view-controls" role="group" aria-label="Progress chart">
+                  <button type="button" data-chart-view="today" aria-pressed="false">Today</button>
+                  <button type="button" data-chart-view="week" aria-pressed="true">7-day accuracy</button>
+                  <button type="button" data-chart-view="activity" aria-pressed="false">Activity</button>
+                </div>
+                <div class="recall-trend-head">
+                  <h3 id="recall-trend-title">Recall over the last 7 days</h3>
+                  <p class="recall-trend-total" id="recall-trend-total" hidden>
+                    <strong id="recall-recent-accuracy"></strong><span id="recall-recent-attempts"></span>
+                  </p>
+                </div>
+                <div class="recall-plot">
+                  <div class="recall-scale" aria-hidden="true">
+                    <span id="recall-scale-top">100%</span><span id="recall-scale-middle">50%</span
+                    ><span id="recall-scale-zero">0%</span>
+                  </div>
+                  <div class="recall-plot-body">
+                    <div class="recall-chart-grid" aria-hidden="true">
+                      <div class="recall-guide"></div>
+                      <canvas id="recall-canvas"></canvas>
+                    </div>
+                    <div class="recall-date-space" aria-hidden="true"></div>
+                    <ol id="recall-chart" class="recall-chart" aria-label="Daily recall accuracy"></ol>
+                  </div>
+                </div>
+                <p id="recall-day-detail" class="recall-day-detail" aria-live="polite"></p>
+                <p id="recall-trend-note" class="recall-trend-note">
+                  First multiple-choice try per card each day, without slides.
+                </p>
+                <div id="activity-legend" class="activity-legend" hidden></div>
+              </section>
+              <section class="status-chart" aria-labelledby="status-chart-title">
+                <h3 id="status-chart-title">Card status</h3>
+                <div class="status-chart-body">
+                  <div class="status-viz">
+                    <div id="status-ring" class="status-ring" aria-hidden="true"></div>
+                    <div class="status-center"><strong id="status-seen-percent"></strong><span>seen</span></div>
+                  </div>
+                  <div
+                    id="status-legend"
+                    class="status-legend"
+                    role="group"
+                    aria-label="Filter questions by card status"
+                  ></div>
+                </div>
+              </section>
+            </div>
+            <details id="history-lectures" class="history-lectures">
+              <summary>By lecture</summary>
+              <table aria-label="Progress by lecture">
+                <thead>
+                  <tr>
+                    <th scope="col">Lecture</th>
+                    <th scope="col">Seen</th>
+                    <th scope="col">Due</th>
+                    <th scope="col">Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody id="history-lecture-rows"></tbody>
+              </table>
+            </details>
+            <div class="history-filters">
+              <input id="history-search" type="search" placeholder="Search questions" aria-label="Search questions" />
+              <select id="history-status" aria-label="Card status">
+                <option value="seen">Seen</option>
+              </select>
+              <select id="history-sort" aria-label="Sort questions">
+                <option value="recent">Most recent</option>
+                <option value="most-attempts">Most attempts</option>
+                <option value="fewest-attempts">Fewest attempts</option>
+                <option value="accuracy">Lowest accuracy</option>
+                <option value="due">Next review</option>
+                <option value="lecture">Lecture order</option>
+              </select>
+              <label class="history-wrong-filter">
+                <input id="history-wrong" type="checkbox" aria-describedby="history-wrong-note" />
+                Wrong before
+              </label>
+            </div>
+            <p id="history-count" class="history-meta" role="status"></p>
+            <p id="history-wrong-note" class="history-meta" hidden>Some mistakes from older sessions may be missing.</p>
+            <ul id="history-list" class="history-list"></ul>
+          </section>
+
+          <section id="parked-view" aria-labelledby="parked-title" hidden>
+            <h2 id="parked-title" class="empty-title" tabindex="-1">Parked questions</h2>
+            <div id="parked-filters" class="history-filters">
+              <input
+                id="parked-search"
+                type="search"
+                placeholder="Search parked questions"
+                aria-label="Search parked questions"
+              />
+              <select id="parked-origin" aria-label="Parked question origin">
+                <option value="all">All origins</option>
+                <option value="original">Past exams</option>
+                <option value="generated">Generated</option>
+                <option value="lecture">Lecture</option>
+              </select>
+              <select id="parked-sort" aria-label="Sort parked questions">
+                <option value="recent">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="lecture">Lecture order</option>
+                <option value="attempts">Most attempts</option>
               </select>
             </div>
-            <div class="field">
-              <label for="paper-filter">Exam paper</label>
-              <select id="paper-filter"><option value="all">All exam papers</option></select>
-            </div>
-          </div>
-        </details>
-        </div>
-        </div>
-        <div id="sidebar-progress" class="study-settings">
-        <details id="daily-plan-details" class="daily-plan-details">
-          <summary>Study progress</summary>
-          <progress id="daily-plan-progress" aria-label="Questions done" value="0" max="1"></progress>
-          <p id="daily-plan-detail"></p>
-        </details>
-        <p id="storage-note" class="storage-note" hidden>Progress could not be stored in this browser.</p>
-        </div>
-      </aside>
+            <p id="parked-summary" class="history-meta" role="status"></p>
+            <ul id="parked-list" class="history-list"></ul>
+          </section>
 
-      <main id="quiz" class="sheet" tabindex="-1">
-        <noscript>Enable JavaScript to use this quiz.</noscript>
-        <section id="question-view" hidden>
-          <div id="parked-actions" class="history-actions" hidden>
-            <button id="parked-back" class="sources-toggle" type="button">Back to Parked</button>
-          </div>
-          <div id="history-actions" class="history-actions" hidden>
-            <button id="history-back" class="sources-toggle" type="button">Back to progress</button>
-            <button id="queue-history-question" class="sources-toggle" type="button">Queue for review</button>
-          </div>
-          <div class="question-context">
-            <div class="question-origin">
-              <span id="origin"></span>
-              <span id="exam-wording" class="question-status exam-wording" hidden></span>
-            </div>
-            <div class="question-position">
-              <span id="lecture-label"></span>
-              <span id="question-status" class="question-status" hidden></span>
-              <span id="sample-status" class="question-status" hidden></span>
-            </div>
-            <button type="button" class="sources-toggle" id="question-meta-toggle" aria-expanded="false" aria-controls="question-meta">Show sources</button>
-          </div>
-          <p id="card-stats" class="card-stats" hidden></p>
-          <dl id="question-meta" class="citations question-citations" hidden>
-            <div><dt>Lecture source</dt><dd id="lecture-source"></dd></div>
-            <div id="prompt-source-row" hidden><dt>Prompt slide</dt><dd id="prompt-source"></dd></div>
-            <div id="additional-source-row" hidden><dt>More slides</dt><dd id="additional-source"></dd></div>
-            <div id="exam-source-row" hidden><dt id="exam-source-label">Exam page</dt><dd id="exam-source"></dd></div>
-            <div id="key-source-row" hidden><dt>Key page</dt><dd id="key-source"></dd></div>
-            <div id="context-source-row" hidden><dt>Related material</dt><dd id="context-source"></dd></div>
-          </dl>
-          <h2 id="question-title" class="question" tabindex="-1"></h2>
-          <figure id="figure-wrap" class="question-figure" hidden>
-              <img id="question-figure" alt="Question illustration" decoding="async">
-            <figcaption id="figure-caption"></figcaption>
-          </figure>
-
-          <form id="question-form">
-            <div id="question-inputs" class="question-inputs">
-              <fieldset id="choices" class="choices">
-                <legend id="choices-legend" class="sr-only">Choose one answer</legend>
-              </fieldset>
-              <div id="recall-box" class="recall-box" hidden>
-                <label for="recall-response">Think of your response, then reveal the expected response.</label>
-                <textarea id="recall-response" rows="3" autocomplete="off" spellcheck="true"></textarea>
-              </div>
-              <div class="answer-help">
-                <button id="unknown-choice" class="choice-row unknown-choice" type="button" aria-keyshortcuts="5" hidden>
-                  <span id="unknown-key" class="choice-letter" aria-hidden="true">5</span>
-                  <span id="unknown-label">I don’t know</span>
-                </button>
-                <button id="assisted-reveal" class="text-button" type="button" hidden><span id="assisted-reveal-key" class="choice-letter" aria-hidden="true" hidden>5</span>Reveal answer</button>
-              </div>
-            </div>
-
-            <section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
-              <div class="feedback-content">
-                <h3 id="feedback-title" class="feedback-title" tabindex="-1"></h3>
-                <div id="feedback-answers" class="feedback-answers" hidden></div>
-                <div id="written-answer" class="written-answer" hidden>
-                  <p class="feedback-note">Your response</p>
-                  <p id="written-answer-text"></p>
-                </div>
-                <p id="explanation-label" class="feedback-note" hidden></p>
-                <p id="explanation" class="explanation"></p>
-                <p id="dispute-note" class="feedback-note" hidden></p>
-                <p id="schedule" class="schedule"></p>
-                <div id="self-rating" class="self-rating" hidden role="group" aria-label="Self-assess your answer">
-                  <button class="button button-secondary" type="button" data-self-rating="hard">Need more review</button>
-                  <button class="button button-secondary" type="button" data-self-rating="easy">I knew it</button>
-                </div>
-              </div>
-            </section>
-
-            <div class="question-actions">
-              <button id="park-question" class="text-button" type="button">Park for later</button>
-              <button id="review-again" class="text-button" type="button" aria-keyshortcuts="R" title="Press R to review again" hidden>Review again</button>
-              <button id="reveal-response" class="button reveal-action" type="button" hidden>Reveal expected response</button>
-              <button id="next-question" class="button reveal-action" type="button" aria-keyshortcuts="Enter Space" title="Enter or Space" hidden>Next question</button>
-            </div>
-            <figure id="slide-preview" class="slide-preview" hidden>
-              <figcaption class="slide-preview-caption">
-                <strong id="slide-preview-label"></strong>
-                <a id="slide-preview-link" class="slide-preview-link" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              </figcaption>
-              <div id="slide-peek-tools" class="slide-peek-tools" hidden>
-                <p id="slide-peek-note"></p>
-                <button id="hide-slide" class="text-button" type="button" aria-controls="slide-preview">Hide slide</button>
-              </div>
-              <div class="slide-preview-media">
-                <a id="slide-preview-image-link" aria-label="Open slide PDF in a new tab" target="_blank" rel="noopener noreferrer">
-                  <img id="slide-preview-image" alt="" loading="eager" decoding="async">
-                </a>
-                <button id="expand-slide" class="slide-expand" type="button" aria-label="Expand slide" aria-haspopup="dialog" aria-controls="slide-viewer" hidden>Expand</button>
-              </div>
-              <p id="slide-preview-unavailable" class="slide-preview-unavailable" hidden>Preview unavailable. Open the PDF to see the slide.</p>
-            </figure>
-          </form>
-        </section>
-
-        <section id="history-view" aria-labelledby="history-title" hidden>
-          <h2 id="history-title" class="empty-title" tabindex="-1">Progress</h2>
-          <dl class="progress-metrics">
-            <div><dt>Cards seen</dt><dd id="history-seen"></dd></div>
-            <div><dt>Overall accuracy</dt><dd id="history-accuracy"></dd></div>
-            <div><dt>Cards with 2+ attempts</dt><dd id="history-repeat"></dd></div>
-            <div><dt>Recalled on 2+ days</dt><dd id="history-recalled"></dd></div>
-          </dl>
-          <div class="dashboard-charts">
-            <section id="recall-trend" class="recall-trend" aria-labelledby="recall-trend-title">
-              <div id="recall-view-controls" class="recall-view-controls" role="group" aria-label="Progress chart">
-                <button type="button" data-chart-view="today" aria-pressed="false">Today</button>
-                <button type="button" data-chart-view="week" aria-pressed="true">7-day accuracy</button>
-                <button type="button" data-chart-view="activity" aria-pressed="false">Activity</button>
-              </div>
-              <div class="recall-trend-head">
-                <h3 id="recall-trend-title">Recall over the last 7 days</h3>
-                <p class="recall-trend-total" id="recall-trend-total" hidden><strong id="recall-recent-accuracy"></strong><span id="recall-recent-attempts"></span></p>
-              </div>
-              <div class="recall-plot">
-                <div class="recall-scale" aria-hidden="true"><span id="recall-scale-top">100%</span><span id="recall-scale-middle">50%</span><span id="recall-scale-zero">0%</span></div>
-                <div class="recall-plot-body">
-                  <div class="recall-chart-grid" aria-hidden="true">
-                    <div class="recall-guide"></div>
-                    <canvas id="recall-canvas"></canvas>
+          <section id="settings-view" aria-labelledby="settings-title" hidden>
+            <h2 id="settings-title" class="empty-title" tabindex="-1">Settings</h2>
+            <div class="settings-grid">
+              <section class="settings-card" aria-labelledby="review-heading">
+                <h3 id="review-heading">Review schedule</h3>
+                <form id="review-settings" class="settings-fields">
+                  <div class="field">
+                    <label for="review-mode">After a correct answer</label>
+                    <select id="review-mode">
+                      <option value="growing">Increase the interval</option>
+                      <option value="fixed">Use a fixed interval</option>
+                    </select>
                   </div>
-                  <div class="recall-date-space" aria-hidden="true"></div>
-                  <ol id="recall-chart" class="recall-chart" aria-label="Daily recall accuracy"></ol>
+                  <div class="field">
+                    <label id="review-days-label" for="review-days">Maximum interval (days)</label>
+                    <input
+                      id="review-days"
+                      class="settings-number"
+                      type="number"
+                      min="1"
+                      max="21"
+                      step="1"
+                      required
+                      aria-describedby="review-intervals"
+                    />
+                    <p id="review-intervals" class="settings-note"></p>
+                  </div>
+                  <label class="settings-check"
+                    ><input id="same-session-retries" type="checkbox" checked /> Retry missed questions in the same
+                    session</label
+                  >
+                  <p class="settings-note">Existing due dates stay as scheduled. Missed cards are due the next day.</p>
+                  <div>
+                    <button class="button" type="submit">Save review schedule</button>
+                    <p id="review-settings-status" class="settings-note" role="status"></p>
+                  </div>
+                </form>
+              </section>
+              <section class="settings-card" aria-labelledby="study-preferences-heading">
+                <h3 id="study-preferences-heading">Study preferences</h3>
+                <div class="settings-fields">
+                  <div class="field">
+                    <label for="question-order">New question order</label>
+                    <select id="question-order">
+                      <option value="slide">Slide order</option>
+                      <option value="shuffle">Shuffle within lectures</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="settings-slide-preview">Slide preview after answering</label>
+                    <select id="settings-slide-preview">
+                      <option value="auto">Desktop only</option>
+                      <option value="true">On all screen sizes</option>
+                      <option value="false">Off</option>
+                    </select>
+                  </div>
+                  <label class="settings-check"
+                    ><input id="settings-show-sources" type="checkbox" /> Expand question sources</label
+                  >
+                  <label class="settings-check"
+                    ><input id="settings-shortcuts" type="checkbox" checked /> Enable study keyboard shortcuts</label
+                  >
+                  <p class="settings-note">Preview, sources and shortcuts are remembered in this browser.</p>
+                  <div id="sample-settings" hidden>
+                    <label class="settings-check"
+                      ><input id="sample-questions" type="checkbox" checked aria-describedby="sample-settings-note" />
+                      Rotate question samples</label
+                    >
+                    <label class="settings-check" id="sample-exam-settings"
+                      ><input
+                        id="sample-exam-questions"
+                        type="checkbox"
+                        checked
+                        aria-describedby="sample-settings-note"
+                      />
+                      Include past-exam questions</label
+                    >
+                    <p id="sample-settings-note" class="settings-note">
+                      Eligible questions start with the original wording. A correct answer unlocks the next sample. Both
+                      preferences sync with your resume link.
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <p id="recall-day-detail" class="recall-day-detail" aria-live="polite"></p>
-              <p id="recall-trend-note" class="recall-trend-note">First multiple-choice try per card each day, without slides.</p>
-              <div id="activity-legend" class="activity-legend" hidden></div>
-            </section>
-            <section class="status-chart" aria-labelledby="status-chart-title">
-              <h3 id="status-chart-title">Card status</h3>
-              <div class="status-chart-body">
-                <div class="status-viz">
-                  <div id="status-ring" class="status-ring" aria-hidden="true"></div>
-                  <div class="status-center"><strong id="status-seen-percent"></strong><span>seen</span></div>
+              </section>
+              <details id="progress-tools" class="settings-card">
+                <summary>Progress and devices</summary>
+                <div id="online-progress" class="progress-tools" hidden>
+                  <p id="sync-status" class="bank-status" role="status"></p>
+                  <div class="bank-controls">
+                    <div id="pair-panel" class="field" hidden>
+                      <label for="pair-url">Copy this link to continue on your other device.</label>
+                      <input id="pair-url" type="url" readonly spellcheck="false" />
+                    </div>
+                    <p class="bank-status">
+                      Use your private resume link to continue on another device. Share the main site address with
+                      classmates.
+                    </p>
+                    <button id="settings-copy-resume" class="button button-secondary" type="button">
+                      Copy resume link
+                    </button>
+                    <button id="open-reset" class="text-button" type="button">Start fresh</button>
+                  </div>
                 </div>
-                <div id="status-legend" class="status-legend" role="group" aria-label="Filter questions by card status"></div>
-              </div>
-            </section>
-          </div>
-          <details id="history-lectures" class="history-lectures">
-            <summary>By lecture</summary>
-            <table aria-label="Progress by lecture">
-              <thead><tr><th scope="col">Lecture</th><th scope="col">Seen</th><th scope="col">Due</th><th scope="col">Accuracy</th></tr></thead>
-              <tbody id="history-lecture-rows"></tbody>
-            </table>
-          </details>
-          <div class="history-filters">
-            <input id="history-search" type="search" placeholder="Search questions" aria-label="Search questions">
-            <select id="history-status" aria-label="Card status"><option value="seen">Seen</option></select>
-            <select id="history-sort" aria-label="Sort questions">
-              <option value="recent">Most recent</option>
-              <option value="most-attempts">Most attempts</option>
-              <option value="fewest-attempts">Fewest attempts</option>
-              <option value="accuracy">Lowest accuracy</option>
-              <option value="due">Next review</option>
-              <option value="lecture">Lecture order</option>
-            </select>
-            <label class="history-wrong-filter">
-              <input id="history-wrong" type="checkbox" aria-describedby="history-wrong-note">
-              Wrong before
-            </label>
-          </div>
-          <p id="history-count" class="history-meta" role="status"></p>
-          <p id="history-wrong-note" class="history-meta" hidden>Some mistakes from older sessions may be missing.</p>
-          <ul id="history-list" class="history-list"></ul>
-        </section>
-
-        <section id="parked-view" aria-labelledby="parked-title" hidden>
-          <h2 id="parked-title" class="empty-title" tabindex="-1">Parked questions</h2>
-          <div id="parked-filters" class="history-filters">
-            <input id="parked-search" type="search" placeholder="Search parked questions" aria-label="Search parked questions">
-            <select id="parked-origin" aria-label="Parked question origin">
-              <option value="all">All origins</option>
-              <option value="original">Past exams</option>
-              <option value="generated">Generated</option>
-              <option value="lecture">Lecture</option>
-            </select>
-            <select id="parked-sort" aria-label="Sort parked questions">
-              <option value="recent">Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="lecture">Lecture order</option>
-              <option value="attempts">Most attempts</option>
-            </select>
-          </div>
-          <p id="parked-summary" class="history-meta" role="status"></p>
-          <ul id="parked-list" class="history-list"></ul>
-        </section>
-
-        <section id="settings-view" aria-labelledby="settings-title" hidden>
-          <h2 id="settings-title" class="empty-title" tabindex="-1">Settings</h2>
-          <div class="settings-grid">
-            <section class="settings-card" aria-labelledby="review-heading">
-              <h3 id="review-heading">Review schedule</h3>
-              <form id="review-settings" class="settings-fields">
-                <div class="field">
-                  <label for="review-mode">After a correct answer</label>
-                  <select id="review-mode">
-                    <option value="growing">Increase the interval</option>
-                    <option value="fixed">Use a fixed interval</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label id="review-days-label" for="review-days">Maximum interval (days)</label>
-                  <input id="review-days" class="settings-number" type="number" min="1" max="21" step="1" required aria-describedby="review-intervals">
-                  <p id="review-intervals" class="settings-note"></p>
-                </div>
-                <label class="settings-check"><input id="same-session-retries" type="checkbox" checked> Retry missed questions in the same session</label>
-                <p class="settings-note">Existing due dates stay as scheduled. Missed cards are due the next day.</p>
-                <div>
-                  <button class="button" type="submit">Save review schedule</button>
-                  <p id="review-settings-status" class="settings-note" role="status"></p>
-                </div>
-              </form>
-            </section>
-            <section class="settings-card" aria-labelledby="study-preferences-heading">
-              <h3 id="study-preferences-heading">Study preferences</h3>
-              <div class="settings-fields">
-                <div class="field">
-                  <label for="question-order">New question order</label>
-                  <select id="question-order">
-                    <option value="slide">Slide order</option>
-                    <option value="shuffle">Shuffle within lectures</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="settings-slide-preview">Slide preview after answering</label>
-                  <select id="settings-slide-preview">
-                    <option value="auto">Desktop only</option>
-                    <option value="true">On all screen sizes</option>
-                    <option value="false">Off</option>
-                  </select>
-                </div>
-                <label class="settings-check"><input id="settings-show-sources" type="checkbox"> Expand question sources</label>
-                <label class="settings-check"><input id="settings-shortcuts" type="checkbox" checked> Enable study keyboard shortcuts</label>
-                <p class="settings-note">Preview, sources and shortcuts are remembered in this browser.</p>
-                <div id="sample-settings" hidden>
-                  <label class="settings-check"><input id="sample-questions" type="checkbox" checked aria-describedby="sample-settings-note"> Rotate question samples</label>
-                  <label class="settings-check" id="sample-exam-settings"><input id="sample-exam-questions" type="checkbox" checked aria-describedby="sample-settings-note"> Include past-exam questions</label>
-                  <p id="sample-settings-note" class="settings-note">Eligible questions start with the original wording. A correct answer unlocks the next sample. Both preferences sync with your resume link.</p>
-                </div>
-              </div>
-            </section>
-            <details id="progress-tools" class="settings-card">
-              <summary>Progress and devices</summary>
-              <div id="online-progress" class="progress-tools" hidden>
-                <p id="sync-status" class="bank-status" role="status"></p>
                 <div class="bank-controls">
-                  <div id="pair-panel" class="field" hidden>
-                    <label for="pair-url">Copy this link to continue on your other device.</label>
-                    <input id="pair-url" type="url" readonly spellcheck="false">
-                  </div>
-                  <p class="bank-status">Use your private resume link to continue on another device. Share the main site address with classmates.</p>
-                  <button id="settings-copy-resume" class="button button-secondary" type="button">Copy resume link</button>
-                  <button id="open-reset" class="text-button" type="button">Start fresh</button>
+                  <button id="export-progress" class="button button-secondary" type="button">Download progress</button>
+                  <button id="import-progress" class="button button-secondary" type="button">Import progress</button>
+                  <input id="progress-file" type="file" accept=".json,application/json" hidden />
+                  <button id="open-tour" class="text-button" type="button">Quick tour</button>
                 </div>
-              </div>
-              <div class="bank-controls">
-                <button id="export-progress" class="button button-secondary" type="button">Download progress</button>
-                <button id="import-progress" class="button button-secondary" type="button">Import progress</button>
-                <input id="progress-file" type="file" accept=".json,application/json" hidden>
-                <button id="open-tour" class="text-button" type="button">Quick tour</button>
-              </div>
-              <p id="progress-status" class="bank-status" role="status"></p>
-            </details>
-            <section class="settings-card" aria-labelledby="bank-heading">
-              <h3 id="bank-heading">Question bank</h3>
-              <p id="bank-status" class="bank-status" role="status"></p>
-              <div class="bank-controls">
-                <button id="download-bank" class="button" type="button">Download questions.json</button>
-                <button id="import-bank" class="button button-secondary" type="button">Import JSON bank</button>
-                <input id="bank-file" type="file" accept=".json,application/json" hidden>
-                <button id="restore-bank" class="button button-secondary" type="button">Restore default bank</button>
-              </div>
-              <details class="bank-help">
-                <summary>Editing questions.json</summary>
-                <p>Download the current bank and edit <code>questions.json</code> with any text editor. The download contains questions and references to their source files. Use Import JSON bank to load your edits in this browser. If you host your own copy, replace the adjacent JSON file and reload. Keep the same bank <code>id</code> and question IDs to preserve progress for unchanged questions.</p>
-                <pre>{
+                <p id="progress-status" class="bank-status" role="status"></p>
+              </details>
+              <section class="settings-card" aria-labelledby="bank-heading">
+                <h3 id="bank-heading">Question bank</h3>
+                <p id="bank-status" class="bank-status" role="status"></p>
+                <div class="bank-controls">
+                  <button id="download-bank" class="button" type="button">Download questions.json</button>
+                  <button id="import-bank" class="button button-secondary" type="button">Import JSON bank</button>
+                  <input id="bank-file" type="file" accept=".json,application/json" hidden />
+                  <button id="restore-bank" class="button button-secondary" type="button">Restore default bank</button>
+                </div>
+                <details class="bank-help">
+                  <summary>Editing questions.json</summary>
+                  <p>
+                    Download the current bank and edit <code>questions.json</code> with any text editor. The download
+                    contains questions and references to their source files. Use Import JSON bank to load your edits in
+                    this browser. If you host your own copy, replace the adjacent JSON file and reload. Keep the same
+                    bank <code>id</code> and question IDs to preserve progress for unchanged questions.
+                  </p>
+                  <pre>
+{
   "schemaVersion": 1,
   "id": "my-entrepreneurship-bank",
   "title": "My study bank",
@@ -384,100 +573,200 @@
     "slideTitle": "Example slide"
   }]
 }</pre>
-                <p>Original items need <code>paper</code>, <code>number</code> and <code>examPage</code>; <code>keyPage</code> is optional. <code>page</code> links to the explanation slide. Use <code>slideLecture</code> to point at another deck, <code>slideSourceLecture</code> and <code>slideSourcePage</code> for a separate prompt slide, <code>additionalSlideSources</code> for more slide links, and <code>contextUrl</code> for a video or related exercise. A figure path such as <code>assets/G1-001.png</code> must be relative to the HTML. Lecture free response uses <code>kind:"lecture"</code>, <code>options:[]</code>, <code>answer:null</code> and <code>selfAssess:true</code>; generated questions need four options and original questions allow two to four.</p>
-              </details>
-            </section>
-          </div>
-        </section>
+                  <p>
+                    Original items need <code>paper</code>, <code>number</code> and <code>examPage</code>;
+                    <code>keyPage</code> is optional. <code>page</code> links to the explanation slide. Use
+                    <code>slideLecture</code> to point at another deck, <code>slideSourceLecture</code> and
+                    <code>slideSourcePage</code> for a separate prompt slide, <code>additionalSlideSources</code> for
+                    more slide links, and <code>contextUrl</code> for a video or related exercise. A figure path such as
+                    <code>assets/G1-001.png</code> must be relative to the HTML. Lecture free response uses
+                    <code>kind:"lecture"</code>, <code>options:[]</code>, <code>answer:null</code> and
+                    <code>selfAssess:true</code>; generated questions need four options and original questions allow two
+                    to four.
+                  </p>
+                </details>
+              </section>
+            </div>
+          </section>
 
-        <section id="empty-view" class="empty" aria-labelledby="empty-title" hidden>
-          <h2 id="empty-title" class="empty-title" tabindex="-1"></h2>
-          <p id="empty-message"></p>
-          <button id="empty-action" class="button" type="button" hidden>Review tomorrow’s cards</button>
-        </section>
-      </main>
-    </div>
-    <p id="announcement" class="sr-only" role="status"></p>
-  </div>
-  <dialog id="slide-viewer" class="slide-viewer" aria-labelledby="slide-viewer-title">
-    <header class="slide-viewer-header">
-      <h2 id="slide-viewer-title"></h2>
-      <a id="slide-viewer-pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-      <button id="close-slide-viewer" class="slide-viewer-close" type="button" aria-label="Close slide" autofocus>×</button>
-    </header>
-    <img id="slide-viewer-image" alt="" decoding="async">
-    <p id="slide-viewer-error" class="slide-viewer-error" role="status" hidden>Preview unavailable. Open the PDF to see the slide.</p>
-  </dialog>
-  <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
-    <h2 id="reset-title">Start fresh?</h2>
-    <p id="reset-description">This browser will start at zero with a new resume link. To start fresh on your other devices, open the new link there.</p>
-    <div class="field">
-      <label for="old-resume-link">Keep your current link to recover your previous progress.</label>
-      <input id="old-resume-link" type="url" readonly spellcheck="false">
-      <button id="copy-old-resume" class="text-button" type="button">Copy current link</button>
-    </div>
-    <p id="reset-status" class="bank-status" role="status" hidden></p>
-    <form method="dialog" class="reset-actions">
-      <button class="button button-secondary" type="submit" autofocus>Cancel</button>
-      <button id="confirm-reset" class="button" type="button">Start at zero</button>
-    </form>
-  </dialog>
-  <dialog id="quick-tour" class="tour-dialog" aria-labelledby="tour-title">
-    <header class="tour-top"><span>Quick tour</span><span id="tour-counter"></span></header>
-    <h2 id="tour-title" tabindex="-1"></h2>
-    <section data-tour-step data-tour-mode="practice" data-tour-title="Try a sample question">
-      <p class="tour-prompt">Which Business Model Canvas block describes how a business earns money?</p>
-      <p id="tour-slide" class="tour-example" tabindex="-1" hidden><strong>Example slide.</strong> Revenue Streams describes the money a business earns from each customer segment.</p>
-      <div class="tour-choices">
-        <button class="choice-row" type="button" data-tour-answer="1" aria-keyshortcuts="1"><span class="choice-letter" aria-hidden="true">1</span>Customer Segments</button>
-        <button class="choice-row" type="button" data-tour-answer="2" aria-keyshortcuts="2"><span class="choice-letter" aria-hidden="true">2</span>Revenue Streams</button>
-        <button class="choice-row" type="button" data-tour-answer="3" aria-keyshortcuts="3"><span class="choice-letter" aria-hidden="true">3</span>Channels</button>
-        <button class="choice-row" type="button" data-tour-answer="4" aria-keyshortcuts="4"><span class="choice-letter" aria-hidden="true">4</span>Key Resources</button>
-        <button id="tour-peek" class="choice-row" type="button" aria-keyshortcuts="5"><span class="choice-letter" aria-hidden="true">5</span><span id="tour-peek-label">Practice with slide</span></button>
+          <section id="empty-view" class="empty" aria-labelledby="empty-title" hidden>
+            <h2 id="empty-title" class="empty-title" tabindex="-1"></h2>
+            <p id="empty-message"></p>
+            <button id="empty-action" class="button" type="button" hidden>Review tomorrow’s cards</button>
+          </section>
+        </main>
       </div>
-      <p id="tour-score" class="tour-feedback" tabindex="-1" hidden></p>
-      <p class="tour-note">Use <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>5</kbd> for slide help or <strong>I don’t know</strong>. After feedback, press <kbd>Enter</kbd> or <kbd>Space</kbd> to continue.</p>
-    </section>
-    <section data-tour-step data-tour-mode="practice" data-tour-title="Choose what comes back" data-tour-entry="Review options" hidden>
-      <p class="tour-prompt">What if you got it right and still want another try?</p>
-      <div class="tour-review-actions">
-        <button id="tour-review" class="button button-secondary" type="button" aria-keyshortcuts="R">Review again</button>
-        <button id="tour-park" class="button button-secondary" type="button">Park for later</button>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </div>
+    <dialog id="slide-viewer" class="slide-viewer" aria-labelledby="slide-viewer-title">
+      <header class="slide-viewer-header">
+        <h2 id="slide-viewer-title"></h2>
+        <a id="slide-viewer-pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+        <button id="close-slide-viewer" class="slide-viewer-close" type="button" aria-label="Close slide" autofocus>
+          ×
+        </button>
+      </header>
+      <img id="slide-viewer-image" alt="" decoding="async" />
+      <p id="slide-viewer-error" class="slide-viewer-error" role="status" hidden>
+        Preview unavailable. Open the PDF to see the slide.
+      </p>
+    </dialog>
+    <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+      <h2 id="reset-title">Start fresh?</h2>
+      <p id="reset-description">
+        This browser will start at zero with a new resume link. To start fresh on your other devices, open the new link
+        there.
+      </p>
+      <div class="field">
+        <label for="old-resume-link">Keep your current link to recover your previous progress.</label>
+        <input id="old-resume-link" type="url" readonly spellcheck="false" />
+        <button id="copy-old-resume" class="text-button" type="button">Copy current link</button>
       </div>
-      <p id="tour-review-note" class="tour-feedback" role="status">Missed answers come back later in the session or the next day.</p>
-      <p class="tour-note">Press <kbd>R</kbd> to review again after a correct answer. Use <strong>Show sources</strong> on any study card to find the linked lecture and exam pages.</p>
-      <p class="tour-note">Choose <strong>Expand</strong> or press <kbd>F</kbd> to read a slide in large view. Press <kbd>F</kbd> again, click outside or use the close button to return.</p>
-      <button id="tour-expand-slide" class="button button-secondary" type="button" aria-haspopup="dialog" aria-controls="slide-viewer">Try expanding a slide</button>
-    </section>
-    <section data-tour-step data-tour-mode="settings" data-tour-title="See how samples rotate" data-tour-entry="Show sampling" data-tour-target="sample-settings" hidden>
-      <p class="tour-prompt">Some cards have three versions. You start with Sample 1/3 and move on after a correct answer. Missed and slide-assisted attempts keep the same sample.</p>
-      <div class="tour-example" role="status" aria-atomic="true">
-        <div class="tour-sample-labels">
-          <span id="tour-sample-status" class="question-status"></span>
-          <span id="tour-exam-wording" class="question-status exam-wording" hidden></span>
+      <p id="reset-status" class="bank-status" role="status" hidden></p>
+      <form method="dialog" class="reset-actions">
+        <button class="button button-secondary" type="submit" autofocus>Cancel</button>
+        <button id="confirm-reset" class="button" type="button">Start at zero</button>
+      </form>
+    </dialog>
+    <dialog id="quick-tour" class="tour-dialog" aria-labelledby="tour-title">
+      <header class="tour-top"><span>Quick tour</span><span id="tour-counter"></span></header>
+      <h2 id="tour-title" tabindex="-1"></h2>
+      <section data-tour-step data-tour-mode="practice" data-tour-title="Try a sample question">
+        <p class="tour-prompt">Which Business Model Canvas block describes how a business earns money?</p>
+        <p id="tour-slide" class="tour-example" tabindex="-1" hidden>
+          <strong>Example slide.</strong> Revenue Streams describes the money a business earns from each customer
+          segment.
+        </p>
+        <div class="tour-choices">
+          <button class="choice-row" type="button" data-tour-answer="1" aria-keyshortcuts="1">
+            <span class="choice-letter" aria-hidden="true">1</span>Customer Segments
+          </button>
+          <button class="choice-row" type="button" data-tour-answer="2" aria-keyshortcuts="2">
+            <span class="choice-letter" aria-hidden="true">2</span>Revenue Streams
+          </button>
+          <button class="choice-row" type="button" data-tour-answer="3" aria-keyshortcuts="3">
+            <span class="choice-letter" aria-hidden="true">3</span>Channels
+          </button>
+          <button class="choice-row" type="button" data-tour-answer="4" aria-keyshortcuts="4">
+            <span class="choice-letter" aria-hidden="true">4</span>Key Resources
+          </button>
+          <button id="tour-peek" class="choice-row" type="button" aria-keyshortcuts="5">
+            <span class="choice-letter" aria-hidden="true">5</span><span id="tour-peek-label">Practice with slide</span>
+          </button>
         </div>
-        <p id="tour-sample-stem"></p>
-      </div>
-      <button id="tour-next-sample" class="button button-secondary" type="button">Next sample</button>
-      <p class="tour-note">Under <strong>Study preferences</strong>, turn off <strong>Include past-exam questions</strong> to keep exam wording, or turn off <strong>Rotate question samples</strong> to use the first version of every card.</p>
-    </section>
-    <section data-tour-step data-tour-mode="history" data-tour-title="Find your progress" data-tour-entry="Show Progress" data-tour-target="history-title" hidden>
-      <div class="tour-feature">
-        <p>Switch between <strong>Today</strong>, <strong>7-day accuracy</strong>, and <strong>Activity</strong>. Tap a chart point for the numbers behind it.</p>
-      </div>
-      <p class="tour-note">Use <strong>Wrong before</strong> to find past mistakes. Open any seen card to read its explanation or queue it again.</p>
-    </section>
-    <section data-tour-step data-tour-mode="parked" data-tour-title="Return to parked cards" data-tour-entry="Show Parked" data-tour-target="parked-title" hidden>
-      <p class="tour-feature">Search or sort all your parked cards here. Open a question to review it or select <strong>Unpark question</strong> to return it to Study.</p>
-    </section>
-    <section data-tour-step data-tour-mode="settings" data-tour-title="Continue on another device" data-tour-entry="Show Devices" data-tour-target="progress-tools" hidden>
-      <p id="tour-devices" class="tour-feature"></p>
-    </section>
-    <footer class="tour-footer">
-      <button id="tour-skip" class="text-button" type="button">Skip tour</button>
-      <button id="tour-back" class="text-button" type="button" hidden>Back</button>
-      <button id="tour-next" class="button" type="button">Review options</button>
-    </footer>
-  </dialog>
-</body>
+        <p id="tour-score" class="tour-feedback" tabindex="-1" hidden></p>
+        <p class="tour-note">
+          Use <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>5</kbd> for slide help or <strong>I don’t know</strong>.
+          After feedback, press <kbd>Enter</kbd> or <kbd>Space</kbd> to continue.
+        </p>
+      </section>
+      <section
+        data-tour-step
+        data-tour-mode="practice"
+        data-tour-title="Choose what comes back"
+        data-tour-entry="Review options"
+        hidden
+      >
+        <p class="tour-prompt">What if you got it right and still want another try?</p>
+        <div class="tour-review-actions">
+          <button id="tour-review" class="button button-secondary" type="button" aria-keyshortcuts="R">
+            Review again
+          </button>
+          <button id="tour-park" class="button button-secondary" type="button">Park for later</button>
+        </div>
+        <p id="tour-review-note" class="tour-feedback" role="status">
+          Missed answers come back later in the session or the next day.
+        </p>
+        <p class="tour-note">
+          Press <kbd>R</kbd> to review again after a correct answer. Use <strong>Show sources</strong> on any study card
+          to find the linked lecture and exam pages.
+        </p>
+        <p class="tour-note">
+          Choose <strong>Expand</strong> or press <kbd>F</kbd> to read a slide in large view. Press <kbd>F</kbd> again,
+          click outside or use the close button to return.
+        </p>
+        <button
+          id="tour-expand-slide"
+          class="button button-secondary"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="slide-viewer"
+        >
+          Try expanding a slide
+        </button>
+      </section>
+      <section
+        data-tour-step
+        data-tour-mode="settings"
+        data-tour-title="See how samples rotate"
+        data-tour-entry="Show sampling"
+        data-tour-target="sample-settings"
+        hidden
+      >
+        <p class="tour-prompt">
+          Some cards have three versions. You start with Sample 1/3 and move on after a correct answer. Missed and
+          slide-assisted attempts keep the same sample.
+        </p>
+        <div class="tour-example" role="status" aria-atomic="true">
+          <div class="tour-sample-labels">
+            <span id="tour-sample-status" class="question-status"></span>
+            <span id="tour-exam-wording" class="question-status exam-wording" hidden></span>
+          </div>
+          <p id="tour-sample-stem"></p>
+        </div>
+        <button id="tour-next-sample" class="button button-secondary" type="button">Next sample</button>
+        <p class="tour-note">
+          Under <strong>Study preferences</strong>, turn off <strong>Include past-exam questions</strong> to keep exam
+          wording, or turn off <strong>Rotate question samples</strong> to use the first version of every card.
+        </p>
+      </section>
+      <section
+        data-tour-step
+        data-tour-mode="history"
+        data-tour-title="Find your progress"
+        data-tour-entry="Show Progress"
+        data-tour-target="history-title"
+        hidden
+      >
+        <div class="tour-feature">
+          <p>
+            Switch between <strong>Today</strong>, <strong>7-day accuracy</strong>, and <strong>Activity</strong>. Tap a
+            chart point for the numbers behind it.
+          </p>
+        </div>
+        <p class="tour-note">
+          Use <strong>Wrong before</strong> to find past mistakes. Open any seen card to read its explanation or queue
+          it again.
+        </p>
+      </section>
+      <section
+        data-tour-step
+        data-tour-mode="parked"
+        data-tour-title="Return to parked cards"
+        data-tour-entry="Show Parked"
+        data-tour-target="parked-title"
+        hidden
+      >
+        <p class="tour-feature">
+          Search or sort all your parked cards here. Open a question to review it or select
+          <strong>Unpark question</strong> to return it to Study.
+        </p>
+      </section>
+      <section
+        data-tour-step
+        data-tour-mode="settings"
+        data-tour-title="Continue on another device"
+        data-tour-entry="Show Devices"
+        data-tour-target="progress-tools"
+        hidden
+      >
+        <p id="tour-devices" class="tour-feature"></p>
+      </section>
+      <footer class="tour-footer">
+        <button id="tour-skip" class="text-button" type="button">Skip tour</button>
+        <button id="tour-back" class="text-button" type="button" hidden>Back</button>
+        <button id="tour-next" class="button" type="button">Review options</button>
+      </footer>
+    </dialog>
+  </body>
 </html>

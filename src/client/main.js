@@ -32,7 +32,9 @@ const activityTypes = {
   retry: { label: "Retry", color: "#f7bd83" }
 };
 const chartViewTitles = {
-  today: "Accuracy today", week: "Recall over the last 7 days", activity: "Study activity over the last 7 days"
+  today: "Accuracy today",
+  week: "Recall over the last 7 days",
+  activity: "Study activity over the last 7 days"
 };
 const retryDelay = 15;
 const minimumRetryDelay = 10;
@@ -43,16 +45,28 @@ const shortDayFormatter = new Intl.DateTimeFormat("en-GB", { day: "numeric", mon
 const weekdayFormatter = new Intl.DateTimeFormat("en-GB", { weekday: "short" });
 const timeFormatter = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" });
 const paperNames = {
-  W22: "Winter 2022/23", S23: "Summer 2023", W23: "Winter 2023/24",
-  S24: "Summer 2024", W24: "Winter 2024/25", S25: "Summer 2025"
+  W22: "Winter 2022/23",
+  S23: "Summer 2023",
+  W23: "Winter 2023/24",
+  S24: "Summer 2024",
+  W24: "Winter 2024/25",
+  S25: "Summer 2025"
 };
 const knownLectureNames = {
-  "0": "Historical exam material", "1": "Introduction", "2": "Entrepreneurial personality",
-  "3": "Opportunity identification", "4": "Opportunity development", "5": "Arctis",
-  "6": "Beautechful", "7": "Structuring opportunities / Business Model Canvas",
-  "8": "Funding for Innovators", "10": "Resource mobilization and negotiation",
-  "11": "Entrepreneurial teams", "12": "Circular economy",
-  "13": "Market entry and growth", "14": "Course wrap-up"
+  0: "Historical exam material",
+  1: "Introduction",
+  2: "Entrepreneurial personality",
+  3: "Opportunity identification",
+  4: "Opportunity development",
+  5: "Arctis",
+  6: "Beautechful",
+  7: "Structuring opportunities / Business Model Canvas",
+  8: "Funding for Innovators",
+  10: "Resource mobilization and negotiation",
+  11: "Entrepreneurial teams",
+  12: "Circular economy",
+  13: "Market entry and growth",
+  14: "Course wrap-up"
 };
 const embeddedBank = JSON.parse(elements.questions.textContent);
 let defaultBank = embeddedBank;
@@ -98,7 +112,17 @@ let revisionNotice = "";
 let lastStoredStateText;
 let pendingProgressSave = null;
 const studyViewFields = [
-  "day", "mode", "lecture", "origin", "paper", "questionOrder", "historySort", "parkedSort", "sessions", "drafts", "pendingPeeks"
+  "day",
+  "mode",
+  "lecture",
+  "origin",
+  "paper",
+  "questionOrder",
+  "historySort",
+  "parkedSort",
+  "sessions",
+  "drafts",
+  "pendingPeeks"
 ];
 let blockedByExternalRevision = false;
 const draftWriterId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -107,7 +131,10 @@ let studyAttemptSequence = 0;
 function stableStringify(value) {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
   if (value && typeof value === "object") {
-    return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
+    return `{${Object.keys(value)
+      .sort()
+      .map(key => `${JSON.stringify(key)}:${stableStringify(value[key])}`)
+      .join(",")}}`;
   }
   return JSON.stringify(value);
 }
@@ -133,10 +160,12 @@ function encodeStorageId(id) {
 function questionSignatures() {
   // Only the shipped bank can keep progress for an exact, reviewed wording change.
   const aliases = activeBank.id === embeddedBank.id ? embeddedBank.preservedProgressSignatures : undefined;
-  return Object.fromEntries(questions.map(question => {
-    const signature = bankIdentity({ id: question.id, question });
-    return [question.id, aliases?.[signature] || signature];
-  }));
+  return Object.fromEntries(
+    questions.map(question => {
+      const signature = bankIdentity({ id: question.id, question });
+      return [question.id, aliases?.[signature] || signature];
+    })
+  );
 }
 
 function normalizeDraft(value, signature) {
@@ -152,7 +181,8 @@ function normalizeDraft(value, signature) {
 }
 
 function safeRelativePath(path) {
-  if (typeof path !== "string" || !path || path.startsWith("/") || path.includes("\\") || path.includes(":")) return false;
+  if (typeof path !== "string" || !path || path.startsWith("/") || path.includes("\\") || path.includes(":"))
+    return false;
   try {
     const decoded = decodeURIComponent(path);
     const parts = decoded.split("/");
@@ -168,79 +198,215 @@ function validateBank(bank) {
   if (typeof bank.id !== "string" || !bank.id.trim()) throw new Error("The bank needs a non-empty id.");
   if (typeof bank.title !== "string" || !bank.title.trim()) throw new Error("The bank needs a title.");
   if (!Array.isArray(bank.questions)) throw new Error("The bank needs a questions array.");
-  if (bank.examDate !== undefined && !isCalendarDate(bank.examDate)) throw new Error("examDate must be a real calendar date in YYYY-MM-DD format.");
-  if (bank.lectureNames !== undefined && (!bank.lectureNames || typeof bank.lectureNames !== "object" || Array.isArray(bank.lectureNames))) throw new Error("lectureNames must be an object keyed by lecture number.");
-  if (bank.lectureNames && Object.values(bank.lectureNames).some(name => typeof name !== "string")) throw new Error("lectureNames values must be strings.");
-  if (bank.sourceFiles !== undefined && (!bank.sourceFiles || typeof bank.sourceFiles !== "object" || Array.isArray(bank.sourceFiles))) throw new Error("sourceFiles must be an object.");
+  if (bank.examDate !== undefined && !isCalendarDate(bank.examDate))
+    throw new Error("examDate must be a real calendar date in YYYY-MM-DD format.");
+  if (
+    bank.lectureNames !== undefined &&
+    (!bank.lectureNames || typeof bank.lectureNames !== "object" || Array.isArray(bank.lectureNames))
+  )
+    throw new Error("lectureNames must be an object keyed by lecture number.");
+  if (bank.lectureNames && Object.values(bank.lectureNames).some(name => typeof name !== "string"))
+    throw new Error("lectureNames values must be strings.");
+  if (
+    bank.sourceFiles !== undefined &&
+    (!bank.sourceFiles || typeof bank.sourceFiles !== "object" || Array.isArray(bank.sourceFiles))
+  )
+    throw new Error("sourceFiles must be an object.");
   for (const group of ["slides", "papers"]) {
     const paths = bank.sourceFiles?.[group];
-    if (paths !== undefined && (!paths || typeof paths !== "object" || Array.isArray(paths) || Object.values(paths).some(path => !safeRelativePath(path)))) {
+    if (
+      paths !== undefined &&
+      (!paths ||
+        typeof paths !== "object" ||
+        Array.isArray(paths) ||
+        Object.values(paths).some(path => !safeRelativePath(path)))
+    ) {
       throw new Error(`sourceFiles.${group} must map ids to safe relative paths.`);
     }
   }
   if (bank.figureFallbacks !== undefined) {
-    if (!bank.figureFallbacks || typeof bank.figureFallbacks !== "object" || Array.isArray(bank.figureFallbacks)) throw new Error("figureFallbacks must map question ids to inline images.");
+    if (!bank.figureFallbacks || typeof bank.figureFallbacks !== "object" || Array.isArray(bank.figureFallbacks))
+      throw new Error("figureFallbacks must map question ids to inline images.");
     for (const fallback of Object.values(bank.figureFallbacks)) {
-      if (!fallback || !safeRelativePath(fallback.path) || typeof fallback.figureRevision !== "string" || typeof fallback.data !== "string" || !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(fallback.data)) throw new Error("figureFallbacks contains an invalid path or image.");
+      if (
+        !fallback ||
+        !safeRelativePath(fallback.path) ||
+        typeof fallback.figureRevision !== "string" ||
+        typeof fallback.data !== "string" ||
+        !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(fallback.data)
+      )
+        throw new Error("figureFallbacks contains an invalid path or image.");
     }
   }
   const ids = new Set();
   for (const question of bank.questions) {
-    if (!question || typeof question !== "object" || Array.isArray(question)) throw new Error("Every question must be an object.");
-    const required = ["id", "lecture", "kind", "stem", "options", "answer", "explanation", "concept", "page", "slideTitle"];
-    if (required.some(key => !(key in question))) throw new Error(`Question ${question.id || "(unknown)"} is missing a required field.`);
-    if (typeof question.id !== "string" || !question.id || ids.has(question.id)) throw new Error(`Question ids must be non-empty and unique (${question.id || "unknown"}).`);
+    if (!question || typeof question !== "object" || Array.isArray(question))
+      throw new Error("Every question must be an object.");
+    const required = [
+      "id",
+      "lecture",
+      "kind",
+      "stem",
+      "options",
+      "answer",
+      "explanation",
+      "concept",
+      "page",
+      "slideTitle"
+    ];
+    if (required.some(key => !(key in question)))
+      throw new Error(`Question ${question.id || "(unknown)"} is missing a required field.`);
+    if (typeof question.id !== "string" || !question.id || ids.has(question.id))
+      throw new Error(`Question ids must be non-empty and unique (${question.id || "unknown"}).`);
     ids.add(question.id);
     if (!Number.isInteger(question.lecture)) throw new Error(`${question.id}: lecture must be an integer.`);
     if (!["original", "generated", "lecture"].includes(question.kind)) throw new Error(`${question.id}: invalid kind.`);
-    if (!["stem", "explanation", "concept", "slideTitle"].every(key => typeof question[key] === "string")) throw new Error(`${question.id}: text fields must be strings.`);
-    if (!Array.isArray(question.options) || question.options.some(option => typeof option !== "string")) throw new Error(`${question.id}: options must be an array of strings.`);
-    if (question.kind === "generated" && question.options.length !== 4) throw new Error(`${question.id}: generated questions require four options.`);
-    if (question.kind === "original" && (question.options.length < 2 || question.options.length > 4)) throw new Error(`${question.id}: originals require two to four options.`);
-    if (question.kind === "lecture" && question.options.length === 1) throw new Error(`${question.id}: lecture questions need zero or at least two options.`);
-    if (question.options.length === 0 && !(question.kind === "lecture" && question.selfAssess === true && question.answer === null)) throw new Error(`${question.id}: free response needs lecture kind, answer:null and selfAssess:true.`);
-    if (question.answer !== null && (!Number.isInteger(question.answer) || question.answer < 0 || question.answer >= question.options.length)) throw new Error(`${question.id}: answer must be null or a valid zero-based option index.`);
-    if (question.answer === null && question.options.length > 0 && !(question.ungraded === true && question.disputed !== true)) throw new Error(`${question.id}: answer:null requires ungraded:true.`);
-    if (question.disputed === true && !Number.isInteger(question.answer)) throw new Error(`${question.id}: disputed questions need the official answer index.`);
-    if (question.page !== null && (!Number.isInteger(question.page) || question.page < 1)) throw new Error(`${question.id}: page must be a positive integer or null.`);
-    for (const key of ["slideSourcePage"]) if (question[key] !== undefined && question[key] !== null && (!Number.isInteger(question[key]) || question[key] < 1)) throw new Error(`${question.id}: ${key} must be positive or null.`);
-    for (const key of ["slideLecture", "slideSourceLecture"]) if (question[key] !== undefined && !Number.isInteger(question[key])) throw new Error(`${question.id}: ${key} must be an integer.`);
+    if (!["stem", "explanation", "concept", "slideTitle"].every(key => typeof question[key] === "string"))
+      throw new Error(`${question.id}: text fields must be strings.`);
+    if (!Array.isArray(question.options) || question.options.some(option => typeof option !== "string"))
+      throw new Error(`${question.id}: options must be an array of strings.`);
+    if (question.kind === "generated" && question.options.length !== 4)
+      throw new Error(`${question.id}: generated questions require four options.`);
+    if (question.kind === "original" && (question.options.length < 2 || question.options.length > 4))
+      throw new Error(`${question.id}: originals require two to four options.`);
+    if (question.kind === "lecture" && question.options.length === 1)
+      throw new Error(`${question.id}: lecture questions need zero or at least two options.`);
+    if (
+      question.options.length === 0 &&
+      !(question.kind === "lecture" && question.selfAssess === true && question.answer === null)
+    )
+      throw new Error(`${question.id}: free response needs lecture kind, answer:null and selfAssess:true.`);
+    if (
+      question.answer !== null &&
+      (!Number.isInteger(question.answer) || question.answer < 0 || question.answer >= question.options.length)
+    )
+      throw new Error(`${question.id}: answer must be null or a valid zero-based option index.`);
+    if (
+      question.answer === null &&
+      question.options.length > 0 &&
+      !(question.ungraded === true && question.disputed !== true)
+    )
+      throw new Error(`${question.id}: answer:null requires ungraded:true.`);
+    if (question.disputed === true && !Number.isInteger(question.answer))
+      throw new Error(`${question.id}: disputed questions need the official answer index.`);
+    if (question.page !== null && (!Number.isInteger(question.page) || question.page < 1))
+      throw new Error(`${question.id}: page must be a positive integer or null.`);
+    for (const key of ["slideSourcePage"])
+      if (
+        question[key] !== undefined &&
+        question[key] !== null &&
+        (!Number.isInteger(question[key]) || question[key] < 1)
+      )
+        throw new Error(`${question.id}: ${key} must be positive or null.`);
+    for (const key of ["slideLecture", "slideSourceLecture"])
+      if (question[key] !== undefined && !Number.isInteger(question[key]))
+        throw new Error(`${question.id}: ${key} must be an integer.`);
     if (question.kind === "original") {
-      if (typeof question.paper !== "string" || !/^[A-Za-z0-9_-]+$/.test(question.paper) || !(typeof question.number === "string" || Number.isInteger(question.number)) || !Number.isInteger(question.examPage) || question.examPage < 1) throw new Error(`${question.id}: original questions need paper, number and examPage.`);
-      if (question.keyPage !== undefined && question.keyPage !== null && (!Number.isInteger(question.keyPage) || question.keyPage < 1)) throw new Error(`${question.id}: keyPage must be positive or null.`);
+      if (
+        typeof question.paper !== "string" ||
+        !/^[A-Za-z0-9_-]+$/.test(question.paper) ||
+        !(typeof question.number === "string" || Number.isInteger(question.number)) ||
+        !Number.isInteger(question.examPage) ||
+        question.examPage < 1
+      )
+        throw new Error(`${question.id}: original questions need paper, number and examPage.`);
+      if (
+        question.keyPage !== undefined &&
+        question.keyPage !== null &&
+        (!Number.isInteger(question.keyPage) || question.keyPage < 1)
+      )
+        throw new Error(`${question.id}: keyPage must be positive or null.`);
     }
-    if (question.figure !== undefined && !safeRelativePath(question.figure)) throw new Error(`${question.id}: figure must be a safe relative path.`);
-    if (question.figureRevision !== undefined && (typeof question.figureRevision !== "string" || !/^[a-f0-9]{64}$/.test(question.figureRevision))) throw new Error(`${question.id}: figureRevision must be a SHA-256 hash.`);
-    for (const key of ["figureAlt", "figureCaption", "disputeNote", "lectureTitle", "contextTitle", "slideSourceTitle"]) {
-      if (question[key] !== undefined && typeof question[key] !== "string") throw new Error(`${question.id}: ${key} must be a string.`);
+    if (question.figure !== undefined && !safeRelativePath(question.figure))
+      throw new Error(`${question.id}: figure must be a safe relative path.`);
+    if (
+      question.figureRevision !== undefined &&
+      (typeof question.figureRevision !== "string" || !/^[a-f0-9]{64}$/.test(question.figureRevision))
+    )
+      throw new Error(`${question.id}: figureRevision must be a SHA-256 hash.`);
+    for (const key of [
+      "figureAlt",
+      "figureCaption",
+      "disputeNote",
+      "lectureTitle",
+      "contextTitle",
+      "slideSourceTitle"
+    ]) {
+      if (question[key] !== undefined && typeof question[key] !== "string")
+        throw new Error(`${question.id}: ${key} must be a string.`);
     }
-    if (question.additionalSlideSources !== undefined && (!Array.isArray(question.additionalSlideSources) || question.additionalSlideSources.some(source => !source || !Number.isInteger(source.lecture) || !Number.isInteger(source.page) || source.page < 1 || (source.title !== undefined && typeof source.title !== "string")))) throw new Error(`${question.id}: additionalSlideSources entries need lecture, page, and optional title.`);
-    if (question.contextUrl !== undefined && (typeof question.contextUrl !== "string" || !/^https:\/\/[^\s]+$/.test(question.contextUrl))) throw new Error(`${question.id}: contextUrl must be a direct HTTPS link.`);
-    if (question.contextTitle !== undefined && typeof question.contextTitle !== "string") throw new Error(`${question.id}: contextTitle must be a string.`);
-    if (question.slideSourceTitle !== undefined && typeof question.slideSourceTitle !== "string") throw new Error(`${question.id}: slideSourceTitle must be a string.`);
+    if (
+      question.additionalSlideSources !== undefined &&
+      (!Array.isArray(question.additionalSlideSources) ||
+        question.additionalSlideSources.some(
+          source =>
+            !source ||
+            !Number.isInteger(source.lecture) ||
+            !Number.isInteger(source.page) ||
+            source.page < 1 ||
+            (source.title !== undefined && typeof source.title !== "string")
+        ))
+    )
+      throw new Error(`${question.id}: additionalSlideSources entries need lecture, page, and optional title.`);
+    if (
+      question.contextUrl !== undefined &&
+      (typeof question.contextUrl !== "string" || !/^https:\/\/[^\s]+$/.test(question.contextUrl))
+    )
+      throw new Error(`${question.id}: contextUrl must be a direct HTTPS link.`);
+    if (question.contextTitle !== undefined && typeof question.contextTitle !== "string")
+      throw new Error(`${question.id}: contextTitle must be a string.`);
+    if (question.slideSourceTitle !== undefined && typeof question.slideSourceTitle !== "string")
+      throw new Error(`${question.id}: slideSourceTitle must be a string.`);
   }
   return bank;
 }
 
 function validateScenarioVariants(patch, bank) {
-  if (!patch || typeof patch !== "object" || Array.isArray(patch)) throw new Error("Expected a patch keyed by question ID.");
+  if (!patch || typeof patch !== "object" || Array.isArray(patch))
+    throw new Error("Expected a patch keyed by question ID.");
   const byId = new Map(bank.questions.map(question => [question.id, question]));
   const text = value => typeof value === "string" && value.trim().length > 0;
-  return new Map(Object.entries(patch).map(([id, samples]) => {
-    const question = byId.get(id);
-    const hasSlide = question?.page || question?.slideSourcePage || question?.additionalSlideSources?.length;
-    if (!question || !hasSlide || question.lecture <= 0 || question.options.length !== 4 ||
-        question.answer === null || question.ungraded || question.disputed || question.figure || question.contextUrl) {
-      throw new Error(`${id} is ineligible for scenario samples.`);
-    }
-    if (!Array.isArray(samples) || samples.length !== 2 || !samples.every((sample, index) =>
-      sample && typeof sample === "object" && !Array.isArray(sample) && Object.keys(sample).length === 5 &&
-      sample.id === `v${index + 2}` && text(sample.stem) && text(sample.explanation) &&
-      Array.isArray(sample.options) && sample.options.length === 4 && sample.options.every(text) &&
-      Number.isInteger(sample.answer) && sample.answer >= 0 && sample.answer < 4
-    )) throw new Error(`${id} needs complete v2 and v3 samples.`);
-    return [id, samples];
-  }));
+  return new Map(
+    Object.entries(patch).map(([id, samples]) => {
+      const question = byId.get(id);
+      const hasSlide = question?.page || question?.slideSourcePage || question?.additionalSlideSources?.length;
+      if (
+        !question ||
+        !hasSlide ||
+        question.lecture <= 0 ||
+        question.options.length !== 4 ||
+        question.answer === null ||
+        question.ungraded ||
+        question.disputed ||
+        question.figure ||
+        question.contextUrl
+      ) {
+        throw new Error(`${id} is ineligible for scenario samples.`);
+      }
+      if (
+        !Array.isArray(samples) ||
+        samples.length !== 2 ||
+        !samples.every(
+          (sample, index) =>
+            sample &&
+            typeof sample === "object" &&
+            !Array.isArray(sample) &&
+            Object.keys(sample).length === 5 &&
+            sample.id === `v${index + 2}` &&
+            text(sample.stem) &&
+            text(sample.explanation) &&
+            Array.isArray(sample.options) &&
+            sample.options.length === 4 &&
+            sample.options.every(text) &&
+            Number.isInteger(sample.answer) &&
+            sample.answer >= 0 &&
+            sample.answer < 4
+        )
+      )
+        throw new Error(`${id} needs complete v2 and v3 samples.`);
+      return [id, samples];
+    })
+  );
 }
 
 function defaultSamplingPreferences() {
@@ -255,9 +421,15 @@ function mergeSamplingPreferences(incoming) {
   for (const key of ["sampling", "examSamples"]) {
     const preference = incoming?.[key];
     const current = samplingPreferences[key];
-    if (typeof preference?.enabled === "boolean" && Number.isSafeInteger(preference.updatedAt) &&
-        (preference.updatedAt > current.updatedAt ||
-          (preference.updatedAt > 0 && preference.updatedAt === current.updatedAt && !preference.enabled && current.enabled))) {
+    if (
+      typeof preference?.enabled === "boolean" &&
+      Number.isSafeInteger(preference.updatedAt) &&
+      (preference.updatedAt > current.updatedAt ||
+        (preference.updatedAt > 0 &&
+          preference.updatedAt === current.updatedAt &&
+          !preference.enabled &&
+          current.enabled))
+    ) {
       samplingPreferences[key] = { enabled: preference.enabled, updatedAt: preference.updatedAt };
       changed = true;
     }
@@ -279,7 +451,9 @@ function storeSamplingPreferences() {
   readLocalSamplingPreferences();
   try {
     localStorage.setItem(`${storageKey}/scenario-samples`, JSON.stringify(samplingPreferences));
-  } catch { /* The same metadata can still sync from this tab. */ }
+  } catch {
+    /* The same metadata can still sync from this tab. */
+  }
 }
 
 function isCalendarDate(value) {
@@ -289,7 +463,12 @@ function isCalendarDate(value) {
 }
 
 function lectureDisplayName(number) {
-  return activeBank.lectureNames?.[String(number)] || lectureTitles.get(String(number)) || knownLectureNames[String(number)] || `Lecture ${number}`;
+  return (
+    activeBank.lectureNames?.[String(number)] ||
+    lectureTitles.get(String(number)) ||
+    knownLectureNames[String(number)] ||
+    `Lecture ${number}`
+  );
 }
 
 function sourcePath(group, id, fallback) {
@@ -300,7 +479,9 @@ function sourcePath(group, id, fallback) {
 
 function figureSource(question) {
   const fallback = activeBank.figureFallbacks?.[question.id];
-  return fallback?.path === question.figure && fallback.figureRevision === question.figureRevision ? fallback.data : question.figure;
+  return fallback?.path === question.figure && fallback.figureRevision === question.figureRevision
+    ? fallback.data
+    : question.figure;
 }
 
 function withCompatibleEmbeddedFigures(bank) {
@@ -308,7 +489,8 @@ function withCompatibleEmbeddedFigures(bank) {
   const fallbacks = { ...(bank.figureFallbacks || {}) };
   for (const question of bank.questions || []) {
     const fallback = defaults[question.id];
-    if (fallback && fallback.path === question.figure && fallback.figureRevision === question.figureRevision) fallbacks[question.id] = fallback;
+    if (fallback && fallback.path === question.figure && fallback.figureRevision === question.figureRevision)
+      fallbacks[question.id] = fallback;
   }
   return { ...bank, figureFallbacks: fallbacks };
 }
@@ -331,12 +513,28 @@ function configureBank(bank, custom = false) {
   while (questionById.has(reviewSettingsRecordId)) reviewSettingsRecordId += "~";
   reviewFormDirty = false;
   elements["review-settings-status"].textContent = "";
-  lectureTitles = new Map(questions.filter(question => question.lectureTitle).map(question => [String(question.lecture), question.lectureTitle]));
-  lectureValues = [...new Set(questions.map(question => String(question.lecture)))].sort((a, b) => Number(a) - Number(b));
-  paperValues = [...new Set(questions.filter(question => question.kind === "original" && question.paper).map(question => question.paper))].sort();
-  const lectureOptions = [new Option("All lectures", "all"), ...lectureValues.map(number => new Option(lectureFilterLabel(number), number))];
+  lectureTitles = new Map(
+    questions
+      .filter(question => question.lectureTitle)
+      .map(question => [String(question.lecture), question.lectureTitle])
+  );
+  lectureValues = [...new Set(questions.map(question => String(question.lecture)))].sort(
+    (a, b) => Number(a) - Number(b)
+  );
+  paperValues = [
+    ...new Set(
+      questions.filter(question => question.kind === "original" && question.paper).map(question => question.paper)
+    )
+  ].sort();
+  const lectureOptions = [
+    new Option("All lectures", "all"),
+    ...lectureValues.map(number => new Option(lectureFilterLabel(number), number))
+  ];
   elements["lecture-filter"].replaceChildren(...lectureOptions);
-  const paperOptions = [new Option("All exam papers", "all"), ...paperValues.map(paper => new Option(paperNames[paper] ? `${paperNames[paper]} (${paper})` : paper, paper))];
+  const paperOptions = [
+    new Option("All exam papers", "all"),
+    ...paperValues.map(paper => new Option(paperNames[paper] ? `${paperNames[paper]} (${paper})` : paper, paper))
+  ];
   elements["paper-filter"].replaceChildren(...paperOptions);
   activeBankRevision = bankIdentity(activeBank);
   const bankStorageId = encodeStorageId(activeBank.id);
@@ -351,35 +549,56 @@ function configureBank(bank, custom = false) {
   try {
     const pending = JSON.parse(sessionStorage.getItem(`${storageKey}/pending-progress`));
     if (pending?.bankRevision === activeBankRevision) mergeStoredProgress(pending);
-  } catch { /* Continue with the progress already saved in this browser. */ }
+  } catch {
+    /* Continue with the progress already saved in this browser. */
+  }
   historyQuestionId = null;
   if (!chartViewPreference) {
     try {
       const savedView = localStorage.getItem(chartViewPreferenceKey) || readSavedProgress()?.historyChart;
       if (Object.hasOwn(chartViewTitles, savedView)) setChartViewPreference(savedView);
-    } catch { /* Choose the default chart until the user picks a view. */ }
+    } catch {
+      /* Choose the default chart until the user picks a view. */
+    }
   }
   elements["bank-title"].textContent = activeBank.title;
   elements["exam-date-caption"].textContent = deadline
     ? `Exam ${dayFormatter.format(calendarDate(deadline))}`
     : "Lecture and exam practice";
-  elements["bank-status"].textContent = `${activeBank.title} · ${questions.length} questions · ${custom ? "imported bank" : "default bank"}.${revisionNotice ? ` ${revisionNotice}` : ""}`;
+  elements["bank-status"].textContent =
+    `${activeBank.title} · ${questions.length} questions · ${custom ? "imported bank" : "default bank"}.${revisionNotice ? ` ${revisionNotice}` : ""}`;
   elements["restore-bank"].disabled = !custom;
 }
 
 function loadState() {
   const signatures = questionSignatures();
   const initial = {
-    records: Object.create(null), sessions: {}, drafts: {}, pendingPeeks: Object.create(null), day: "",
-    lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent", parkedSort: "recent",
-    reviewSettings: defaultReviewSettings, questionSignatures: signatures, bankRevision: activeBankRevision
+    records: Object.create(null),
+    sessions: {},
+    drafts: {},
+    pendingPeeks: Object.create(null),
+    day: "",
+    lecture: "all",
+    origin: "all",
+    paper: "all",
+    mode: "practice",
+    questionOrder: "slide",
+    historySort: "recent",
+    parkedSort: "recent",
+    reviewSettings: defaultReviewSettings,
+    questionSignatures: signatures,
+    bankRevision: activeBankRevision
   };
   try {
     revisionNotice = "";
     lastStoredStateText = localStorage.getItem(storageKey);
     const progress = JSON.parse(lastStoredStateText) || {};
     let tabView = null;
-    try { tabView = JSON.parse(sessionStorage.getItem(storageKey)); } catch { /* Start with the legacy view if present. */ }
+    try {
+      tabView = JSON.parse(sessionStorage.getItem(storageKey));
+    } catch {
+      /* Start with the legacy view if present. */
+    }
     const saved = tabView || progress;
     const sameRevision = saved.bankRevision === activeBankRevision;
     const previousSignatures = saved.questionSignatures || {};
@@ -396,24 +615,38 @@ function loadState() {
     }
     for (const session of Object.values(saved.sessions || {})) {
       const id = session?.items?.[session.index]?.id;
-      if (id && signatures[id] && previousSignatures[id] === signatures[id] && typeof session.response === "string" && !drafts[id]) {
+      if (
+        id &&
+        signatures[id] &&
+        previousSignatures[id] === signatures[id] &&
+        typeof session.response === "string" &&
+        !drafts[id]
+      ) {
         drafts[id] = normalizeDraft(session.response, signatures[id]);
       }
     }
     const preserved = Object.keys(records).length;
     const changed = Object.keys(progress.records || {}).length - preserved;
-    revisionNotice = !progress.bankRevision || progress.bankRevision === activeBankRevision ? "" :
-      `Bank updated. ${preserved} unchanged question records kept. ${changed} records for revised or removed questions cleared.`;
-    const sessions = sameRevision ? Object.entries(saved.sessions || {}).filter(([key, session]) =>
-      Array.isArray(session?.items) && (key === "parked" || (key.startsWith("practice/") && session.continuous === true))
-    ) : [];
+    revisionNotice =
+      !progress.bankRevision || progress.bankRevision === activeBankRevision
+        ? ""
+        : `Bank updated. ${preserved} unchanged question records kept. ${changed} records for revised or removed questions cleared.`;
+    const sessions = sameRevision
+      ? Object.entries(saved.sessions || {}).filter(
+          ([key, session]) =>
+            Array.isArray(session?.items) &&
+            (key === "parked" || (key.startsWith("practice/") && session.continuous === true))
+        )
+      : [];
     return {
       ...initial,
       records,
       drafts,
-      pendingPeeks: Object.fromEntries(Object.keys(saved.pendingPeeks || {}).filter(id =>
-        signatures[id] && previousSignatures[id] === signatures[id]
-      ).map(id => [id, true])),
+      pendingPeeks: Object.fromEntries(
+        Object.keys(saved.pendingPeeks || {})
+          .filter(id => signatures[id] && previousSignatures[id] === signatures[id])
+          .map(id => [id, true])
+      ),
       day: typeof saved.day === "string" ? saved.day : "",
       sessions: Object.fromEntries(sessions),
       mode: keepFilters && ["parked", "history", "settings"].includes(saved.mode) ? saved.mode : initial.mode,
@@ -441,14 +674,22 @@ function clearRetiredProgress() {
       const key = localStorage.key(index);
       if (key && retiredProgressKeys.test(key)) localStorage.removeItem(key);
     }
-  } catch { /* Retired keys are never read, even if browser storage is unavailable. */ }
+  } catch {
+    /* Retired keys are never read, even if browser storage is unavailable. */
+  }
 }
 
 function mergeStoredProgress(saved) {
   let changed = false;
   for (const [id, incoming] of Object.entries(saved?.records || {})) {
-    if (!questionById.has(id) || saved.questionSignatures?.[id] !== state.questionSignatures[id] ||
-        !incoming || typeof incoming !== "object" || Array.isArray(incoming)) continue;
+    if (
+      !questionById.has(id) ||
+      saved.questionSignatures?.[id] !== state.questionSignatures[id] ||
+      !incoming ||
+      typeof incoming !== "object" ||
+      Array.isArray(incoming)
+    )
+      continue;
     const current = state.records[id];
     const merged = mergeProgressRecords(current, incoming);
     if (stableStringify(merged) === stableStringify(current)) continue;
@@ -488,9 +729,12 @@ function syncStudyStateFromStorage() {
           return true;
         }
       }
-    } catch { /* Require a reload if the new bank cannot be loaded here. */ }
+    } catch {
+      /* Require a reload if the new bank cannot be loaded here. */
+    }
     blockedByExternalRevision = true;
-    elements["bank-status"].textContent = `${activeBank.title} changed in another tab. Reload this page to continue with the current question bank.`;
+    elements["bank-status"].textContent =
+      `${activeBank.title} changed in another tab. Reload this page to continue with the current question bank.`;
     return true;
   }
   blockedByExternalRevision = false;
@@ -516,10 +760,17 @@ function storeState() {
     // A reload can interrupt a save while the browser is waiting for another tab.
     if (needsSave) sessionStorage.setItem(pendingKey, progress);
     else sessionStorage.removeItem(pendingKey);
-    sessionStorage.setItem(key, JSON.stringify({
-      ...view, bankRevision: revision, questionSignatures: state.questionSignatures
-    }));
-  } catch { /* Progress uses separate storage and can still be saved. */ }
+    sessionStorage.setItem(
+      key,
+      JSON.stringify({
+        ...view,
+        bankRevision: revision,
+        questionSignatures: state.questionSignatures
+      })
+    );
+  } catch {
+    /* Progress uses separate storage and can still be saved. */
+  }
   if (pendingProgressSave?.key === key && pendingProgressSave.revision === revision) return;
   if (!needsSave) return;
 
@@ -537,7 +788,11 @@ function storeState() {
       if (savedText !== serialized) localStorage.setItem(key, serialized);
       lastStoredStateText = serialized;
       elements["storage-note"].hidden = true;
-      try { sessionStorage.removeItem(pendingKey); } catch { /* The same progress is already saved. */ }
+      try {
+        sessionStorage.removeItem(pendingKey);
+      } catch {
+        /* The same progress is already saved. */
+      }
     } catch {
       elements["storage-note"].hidden = false;
     }
@@ -548,9 +803,12 @@ function storeState() {
   }
   const pending = { key, revision };
   pendingProgressSave = pending;
-  navigator.locks.request(key, save).catch(save).finally(() => {
-    if (pendingProgressSave === pending) pendingProgressSave = null;
-  });
+  navigator.locks
+    .request(key, save)
+    .catch(save)
+    .finally(() => {
+      if (pendingProgressSave === pending) pendingProgressSave = null;
+    });
 }
 
 function hadIncorrectAnswer(record) {
@@ -561,8 +819,15 @@ function mergeFirstRecalls(...sources) {
   const byDay = {};
   for (const source of sources) {
     for (const [day, attempt] of Object.entries(source || {})) {
-      if (!isCalendarDate(day) || !Array.isArray(attempt) || attempt.length !== 2 ||
-          !Number.isSafeInteger(attempt[0]) || attempt[0] <= 0 || typeof attempt[1] !== "boolean") continue;
+      if (
+        !isCalendarDate(day) ||
+        !Array.isArray(attempt) ||
+        attempt.length !== 2 ||
+        !Number.isSafeInteger(attempt[0]) ||
+        attempt[0] <= 0 ||
+        typeof attempt[1] !== "boolean"
+      )
+        continue;
       const previous = byDay[day];
       if (!previous || attempt[0] < previous[0] || (attempt[0] === previous[0] && !attempt[1])) byDay[day] = attempt;
     }
@@ -582,7 +847,12 @@ function mergeStudyActivity(...sources) {
       }
     }
   }
-  return Object.fromEntries(Object.keys(byDay).sort().slice(-recallTrendDays).map(day => [day, byDay[day]]));
+  return Object.fromEntries(
+    Object.keys(byDay)
+      .sort()
+      .slice(-recallTrendDays)
+      .map(day => [day, byDay[day]])
+  );
 }
 
 function normalizeProgressRecord(source) {
@@ -590,10 +860,20 @@ function normalizeProgressRecord(source) {
   for (const name of ["firstSeen", "firstSeenDay", "lastReviewed", "due"]) {
     if (typeof source[name] === "string" && isCalendarDate(source[name])) record[name] = source[name];
   }
-  for (const name of ["stage", "recallStreak", "recallAttempts", "recallCorrect", "practiceCount", "syncReviewedAt", "syncParkedAt", "reviewRequestedAt"]) {
+  for (const name of [
+    "stage",
+    "recallStreak",
+    "recallAttempts",
+    "recallCorrect",
+    "practiceCount",
+    "syncReviewedAt",
+    "syncParkedAt",
+    "reviewRequestedAt"
+  ]) {
     if (Number.isSafeInteger(source[name]) && source[name] >= 0) record[name] = source[name];
   }
-  if (["correct", "incorrect", "needs-review", "self-assessed", "assisted"].includes(source.lastResult)) record.lastResult = source.lastResult;
+  if (["correct", "incorrect", "needs-review", "self-assessed", "assisted"].includes(source.lastResult))
+    record.lastResult = source.lastResult;
   if (typeof source.parked === "boolean") record.parked = source.parked;
   if (hadIncorrectAnswer(source)) record.everIncorrect = true;
   if (source.firstRecallByDay) {
@@ -609,23 +889,35 @@ function normalizeProgressRecord(source) {
 
 function progressSnapshot() {
   const signatures = questionSignatures();
-  const records = Object.fromEntries(Object.entries(state.records).filter(([id]) => questionById.has(id)).map(([id, record]) => [
-    id, { signature: signatures[id], record: normalizeProgressRecord(record) }
-  ]));
+  const records = Object.fromEntries(
+    Object.entries(state.records)
+      .filter(([id]) => questionById.has(id))
+      .map(([id, record]) => [id, { signature: signatures[id], record: normalizeProgressRecord(record) }])
+  );
   if (state.reviewSettings.updatedAt) {
     // Older clients ignore this entry and retain it when saving their other progress.
     records[reviewSettingsRecordId] = { signature: reviewSettingsSignature, record: state.reviewSettings };
   }
-  if (activeBank.id === embeddedBank.id && (samplingPreferences.sampling.updatedAt || samplingPreferences.examSamples.updatedAt)) {
+  if (
+    activeBank.id === embeddedBank.id &&
+    (samplingPreferences.sampling.updatedAt || samplingPreferences.examSamples.updatedAt)
+  ) {
     records[scenarioRecordId] = { signature: scenarioSignature, record: samplingPreferences };
   }
   return records;
 }
 
 function validReviewSettings(settings) {
-  return settings && ["fixed", "growing"].includes(settings.mode) &&
-    Number.isSafeInteger(settings.days) && settings.days >= 1 && settings.days <= reviewDaysLimit(settings.mode) &&
-    typeof settings.retry === "boolean" && Number.isSafeInteger(settings.updatedAt) && settings.updatedAt > 0;
+  return (
+    settings &&
+    ["fixed", "growing"].includes(settings.mode) &&
+    Number.isSafeInteger(settings.days) &&
+    settings.days >= 1 &&
+    settings.days <= reviewDaysLimit(settings.mode) &&
+    typeof settings.retry === "boolean" &&
+    Number.isSafeInteger(settings.updatedAt) &&
+    settings.updatedAt > 0
+  );
 }
 
 function reviewDaysLimit(mode) {
@@ -642,11 +934,15 @@ function mergeProgressRecords(local, incoming) {
   const reviewedAt = record => record.syncReviewedAt || Date.parse(record.lastReviewed || "") || 0;
   const localTime = reviewedAt(local);
   const remoteTime = reviewedAt(incoming);
-  const remoteReviewWins = remoteTime > localTime || (remoteTime === localTime &&
-    (incoming.recallAttempts || 0) > (local.recallAttempts || 0));
+  const remoteReviewWins =
+    remoteTime > localTime ||
+    (remoteTime === localTime && (incoming.recallAttempts || 0) > (local.recallAttempts || 0));
   const merged = { ...(remoteReviewWins ? incoming : local) };
-  if (local.lastReviewed && local.lastReviewed === incoming.lastReviewed &&
-      (local.recallStreak === 0 || incoming.recallStreak === 0)) {
+  if (
+    local.lastReviewed &&
+    local.lastReviewed === incoming.lastReviewed &&
+    (local.recallStreak === 0 || incoming.recallStreak === 0)
+  ) {
     merged.recallStreak = 0;
     merged.stage = 0;
     merged.due = [local.due, incoming.due].filter(Boolean).sort()[0];
@@ -656,7 +952,8 @@ function mergeProgressRecords(local, incoming) {
     merged.firstSeen = firstSeen;
     merged.firstSeenDay = firstSeen;
   }
-  const remoteParkWins = (incoming.syncParkedAt || 0) > (local.syncParkedAt || 0) ||
+  const remoteParkWins =
+    (incoming.syncParkedAt || 0) > (local.syncParkedAt || 0) ||
     (local.parked === undefined && incoming.parked !== undefined);
   const parkRecord = remoteParkWins ? incoming : local;
   if (typeof parkRecord.parked === "boolean") {
@@ -686,14 +983,22 @@ function mergeProgress(snapshot) {
   }
   const settingsChanged = previousSettings !== state.reviewSettings;
   const samples = snapshot[scenarioRecordId];
-  const scenarioChanged = activeBank.id === embeddedBank.id && samples?.signature === scenarioSignature &&
+  const scenarioChanged =
+    activeBank.id === embeddedBank.id &&
+    samples?.signature === scenarioSignature &&
     mergeSamplingPreferences(samples.record);
   if (scenarioChanged) storeSamplingPreferences();
   let changed = settingsChanged || scenarioChanged;
   let matched = 0;
   for (const [id, item] of Object.entries(snapshot)) {
-    if (!questionById.has(id) || item?.signature !== signatures[id] || !item.record ||
-        typeof item.record !== "object" || Array.isArray(item.record)) continue;
+    if (
+      !questionById.has(id) ||
+      item?.signature !== signatures[id] ||
+      !item.record ||
+      typeof item.record !== "object" ||
+      Array.isArray(item.record)
+    )
+      continue;
     matched += 1;
     const local = state.records[id];
     const merged = mergeProgressRecords(local, normalizeProgressRecord(item.record));
@@ -734,7 +1039,9 @@ async function syncProgress() {
   const request = async (method, body) => {
     const payload = body ? JSON.stringify(body) : undefined;
     return fetch(endpoint, {
-      method, cache: "no-store", signal: AbortSignal.timeout(8000),
+      method,
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: payload,
       keepalive: Boolean(payload && new Blob([payload]).size <= 64 * 1024)
@@ -746,8 +1053,13 @@ async function syncProgress() {
       const response = await request("GET");
       if (!response.ok) throw new Error("Progress service unavailable");
       const remote = await response.json();
-      if (!Number.isSafeInteger(remote.revision) || !remote.records ||
-          typeof remote.records !== "object" || Array.isArray(remote.records)) throw new Error("Invalid sync response");
+      if (
+        !Number.isSafeInteger(remote.revision) ||
+        !remote.records ||
+        typeof remote.records !== "object" ||
+        Array.isArray(remote.records)
+      )
+        throw new Error("Invalid sync response");
       if (!isCurrent()) return;
       const localChanged = syncStudyStateFromStorage();
       if (!isCurrent() || blockedByExternalRevision) return;
@@ -791,12 +1103,16 @@ function connectProgress() {
   let savedKey = "";
   try {
     savedKey = localStorage.getItem(syncKeyStorage) || "";
-  } catch { /* The active profile can still sync in this tab. */ }
+  } catch {
+    /* The active profile can still sync in this tab. */
+  }
   if (!syncKeyPattern.test(savedKey)) savedKey = createProfileKey();
   syncKey = validLink ? supplied : savedKey;
   try {
     localStorage.setItem(syncKeyStorage, syncKey);
-  } catch { /* Copying the resume link still lets the user reopen this profile. */ }
+  } catch {
+    /* Copying the resume link still lets the user reopen this profile. */
+  }
   if (supplied !== null) {
     url.hash = "";
     window.history.replaceState(null, "", url);
@@ -825,7 +1141,9 @@ async function copyResumeLink(event) {
     await navigator.clipboard.writeText(url.href);
     button.textContent = "Resume link copied";
     elements.announcement.textContent = "Resume link copied. Keep it private.";
-    setTimeout(() => { button.textContent = "Copy resume link"; }, 2000);
+    setTimeout(() => {
+      button.textContent = "Copy resume link";
+    }, 2000);
   } catch {
     openDeviceSettings();
     const input = elements["pair-url"];
@@ -851,9 +1169,11 @@ function changeDay() {
   if (state.day !== today) {
     const current = state.sessions[currentKey()];
     state.day = today;
-    state.sessions = Object.fromEntries(Object.entries(state.sessions).filter(([, session]) =>
-      session.feedback || (session === current && session.items[session.index])
-    ));
+    state.sessions = Object.fromEntries(
+      Object.entries(state.sessions).filter(
+        ([, session]) => session.feedback || (session === current && session.items[session.index])
+      )
+    );
   }
 }
 
@@ -878,8 +1198,12 @@ function tomorrowReviews() {
   const todayStartedAt = calendarDate(state.day).getTime();
   return scopedQuestions().filter(question => {
     const record = state.records[question.id];
-    return record?.due === tomorrow && eligible(question, "practice") &&
-      !reviewRequested(record) && (record.reviewRequestedAt || 0) < todayStartedAt;
+    return (
+      record?.due === tomorrow &&
+      eligible(question, "practice") &&
+      !reviewRequested(record) &&
+      (record.reviewRequestedAt || 0) < todayStartedAt
+    );
   });
 }
 
@@ -938,9 +1262,17 @@ function updateStudyProgress() {
     return record?.parked || record?.lastResult === "correct" || record?.lastResult === "self-assessed";
   }).length;
   const due = questions.filter(question => isDue(question) && eligible(question, "practice")).length;
-  const recallAttempts = graded.reduce((sum, question) => sum + (Number(state.records[question.id]?.recallAttempts) || 0), 0);
-  const recallCorrect = graded.reduce((sum, question) => sum + (Number(state.records[question.id]?.recallCorrect) || 0), 0);
-  const recalledOnMultipleDays = graded.filter(question => state.records[question.id]?.recallStreak >= establishedRecallDays).length;
+  const recallAttempts = graded.reduce(
+    (sum, question) => sum + (Number(state.records[question.id]?.recallAttempts) || 0),
+    0
+  );
+  const recallCorrect = graded.reduce(
+    (sum, question) => sum + (Number(state.records[question.id]?.recallCorrect) || 0),
+    0
+  );
+  const recalledOnMultipleDays = graded.filter(
+    question => state.records[question.id]?.recallStreak >= establishedRecallDays
+  ).length;
 
   elements["daily-plan"].hidden = state.mode !== "practice";
   elements["questions-done"].textContent = `${done}/${questions.length}`;
@@ -949,13 +1281,21 @@ function updateStudyProgress() {
   elements["daily-plan-progress"].max = Math.max(questions.length, 1);
   elements["daily-plan-progress"].value = done;
   const overall = `${done} of ${questions.length} questions done (correct, known, or parked).`;
-  const accuracy = recallAttempts ? `${recallCorrect} of ${recallAttempts} recall attempts correct (${Math.round(100 * recallCorrect / recallAttempts)}%).` : "No scored recall attempts yet.";
+  const accuracy = recallAttempts
+    ? `${recallCorrect} of ${recallAttempts} recall attempts correct (${Math.round((100 * recallCorrect) / recallAttempts)}%).`
+    : "No scored recall attempts yet.";
   elements["daily-plan-detail"].textContent = `${overall} ${accuracy}`;
 }
 
 function dueDateFor(days, recallStreak) {
   const candidate = localDay(calendarDate(state.day, days));
-  if (recallStreak < establishedRecallDays && consolidationDay && state.day < consolidationDay && candidate > consolidationDay) return consolidationDay;
+  if (
+    recallStreak < establishedRecallDays &&
+    consolidationDay &&
+    state.day < consolidationDay &&
+    candidate > consolidationDay
+  )
+    return consolidationDay;
   return candidate;
 }
 
@@ -972,8 +1312,10 @@ function scheduleReview(record, hard) {
     const intervalIndex = Math.min(record.recallStreak - 1, intervals.length - 1);
     record.stage = Math.min(record.recallStreak, intervals.length - 1);
     const { mode, days } = state.reviewSettings;
-    record.due = mode === "fixed" ? localDay(calendarDate(state.day, days)) :
-      dueDateFor(Math.min(intervals[intervalIndex], days), record.recallStreak);
+    record.due =
+      mode === "fixed"
+        ? localDay(calendarDate(state.day, days))
+        : dueDateFor(Math.min(intervals[intervalIndex], days), record.recallStreak);
   }
   record.lastReviewed = state.day;
   return record.due;
@@ -995,7 +1337,8 @@ function lecturePage(question) {
   if (promptLecture === lecture && question.slideSourcePage) return question.slideSourcePage;
   if (explanationLecture === lecture && question.page) return question.page;
   const additionalPages = (question.additionalSlideSources || [])
-    .filter(source => source.lecture === lecture).map(source => source.page);
+    .filter(source => source.lecture === lecture)
+    .map(source => source.page);
   return additionalPages.length ? Math.min(...additionalPages) : Number.MAX_SAFE_INTEGER;
 }
 
@@ -1034,7 +1377,9 @@ function updateSavedStudyOrder(session) {
     }
   }
   orderNewQuestions(unseen);
-  positions.forEach((index, offset) => { session.items[index] = { id: unseen[offset].id, retry: false }; });
+  positions.forEach((index, offset) => {
+    session.items[index] = { id: unseen[offset].id, retry: false };
+  });
   session.questionOrder = state.questionOrder;
 }
 
@@ -1050,7 +1395,15 @@ function startPracticeSession() {
     if (unseen[index]) items.push({ id: unseen[index].id, retry: false });
   }
 
-  const session = { continuous: true, questionOrder: state.questionOrder, retryDelay, items, index: 0, selected: null, feedback: null };
+  const session = {
+    continuous: true,
+    questionOrder: state.questionOrder,
+    retryDelay,
+    items,
+    index: 0,
+    selected: null,
+    feedback: null
+  };
   prioritizeRequestedReviews(session);
   state.sessions[currentKey()] = session;
   return session;
@@ -1059,15 +1412,19 @@ function startPracticeSession() {
 function prioritizeRequestedReviews(session) {
   const current = session.items[session.index];
   const inProgress = !session.feedback && current?.optionOrder && availableInSession(current);
-  const requested = scopedQuestions().filter(question =>
-    eligible(question, "practice") && reviewRequested(state.records[question.id]) &&
-    !(inProgress && question.id === current.id)
-  ).sort((a, b) => state.records[a.id].reviewRequestedAt - state.records[b.id].reviewRequestedAt);
+  const requested = scopedQuestions()
+    .filter(
+      question =>
+        eligible(question, "practice") &&
+        reviewRequested(state.records[question.id]) &&
+        !(inProgress && question.id === current.id)
+    )
+    .sort((a, b) => state.records[a.id].reviewRequestedAt - state.records[b.id].reviewRequestedAt);
   if (!requested.length) return;
   const ids = new Set(requested.map(question => question.id));
   const pending = session.index + Number(Boolean(session.feedback || inProgress));
   const next = session.items[pending];
-  const items = requested.map(question => next?.id === question.id ? next : { id: question.id, retry: false });
+  const items = requested.map(question => (next?.id === question.id ? next : { id: question.id, retry: false }));
   const remaining = session.items.slice(pending).filter(item => !ids.has(item.id));
   session.items = [...session.items.slice(0, pending), ...items, ...remaining];
 }
@@ -1117,9 +1474,13 @@ function refreshBeforeAction() {
   const previous = state;
   const { sampling, examSamples } = samplingPreferences;
   const changed = syncStudyStateFromStorage();
-  if (!state || state !== previous || blockedByExternalRevision ||
-      sampling.enabled !== samplingPreferences.sampling.enabled ||
-      examSamples.enabled !== samplingPreferences.examSamples.enabled) {
+  if (
+    !state ||
+    state !== previous ||
+    blockedByExternalRevision ||
+    sampling.enabled !== samplingPreferences.sampling.enabled ||
+    examSamples.enabled !== samplingPreferences.examSamples.enabled
+  ) {
     if (changed) render();
     return true;
   }
@@ -1194,28 +1555,56 @@ function addCitation(question, adaptedExam) {
   if (question.page) {
     const name = lectureDisplayName(lecture);
     const title = question.slideTitle ? `${name} · ${question.slideTitle}` : `${name} · PDF page ${question.page}`;
-    appendSourceLink(elements["lecture-source"], title, sourcePath("slides", lecture, `slides/L${lecture}.pdf`) + `#page=${question.page}`);
+    appendSourceLink(
+      elements["lecture-source"],
+      title,
+      sourcePath("slides", lecture, `slides/L${lecture}.pdf`) + `#page=${question.page}`
+    );
   } else {
-    elements["lecture-source"].textContent = question.slideTitle || (question.lecture === 0 ? "Historical exam material; no current deck page." : "No current lecture slide page recorded.");
+    elements["lecture-source"].textContent =
+      question.slideTitle ||
+      (question.lecture === 0
+        ? "Historical exam material; no current deck page."
+        : "No current lecture slide page recorded.");
   }
   const sourcePage = question.slideSourcePage;
   const sourceLecture = Number(question.slideSourceLecture ?? question.slideLecture ?? question.lecture);
   const sameSlide = sourcePage && Number(sourcePage) === Number(question.page) && sourceLecture === lecture;
   elements["prompt-source-row"].hidden = !sourcePage || sameSlide;
   if (sourcePage && !sameSlide) {
-    appendSourceLink(elements["prompt-source"], question.slideSourceTitle || `${lectureDisplayName(sourceLecture)} · PDF page ${sourcePage}`, sourcePath("slides", sourceLecture, `slides/L${sourceLecture}.pdf`) + `#page=${sourcePage}`);
+    appendSourceLink(
+      elements["prompt-source"],
+      question.slideSourceTitle || `${lectureDisplayName(sourceLecture)} · PDF page ${sourcePage}`,
+      sourcePath("slides", sourceLecture, `slides/L${sourceLecture}.pdf`) + `#page=${sourcePage}`
+    );
   }
   appendAdditionalSlides(question.additionalSlideSources || []);
   const isOriginal = question.kind === "original" && question.paper;
   elements["exam-source-label"].textContent = adaptedExam ? "Original exam page" : "Exam page";
   elements["exam-source-row"].hidden = !isOriginal || !question.examPage;
   elements["key-source-row"].hidden = !isOriginal || !question.keyPage || adaptedExam;
-  if (isOriginal && question.examPage) appendSourceLink(elements["exam-source"], `${paperNames[question.paper] || question.paper}, PDF page ${question.examPage}`, sourcePath("papers", question.paper, `papers/${encodeURIComponent(question.paper)}.pdf`) + `#page=${question.examPage}`);
-  if (isOriginal && question.keyPage) appendSourceLink(elements["key-source"], `${paperNames[question.paper] || question.paper}, PDF page ${question.keyPage}`, sourcePath("papers", question.paper, `papers/${encodeURIComponent(question.paper)}.pdf`) + `#page=${question.keyPage}`);
+  if (isOriginal && question.examPage)
+    appendSourceLink(
+      elements["exam-source"],
+      `${paperNames[question.paper] || question.paper}, PDF page ${question.examPage}`,
+      sourcePath("papers", question.paper, `papers/${encodeURIComponent(question.paper)}.pdf`) +
+        `#page=${question.examPage}`
+    );
+  if (isOriginal && question.keyPage)
+    appendSourceLink(
+      elements["key-source"],
+      `${paperNames[question.paper] || question.paper}, PDF page ${question.keyPage}`,
+      sourcePath("papers", question.paper, `papers/${encodeURIComponent(question.paper)}.pdf`) +
+        `#page=${question.keyPage}`
+    );
   elements["context-source-row"].hidden = !question.contextUrl;
   if (question.contextUrl) {
     const video = /(?:youtube\.com|youtu\.be)/i.test(question.contextUrl);
-    appendSourceLink(elements["context-source"], question.contextTitle || (video ? "Watch the related video" : "Open related exercise"), question.contextUrl);
+    appendSourceLink(
+      elements["context-source"],
+      question.contextTitle || (video ? "Watch the related video" : "Open related exercise"),
+      question.contextUrl
+    );
   }
 }
 
@@ -1256,8 +1645,10 @@ function makeOption(question, index, position, session) {
   const letter = document.createElement("span");
   letter.className = "choice-letter";
   letter.setAttribute("aria-hidden", "true");
-  letter.textContent = session.history || (answered && !session.items[session.index].optionOrder)
-    ? String.fromCharCode(65 + index) : String(position + 1);
+  letter.textContent =
+    session.history || (answered && !session.items[session.index].optionOrder)
+      ? String.fromCharCode(65 + index)
+      : String(position + 1);
   const copy = document.createElement("span");
   copy.className = "choice-text";
   copy.textContent = question.options[index];
@@ -1313,8 +1704,11 @@ function setQuestionSourcesOpen(open) {
 function setSidebarCollapsed(collapsed) {
   const toggle = elements["sidebar-toggle"];
   const active = document.activeElement;
-  if (collapsed && !narrowScreen.matches &&
-      (elements["sidebar-controls"].contains(active) || elements["sidebar-progress"].contains(active))) {
+  if (
+    collapsed &&
+    !narrowScreen.matches &&
+    (elements["sidebar-controls"].contains(active) || elements["sidebar-progress"].contains(active))
+  ) {
     toggle.focus({ preventScroll: true });
   }
   elements["study-layout"].toggleAttribute("data-sidebar-collapsed", collapsed);
@@ -1325,9 +1719,11 @@ function setSidebarCollapsed(collapsed) {
 }
 
 function referencedSlide() {
-  return elements["lecture-source"].firstElementChild ||
+  return (
+    elements["lecture-source"].firstElementChild ||
     (!elements["prompt-source-row"].hidden && elements["prompt-source"].firstElementChild) ||
-    elements["additional-source"].firstElementChild;
+    elements["additional-source"].firstElementChild
+  );
 }
 
 function automaticSlidePreviewEnabled() {
@@ -1356,15 +1752,20 @@ function openSlideViewer(href, title, preview, ratio) {
 
 function renderSlidePreview(answered, peekOpen = false) {
   const image = elements["slide-preview-image"];
-  const source = !elements["question-view"].hidden && (automaticSlidePreviewEnabled() || peekOpen) ? referencedSlide() : null;
+  const source =
+    !elements["question-view"].hidden && (automaticSlidePreviewEnabled() || peekOpen) ? referencedSlide() : null;
   const href = source?.getAttribute("href");
   const preview = slidePreviewAsset(href);
   const figure = elements["slide-preview"];
   const expand = elements["expand-slide"];
   const peekVisible = Boolean(peekOpen && source);
   figure.hidden = !(peekVisible || (answered && preview));
-  if (slideViewer.open && !elements["quick-tour"].open &&
-      (figure.hidden || href !== elements["slide-viewer-pdf"].getAttribute("href"))) slideViewer.close();
+  if (
+    slideViewer.open &&
+    !elements["quick-tour"].open &&
+    (figure.hidden || href !== elements["slide-viewer-pdf"].getAttribute("href"))
+  )
+    slideViewer.close();
   elements["question-form"].classList.toggle("with-slide-preview", answered && !figure.hidden);
   elements["question-form"].classList.toggle("slide-peek-open", peekVisible);
   elements["slide-peek-tools"].hidden = !peekVisible;
@@ -1405,7 +1806,11 @@ function setSlidePreviewPreference(saved) {
 
 function setChartViewPreference(view) {
   chartViewPreference = view;
-  try { localStorage.setItem(chartViewPreferenceKey, view); } catch { /* Keep the choice in this tab. */ }
+  try {
+    localStorage.setItem(chartViewPreferenceKey, view);
+  } catch {
+    /* Keep the choice in this tab. */
+  }
 }
 
 function selectedOption(session) {
@@ -1413,8 +1818,9 @@ function selectedOption(session) {
 }
 
 function samplingEnabledFor(question) {
-  return samplingPreferences.sampling.enabled &&
-    (question?.kind !== "original" || samplingPreferences.examSamples.enabled);
+  return (
+    samplingPreferences.sampling.enabled && (question?.kind !== "original" || samplingPreferences.examSamples.enabled)
+  );
 }
 
 function studySampleNumber(question, session) {
@@ -1423,9 +1829,9 @@ function studySampleNumber(question, session) {
   const entry = session.items[session.index];
   if (!entry || entry.id !== question.id) return 0;
   const correct = state.records[question.id]?.recallCorrect;
-  const nextSample = Number.isSafeInteger(correct) && correct >= 0 ? correct % 3 + 1 : 1;
+  const nextSample = Number.isSafeInteger(correct) && correct >= 0 ? (correct % 3) + 1 : 1;
   const previousSample = entry.sampleNumber ?? entry.sample ?? 0;
-  const sampleNumber = samplingEnabledFor(question) ? entry.sampleNumber ?? nextSample : 0;
+  const sampleNumber = samplingEnabledFor(question) ? (entry.sampleNumber ?? nextSample) : 0;
   if (sampleNumber !== previousSample && (sampleNumber > 1 || previousSample > 1)) {
     delete entry.optionOrder;
   }
@@ -1468,17 +1874,21 @@ function renderCardStats(question, session) {
   const attempts = record.recallAttempts || 0;
   if (attempts && !isUnscored(question)) {
     const correct = record.recallCorrect || 0;
-    stats.push(`${correct}/${attempts} ${isFreeResponse(question) ? "marked known" : "correct"} (${recallAccuracy({ correct, attempts })})`);
+    stats.push(
+      `${correct}/${attempts} ${isFreeResponse(question) ? "marked known" : "correct"} (${recallAccuracy({ correct, attempts })})`
+    );
   }
   if (state.mode === "practice" && session.feedback && !session.feedback.awaitingSelfRating && !record.parked) {
     if (reviewRequested(record)) stats.push("Review due now");
     else if (record.due > state.day) stats.push(`Review ${shortDayFormatter.format(calendarDate(record.due))}`);
   }
-  row.replaceChildren(...stats.map(label => {
-    const item = document.createElement("span");
-    item.textContent = label;
-    return item;
-  }));
+  row.replaceChildren(
+    ...stats.map(label => {
+      const item = document.createElement("span");
+      item.textContent = label;
+      return item;
+    })
+  );
 }
 
 function renderQuestion(question, session, entry) {
@@ -1502,9 +1912,10 @@ function renderQuestion(question, session, entry) {
     status.toggleAttribute("data-repeat", assisted || repeated);
   }
   const page = lecturePage(question);
-  elements["lecture-label"].textContent = question.lecture > 0
-    ? `Lecture ${question.lecture}${page < Number.MAX_SAFE_INTEGER ? ` · Slide ${page}` : ""}`
-    : "Historical exam material";
+  elements["lecture-label"].textContent =
+    question.lecture > 0
+      ? `Lecture ${question.lecture}${page < Number.MAX_SAFE_INTEGER ? ` · Slide ${page}` : ""}`
+      : "Historical exam material";
   addCitation(question, adaptedExam);
   renderCardStats(question, session);
   elements["question-title"].textContent = question.stem;
@@ -1520,10 +1931,12 @@ function renderQuestion(question, session, entry) {
   elements["choices"].hidden = freeResponse || answered;
   elements["recall-box"].hidden = !freeResponse || answered;
   const responseDraft = state.drafts?.[question.id];
-  elements["recall-response"].value = responseDraft?.cleared ? "" : responseDraft?.text ?? session.response ?? "";
+  elements["recall-response"].value = responseDraft?.cleared ? "" : (responseDraft?.text ?? session.response ?? "");
   if (!answered) {
-    elements["choices"].replaceChildren(elements["choices-legend"],
-      ...optionOrder.map((index, position) => makeOption(question, index, position, session)));
+    elements["choices"].replaceChildren(
+      elements["choices-legend"],
+      ...optionOrder.map((index, position) => makeOption(question, index, position, session))
+    );
   } else {
     elements["choices"].replaceChildren(elements["choices-legend"]);
   }
@@ -1543,21 +1956,30 @@ function renderQuestion(question, session, entry) {
     unknownChoice.removeAttribute("aria-controls");
     unknownChoice.removeAttribute("aria-expanded");
   }
-  elements["unknown-label"].textContent = canPeek && assisted ? "Show slide again"
-    : canPeek ? "Practice with slide"
-    : unscored ? "Reveal answer" : "I don’t know";
+  elements["unknown-label"].textContent =
+    canPeek && assisted
+      ? "Show slide again"
+      : canPeek
+        ? "Practice with slide"
+        : unscored
+          ? "Reveal answer"
+          : "I don’t know";
   elements["assisted-reveal"].hidden = answered || freeResponse || !assisted;
   const revealWithHelpKey = peekOpen && !elements["assisted-reveal"].hidden;
   elements["assisted-reveal-key"].hidden = !revealWithHelpKey;
-  if (revealWithHelpKey && studyShortcutsEnabled) elements["assisted-reveal"].setAttribute("aria-keyshortcuts", helpKey);
+  if (revealWithHelpKey && studyShortcutsEnabled)
+    elements["assisted-reveal"].setAttribute("aria-keyshortcuts", helpKey);
   else elements["assisted-reveal"].removeAttribute("aria-keyshortcuts");
-  elements["slide-peek-note"].textContent = unscored || state.mode === "parked"
-    ? "Read the slide, then try the question."
-    : "No score. You’ll see this question again.";
+  elements["slide-peek-note"].textContent =
+    unscored || state.mode === "parked"
+      ? "Read the slide, then try the question."
+      : "No score. You’ll see this question again.";
   elements["reveal-response"].hidden = answered || !freeResponse;
   elements["review-again"].hidden = !canReviewAgain(question, session);
-  elements["next-question"].hidden = session.history === true || !answered || Boolean(session.feedback.awaitingSelfRating);
-  const lastParked = state.mode === "parked" && !session.items.slice(session.index + 1).some(item => state.records[item.id]?.parked);
+  elements["next-question"].hidden =
+    session.history === true || !answered || Boolean(session.feedback.awaitingSelfRating);
+  const lastParked =
+    state.mode === "parked" && !session.items.slice(session.index + 1).some(item => state.records[item.id]?.parked);
   elements["next-question"].textContent = lastParked ? "Back to Parked" : "Next question";
   elements["park-question"].textContent = state.mode === "parked" ? "Unpark question" : "Park for later";
   elements["park-question"].hidden = session.history === true || Boolean(session.feedback?.awaitingSelfRating);
@@ -1568,11 +1990,16 @@ function renderQuestion(question, session, entry) {
 
 function explanationForDisplay(question, optionOrder) {
   const number = letter => optionOrder.indexOf(letter.charCodeAt(0) - 65) + 1;
-  const explanation = question.explanation.replace(/(\b[Oo]ptions? )([A-E])(?: (and|or) ([A-E]))?\b/g,
-    (text, label, first, join, second) => !number(first) || (second && !number(second)) ? text :
-      `${label}${number(first)}${second ? ` ${join} ${number(second)}` : ""}`);
+  const explanation = question.explanation.replace(
+    /(\b[Oo]ptions? )([A-E])(?: (and|or) ([A-E]))?\b/g,
+    (text, label, first, join, second) =>
+      !number(first) || (second && !number(second))
+        ? text
+        : `${label}${number(first)}${second ? ` ${join} ${number(second)}` : ""}`
+  );
   if (question.id === "W23-24") {
-    return explanation.replace("novelty in C", `novelty in option ${number("C")}`)
+    return explanation
+      .replace("novelty in C", `novelty in option ${number("C")}`)
       .replace("B captures the three activities", `Option ${number("B")} captures the three activities`);
   }
   if (question.id === "S25-1") {
@@ -1591,22 +2018,28 @@ function renderFeedback(question, session, entry, optionOrder) {
   elements["feedback-title"].textContent = feedback.sampleTitle || feedback.title;
   const visibleOptions = optionOrder.flatMap((index, position) =>
     session.history || question.answer === null || index === selected || index === question.answer
-      ? [makeOption(question, index, position, session)] : []);
+      ? [makeOption(question, index, position, session)]
+      : []
+  );
   elements["feedback-answers"].replaceChildren(...visibleOptions);
   elements["feedback-answers"].hidden = !visibleOptions.length;
   const response = isFreeResponse(question) ? session.response?.trim() : "";
   elements["written-answer"].hidden = !response;
   elements["written-answer-text"].textContent = response || "";
-  elements.explanation.textContent = entry.optionOrder ? explanationForDisplay(question, optionOrder) : question.explanation;
+  elements.explanation.textContent = entry.optionOrder
+    ? explanationForDisplay(question, optionOrder)
+    : question.explanation;
   elements["explanation-label"].hidden = !isFreeResponse(question);
   elements["explanation-label"].textContent = isFreeResponse(question) ? "Expected response" : "";
   elements["dispute-note"].hidden = !question.disputed;
   elements["dispute-note"].textContent = question.disputed
-    ? (question.disputeNote || "The official key conflicts with the lecture source. The official answer is shown here, but this item is not scored and does not affect progress.")
+    ? question.disputeNote ||
+      "The official key conflicts with the lecture source. The official answer is shown here, but this item is not scored and does not affect progress."
     : "";
   if (feedback.awaitingSelfRating) {
     elements["self-rating"].hidden = false;
-    elements["schedule"].textContent = "Compare your response with the expected response, then choose how soon to review it.";
+    elements["schedule"].textContent =
+      "Compare your response with the expected response, then choose how soon to review it.";
   } else {
     elements["self-rating"].hidden = true;
     elements["schedule"].textContent = feedback.schedule || "";
@@ -1619,13 +2052,20 @@ function clearFeedback() {
   elements["feedback-answers"].hidden = true;
   elements["written-answer"].hidden = true;
   elements["self-rating"].hidden = true;
-  for (const id of ["feedback-title", "written-answer-text", "explanation", "explanation-label", "dispute-note", "schedule"]) {
+  for (const id of [
+    "feedback-title",
+    "written-answer-text",
+    "explanation",
+    "explanation-label",
+    "dispute-note",
+    "schedule"
+  ]) {
     elements[id].textContent = "";
   }
 }
 
 function markSeen(question, entry) {
-  const record = state.records[question.id] ||= {};
+  const record = (state.records[question.id] ||= {});
   record.practiceCount = recordedPractices(record) + 1;
   if (state.mode === "practice") {
     const type = entry.retry ? "retry" : record.firstSeen ? "recall" : "new";
@@ -1645,7 +2085,8 @@ function saveProgress(question, entry, hard, result) {
   if (!isProgressQuestion(question)) return;
   const record = markSeen(question, entry);
   record.recallAttempts = (Number(record.recallAttempts) || 0) + 1;
-  if (result === "correct" || result === "self-assessed") record.recallCorrect = (Number(record.recallCorrect) || 0) + 1;
+  if (result === "correct" || result === "self-assessed")
+    record.recallCorrect = (Number(record.recallCorrect) || 0) + 1;
   if (result === "incorrect") record.everIncorrect = true;
   if (!isFreeResponse(question) && !record.firstRecallByDay?.[state.day]) {
     record.firstRecallByDay = mergeFirstRecalls(record.firstRecallByDay, {
@@ -1673,8 +2114,15 @@ function addRetry(session, entry) {
 function canReviewAgain(question, session) {
   const record = state.records[question.id];
   const selected = selectedOption(session);
-  return state.mode === "practice" && session.feedback && !session.feedback.assisted &&
-    selected !== null && selected === question.answer && record && !record.parked;
+  return (
+    state.mode === "practice" &&
+    session.feedback &&
+    !session.feedback.assisted &&
+    selected !== null &&
+    selected === question.answer &&
+    record &&
+    !record.parked
+  );
 }
 
 function reviewCorrectAnswerAgain() {
@@ -1731,7 +2179,9 @@ function renderTourSample() {
 function showTourStep(index) {
   tourStep = index;
   const current = tourSections[index];
-  allTourSections.forEach(section => { section.hidden = section !== current; });
+  allTourSections.forEach(section => {
+    section.hidden = section !== current;
+  });
   elements["tour-counter"].textContent = `${index + 1} of ${tourSections.length}`;
   elements["tour-title"].textContent = current.dataset.tourTitle;
   elements["tour-back"].hidden = index === 0;
@@ -1754,7 +2204,9 @@ function openQuickTour(opener = null) {
   if (!state || tour.open || document.querySelector("dialog[open]")) return;
   const exampleId = scenarioVariants.has("W23-27") ? "W23-27" : scenarioVariants.keys().next().value;
   tourSampleQuestion = questionById.get(exampleId);
-  tourSections = allTourSections.filter(section => tourSampleQuestion || section.dataset.tourTarget !== "sample-settings");
+  tourSections = allTourSections.filter(
+    section => tourSampleQuestion || section.dataset.tourTarget !== "sample-settings"
+  );
   tourSampleNumber = 1;
   if (tourSampleQuestion) renderTourSample();
   tourOpener = opener;
@@ -1779,7 +2231,11 @@ function openQuickTour(opener = null) {
     : "This copy saves progress in your browser. In Settings you can adjust review timing and use Download progress to move it to another browser.";
   tour.showModal();
   tourWasOpened = true;
-  try { localStorage.setItem(tourPreferenceKey, "seen"); } catch { /* Remember within this tab. */ }
+  try {
+    localStorage.setItem(tourPreferenceKey, "seen");
+  } catch {
+    /* Remember within this tab. */
+  }
   showTourStep(0);
 }
 
@@ -1810,8 +2266,9 @@ function answerTourQuestion(choice) {
   const assisted = !elements["tour-slide"].hidden;
   feedback.textContent = assisted
     ? "Practiced with slide. Revenue Streams is the answer. In Study, this card comes back for another try."
-    : choice === 2 ? "Correct. Revenue Streams captures how the business gets paid."
-    : "The answer is Revenue Streams. The other blocks describe who you serve, how you reach them, or what you need.";
+    : choice === 2
+      ? "Correct. Revenue Streams captures how the business gets paid."
+      : "The answer is Revenue Streams. The other blocks describe who you serve, how you reach them, or what you need.";
   elements["tour-peek"].hidden = true;
   feedback.hidden = false;
   feedback.focus();
@@ -1921,17 +2378,18 @@ function renderEmpty() {
   } else {
     const active = matching.filter(question => eligible(question, "practice"));
     if (active.length) {
-      const nextDue = active.map(question => state.records[question.id]?.due)
-        .filter(due => due && due > state.day).sort()[0];
+      const nextDue = active
+        .map(question => state.records[question.id]?.due)
+        .filter(due => due && due > state.day)
+        .sort()[0];
       title.textContent = "Caught up for now";
       message.textContent = nextDue
         ? `Next review on ${dayFormatter.format(calendarDate(nextDue))}.`
         : "You’ve seen every available question in this selection.";
       const earlyCount = tomorrowReviews().length;
       if (earlyCount) {
-        elements["empty-action"].textContent = earlyCount === 1
-          ? "Review tomorrow’s card"
-          : `Review tomorrow’s cards (${earlyCount})`;
+        elements["empty-action"].textContent =
+          earlyCount === 1 ? "Review tomorrow’s card" : `Review tomorrow’s cards (${earlyCount})`;
         elements["empty-action"].hidden = false;
       }
     } else {
@@ -1942,21 +2400,32 @@ function renderEmpty() {
 }
 
 function historyResultLabel(record) {
-  return {
-    correct: "Correct",
-    incorrect: "Incorrect",
-    "needs-review": "Needs review",
-    "self-assessed": "Self-assessed",
-    assisted: "Practiced with slide"
-  }[record.lastResult] || "Seen";
+  return (
+    {
+      correct: "Correct",
+      incorrect: "Incorrect",
+      "needs-review": "Needs review",
+      "self-assessed": "Self-assessed",
+      assisted: "Practiced with slide"
+    }[record.lastResult] || "Seen"
+  );
 }
 
 const progressStatusLabels = {
-  new: "New", learning: "Learning", due: "Due now", recalled: "Recalled", parked: "Parked", ungraded: "Ungraded"
+  new: "New",
+  learning: "Learning",
+  due: "Due now",
+  recalled: "Recalled",
+  parked: "Parked",
+  ungraded: "Ungraded"
 };
 const progressStatusColors = {
-  new: "#b5c5df", learning: "#7458e6", due: "#df764e",
-  recalled: "#1d9a83", parked: "#586c96", ungraded: "#6eb4d2"
+  new: "#b5c5df",
+  learning: "#7458e6",
+  due: "#df764e",
+  recalled: "#1d9a83",
+  parked: "#586c96",
+  ungraded: "#6eb4d2"
 };
 const reviewedMostRecently = (left, right) => right.reviewedAt - left.reviewedAt;
 const historyComparators = {
@@ -1965,8 +2434,8 @@ const historyComparators = {
   "fewest-attempts": (left, right) => left.attempts - right.attempts,
   accuracy: (left, right) => left.accuracy - right.accuracy,
   due: (left, right) => left.nextReview.localeCompare(right.nextReview),
-  lecture: (left, right) => compareLectures(left.question, right.question) ||
-    lecturePage(left.question) - lecturePage(right.question)
+  lecture: (left, right) =>
+    compareLectures(left.question, right.question) || lecturePage(left.question) - lecturePage(right.question)
 };
 const mostRecentlyParked = (left, right) => right.parkedAt - left.parkedAt;
 const parkedComparators = {
@@ -2007,7 +2476,7 @@ function progressStats(cards) {
 }
 
 function recallAccuracy(stats) {
-  return stats.attempts ? `${Math.round(100 * stats.correct / stats.attempts)}%` : "—";
+  return stats.attempts ? `${Math.round((100 * stats.correct) / stats.attempts)}%` : "—";
 }
 
 function drawActivityBars(context, columnWidth, inset, baseline) {
@@ -2114,9 +2583,11 @@ function selectRecallDay(day) {
   selectedRecallDay = day;
   const stats = recallSeries.find(([date]) => date === day)?.[1];
   const detail = elements["recall-day-detail"];
-  detail.textContent = stats ? chartPointLabel(stats) : activeChartView === "activity"
-    ? "Activity starts with attempts recorded after this update."
-    : "The timeline starts with your first multiple-choice answer without slides.";
+  detail.textContent = stats
+    ? chartPointLabel(stats)
+    : activeChartView === "activity"
+      ? "Activity starts with attempts recorded after this update."
+      : "The timeline starts with your first multiple-choice answer without slides.";
   for (const button of elements["recall-chart"].querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.recallDay === day));
   }
@@ -2163,9 +2634,11 @@ function renderRecallTrend(cards) {
   activeChartView = view;
   if (view === "today") {
     const sampleCount = Math.min(today.length, recallTrendDays);
-    const sampleIndices = new Set(Array.from({ length: sampleCount }, (_, index) =>
-      sampleCount === 1 ? 0 : Math.round(index * (today.length - 1) / (sampleCount - 1))
-    ));
+    const sampleIndices = new Set(
+      Array.from({ length: sampleCount }, (_, index) =>
+        sampleCount === 1 ? 0 : Math.round((index * (today.length - 1)) / (sampleCount - 1))
+      )
+    );
     today.sort(([left], [right]) => left - right);
     recent.correct = 0;
     recent.attempts = today.length;
@@ -2189,9 +2662,10 @@ function renderRecallTrend(cards) {
   elements["recall-trend"].toggleAttribute("data-empty", !recent.attempts);
   elements["recall-trend-total"].hidden = !recent.attempts;
   elements["recall-trend-note"].hidden = activity;
-  elements["recall-trend-note"].textContent = view === "today"
-    ? "Running accuracy by attempt. First multiple-choice tries without slides."
-    : "First multiple-choice try per card each day, without slides.";
+  elements["recall-trend-note"].textContent =
+    view === "today"
+      ? "Running accuracy by attempt. First multiple-choice tries without slides."
+      : "First multiple-choice try per card each day, without slides.";
   const legend = elements["activity-legend"];
   legend.hidden = !activity;
   if (activity && !legend.children.length) {
@@ -2204,35 +2678,39 @@ function renderRecallTrend(cards) {
   }
   elements["recall-recent-accuracy"].textContent = activity ? recent.attempts : recallAccuracy(recent);
   elements["recall-recent-attempts"].textContent = activity
-    ? recent.attempts === 1 ? "attempt" : "attempts"
+    ? recent.attempts === 1
+      ? "attempt"
+      : "attempts"
     : `${recent.correct}/${recent.attempts} correct`;
   const chart = elements["recall-chart"];
   chart.style.setProperty("--chart-points", Math.max(1, recallSeries.length));
   chart.setAttribute("aria-label", activity ? "Daily study activity" : "Recall accuracy");
-  chart.replaceChildren(...recallSeries.map(([key, stats]) => {
-    const item = document.createElement("li");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "recall-day";
-    button.dataset.recallDay = key;
-    button.setAttribute("aria-label", chartPointLabel(stats));
-    if (view === "today") {
-      button.textContent = key;
-    } else {
-      const date = document.createElement("time");
-      date.dateTime = stats.day;
-      const label = document.createElement("span");
-      label.className = "recall-date";
-      label.textContent = shortDayFormatter.format(calendarDate(stats.day));
-      const weekday = document.createElement("span");
-      weekday.className = "recall-weekday";
-      weekday.textContent = weekdayFormatter.format(calendarDate(stats.day));
-      date.append(label, weekday);
-      button.append(date);
-    }
-    item.append(button);
-    return item;
-  }));
+  chart.replaceChildren(
+    ...recallSeries.map(([key, stats]) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "recall-day";
+      button.dataset.recallDay = key;
+      button.setAttribute("aria-label", chartPointLabel(stats));
+      if (view === "today") {
+        button.textContent = key;
+      } else {
+        const date = document.createElement("time");
+        date.dateTime = stats.day;
+        const label = document.createElement("span");
+        label.className = "recall-date";
+        label.textContent = shortDayFormatter.format(calendarDate(stats.day));
+        const weekday = document.createElement("span");
+        weekday.className = "recall-weekday";
+        weekday.textContent = weekdayFormatter.format(calendarDate(stats.day));
+        date.append(label, weekday);
+        button.append(date);
+      }
+      item.append(button);
+      return item;
+    })
+  );
   const latest = recallSeries.findLast(([, stats]) => stats.attempts);
   const previous = recallSeries.find(([key, stats]) => key === selectedRecallDay && stats.attempts);
   selectRecallDay(previous?.[0] || latest?.[0] || "");
@@ -2260,15 +2738,15 @@ function renderStatusChart(counts, selected) {
     button.lastElementChild.textContent = count;
     button.setAttribute("aria-pressed", String(selected === status));
     if (!count) continue;
-    const start = cumulative / counts.all * 100;
+    const start = (cumulative / counts.all) * 100;
     cumulative += count;
-    const end = cumulative / counts.all * 100;
+    const end = (cumulative / counts.all) * 100;
     stops.push(`${progressStatusColors[status]} ${start}% ${end}%`);
   }
   const ring = elements["status-ring"];
   if (stops.length) ring.style.setProperty("--ring-stops", stops.join(", "));
   else ring.style.removeProperty("--ring-stops");
-  elements["status-seen-percent"].textContent = counts.all ? `${Math.round(counts.seen / counts.all * 100)}%` : "—";
+  elements["status-seen-percent"].textContent = counts.all ? `${Math.round((counts.seen / counts.all) * 100)}%` : "—";
 }
 
 function renderProgressStats(cards) {
@@ -2289,18 +2767,20 @@ function renderProgressStats(cards) {
   }
   elements["history-lectures"].hidden = lectures.size < 2;
   const orderedLectures = [...lectures].sort(([left], [right]) => (left || Infinity) - (right || Infinity));
-  elements["history-lecture-rows"].replaceChildren(...orderedLectures.map(([lecture, group]) => {
-    const stats = progressStats(group);
-    const row = document.createElement("tr");
-    const title = document.createElement("th");
-    title.scope = "row";
-    title.textContent = lectureDisplayName(lecture);
-    row.append(title);
-    for (const value of [`${stats.seen}/${group.length}`, stats.due, recallAccuracy(stats)]) {
-      row.insertCell().textContent = value;
-    }
-    return row;
-  }));
+  elements["history-lecture-rows"].replaceChildren(
+    ...orderedLectures.map(([lecture, group]) => {
+      const stats = progressStats(group);
+      const row = document.createElement("tr");
+      const title = document.createElement("th");
+      title.scope = "row";
+      title.textContent = lectureDisplayName(lecture);
+      row.append(title);
+      for (const value of [`${stats.seen}/${group.length}`, stats.due, recallAccuracy(stats)]) {
+        row.insertCell().textContent = value;
+      }
+      return row;
+    })
+  );
 }
 
 function renderHistoryList() {
@@ -2320,15 +2800,28 @@ function renderHistoryList() {
     if (seen) counts.seen += 1;
     if (selected === "seen" ? !seen : selected !== "all" && selected !== status) continue;
     if (wrongOnly && !hadIncorrectAnswer(record)) continue;
-    if (query && !`${question.stem} ${question.concept || ""} ${originText(question)}`.toLowerCase().includes(query)) continue;
+    if (query && !`${question.stem} ${question.concept || ""} ${originText(question)}`.toLowerCase().includes(query))
+      continue;
     const reviewedAt = record?.syncReviewedAt || Date.parse(record?.lastReviewed || record?.firstSeen) || 0;
     const attempts = Number(record?.recallAttempts) || 0;
     const accuracy = attempts ? Number(record.recallCorrect || 0) / attempts : Infinity;
     const nextReview = status === "due" ? state.day : record?.parked ? "" : record?.due;
-    matching.push({ question, record, seen, status, reviewedAt, attempts, accuracy, nextReview: nextReview || "9999-12-31" });
+    matching.push({
+      question,
+      record,
+      seen,
+      status,
+      reviewedAt,
+      attempts,
+      accuracy,
+      nextReview: nextReview || "9999-12-31"
+    });
   }
-  select.replaceChildren(...Object.entries({ seen: "Seen", all: "All cards", ...progressStatusLabels })
-    .map(([value, name]) => new Option(`${name} (${counts[value] || 0})`, value, false, value === selected)));
+  select.replaceChildren(
+    ...Object.entries({ seen: "Seen", all: "All cards", ...progressStatusLabels }).map(
+      ([value, name]) => new Option(`${name} (${counts[value] || 0})`, value, false, value === selected)
+    )
+  );
   elements["history-wrong-note"].hidden = !wrongOnly;
   renderStatusChart(counts, selected);
   const comparator = historyComparators[state.historySort];
@@ -2377,7 +2870,8 @@ function renderHistoryList() {
 }
 
 function renderHistory(focus) {
-  const question = historyQuestionId && scopedQuestions().find(item => item.id === historyQuestionId && !isUnseen(item));
+  const question =
+    historyQuestionId && scopedQuestions().find(item => item.id === historyQuestionId && !isUnseen(item));
   renderRail();
   updateStudyProgress();
   elements["empty-view"].hidden = true;
@@ -2391,9 +2885,12 @@ function renderHistory(focus) {
     button.disabled = queued;
     button.textContent = queued ? "Queued for review" : "Queue for review";
     const title = historyResultLabel(record);
-    const schedule = !record.parked && record.due
-      ? isDue(question) ? "Due now." : `Next review on ${dayFormatter.format(calendarDate(record.due))}.`
-      : "";
+    const schedule =
+      !record.parked && record.due
+        ? isDue(question)
+          ? "Due now."
+          : `Next review on ${dayFormatter.format(calendarDate(record.due))}.`
+        : "";
     renderQuestion(question, { history: true, selected: null, feedback: { title, schedule } }, { retry: false });
   } else {
     historyQuestionId = null;
@@ -2417,7 +2914,8 @@ function parkedSelection() {
     const lecture = question.lecture > 0 ? `Lecture ${question.lecture}` : "Historical material";
     const format = isFreeResponse(question) ? "Written response" : "Multiple choice";
     const source = originText(question);
-    const text = `${question.stem} ${question.concept || ""} ${source} ${lecture} ${lectureDisplayName(question.lecture)} ${format}`.toLowerCase();
+    const text =
+      `${question.stem} ${question.concept || ""} ${source} ${lecture} ${lectureDisplayName(question.lecture)} ${format}`.toLowerCase();
     if (!terms.every(term => text.includes(term))) continue;
     const parkedAt = record.syncParkedAt || record.syncReviewedAt || Date.parse(record.firstSeen) || 0;
     rows.push({ question, source, lecture, format, parkedAt, attempts: Number(record.recallAttempts) || 0 });
@@ -2436,26 +2934,33 @@ function renderParkedList() {
   const focusedQuestion = document.activeElement?.dataset.parkedQuestion;
   elements["parked-sort"].value = state.parkedSort;
   elements["parked-filters"].hidden = !total;
-  elements["parked-list"].replaceChildren(...rows.map(({ question, source, lecture, format }) => {
-    const item = document.createElement("li");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "history-row parked-row";
-    button.dataset.parkedQuestion = question.id;
-    const stem = document.createElement("span");
-    stem.className = "history-stem";
-    stem.textContent = question.stem;
-    const meta = document.createElement("span");
-    meta.className = "history-meta";
-    meta.textContent = `${source} · ${lecture} · ${format}`;
-    button.append(stem, meta);
-    item.append(button);
-    return item;
-  }));
-  elements["parked-summary"].textContent = !total ? "Park a question in Study to find it here." :
-    !rows.length ? `No matches among ${total} parked ${total === 1 ? "question" : "questions"}.` :
-    `${rows.length < total ? `${rows.length} of ` : ""}${total} parked ${total === 1 ? "question" : "questions"}`;
-  if (focusedQuestion) (parkedRowFor(focusedQuestion) || (total ? elements["parked-search"] : elements["parked-title"])).focus({ preventScroll: true });
+  elements["parked-list"].replaceChildren(
+    ...rows.map(({ question, source, lecture, format }) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "history-row parked-row";
+      button.dataset.parkedQuestion = question.id;
+      const stem = document.createElement("span");
+      stem.className = "history-stem";
+      stem.textContent = question.stem;
+      const meta = document.createElement("span");
+      meta.className = "history-meta";
+      meta.textContent = `${source} · ${lecture} · ${format}`;
+      button.append(stem, meta);
+      item.append(button);
+      return item;
+    })
+  );
+  elements["parked-summary"].textContent = !total
+    ? "Park a question in Study to find it here."
+    : !rows.length
+      ? `No matches among ${total} parked ${total === 1 ? "question" : "questions"}.`
+      : `${rows.length < total ? `${rows.length} of ` : ""}${total} parked ${total === 1 ? "question" : "questions"}`;
+  if (focusedQuestion)
+    (parkedRowFor(focusedQuestion) || (total ? elements["parked-search"] : elements["parked-title"])).focus({
+      preventScroll: true
+    });
 }
 
 function closeParkedQuestion(focusId) {
@@ -2478,7 +2983,12 @@ function render(focus) {
     // Preview the real views without moving the learner's saved queue or selected tab.
     const savedState = state;
     const savedHistoryQuestion = historyQuestionId;
-    state = { ...savedState, mode: tourSections[tourStep].dataset.tourMode, sessions: {}, drafts: { ...savedState.drafts } };
+    state = {
+      ...savedState,
+      mode: tourSections[tourStep].dataset.tourMode,
+      sessions: {},
+      drafts: { ...savedState.drafts }
+    };
     historyQuestionId = null;
     try {
       renderStudyView();
@@ -2564,8 +3074,11 @@ function updateReviewIntervalPreview() {
   elements["review-days-label"].textContent = fixed ? "Repeat every (days)" : "Maximum interval (days)";
   const days = input.valueAsNumber;
   const range = [...new Set(intervals.map(interval => Math.min(interval, days)))].join(" → ");
-  elements["review-intervals"].textContent = !input.validity.valid ? "Enter a whole number within the allowed range." :
-    fixed ? `Repeat every ${days} ${days === 1 ? "day" : "days"} after a successful review.` : `${range} ${days === 1 ? "day" : "days"}`;
+  elements["review-intervals"].textContent = !input.validity.valid
+    ? "Enter a whole number within the allowed range."
+    : fixed
+      ? `Repeat every ${days} ${days === 1 ? "day" : "days"} after a successful review.`
+      : `${range} ${days === 1 ? "day" : "days"}`;
 }
 
 function openDeviceSettings() {
@@ -2583,9 +3096,12 @@ function setStudyShortcuts(saved) {
   elements["settings-shortcuts"].checked = studyShortcutsEnabled;
   const helpKey = elements["unknown-key"].textContent;
   for (const [id, key, title] of [
-    ["unknown-choice", helpKey], ["assisted-reveal", helpKey],
-    ["expand-slide", "F", "Expand slide (F)"], ["tour-expand-slide", "F", "Expand slide (F)"],
-    ["review-again", "R", "Press R to review again"], ["next-question", "Enter Space", "Enter or Space"]
+    ["unknown-choice", helpKey],
+    ["assisted-reveal", helpKey],
+    ["expand-slide", "F", "Expand slide (F)"],
+    ["tour-expand-slide", "F", "Expand slide (F)"],
+    ["review-again", "R", "Press R to review again"],
+    ["next-question", "Enter Space", "Enter or Space"]
   ]) {
     const button = elements[id];
     if (studyShortcutsEnabled && (id !== "assisted-reveal" || !elements["assisted-reveal-key"].hidden)) {
@@ -2597,7 +3113,8 @@ function setStudyShortcuts(saved) {
     }
   }
   for (const button of elements.choices.querySelectorAll("button[data-answer]")) {
-    if (studyShortcutsEnabled && Number(button.dataset.position) <= 5) button.setAttribute("aria-keyshortcuts", button.dataset.position);
+    if (studyShortcutsEnabled && Number(button.dataset.position) <= 5)
+      button.setAttribute("aria-keyshortcuts", button.dataset.position);
     else button.removeAttribute("aria-keyshortcuts");
   }
 }
@@ -2616,7 +3133,7 @@ function parkCurrentQuestion() {
   const session = currentSession();
   const entry = session.items[session.index];
   if (!entry) return;
-  const record = state.records[entry.id] ||= {};
+  const record = (state.records[entry.id] ||= {});
   record.parked = state.mode !== "parked";
   record.syncParkedAt = Math.max(Date.now(), (record.syncParkedAt || 0) + 1);
   elements.announcement.textContent = record.parked ? "Question parked." : "Question unparked.";
@@ -2632,21 +3149,33 @@ function parkCurrentQuestion() {
 
 function saveSourcesPreference(open) {
   setQuestionSourcesOpen(open);
-  try { localStorage.setItem(sourcesPreferenceKey, String(open)); } catch { /* Keep this tab usable. */ }
+  try {
+    localStorage.setItem(sourcesPreferenceKey, String(open));
+  } catch {
+    /* Keep this tab usable. */
+  }
 }
 function saveSlidePreviewPreference(saved) {
   setSlidePreviewPreference(saved);
   try {
     if (saved === null) localStorage.removeItem(slidePreviewPreferenceKey);
     else localStorage.setItem(slidePreviewPreferenceKey, saved);
-  } catch { /* Keep this tab usable. */ }
+  } catch {
+    /* Keep this tab usable. */
+  }
 }
-elements["question-meta-toggle"].addEventListener("click", () => saveSourcesPreference(elements["question-meta"].hidden));
+elements["question-meta-toggle"].addEventListener("click", () =>
+  saveSourcesPreference(elements["question-meta"].hidden)
+);
 elements["settings-show-sources"].addEventListener("change", event => saveSourcesPreference(event.target.checked));
 elements["sidebar-toggle"].addEventListener("click", event => {
   const collapsed = event.currentTarget.getAttribute("aria-expanded") === "true";
   setSidebarCollapsed(collapsed);
-  try { localStorage.setItem(sidebarPreferenceKey, String(collapsed)); } catch { /* Keep this tab usable. */ }
+  try {
+    localStorage.setItem(sidebarPreferenceKey, String(collapsed));
+  } catch {
+    /* Keep this tab usable. */
+  }
 });
 elements["settings-slide-preview"].addEventListener("change", event => {
   saveSlidePreviewPreference(event.target.value === "auto" ? null : event.target.value);
@@ -2654,7 +3183,11 @@ elements["settings-slide-preview"].addEventListener("change", event => {
 elements["settings-shortcuts"].addEventListener("change", event => {
   const saved = String(event.target.checked);
   setStudyShortcuts(saved);
-  try { localStorage.setItem(studyShortcutsPreferenceKey, saved); } catch { /* Keep this tab usable. */ }
+  try {
+    localStorage.setItem(studyShortcutsPreferenceKey, saved);
+  } catch {
+    /* Keep this tab usable. */
+  }
 });
 elements["slide-preview-image"].addEventListener("error", event => {
   if (!event.currentTarget.hasAttribute("src")) return;
@@ -2666,8 +3199,12 @@ elements["expand-slide"].addEventListener("click", () => {
   if (elements["expand-slide"].hidden) return;
   const image = elements["slide-preview-image"];
   const href = elements["slide-preview-link"].getAttribute("href");
-  openSlideViewer(href, elements["slide-preview-label"].textContent, slidePreviewAsset(href),
-    image.naturalWidth / image.naturalHeight);
+  openSlideViewer(
+    href,
+    elements["slide-preview-label"].textContent,
+    slidePreviewAsset(href),
+    image.naturalWidth / image.naturalHeight
+  );
 });
 elements["slide-viewer-image"].addEventListener("load", event => {
   const image = event.currentTarget;
@@ -2679,7 +3216,9 @@ elements["slide-viewer-image"].addEventListener("error", event => {
 });
 elements["close-slide-viewer"].addEventListener("click", () => slideViewer.close());
 let pressOnSlideBackdrop = false;
-slideViewer.addEventListener("pointerdown", event => { pressOnSlideBackdrop = event.target === slideViewer; });
+slideViewer.addEventListener("pointerdown", event => {
+  pressOnSlideBackdrop = event.target === slideViewer;
+});
 slideViewer.addEventListener("click", event => {
   if (pressOnSlideBackdrop && event.target === slideViewer) slideViewer.close();
 });
@@ -2724,7 +3263,9 @@ elements["recall-response"].addEventListener("input", event => {
   }
   storeState();
 });
-selfRatingButtons.forEach(button => button.addEventListener("click", () => finishSelfAssessment(button.dataset.selfRating)));
+selfRatingButtons.forEach(button =>
+  button.addEventListener("click", () => finishSelfAssessment(button.dataset.selfRating))
+);
 elements["reveal-response"].addEventListener("click", revealExpectedResponse);
 function continueAfterFeedback() {
   if (state?.mode === "history") return;
@@ -2737,8 +3278,17 @@ function continueAfterFeedback() {
 elements["next-question"].addEventListener("click", continueAfterFeedback);
 elements["review-again"].addEventListener("click", reviewCorrectAnswerAgain);
 document.addEventListener("keydown", event => {
-  if (!studyShortcutsEnabled || event.defaultPrevented || event.repeat || event.isComposing ||
-      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (
+    !studyShortcutsEnabled ||
+    event.defaultPrevented ||
+    event.repeat ||
+    event.isComposing ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey
+  )
+    return;
   if (slideViewer.open && event.key.toLowerCase() === "f") {
     event.preventDefault();
     slideViewer.close();
@@ -2746,9 +3296,14 @@ document.addEventListener("keydown", event => {
   }
   const target = event.target;
   const view = elements["question-view"];
-  if (!(target instanceof Element) || view.hidden || state?.mode === "history" ||
-      target.closest("input, textarea, select, [contenteditable]") ||
-      document.querySelector("dialog[open]")) return;
+  if (
+    !(target instanceof Element) ||
+    view.hidden ||
+    state?.mode === "history" ||
+    target.closest("input, textarea, select, [contenteditable]") ||
+    document.querySelector("dialog[open]")
+  )
+    return;
 
   let action;
   if (event.key === "Enter" || event.key === " ") {
@@ -2758,8 +3313,9 @@ document.addEventListener("keydown", event => {
   } else if (/^[1-6]$/.test(event.key) && elements.feedback.hidden) {
     action = !elements.choices.hidden && elements.choices.querySelector(`button[data-position="${event.key}"]`);
     if (!action && event.key === elements["unknown-key"].textContent) {
-      action = [elements["unknown-choice"], elements["assisted-reveal"], elements["reveal-response"]]
-        .find(button => !button.hidden);
+      action = [elements["unknown-choice"], elements["assisted-reveal"], elements["reveal-response"]].find(
+        button => !button.hidden
+      );
     }
   } else if (event.key === "r") {
     action = elements["review-again"];
@@ -2773,11 +3329,17 @@ document.addEventListener("keydown", event => {
   }
 });
 let reviewTouch = null;
-elements.feedback.addEventListener("touchstart", event => {
-  const touch = event.touches.length === 1 && event.touches[0];
-  reviewTouch = touch && !elements["next-question"].hidden ? { x: touch.clientX, y: touch.clientY } : null;
-}, { passive: true });
-elements.feedback.addEventListener("touchcancel", () => { reviewTouch = null; });
+elements.feedback.addEventListener(
+  "touchstart",
+  event => {
+    const touch = event.touches.length === 1 && event.touches[0];
+    reviewTouch = touch && !elements["next-question"].hidden ? { x: touch.clientX, y: touch.clientY } : null;
+  },
+  { passive: true }
+);
+elements.feedback.addEventListener("touchcancel", () => {
+  reviewTouch = null;
+});
 elements.feedback.addEventListener("touchend", event => {
   const start = reviewTouch;
   reviewTouch = null;
@@ -2835,10 +3397,10 @@ elements["recall-view-controls"].addEventListener("click", event => {
   const canvas = elements["recall-canvas"];
   if (typeof canvas.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     chartTransition?.cancel();
-    chartTransition = canvas.animate(
-      [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
-      { duration: 540, easing: "cubic-bezier(0.25, 0.6, 0.3, 1)" }
-    );
+    chartTransition = canvas.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }], {
+      duration: 540,
+      easing: "cubic-bezier(0.25, 0.6, 0.3, 1)"
+    });
   }
 });
 for (const type of ["click", "focusin", "pointerover"]) {
@@ -2872,21 +3434,35 @@ elements["queue-history-question"].addEventListener("click", () => {
   render();
   queueProgressSync();
 });
-modeButtons.forEach(button => button.addEventListener("click", () => {
-  syncStudyStateFromStorage();
-  if (!state || blockedByExternalRevision) return;
-  if (state.mode !== button.dataset.mode) historyQuestionId = null;
-  if (state.mode === "settings" && button.dataset.mode !== "settings") {
-    reviewFormDirty = false;
-    elements["review-settings-status"].textContent = "";
-  }
-  state.mode = button.dataset.mode;
-  if (state.mode === "parked") closeParkedQuestion();
-  else render(state.mode === "settings" ? "settings-title" : undefined);
-}));
-elements["lecture-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.lecture = event.target.value; render(); });
-elements["origin-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.origin = event.target.value; render(); });
-elements["paper-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.paper = event.target.value; render(); });
+modeButtons.forEach(button =>
+  button.addEventListener("click", () => {
+    syncStudyStateFromStorage();
+    if (!state || blockedByExternalRevision) return;
+    if (state.mode !== button.dataset.mode) historyQuestionId = null;
+    if (state.mode === "settings" && button.dataset.mode !== "settings") {
+      reviewFormDirty = false;
+      elements["review-settings-status"].textContent = "";
+    }
+    state.mode = button.dataset.mode;
+    if (state.mode === "parked") closeParkedQuestion();
+    else render(state.mode === "settings" ? "settings-title" : undefined);
+  })
+);
+elements["lecture-filter"].addEventListener("change", event => {
+  if (refreshBeforeAction()) return;
+  state.lecture = event.target.value;
+  render();
+});
+elements["origin-filter"].addEventListener("change", event => {
+  if (refreshBeforeAction()) return;
+  state.origin = event.target.value;
+  render();
+});
+elements["paper-filter"].addEventListener("change", event => {
+  if (refreshBeforeAction()) return;
+  state.paper = event.target.value;
+  render();
+});
 elements["question-order"].addEventListener("change", event => {
   const order = event.target.value;
   syncStudyStateFromStorage();
@@ -2896,8 +3472,12 @@ elements["question-order"].addEventListener("change", event => {
 });
 elements["review-mode"].addEventListener("change", event => {
   const mode = event.target.value;
-  elements["review-days"].value = state.reviewSettings.mode === mode ? state.reviewSettings.days :
-    mode === "fixed" ? intervals[0] : defaultReviewSettings.days;
+  elements["review-days"].value =
+    state.reviewSettings.mode === mode
+      ? state.reviewSettings.days
+      : mode === "fixed"
+        ? intervals[0]
+        : defaultReviewSettings.days;
   updateReviewIntervalPreview();
 });
 elements["review-settings"].addEventListener("input", () => {
@@ -2926,7 +3506,10 @@ elements["review-settings"].addEventListener("submit", event => {
   render();
   queueProgressSync();
 });
-for (const [id, key] of [["sample-questions", "sampling"], ["sample-exam-questions", "examSamples"]]) {
+for (const [id, key] of [
+  ["sample-questions", "sampling"],
+  ["sample-exam-questions", "examSamples"]
+]) {
   elements[id].addEventListener("change", event => {
     const enabled = event.target.checked;
     syncStudyStateFromStorage();
@@ -2948,9 +3531,8 @@ elements["empty-action"].addEventListener("click", () => {
       const record = state.records[question.id];
       record.reviewRequestedAt = Math.max(now, (record.syncReviewedAt || 0) + 1);
     }
-    elements.announcement.textContent = early.length === 1
-      ? "Tomorrow’s review is ready."
-      : `${early.length} reviews moved to today’s queue.`;
+    elements.announcement.textContent =
+      early.length === 1 ? "Tomorrow’s review is ready." : `${early.length} reviews moved to today’s queue.`;
     render("question-title");
     queueProgressSync();
   }
@@ -2971,7 +3553,8 @@ elements["bank-file"].addEventListener("change", async event => {
     try {
       localStorage.setItem(customBankKey, JSON.stringify(candidate));
     } catch {
-      elements["bank-status"].textContent += " This browser could not persist the imported bank; it remains available in this tab.";
+      elements["bank-status"].textContent +=
+        " This browser could not persist the imported bank; it remains available in this tab.";
     }
     render();
     queueProgressSync();
@@ -2982,7 +3565,11 @@ elements["bank-file"].addEventListener("change", async event => {
   }
 });
 elements["restore-bank"].addEventListener("click", () => {
-  try { localStorage.removeItem(customBankKey); } catch { /* Reload still restores the embedded bank if storage is unavailable. */ }
+  try {
+    localStorage.removeItem(customBankKey);
+  } catch {
+    /* Reload still restores the embedded bank if storage is unavailable. */
+  }
   window.location.reload();
 });
 elements["progress-link"].addEventListener("click", openDeviceSettings);
@@ -2992,7 +3579,7 @@ elements["open-tour"].addEventListener("click", event => openQuickTour(event.cur
 elements["tour-skip"].addEventListener("click", closeQuickTour);
 elements["tour-back"].addEventListener("click", () => showTourStep(tourStep - 1));
 elements["tour-next-sample"].addEventListener("click", () => {
-  tourSampleNumber = tourSampleNumber % 3 + 1;
+  tourSampleNumber = (tourSampleNumber % 3) + 1;
   renderTourSample();
 });
 elements["tour-next"].addEventListener("click", () => {
@@ -3003,7 +3590,9 @@ tour.addEventListener("cancel", event => {
   event.preventDefault();
   closeQuickTour();
 });
-tourAnswers.forEach(button => button.addEventListener("click", () => answerTourQuestion(Number(button.dataset.tourAnswer))));
+tourAnswers.forEach(button =>
+  button.addEventListener("click", () => answerTourQuestion(Number(button.dataset.tourAnswer)))
+);
 elements["tour-peek"].addEventListener("click", () => {
   const slide = elements["tour-slide"];
   if (!slide.hidden) {
@@ -3015,7 +3604,8 @@ elements["tour-peek"].addEventListener("click", () => {
   slide.focus();
 });
 elements["tour-review"].addEventListener("click", () => {
-  elements["tour-review-note"].textContent = "Sample queued. In Study, this returns after 10–15 other questions when the queue allows.";
+  elements["tour-review-note"].textContent =
+    "Sample queued. In Study, this returns after 10–15 other questions when the queue allows.";
 });
 elements["tour-expand-slide"].addEventListener("click", () => {
   const href = "slides/L4.pdf#page=11";
@@ -3025,8 +3615,16 @@ elements["tour-park"].addEventListener("click", () => {
   elements["tour-review-note"].textContent = "Sample parked. In Study, you can bring it back from the Parked tab.";
 });
 tour.addEventListener("keydown", event => {
-  if (event.defaultPrevented || event.repeat || event.isComposing ||
-      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (
+    event.defaultPrevented ||
+    event.repeat ||
+    event.isComposing ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey
+  )
+    return;
   let action;
   if (tourStep === 0 && elements["tour-score"].hidden) {
     if (/^[1-4]$/.test(event.key)) action = tourAnswers[Number(event.key) - 1];
@@ -3084,20 +3682,29 @@ elements["progress-file"].addEventListener("change", async event => {
   if (!file || !state) return;
   try {
     const saved = JSON.parse(await file.text());
-    if (saved?.schemaVersion !== 1 || saved.bank !== activeBank.id || !saved.records ||
-        typeof saved.records !== "object" || Array.isArray(saved.records)) {
+    if (
+      saved?.schemaVersion !== 1 ||
+      saved.bank !== activeBank.id ||
+      !saved.records ||
+      typeof saved.records !== "object" ||
+      Array.isArray(saved.records)
+    ) {
       throw new Error("Choose a progress file for the current question bank.");
     }
     syncStudyStateFromStorage();
-    if (blockedByExternalRevision || saved.bank !== activeBank.id) throw new Error("Reload this question bank and try again.");
+    if (blockedByExternalRevision || saved.bank !== activeBank.id)
+      throw new Error("Reload this question bank and try again.");
     const result = mergeProgress(saved.records);
     if (result.changed) render();
     elements["progress-status"].textContent = result.matched
       ? `Merged progress for ${result.matched} question${result.matched === 1 ? "" : "s"}.`
-      : result.settingsChanged ? "Review schedule imported." : "No question records in this file match the current bank.";
+      : result.settingsChanged
+        ? "Review schedule imported."
+        : "No question records in this file match the current bank.";
     queueProgressSync();
   } catch (error) {
-    elements["progress-status"].textContent = error instanceof SyntaxError ? "Choose a valid progress JSON file." : error.message;
+    elements["progress-status"].textContent =
+      error instanceof SyntaxError ? "Choose a valid progress JSON file." : error.message;
   } finally {
     event.target.value = "";
   }
@@ -3133,7 +3740,9 @@ window.addEventListener("hashchange", () => {
   if (syncEnabled && new URLSearchParams(window.location.hash.slice(1)).has("pair")) window.location.reload();
 });
 window.addEventListener("focus", () => refreshStudyView());
-document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshStudyView(); });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshStudyView();
+});
 window.addEventListener("storage", event => {
   if (event.key === sidebarPreferenceKey) {
     setSidebarCollapsed(event.newValue === "true");
@@ -3151,7 +3760,12 @@ window.addEventListener("storage", event => {
     setStudyShortcuts(event.newValue);
     return;
   }
-  if (event.key === syncKeyStorage && syncEnabled && syncKeyPattern.test(event.newValue || "") && event.newValue !== syncKey) {
+  if (
+    event.key === syncKeyStorage &&
+    syncEnabled &&
+    syncKeyPattern.test(event.newValue || "") &&
+    event.newValue !== syncKey
+  ) {
     window.location.reload();
     return;
   }
@@ -3169,7 +3783,8 @@ window.addEventListener("storage", event => {
       queueProgressSync();
     } catch (error) {
       blockedByExternalRevision = true;
-      elements["bank-status"].textContent = `Question bank changed in another tab and could not be loaded (${error.message || "invalid JSON"}). Reload this page to continue.`;
+      elements["bank-status"].textContent =
+        `Question bank changed in another tab and could not be loaded (${error.message || "invalid JSON"}). Reload this page to continue.`;
     }
     return;
   }
@@ -3181,7 +3796,9 @@ window.addEventListener("storage", event => {
     }
   }
 });
-function adaptFilters() { elements["filter-panel"].open = !narrowScreen.matches; }
+function adaptFilters() {
+  elements["filter-panel"].open = !narrowScreen.matches;
+}
 narrowScreen.addEventListener("change", adaptFilters);
 adaptFilters();
 desktopSlideScreen.addEventListener("change", () => {
@@ -3204,7 +3821,7 @@ async function initializeBank() {
   if (!custom && ["http:", "https:"].includes(window.location.protocol)) {
     const variants = document.documentElement.hasAttribute("data-scenario-variants")
       ? fetch(new URL("variants_patch.json", window.location.href), { cache: "no-store" })
-          .then(response => response.ok ? response.json() : null)
+          .then(response => (response.ok ? response.json() : null))
           .catch(() => null)
       : Promise.resolve(null);
     try {
@@ -3212,8 +3829,7 @@ async function initializeBank() {
       if (response.ok) {
         defaultBank = validateBank(withCompatibleEmbeddedFigures(await response.json()));
         selected = defaultBank;
-      }
-      else status = "Adjacent questions.json was unavailable; using the embedded default bank.";
+      } else status = "Adjacent questions.json was unavailable; using the embedded default bank.";
     } catch (error) {
       status = `Adjacent questions.json could not be loaded (${error.message || "network error"}); using the embedded default bank.`;
     }
@@ -3222,7 +3838,9 @@ async function initializeBank() {
       if (patch && selected === defaultBank && selected.revision === embeddedBank.revision) {
         defaultVariants = validateScenarioVariants(patch, selected);
       }
-    } catch { /* Continue with the canonical bank if a sample patch is incompatible. */ }
+    } catch {
+      /* Continue with the canonical bank if a sample patch is incompatible. */
+    }
   }
   if (status && !selected.questions.length) {
     elements["empty-view"].hidden = false;
@@ -3251,16 +3869,36 @@ async function initializeBank() {
   elements["copy-resume"].hidden = !syncKey;
   if (selected.questions.length && !tourWasOpened) {
     let tourSeen = false;
-    try { tourSeen = localStorage.getItem(tourPreferenceKey) === "seen"; } catch { /* Offer the tour in this tab. */ }
+    try {
+      tourSeen = localStorage.getItem(tourPreferenceKey) === "seen";
+    } catch {
+      /* Offer the tour in this tab. */
+    }
     if (!tourSeen) openQuickTour();
   }
 }
 clearRetiredProgress();
-try { setSidebarCollapsed(localStorage.getItem(sidebarPreferenceKey) === "true"); } catch { /* Start expanded. */ }
-try { setQuestionSourcesOpen(localStorage.getItem(sourcesPreferenceKey) === "true"); } catch { /* Start collapsed. */ }
+try {
+  setSidebarCollapsed(localStorage.getItem(sidebarPreferenceKey) === "true");
+} catch {
+  /* Start expanded. */
+}
+try {
+  setQuestionSourcesOpen(localStorage.getItem(sourcesPreferenceKey) === "true");
+} catch {
+  /* Start collapsed. */
+}
 let savedSlidePreview = null;
-try { savedSlidePreview = localStorage.getItem(slidePreviewPreferenceKey); } catch { /* Use the screen default. */ }
+try {
+  savedSlidePreview = localStorage.getItem(slidePreviewPreferenceKey);
+} catch {
+  /* Use the screen default. */
+}
 setSlidePreviewPreference(savedSlidePreview);
-try { setStudyShortcuts(localStorage.getItem(studyShortcutsPreferenceKey)); } catch { /* Use the default. */ }
+try {
+  setStudyShortcuts(localStorage.getItem(studyShortcutsPreferenceKey));
+} catch {
+  /* Use the default. */
+}
 resumePending = connectProgress();
 initializeBank();
