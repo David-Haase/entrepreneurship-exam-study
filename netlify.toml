@@ -2,6 +2,21 @@
   command = "npm run build"
   publish = "dist/client"
 
+# Netlify always bundles V2 functions such as `/api/progress` with NFT, which ignores `node_bundler` and
+# `external_node_modules` and leaves `@aws-sdk/*` out for the Lambda runtime to supply. Ship the pinned client
+# and its dependencies instead. `tests/server/netlify-bundle.test.ts` reads this list and checks the archive.
+[functions]
+  included_files = [
+    "node_modules/@aws-sdk/**",
+    "!node_modules/@aws-sdk/client-s3/**",
+    "!node_modules/@aws-sdk/*/dist-types/**",
+    "node_modules/@aws/**",
+    "node_modules/@smithy/**",
+    "!node_modules/@smithy/*/dist-types/**",
+    "node_modules/bowser/**",
+    "node_modules/tslib/**"
+  ]
+
 [[headers]]
   for = "/*"
   [headers.values]

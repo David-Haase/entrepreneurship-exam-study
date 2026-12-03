@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { courseContent } from "./scripts/vite/course-content.ts";
+import { localProgressApi } from "./scripts/vite/progress-api.ts";
 
 export default defineConfig({
   root: "src/client",
@@ -15,5 +16,5 @@ export default defineConfig({
     cssMinify: false,
     modulePreload: { polyfill: false }
   },
-  plugins: [courseContent()]
+  plugins: [courseContent(), localProgressApi()]
 });

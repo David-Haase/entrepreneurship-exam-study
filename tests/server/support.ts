@@ -1,0 +1,167 @@
+import assert from "node:assert/strict";
+import { Buffer } from "node:buffer";
+import { createHash, randomBytes } from "node:crypto";
+import { createServer, type IncomingHttpHeaders, type OutgoingHttpHeaders } from "node:http";
+import type { AddressInfo } from "node:net";
+import type { TestContext } from "node:test";
+import retired from "../../content/courses/tum-entrepreneurship/retired-questions.json" with { type: "json" };
+import type { ProgressStore } from "../../src/server/progress/api.ts";
+import { createMemoryProgressStore } from "../../src/server/progress/memory-store.ts";
+import type { ProgressDocument, ProgressEntry } from "../../src/shared/progress.ts";
+
+export const { bankId, bankRevision } = retired;
+export const bank = "Études am Montag 📝";
+
+export const newKey = () => randomBytes(32).toString("hex");
+export const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
+/** The stored profile behind a resume key: the proxy derives an upstream key, which the API hashes again. */
+export const storedProfile = (key: string) => sha256(sha256(`study-progress-v2:${key}`));
+
+/** One byte more than the 1 MiB body limit, sent in chunks without a Content-Length. */
+export function oversizedBody(): ReadableStream<Uint8Array> {
+  return new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(1024 * 1024));
+      controller.enqueue(new Uint8Array(1));
+      controller.close();
+    }
+  });
+}
+
+export async function readProgress(response: Response): Promise<ProgressDocument> {
+  assert.equal(response.status, 200);
+  return (await response.json()) as ProgressDocument;
+}
+
+export function entryOf(progress: ProgressDocument, id: string): ProgressEntry {
+  const entry = progress.records[id];
+  assert.ok(entry, `missing record ${id}`);
+  return entry;
+}
+
+/** A memory store that also lists the profile and bank of every accepted write. */
+export function recordingStore(): { store: ProgressStore; saved: { profile: string; bank: string }[] } {
+  const store = createMemoryProgressStore();
+  const saved: { profile: string; bank: string }[] = [];
+  return {
+    saved,
+    store: {
+      read: (...args) => store.read(...args),
+      async write(profile, bank, ...rest) {
+        const accepted = await store.write(profile, bank, ...rest);
+        if (accepted) saved.push({ profile, bank });
+        return accepted;
+      }
+    }
+  };
+}
+
+type Api = (request: Request) => Promise<Response>;
+
+/** Talks to a progress proxy like a study client of the given progress version. */
+export function studyClient(
+  api: Api,
+  key: string,
+  bank = bankId
+): (version: string, body?: unknown) => Promise<Response> {
+  const url = new URL("https://study.example/api/progress");
+  url.search = new URLSearchParams({ bank, generation: "2", bankRevision }).toString();
+  return (version, body) => {
+    url.searchParams.set("progressVersion", version);
+    return api(
+      new Request(url, {
+        method: body === undefined ? "GET" : "PUT",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: body === undefined ? undefined : JSON.stringify(body)
+      })
+    );
+  };
+}
+
+/** Sets environment variables for one test and restores the previous values afterwards. */
+export function useEnvironment(t: TestContext, values: Record<string, string | undefined>): void {
+  const previous = Object.fromEntries(Object.keys(values).map(name => [name, process.env[name]]));
+  const apply = (entries: Record<string, string | undefined>) => {
+    for (const [name, value] of Object.entries(entries)) {
+      if (value === undefined) Reflect.deleteProperty(process.env, name);
+      else process.env[name] = value;
+    }
+  };
+  apply(values);
+  t.after(() => {
+    apply(previous);
+  });
+}
+
+/** Keeps the AWS SDK on dummy credentials, away from local AWS configuration. */
+export const isolatedAwsEnvironment = {
+  AWS_ACCESS_KEY_ID: "test-access-key",
+  AWS_SECRET_ACCESS_KEY: "test-secret-key",
+  AWS_SESSION_TOKEN: undefined,
+  AWS_PROFILE: undefined,
+  AWS_ENDPOINT_URL: undefined,
+  AWS_IGNORE_CONFIGURED_ENDPOINT_URLS: undefined,
+  AWS_CONFIG_FILE: "/nonexistent/aws-config",
+  AWS_SHARED_CREDENTIALS_FILE: "/nonexistent/aws-credentials",
+  AWS_EC2_METADATA_DISABLED: "true"
+};
+
+export const blobsContext = {
+  deployID: "testdeploy",
+  siteID: "testsite",
+  token: "blob-test-token",
+  primaryRegion: "eu-central-1",
+  edgeURL: "https://cached.example",
+  uncachedEdgeURL: "https://uncached.example"
+};
+export const blobsEnvironment = { NETLIFY_BLOBS_CONTEXT: Buffer.from(JSON.stringify(blobsContext)).toString("base64") };
+/** Where `@netlify/blobs` reads the Lambda invoke credentials of the test deploy. */
+export const invokeCredentialsUrl =
+  "https://uncached.example/region:eu-central-1/testsite/deploy:testdeploy:study-sync-private/aws-lambda-invoke";
+
+export interface StubRequest {
+  method: string;
+  url: URL;
+  headers: IncomingHttpHeaders;
+  body: Buffer;
+}
+
+export interface StubResponse {
+  status: number;
+  headers?: OutgoingHttpHeaders;
+  body?: string;
+}
+
+/**
+ * Serves `respond` on a local port in place of an AWS endpoint and returns its origin.
+ * A failed assertion inside `respond` answers 599 and fails the test once it ends.
+ */
+export async function startStub(t: TestContext, respond: (request: StubRequest) => StubResponse): Promise<string> {
+  let failure: Error | undefined;
+  const server = createServer((request, response) => {
+    const chunks: Buffer[] = [];
+    request.on("data", (chunk: Buffer) => chunks.push(chunk));
+    request.on("end", () => {
+      const { method = "", headers } = request;
+      try {
+        const answer = respond({
+          method,
+          url: new URL(request.url ?? "/", "http://stub.invalid"),
+          headers,
+          body: Buffer.concat(chunks)
+        });
+        response.writeHead(answer.status, answer.headers).end(answer.body);
+      } catch (error) {
+        failure ??= error instanceof Error ? error : new Error(String(error));
+        response.writeHead(599).end();
+      }
+    });
+  });
+  await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+  t.after(async () => {
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+    if (failure !== undefined) throw failure;
+  });
+  return `http://127.0.0.1:${String((server.address() as AddressInfo).port)}`;
+}
