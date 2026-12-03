@@ -2575,6 +2575,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       showTourStep(0);
     }
 
+    function closeQuickTour() {
+      if (!tour.open) return;
+      tour.close();
+      tourHighlighted?.removeAttribute("data-tour-highlight");
+      tourHighlighted = null;
+      tour.removeAttribute("data-walkthrough");
+      elements["progress-tools"].open = tourDevicePanelWasOpen;
+      render();
+      window.scrollTo({ top: tourScrollY, behavior: "instant" });
+      const studyQuestion = !elements["question-view"].hidden && elements["question-title"];
+      const progressHeading = !elements["history-view"].hidden && elements["history-title"];
+      (tourOpener || studyQuestion || progressHeading || elements.quiz).focus({ preventScroll: true });
+    }
+
     function answerTourQuestion(choice) {
       if (tourStep !== 0 || !elements["tour-score"].hidden) return;
       for (const button of tourAnswers) {
@@ -3491,22 +3505,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
     elements["copy-resume"].addEventListener("click", copyResumeLink);
     elements["open-tour"].addEventListener("click", event => openQuickTour(event.currentTarget));
-    elements["tour-skip"].addEventListener("click", () => tour.close());
+    elements["tour-skip"].addEventListener("click", closeQuickTour);
     elements["tour-back"].addEventListener("click", () => showTourStep(tourStep - 1));
     elements["tour-next"].addEventListener("click", () => {
       if (tourStep < tourSections.length - 1) showTourStep(tourStep + 1);
-      else tour.close();
+      else closeQuickTour();
     });
-    tour.addEventListener("close", () => {
-      tourHighlighted?.removeAttribute("data-tour-highlight");
-      tourHighlighted = null;
-      tour.removeAttribute("data-walkthrough");
-      elements["progress-tools"].open = tourDevicePanelWasOpen;
-      render();
-      window.scrollTo({ top: tourScrollY, behavior: "instant" });
-      const studyQuestion = !elements["question-view"].hidden && elements["question-title"];
-      const progressHeading = !elements["history-view"].hidden && elements["history-title"];
-      (tourOpener || studyQuestion || progressHeading || elements.quiz).focus({ preventScroll: true });
+    tour.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeQuickTour();
     });
     tourAnswers.forEach(button => button.addEventListener("click", () => answerTourQuestion(Number(button.dataset.tourAnswer))));
     elements["tour-peek"].addEventListener("click", () => {
