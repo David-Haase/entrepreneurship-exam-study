@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 
 export function progressObjectKey(profileHash, bank) {
   return `profiles/${profileHash}/${Buffer.from(bank, "utf8").toString("base64url")}.json`;
@@ -44,19 +44,4 @@ export function createS3ProgressStore(client, bucket) {
       }
     }
   };
-}
-
-let store;
-export function configuredS3ProgressStore() {
-  if (store) return store;
-  const { ESHIP_S3_BUCKET, ESHIP_S3_REGION, ESHIP_S3_ACCESS_KEY_ID, ESHIP_S3_SECRET_ACCESS_KEY } = process.env;
-  if (![ESHIP_S3_BUCKET, ESHIP_S3_REGION, ESHIP_S3_ACCESS_KEY_ID, ESHIP_S3_SECRET_ACCESS_KEY].every(Boolean)) {
-    throw new Error("S3 progress storage is not configured");
-  }
-  const client = new S3Client({
-    region: ESHIP_S3_REGION,
-    credentials: { accessKeyId: ESHIP_S3_ACCESS_KEY_ID, secretAccessKey: ESHIP_S3_SECRET_ACCESS_KEY }
-  });
-  store = createS3ProgressStore(client, ESHIP_S3_BUCKET);
-  return store;
 }

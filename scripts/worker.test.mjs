@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import { Buffer } from "node:buffer";
 import { createHash, randomBytes } from "node:crypto";
 import test from "node:test";
 import { createWorker } from "../worker/index.js";
+import { handler as lambdaProgress } from "../aws/progress.mjs";
+import { InvokeCommand, LambdaClient } from "@aws-sdk/client-lambda";
 import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { createLocalD1 } from "./local-d1.mjs";
 import netlifyProgress from "../netlify/functions/progress.mjs";
@@ -103,13 +106,90 @@ test("exports full profiles without exposing them and freezes both creates and u
   assert.equal(database.prepare("SELECT COUNT(*) AS count FROM study_progress").get().count, 5);
 });
 
-test("S3 preserves existing resume links and protects concurrent and legacy saves", async t => {
+test("Netlify and Lambda preserve migrated resume links and protect concurrent legacy saves", async t => {
   const { env, key, worker, database } = setup(t);
-  t.mock.method(globalThis, "fetch", (url, init) => worker.fetch(new Request(url, init), env));
+  const config = {
+    ESHIP_AWS_PROGRESS_FUNCTION: "arn:aws:lambda:eu-north-1:123456789012:function:study-progress",
+    ESHIP_AWS_PROGRESS_REGION: "eu-north-1",
+    ESHIP_S3_BUCKET: "test-bucket"
+  };
+  const credential = { accessKeyId: "unused-test-key", secretAccessKey: "unused-test-secret" };
+  let blob = credential;
+  const oldContext = globalThis.netlifyBlobsContext;
+  globalThis.netlifyBlobsContext = Buffer.from(JSON.stringify({
+    deployID: "testdeploy",
+    siteID: "testsite",
+    token: "blob-test-token",
+    primaryRegion: "eu-central-1",
+    edgeURL: "https://cached.example",
+    uncachedEdgeURL: "https://uncached.example"
+  })).toString("base64");
+  const oldConfig = Object.fromEntries(Object.keys(config).map(name => [name, process.env[name]]));
+  t.after(() => {
+    globalThis.netlifyBlobsContext = oldContext;
+    for (const [name, value] of Object.entries(oldConfig)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+  delete process.env.ESHIP_AWS_PROGRESS_FUNCTION;
+  let blobReads = 0;
+  let legacyRequests = 0;
+  t.mock.method(globalThis, "fetch", (url, init) => {
+    const request = new Request(url, init);
+    const target = new URL(request.url);
+    if (target.origin === "https://uncached.example") {
+      assert.equal(target.pathname, "/region:eu-central-1/testsite/deploy:testdeploy:study-sync-private/aws-lambda-invoke");
+      assert.equal(request.method, "GET");
+      assert.equal(request.headers.get("Authorization"), "Bearer blob-test-token");
+      blobReads += 1;
+      return blob ? Response.json(blob) : new Response(null, { status: 404 });
+    }
+    assert.equal(target.origin, "https://entrepreneurship-study.johannakrickow.chatgpt.site");
+    assert.equal(target.pathname, "/api/progress");
+    assert.equal(init.redirect, "error");
+    legacyRequests += 1;
+    return worker.fetch(request, env);
+  });
+
+  let invokeFailure;
+  const clients = new Set();
+  const invoke = t.mock.method(LambdaClient.prototype, "send", async function (command, options) {
+    assert.ok(command instanceof InvokeCommand);
+    assert.ok(options.abortSignal instanceof AbortSignal);
+    assert.equal(command.input.FunctionName, config.ESHIP_AWS_PROGRESS_FUNCTION);
+    assert.equal(command.input.InvocationType, "RequestResponse");
+    assert.equal(await this.config.region(), config.ESHIP_AWS_PROGRESS_REGION);
+    const credentials = await this.config.credentials();
+    assert.equal(credentials.accessKeyId, blob.accessKeyId);
+    assert.equal(credentials.secretAccessKey, blob.secretAccessKey);
+    clients.add(this);
+    if (invokeFailure) return invokeFailure;
+
+    const event = JSON.parse(new TextDecoder().decode(command.input.Payload));
+    assert.deepEqual(Object.keys(event), [
+      "rawPath", "rawQueryString", "requestContext", "headers",
+      ...(event.requestContext.http.method === "PUT" ? ["body", "isBase64Encoded"] : [])
+    ]);
+    assert.equal(event.rawPath, "/api/progress");
+    assert.deepEqual([...new URLSearchParams(event.rawQueryString).keys()], ["bank"]);
+    const masked = createHash("sha256").update(`study-progress-v2:${key}`).digest("hex");
+    assert.deepEqual(event.headers, {
+      Authorization: `Bearer ${masked}`,
+      "Content-Type": "application/json"
+    });
+
+    const result = await lambdaProgress(event);
+    result.headers["set-cookie"] = "ignored=1";
+    result.headers.authorization = "ignored";
+    result.headers["x-upstream"] = "ignored";
+    return { StatusCode: 200, Payload: Buffer.from(JSON.stringify(result)) };
+  });
   const objects = new Map();
   let version = 0;
   t.mock.method(S3Client.prototype, "send", async command => {
-    const { Key, Body, IfMatch, IfNoneMatch } = command.input;
+    const { Bucket, Key, Body, IfMatch, IfNoneMatch } = command.input;
+    assert.equal(Bucket, "test-bucket");
     const stored = objects.get(Key);
     if (command instanceof GetObjectCommand) {
       if (!stored) throw Object.assign(new Error(), { name: "NoSuchKey" });
@@ -125,6 +205,7 @@ test("S3 preserves existing resume links and protects concurrent and legacy save
   url.search = new URLSearchParams({ bank: questionBankId, generation: "2", bankRevision: questionBankRevision, progressVersion: "6" });
   const sync = (body, client = "6") => {
     url.searchParams.set("progressVersion", client);
+    url.searchParams.set("ignored", "do-not-forward");
     return netlifyProgress(new Request(url, {
       method: body === undefined ? "GET" : "PUT",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -141,16 +222,13 @@ test("S3 preserves existing resume links and protects concurrent and legacy save
       body: JSON.stringify({ revision: row.revision, records: JSON.parse(row.records) })
     });
   }
-  const testEnv = {
-    ESHIP_PROGRESS_BACKEND: "s3", ESHIP_S3_BUCKET: "test-bucket", ESHIP_S3_REGION: "eu-north-1",
-    ESHIP_S3_ACCESS_KEY_ID: "unused-test-key", ESHIP_S3_SECRET_ACCESS_KEY: "unused-test-secret"
-  };
-  for (const [name, value] of Object.entries(testEnv)) {
-    const previous = process.env[name];
-    t.after(() => { if (previous === undefined) delete process.env[name]; else process.env[name] = previous; });
-    process.env[name] = value;
-  }
-  assert.deepEqual(await (await sync()).json(), saved);
+  Object.assign(process.env, config);
+  const migrated = await sync();
+  assert.equal(migrated.status, 200);
+  assert.equal(migrated.headers.get("Set-Cookie"), null);
+  assert.equal(migrated.headers.get("Authorization"), null);
+  assert.equal(migrated.headers.get("X-Upstream"), null);
+  assert.deepEqual(await migrated.json(), saved);
   const legacy = await (await sync(undefined, "2")).json();
   legacy.records.Q1.record = { recallAttempts: 2 };
   const overlap = await Promise.all([sync(legacy, "2"), sync(legacy, "2")]);
@@ -160,6 +238,101 @@ test("S3 preserves existing resume links and protects concurrent and legacy save
     Q1: { signature: "example", record: { recallAttempts: 2, practiceCount: 2, everIncorrect: true } }
   } });
   assert.equal(database.prepare("SELECT revision FROM study_progress").get().revision, 1);
+
+  url.searchParams.set("bank", bank);
+  const fresh = await sync();
+  assert.deepEqual(await fresh.json(), { revision: 0, records: {} });
+
+  assert.equal(clients.size, 1);
+  blob = { ...credential, secretAccessKey: "rotated-test-secret" };
+  assert.deepEqual(await (await sync()).json(), { revision: 0, records: {} });
+  assert.equal(clients.size, 2);
+
+  const previousInvocations = invoke.mock.callCount();
+  const previousReads = blobReads;
+  const keyless = await netlifyProgress(new Request(url));
+  assert.equal(keyless.status, 401);
+  assert.equal(keyless.headers.get("WWW-Authenticate"), "Bearer");
+  const oversized = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(1024 * 1024));
+      controller.enqueue(new Uint8Array(1));
+      controller.close();
+    }
+  });
+  const rejected = await netlifyProgress(new Request(url, {
+    method: "PUT", headers: { Authorization: `Bearer ${key}` }, body: oversized, duplex: "half"
+  }));
+  assert.equal(rejected.status, 413);
+  assert.deepEqual(await rejected.json(), { error: "progress_too_large" });
+
+  delete process.env.ESHIP_AWS_PROGRESS_REGION;
+  const missingRegion = await sync();
+  assert.equal(missingRegion.status, 503);
+  assert.deepEqual(await missingRegion.json(), { error: "progress_unavailable" });
+  assert.equal(blobReads, previousReads);
+  process.env.ESHIP_AWS_PROGRESS_REGION = config.ESHIP_AWS_PROGRESS_REGION;
+
+  for (const invalidBlob of [null, { accessKeyId: "unused-test-key" }]) {
+    blob = invalidBlob;
+    const unavailable = await sync();
+    assert.equal(unavailable.status, 503);
+    assert.deepEqual(await unavailable.json(), { error: "progress_unavailable" });
+  }
+  assert.equal(blobReads, previousReads + 2);
+  blob = credential;
+  assert.equal(invoke.mock.callCount(), previousInvocations);
+
+  for (const result of [
+    { StatusCode: 200, FunctionError: "Unhandled", Payload: Buffer.from("{}") },
+    { StatusCode: 202 },
+    { StatusCode: 200, Payload: Buffer.from("{}") }
+  ]) {
+    invokeFailure = result;
+    const unavailable = await sync();
+    assert.equal(unavailable.status, 503);
+    assert.deepEqual(await unavailable.json(), { error: "progress_unavailable" });
+  }
+  assert.equal(legacyRequests, 1);
+});
+
+test("Lambda bounds requests and only accepts the progress route", async t => {
+  const s3 = t.mock.method(S3Client.prototype, "send", async () => {
+    throw new Error("Malformed requests must not access the bucket");
+  });
+  const event = {
+    rawPath: "/api/progress",
+    rawQueryString: new URLSearchParams({ bank }).toString(),
+    requestContext: { http: { method: "PUT" } },
+    headers: { Authorization: `Bearer ${"a".repeat(64)}`, "Content-Type": "application/json" }
+  };
+  const noToken = await lambdaProgress({ ...event, headers: {} });
+  assert.equal(noToken.statusCode, 401);
+  assert.equal(noToken.headers["www-authenticate"], "Bearer");
+  assert.deepEqual(JSON.parse(noToken.body), { error: "invalid_sync_key" });
+  const wrongPath = await lambdaProgress({ ...event, rawPath: "/api/progress-migration" });
+  assert.equal(wrongPath.statusCode, 404);
+  assert.deepEqual(JSON.parse(wrongPath.body), { error: "not_found" });
+  const wrongMethod = await lambdaProgress({ ...event, requestContext: { http: { method: "TRACE" } } });
+  assert.equal(wrongMethod.statusCode, 405);
+  assert.equal(wrongMethod.headers.allow, "GET, PUT");
+  const wrongBank = await lambdaProgress({ ...event, rawQueryString: "bank=a&bank=b" });
+  assert.equal(wrongBank.statusCode, 400);
+  assert.deepEqual(JSON.parse(wrongBank.body), { error: "invalid_bank" });
+
+  const body = "ä".repeat(512 * 1024 + 1);
+  for (const isBase64Encoded of [false, true]) {
+    const rejected = await lambdaProgress({
+      ...event,
+      isBase64Encoded,
+      body: isBase64Encoded ? Buffer.from(body).toString("base64") : body
+    });
+    assert.equal(rejected.statusCode, 413);
+    assert.equal(rejected.headers["cache-control"], "no-store");
+    assert.equal(rejected.isBase64Encoded, false);
+    assert.deepEqual(JSON.parse(rejected.body), { error: "progress_too_large" });
+  }
+  assert.equal(s3.mock.callCount(), 0);
 });
 
 test("legacy Netlify clients save progress without dropping recall history or activity", async t => {
