@@ -11,7 +11,6 @@ content/
   courses/tum-entrepreneurship/      [exists] one folder per course
     questions.json                   question bank; fingerprinted, see contract below
     scenario-variants.json           alternative wordings, served as /variants_patch.json
-    retired-questions.json           retired/revised questions the server prunes
     course.json                      [planned] lecture names, papers, exam date
     public/                          served unchanged: assets/ slides/ papers/ slide-previews/
   schemas/                           JSON schemas for content files
@@ -25,7 +24,7 @@ src/
     ui/                              [next] one module per screen
   shared/progress.ts                 [exists] protocol types and validation for client and server
   server/progress/                   [exists] API handler, HTTP helpers, S3 + memory stores,
-                                     compatibility proxy, Lambda transport, local API
+                                     proxy, Lambda transport, local API
 netlify/functions/progress.mts       [exists] adapter: /api/progress -> proxy -> Lambda
 aws/progress.ts                      [exists] adapter: Lambda event -> API handler -> S3
 scripts/                             build-lambda.ts, render-slide-previews.py, lib/, vite/, verify/
@@ -41,8 +40,8 @@ docs/
 ```text
 Browser ──static files──> Netlify CDN (dist/client)
 Browser ──/api/progress──> Netlify Function
-            checks auth format, protocol generation and client version,
-            prunes retired questions, derives the storage key
+            checks the key; a write also needs the current progress version and,
+            on the main bank, the current bank revision, else 410; derives the storage key
           ──Lambda invoke (credentials from Netlify Blobs, per deploy)──> Lambda
             validates, conditional write
           ──> S3  profiles/<sha256 of key>/<base64url bank id>.json

@@ -9,6 +9,7 @@ import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { zipFunctions } from "@netlify/zip-it-and-ship-it";
 import type { LambdaProgressEvent, LambdaProgressResult } from "../../src/server/progress/lambda-transport.ts";
+import { currentProgressVersion } from "../../src/shared/progress.ts";
 import {
   bankId,
   bankRevision,
@@ -117,7 +118,7 @@ test("Netlify's archive ships the pinned AWS client and invokes the Lambda throu
   };
   const key = newKey();
   const url = new URL("https://study.example/api/progress");
-  url.search = new URLSearchParams({ bank: bankId, generation: "2", bankRevision, progressVersion: "6" }).toString();
+  url.search = new URLSearchParams({ bank: bankId, bankRevision, progressVersion: currentProgressVersion }).toString();
   const headers = { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
   const records = { "W23-24": { signature: "v1", record: { recallAttempts: 1 } } };
   assert.deepEqual(await readProgress(await progress(new Request(url, { headers }))), { revision: 0, records: {} });

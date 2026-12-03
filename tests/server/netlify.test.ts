@@ -7,6 +7,7 @@ import { handler as lambdaProgress } from "../../aws/progress.ts";
 import netlifyProgress from "../../netlify/functions/progress.mts";
 import type { LambdaProgressEvent } from "../../src/server/progress/lambda-transport.ts";
 import { progressObjectKey } from "../../src/server/progress/s3-store.ts";
+import { currentProgressVersion } from "../../src/shared/progress.ts";
 import {
   bank,
   bankId,
@@ -28,7 +29,7 @@ const config = {
   ESHIP_S3_BUCKET: "test-bucket"
 };
 
-test("Netlify and Lambda preserve migrated resume links and protect concurrent legacy saves", async t => {
+test("Netlify and Lambda preserve migrated resume links and protect concurrent saves", async t => {
   const key = newKey();
   const credential = { accessKeyId: "unused-test-key", secretAccessKey: "unused-test-secret" };
   let blob: Record<string, string> | null = credential;
@@ -110,18 +111,20 @@ test("Netlify and Lambda preserve migrated resume links and protect concurrent l
   });
 
   const url = new URL("https://study.example/api/progress");
-  url.search = new URLSearchParams({ bank: bankId, generation: "2", bankRevision, progressVersion: "6" }).toString();
-  const sync = (body?: unknown, client = "6") => {
-    url.searchParams.set("progressVersion", client);
-    url.searchParams.set("ignored", "do-not-forward");
-    return netlifyProgress(
+  url.search = new URLSearchParams({
+    bank: bankId,
+    bankRevision,
+    progressVersion: currentProgressVersion,
+    ignored: "do-not-forward"
+  }).toString();
+  const sync = (body?: unknown) =>
+    netlifyProgress(
       new Request(url, {
         method: body === undefined ? "GET" : "PUT",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: body === undefined ? undefined : JSON.stringify(body)
       })
     );
-  };
   const expectUnavailable = async (response: Response) => {
     assert.equal(response.status, 503);
     assert.deepEqual(await response.json(), { error: "progress_unavailable" });
@@ -139,19 +142,15 @@ test("Netlify and Lambda preserve migrated resume links and protect concurrent l
   objects.set(objectKey, { etag: String(++version), body: JSON.stringify({ revision: 1, records: savedRecords }) });
   process.env.ESHIP_AWS_PROGRESS_FUNCTION = config.ESHIP_AWS_PROGRESS_FUNCTION;
   const migrated = await sync();
-  assert.equal(migrated.status, 200);
   assert.equal(migrated.headers.get("Set-Cookie"), null);
   assert.equal(migrated.headers.get("Authorization"), null);
   assert.equal(migrated.headers.get("X-Upstream"), null);
-  assert.deepEqual(await migrated.json(), { revision: 1, records: savedRecords });
-  const legacy = await readProgress(await sync(undefined, "2"));
-  entryOf(legacy, "Q1").record = { recallAttempts: 2 };
-  const overlap = await Promise.all([sync(legacy, "2"), sync(legacy, "2")]);
+  const current = await readProgress(migrated);
+  assert.deepEqual(current, { revision: 1, records: savedRecords });
+  entryOf(current, "Q1").record = { recallAttempts: 2, practiceCount: 2, everIncorrect: true };
+  const overlap = await Promise.all([sync(current), sync(current)]);
   assert.deepEqual(overlap.map(response => response.status).sort(), [200, 409]);
-  const latest = {
-    revision: 2,
-    records: { Q1: { signature: "example", record: { recallAttempts: 2, practiceCount: 2, everIncorrect: true } } }
-  };
+  const latest = { ...current, revision: 2 };
   assert.deepEqual(await readProgress(await sync()), latest);
   assert.deepEqual(JSON.parse(objects.get(objectKey)?.body ?? ""), latest);
 
@@ -219,7 +218,7 @@ test("Netlify treats a Lambda answer with a non-string header as unavailable", a
     return Promise.resolve({ StatusCode: 200, Payload: Buffer.from(JSON.stringify(result)) });
   });
   const url = new URL("https://study.example/api/progress");
-  url.search = new URLSearchParams({ bank, generation: "2", progressVersion: "6" }).toString();
+  url.search = new URLSearchParams({ bank }).toString();
   const sync = () => netlifyProgress(new Request(url, { headers: { Authorization: `Bearer ${newKey()}` } }));
 
   headers = { "Content-Type": "application/json", "X-Count": "1" };

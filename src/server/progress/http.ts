@@ -12,6 +12,12 @@ export function jsonError(status: number, error: string, headers: Record<string,
   return Response.json({ error }, { status, headers: { ...responseHeaders, ...headers } });
 }
 
+/** The sync key from `Authorization: Bearer <64 lowercase hex characters>`, or the 401 that refuses the request. */
+export function syncKey(request: Request): string | Response {
+  const [, key] = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get("Authorization") ?? "") ?? [];
+  return key ?? jsonError(401, "invalid_sync_key", { "WWW-Authenticate": "Bearer" });
+}
+
 export function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

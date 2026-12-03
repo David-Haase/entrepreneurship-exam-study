@@ -4,12 +4,12 @@ import { createHash, randomBytes } from "node:crypto";
 import { createServer, type IncomingHttpHeaders, type OutgoingHttpHeaders } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { TestContext } from "node:test";
-import retired from "../../content/courses/tum-entrepreneurship/retired-questions.json" with { type: "json" };
+import mainBank from "../../content/courses/tum-entrepreneurship/questions.json" with { type: "json" };
 import type { ProgressStore } from "../../src/server/progress/api.ts";
 import { createMemoryProgressStore } from "../../src/server/progress/memory-store.ts";
-import type { ProgressDocument, ProgressEntry } from "../../src/shared/progress.ts";
+import { currentProgressVersion, type ProgressDocument, type ProgressEntry } from "../../src/shared/progress.ts";
 
-export const { bankId, bankRevision } = retired;
+export const { id: bankId, revision: bankRevision } = mainBank;
 export const bank = "Études am Montag 📝";
 
 export const newKey = () => randomBytes(32).toString("hex");
@@ -58,24 +58,27 @@ export function recordingStore(): { store: ProgressStore; saved: { profile: stri
 
 type Api = (request: Request) => Promise<Response>;
 
-/** Talks to a progress proxy like a study client of the given progress version. */
+/** Talks to a progress proxy like the current study app on the main bank, except for the `query` overrides. */
 export function studyClient(
   api: Api,
   key: string,
-  bank = bankId
-): (version: string, body?: unknown) => Promise<Response> {
+  query: Record<string, string> = {}
+): (body?: unknown) => Promise<Response> {
   const url = new URL("https://study.example/api/progress");
-  url.search = new URLSearchParams({ bank, generation: "2", bankRevision }).toString();
-  return (version, body) => {
-    url.searchParams.set("progressVersion", version);
-    return api(
+  url.search = new URLSearchParams({
+    bank: bankId,
+    bankRevision,
+    progressVersion: currentProgressVersion,
+    ...query
+  }).toString();
+  return body =>
+    api(
       new Request(url, {
         method: body === undefined ? "GET" : "PUT",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: body === undefined ? undefined : JSON.stringify(body)
       })
     );
-  };
 }
 
 /** Sets environment variables for one test and restores the previous values afterwards. */

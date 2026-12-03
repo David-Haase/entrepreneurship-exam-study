@@ -7,7 +7,8 @@ import {
   maxBodyBytes,
   readBoundedBody,
   responseHeaders,
-  sha256Hex
+  sha256Hex,
+  syncKey
 } from "./http.ts";
 
 const maxRecords = 4096;
@@ -101,10 +102,8 @@ export async function handleProgress(request: Request, store: ProgressStore): Pr
   if (request.method !== "GET" && request.method !== "PUT") {
     return jsonError(405, "method_not_allowed", { Allow: "GET, PUT" });
   }
-  const [, scheme, key] = /^(\S+) ([a-f0-9]{64})$/.exec(request.headers.get("Authorization") ?? "") ?? [];
-  if (scheme?.toLowerCase() !== "bearer" || !key) {
-    return jsonError(401, "invalid_sync_key", { "WWW-Authenticate": "Bearer" });
-  }
+  const key = syncKey(request);
+  if (key instanceof Response) return key;
   const banks = new URL(request.url).searchParams.getAll("bank");
   const [bank] = banks;
   if (banks.length !== 1 || !isBank(bank)) return jsonError(400, "invalid_bank");
