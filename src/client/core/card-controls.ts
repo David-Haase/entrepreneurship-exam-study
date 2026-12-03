@@ -1,0 +1,202 @@
+import { isUnscored, questionFormat, type BankIndex } from "./bank.ts";
+import { selectedOption } from "./card.ts";
+import { calendarDate, dayFormatter } from "./dates.ts";
+import { scopedQuestions } from "./queue.ts";
+import { eligible, tomorrowReviews } from "./scheduling.ts";
+import { canReviewAgain, type ActiveCard } from "./session.ts";
+import { primarySlide, slidePreviewAsset, type Citations, type SlidePreviewAsset, type SourceLink } from "./sources.ts";
+import type { CardContext, DeepReadonly, Feedback, StudyState } from "./types.ts";
+
+export interface SlidePreviewView {
+  readonly visible: boolean;
+  readonly peekOpen: boolean;
+  readonly withSlidePreviewClass: boolean;
+  readonly source: SourceLink | null;
+  readonly asset: SlidePreviewAsset | null;
+  readonly peekNote: string;
+}
+
+export interface CardControlsView {
+  readonly helpKey: "5" | "6";
+  readonly unknownHidden: boolean;
+  readonly unknownLabel: string;
+  readonly unknownShortcut: string | null;
+  readonly unknownAriaControls: "slide-preview" | null;
+  readonly unknownAriaExpanded: boolean | null;
+  readonly assistedRevealHidden: boolean;
+  readonly assistedRevealKeyVisible: boolean;
+  readonly assistedRevealShortcut: string | null;
+  readonly revealResponseHidden: boolean;
+  readonly reviewAgainHidden: boolean;
+  readonly reviewAgainShortcut: string | null;
+  readonly reviewAgainTitle: string | null;
+  readonly nextHidden: boolean;
+  readonly nextLabel: string;
+  readonly nextShortcut: string | null;
+  readonly nextTitle: string | null;
+  readonly parkHidden: boolean;
+  readonly parkLabel: string;
+  readonly expandShortcut: string | null;
+  readonly expandTitle: string | null;
+}
+
+export interface EmptyView {
+  readonly title: string;
+  readonly message: string;
+  readonly actionLabel: string | null;
+}
+
+export interface ControlFlags {
+  readonly answered: boolean;
+  readonly canPeek: boolean;
+  readonly peekOpen: boolean;
+  readonly assisted: boolean;
+  readonly shortcuts: boolean;
+}
+
+export function contextFeedback(context: DeepReadonly<CardContext>): DeepReadonly<Feedback> | null {
+  return context.kind === "history" ? context.feedback : context.session.feedback;
+}
+
+export function contextSelected(context: DeepReadonly<CardContext>): number | null {
+  return context.kind === "history" ? null : selectedOption(context.session);
+}
+
+function unknownLabel(canPeek: boolean, assisted: boolean, unscored: boolean): string {
+  if (canPeek && assisted) return "Show slide again";
+  if (canPeek) return "Practice with slide";
+  return unscored ? "Reveal answer" : "I don’t know";
+}
+
+function isLastParked(context: DeepReadonly<CardContext>, study: DeepReadonly<Pick<StudyState, "records">>): boolean {
+  if (context.kind !== "session" || context.mode !== "parked") return false;
+  return !context.session.items.slice(context.session.index + 1).some(item => study.records[item.id]?.parked);
+}
+
+function shortcut(enabled: boolean, value: string): string | null {
+  return enabled ? value : null;
+}
+
+function unknownAria(canPeek: boolean, peekOpen: boolean) {
+  return canPeek
+    ? { unknownAriaControls: "slide-preview" as const, unknownAriaExpanded: peekOpen }
+    : { unknownAriaControls: null, unknownAriaExpanded: null };
+}
+
+function selectHelpControls(card: ActiveCard, flags: ControlFlags) {
+  const freeResponse = questionFormat(card.question).kind === "free-response";
+  const helpKey: "5" | "6" = card.question.options.length === 5 ? "6" : "5";
+  const assistedRevealHidden = flags.answered || freeResponse || !flags.assisted;
+  const assistedRevealKeyVisible = flags.peekOpen && !assistedRevealHidden;
+  return {
+    helpKey,
+    unknownHidden: flags.answered || flags.peekOpen || (freeResponse && !flags.canPeek),
+    unknownLabel: unknownLabel(flags.canPeek, flags.assisted, isUnscored(card.question)),
+    unknownShortcut: shortcut(flags.shortcuts, helpKey),
+    ...unknownAria(flags.canPeek, flags.peekOpen),
+    assistedRevealHidden,
+    assistedRevealKeyVisible,
+    assistedRevealShortcut: shortcut(assistedRevealKeyVisible && flags.shortcuts, helpKey),
+    revealResponseHidden: flags.answered || !freeResponse
+  };
+}
+
+function selectActionControls(
+  card: ActiveCard,
+  study: DeepReadonly<StudyState>,
+  flags: Pick<ControlFlags, "answered" | "shortcuts">
+) {
+  const { context, question } = card;
+  const feedback = contextFeedback(context);
+  const awaiting = Boolean(feedback?.awaitingSelfRating);
+  const isParked = context.kind === "session" && context.mode === "parked";
+  return {
+    reviewAgainHidden: context.kind !== "session" || !canReviewAgain(question, context.session, study),
+    reviewAgainShortcut: shortcut(flags.shortcuts, "R"),
+    reviewAgainTitle: shortcut(flags.shortcuts, "Press R to review again"),
+    nextHidden: context.kind === "history" || !flags.answered || awaiting,
+    nextLabel: isLastParked(context, study) ? "Back to Parked" : "Next question",
+    nextShortcut: shortcut(flags.shortcuts, "Enter Space"),
+    nextTitle: shortcut(flags.shortcuts, "Enter or Space"),
+    parkHidden: context.kind === "history" || awaiting,
+    parkLabel: isParked ? "Unpark question" : "Park for later",
+    expandShortcut: shortcut(flags.shortcuts, "F"),
+    expandTitle: shortcut(flags.shortcuts, "Expand slide (F)")
+  };
+}
+
+export function selectControls(
+  card: ActiveCard,
+  study: DeepReadonly<StudyState>,
+  flags: ControlFlags
+): CardControlsView {
+  return { ...selectHelpControls(card, flags), ...selectActionControls(card, study, flags) };
+}
+
+export function isPeekOpen(card: ActiveCard, canPeek: boolean): boolean {
+  return canPeek && card.context.kind === "session" && card.context.session.openPeekId === card.question.id;
+}
+
+function slidePeekNote(card: ActiveCard): string {
+  const unscoredOrParked =
+    isUnscored(card.question) || (card.context.kind === "session" && card.context.mode === "parked");
+  return unscoredOrParked ? "Read the slide, then try the question." : "No score. You’ll see this question again.";
+}
+
+export function selectSlidePreview(
+  card: ActiveCard,
+  citations: Citations,
+  autoSlidePreview: boolean
+): SlidePreviewView {
+  const answered = contextFeedback(card.context) !== null;
+  const primary = primarySlide(citations);
+  const peekOpen = isPeekOpen(card, !answered && primary !== null);
+  const source = autoSlidePreview || peekOpen ? primary : null;
+  const asset = slidePreviewAsset(source?.href);
+  const peekVisible = peekOpen && source !== null;
+  const visible = peekVisible || (answered && asset !== null);
+  return {
+    visible,
+    peekOpen: peekVisible,
+    withSlidePreviewClass: answered && visible,
+    source,
+    asset,
+    peekNote: slidePeekNote(card)
+  };
+}
+
+function nextDueMessage(active: readonly { readonly id: string }[], study: DeepReadonly<StudyState>): string {
+  const nextDue = active
+    .map(question => study.records[question.id]?.due)
+    .filter((due): due is string => Boolean(due && due > study.day))
+    .sort()[0];
+  return nextDue
+    ? `Next review on ${dayFormatter.format(calendarDate(nextDue))}.`
+    : "You’ve seen every available question in this selection.";
+}
+
+export function selectEmptyView(bank: BankIndex, study: DeepReadonly<StudyState>): EmptyView {
+  if (!bank.questions.length) {
+    return { title: "Question bank unavailable", message: "This copy has no questions.", actionLabel: null };
+  }
+  const matching = scopedQuestions(bank.questions, study);
+  if (!matching.length) {
+    return { title: "No questions match", message: "Choose another lecture, origin or exam paper.", actionLabel: null };
+  }
+  const active = matching.filter(question => eligible(study.records[question.id], "practice"));
+  if (!active.length) {
+    return {
+      title: "All matching questions are parked",
+      message: "Open Parked to review or unpark them, or change your filters.",
+      actionLabel: null
+    };
+  }
+  const earlyCount = tomorrowReviews(matching, study.records, study.day).length;
+  const actionLabel =
+    earlyCount > 0
+      ? earlyCount === 1
+        ? "Review tomorrow’s card"
+        : `Review tomorrow’s cards (${String(earlyCount)})`
+      : null;
+  return { title: "Caught up for now", message: nextDueMessage(active, study), actionLabel };
+}

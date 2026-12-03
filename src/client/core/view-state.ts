@@ -130,8 +130,6 @@ function decodeSession(value: unknown): Session | null {
   if (!session || !isObject(value)) return null;
   const valid = [
     optionalField(session, "questionOrder", value["questionOrder"], isQuestionOrder),
-    optionalField(session, "continuous", value["continuous"], isBoolean),
-    optionalField(session, "retryDelay", value["retryDelay"], isCount),
     optionalField(session, "openPeekId", value["openPeekId"], isStringOrNull),
     optionalField(session, "response", value["response"], isString)
   ];

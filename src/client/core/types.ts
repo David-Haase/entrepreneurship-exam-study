@@ -157,24 +157,54 @@ export interface Feedback {
   sampleSelected?: number | null;
 }
 
+export type DeepReadonly<T> = T extends (...args: never[]) => unknown
+  ? T
+  : T extends ReadonlyMap<infer K, infer V>
+    ? ReadonlyMap<DeepReadonly<K>, DeepReadonly<V>>
+    : T extends ReadonlySet<infer V>
+      ? ReadonlySet<DeepReadonly<V>>
+      : T extends readonly (infer U)[]
+        ? readonly DeepReadonly<U>[]
+        : T extends object
+          ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
+          : T;
+
+export type QuestionFormat =
+  | { readonly kind: "choice"; readonly options: readonly string[]; readonly answer: number | null }
+  | { readonly kind: "free-response"; readonly selfAssess: boolean };
+
+export type FocusTarget =
+  | "question-title"
+  | "feedback-title"
+  | "hide-slide"
+  | "unknown-choice"
+  | "parked-title"
+  | "history-title"
+  | "settings-title"
+  | "empty-title";
+
 export interface Session {
   items: SessionItem[];
   index: number;
   selected: number | null;
   feedback: Feedback | null;
   questionOrder?: QuestionOrder;
-  continuous?: boolean;
-  retryDelay?: number;
   openPeekId?: string | null;
   response?: string;
 }
 
-/** A question opened from the Progress list: shown with its last result and never answered again. */
-export interface HistoryCard {
-  history: true;
-  selected: null;
-  feedback: Feedback;
-}
+export type CardContext =
+  | {
+      readonly kind: "session";
+      readonly mode: "practice" | "parked";
+      readonly session: DeepReadonly<Session>;
+      readonly entry: DeepReadonly<SessionItem>;
+    }
+  | {
+      readonly kind: "history";
+      readonly record: DeepReadonly<ProgressRecord>;
+      readonly feedback: DeepReadonly<Feedback>;
+    };
 
 /** What one tab shows: its mode, filters, queues and drafts. It lives in sessionStorage, so each tab keeps its own. */
 export interface TabView {

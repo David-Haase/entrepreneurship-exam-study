@@ -1,8 +1,8 @@
 // The active question bank, indexed once for the study rules, the filters and the storage keys.
-import type { Variants } from "./bank-schema.ts";
+import { safeRelativePath, type Variants } from "./bank-schema.ts";
 import { calendarDate, localDay } from "./dates.ts";
 import { bankIdentity, questionSignatures } from "./fingerprint.ts";
-import type { Bank, Question } from "./types.ts";
+import type { Bank, Question, QuestionFormat } from "./types.ts";
 
 export interface BankIndex {
   /** The bank as loaded; its revision is the fingerprint of exactly this object. */
@@ -75,4 +75,36 @@ export function createBankIndex({ bank, custom, variants }: BankSource, course: 
     revision: bankIdentity(bank),
     reviewSettingsRecordId: settingsRecordId(byId)
   };
+}
+
+export function questionFormat(question: Question): QuestionFormat {
+  if (question.options.length === 0) {
+    return { kind: "free-response", selfAssess: Boolean(question.selfAssess) };
+  }
+  return { kind: "choice", options: question.options, answer: question.answer };
+}
+
+export function isUnscored(question: Pick<Question, "ungraded" | "disputed">): boolean {
+  return Boolean(question.ungraded || question.disputed);
+}
+
+export function isProgressQuestion(question: Pick<Question, "ungraded" | "disputed">): boolean {
+  return !isUnscored(question);
+}
+
+export function sourcePath(
+  bank: Pick<Bank, "sourceFiles">,
+  group: "slides" | "papers",
+  id: string | number,
+  fallback: string
+): string | null {
+  const candidate = bank.sourceFiles?.[group]?.[String(id)] || fallback;
+  return safeRelativePath(candidate) ? candidate : null;
+}
+
+export function figureSource(bank: Pick<Bank, "figureFallbacks">, question: Question): string | undefined {
+  const fallback = bank.figureFallbacks?.[question.id];
+  return fallback && fallback.path === question.figure && fallback.figureRevision === question.figureRevision
+    ? fallback.data
+    : question.figure;
 }
