@@ -215,6 +215,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     .mode:hover { background: var(--soft); }
     .mode-number { border-radius: 5px; padding: 0.05rem 0.28rem; background: var(--paper); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+    .sidebar-toggle, .mode-icon { display: none; }
     .filter-panel summary { display: none; }
     .filters { display: grid; gap: 0.9rem; margin-top: 1.15rem; }
     .field { display: grid; gap: 0.32rem; min-width: 0; }
@@ -872,6 +873,67 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .feedback .explanation, .feedback .feedback-note { font-size: 0.89rem; line-height: 1.42; }
       .study-settings summary, .daily-plan-details summary { padding-block: 0.35rem; }
     }
+    @media (width > 47rem) {
+      .sidebar-toggle {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        min-height: 2.75rem;
+        margin-bottom: 0.3rem;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: var(--control-radius);
+        background: transparent;
+        color: var(--secondary);
+      }
+      .sidebar-toggle:hover { background: var(--soft); color: var(--action); }
+      .sidebar-icon {
+        display: block;
+        flex: 0 0 auto;
+        width: 1.15rem;
+        height: 1.15rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .mode { justify-content: flex-start; gap: 0.55rem; }
+      .mode-number { margin-left: auto; }
+      .layout[data-sidebar-collapsed] {
+        grid-template-columns: minmax(3rem, 3rem) minmax(0, 1fr);
+        column-gap: clamp(0.75rem, 2vw, 1.5rem);
+      }
+      [data-sidebar-collapsed] :is(#sidebar-controls, #sidebar-progress, .mode-number) { display: none; }
+      [data-sidebar-collapsed] .modes { padding-bottom: 0.55rem; }
+      [data-sidebar-collapsed] .mode {
+        position: relative;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding-inline: 0;
+      }
+      [data-sidebar-collapsed] .mode-label {
+        position: absolute;
+        z-index: 1;
+        inset-inline-start: calc(100% + 0.4rem);
+        padding: 0.24rem 0.5rem;
+        border-radius: 5px;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 0.78rem;
+        pointer-events: none;
+        opacity: 0;
+      }
+      [data-sidebar-collapsed] .mode:is(:hover, :focus-visible) .mode-label { opacity: 1; }
+      [data-sidebar-collapsed] .sidebar-chevron {
+        transform: scaleX(-1);
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+    }
+    @media (width > 47rem) and (prefers-reduced-motion: no-preference) {
+      .layout { transition: grid-template-columns 160ms ease-out, column-gap 160ms ease-out; }
+    }
   </style>
 </head>
 <body>
@@ -886,15 +948,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </header>
 
-    <div class="layout">
+    <div id="study-layout" class="layout">
       <aside class="rail" aria-label="Study settings">
         <div class="study-nav">
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true" aria-controls="sidebar-controls sidebar-progress">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/><path class="sidebar-chevron" d="m16 9-3 3 3 3"/></svg>
+        </button>
         <nav class="modes" aria-label="Study mode">
-          <button class="mode" type="button" data-mode="practice" aria-pressed="true">Study</button>
-          <button class="mode" type="button" data-mode="parked" aria-pressed="false">Parked <span id="parked-count" class="mode-number" hidden></span></button>
-          <button class="mode" type="button" data-mode="history" aria-pressed="false">Progress</button>
-          <button class="mode" type="button" data-mode="settings" aria-pressed="false">Settings</button>
+          <button class="mode" type="button" data-mode="practice" aria-pressed="true">
+            <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14m0-14C9 4 5 4 3 5v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-2-1-6-1-9 1Z"/></svg>
+            <span class="mode-label">Study</span>
+          </button>
+          <button class="mode" type="button" data-mode="parked" aria-pressed="false">
+            <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15l-6-4-6 4Z"/></svg>
+            <span class="mode-label">Parked</span><span id="parked-count" class="mode-number" hidden></span>
+          </button>
+          <button class="mode" type="button" data-mode="history" aria-pressed="false">
+            <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4m5 4V8m5 8V4"/></svg>
+            <span class="mode-label">Progress</span>
+          </button>
+          <button class="mode" type="button" data-mode="settings" aria-pressed="false">
+            <svg class="mode-icon sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h4m4 0h8M8 4v4m10 2v4M8 16v4"/></svg>
+            <span class="mode-label">Settings</span>
+          </button>
         </nav>
+        <div id="sidebar-controls">
         <section id="daily-plan" class="daily-plan" aria-label="Study progress">
           <dl class="plan-metrics">
             <div><dd id="questions-done">0</dd><dt>Done</dt></div>
@@ -929,7 +1007,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <select id="parked-select"></select>
         </div>
         </div>
-        <div class="study-settings">
+        </div>
+        <div id="sidebar-progress" class="study-settings">
         <details id="daily-plan-details" class="daily-plan-details">
           <summary>Study progress</summary>
           <progress id="daily-plan-progress" aria-label="Questions done" value="0" max="1"></progress>
@@ -1388,6 +1467,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const studyShortcutsPreferenceKey = "tum-entrepreneurship-study-shortcuts-v1";
     const tourPreferenceKey = "tum-entrepreneurship-quick-tour-v2";
     const chartViewPreferenceKey = "tum-entrepreneurship-chart-view-v1";
+    const sidebarPreferenceKey = "tum-entrepreneurship-sidebar-v1";
     let chartViewPreference = "";
     let slidePreviewPreference = null;
     let studyShortcutsEnabled = true;
@@ -2618,6 +2698,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["settings-show-sources"].checked = open;
     }
 
+    function setSidebarCollapsed(collapsed) {
+      const toggle = elements["sidebar-toggle"];
+      const active = document.activeElement;
+      if (collapsed && !narrowScreen.matches &&
+          (elements["sidebar-controls"].contains(active) || elements["sidebar-progress"].contains(active))) {
+        toggle.focus({ preventScroll: true });
+      }
+      elements["study-layout"].toggleAttribute("data-sidebar-collapsed", collapsed);
+      const label = collapsed ? "Expand sidebar" : "Collapse sidebar";
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+      toggle.title = label;
+    }
+
     function referencedSlide() {
       return elements["lecture-source"].firstElementChild ||
         (!elements["prompt-source-row"].hidden && elements["prompt-source"].firstElementChild) ||
@@ -3830,6 +3924,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     elements["question-meta-toggle"].addEventListener("click", () => saveSourcesPreference(elements["question-meta"].hidden));
     elements["settings-show-sources"].addEventListener("change", event => saveSourcesPreference(event.target.checked));
+    elements["sidebar-toggle"].addEventListener("click", event => {
+      const collapsed = event.currentTarget.getAttribute("aria-expanded") === "true";
+      setSidebarCollapsed(collapsed);
+      try { localStorage.setItem(sidebarPreferenceKey, String(collapsed)); } catch { /* Keep this tab usable. */ }
+    });
     elements["settings-slide-preview"].addEventListener("change", event => {
       saveSlidePreviewPreference(event.target.value === "auto" ? null : event.target.value);
     });
@@ -4295,6 +4394,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     window.addEventListener("focus", () => refreshStudyView());
     document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshStudyView(); });
     window.addEventListener("storage", event => {
+      if (event.key === sidebarPreferenceKey) {
+        setSidebarCollapsed(event.newValue === "true");
+        return;
+      }
       if (event.key === slidePreviewPreferenceKey) {
         setSlidePreviewPreference(event.newValue);
         return;
@@ -4412,6 +4515,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
     clearRetiredProgress();
+    try { setSidebarCollapsed(localStorage.getItem(sidebarPreferenceKey) === "true"); } catch { /* Start expanded. */ }
     try { setQuestionSourcesOpen(localStorage.getItem(sourcesPreferenceKey) === "true"); } catch { /* Start collapsed. */ }
     let savedSlidePreview = null;
     try { savedSlidePreview = localStorage.getItem(slidePreviewPreferenceKey); } catch { /* Use the screen default. */ }
