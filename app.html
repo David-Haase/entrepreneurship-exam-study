@@ -624,7 +624,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .site-head { padding-bottom: 0.82rem; }
       .layout { grid-template-columns: 1fr; gap: 1rem; margin-top: 0.7rem; }
       .rail { padding: 0; }
-      .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.15rem; padding: 0.18rem; border: 1px solid var(--line); border-radius: 12px; background: #e9eef6; }
+      .modes { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr) repeat(2, minmax(0, 1fr)); gap: 0.15rem; padding: 0.18rem; border: 1px solid var(--line); border-radius: 12px; background: #e9eef6; }
       .mode { justify-content: center; padding-inline: 0.25rem; white-space: nowrap; }
       .mode[aria-pressed="true"] { background: var(--paper); border-color: var(--line); }
       .filter-panel { margin-top: 0.35rem; }
@@ -652,12 +652,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .daily-plan-details progress::-webkit-progress-bar { border-radius: 999px; background: var(--line); }
     .daily-plan-details progress::-webkit-progress-value { border-radius: 999px; background: var(--action); }
     .daily-plan-details progress::-moz-progress-bar { border-radius: 999px; background: var(--action); }
-    .bank-tools { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
-    .bank-tools summary, .bank-help summary { color: var(--secondary); font-size: 0.82rem; font-weight: 650; cursor: pointer; }
-    .bank-controls { display: grid; gap: 0.45rem; margin-top: 0.55rem; }
-    .bank-controls .button { width: 100%; min-height: 2.4rem; padding: 0.35rem 0.55rem; font-size: 0.82rem; }
-    .bank-status, .bank-help p { margin-top: 0.45rem; color: var(--secondary); font-size: 0.76rem; line-height: 1.45; }
-    .bank-help { margin-top: 0.65rem; }
+    .settings-grid { display: grid; gap: 0.85rem; margin-top: 1rem; }
+    @media (min-width: 67rem) {
+      .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    }
+    .settings-card { min-width: 0; padding: clamp(0.75rem, 2vw, 1rem); border: 1px solid var(--line); border-radius: 12px; }
+    .settings-card h3, .settings-card > summary { color: var(--ink); font-size: 1rem; font-weight: 700; }
+    .settings-card > summary, .bank-help summary { cursor: pointer; }
+    .settings-fields { display: grid; gap: 0.7rem; margin-top: 0.75rem; }
+    .settings-fields .field label { font-size: 0.875rem; }
+    .settings-number { width: 6rem; padding: 0.45rem 0.55rem; min-height: 2.6rem; border: 1px solid var(--line); border-radius: var(--control-radius); color: var(--ink); background: var(--paper); }
+    .settings-check { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem; font-size: 0.9rem; cursor: pointer; }
+    .settings-check input { accent-color: var(--action); }
+    .settings-note, .bank-status, .bank-help p { margin-top: 0.45rem; color: var(--secondary); font-size: 0.83rem; line-height: 1.45; }
+    .settings-note:empty, .bank-status:empty { display: none; }
+    .bank-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: 0.65rem; }
+    .bank-controls .button { min-height: 2.6rem; padding: 0.35rem 0.65rem; font-size: 0.85rem; }
+    .bank-help { margin-top: 0.8rem; font-size: 0.85rem; }
+    #pair-panel { flex-basis: 100%; }
     .bank-help pre { max-width: 100%; margin-top: 0.45rem; padding: 0.6rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font: 0.69rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
     .question-figure { margin: 0.6rem 0 1.1rem; }
     .question-figure img { display: block; max-width: 100%; max-height: 32rem; height: auto; border: 1px solid var(--line); border-radius: 8px; }
@@ -684,7 +696,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .study-settings summary { color: var(--secondary); font-size: 0.875rem; font-weight: 650; cursor: pointer; }
     .study-settings summary:focus-visible { outline-offset: 4px; }
     .progress-tools { margin-top: 0.7rem; }
-    .progress-tools .button { text-align: left; }
     .progress-tools input[readonly], .reset-dialog input[readonly] {
       width: 100%; min-height: 2.75rem; padding: 0.35rem 0.5rem;
       border: 1px solid var(--line); border-radius: var(--control-radius); color: var(--ink);
@@ -786,7 +797,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#quiz">Skip to question</a>
+  <a class="skip-link" href="#quiz">Skip to content</a>
   <div class="site">
     <header class="site-head">
       <h1 id="bank-title">Entrepreneurship</h1>
@@ -804,6 +815,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <button class="mode" type="button" data-mode="practice" aria-pressed="true">Study</button>
           <button class="mode" type="button" data-mode="parked" aria-pressed="false">Parked <span id="parked-count" class="mode-number" hidden></span></button>
           <button class="mode" type="button" data-mode="history" aria-pressed="false">Progress</button>
+          <button class="mode" type="button" data-mode="settings" aria-pressed="false">Settings</button>
         </nav>
         <section id="daily-plan" class="daily-plan" aria-label="Study progress">
           <dl class="plan-metrics">
@@ -832,13 +844,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <label for="paper-filter">Exam paper</label>
               <select id="paper-filter"><option value="all">All exam papers</option></select>
             </div>
-            <div class="field" id="question-order-field">
-              <label for="question-order">New question order</label>
-              <select id="question-order">
-                <option value="slide">Slide order</option>
-                <option value="shuffle">Shuffle within lectures</option>
-              </select>
-            </div>
           </div>
         </details>
         <div id="parked-picker" class="field parked-question" hidden>
@@ -847,64 +852,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         </div>
         <div class="study-settings">
-        <details class="daily-plan-details">
+        <details id="daily-plan-details" class="daily-plan-details">
           <summary>Study progress</summary>
           <progress id="daily-plan-progress" aria-label="Questions done" value="0" max="1"></progress>
           <p id="daily-plan-detail"></p>
-        </details>
-        <details id="progress-tools">
-          <summary>Progress and devices</summary>
-          <div id="online-progress" class="progress-tools" hidden>
-            <p id="sync-status" class="bank-status" role="status"></p>
-            <div class="bank-controls">
-              <div id="pair-panel" class="field" hidden>
-                <label for="pair-url">Copy this link to continue on your other device.</label>
-                <input id="pair-url" type="url" readonly spellcheck="false">
-              </div>
-              <p class="bank-status">This browser remembers your progress. Use your personal resume link on another device to continue there.</p>
-              <p class="bank-status">Share the main site address with classmates. Keep your resume link private.</p>
-              <button id="open-reset" class="button button-secondary" type="button">Start fresh</button>
-            </div>
-          </div>
-          <div class="bank-controls">
-            <button id="export-progress" class="button button-secondary" type="button">Download progress</button>
-            <button id="import-progress" class="button button-secondary" type="button">Import progress</button>
-            <input id="progress-file" type="file" accept=".json,application/json" hidden>
-            <button id="open-tour" class="text-button" type="button">Quick tour</button>
-          </div>
-          <p id="progress-status" class="bank-status" role="status"></p>
-        </details>
-        <details class="bank-tools">
-          <summary>Question bank</summary>
-          <div class="bank-controls">
-            <button id="import-bank" class="button button-secondary" type="button">Choose a JSON bank</button>
-            <input id="bank-file" type="file" accept=".json,application/json" hidden>
-            <button id="restore-bank" class="button button-secondary" type="button">Restore default bank</button>
-          </div>
-          <p id="bank-status" class="bank-status" role="status"></p>
-        </details>
-        <details class="bank-help">
-          <summary>Editing questions.json</summary>
-          <p>Edit the exported <code>questions.json</code> with any text editor. When double-clicking this HTML file, choose the edited JSON here; it stays saved in this browser. On a local web server, replace the adjacent JSON and reload. Keep the same bank <code>id</code> to preserve progress for unchanged questions. Edited question records start fresh, and the study queue and filters reset after a revision.</p>
-          <pre>{
-  "schemaVersion": 1,
-  "id": "my-entrepreneurship-bank",
-  "title": "My study bank",
-  "examDate": "2026-12-11",
-  "lectureNames": {"1": "Introduction"},
-  "sourceFiles": {
-    "slides": {"1": "slides/L1.pdf"},
-    "papers": {"S24": "papers/S24.pdf"}
-  },
-  "questions": [{
-    "id": "G1-001", "lecture": 1, "kind": "generated",
-    "stem": "Which answer is correct?", "options": ["A", "B", "C", "D"],
-    "answer": 2, "explanation": "Why C is correct.",
-    "concept": "Example concept", "page": 12,
-    "slideTitle": "Example slide"
-  }]
-}</pre>
-          <p>Original items need <code>paper</code>, <code>number</code> and <code>examPage</code>; <code>keyPage</code> is optional. <code>page</code> links to the explanation slide. Use <code>slideLecture</code> to point at another deck, <code>slideSourceLecture</code> and <code>slideSourcePage</code> for a separate prompt slide, <code>additionalSlideSources</code> for more slide links, and <code>contextUrl</code> for a video or related exercise. A figure path such as <code>assets/G1-001.png</code> must be relative to the HTML. Run <code>build.py</code> again after replacing figure files so their embedded fallback refreshes. Lecture free response uses <code>kind:"lecture"</code>, <code>options:[]</code>, <code>answer:null</code> and <code>selfAssess:true</code>; generated questions need four options and original questions allow two to four.</p>
         </details>
         <p id="storage-note" class="storage-note" hidden>Progress could not be stored in this browser.</p>
         </div>
@@ -1072,6 +1023,113 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <ul id="history-list" class="history-list"></ul>
         </section>
 
+        <section id="settings-view" aria-labelledby="settings-title" hidden>
+          <h2 id="settings-title" class="empty-title" tabindex="-1">Settings</h2>
+          <div class="settings-grid">
+            <section class="settings-card" aria-labelledby="review-heading">
+              <h3 id="review-heading">Review schedule</h3>
+              <form id="review-settings" class="settings-fields">
+                <div class="field">
+                  <label for="review-mode">After a correct answer</label>
+                  <select id="review-mode">
+                    <option value="growing">Increase the interval</option>
+                    <option value="fixed">Use a fixed interval</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label id="review-days-label" for="review-days">Maximum interval (days)</label>
+                  <input id="review-days" class="settings-number" type="number" min="1" max="21" step="1" required aria-describedby="review-intervals">
+                  <p id="review-intervals" class="settings-note"></p>
+                </div>
+                <label class="settings-check"><input id="same-session-retries" type="checkbox" checked> Retry missed questions in the same session</label>
+                <p class="settings-note">Existing due dates stay as scheduled. Missed cards are due the next day.</p>
+                <div>
+                  <button class="button" type="submit">Save review schedule</button>
+                  <p id="review-settings-status" class="settings-note" role="status"></p>
+                </div>
+              </form>
+            </section>
+            <section class="settings-card" aria-labelledby="study-preferences-heading">
+              <h3 id="study-preferences-heading">Study preferences</h3>
+              <div class="settings-fields">
+                <div class="field">
+                  <label for="question-order">New question order</label>
+                  <select id="question-order">
+                    <option value="slide">Slide order</option>
+                    <option value="shuffle">Shuffle within lectures</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settings-slide-preview">Slide preview after answering</label>
+                  <select id="settings-slide-preview">
+                    <option value="auto">Desktop only</option>
+                    <option value="true">On all screen sizes</option>
+                    <option value="false">Off</option>
+                  </select>
+                </div>
+                <label class="settings-check"><input id="settings-show-sources" type="checkbox"> Expand question sources</label>
+                <label class="settings-check"><input id="settings-shortcuts" type="checkbox" checked> Enable study keyboard shortcuts</label>
+                <p class="settings-note">Preview, sources and shortcuts are remembered in this browser.</p>
+              </div>
+            </section>
+            <details id="progress-tools" class="settings-card">
+              <summary>Progress and devices</summary>
+              <div id="online-progress" class="progress-tools" hidden>
+                <p id="sync-status" class="bank-status" role="status"></p>
+                <div class="bank-controls">
+                  <div id="pair-panel" class="field" hidden>
+                    <label for="pair-url">Copy this link to continue on your other device.</label>
+                    <input id="pair-url" type="url" readonly spellcheck="false">
+                  </div>
+                  <p class="bank-status">Use your private resume link to continue on another device. Share the main site address with classmates.</p>
+                  <button id="settings-copy-resume" class="button button-secondary" type="button">Copy resume link</button>
+                  <button id="open-reset" class="text-button" type="button">Start fresh</button>
+                </div>
+              </div>
+              <div class="bank-controls">
+                <button id="export-progress" class="button button-secondary" type="button">Download progress</button>
+                <button id="import-progress" class="button button-secondary" type="button">Import progress</button>
+                <input id="progress-file" type="file" accept=".json,application/json" hidden>
+                <button id="open-tour" class="text-button" type="button">Quick tour</button>
+              </div>
+              <p id="progress-status" class="bank-status" role="status"></p>
+            </details>
+            <section class="settings-card" aria-labelledby="bank-heading">
+              <h3 id="bank-heading">Question bank</h3>
+              <p id="bank-status" class="bank-status" role="status"></p>
+              <div class="bank-controls">
+                <button id="download-bank" class="button" type="button">Download questions.json</button>
+                <button id="import-bank" class="button button-secondary" type="button">Import JSON bank</button>
+                <input id="bank-file" type="file" accept=".json,application/json" hidden>
+                <button id="restore-bank" class="button button-secondary" type="button">Restore default bank</button>
+              </div>
+              <details class="bank-help">
+                <summary>Editing questions.json</summary>
+                <p>Download the current bank and edit <code>questions.json</code> with any text editor. The download contains questions and references to their source files. Use Import JSON bank to load your edits in this browser. If you host your own copy, replace the adjacent JSON file and reload. Keep the same bank <code>id</code> and question IDs to preserve progress for unchanged questions.</p>
+                <pre>{
+  "schemaVersion": 1,
+  "id": "my-entrepreneurship-bank",
+  "title": "My study bank",
+  "examDate": "2026-12-11",
+  "lectureNames": {"1": "Introduction"},
+  "sourceFiles": {
+    "slides": {"1": "slides/L1.pdf"},
+    "papers": {"S24": "papers/S24.pdf"}
+  },
+  "questions": [{
+    "id": "G1-001", "lecture": 1, "kind": "generated",
+    "stem": "Which answer is correct?", "options": ["A", "B", "C", "D"],
+    "answer": 2, "explanation": "Why C is correct.",
+    "concept": "Example concept", "page": 12,
+    "slideTitle": "Example slide"
+  }]
+}</pre>
+                <p>Original items need <code>paper</code>, <code>number</code> and <code>examPage</code>; <code>keyPage</code> is optional. <code>page</code> links to the explanation slide. Use <code>slideLecture</code> to point at another deck, <code>slideSourceLecture</code> and <code>slideSourcePage</code> for a separate prompt slide, <code>additionalSlideSources</code> for more slide links, and <code>contextUrl</code> for a video or related exercise. A figure path such as <code>assets/G1-001.png</code> must be relative to the HTML. Lecture free response uses <code>kind:"lecture"</code>, <code>options:[]</code>, <code>answer:null</code> and <code>selfAssess:true</code>; generated questions need four options and original questions allow two to four.</p>
+              </details>
+            </section>
+          </div>
+        </section>
+
         <section id="empty-view" class="empty" aria-labelledby="empty-title" hidden>
           <h2 id="empty-title" class="empty-title" tabindex="-1"></h2>
           <p id="empty-message"></p>
@@ -1129,7 +1187,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section data-tour-step="3" data-tour-mode="parked" data-tour-target="quiz" data-tour-next="Show Devices" hidden>
       <p class="tour-feature">Parked cards leave the Study queue. Here you can review them whenever you want or select <strong>Unpark question</strong> to return a card to Study.</p>
     </section>
-    <section data-tour-step="4" data-tour-mode="practice" data-tour-target="progress-tools" hidden>
+    <section data-tour-step="4" data-tour-mode="settings" data-tour-target="progress-tools" hidden>
       <p id="tour-devices" class="tour-feature"></p>
     </section>
     <footer class="tour-footer">
@@ -1150,6 +1208,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let deadline = defaultDeadline;
     let consolidationDay = null;
     const intervals = [2, 4, 7, 14, 21];
+    const defaultReviewSettings = { mode: "growing", days: intervals.at(-1), retry: true, updatedAt: 0 };
+    const maximumFixedInterval = 365;
+    const reviewSettingsSignature = "study-review-settings/v1";
     const establishedRecallDays = 2;
     const recallTrendDays = 7;
     const activityTypes = {
@@ -1195,6 +1256,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const progressStoragePrefix = "tum-entrepreneurship-study-v5/";
     const retiredProgressKeys = /^tum-entrepreneurship-(?:study-(?:profile-v1|v[34])\/|legacy-sync-owner-v1$)/;
     let activeBank = embeddedBank;
+    let reviewSettingsRecordId = "";
     let questions = [];
     let questionById = new Map();
     let lectureTitles = new Map();
@@ -1204,13 +1266,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let storageKey = "";
     let activeBankRevision = "";
     let resumePending = false;
+    let invalidResumeLink = false;
     let historyQuestionId = null;
     const sourcesPreferenceKey = "tum-entrepreneurship-show-sources-v1";
     const slidePreviewPreferenceKey = "tum-entrepreneurship-slide-preview-v1";
+    const studyShortcutsPreferenceKey = "tum-entrepreneurship-study-shortcuts-v1";
     const tourPreferenceKey = "tum-entrepreneurship-quick-tour-v2";
     const chartViewPreferenceKey = "tum-entrepreneurship-chart-view-v1";
     let chartViewPreference = "";
     let slidePreviewPreference = null;
+    let studyShortcutsEnabled = true;
+    let reviewFormDirty = false;
     let revisionNotice = "";
     let lastStoredStateKey = null;
     let lastStoredStateText;
@@ -1400,6 +1466,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       consolidationDay = deadline ? localDay(calendarDate(deadline, -1)) : null;
       questions = activeBank.questions;
       questionById = new Map(questions.map(question => [question.id, question]));
+      reviewSettingsRecordId = "@study/review-settings";
+      while (questionById.has(reviewSettingsRecordId)) reviewSettingsRecordId += "~";
+      reviewFormDirty = false;
+      elements["review-settings-status"].textContent = "";
       lectureTitles = new Map(questions.filter(question => question.lectureTitle).map(question => [String(question.lecture), question.lectureTitle]));
       lectureValues = [...new Set(questions.map(question => String(question.lecture)))].sort((a, b) => Number(a) - Number(b));
       paperValues = [...new Set(questions.filter(question => question.kind === "original" && question.paper).map(question => question.paper))].sort();
@@ -1425,13 +1495,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ? `Exam ${dayFormatter.format(calendarDate(deadline))}`
         : "Lecture and exam practice";
       elements["bank-status"].textContent = `${activeBank.title} · ${questions.length} questions · ${custom ? "imported bank" : "default bank"}.${revisionNotice ? ` ${revisionNotice}` : ""}`;
+      elements["restore-bank"].disabled = !custom;
     }
 
     function loadState() {
       const signatures = questionSignatures();
       const initial = {
         records: Object.create(null), sessions: {}, drafts: {}, pendingPeeks: Object.create(null), day: "",
-        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent"
+        lecture: "all", origin: "all", paper: "all", mode: "practice", questionOrder: "slide", historySort: "recent",
+        reviewSettings: defaultReviewSettings
       };
       try {
         revisionNotice = "";
@@ -1472,11 +1544,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           ).map(id => [id, true])),
           day: typeof saved.day === "string" ? saved.day : "",
           sessions: Object.fromEntries(sessions),
-          mode: keepFilters && ["parked", "history"].includes(saved.mode) ? saved.mode : initial.mode,
+          mode: keepFilters && ["parked", "history", "settings"].includes(saved.mode) ? saved.mode : initial.mode,
           lecture: keepFilters && ["all", ...lectureValues].includes(saved.lecture) ? saved.lecture : "all",
           origin: keepFilters && ["all", "original", "generated", "lecture"].includes(saved.origin) ? saved.origin : "all",
           paper: keepFilters && ["all", ...paperValues].includes(saved.paper) ? saved.paper : "all",
           questionOrder: saved.questionOrder === "shuffle" ? "shuffle" : initial.questionOrder,
+          reviewSettings: validReviewSettings(saved.reviewSettings) ? saved.reviewSettings : defaultReviewSettings,
           historySort: Object.hasOwn(historyComparators, saved.historySort) ? saved.historySort : initial.historySort,
           questionSignatures: signatures,
           bankRevision: activeBankRevision
@@ -1550,6 +1623,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const localDrafts = state.drafts || {};
       const refreshed = loadState();
       refreshed.drafts = savedText === null ? refreshed.drafts : mergeDrafts(refreshed.drafts, localDrafts);
+      if (savedText !== null) {
+        refreshed.reviewSettings = latestReviewSettings(refreshed.reviewSettings, state.reviewSettings);
+        if (state.mode === "settings" || refreshed.mode === "settings") refreshed.mode = state.mode;
+      }
       state = refreshed;
       lastStoredStateText = savedText;
       return true;
@@ -1627,9 +1704,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function progressSnapshot() {
       const signatures = questionSignatures();
-      return Object.fromEntries(Object.entries(state.records).filter(([id]) => questionById.has(id)).map(([id, record]) => [
+      const records = Object.fromEntries(Object.entries(state.records).filter(([id]) => questionById.has(id)).map(([id, record]) => [
         id, { signature: signatures[id], record: normalizeProgressRecord(record) }
       ]));
+      if (state.reviewSettings.updatedAt) {
+        // Older clients ignore this entry and retain it when saving their other progress.
+        records[reviewSettingsRecordId] = { signature: reviewSettingsSignature, record: state.reviewSettings };
+      }
+      return records;
+    }
+
+    function validReviewSettings(settings) {
+      return settings && ["fixed", "growing"].includes(settings.mode) &&
+        Number.isSafeInteger(settings.days) && settings.days >= 1 && settings.days <= reviewDaysLimit(settings.mode) &&
+        typeof settings.retry === "boolean" && Number.isSafeInteger(settings.updatedAt) && settings.updatedAt > 0;
+    }
+
+    function reviewDaysLimit(mode) {
+      return mode === "fixed" ? maximumFixedInterval : intervals.at(-1);
+    }
+
+    function latestReviewSettings(current, incoming) {
+      if (incoming.updatedAt !== current.updatedAt) return incoming.updatedAt > current.updatedAt ? incoming : current;
+      return stableStringify(incoming) > stableStringify(current) ? incoming : current;
     }
 
     function mergeProgressRecords(local, incoming) {
@@ -1672,7 +1769,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function mergeProgress(snapshot) {
       const signatures = questionSignatures();
-      let changed = false;
+      const incomingSettings = snapshot[reviewSettingsRecordId];
+      const previousSettings = state.reviewSettings;
+      if (incomingSettings?.signature === reviewSettingsSignature && validReviewSettings(incomingSettings.record)) {
+        state.reviewSettings = latestReviewSettings(previousSettings, incomingSettings.record);
+      }
+      const settingsChanged = previousSettings !== state.reviewSettings;
+      let changed = settingsChanged;
       let matched = 0;
       for (const [id, item] of Object.entries(snapshot)) {
         if (!questionById.has(id) || item?.signature !== signatures[id] || !item.record ||
@@ -1684,7 +1787,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         Object.defineProperty(state.records, id, { value: merged, enumerable: true, writable: true, configurable: true });
         changed = true;
       }
-      return { changed, matched };
+      return { changed, matched, settingsChanged };
     }
 
     function renderSyncStatus(message) {
@@ -1784,6 +1887,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         url.hash = "";
         window.history.replaceState(null, "", url);
         if (!validLink) {
+          invalidResumeLink = true;
           elements["progress-tools"].open = true;
           elements["progress-status"].textContent = "This resume link is incomplete.";
         }
@@ -1799,18 +1903,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return url;
     }
 
-    async function copyResumeLink() {
+    async function copyResumeLink(event) {
       if (!syncKey) return;
+      const button = event.currentTarget;
       const url = resumeURL();
       try {
         await navigator.clipboard.writeText(url.href);
-        elements["copy-resume"].textContent = "Resume link copied";
+        button.textContent = "Resume link copied";
         elements.announcement.textContent = "Resume link copied. Keep it private.";
-        setTimeout(() => { elements["copy-resume"].textContent = "Copy resume link"; }, 2000);
+        setTimeout(() => { button.textContent = "Copy resume link"; }, 2000);
       } catch {
+        openDeviceSettings();
         const input = elements["pair-url"];
         input.value = url.href;
-        elements["progress-tools"].open = true;
         elements["pair-panel"].hidden = false;
         input.focus();
         input.select();
@@ -1949,7 +2054,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         record.recallStreak = (Number(record.recallStreak) || 0) + 1;
         const intervalIndex = Math.min(record.recallStreak - 1, intervals.length - 1);
         record.stage = Math.min(record.recallStreak, intervals.length - 1);
-        record.due = dueDateFor(intervals[intervalIndex], record.recallStreak);
+        const { mode, days } = state.reviewSettings;
+        record.due = mode === "fixed" ? localDay(calendarDate(state.day, days)) :
+          dueDateFor(Math.min(intervals[intervalIndex], days), record.recallStreak);
       }
       record.lastReviewed = state.day;
       return record.due;
@@ -2061,9 +2168,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function sessionForCurrentMode() {
       const session = state.sessions[currentKey()];
       if (!session) return startSession();
-      if (session.retryDelay !== retryDelay) {
+      if (session.retryDelay !== retryDelay || !state.reviewSettings.retry) {
         const firstPending = session.index + Number(Boolean(session.feedback));
-        session.items = session.items.filter((item, index) => index < firstPending || !item.retry);
+        if (session.items.slice(firstPending).some(item => item.retry)) {
+          session.items = session.items.filter((item, index) => index < firstPending || !item.retry);
+        }
         session.retryDelay = retryDelay;
       }
       if (state.mode !== "parked") {
@@ -2206,7 +2315,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!answered) {
         choice.type = "button";
         choice.dataset.answer = String(index);
-        choice.setAttribute("aria-keyshortcuts", String(index + 1));
+        if (studyShortcutsEnabled) choice.setAttribute("aria-keyshortcuts", String(index + 1));
       }
       const letter = document.createElement("span");
       letter.className = "choice-letter";
@@ -2243,7 +2352,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["origin-filter"].value = state.origin;
       elements["paper-filter"].value = state.paper;
       elements["question-order"].value = state.questionOrder;
-      elements["question-order-field"].hidden = state.mode !== "practice";
+      elements["filter-panel"].hidden = state.mode === "settings";
+      elements["daily-plan-details"].hidden = state.mode === "settings";
       const active = [state.lecture, state.origin, state.paper].filter(value => value !== "all").length;
       elements["filter-summary"].textContent = active ? `Filters (${active} active)` : "Filters";
       const parked = questions.filter(item => state.records[item.id]?.parked);
@@ -2267,6 +2377,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       toggle.setAttribute("aria-expanded", String(open));
       toggle.textContent = open ? "Hide sources" : "Show sources";
       elements["question-meta"].hidden = !open;
+      elements["settings-show-sources"].checked = open;
     }
 
     function referencedSlide() {
@@ -2317,6 +2428,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function setSlidePreviewPreference(saved) {
       slidePreviewPreference = saved === "true" || saved === "false" ? saved === "true" : null;
+      elements["settings-slide-preview"].value = slidePreviewPreference === null ? "auto" : String(slidePreviewPreference);
       const enabled = slidePreviewPreference ?? desktopSlideScreen.matches;
       elements["slide-preview-toggle"].setAttribute("aria-pressed", String(enabled));
       document.body.classList.toggle("slide-preview-enabled", enabled);
@@ -2379,7 +2491,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["assisted-reveal"].hidden = answered || freeResponse || !assisted;
       const revealWithFive = peekOpen && !elements["assisted-reveal"].hidden;
       elements["assisted-reveal-key"].hidden = !revealWithFive;
-      if (revealWithFive) elements["assisted-reveal"].setAttribute("aria-keyshortcuts", "5");
+      if (revealWithFive && studyShortcutsEnabled) elements["assisted-reveal"].setAttribute("aria-keyshortcuts", "5");
       else elements["assisted-reveal"].removeAttribute("aria-keyshortcuts");
       elements["slide-peek-note"].textContent = unscored || state.mode === "parked"
         ? "Read the slide, then try the question."
@@ -2469,7 +2581,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function addRetry(session, entry) {
-      if (entry.retry) return false;
+      if (entry.retry || !state.reviewSettings.retry) return false;
       let intervening = 0;
       let index = session.index + 1;
       for (; index < session.items.length && intervening < retryDelay; index += 1) {
@@ -2539,8 +2651,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["tour-next"].textContent = current.dataset.tourNext || "Done";
       tourHighlighted?.removeAttribute("data-tour-highlight");
       const target = current.dataset.tourTarget;
-      const copyResume = elements["copy-resume"];
-      tourHighlighted = target === "progress-tools" && !copyResume.hidden ? copyResume : elements[target];
+      tourHighlighted = elements[target];
       tour.toggleAttribute("data-walkthrough", Boolean(tourHighlighted));
       elements["progress-tools"].open = target === "progress-tools" || tourDevicePanelWasOpen;
       if (!tour.open) return;
@@ -2567,8 +2678,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       elements["tour-score"].hidden = true;
       elements["tour-review-note"].textContent = tourReviewHint;
       elements["tour-devices"].textContent = syncEnabled
-        ? "Use Copy resume link at the top of the page, then open that private link on your other device to pick up where you left off."
-        : "This copy saves progress in your browser. Use Download progress to make a backup or move it to another browser.";
+        ? "Copy your private resume link here or at the top of the page and open it on another device. Settings also lets you adjust review timing and back up your progress."
+        : "This copy saves progress in your browser. In Settings you can adjust review timing and use Download progress to move it to another browser.";
       tour.showModal();
       tourWasOpened = true;
       try { localStorage.setItem(tourPreferenceKey, "seen"); } catch { /* Remember within this tab. */ }
@@ -3221,6 +3332,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function renderStudyView(focus) {
+      elements["settings-view"].hidden = state.mode !== "settings";
+      if (state.mode === "settings") {
+        elements["question-view"].hidden = true;
+        elements["history-view"].hidden = true;
+        elements["empty-view"].hidden = true;
+        elements["history-actions"].hidden = true;
+        renderSlidePreview(false);
+        renderRail();
+        updateStudyProgress();
+        if (!reviewFormDirty) {
+          const { mode, days, retry } = state.reviewSettings;
+          elements["review-mode"].value = mode;
+          elements["review-days"].value = days;
+          elements["same-session-retries"].checked = retry;
+          updateReviewIntervalPreview();
+        }
+        if (focus) elements["settings-title"].focus();
+        return;
+      }
       if (state.mode === "history") {
         renderHistory(focus);
         return;
@@ -3247,6 +3377,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (focus) elements[question ? focus : "empty-title"].focus();
     }
 
+    function updateReviewIntervalPreview() {
+      const fixed = elements["review-mode"].value === "fixed";
+      const input = elements["review-days"];
+      input.max = reviewDaysLimit(elements["review-mode"].value);
+      elements["review-days-label"].textContent = fixed ? "Repeat every (days)" : "Maximum interval (days)";
+      const days = input.valueAsNumber;
+      const range = [...new Set(intervals.map(interval => Math.min(interval, days)))].join(" → ");
+      elements["review-intervals"].textContent = !input.validity.valid ? "Enter a whole number within the allowed range." :
+        fixed ? `Repeat every ${days} ${days === 1 ? "day" : "days"} after a successful review.` : `${range} ${days === 1 ? "day" : "days"}`;
+    }
+
+    function openDeviceSettings() {
+      if (!state) return;
+      syncStudyStateFromStorage();
+      state.mode = "settings";
+      render();
+      const panel = elements["progress-tools"];
+      panel.open = true;
+      panel.querySelector("summary").focus();
+    }
+
+    function setStudyShortcuts(saved) {
+      studyShortcutsEnabled = saved !== "false";
+      elements["settings-shortcuts"].checked = studyShortcutsEnabled;
+      for (const [id, key, title] of [
+        ["unknown-choice", "5"], ["assisted-reveal", "5"],
+        ["review-again", "R", "Press R to review again"], ["next-question", "Enter Space", "Enter or Space"]
+      ]) {
+        const button = elements[id];
+        if (studyShortcutsEnabled && (id !== "assisted-reveal" || !elements["assisted-reveal-key"].hidden)) {
+          button.setAttribute("aria-keyshortcuts", key);
+          if (title) button.title = title;
+        } else {
+          button.removeAttribute("aria-keyshortcuts");
+          button.removeAttribute("title");
+        }
+      }
+      for (const button of elements.choices.querySelectorAll("button[data-answer]")) {
+        if (studyShortcutsEnabled) button.setAttribute("aria-keyshortcuts", String(Number(button.dataset.answer) + 1));
+        else button.removeAttribute("aria-keyshortcuts");
+      }
+    }
+
+    function downloadJSON(name, payload) {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function parkCurrentQuestion() {
       if (refreshBeforeAction()) return;
       const session = currentSession();
@@ -3262,15 +3444,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       queueProgressSync();
     }
 
-    elements["question-meta-toggle"].addEventListener("click", () => {
-      const open = elements["question-meta"].hidden;
+    function saveSourcesPreference(open) {
       setQuestionSourcesOpen(open);
       try { localStorage.setItem(sourcesPreferenceKey, String(open)); } catch { /* Keep this tab usable. */ }
-    });
-    elements["slide-preview-toggle"].addEventListener("click", event => {
-      const saved = String(event.currentTarget.getAttribute("aria-pressed") !== "true");
+    }
+    function saveSlidePreviewPreference(saved) {
       setSlidePreviewPreference(saved);
-      try { localStorage.setItem(slidePreviewPreferenceKey, saved); } catch { /* Keep this tab usable. */ }
+      try {
+        if (saved === null) localStorage.removeItem(slidePreviewPreferenceKey);
+        else localStorage.setItem(slidePreviewPreferenceKey, saved);
+      } catch { /* Keep this tab usable. */ }
+    }
+    elements["question-meta-toggle"].addEventListener("click", () => saveSourcesPreference(elements["question-meta"].hidden));
+    elements["slide-preview-toggle"].addEventListener("click", event => {
+      saveSlidePreviewPreference(String(event.currentTarget.getAttribute("aria-pressed") !== "true"));
+    });
+    elements["settings-show-sources"].addEventListener("change", event => saveSourcesPreference(event.target.checked));
+    elements["settings-slide-preview"].addEventListener("change", event => {
+      saveSlidePreviewPreference(event.target.value === "auto" ? null : event.target.value);
+    });
+    elements["settings-shortcuts"].addEventListener("change", event => {
+      const saved = String(event.target.checked);
+      setStudyShortcuts(saved);
+      try { localStorage.setItem(studyShortcutsPreferenceKey, saved); } catch { /* Keep this tab usable. */ }
     });
     elements["slide-preview-image"].addEventListener("error", event => {
       if (!event.currentTarget.hasAttribute("src")) return;
@@ -3331,7 +3527,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     elements["next-question"].addEventListener("click", continueAfterFeedback);
     elements["review-again"].addEventListener("click", reviewCorrectAnswerAgain);
     document.addEventListener("keydown", event => {
-      if (event.defaultPrevented || event.repeat || event.isComposing ||
+      if (!studyShortcutsEnabled || event.defaultPrevented || event.repeat || event.isComposing ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const target = event.target;
       const view = elements["question-view"];
@@ -3435,18 +3631,57 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       queueProgressSync();
     });
     modeButtons.forEach(button => button.addEventListener("click", () => {
-      if (refreshBeforeAction()) return;
+      syncStudyStateFromStorage();
+      if (!state || blockedByExternalRevision) return;
       if (state.mode !== button.dataset.mode) historyQuestionId = null;
+      if (state.mode === "settings" && button.dataset.mode !== "settings") {
+        reviewFormDirty = false;
+        elements["review-settings-status"].textContent = "";
+      }
       state.mode = button.dataset.mode;
-      render();
+      render(state.mode === "settings" ? "settings-title" : undefined);
     }));
     elements["lecture-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.lecture = event.target.value; render(); });
     elements["origin-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.origin = event.target.value; render(); });
     elements["paper-filter"].addEventListener("change", event => { if (refreshBeforeAction()) return; state.paper = event.target.value; render(); });
     elements["question-order"].addEventListener("change", event => {
-      if (refreshBeforeAction()) return;
-      state.questionOrder = event.target.value;
+      const order = event.target.value;
+      syncStudyStateFromStorage();
+      if (!state || blockedByExternalRevision) return;
+      state.questionOrder = order;
       render();
+    });
+    elements["review-mode"].addEventListener("change", event => {
+      const mode = event.target.value;
+      elements["review-days"].value = state.reviewSettings.mode === mode ? state.reviewSettings.days :
+        mode === "fixed" ? intervals[0] : defaultReviewSettings.days;
+      updateReviewIntervalPreview();
+    });
+    elements["review-settings"].addEventListener("input", () => {
+      reviewFormDirty = true;
+      elements["review-settings-status"].textContent = "";
+      updateReviewIntervalPreview();
+    });
+    elements["review-settings"].addEventListener("submit", event => {
+      event.preventDefault();
+      if (!state || !event.currentTarget.reportValidity()) return;
+      const mode = elements["review-mode"].value;
+      const days = elements["review-days"].valueAsNumber;
+      const retry = elements["same-session-retries"].checked;
+      syncStudyStateFromStorage();
+      const status = elements["review-settings-status"];
+      if (blockedByExternalRevision) {
+        status.textContent = "Reload to use the current question bank before saving.";
+        return;
+      }
+      const updatedAt = Math.max(Date.now(), state.reviewSettings.updatedAt + 1);
+      const settings = { mode, days, retry, updatedAt };
+      if (!validReviewSettings(settings)) return;
+      state.reviewSettings = settings;
+      reviewFormDirty = false;
+      status.textContent = "Review schedule saved.";
+      render();
+      queueProgressSync();
     });
     elements["parked-select"].addEventListener("change", event => {
       if (refreshBeforeAction()) return;
@@ -3474,6 +3709,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         queueProgressSync();
       }
     });
+    elements["download-bank"].addEventListener("click", () => {
+      if (!state) return;
+      syncStudyStateFromStorage();
+      downloadJSON("questions.json", activeBank);
+    });
     elements["import-bank"].addEventListener("click", () => elements["bank-file"].click());
     elements["bank-file"].addEventListener("change", async event => {
       const file = event.target.files?.[0];
@@ -3481,6 +3721,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       try {
         const candidate = validateBank(withCompatibleEmbeddedFigures(JSON.parse(await file.text())));
         configureBank(candidate, true);
+        state.mode = "settings";
         try {
           localStorage.setItem(customBankKey, JSON.stringify(candidate));
         } catch {
@@ -3498,12 +3739,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       try { localStorage.removeItem(customBankKey); } catch { /* Reload still restores the embedded bank if storage is unavailable. */ }
       window.location.reload();
     });
-    elements["progress-link"].addEventListener("click", () => {
-      const panel = elements["progress-tools"];
-      panel.open = true;
-      panel.querySelector("summary").focus();
-    });
+    elements["progress-link"].addEventListener("click", openDeviceSettings);
     elements["copy-resume"].addEventListener("click", copyResumeLink);
+    elements["settings-copy-resume"].addEventListener("click", copyResumeLink);
     elements["open-tour"].addEventListener("click", event => openQuickTour(event.currentTarget));
     elements["tour-skip"].addEventListener("click", closeQuickTour);
     elements["tour-back"].addEventListener("click", () => showTourStep(tourStep - 1));
@@ -3581,12 +3819,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!state) return;
       syncStudyStateFromStorage();
       const snapshot = { schemaVersion: 1, bank: activeBank.id, records: progressSnapshot() };
-      const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot)], { type: "application/json" }));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "study-progress.json";
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadJSON("study-progress.json", snapshot);
       elements["progress-status"].textContent = "Progress file downloaded.";
     });
     elements["import-progress"].addEventListener("click", () => elements["progress-file"].click());
@@ -3605,7 +3838,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (result.changed) render();
         elements["progress-status"].textContent = result.matched
           ? `Merged progress for ${result.matched} question${result.matched === 1 ? "" : "s"}.`
-          : "No question records in this file match the current bank.";
+          : result.settingsChanged ? "Review schedule imported." : "No question records in this file match the current bank.";
         queueProgressSync();
       } catch (error) {
         elements["progress-status"].textContent = error instanceof SyntaxError ? "Choose a valid progress JSON file." : error.message;
@@ -3630,6 +3863,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       if (event.key === sourcesPreferenceKey) {
         setQuestionSourcesOpen(event.newValue === "true");
+        return;
+      }
+      if (event.key === studyShortcutsPreferenceKey) {
+        setStudyShortcuts(event.newValue);
         return;
       }
       if (event.key === syncKeyStorage && syncEnabled && syncKeyPattern.test(event.newValue || "") && event.newValue !== syncKey) {
@@ -3695,6 +3932,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return;
       }
       configureBank(selected, custom);
+      if (invalidResumeLink) state.mode = "settings";
       if (status) elements["bank-status"].textContent += ` ${status}`;
       if (resumePending || moveToOrigin) {
         resumePending = true;
@@ -3723,6 +3961,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let savedSlidePreview = null;
     try { savedSlidePreview = localStorage.getItem(slidePreviewPreferenceKey); } catch { /* Use the screen default. */ }
     setSlidePreviewPreference(savedSlidePreview);
+    try { setStudyShortcuts(localStorage.getItem(studyShortcutsPreferenceKey)); } catch { /* Use the default. */ }
     resumePending = connectProgress();
     initializeBank();
   </script>
