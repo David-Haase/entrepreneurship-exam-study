@@ -1,3 +1,7 @@
 dist/
 .netlify/
 node_modules/
+.devin/config.local.json
+test-results/
+playwright-report/
+.evidence/

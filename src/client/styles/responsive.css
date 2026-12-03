@@ -1,0 +1,104 @@
+.daily-plan-details summary {
+  margin-top: 0.4rem; color: var(--action); font-size: 0.82rem; cursor: pointer;
+}
+.daily-plan-details p { color: var(--secondary); font-size: 0.8rem; margin-top: 0.25rem; }
+@media (max-width: 47rem) {
+  .site-head { padding-block: 0.55rem 0.32rem; gap: 0.14rem 0.7rem; }
+  .site-head h1 { font-size: 1.26rem; }
+  .site-head p { font-size: 0.8rem; }
+  .site-meta { gap: 0.1rem 0.55rem; }
+  .site-meta .text-button { min-height: 2rem; padding-block: 0.2rem; font-size: 0.78rem; }
+  .layout { gap: 0.6rem; }
+  .rail { display: contents; }
+  .study-settings { grid-row: 3; padding: 0.55rem 0.2rem; }
+  .daily-plan { margin-top: 0.45rem; padding: 0.5rem 0.65rem; }
+  .daily-plan .plan-metrics { margin: 0; }
+  .plan-metrics dd { line-height: 1.2; }
+  .daily-plan-details { margin-block: 0.2rem 0; }
+  .mode { min-height: 2.75rem; }
+  .sheet { padding: 0.85rem 0.8rem 1rem; border-radius: 13px; }
+  .question-context { grid-template-columns: minmax(0, 1fr) auto; gap: 0.28rem 0.5rem; font-size: 0.78rem; }
+  .question-origin { grid-column: 1 / -1; }
+  #question-meta-toggle { padding-inline: 0.4rem; }
+  .slide-preview { margin-top: 0.65rem; padding: 0.45rem; }
+  .slide-expand { min-height: 2.75rem; }
+  .slide-viewer { width: min(94vw, calc((90dvh - 3.25rem) * var(--slide-ratio))); }
+  .slide-preview img { max-height: 10.5rem; }
+  .slide-peek-open .slide-preview img { max-height: none; }
+  .progress-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.65rem; }
+  .recall-trend, .status-chart { padding-inline: 0.65rem; }
+  .recall-day { font-size: 0.62rem; }
+  .history-filters input[type="search"] { flex-basis: 100%; }
+  .history-row { padding: 0.52rem 0.6rem; font-size: 0.9rem; }
+  .question { margin: 0.35rem 0 0.7rem; font: 680 1rem/1.32 var(--sans); letter-spacing: -0.018em; }
+  .choice { margin-bottom: 0.34rem; }
+  .choice-row { min-height: 2.75rem; padding: 0.43rem 0.58rem; gap: 0.42rem; align-items: start; font-size: 0.89rem; line-height: 1.32; }
+  .choice-letter { width: 1.32rem; height: 1.32rem; }
+  button.unknown-choice { margin-top: 0.34rem; align-items: center; }
+  .question-actions { gap: 0.6rem; margin-top: 0.45rem; }
+  .feedback { margin-top: 0.7rem; padding-top: 0.7rem; }
+  .feedback-title { font-size: 1rem; line-height: 1.3; }
+  .feedback .explanation, .feedback .feedback-note { font-size: 0.89rem; line-height: 1.42; }
+  .study-settings summary, .daily-plan-details summary { padding-block: 0.35rem; }
+}
+@media (width > 47rem) {
+  .sidebar-toggle {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    min-height: 2.75rem;
+    margin-bottom: 0.3rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--control-radius);
+    background: transparent;
+    color: var(--secondary);
+  }
+  .sidebar-toggle:hover { background: var(--soft); color: var(--action); }
+  .sidebar-icon {
+    display: block;
+    flex: 0 0 auto;
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mode { justify-content: flex-start; gap: 0.55rem; }
+  .mode-number { margin-left: auto; }
+  .layout[data-sidebar-collapsed] {
+    grid-template-columns: minmax(3rem, 3rem) minmax(0, 1fr);
+    column-gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+  [data-sidebar-collapsed] :is(#sidebar-controls, #sidebar-progress, .mode-number) { display: none; }
+  [data-sidebar-collapsed] .modes { padding-bottom: 0.55rem; }
+  [data-sidebar-collapsed] .mode {
+    position: relative;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 0;
+  }
+  [data-sidebar-collapsed] .mode-label {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: calc(100% + 0.4rem);
+    padding: 0.24rem 0.5rem;
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.78rem;
+    pointer-events: none;
+    opacity: 0;
+  }
+  [data-sidebar-collapsed] .mode:is(:hover, :focus-visible) .mode-label { opacity: 1; }
+  [data-sidebar-collapsed] .sidebar-chevron {
+    transform: scaleX(-1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@media (width > 47rem) and (prefers-reduced-motion: no-preference) {
+  .layout { transition: grid-template-columns 160ms ease-out, column-gap 160ms ease-out; }
+}

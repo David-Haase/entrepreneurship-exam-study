@@ -3,11 +3,36 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:lambda": "node scripts/build-lambda.ts",
+    "test": "node --test \"tests/{unit,server,content}/**/*.test.ts\"",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p tsconfig.e2e.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@aws-sdk/client-lambda": "3.1184.0",
     "@aws-sdk/client-s3": "3.1184.0",
     "@netlify/blobs": "11.1.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@netlify/zip-it-and-ship-it": "16.6.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0"
   }
 }

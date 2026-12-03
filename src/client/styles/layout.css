@@ -1,0 +1,91 @@
+.site {
+  width: min(100% - 3rem, 73rem);
+  margin-inline: auto;
+  padding-bottom: 4rem;
+}
+
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  row-gap: 0.18rem;
+  padding-block: clamp(0.85rem, 2.3vw, 1.9rem) 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-head h1 {
+  font: 745 clamp(1.6rem, 2.65vw, 2.05rem)/1.12 var(--sans);
+  letter-spacing: -0.047em;
+}
+
+.site-head p { color: var(--secondary); font-size: 0.875rem; }
+.site-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.1rem 0.75rem; }
+.site-meta .text-button { font-weight: 620; text-decoration: none; }
+#copy-resume {
+  padding-inline: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--paper);
+  color: var(--action);
+}
+#copy-resume:hover { background: var(--soft); }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(10.5rem, 13rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.65rem, 5vw, 4.25rem);
+  margin-top: clamp(0.9rem, 3vw, 1.65rem);
+}
+
+.rail { padding-top: 0.45rem; min-width: 0; }
+.modes {
+  display: grid;
+  gap: 0.2rem;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.mode {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  align-items: center;
+  min-height: 2.6rem;
+  width: 100%;
+  padding: 0.33rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--secondary);
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.mode[aria-pressed="true"] {
+  color: var(--action);
+  background: var(--soft);
+  border-color: #d0ddfb;
+  font-weight: 690;
+}
+
+.mode:hover { background: var(--soft); }
+.mode-number { border-radius: 5px; padding: 0.05rem 0.28rem; background: var(--paper); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.sidebar-toggle, .mode-icon { display: none; }
+.filter-panel summary { display: none; }
+.filters { display: grid; gap: 0.9rem; margin-top: 1.15rem; }
+.field { display: grid; gap: 0.32rem; min-width: 0; }
+.field label { color: var(--secondary); font-size: 0.8rem; font-weight: 650; }
+.field select {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.28rem 0.42rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.storage-note { margin-top: 1rem; color: var(--secondary); font-size: 0.78rem; }

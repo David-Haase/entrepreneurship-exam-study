@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/build.mjs --netlify --source-pdfs course-pdfs"
+  command = "npm run build"
   publish = "dist/client"
 
 [[headers]]
@@ -7,3 +7,9 @@
   [headers.values]
     Referrer-Policy = "no-referrer"
     X-Content-Type-Options = "nosniff"
+
+# Vite output under /static/ is content-hashed, so it never changes under the same name.
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
