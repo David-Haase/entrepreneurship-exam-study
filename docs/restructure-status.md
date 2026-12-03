@@ -2,7 +2,7 @@
 
 Live tracker for the `restructure/architecture` branch. Updated at every checkpoint; removed when the branch merges.
 
-**Updated:** 2026-12-03 20:55 CET
+**Updated:** 2026-12-03 20:57 CET
 
 **Production:** untouched. Nothing pushed or deployed. Lambda redeploys only with David's go-ahead.
 
@@ -39,6 +39,8 @@ Live tracker for the `restructure/architecture` branch. Updated at every checkpo
 - `npm run check` is the full gate (D17): format, lint, types, server tests, build, and the browser suite against its own fresh build on port 4175. Green; mutation check catches all 5 breaks.
 - Pre-Vite leftovers deleted (`app.html`, `scripts/build.mjs`, `scripts/preview.mjs`, `course-pdfs/`, the two one-off e2e skills); moved client code formatted with Prettier (minified JS and CSS identical before and after).
 
+- `README.md` (run, check, structure, editing questions; slide-preview command proven) and CI (`.github/workflows/ci.yml`: `npm run check` on macOS because the screenshots are macOS renders; actions pinned by commit). The leftover Sites section in `aws/README.md` is gone.
+
 ## In progress
 
 - Design agent `96576c82`: module plan for the client split (module map, state model, ESLint constraints, `course.json`, step sequence, unit tests). Gemini critiques the plan before implementation starts.
@@ -48,7 +50,7 @@ Live tracker for the `restructure/architecture` branch. Updated at every checkpo
 1. Split `main.js` into typed `core/`, `state/`, `ui/` modules with the D16 constraints, deleting phase-A legacy (D15) instead of porting it. Course metadata moves to `course.json`; unit tests for `core/`. Suite green after each step.
 2. Phase C clean-cut release on the branch: content update (D14, C4, C8), one-rule server, migration-dependent fallbacks removed, S3 migration script with dry run, D13 and the F1/F4/F5 fixes, deliberate e2e updates.
 3. Cut the e2e suite down to lean user journeys (D17); it must still catch every mutation.
-4. Docs (README, deployment, content authoring) and CI.
+4. Deployment runbook (D3: resources, IAM policies, deploy-preview check, rollback); CI moves to Linux after the suite cut.
 5. Gemini audit of the whole branch, Luna verification pass, commits in logical steps; deploy and migration only with David.
 
 ## Needs David
