@@ -24,6 +24,7 @@ import {
   questionSignatures as signaturesOf,
   stableStringify
 } from "./core/fingerprint.ts";
+import course from "virtual:course";
 
 const elements = {};
 for (const element of document.querySelectorAll("[id]")) elements[element.id] = element;
@@ -55,30 +56,6 @@ const retryDelay = 15;
 const minimumRetryDelay = 10;
 const narrowScreen = window.matchMedia("(max-width: 47rem)");
 const desktopSlideScreen = window.matchMedia("(min-width: 64rem)");
-const paperNames = {
-  W22: "Winter 2022/23",
-  S23: "Summer 2023",
-  W23: "Winter 2023/24",
-  S24: "Summer 2024",
-  W24: "Winter 2024/25",
-  S25: "Summer 2025"
-};
-const knownLectureNames = {
-  0: "Historical exam material",
-  1: "Introduction",
-  2: "Entrepreneurial personality",
-  3: "Opportunity identification",
-  4: "Opportunity development",
-  5: "Arctis",
-  6: "Beautechful",
-  7: "Structuring opportunities / Business Model Canvas",
-  8: "Funding for Innovators",
-  10: "Resource mobilization and negotiation",
-  11: "Entrepreneurial teams",
-  12: "Circular economy",
-  13: "Market entry and growth",
-  14: "Course wrap-up"
-};
 const embeddedBank = JSON.parse(elements.questions.textContent);
 let defaultBank = embeddedBank;
 const customBankKey = `tum-entrepreneurship-custom-bank-v2/${encodeStorageId(embeddedBank.id)}`;
@@ -100,7 +77,6 @@ let samplingPreferences = defaultSamplingPreferences();
 let reviewSettingsRecordId = "";
 let questions = [];
 let questionById = new Map();
-let lectureTitles = new Map();
 let lectureValues = [];
 let paperValues = [];
 let state = null;
@@ -303,14 +279,7 @@ function validateBank(bank) {
       (typeof question.figureRevision !== "string" || !/^[a-f0-9]{64}$/.test(question.figureRevision))
     )
       throw new Error(`${question.id}: figureRevision must be a SHA-256 hash.`);
-    for (const key of [
-      "figureAlt",
-      "figureCaption",
-      "disputeNote",
-      "lectureTitle",
-      "contextTitle",
-      "slideSourceTitle"
-    ]) {
+    for (const key of ["figureAlt", "figureCaption", "disputeNote", "contextTitle", "slideSourceTitle"]) {
       if (question[key] !== undefined && typeof question[key] !== "string")
         throw new Error(`${question.id}: ${key} must be a string.`);
     }
@@ -436,12 +405,7 @@ function storeSamplingPreferences() {
 }
 
 function lectureDisplayName(number) {
-  return (
-    activeBank.lectureNames?.[String(number)] ||
-    lectureTitles.get(String(number)) ||
-    knownLectureNames[String(number)] ||
-    `Lecture ${number}`
-  );
+  return activeBank.lectureNames?.[String(number)] || course.lectureNames[String(number)] || `Lecture ${number}`;
 }
 
 function sourcePath(group, id, fallback) {
@@ -470,8 +434,7 @@ function withCompatibleEmbeddedFigures(bank) {
 
 function lectureFilterLabel(number) {
   const name = lectureDisplayName(number);
-  if (String(number) === "0") return name;
-  if (["5", "6", "8", "12"].includes(String(number))) return name;
+  if (course.nameOnlyLectures.some(lecture => String(lecture) === String(number))) return name;
   return `Lecture ${number}: ${name}`;
 }
 
@@ -486,11 +449,6 @@ function configureBank(bank, custom = false) {
   while (questionById.has(reviewSettingsRecordId)) reviewSettingsRecordId += "~";
   reviewFormDirty = false;
   elements["review-settings-status"].textContent = "";
-  lectureTitles = new Map(
-    questions
-      .filter(question => question.lectureTitle)
-      .map(question => [String(question.lecture), question.lectureTitle])
-  );
   lectureValues = [...new Set(questions.map(question => String(question.lecture)))].sort(
     (a, b) => Number(a) - Number(b)
   );
@@ -506,7 +464,9 @@ function configureBank(bank, custom = false) {
   elements["lecture-filter"].replaceChildren(...lectureOptions);
   const paperOptions = [
     new Option("All exam papers", "all"),
-    ...paperValues.map(paper => new Option(paperNames[paper] ? `${paperNames[paper]} (${paper})` : paper, paper))
+    ...paperValues.map(
+      paper => new Option(course.paperNames[paper] ? `${course.paperNames[paper]} (${paper})` : paper, paper)
+    )
   ];
   elements["paper-filter"].replaceChildren(...paperOptions);
   activeBankRevision = bankIdentity(activeBank);
@@ -1195,7 +1155,7 @@ function scopedQuestions() {
 
 function originText(question) {
   if (question.kind === "original") {
-    const paper = paperNames[question.paper] || question.paper;
+    const paper = course.paperNames[question.paper] || question.paper;
     return `Original exam question · ${paper}${question.number !== undefined ? ` · Q${question.number}` : ""}`;
   }
   if (question.kind === "lecture") return "Lecture question";
@@ -1517,7 +1477,7 @@ function appendAdditionalSlides(sources) {
 function addCitation(question, adaptedExam) {
   const originTextNode = elements.origin;
   originTextNode.textContent = adaptedExam
-    ? `Adapted from ${paperNames[question.paper] || question.paper} · Q${question.number}`
+    ? `Adapted from ${course.paperNames[question.paper] || question.paper} · Q${question.number}`
     : originText(question);
   const lecture = Number(question.slideLecture ?? question.lecture);
   if (question.page) {
@@ -1554,14 +1514,14 @@ function addCitation(question, adaptedExam) {
   if (isOriginal && question.examPage)
     appendSourceLink(
       elements["exam-source"],
-      `${paperNames[question.paper] || question.paper}, PDF page ${question.examPage}`,
+      `${course.paperNames[question.paper] || question.paper}, PDF page ${question.examPage}`,
       sourcePath("papers", question.paper, `papers/${encodeURIComponent(question.paper)}.pdf`) +
         `#page=${question.examPage}`
     );
   if (isOriginal && question.keyPage)
     appendSourceLink(
       elements["key-source"],
-      `${paperNames[question.paper] || question.paper}, PDF page ${question.keyPage}`,
+      `${course.paperNames[question.paper] || question.paper}, PDF page ${question.keyPage}`,
       sourcePath("papers", question.paper, `papers/${encodeURIComponent(question.paper)}.pdf`) +
         `#page=${question.keyPage}`
     );
@@ -2170,7 +2130,9 @@ function showTourStep(index) {
 
 function openQuickTour(opener = null) {
   if (!state || tour.open || document.querySelector("dialog[open]")) return;
-  const exampleId = scenarioVariants.has("W23-27") ? "W23-27" : scenarioVariants.keys().next().value;
+  const exampleId = scenarioVariants.has(course.tour.sampleQuestionId)
+    ? course.tour.sampleQuestionId
+    : scenarioVariants.keys().next().value;
   tourSampleQuestion = questionById.get(exampleId);
   tourSections = allTourSections.filter(
     section => tourSampleQuestion || section.dataset.tourTarget !== "sample-settings"
@@ -3576,8 +3538,8 @@ elements["tour-review"].addEventListener("click", () => {
     "Sample queued. In Study, this returns after 10–15 other questions when the queue allows.";
 });
 elements["tour-expand-slide"].addEventListener("click", () => {
-  const href = "slides/L4.pdf#page=11";
-  openSlideViewer(href, "Opportunity development and planning", slidePreviewAsset(href));
+  const { href, title } = course.tour.slide;
+  openSlideViewer(href, title, slidePreviewAsset(href));
 });
 elements["tour-park"].addEventListener("click", () => {
   elements["tour-review-note"].textContent = "Sample parked. In Study, you can bring it back from the Parked tab.";
