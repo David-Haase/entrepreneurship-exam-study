@@ -81,7 +81,7 @@ export function studyClient(
       new Request(url, {
         method: body === undefined ? "GET" : "PUT",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-        body: body === undefined ? undefined : JSON.stringify(body)
+        ...(body !== undefined && { body: JSON.stringify(body) })
       })
     );
 }
@@ -113,7 +113,12 @@ export interface StoredObject {
  */
 export function mockS3Bucket(t: TestContext) {
   const objects = new Map<string, StoredObject>();
-  const puts: { Key?: string; IfMatch?: string; IfNoneMatch?: string; ContentType?: string }[] = [];
+  const puts: {
+    Key?: string | undefined;
+    IfMatch?: string | undefined;
+    IfNoneMatch?: string | undefined;
+    ContentType?: string | undefined;
+  }[] = [];
   const signals: (AbortSignal | undefined)[] = [];
   let version = 0;
   let failure: Error | undefined;

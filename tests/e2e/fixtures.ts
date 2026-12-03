@@ -154,8 +154,9 @@ export async function prepareContext(context: BrowserContext, { tourSeen = true 
     await context.addInitScript(key => {
       try {
         localStorage.setItem(key, "seen");
-      } catch {
+      } catch (error) {
         // about:blank has no storage.
+        if (!(error instanceof DOMException)) throw error;
       }
     }, KEYS.tour);
   }

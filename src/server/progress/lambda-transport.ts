@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import { InvokeCommand, LambdaClient } from "@aws-sdk/client-lambda";
 import { getDeployStore } from "@netlify/blobs";
-import { isObject } from "../../shared/json.ts";
+import { isObject } from "../../shared/decode.ts";
 import { progressApiPath } from "../../shared/progress.ts";
 import { parseJson } from "./http.ts";
 import type { Upstream, UpstreamRequest } from "./proxy.ts";
@@ -70,7 +70,10 @@ async function invoke(client: LambdaClient, functionName: string, request: Upstr
 
   const result = parseJson(new TextDecoder("utf-8", { fatal: true }).decode(Payload), "AWS progress response");
   if (!isLambdaResult(result)) throw new Error("Invalid AWS progress response");
-  return new Response(result.body, { status: result.statusCode, headers: result.headers });
+  return new Response(result.body, {
+    status: result.statusCode,
+    ...(result.headers !== undefined && { headers: result.headers })
+  });
 }
 
 /** The function and region of the deploy's progress Lambda; throws before any network call when either is missing. */
@@ -84,9 +87,9 @@ function lambdaTarget(): { functionName: string; region: string } {
 /** The invoke-only credentials kept in the deploy's Blobs store. */
 async function invokeCredentials(): Promise<Credentials> {
   const store = getDeployStore({ name: "study-sync-private", consistency: "strong" });
-  // A missing key reads as null, although the typings promise a string.
-  const text = (await store.get("aws-lambda-invoke", { type: "text" })) as string | null;
-  const credentials = text === null ? null : parseJson(text, "The AWS invoke credentials blob");
+  // A missing key reads as null at runtime, although the typings promise a string.
+  const text: unknown = await store.get("aws-lambda-invoke", { type: "text" });
+  const credentials = typeof text === "string" ? parseJson(text, "The AWS invoke credentials blob") : null;
   if (!isCredentials(credentials)) throw new Error("AWS progress invocation credentials are missing");
   return credentials;
 }

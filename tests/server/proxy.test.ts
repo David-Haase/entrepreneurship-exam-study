@@ -183,7 +183,7 @@ test("forwards Content-Type only from a PUT that sent one, so the API still refu
           new Request(request, {
             method,
             headers: { ...headers, Authorization: `Bearer ${key}` },
-            body: method === "PUT" ? body : undefined
+            ...(method === "PUT" && { body })
           })
         ),
       key

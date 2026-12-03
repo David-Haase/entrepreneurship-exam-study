@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { isObject } from "../../shared/json.ts";
+import { isObject, parseJson as parseUntrustedJson } from "../../shared/decode.ts";
 import type { ProgressDocument, ProgressEntry } from "../../shared/progress.ts";
 import {
   isJsonMediaType,
@@ -102,13 +102,14 @@ async function readProgress(request: Request): Promise<ProgressDocument | Respon
   if (!isJsonMediaType(request.headers.get("Content-Type"))) return jsonError(415, "expected_json");
   const body = await readBoundedBody(request);
   if (!body) return jsonError(413, "progress_too_large");
-  let progress: unknown;
+  let decoded: string;
   try {
-    progress = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
+    decoded = new TextDecoder("utf-8", { fatal: true }).decode(body);
   } catch {
     return jsonError(400, "invalid_progress");
   }
-  return isProgressDocument(progress) ? progress : jsonError(400, "invalid_progress");
+  const parsed = parseUntrustedJson(decoded);
+  return parsed.ok && isProgressDocument(parsed.value) ? parsed.value : jsonError(400, "invalid_progress");
 }
 
 /** The method and slot of a request, or the 405, 401 or 400 that refuses it. */

@@ -1,12 +1,13 @@
-// The bank fingerprint and storage ids: a change here changes every revision, signature or key (contract).
+// The bank fingerprint and storage ids: changing either resets revisions, signatures or browser storage keys.
 import type { Question } from "./types.ts";
 
 export function stableStringify(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
   if (value && typeof value === "object") {
-    return `{${Object.keys(value)
-      .sort()
-      .map(key => `${JSON.stringify(key)}:${stableStringify((value as Record<string, unknown>)[key])}`)
+    // Sorted by UTF-16 code units, matching Array.prototype.sort.
+    return `{${Object.entries(value)
+      .sort(([left], [right]) => (left < right ? -1 : 1))
+      .map(([key, item]) => `${JSON.stringify(key)}:${stableStringify(item)}`)
       .join(",")}}`;
   }
   return JSON.stringify(value);
@@ -31,7 +32,7 @@ export function encodeStorageId(id: string): string {
   return codeUnits.join("");
 }
 
-/** `aliases` (D15 C4, phase C) maps a signature to the earlier one whose progress it keeps. */
+/** Maps each question id to its content signature, applying preserved aliases where configured. */
 export function questionSignatures(
   questions: readonly Question[],
   aliases?: Readonly<Record<string, string>>

@@ -141,7 +141,7 @@ test("reports an unavailable store to onError and answers 503 without the failur
     new Request(`https://progress.invalid/api/progress?bank=${encodeURIComponent(bank)}`, {
       method,
       headers: { Authorization: `Bearer ${newKey()}`, "Content-Type": "application/json" },
-      body: method === "PUT" ? JSON.stringify({ revision: 0, records }) : undefined
+      ...(method === "PUT" && { body: JSON.stringify({ revision: 0, records }) })
     });
   for (const method of ["GET", "PUT"]) {
     const errors: unknown[] = [];

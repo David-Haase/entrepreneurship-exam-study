@@ -1,10 +1,12 @@
 import {
+  KEYS,
   NOW,
   ORIGIN,
   answer,
   choice,
   currentCard,
   deviceKey,
+  encodeStorageId,
   expect,
   nextQuestion,
   openApp,
@@ -249,4 +251,41 @@ test("an external bank revision blocks the next local save and progress PUT", as
   } finally {
     await second.close();
   }
+});
+
+test("unreadable local progress is left byte-identical after an answer while sync keeps working", async ({ page }) => {
+  const key = "a".repeat(64);
+  const { bank } = await studyData();
+  const storageKey = `${KEYS.profilePrefix}${key}/${encodeStorageId(bank.id)}`;
+  const corrupt = "{ broken progress json";
+  const calls = await stubProgress(page, method => {
+    if (method === "GET") return { status: 200, body: { revision: 0, records: {} } };
+    if (method === "PUT") return { status: 200, body: { revision: 1 } };
+    return { status: 500, body: {} };
+  });
+  await page.addInitScript(
+    ({ deviceStorageKey, deviceId, progressStorageKey, raw }) => {
+      if (location.origin === "null") return;
+      if (localStorage.getItem(deviceStorageKey) === null) localStorage.setItem(deviceStorageKey, deviceId);
+      if (localStorage.getItem(progressStorageKey) === null) localStorage.setItem(progressStorageKey, raw);
+    },
+    { deviceStorageKey: KEYS.device, deviceId: key, progressStorageKey: storageKey, raw: corrupt }
+  );
+
+  await openApp(page);
+  calls.length = 0;
+
+  const card = await answer(page, "correct");
+  await progressSavesSettled(page);
+  await expectCalls(calls, [
+    { method: "GET", status: 200 },
+    { method: "PUT", status: 200 }
+  ]);
+  await expect(page.locator("#sync-status")).toHaveText("Progress synced.");
+  await expect(page.locator("#storage-note")).toBeHidden();
+  expect(await page.evaluate(name => localStorage.getItem(name), storageKey)).toBe(corrupt);
+  expect(calls[1]?.requestBody).toMatchObject({
+    revision: 0,
+    records: { [card.id]: { signature: expect.any(String), record: { lastResult: "correct", recallAttempts: 1 } } }
+  });
 });

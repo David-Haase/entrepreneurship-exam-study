@@ -7,7 +7,12 @@ import { createProgressProxy, type Upstream } from "./proxy.ts";
 export function createInProcessUpstream(store: ProgressStore): Upstream {
   return ({ method, query, headers, body, signal }) =>
     handleProgress(
-      new Request(`https://progress.invalid${progressApiPath}?${query}`, { method, headers, body, signal }),
+      new Request(`https://progress.invalid${progressApiPath}?${query}`, {
+        method,
+        headers,
+        ...(body !== undefined && { body }),
+        signal
+      }),
       store
     );
 }

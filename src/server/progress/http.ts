@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { parseJson as parseUntrustedJson } from "../../shared/decode.ts";
 
 export const maxBodyBytes = 1024 * 1024;
 
@@ -42,11 +43,9 @@ export function unavailable(error: unknown, onError: ErrorReporter): Response {
  * text it failed on: saved progress or invoke credentials must not reach the logs.
  */
 export function parseJson(text: string, what: string): unknown {
-  try {
-    return JSON.parse(text);
-  } catch {
-    throw new Error(`${what} is not valid JSON`);
-  }
+  const parsed = parseUntrustedJson(text);
+  if (!parsed.ok) throw new Error(`${what} is not valid JSON`);
+  return parsed.value;
 }
 
 export function isJsonMediaType(contentType: string | null): boolean {

@@ -21,12 +21,14 @@ export default defineConfig({
     reducedMotion: "reduce",
     trace: "retain-on-failure"
   },
-  webServer: process.env.E2E_BASE_URL
-    ? undefined
+  ...(process.env.E2E_BASE_URL
+    ? {}
     : {
-        command: `npm run build && npx vite preview --host 127.0.0.1 --port ${String(ownServerPort)} --strictPort`,
-        url: baseUrl
-      },
+        webServer: {
+          command: `npm run build && npx vite preview --host 127.0.0.1 --port ${String(ownServerPort)} --strictPort`,
+          url: baseUrl
+        }
+      }),
   projects: [
     { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },
     { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } }

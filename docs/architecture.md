@@ -13,7 +13,6 @@ content/
     scenario-variants.json           alternative wordings, served as /variants_patch.json
     course.json                      [planned] lecture names, papers, exam date
     public/                          served unchanged: assets/ slides/ papers/ slide-previews/
-  schemas/                           JSON schemas for content files
 src/
   client/                            browser app, built by Vite
     index.html                       [exists] markup, moved verbatim from app.html
@@ -22,9 +21,9 @@ src/
     core/                            [next] pure logic, no DOM
     state/                           [next] storage, sync client, app context
     ui/                              [next] one module per screen
-  shared/                            [exists] for client, server and scripts: progress protocol constants and
-                                     types (progress.ts, incl. the current bank's id and revision), course
-                                     metadata type, JSON guards
+  shared/                            [exists] for client, server and scripts: zero-dependency decoders
+                                     (decode.ts), course metadata type and decoder (course.ts), progress
+                                     protocol constants, types and document decoder (progress.ts)
   server/progress/                   [exists] API handler, HTTP helpers, S3 + memory stores,
                                      proxy, Lambda transport, local API
 netlify/functions/progress.mts       [exists] adapter: /api/progress -> proxy -> Lambda

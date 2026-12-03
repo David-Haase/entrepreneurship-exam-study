@@ -3,13 +3,65 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-const layerMessage = "This import crosses a layer boundary (D7, docs/architecture.md).";
-const layer = (files, group) => ({
+const layerMessage = "This import crosses a layer boundary (docs/architecture.md).";
+const relativeImportRules = [
+  {
+    regex: "^\\.(?:\\.?$|\\.?/.*(?<!\\.(?:ts|css)))$",
+    message: "Relative imports must end in .ts or .css so layer rules and Node see them."
+  },
+  { regex: "(^|/)index(?:\\.ts)?$", message: "Import the module directly instead of using an index.ts barrel." }
+];
+const folder = names => `(^|/)(${names.join("|")})(/|$)`;
+const layer = (files, forbidden, extra = []) => ({
   files,
-  rules: { "no-restricted-imports": ["error", { patterns: [{ group, message: layerMessage }] }] }
+  rules: {
+    "no-restricted-imports": [
+      "error",
+      { patterns: [...extra, ...forbidden.map(regex => ({ regex, message: layerMessage }))] }
+    ]
+  }
 });
+const entryModule = "(^|/)main(\\.[cm]?[jt]s)?$";
+const virtualModules = "^virtual:";
+const notClient = folder(["server", "scripts"]);
 
-// Each platform effect has one home module (D16); everything else gets the value or function passed in.
+const commentOnlyCatch = {
+  selector: "CatchClause > BlockStatement[body.length=0]",
+  message: "Handle or log the error; empty or comment-only catch blocks are forbidden."
+};
+const noDynamicImport = {
+  selector: "ImportExpression",
+  message: "Import statically so layer rules and the cycle test can inspect it."
+};
+const noExportAll = {
+  selector: "ExportAllDeclaration",
+  message: "Use explicit named exports instead of export *."
+};
+const noTryCatch = {
+  selector: "TryStatement[handler]",
+  message: "Only boundary modules (decode.ts, storage.ts, http.ts, ui/io.ts, ui/bootstrap.ts) may catch exceptions."
+};
+const noPromiseCatch = {
+  selector: "CallExpression[callee.property.name='catch']",
+  message: "Only boundary modules (decode.ts, storage.ts, http.ts, ui/io.ts, ui/bootstrap.ts) may use .catch()."
+};
+const noJsonParse = {
+  object: "JSON",
+  property: "parse",
+  message: "Parse JSON through src/shared/decode.ts so syntax errors become Results."
+};
+
+const functionRules = {
+  "max-lines-per-function": ["error", { max: 50, skipBlankLines: true, skipComments: true }],
+  complexity: ["error", 10],
+  "max-statements": ["error", 25],
+  "max-params": ["error", 4],
+  "max-depth": ["error", 3],
+  "max-nested-callbacks": ["error", 3],
+  "no-empty": ["error", { allowEmptyCatch: false }]
+};
+
+// Each browser platform effect has a single home module; everything else receives values or functions as arguments.
 const effects = [
   {
     home: "src/client/state/random.ts",
@@ -48,6 +100,9 @@ const effects = [
     ]
   }
 ];
+
+const platformAliases = ["globalThis", "self"];
+const windowMembers = ["Math", "Date", "crypto", "performance", "navigator"];
 const moduleState = [
   "Program > VariableDeclaration[kind='let']",
   "Program > ExportNamedDeclaration > VariableDeclaration[kind='let']"
@@ -56,6 +111,10 @@ const htmlStrings = [
   { property: "innerHTML" },
   { property: "outerHTML" },
   { property: "insertAdjacentHTML" },
+  { property: "createContextualFragment" },
+  { property: "parseFromString" },
+  { property: "setHTMLUnsafe" },
+  { property: "parseHTMLUnsafe" },
   { object: "document", property: "write" },
   { object: "document", property: "writeln" }
 ];
@@ -74,52 +133,58 @@ const domGlobals = [
 ];
 const domTypes =
   "TSTypeReference[typeName.name=/^(Window|Document|Element|Node|ParentNode|SVGElement|HTML\\w*|\\w*Event)$/]";
-// core/ only: time, URLs and logging come in as values.
 const pureGlobals = ["setTimeout", "setInterval", "URL", "console"];
-// Tiers: "ui" (no DOM limits), "state" (DOM-free), "core" (DOM-free and pure). A later block replaces a rule whole,
-// so each tier repeats the rules of the tiers above it.
-const clientRules = ({ home, tier = "ui" } = {}) => {
+const clientCatchHomes = new Set([
+  "src/client/state/storage.ts",
+  "src/client/state/http.ts",
+  "src/client/ui/io.ts",
+  "src/client/ui/bootstrap.ts"
+]);
+
+// Tiers: "ui" (DOM allowed), "state" (DOM-free), "core" (DOM-free and pure). Because a later flat-config block
+// replaces a rule whole, each tier builds the full rule set it needs.
+const clientRules = ({ home, tier = "ui", allowClick = false } = {}) => {
   const others = effects.filter(effect => effect.home !== home);
-  const only = effect => `Only ${effect.home} may do this (D16).`;
-  const noDom = "core/ and state/ never touch the page; ui/ passes values or hooks in (D7).";
+  const only = effect => `Only ${effect.home} may do this.`;
+  const noDom = "core/ and state/ never touch the page; ui/ passes values or hooks in.";
   const dom =
     tier === "ui" ? [] : domGlobals.filter(name => !(name === "navigator" && home === "src/client/state/storage.ts"));
+  const allowCatch = home !== undefined && clientCatchHomes.has(home);
   return {
     "no-restricted-globals": [
       "error",
+      ...platformAliases.map(name => ({ name, message: "Use the effect homes instead of the global object." })),
+      { name: "DOMParser", message: "Build nodes with the DOM API; no HTML parsing." },
       ...others.flatMap(effect => (effect.globals ?? []).map(name => ({ name, message: only(effect) }))),
       ...dom.map(name => ({ name, message: noDom })),
-      ...(tier === "core" ? pureGlobals.map(name => ({ name, message: "core/ is pure (D7)." })) : [])
+      ...(tier === "core" ? pureGlobals.map(name => ({ name, message: "core/ is pure." })) : [])
     ],
     "no-restricted-properties": [
       "error",
+      noJsonParse,
       ...others.flatMap(effect =>
         effect.members.map(([object, property]) => ({ object, property, message: only(effect) }))
       ),
-      ...htmlStrings.map(rule => ({ ...rule, message: "Build nodes with the DOM API; no HTML strings." }))
+      ...windowMembers.map(property => ({ object: "window", property, message: "Use the effect homes." })),
+      ...htmlStrings.map(rule => ({ ...rule, message: "Build nodes with the DOM API; no HTML strings." })),
+      ...(tier === "ui" && !allowClick
+        ? [{ property: "click", message: "Dispatch actions directly; only ui/io.ts may trigger synthetic clicks." }]
+        : [])
     ],
     "no-restricted-syntax": [
       "error",
+      commentOnlyCatch,
+      noDynamicImport,
+      noExportAll,
       ...moduleState.map(selector => ({
         selector,
-        message: "Module-level state belongs in AppContext or a factory closure."
+        message: "Module-level mutable state belongs in a factory closure."
       })),
       ...others.flatMap(effect => (effect.syntax ?? []).map(selector => ({ selector, message: only(effect) }))),
+      ...(allowCatch ? [] : [noTryCatch, noPromiseCatch]),
       ...(tier === "ui" ? [] : [{ selector: domTypes, message: noDom }])
     ]
   };
-};
-const notClient = ["**/server/**", "**/scripts/**"];
-// Small, single-job functions in the typed backend, shared code, pure client core and tooling (D16). A stateful
-// factory that outgrows them keeps its helpers at module scope, taking a small deps object, and only wires them.
-const functionRules = {
-  "max-lines-per-function": ["error", { max: 50, skipBlankLines: true, skipComments: true }],
-  complexity: ["error", 10],
-  "max-statements": ["error", 25],
-  "max-params": ["error", 4],
-  "max-depth": ["error", 3],
-  "max-nested-callbacks": ["error", 3],
-  "no-empty": ["error", { allowEmptyCatch: false }]
 };
 
 export default defineConfig(
@@ -127,6 +192,7 @@ export default defineConfig(
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {
+    linterOptions: { reportUnusedDisableDirectives: "error" },
     rules: {
       // node:test tracks the promises of its own test and suite calls.
       "@typescript-eslint/no-floating-promises": [
@@ -134,7 +200,10 @@ export default defineConfig(
         {
           allowForKnownSafeCalls: [{ from: "package", package: "node:test", name: ["test", "describe", "it", "suite"] }]
         }
-      ]
+      ],
+      "@typescript-eslint/switch-exhaustiveness-check": "error",
+      "no-empty": ["error", { allowEmptyCatch: false }],
+      "no-restricted-syntax": ["error", commentOnlyCatch]
     }
   },
   {
@@ -153,29 +222,56 @@ export default defineConfig(
   },
   {
     files: ["src/**/*.ts", "scripts/**/*.ts", "aws/**/*.ts", "netlify/**/*.mts"],
-    rules: { "max-lines": ["error", { max: 350, skipBlankLines: true, skipComments: true }] }
+    rules: {
+      ...functionRules,
+      "max-lines": ["error", { max: 350, skipBlankLines: true, skipComments: true }],
+      "no-restricted-properties": ["error", noJsonParse],
+      "@typescript-eslint/consistent-type-assertions": ["error", { assertionStyle: "never" }]
+    }
   },
   {
-    files: ["src/server/**", "src/shared/**", "src/client/core/**", "aws/**", "netlify/**", "scripts/**"],
-    rules: functionRules
+    files: ["src/shared/decode.ts"],
+    rules: {
+      "no-restricted-properties": "off",
+      "@typescript-eslint/consistent-type-assertions": [
+        "error",
+        { assertionStyle: "as", objectLiteralTypeAssertions: "never" }
+      ]
+    }
   },
-  // tests/e2e joins once its specs are cut down (D17); today tour.spec.ts has a 95-line test.
+  {
+    files: ["src/client/ui/dom.ts"],
+    rules: {
+      "@typescript-eslint/consistent-type-assertions": [
+        "error",
+        { assertionStyle: "as", objectLiteralTypeAssertions: "never" }
+      ]
+    }
+  },
+  // tests/e2e stays outside the 80-line limit until the characterization suite is slimmed down.
   {
     files: ["tests/**"],
     ignores: ["tests/e2e/**"],
     rules: {
-      "max-lines-per-function": ["error", { max: 80, skipBlankLines: true, skipComments: true }],
-      "no-empty": ["error", { allowEmptyCatch: false }]
+      "max-lines-per-function": ["error", { max: 80, skipBlankLines: true, skipComments: true }]
     }
   },
+  {
+    files: ["src/shared/**/*.ts"],
+    rules: { "no-restricted-syntax": ["error", commentOnlyCatch, noDynamicImport, noExportAll] }
+  },
   { files: ["src/client/**/*.ts"], rules: clientRules() },
+  { files: ["src/client/ui/io.ts"], rules: clientRules({ home: "src/client/ui/io.ts", tier: "ui", allowClick: true }) },
+  { files: ["src/client/ui/bootstrap.ts"], rules: clientRules({ home: "src/client/ui/bootstrap.ts", tier: "ui" }) },
   { files: ["src/client/state/**/*.ts"], rules: clientRules({ tier: "state" }) },
   { files: ["src/client/core/**/*.ts"], rules: clientRules({ tier: "core" }) },
   ...effects.map(({ home }) => ({ files: [home], rules: clientRules({ home, tier: "state" }) })),
-  layer(["src/client/*.ts"], notClient),
-  layer(["src/client/core/**"], ["**/state/**", "**/ui/**", "**/main.ts", "virtual:*", ...notClient]),
-  layer(["src/client/state/**"], ["**/ui/**", "**/main.ts", "virtual:*", ...notClient]),
-  layer(["src/client/ui/**"], ["**/main.ts", "virtual:*", ...notClient]),
-  layer(["src/server/**"], ["**/client/**"]),
-  layer(["src/shared/**"], ["**/client/**", "**/server/**"])
+  // Rules that do not fit are changed in this file with their reason, never switched off inline.
+  { files: ["src/client/**", "src/shared/**"], linterOptions: { noInlineConfig: true } },
+  layer(["src/client/*.ts"], [notClient], relativeImportRules),
+  layer(["src/client/core/**"], [folder(["state", "ui"]), entryModule, virtualModules, notClient], relativeImportRules),
+  layer(["src/client/state/**"], [folder(["ui"]), entryModule, virtualModules, notClient], relativeImportRules),
+  layer(["src/client/ui/**"], [entryModule, virtualModules, notClient], relativeImportRules),
+  layer(["src/server/**"], [folder(["client", "scripts"])]),
+  layer(["src/shared/**"], [folder(["client", "server", "scripts"])], relativeImportRules)
 );

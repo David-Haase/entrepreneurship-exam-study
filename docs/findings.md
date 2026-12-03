@@ -65,7 +65,13 @@ Same audit. Cause: no function-level size limits, so functions grew by accretion
 - `ProgressTransport.connect()` wraps a plain upstream function; the Lambda adapter repeats the API's method guard; `isObject`, `readJson` and the S3 mock each live twice.
 - `proxy.ts` imports the 500 KB question bank for its id and revision, which puts the whole bank into the Netlify function bundle.
 
-Fix: ESLint function limits for backend, shared, client core, adapters and scripts (D16, architecture.md); thin factories with module-scope helpers; a plain `Upstream` function; one home per helper (`src/shared/json.ts`, `scripts/lib/json.ts`, `mockS3Bucket` in `tests/server/support.ts`); `currentBank` in `src/shared/progress.ts`, pinned to questions.json by `tests/content/bank.test.ts`, which takes the Netlify function's main file from 573 KB to 8 KB.
+Fix: ESLint function limits for backend, shared, client core, adapters and scripts (D16, architecture.md); thin factories with module-scope helpers; a plain `Upstream` function; one home per helper (`src/shared/decode.ts`, `scripts/lib/json.ts`, `mockS3Bucket` in `tests/server/support.ts`); `currentBank` in `src/shared/progress.ts`, pinned to questions.json by `tests/content/bank.test.ts`, which takes the Netlify function's main file from 573 KB to 8 KB.
+
+### F10 Unreadable stored progress was silently overwritten (fixed)
+
+From the client data/storage audit (2026-12-03, verified in code). Cause: `loadState` wrapped reading and decoding `localStorage` in a single `catch { return initial; }` without marking storage corrupt, so the next save overwrote the unreadable progress key with empty progress.
+
+Fix: `decodeStoredProgress` reports corrupt local progress as `corrupt-storage`, logs the error through `console.error`, leaves the key untouched in `localStorage` on every subsequent save, and keeps the in-memory session and sync working (the visible warning waits for phase C). Tests: `tests/unit/progress-store.test.ts`, `tests/e2e/protocol.spec.ts`.
 
 ## Compatibility inventory (D15)
 

@@ -50,8 +50,8 @@ export interface Question {
   readonly contextTitle?: string;
   readonly selfAssess?: boolean;
   readonly ungraded?: boolean;
-  readonly disputed?: boolean; // D14, phase C
-  readonly disputeNote?: string; // D14, phase C
+  readonly disputed?: boolean;
+  readonly disputeNote?: string;
 }
 
 /** An inline copy of a figure, used while the question still names the same file and revision. */
@@ -72,9 +72,9 @@ export interface Bank {
     readonly slides?: Readonly<Record<string, string>>;
     readonly papers?: Readonly<Record<string, string>>;
   };
-  readonly figureFallbacks?: Readonly<Record<string, FigureFallback>>; // D15 C8, phase C
+  readonly figureFallbacks?: Readonly<Record<string, FigureFallback>>;
   /** Signature → the earlier signature whose progress it keeps. */
-  readonly preservedProgressSignatures?: Readonly<Record<string, string>>; // D15 C4, phase C
+  readonly preservedProgressSignatures?: Readonly<Record<string, string>>;
   /** The content revision the sync request reports as `bankRevision`. */
   readonly revision?: string;
 }
@@ -91,10 +91,10 @@ export interface ScenarioSample {
 /** A question's progress; `normalizeProgressRecord` keeps exactly these fields. */
 export interface ProgressRecord {
   firstSeen?: string;
-  firstSeenDay?: string; // D15 C20, phase C
+  firstSeenDay?: string;
   lastReviewed?: string;
   due?: string;
-  stage?: number; // D15 C20, phase C
+  stage?: number;
   recallStreak?: number;
   recallAttempts?: number;
   recallCorrect?: number;
@@ -119,13 +119,14 @@ export interface ReviewSettings {
 }
 
 export interface SamplingPreference {
-  enabled: boolean;
-  updatedAt: number;
+  readonly enabled: boolean;
+  readonly updatedAt: number;
 }
 
+/** Whether cards rotate through their scenario samples; synced, the later change wins. */
 export interface SamplingPreferences {
-  sampling: SamplingPreference;
-  examSamples: SamplingPreference;
+  readonly sampling: SamplingPreference;
+  readonly examSamples: SamplingPreference;
 }
 
 /** The text typed for a free-response question, kept per question across sessions. */
@@ -152,18 +153,18 @@ export interface Feedback {
   assisted?: boolean;
   awaitingSelfRating?: boolean;
   sample?: number;
-  sampleTitle?: string; // D15 C17, phase C
-  sampleSelected?: number | null; // D15 C17, phase C
+  sampleTitle?: string;
+  sampleSelected?: number | null;
 }
 
-// main.js still keeps `continuous`, `retryDelay` and `lectureOrdered` here and `sample` on items; step 4 deletes them
-// (C12 to C14, C16).
 export interface Session {
   items: SessionItem[];
   index: number;
   selected: number | null;
   feedback: Feedback | null;
   questionOrder?: QuestionOrder;
+  continuous?: boolean;
+  retryDelay?: number;
   openPeekId?: string | null;
   response?: string;
 }
@@ -175,12 +176,8 @@ export interface HistoryCard {
   feedback: Feedback;
 }
 
-export interface StudyState {
-  records: Record<string, ProgressRecord>;
-  /** Keyed by `currentKey()`: `parked`, or `<mode>/<lecture>/<origin>/<paper>`. */
-  sessions: Record<string, Session>;
-  drafts: Record<string, Draft>;
-  pendingPeeks: Record<string, true>;
+/** What one tab shows: its mode, filters, queues and drafts. It lives in sessionStorage, so each tab keeps its own. */
+export interface TabView {
   /** The local calendar day the sessions belong to. */
   day: string;
   mode: Mode;
@@ -190,15 +187,14 @@ export interface StudyState {
   questionOrder: QuestionOrder;
   historySort: HistorySort;
   parkedSort: ParkedSort;
-  reviewSettings: ReviewSettings;
-  questionSignatures: Record<string, string>;
-  bankRevision: string;
+  /** Keyed by `currentKey()`: `parked`, or `<mode>/<lecture>/<origin>/<paper>`. */
+  sessions: Record<string, Session>;
+  drafts: Record<string, Draft>;
+  pendingPeeks: Record<string, true>;
 }
 
-/** The active bank, indexed for the study rules. */
-export interface BankIndex {
-  readonly questions: readonly Question[];
-  readonly byId: ReadonlyMap<string, Question>;
-  readonly consolidationDay: string | null;
-  readonly variants: ReadonlyMap<string, readonly ScenarioSample[]>;
+/** The study state main.js works on: this tab's view plus the shared progress of the profile. */
+export interface StudyState extends TabView {
+  records: Record<string, ProgressRecord>;
+  reviewSettings: ReviewSettings;
 }

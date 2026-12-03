@@ -9,21 +9,38 @@ import "./styles/accessibility.css";
 import "./styles/settings.css";
 import "./styles/tour.css";
 import "./styles/responsive.css";
+import { parseJson } from "../shared/decode.ts";
+import { decodeBank, safeRelativePath } from "./core/bank-schema.ts";
+import { noVariants } from "./core/bank.ts";
 import {
   calendarDate,
   dayFormatter,
-  isCalendarDate,
   localDay as dayOf,
   shortDayFormatter,
   timeFormatter,
   weekdayFormatter
 } from "./core/dates.ts";
+import { bankIdentity } from "./core/fingerprint.ts";
 import {
-  bankIdentity,
-  encodeStorageId,
-  questionSignatures as signaturesOf,
-  stableStringify
-} from "./core/fingerprint.ts";
+  defaultReviewSettings,
+  hadIncorrectAnswer,
+  intervals,
+  mergeFirstRecalls,
+  mergeStudyActivity,
+  nextStamp,
+  recallTrendDays,
+  reviewDaysLimit
+} from "./core/records.ts";
+import { createBankLoader } from "./state/bank-loader.ts";
+import { systemClock } from "./state/clock.ts";
+import { createDeviceKey } from "./state/device-key.ts";
+import { browserHttp } from "./state/http.ts";
+import { createPreferences } from "./state/preferences.ts";
+import { createProgressStore } from "./state/progress-store.ts";
+import { createWriterId, cryptoRandom, random } from "./state/random.ts";
+import { browserStorage } from "./state/storage.ts";
+import { classifyStorageChange, storageKeys } from "./state/storage-keys.ts";
+import { createSyncClient } from "./state/sync.ts";
 import course from "virtual:course";
 
 const elements = {};
@@ -31,17 +48,7 @@ for (const element of document.querySelectorAll("[id]")) elements[element.id] = 
 const slideViewer = elements["slide-viewer"];
 const modeButtons = [...document.querySelectorAll("[data-mode]")];
 const selfRatingButtons = [...document.querySelectorAll("[data-self-rating]")];
-const defaultDeadline = null;
-let deadline = defaultDeadline;
-let consolidationDay = null;
-const intervals = [2, 4, 7, 14, 21];
-const defaultReviewSettings = { mode: "growing", days: intervals.at(-1), retry: true, updatedAt: 0 };
-const maximumFixedInterval = 365;
-const reviewSettingsSignature = "study-review-settings/v1";
-const scenarioRecordId = "@study/scenario-samples";
-const scenarioSignature = "study-scenario-samples/v1";
 const establishedRecallDays = 2;
-const recallTrendDays = 7;
 const activityTypes = {
   new: { label: "New", color: "#90d5ff" },
   recall: { label: "Recall", color: "#c5afff" },
@@ -56,352 +63,63 @@ const retryDelay = 15;
 const minimumRetryDelay = 10;
 const narrowScreen = window.matchMedia("(max-width: 47rem)");
 const desktopSlideScreen = window.matchMedia("(min-width: 64rem)");
-const embeddedBank = JSON.parse(elements.questions.textContent);
-let defaultBank = embeddedBank;
-const customBankKey = `tum-entrepreneurship-custom-bank-v2/${encodeStorageId(embeddedBank.id)}`;
-const syncKeyStorage = "tum-entrepreneurship-device-sync-v1";
-const profileProgressPrefix = "tum-entrepreneurship-study-profile-v2/";
-const syncKeyPattern = /^[0-9a-f]{64}$/;
-const syncEnabled = document.documentElement?.dataset.progressSync === "enabled";
-const moveToOrigin = document.documentElement?.dataset.moveToOrigin;
-let syncKey = "";
-let syncTimer = null;
-let syncing = false;
-let syncQueued = false;
-const progressStoragePrefix = "tum-entrepreneurship-study-v5/";
-const retiredProgressKeys = /^tum-entrepreneurship-(?:study-(?:profile-v1|v[34])\/|legacy-sync-owner-v1$)/;
+const embeddedBank = decodeEmbeddedBank(elements.questions.textContent);
+const pageUrl = () => window.location.href;
+const platform = browserStorage();
+const keys = storageKeys("tum-entrepreneurship", embeddedBank.id);
+const preferences = createPreferences(platform.local, keys);
+const device = createDeviceKey(platform.local, keys, cryptoRandom);
+const loader = createBankLoader({ http: browserHttp, local: platform.local, keys, embedded: embeddedBank, pageUrl });
+const store = createProgressStore({
+  storage: platform,
+  keys,
+  device,
+  course: { id: embeddedBank.id, aliases: embeddedBank.preservedProgressSignatures },
+  clock: systemClock,
+  storedCustomBank: () => loader.storedCustomBank(),
+  report: error => reportError(error),
+  hooks: {
+    bankConfigured: showConfiguredBank,
+    staleTab: () => {
+      elements["bank-status"].textContent =
+        `${activeBank.title} changed in another tab. Reload this page to continue with the current question bank.`;
+    },
+    storageSaved: saved => {
+      elements["storage-note"].hidden = saved;
+    },
+    corruptStorage: (key, message) => {
+      console.error(`Stored progress at ${key} could not be read (${message}); leaving it untouched.`);
+    }
+  }
+});
+const sync = createSyncClient({
+  http: browserHttp,
+  device,
+  store,
+  bankRevision: embeddedBank.revision || "",
+  pageUrl,
+  hooks: { status: renderSyncStatus, progressMerged: () => refreshProgressDisplay() }
+});
+// Read-only mirrors of the store's bank and study state for the study and screen code below; showConfiguredBank
+// refreshes them whenever the store configures a bank.
 let activeBank = embeddedBank;
-let defaultVariants = new Map();
-let scenarioVariants = new Map();
-let samplingPreferences = defaultSamplingPreferences();
-let reviewSettingsRecordId = "";
+let scenarioVariants = noVariants;
+let consolidationDay = null;
 let questions = [];
 let questionById = new Map();
-let lectureValues = [];
-let paperValues = [];
 let state = null;
-let storageKey = "";
-let activeBankRevision = "";
 let resumePending = false;
 let invalidResumeLink = false;
 let historyQuestionId = null;
-const sourcesPreferenceKey = "tum-entrepreneurship-show-sources-v1";
-const slidePreviewPreferenceKey = "tum-entrepreneurship-slide-preview-v1";
-const studyShortcutsPreferenceKey = "tum-entrepreneurship-study-shortcuts-v1";
-const tourPreferenceKey = "tum-entrepreneurship-quick-tour-v2";
-const chartViewPreferenceKey = "tum-entrepreneurship-chart-view-v1";
-const sidebarPreferenceKey = "tum-entrepreneurship-sidebar-v1";
-let chartViewPreference = "";
-let slidePreviewPreference = null;
-let studyShortcutsEnabled = true;
 let reviewFormDirty = false;
-let revisionNotice = "";
-let lastStoredStateText;
-let pendingProgressSave = null;
-const studyViewFields = [
-  "day",
-  "mode",
-  "lecture",
-  "origin",
-  "paper",
-  "questionOrder",
-  "historySort",
-  "parkedSort",
-  "sessions",
-  "drafts",
-  "pendingPeeks"
-];
-let blockedByExternalRevision = false;
-const draftWriterId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const draftWriterId = createWriterId(systemClock);
 let studyAttemptSequence = 0;
 
-function questionSignatures() {
-  // Only the shipped bank can keep progress for an exact, reviewed wording change.
-  return signaturesOf(
-    questions,
-    activeBank.id === embeddedBank.id ? embeddedBank.preservedProgressSignatures : undefined
-  );
-}
-
-function normalizeDraft(value, signature) {
-  if (typeof value === "string") return { text: value, cleared: false, updatedAt: 0, writer: "", signature };
-  if (!value || typeof value !== "object" || typeof value.text !== "string") return null;
-  return {
-    text: value.text,
-    cleared: Boolean(value.cleared),
-    updatedAt: Number.isFinite(value.updatedAt) ? value.updatedAt : 0,
-    writer: typeof value.writer === "string" ? value.writer : "",
-    signature: typeof value.signature === "string" ? value.signature : signature
-  };
-}
-
-function safeRelativePath(path) {
-  if (typeof path !== "string" || !path || path.startsWith("/") || path.includes("\\") || path.includes(":"))
-    return false;
-  try {
-    const decoded = decodeURIComponent(path);
-    const parts = decoded.split("/");
-    return !parts.includes("..") && !parts.includes(".") && parts.every(part => part.length > 0);
-  } catch {
-    return false;
-  }
-}
-
-function validateBank(bank) {
-  if (!bank || typeof bank !== "object" || Array.isArray(bank)) throw new Error("The bank must be a JSON object.");
-  if (bank.schemaVersion !== 1) throw new Error("Unsupported schemaVersion; expected 1.");
-  if (typeof bank.id !== "string" || !bank.id.trim()) throw new Error("The bank needs a non-empty id.");
-  if (typeof bank.title !== "string" || !bank.title.trim()) throw new Error("The bank needs a title.");
-  if (!Array.isArray(bank.questions)) throw new Error("The bank needs a questions array.");
-  if (bank.examDate !== undefined && !isCalendarDate(bank.examDate))
-    throw new Error("examDate must be a real calendar date in YYYY-MM-DD format.");
-  if (
-    bank.lectureNames !== undefined &&
-    (!bank.lectureNames || typeof bank.lectureNames !== "object" || Array.isArray(bank.lectureNames))
-  )
-    throw new Error("lectureNames must be an object keyed by lecture number.");
-  if (bank.lectureNames && Object.values(bank.lectureNames).some(name => typeof name !== "string"))
-    throw new Error("lectureNames values must be strings.");
-  if (
-    bank.sourceFiles !== undefined &&
-    (!bank.sourceFiles || typeof bank.sourceFiles !== "object" || Array.isArray(bank.sourceFiles))
-  )
-    throw new Error("sourceFiles must be an object.");
-  for (const group of ["slides", "papers"]) {
-    const paths = bank.sourceFiles?.[group];
-    if (
-      paths !== undefined &&
-      (!paths ||
-        typeof paths !== "object" ||
-        Array.isArray(paths) ||
-        Object.values(paths).some(path => !safeRelativePath(path)))
-    ) {
-      throw new Error(`sourceFiles.${group} must map ids to safe relative paths.`);
-    }
-  }
-  if (bank.figureFallbacks !== undefined) {
-    if (!bank.figureFallbacks || typeof bank.figureFallbacks !== "object" || Array.isArray(bank.figureFallbacks))
-      throw new Error("figureFallbacks must map question ids to inline images.");
-    for (const fallback of Object.values(bank.figureFallbacks)) {
-      if (
-        !fallback ||
-        !safeRelativePath(fallback.path) ||
-        typeof fallback.figureRevision !== "string" ||
-        typeof fallback.data !== "string" ||
-        !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(fallback.data)
-      )
-        throw new Error("figureFallbacks contains an invalid path or image.");
-    }
-  }
-  const ids = new Set();
-  for (const question of bank.questions) {
-    if (!question || typeof question !== "object" || Array.isArray(question))
-      throw new Error("Every question must be an object.");
-    const required = [
-      "id",
-      "lecture",
-      "kind",
-      "stem",
-      "options",
-      "answer",
-      "explanation",
-      "concept",
-      "page",
-      "slideTitle"
-    ];
-    if (required.some(key => !(key in question)))
-      throw new Error(`Question ${question.id || "(unknown)"} is missing a required field.`);
-    if (typeof question.id !== "string" || !question.id || ids.has(question.id))
-      throw new Error(`Question ids must be non-empty and unique (${question.id || "unknown"}).`);
-    ids.add(question.id);
-    if (!Number.isInteger(question.lecture)) throw new Error(`${question.id}: lecture must be an integer.`);
-    if (!["original", "generated", "lecture"].includes(question.kind)) throw new Error(`${question.id}: invalid kind.`);
-    if (!["stem", "explanation", "concept", "slideTitle"].every(key => typeof question[key] === "string"))
-      throw new Error(`${question.id}: text fields must be strings.`);
-    if (!Array.isArray(question.options) || question.options.some(option => typeof option !== "string"))
-      throw new Error(`${question.id}: options must be an array of strings.`);
-    if (question.kind === "generated" && question.options.length !== 4)
-      throw new Error(`${question.id}: generated questions require four options.`);
-    if (question.kind === "original" && (question.options.length < 2 || question.options.length > 4))
-      throw new Error(`${question.id}: originals require two to four options.`);
-    if (question.kind === "lecture" && question.options.length === 1)
-      throw new Error(`${question.id}: lecture questions need zero or at least two options.`);
-    if (
-      question.options.length === 0 &&
-      !(question.kind === "lecture" && question.selfAssess === true && question.answer === null)
-    )
-      throw new Error(`${question.id}: free response needs lecture kind, answer:null and selfAssess:true.`);
-    if (
-      question.answer !== null &&
-      (!Number.isInteger(question.answer) || question.answer < 0 || question.answer >= question.options.length)
-    )
-      throw new Error(`${question.id}: answer must be null or a valid zero-based option index.`);
-    if (
-      question.answer === null &&
-      question.options.length > 0 &&
-      !(question.ungraded === true && question.disputed !== true)
-    )
-      throw new Error(`${question.id}: answer:null requires ungraded:true.`);
-    if (question.disputed === true && !Number.isInteger(question.answer))
-      throw new Error(`${question.id}: disputed questions need the official answer index.`);
-    if (question.page !== null && (!Number.isInteger(question.page) || question.page < 1))
-      throw new Error(`${question.id}: page must be a positive integer or null.`);
-    for (const key of ["slideSourcePage"])
-      if (
-        question[key] !== undefined &&
-        question[key] !== null &&
-        (!Number.isInteger(question[key]) || question[key] < 1)
-      )
-        throw new Error(`${question.id}: ${key} must be positive or null.`);
-    for (const key of ["slideLecture", "slideSourceLecture"])
-      if (question[key] !== undefined && !Number.isInteger(question[key]))
-        throw new Error(`${question.id}: ${key} must be an integer.`);
-    if (question.kind === "original") {
-      if (
-        typeof question.paper !== "string" ||
-        !/^[A-Za-z0-9_-]+$/.test(question.paper) ||
-        !(typeof question.number === "string" || Number.isInteger(question.number)) ||
-        !Number.isInteger(question.examPage) ||
-        question.examPage < 1
-      )
-        throw new Error(`${question.id}: original questions need paper, number and examPage.`);
-      if (
-        question.keyPage !== undefined &&
-        question.keyPage !== null &&
-        (!Number.isInteger(question.keyPage) || question.keyPage < 1)
-      )
-        throw new Error(`${question.id}: keyPage must be positive or null.`);
-    }
-    if (question.figure !== undefined && !safeRelativePath(question.figure))
-      throw new Error(`${question.id}: figure must be a safe relative path.`);
-    if (
-      question.figureRevision !== undefined &&
-      (typeof question.figureRevision !== "string" || !/^[a-f0-9]{64}$/.test(question.figureRevision))
-    )
-      throw new Error(`${question.id}: figureRevision must be a SHA-256 hash.`);
-    for (const key of ["figureAlt", "figureCaption", "disputeNote", "contextTitle", "slideSourceTitle"]) {
-      if (question[key] !== undefined && typeof question[key] !== "string")
-        throw new Error(`${question.id}: ${key} must be a string.`);
-    }
-    if (
-      question.additionalSlideSources !== undefined &&
-      (!Array.isArray(question.additionalSlideSources) ||
-        question.additionalSlideSources.some(
-          source =>
-            !source ||
-            !Number.isInteger(source.lecture) ||
-            !Number.isInteger(source.page) ||
-            source.page < 1 ||
-            (source.title !== undefined && typeof source.title !== "string")
-        ))
-    )
-      throw new Error(`${question.id}: additionalSlideSources entries need lecture, page, and optional title.`);
-    if (
-      question.contextUrl !== undefined &&
-      (typeof question.contextUrl !== "string" || !/^https:\/\/[^\s]+$/.test(question.contextUrl))
-    )
-      throw new Error(`${question.id}: contextUrl must be a direct HTTPS link.`);
-    if (question.contextTitle !== undefined && typeof question.contextTitle !== "string")
-      throw new Error(`${question.id}: contextTitle must be a string.`);
-    if (question.slideSourceTitle !== undefined && typeof question.slideSourceTitle !== "string")
-      throw new Error(`${question.id}: slideSourceTitle must be a string.`);
-  }
-  return bank;
-}
-
-function validateScenarioVariants(patch, bank) {
-  if (!patch || typeof patch !== "object" || Array.isArray(patch))
-    throw new Error("Expected a patch keyed by question ID.");
-  const byId = new Map(bank.questions.map(question => [question.id, question]));
-  const text = value => typeof value === "string" && value.trim().length > 0;
-  return new Map(
-    Object.entries(patch).map(([id, samples]) => {
-      const question = byId.get(id);
-      const hasSlide = question?.page || question?.slideSourcePage || question?.additionalSlideSources?.length;
-      if (
-        !question ||
-        !hasSlide ||
-        question.lecture <= 0 ||
-        question.options.length !== 4 ||
-        question.answer === null ||
-        question.ungraded ||
-        question.disputed ||
-        question.figure ||
-        question.contextUrl
-      ) {
-        throw new Error(`${id} is ineligible for scenario samples.`);
-      }
-      if (
-        !Array.isArray(samples) ||
-        samples.length !== 2 ||
-        !samples.every(
-          (sample, index) =>
-            sample &&
-            typeof sample === "object" &&
-            !Array.isArray(sample) &&
-            Object.keys(sample).length === 5 &&
-            sample.id === `v${index + 2}` &&
-            text(sample.stem) &&
-            text(sample.explanation) &&
-            Array.isArray(sample.options) &&
-            sample.options.length === 4 &&
-            sample.options.every(text) &&
-            Number.isInteger(sample.answer) &&
-            sample.answer >= 0 &&
-            sample.answer < 4
-        )
-      )
-        throw new Error(`${id} needs complete v2 and v3 samples.`);
-      return [id, samples];
-    })
-  );
-}
-
-function defaultSamplingPreferences() {
-  return {
-    sampling: { enabled: true, updatedAt: 0 },
-    examSamples: { enabled: true, updatedAt: 0 }
-  };
-}
-
-function mergeSamplingPreferences(incoming) {
-  let changed = false;
-  for (const key of ["sampling", "examSamples"]) {
-    const preference = incoming?.[key];
-    const current = samplingPreferences[key];
-    if (
-      typeof preference?.enabled === "boolean" &&
-      Number.isSafeInteger(preference.updatedAt) &&
-      (preference.updatedAt > current.updatedAt ||
-        (preference.updatedAt > 0 &&
-          preference.updatedAt === current.updatedAt &&
-          !preference.enabled &&
-          current.enabled))
-    ) {
-      samplingPreferences[key] = { enabled: preference.enabled, updatedAt: preference.updatedAt };
-      changed = true;
-    }
-  }
-  return changed;
-}
-
-function readLocalSamplingPreferences() {
-  if (!storageKey || activeBank.id !== embeddedBank.id) return false;
-  try {
-    return mergeSamplingPreferences(JSON.parse(localStorage.getItem(`${storageKey}/scenario-samples`)));
-  } catch {
-    return false;
-  }
-}
-
-function storeSamplingPreferences() {
-  if (activeBank.id !== embeddedBank.id) return;
-  readLocalSamplingPreferences();
-  try {
-    localStorage.setItem(`${storageKey}/scenario-samples`, JSON.stringify(samplingPreferences));
-  } catch {
-    /* The same metadata can still sync from this tab. */
-  }
+function decodeEmbeddedBank(text) {
+  const parsed = parseJson(text);
+  const bank = parsed.ok ? decodeBank(parsed.value) : parsed;
+  if (!bank.ok) throw new Error(`The question bank in index.html is invalid: ${bank.error.message}`);
+  return bank.value;
 }
 
 function lectureDisplayName(number) {
@@ -421,657 +139,82 @@ function figureSource(question) {
     : question.figure;
 }
 
-function withCompatibleEmbeddedFigures(bank) {
-  const defaults = embeddedBank.figureFallbacks || {};
-  const fallbacks = { ...(bank.figureFallbacks || {}) };
-  for (const question of bank.questions || []) {
-    const fallback = defaults[question.id];
-    if (fallback && fallback.path === question.figure && fallback.figureRevision === question.figureRevision)
-      fallbacks[question.id] = fallback;
-  }
-  return { ...bank, figureFallbacks: fallbacks };
-}
-
 function lectureFilterLabel(number) {
   const name = lectureDisplayName(number);
   if (course.nameOnlyLectures.some(lecture => String(lecture) === String(number))) return name;
   return `Lecture ${number}: ${name}`;
 }
 
-function configureBank(bank, custom = false) {
-  activeBank = validateBank(bank);
-  scenarioVariants = !custom && activeBank === defaultBank ? defaultVariants : new Map();
-  deadline = activeBank.examDate || defaultDeadline;
-  consolidationDay = deadline ? localDay(calendarDate(deadline, -1)) : null;
-  questions = activeBank.questions;
-  questionById = new Map(questions.map(question => [question.id, question]));
-  reviewSettingsRecordId = "@study/review-settings";
-  while (questionById.has(reviewSettingsRecordId)) reviewSettingsRecordId += "~";
+function showConfiguredBank(bank, report) {
+  activeBank = bank.bank;
+  scenarioVariants = bank.variants;
+  consolidationDay = bank.consolidationDay;
+  questions = bank.questions;
+  questionById = bank.byId;
+  state = store.study();
+  historyQuestionId = null;
   reviewFormDirty = false;
   elements["review-settings-status"].textContent = "";
-  lectureValues = [...new Set(questions.map(question => String(question.lecture)))].sort(
-    (a, b) => Number(a) - Number(b)
-  );
-  paperValues = [
-    ...new Set(
-      questions.filter(question => question.kind === "original" && question.paper).map(question => question.paper)
-    )
-  ].sort();
   const lectureOptions = [
     new Option("All lectures", "all"),
-    ...lectureValues.map(number => new Option(lectureFilterLabel(number), number))
+    ...bank.lectureValues.map(number => new Option(lectureFilterLabel(number), number))
   ];
   elements["lecture-filter"].replaceChildren(...lectureOptions);
   const paperOptions = [
     new Option("All exam papers", "all"),
-    ...paperValues.map(
+    ...bank.paperValues.map(
       paper => new Option(course.paperNames[paper] ? `${course.paperNames[paper]} (${paper})` : paper, paper)
     )
   ];
   elements["paper-filter"].replaceChildren(...paperOptions);
-  activeBankRevision = bankIdentity(activeBank);
-  const bankStorageId = encodeStorageId(activeBank.id);
-  storageKey = syncKey
-    ? `${profileProgressPrefix}${syncKey}/${bankStorageId}`
-    : `${progressStoragePrefix}${bankStorageId}`;
-  samplingPreferences = defaultSamplingPreferences();
-  readLocalSamplingPreferences();
-  blockedByExternalRevision = false;
-  lastStoredStateText = undefined;
-  state = loadState();
-  try {
-    const pending = JSON.parse(sessionStorage.getItem(`${storageKey}/pending-progress`));
-    if (pending?.bankRevision === activeBankRevision) mergeStoredProgress(pending);
-  } catch {
-    /* Continue with the progress already saved in this browser. */
-  }
-  historyQuestionId = null;
-  if (!chartViewPreference) {
-    try {
-      const savedView = localStorage.getItem(chartViewPreferenceKey) || readSavedProgress()?.historyChart;
-      if (Object.hasOwn(chartViewTitles, savedView)) setChartViewPreference(savedView);
-    } catch {
-      /* Choose the default chart until the user picks a view. */
-    }
-  }
+  const notice = report.revisionChanged
+    ? ` Bank updated. ${report.preserved} unchanged question records kept. ${report.cleared} records for revised or removed questions cleared.`
+    : "";
   elements["bank-title"].textContent = activeBank.title;
-  elements["exam-date-caption"].textContent = deadline
-    ? `Exam ${dayFormatter.format(calendarDate(deadline))}`
+  elements["exam-date-caption"].textContent = bank.deadline
+    ? `Exam ${dayFormatter.format(calendarDate(bank.deadline))}`
     : "Lecture and exam practice";
   elements["bank-status"].textContent =
-    `${activeBank.title} · ${questions.length} questions · ${custom ? "imported bank" : "default bank"}.${revisionNotice ? ` ${revisionNotice}` : ""}`;
-  elements["restore-bank"].disabled = !custom;
+    `${activeBank.title} · ${questions.length} questions · ${bank.custom ? "imported bank" : "default bank"}.${notice}`;
+  elements["restore-bank"].disabled = !bank.custom;
 }
 
-function loadState() {
-  const signatures = questionSignatures();
-  const initial = {
-    records: Object.create(null),
-    sessions: {},
-    drafts: {},
-    pendingPeeks: Object.create(null),
-    day: "",
-    lecture: "all",
-    origin: "all",
-    paper: "all",
-    mode: "practice",
-    questionOrder: "slide",
-    historySort: "recent",
-    parkedSort: "recent",
-    reviewSettings: defaultReviewSettings,
-    questionSignatures: signatures,
-    bankRevision: activeBankRevision
-  };
-  try {
-    revisionNotice = "";
-    lastStoredStateText = localStorage.getItem(storageKey);
-    const progress = JSON.parse(lastStoredStateText) || {};
-    let tabView = null;
-    try {
-      tabView = JSON.parse(sessionStorage.getItem(storageKey));
-    } catch {
-      /* Start with the legacy view if present. */
-    }
-    const saved = tabView || progress;
-    const sameRevision = saved.bankRevision === activeBankRevision;
-    const previousSignatures = saved.questionSignatures || {};
-    const keepFilters = sameRevision || activeBank.id === embeddedBank.id;
-    const records = Object.create(null);
-    for (const [id, record] of Object.entries(progress.records || {})) {
-      if (questionById.has(id) && progress.questionSignatures?.[id] === signatures[id]) records[id] = record;
-    }
-    const drafts = {};
-    for (const [id, value] of Object.entries(saved.drafts || {})) {
-      if (!signatures[id] || saved.questionSignatures?.[id] !== signatures[id]) continue;
-      const draft = normalizeDraft(value, signatures[id]);
-      if (draft) drafts[id] = draft;
-    }
-    for (const session of Object.values(saved.sessions || {})) {
-      const id = session?.items?.[session.index]?.id;
-      if (
-        id &&
-        signatures[id] &&
-        previousSignatures[id] === signatures[id] &&
-        typeof session.response === "string" &&
-        !drafts[id]
-      ) {
-        drafts[id] = normalizeDraft(session.response, signatures[id]);
-      }
-    }
-    const preserved = Object.keys(records).length;
-    const changed = Object.keys(progress.records || {}).length - preserved;
-    revisionNotice =
-      !progress.bankRevision || progress.bankRevision === activeBankRevision
-        ? ""
-        : `Bank updated. ${preserved} unchanged question records kept. ${changed} records for revised or removed questions cleared.`;
-    const sessions = sameRevision
-      ? Object.entries(saved.sessions || {}).filter(
-          ([key, session]) =>
-            Array.isArray(session?.items) &&
-            (key === "parked" || (key.startsWith("practice/") && session.continuous === true))
-        )
-      : [];
-    return {
-      ...initial,
-      records,
-      drafts,
-      pendingPeeks: Object.fromEntries(
-        Object.keys(saved.pendingPeeks || {})
-          .filter(id => signatures[id] && previousSignatures[id] === signatures[id])
-          .map(id => [id, true])
-      ),
-      day: typeof saved.day === "string" ? saved.day : "",
-      sessions: Object.fromEntries(sessions),
-      mode: keepFilters && ["parked", "history", "settings"].includes(saved.mode) ? saved.mode : initial.mode,
-      lecture: keepFilters && ["all", ...lectureValues].includes(saved.lecture) ? saved.lecture : "all",
-      origin: keepFilters && ["all", "original", "generated", "lecture"].includes(saved.origin) ? saved.origin : "all",
-      paper: keepFilters && ["all", ...paperValues].includes(saved.paper) ? saved.paper : "all",
-      questionOrder: saved.questionOrder === "shuffle" ? "shuffle" : initial.questionOrder,
-      reviewSettings: validReviewSettings(progress.reviewSettings) ? progress.reviewSettings : defaultReviewSettings,
-      historySort: Object.hasOwn(historyComparators, saved.historySort) ? saved.historySort : initial.historySort,
-      parkedSort: Object.hasOwn(parkedComparators, saved.parkedSort) ? saved.parkedSort : initial.parkedSort
-    };
-  } catch {
-    return initial;
-  }
-}
+const syncStatusText = {
+  syncing: "Syncing…",
+  synced: "Progress synced.",
+  reload: "Saved on this device. Reload to sync with the updated question bank.",
+  retry: "Saved on this device. Sync will retry when you return."
+};
 
-function readSavedProgress() {
-  const saved = localStorage.getItem(storageKey);
-  return saved === null ? null : JSON.parse(saved);
-}
-
-function clearRetiredProgress() {
-  try {
-    for (let index = localStorage.length - 1; index >= 0; index -= 1) {
-      const key = localStorage.key(index);
-      if (key && retiredProgressKeys.test(key)) localStorage.removeItem(key);
-    }
-  } catch {
-    /* Retired keys are never read, even if browser storage is unavailable. */
-  }
-}
-
-function mergeStoredProgress(saved) {
-  let changed = false;
-  for (const [id, incoming] of Object.entries(saved?.records || {})) {
-    if (
-      !questionById.has(id) ||
-      saved.questionSignatures?.[id] !== state.questionSignatures[id] ||
-      !incoming ||
-      typeof incoming !== "object" ||
-      Array.isArray(incoming)
-    )
-      continue;
-    const current = state.records[id];
-    const merged = mergeProgressRecords(current, incoming);
-    if (stableStringify(merged) === stableStringify(current)) continue;
-    state.records[id] = merged;
-    changed = true;
-  }
-  if (validReviewSettings(saved?.reviewSettings)) {
-    const settings = latestReviewSettings(state.reviewSettings, saved.reviewSettings);
-    if (settings !== state.reviewSettings) {
-      state.reviewSettings = settings;
-      changed = true;
-    }
-  }
-  return changed;
-}
-
-function syncStudyStateFromStorage() {
-  if (!state || !storageKey) return false;
-  const scenarioChanged = readLocalSamplingPreferences();
-  let savedText;
-  let saved;
-  try {
-    savedText = localStorage.getItem(storageKey);
-    if (savedText === lastStoredStateText) return scenarioChanged;
-    saved = JSON.parse(savedText);
-  } catch {
-    return scenarioChanged;
-  }
-  lastStoredStateText = savedText;
-  if (saved?.bankRevision && saved.bankRevision !== activeBankRevision) {
-    try {
-      const imported = JSON.parse(localStorage.getItem(customBankKey));
-      if (imported?.id === activeBank.id) {
-        const bank = validateBank(withCompatibleEmbeddedFigures(imported));
-        if (bankIdentity(bank) === saved.bankRevision) {
-          configureBank(bank, true);
-          return true;
-        }
-      }
-    } catch {
-      /* Require a reload if the new bank cannot be loaded here. */
-    }
-    blockedByExternalRevision = true;
-    elements["bank-status"].textContent =
-      `${activeBank.title} changed in another tab. Reload this page to continue with the current question bank.`;
-    return true;
-  }
-  blockedByExternalRevision = false;
-  return mergeStoredProgress(saved) || scenarioChanged;
-}
-
-function sharedProgress() {
-  const { records, reviewSettings, questionSignatures, bankRevision } = state;
-  return JSON.stringify({ records, reviewSettings, questionSignatures, bankRevision });
-}
-
-function storeState() {
-  if (blockedByExternalRevision) return;
-  const key = storageKey;
-  const revision = activeBankRevision;
-  state.bankRevision = revision;
-  state.questionSignatures ||= questionSignatures();
-  const progress = sharedProgress();
-  const needsSave = progress !== lastStoredStateText;
-  const pendingKey = `${key}/pending-progress`;
-  const view = Object.fromEntries(studyViewFields.map(field => [field, state[field]]));
-  try {
-    // A reload can interrupt a save while the browser is waiting for another tab.
-    if (needsSave) sessionStorage.setItem(pendingKey, progress);
-    else sessionStorage.removeItem(pendingKey);
-    sessionStorage.setItem(
-      key,
-      JSON.stringify({
-        ...view,
-        bankRevision: revision,
-        questionSignatures: state.questionSignatures
-      })
-    );
-  } catch {
-    /* Progress uses separate storage and can still be saved. */
-  }
-  if (pendingProgressSave?.key === key && pendingProgressSave.revision === revision) return;
-  if (!needsSave) return;
-
-  const save = () => {
-    if (storageKey !== key || activeBankRevision !== revision || blockedByExternalRevision) return;
-    try {
-      // Re-read under the lock so writes from independent tabs cannot overwrite one another.
-      const savedText = localStorage.getItem(key);
-      if (savedText !== lastStoredStateText) {
-        const saved = JSON.parse(savedText);
-        if (saved?.bankRevision && saved.bankRevision !== revision) return;
-        mergeStoredProgress(saved);
-      }
-      const serialized = sharedProgress();
-      if (savedText !== serialized) localStorage.setItem(key, serialized);
-      lastStoredStateText = serialized;
-      elements["storage-note"].hidden = true;
-      try {
-        sessionStorage.removeItem(pendingKey);
-      } catch {
-        /* The same progress is already saved. */
-      }
-    } catch {
-      elements["storage-note"].hidden = false;
-    }
-  };
-  if (!navigator.locks) {
-    save();
-    return;
-  }
-  const pending = { key, revision };
-  pendingProgressSave = pending;
-  navigator.locks
-    .request(key, save)
-    .catch(save)
-    .finally(() => {
-      if (pendingProgressSave === pending) pendingProgressSave = null;
-    });
-}
-
-function hadIncorrectAnswer(record) {
-  return record?.everIncorrect === true || record?.lastResult === "incorrect";
-}
-
-function mergeFirstRecalls(...sources) {
-  const byDay = {};
-  for (const source of sources) {
-    for (const [day, attempt] of Object.entries(source || {})) {
-      if (
-        !isCalendarDate(day) ||
-        !Array.isArray(attempt) ||
-        attempt.length !== 2 ||
-        !Number.isSafeInteger(attempt[0]) ||
-        attempt[0] <= 0 ||
-        typeof attempt[1] !== "boolean"
-      )
-        continue;
-      const previous = byDay[day];
-      if (!previous || attempt[0] < previous[0] || (attempt[0] === previous[0] && !attempt[1])) byDay[day] = attempt;
-    }
-  }
-  const days = Object.keys(byDay).sort().slice(-recallTrendDays);
-  return Object.fromEntries(days.map(day => [day, byDay[day]]));
-}
-
-function mergeStudyActivity(...sources) {
-  const byDay = {};
-  for (const source of sources) {
-    for (const [day, events] of Object.entries(source || {})) {
-      if (!isCalendarDate(day) || !events || typeof events !== "object" || Array.isArray(events)) continue;
-      for (const [id, type] of Object.entries(events)) {
-        if (!/^[a-z0-9-]{1,48}$/.test(id) || typeof type !== "string" || !Object.hasOwn(activityTypes, type)) continue;
-        (byDay[day] ||= {})[id] = type;
-      }
-    }
-  }
-  return Object.fromEntries(
-    Object.keys(byDay)
-      .sort()
-      .slice(-recallTrendDays)
-      .map(day => [day, byDay[day]])
-  );
-}
-
-function normalizeProgressRecord(source) {
-  const record = {};
-  for (const name of ["firstSeen", "firstSeenDay", "lastReviewed", "due"]) {
-    if (typeof source[name] === "string" && isCalendarDate(source[name])) record[name] = source[name];
-  }
-  for (const name of [
-    "stage",
-    "recallStreak",
-    "recallAttempts",
-    "recallCorrect",
-    "practiceCount",
-    "syncReviewedAt",
-    "syncParkedAt",
-    "reviewRequestedAt"
-  ]) {
-    if (Number.isSafeInteger(source[name]) && source[name] >= 0) record[name] = source[name];
-  }
-  if (["correct", "incorrect", "needs-review", "self-assessed", "assisted"].includes(source.lastResult))
-    record.lastResult = source.lastResult;
-  if (typeof source.parked === "boolean") record.parked = source.parked;
-  if (hadIncorrectAnswer(source)) record.everIncorrect = true;
-  if (source.firstRecallByDay) {
-    const byDay = mergeFirstRecalls(source.firstRecallByDay);
-    if (Object.keys(byDay).length) record.firstRecallByDay = byDay;
-  }
-  if (source.activityByDay) {
-    const byDay = mergeStudyActivity(source.activityByDay);
-    if (Object.keys(byDay).length) record.activityByDay = byDay;
-  }
-  return record;
-}
-
-function progressSnapshot() {
-  const signatures = questionSignatures();
-  const records = Object.fromEntries(
-    Object.entries(state.records)
-      .filter(([id]) => questionById.has(id))
-      .map(([id, record]) => [id, { signature: signatures[id], record: normalizeProgressRecord(record) }])
-  );
-  if (state.reviewSettings.updatedAt) {
-    // Older clients ignore this entry and retain it when saving their other progress.
-    records[reviewSettingsRecordId] = { signature: reviewSettingsSignature, record: state.reviewSettings };
-  }
-  if (
-    activeBank.id === embeddedBank.id &&
-    (samplingPreferences.sampling.updatedAt || samplingPreferences.examSamples.updatedAt)
-  ) {
-    records[scenarioRecordId] = { signature: scenarioSignature, record: samplingPreferences };
-  }
-  return records;
-}
-
-function validReviewSettings(settings) {
-  return (
-    settings &&
-    ["fixed", "growing"].includes(settings.mode) &&
-    Number.isSafeInteger(settings.days) &&
-    settings.days >= 1 &&
-    settings.days <= reviewDaysLimit(settings.mode) &&
-    typeof settings.retry === "boolean" &&
-    Number.isSafeInteger(settings.updatedAt) &&
-    settings.updatedAt > 0
-  );
-}
-
-function reviewDaysLimit(mode) {
-  return mode === "fixed" ? maximumFixedInterval : intervals.at(-1);
-}
-
-function latestReviewSettings(current, incoming) {
-  if (incoming.updatedAt !== current.updatedAt) return incoming.updatedAt > current.updatedAt ? incoming : current;
-  return stableStringify(incoming) > stableStringify(current) ? incoming : current;
-}
-
-function mergeProgressRecords(local, incoming) {
-  if (!local) return incoming;
-  const reviewedAt = record => record.syncReviewedAt || Date.parse(record.lastReviewed || "") || 0;
-  const localTime = reviewedAt(local);
-  const remoteTime = reviewedAt(incoming);
-  const remoteReviewWins =
-    remoteTime > localTime ||
-    (remoteTime === localTime && (incoming.recallAttempts || 0) > (local.recallAttempts || 0));
-  const merged = { ...(remoteReviewWins ? incoming : local) };
-  if (
-    local.lastReviewed &&
-    local.lastReviewed === incoming.lastReviewed &&
-    (local.recallStreak === 0 || incoming.recallStreak === 0)
-  ) {
-    merged.recallStreak = 0;
-    merged.stage = 0;
-    merged.due = [local.due, incoming.due].filter(Boolean).sort()[0];
-  }
-  const firstSeen = [local.firstSeen, incoming.firstSeen].filter(Boolean).sort()[0];
-  if (firstSeen) {
-    merged.firstSeen = firstSeen;
-    merged.firstSeenDay = firstSeen;
-  }
-  const remoteParkWins =
-    (incoming.syncParkedAt || 0) > (local.syncParkedAt || 0) ||
-    (local.parked === undefined && incoming.parked !== undefined);
-  const parkRecord = remoteParkWins ? incoming : local;
-  if (typeof parkRecord.parked === "boolean") {
-    merged.parked = parkRecord.parked;
-    if (parkRecord.syncParkedAt) merged.syncParkedAt = parkRecord.syncParkedAt;
-  }
-  const requestTime = Math.max(local.reviewRequestedAt || 0, incoming.reviewRequestedAt || 0);
-  if (requestTime) merged.reviewRequestedAt = requestTime;
-  if (hadIncorrectAnswer(local) || hadIncorrectAnswer(incoming)) merged.everIncorrect = true;
-  if (local.firstRecallByDay || incoming.firstRecallByDay) {
-    merged.firstRecallByDay = mergeFirstRecalls(local.firstRecallByDay, incoming.firstRecallByDay);
-  }
-  if (local.activityByDay || incoming.activityByDay) {
-    merged.activityByDay = mergeStudyActivity(local.activityByDay, incoming.activityByDay);
-  }
-  const practices = Math.max(local.practiceCount || 0, incoming.practiceCount || 0);
-  if (practices) merged.practiceCount = practices;
-  return merged;
-}
-
-function mergeProgress(snapshot) {
-  const signatures = questionSignatures();
-  const incomingSettings = snapshot[reviewSettingsRecordId];
-  const previousSettings = state.reviewSettings;
-  if (incomingSettings?.signature === reviewSettingsSignature && validReviewSettings(incomingSettings.record)) {
-    state.reviewSettings = latestReviewSettings(previousSettings, incomingSettings.record);
-  }
-  const settingsChanged = previousSettings !== state.reviewSettings;
-  const samples = snapshot[scenarioRecordId];
-  const scenarioChanged =
-    activeBank.id === embeddedBank.id &&
-    samples?.signature === scenarioSignature &&
-    mergeSamplingPreferences(samples.record);
-  if (scenarioChanged) storeSamplingPreferences();
-  let changed = settingsChanged || scenarioChanged;
-  let matched = 0;
-  for (const [id, item] of Object.entries(snapshot)) {
-    if (
-      !questionById.has(id) ||
-      item?.signature !== signatures[id] ||
-      !item.record ||
-      typeof item.record !== "object" ||
-      Array.isArray(item.record)
-    )
-      continue;
-    matched += 1;
-    const local = state.records[id];
-    const merged = mergeProgressRecords(local, normalizeProgressRecord(item.record));
-    if (stableStringify(local) === stableStringify(merged)) continue;
-    Object.defineProperty(state.records, id, { value: merged, enumerable: true, writable: true, configurable: true });
-    changed = true;
-  }
-  return { changed, matched, settingsChanged };
-}
-
-function renderSyncStatus(message) {
-  elements["sync-status"].textContent = message;
-}
-
-function queueProgressSync() {
-  if (!syncKey) return;
-  clearTimeout(syncTimer);
-  syncTimer = setTimeout(syncProgress, 0);
-}
-
-async function syncProgress() {
-  if (!syncKey || !state) return;
-  if (syncing) {
-    syncQueued = true;
-    return;
-  }
-  syncing = true;
-  syncQueued = false;
-  const key = syncKey;
-  const bank = activeBank.id;
-  const revision = activeBankRevision;
-  const isCurrent = () => key === syncKey && bank === activeBank.id && revision === activeBankRevision;
-  const endpoint = new URL("/api/progress", window.location.href);
-  endpoint.searchParams.set("bank", bank);
-  endpoint.searchParams.set("generation", "2");
-  endpoint.searchParams.set("bankRevision", embeddedBank.revision || "");
-  endpoint.searchParams.set("progressVersion", "6");
-  const request = async (method, body) => {
-    const payload = body ? JSON.stringify(body) : undefined;
-    return fetch(endpoint, {
-      method,
-      cache: "no-store",
-      signal: AbortSignal.timeout(8000),
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: payload,
-      keepalive: Boolean(payload && new Blob([payload]).size <= 64 * 1024)
-    });
-  };
-  renderSyncStatus("Syncing…");
-  try {
-    for (let attempt = 0; attempt < 4; attempt += 1) {
-      const response = await request("GET");
-      if (!response.ok) throw new Error("Progress service unavailable");
-      const remote = await response.json();
-      if (
-        !Number.isSafeInteger(remote.revision) ||
-        !remote.records ||
-        typeof remote.records !== "object" ||
-        Array.isArray(remote.records)
-      )
-        throw new Error("Invalid sync response");
-      if (!isCurrent()) return;
-      const localChanged = syncStudyStateFromStorage();
-      if (!isCurrent() || blockedByExternalRevision) return;
-      const { changed } = mergeProgress(remote.records);
-      if (changed || localChanged) refreshProgressDisplay();
-      const records = { ...remote.records, ...progressSnapshot() };
-      if (stableStringify(records) !== stableStringify(remote.records)) {
-        const uploaded = await request("PUT", { revision: remote.revision, records });
-        if (uploaded.status === 409) continue;
-        if (uploaded.status === 410) {
-          if (isCurrent()) renderSyncStatus("Saved on this device. Reload to sync with the updated question bank.");
-          return false;
-        }
-        if (!uploaded.ok) throw new Error("Progress could not sync");
-      }
-      if (isCurrent()) {
-        renderSyncStatus("Progress synced.");
-        return true;
-      }
-      return false;
-    }
-    throw new Error("Other device is still saving");
-  } catch {
-    if (isCurrent()) renderSyncStatus("Saved on this device. Sync will retry when you return.");
-  } finally {
-    syncing = false;
-    if (syncQueued) queueProgressSync();
-  }
-}
-
-function createProfileKey() {
-  const bytes = crypto.getRandomValues(new Uint8Array(32));
-  return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+function renderSyncStatus(status) {
+  const text =
+    status.kind === "reload-required" && status.request === "PUT"
+      ? syncStatusText.reload
+      : (syncStatusText[status.kind] ?? syncStatusText.retry);
+  elements["sync-status"].textContent = text;
 }
 
 function connectProgress() {
-  if (!syncEnabled) return false;
-  const url = new URL(window.location.href);
-  const supplied = new URLSearchParams(url.hash.slice(1)).get("pair");
-  const validLink = supplied !== null && syncKeyPattern.test(supplied);
-  let savedKey = "";
-  try {
-    savedKey = localStorage.getItem(syncKeyStorage) || "";
-  } catch {
-    /* The active profile can still sync in this tab. */
-  }
-  if (!syncKeyPattern.test(savedKey)) savedKey = createProfileKey();
-  syncKey = validLink ? supplied : savedKey;
-  try {
-    localStorage.setItem(syncKeyStorage, syncKey);
-  } catch {
-    /* Copying the resume link still lets the user reopen this profile. */
-  }
-  if (supplied !== null) {
-    url.hash = "";
-    window.history.replaceState(null, "", url);
-    if (!validLink) {
+  const connection = device.connect(pageUrl());
+  if (connection.cleanUrl !== null) {
+    window.history.replaceState(null, "", connection.cleanUrl);
+    if (connection.link === "invalid") {
       invalidResumeLink = true;
       elements["progress-tools"].open = true;
       elements["progress-status"].textContent = "This resume link is incomplete.";
     }
   }
   elements["online-progress"].hidden = false;
-  renderSyncStatus("Syncing…");
-  return validLink;
-}
-
-function resumeURL() {
-  const url = new URL("/", moveToOrigin || window.location.href);
-  url.hash = new URLSearchParams({ pair: syncKey }).toString();
-  return url;
+  renderSyncStatus({ kind: "syncing" });
+  return connection.link === "valid";
 }
 
 async function copyResumeLink(event) {
-  if (!syncKey) return;
+  if (!device.key()) return;
   const button = event.currentTarget;
-  const url = resumeURL();
+  const url = device.resumeUrl(pageUrl());
   try {
-    await navigator.clipboard.writeText(url.href);
+    await navigator.clipboard.writeText(url);
     button.textContent = "Resume link copied";
     elements.announcement.textContent = "Resume link copied. Keep it private.";
     setTimeout(() => {
@@ -1080,15 +223,15 @@ async function copyResumeLink(event) {
   } catch {
     openDeviceSettings();
     const input = elements["pair-url"];
-    input.value = url.href;
+    input.value = url;
     elements["pair-panel"].hidden = false;
     input.focus();
     input.select();
   }
-  queueProgressSync();
+  sync.queue();
 }
 
-function localDay(date = new Date()) {
+function localDay(date = systemClock.date()) {
   return dayOf(date);
 }
 
@@ -1281,7 +424,7 @@ function orderNewQuestions(unseen) {
     return unseen.sort((a, b) => compareLectures(a, b) || lecturePage(a) - lecturePage(b));
   }
   for (let index = unseen.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
+    const other = Math.floor(random() * (index + 1));
     [unseen[index], unseen[other]] = [unseen[other], unseen[index]];
   }
   return unseen.sort(compareLectures);
@@ -1390,7 +533,7 @@ function clearQuestionDraft(questionId, session) {
     state.drafts[questionId] = {
       text: "",
       cleared: true,
-      updatedAt: performance.timeOrigin + performance.now(),
+      updatedAt: systemClock.preciseNow(),
       writer: draftWriterId,
       signature: question ? bankIdentity({ id: question.id, question }) : existing?.signature || ""
     };
@@ -1399,17 +542,17 @@ function clearQuestionDraft(questionId, session) {
 }
 
 function refreshBeforeAction() {
-  const previous = state;
-  const { sampling, examSamples } = samplingPreferences;
-  const changed = syncStudyStateFromStorage();
+  const { sampling, examSamples } = store.sampling();
+  const outcome = store.reconcile();
   if (
     !state ||
-    state !== previous ||
-    blockedByExternalRevision ||
-    sampling.enabled !== samplingPreferences.sampling.enabled ||
-    examSamples.enabled !== samplingPreferences.examSamples.enabled
+    outcome === "reconfigured" ||
+    outcome === "stale" ||
+    store.isStale() ||
+    sampling.enabled !== store.sampling().sampling.enabled ||
+    examSamples.enabled !== store.sampling().examSamples.enabled
   ) {
-    if (changed) render();
+    if (outcome !== "same") render();
     return true;
   }
   if (parkedQuestionWasUnparked()) {
@@ -1543,7 +686,7 @@ function shuffleOptionOrder(options) {
     (/^(All|None) of the above\b/i.test(option) ? pinned : order).push(index);
   }
   for (let index = order.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
+    const other = Math.floor(random() * (index + 1));
     [order[index], order[other]] = [order[other], order[index]];
   }
   return [...order, ...pinned];
@@ -1568,7 +711,7 @@ function makeOption(question, index, position, session) {
     choice.type = "button";
     choice.dataset.answer = String(index);
     choice.dataset.position = String(position + 1);
-    if (studyShortcutsEnabled && position < 5) choice.setAttribute("aria-keyshortcuts", String(position + 1));
+    if (preferences.get("shortcuts") && position < 5) choice.setAttribute("aria-keyshortcuts", String(position + 1));
   }
   const letter = document.createElement("span");
   letter.className = "choice-letter";
@@ -1655,7 +798,7 @@ function referencedSlide() {
 }
 
 function automaticSlidePreviewEnabled() {
-  return slidePreviewPreference ?? desktopSlideScreen.matches;
+  return preferences.get("slidePreview") ?? desktopSlideScreen.matches;
 }
 
 function slidePreviewAsset(href) {
@@ -1725,20 +868,11 @@ function renderSlidePreview(answered, peekOpen = false) {
   elements["slide-preview-unavailable"].hidden = !image.hidden;
 }
 
-function setSlidePreviewPreference(saved) {
-  slidePreviewPreference = saved === "true" || saved === "false" ? saved === "true" : null;
-  elements["settings-slide-preview"].value = slidePreviewPreference === null ? "auto" : String(slidePreviewPreference);
+function applySlidePreviewPreference() {
+  const saved = preferences.get("slidePreview");
+  elements["settings-slide-preview"].value = saved === null ? "auto" : String(saved);
   document.body.classList.toggle("slide-preview-enabled", automaticSlidePreviewEnabled());
   renderSlidePreview(!elements.feedback.hidden, !elements["slide-peek-tools"].hidden);
-}
-
-function setChartViewPreference(view) {
-  chartViewPreference = view;
-  try {
-    localStorage.setItem(chartViewPreferenceKey, view);
-  } catch {
-    /* Keep the choice in this tab. */
-  }
 }
 
 function selectedOption(session) {
@@ -1746,9 +880,7 @@ function selectedOption(session) {
 }
 
 function samplingEnabledFor(question) {
-  return (
-    samplingPreferences.sampling.enabled && (question?.kind !== "original" || samplingPreferences.examSamples.enabled)
-  );
+  return store.sampling().sampling.enabled && (question?.kind !== "original" || store.sampling().examSamples.enabled);
 }
 
 function studySampleNumber(question, session) {
@@ -1875,7 +1007,7 @@ function renderQuestion(question, session, entry) {
   const helpKey = question.options.length === 5 ? "6" : "5";
   elements["unknown-key"].textContent = helpKey;
   elements["assisted-reveal-key"].textContent = helpKey;
-  if (studyShortcutsEnabled) unknownChoice.setAttribute("aria-keyshortcuts", helpKey);
+  if (preferences.get("shortcuts")) unknownChoice.setAttribute("aria-keyshortcuts", helpKey);
   unknownChoice.hidden = answered || peekOpen || (freeResponse && !canPeek);
   if (canPeek) {
     unknownChoice.setAttribute("aria-controls", "slide-preview");
@@ -1895,7 +1027,7 @@ function renderQuestion(question, session, entry) {
   elements["assisted-reveal"].hidden = answered || freeResponse || !assisted;
   const revealWithHelpKey = peekOpen && !elements["assisted-reveal"].hidden;
   elements["assisted-reveal-key"].hidden = !revealWithHelpKey;
-  if (revealWithHelpKey && studyShortcutsEnabled)
+  if (revealWithHelpKey && preferences.get("shortcuts"))
     elements["assisted-reveal"].setAttribute("aria-keyshortcuts", helpKey);
   else elements["assisted-reveal"].removeAttribute("aria-keyshortcuts");
   elements["slide-peek-note"].textContent =
@@ -2005,7 +1137,7 @@ function markSeen(question, entry) {
     record.firstSeenDay = state.day;
   }
   if (record.lastResult === "incorrect") record.everIncorrect = true;
-  record.syncReviewedAt = Math.max(Date.now(), (record.syncReviewedAt || 0) + 1, record.reviewRequestedAt || 0);
+  record.syncReviewedAt = nextStamp(systemClock.now(), record.syncReviewedAt || 0, record.reviewRequestedAt || 0);
   return record;
 }
 
@@ -2069,13 +1201,13 @@ function reviewCorrectAnswerAgain() {
   const record = state.records[question.id];
   scheduleReview(record, true);
   record.lastResult = "needs-review";
-  record.syncReviewedAt = Math.max(Date.now(), (record.syncReviewedAt || 0) + 1);
+  record.syncReviewedAt = nextStamp(systemClock.now(), record.syncReviewedAt || 0);
   elements.announcement.textContent = addRetry(session, entry)
     ? "Review again later in this session."
     : "Review again tomorrow.";
   nextQuestion(session);
   render("question-title");
-  queueProgressSync();
+  sync.queue();
 }
 
 const tour = elements["quick-tour"];
@@ -2156,16 +1288,11 @@ function openQuickTour(opener = null) {
   elements["tour-peek-label"].textContent = "Practice with slide";
   elements["tour-score"].hidden = true;
   elements["tour-review-note"].textContent = tourReviewHint;
-  elements["tour-devices"].textContent = syncEnabled
-    ? "Copy your private resume link here or at the top of the page and open it on another device. Settings also lets you adjust review timing and back up your progress."
-    : "This copy saves progress in your browser. In Settings you can adjust review timing and use Download progress to move it to another browser.";
+  elements["tour-devices"].textContent =
+    "Copy your private resume link here or at the top of the page and open it on another device. Settings also lets you adjust review timing and back up your progress.";
   tour.showModal();
   tourWasOpened = true;
-  try {
-    localStorage.setItem(tourPreferenceKey, "seen");
-  } catch {
-    /* Remember within this tab. */
-  }
+  preferences.set("tourSeen", true);
   showTourStep(0);
 }
 
@@ -2222,7 +1349,7 @@ function finishAssistedAttempt(question, session, entry, sampleNumber = 0) {
   session.feedback = { title: "Practiced with slide", assisted: true, schedule };
   setSampleFeedback(session, sampleNumber);
   render("feedback-title");
-  queueProgressSync();
+  sync.queue();
   return true;
 }
 
@@ -2244,7 +1371,7 @@ function submitAnswer(selected) {
       schedule: "This question is ungraded."
     };
     render("feedback-title");
-    queueProgressSync();
+    sync.queue();
     return;
   }
   const unknown = selected === null;
@@ -2255,7 +1382,7 @@ function submitAnswer(selected) {
   session.feedback = { title: unknown ? "Answer revealed" : correct ? "Correct" : "Incorrect", hard };
   setSampleFeedback(session, sampleNumber);
   render("feedback-title");
-  queueProgressSync();
+  sync.queue();
 }
 
 function revealExpectedResponse() {
@@ -2275,7 +1402,7 @@ function revealExpectedResponse() {
   };
   if (!awaitingSelfRating) markSeen(question, entry);
   render("feedback-title");
-  if (!awaitingSelfRating) queueProgressSync();
+  if (!awaitingSelfRating) sync.queue();
 }
 
 function finishSelfAssessment(rating) {
@@ -2289,7 +1416,7 @@ function finishSelfAssessment(rating) {
   if (hard) addRetry(session, entry);
   nextQuestion(session);
   render("question-title");
-  queueProgressSync();
+  sync.queue();
 }
 
 function renderEmpty() {
@@ -2532,7 +1659,7 @@ function renderRecallTrend(cards) {
   }
   const recent = { attempts: 0, correct: 0 };
   const today = [];
-  const activity = chartViewPreference === "activity";
+  const activity = preferences.get("chartView") === "activity";
   for (const question of cards) {
     const record = state.records[question.id];
     const stored = activity ? record?.activityByDay : record?.firstRecallByDay;
@@ -2559,7 +1686,7 @@ function renderRecallTrend(cards) {
 
   recallSeries = [...byDay];
   const measuredDays = recallSeries.filter(([, stats]) => stats.attempts).length;
-  const view = chartViewPreference || (measuredDays === 1 && today.length ? "today" : "week");
+  const view = preferences.get("chartView") || (measuredDays === 1 && today.length ? "today" : "week");
   if (view !== activeChartView) selectedRecallDay = "";
   activeChartView = view;
   if (view === "today") {
@@ -2929,7 +2056,7 @@ function render(focus) {
   } else {
     renderStudyView(focus);
   }
-  storeState();
+  store.save();
 }
 
 function renderStudyView(focus) {
@@ -2946,9 +2073,10 @@ function renderStudyView(focus) {
     renderRail();
     updateStudyProgress();
     elements["sample-settings"].hidden = !scenarioVariants.size;
-    elements["sample-exam-questions"].disabled = !samplingPreferences.sampling.enabled;
-    elements["sample-questions"].checked = samplingPreferences.sampling.enabled;
-    elements["sample-exam-questions"].checked = samplingPreferences.examSamples.enabled;
+    const { sampling, examSamples } = store.sampling();
+    elements["sample-exam-questions"].disabled = !sampling.enabled;
+    elements["sample-questions"].checked = sampling.enabled;
+    elements["sample-exam-questions"].checked = examSamples.enabled;
     if (!reviewFormDirty) {
       const { mode, days, retry } = state.reviewSettings;
       elements["review-mode"].value = mode;
@@ -3013,7 +2141,7 @@ function updateReviewIntervalPreview() {
 
 function openDeviceSettings() {
   if (!state) return;
-  syncStudyStateFromStorage();
+  store.reconcile();
   state.mode = "settings";
   render();
   const panel = elements["progress-tools"];
@@ -3021,9 +2149,9 @@ function openDeviceSettings() {
   panel.querySelector("summary").focus();
 }
 
-function setStudyShortcuts(saved) {
-  studyShortcutsEnabled = saved !== "false";
-  elements["settings-shortcuts"].checked = studyShortcutsEnabled;
+function applyStudyShortcuts() {
+  const enabled = preferences.get("shortcuts");
+  elements["settings-shortcuts"].checked = enabled;
   const helpKey = elements["unknown-key"].textContent;
   for (const [id, key, title] of [
     ["unknown-choice", helpKey],
@@ -3034,7 +2162,7 @@ function setStudyShortcuts(saved) {
     ["next-question", "Enter Space", "Enter or Space"]
   ]) {
     const button = elements[id];
-    if (studyShortcutsEnabled && (id !== "assisted-reveal" || !elements["assisted-reveal-key"].hidden)) {
+    if (enabled && (id !== "assisted-reveal" || !elements["assisted-reveal-key"].hidden)) {
       button.setAttribute("aria-keyshortcuts", key);
       if (title) button.title = title;
     } else {
@@ -3043,7 +2171,7 @@ function setStudyShortcuts(saved) {
     }
   }
   for (const button of elements.choices.querySelectorAll("button[data-answer]")) {
-    if (studyShortcutsEnabled && Number(button.dataset.position) <= 5)
+    if (enabled && Number(button.dataset.position) <= 5)
       button.setAttribute("aria-keyshortcuts", button.dataset.position);
     else button.removeAttribute("aria-keyshortcuts");
   }
@@ -3065,7 +2193,7 @@ function parkCurrentQuestion() {
   if (!entry) return;
   const record = (state.records[entry.id] ||= {});
   record.parked = state.mode !== "parked";
-  record.syncParkedAt = Math.max(Date.now(), (record.syncParkedAt || 0) + 1);
+  record.syncParkedAt = nextStamp(systemClock.now(), record.syncParkedAt || 0);
   elements.announcement.textContent = record.parked ? "Question parked." : "Question unparked.";
   if (record.parked) {
     nextQuestion(session);
@@ -3074,25 +2202,12 @@ function parkCurrentQuestion() {
     const nextId = session.items.slice(session.index + 1).find(item => state.records[item.id]?.parked)?.id;
     closeParkedQuestion(nextId);
   }
-  queueProgressSync();
+  sync.queue();
 }
 
 function saveSourcesPreference(open) {
+  preferences.set("sourcesOpen", open);
   setQuestionSourcesOpen(open);
-  try {
-    localStorage.setItem(sourcesPreferenceKey, String(open));
-  } catch {
-    /* Keep this tab usable. */
-  }
-}
-function saveSlidePreviewPreference(saved) {
-  setSlidePreviewPreference(saved);
-  try {
-    if (saved === null) localStorage.removeItem(slidePreviewPreferenceKey);
-    else localStorage.setItem(slidePreviewPreferenceKey, saved);
-  } catch {
-    /* Keep this tab usable. */
-  }
 }
 elements["question-meta-toggle"].addEventListener("click", () =>
   saveSourcesPreference(elements["question-meta"].hidden)
@@ -3100,24 +2215,17 @@ elements["question-meta-toggle"].addEventListener("click", () =>
 elements["settings-show-sources"].addEventListener("change", event => saveSourcesPreference(event.target.checked));
 elements["sidebar-toggle"].addEventListener("click", event => {
   const collapsed = event.currentTarget.getAttribute("aria-expanded") === "true";
+  preferences.set("sidebarCollapsed", collapsed);
   setSidebarCollapsed(collapsed);
-  try {
-    localStorage.setItem(sidebarPreferenceKey, String(collapsed));
-  } catch {
-    /* Keep this tab usable. */
-  }
 });
 elements["settings-slide-preview"].addEventListener("change", event => {
-  saveSlidePreviewPreference(event.target.value === "auto" ? null : event.target.value);
+  const { value } = event.target;
+  preferences.set("slidePreview", value === "auto" ? null : value === "true");
+  applySlidePreviewPreference();
 });
 elements["settings-shortcuts"].addEventListener("change", event => {
-  const saved = String(event.target.checked);
-  setStudyShortcuts(saved);
-  try {
-    localStorage.setItem(studyShortcutsPreferenceKey, saved);
-  } catch {
-    /* Keep this tab usable. */
-  }
+  preferences.set("shortcuts", event.target.checked);
+  applyStudyShortcuts();
 });
 elements["slide-preview-image"].addEventListener("error", event => {
   if (!event.currentTarget.hasAttribute("src")) return;
@@ -3186,12 +2294,12 @@ elements["recall-response"].addEventListener("input", event => {
     state.drafts[question.id] = {
       text: event.target.value,
       cleared: false,
-      updatedAt: performance.timeOrigin + performance.now(),
+      updatedAt: systemClock.preciseNow(),
       writer: draftWriterId,
       signature: bankIdentity({ id: question.id, question })
     };
   }
-  storeState();
+  store.save();
 });
 selfRatingButtons.forEach(button =>
   button.addEventListener("click", () => finishSelfAssessment(button.dataset.selfRating))
@@ -3209,7 +2317,7 @@ elements["next-question"].addEventListener("click", continueAfterFeedback);
 elements["review-again"].addEventListener("click", reviewCorrectAnswerAgain);
 document.addEventListener("keydown", event => {
   if (
-    !studyShortcutsEnabled ||
+    !preferences.get("shortcuts") ||
     event.defaultPrevented ||
     event.repeat ||
     event.isComposing ||
@@ -3284,7 +2392,7 @@ elements["parked-origin"].addEventListener("change", renderParkedList);
 elements["parked-sort"].addEventListener("change", event => {
   state.parkedSort = event.currentTarget.value;
   renderParkedList();
-  storeState();
+  store.save();
 });
 elements["parked-list"].addEventListener("click", event => {
   const button = event.target.closest("button[data-parked-question]");
@@ -3309,7 +2417,7 @@ elements["history-wrong"].addEventListener("change", renderHistoryList);
 elements["history-sort"].addEventListener("change", event => {
   state.historySort = event.currentTarget.value;
   renderHistoryList();
-  storeState();
+  store.save();
 });
 elements["status-legend"].addEventListener("click", event => {
   const button = event.target.closest("button[data-progress-status]");
@@ -3321,8 +2429,8 @@ elements["status-legend"].addEventListener("click", event => {
 });
 elements["recall-view-controls"].addEventListener("click", event => {
   const button = event.target.closest("button[data-chart-view]");
-  if (!button || chartViewPreference === button.dataset.chartView) return;
-  setChartViewPreference(button.dataset.chartView);
+  if (!button || preferences.get("chartView") === button.dataset.chartView) return;
+  preferences.set("chartView", button.dataset.chartView);
   renderRecallTrend(scopedQuestions());
   const canvas = elements["recall-canvas"];
   if (typeof canvas.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -3355,19 +2463,19 @@ elements["queue-history-question"].addEventListener("click", () => {
   if (refreshBeforeAction() || state.mode !== "history") return;
   const record = state.records[historyQuestionId];
   if (!record?.firstSeen || (reviewRequested(record) && !record.parked)) return;
-  record.reviewRequestedAt = Math.max(Date.now(), (record.syncReviewedAt || 0) + 1);
+  record.reviewRequestedAt = nextStamp(systemClock.now(), record.syncReviewedAt || 0);
   if (record.parked) {
     record.parked = false;
-    record.syncParkedAt = Math.max(Date.now(), (record.syncParkedAt || 0) + 1);
+    record.syncParkedAt = nextStamp(systemClock.now(), record.syncParkedAt || 0);
   }
   elements.announcement.textContent = "Question added to Study.";
   render();
-  queueProgressSync();
+  sync.queue();
 });
 modeButtons.forEach(button =>
   button.addEventListener("click", () => {
-    syncStudyStateFromStorage();
-    if (!state || blockedByExternalRevision) return;
+    store.reconcile();
+    if (!state || store.isStale()) return;
     if (state.mode !== button.dataset.mode) historyQuestionId = null;
     if (state.mode === "settings" && button.dataset.mode !== "settings") {
       reviewFormDirty = false;
@@ -3395,8 +2503,8 @@ elements["paper-filter"].addEventListener("change", event => {
 });
 elements["question-order"].addEventListener("change", event => {
   const order = event.target.value;
-  syncStudyStateFromStorage();
-  if (!state || blockedByExternalRevision) return;
+  store.reconcile();
+  if (!state || store.isStale()) return;
   state.questionOrder = order;
   render();
 });
@@ -3421,34 +2529,26 @@ elements["review-settings"].addEventListener("submit", event => {
   const mode = elements["review-mode"].value;
   const days = elements["review-days"].valueAsNumber;
   const retry = elements["same-session-retries"].checked;
-  syncStudyStateFromStorage();
+  const result = store.saveReviewSettings({ mode, days, retry });
   const status = elements["review-settings-status"];
-  if (blockedByExternalRevision) {
+  if (result === "stale") {
     status.textContent = "Reload to use the current question bank before saving.";
     return;
   }
-  const updatedAt = Math.max(Date.now(), state.reviewSettings.updatedAt + 1);
-  const settings = { mode, days, retry, updatedAt };
-  if (!validReviewSettings(settings)) return;
-  state.reviewSettings = settings;
+  if (result !== "saved") return;
   reviewFormDirty = false;
   status.textContent = "Review schedule saved.";
   render();
-  queueProgressSync();
+  sync.queue();
 });
 for (const [id, key] of [
   ["sample-questions", "sampling"],
   ["sample-exam-questions", "examSamples"]
 ]) {
   elements[id].addEventListener("change", event => {
-    const enabled = event.target.checked;
-    syncStudyStateFromStorage();
-    if (!scenarioVariants.size || blockedByExternalRevision) return;
-    const updatedAt = Math.max(Date.now(), samplingPreferences[key].updatedAt + 1);
-    mergeSamplingPreferences({ [key]: { enabled, updatedAt } });
-    storeSamplingPreferences();
+    if (store.setSampling(key, event.target.checked) !== "saved") return;
     render();
-    queueProgressSync();
+    sync.queue();
   });
 }
 elements["empty-action"].addEventListener("click", () => {
@@ -3456,20 +2556,20 @@ elements["empty-action"].addEventListener("click", () => {
   if (state.mode === "practice" && !elements["empty-view"].hidden) {
     const early = tomorrowReviews();
     if (!early.length) return;
-    const now = Date.now();
+    const now = systemClock.now();
     for (const question of early) {
       const record = state.records[question.id];
-      record.reviewRequestedAt = Math.max(now, (record.syncReviewedAt || 0) + 1);
+      record.reviewRequestedAt = nextStamp(now, record.syncReviewedAt || 0);
     }
     elements.announcement.textContent =
       early.length === 1 ? "Tomorrow’s review is ready." : `${early.length} reviews moved to today’s queue.`;
     render("question-title");
-    queueProgressSync();
+    sync.queue();
   }
 });
 elements["download-bank"].addEventListener("click", () => {
   if (!state) return;
-  syncStudyStateFromStorage();
+  store.reconcile();
   downloadJSON("questions.json", activeBank);
 });
 elements["import-bank"].addEventListener("click", () => elements["bank-file"].click());
@@ -3477,17 +2577,18 @@ elements["bank-file"].addEventListener("change", async event => {
   const file = event.target.files?.[0];
   if (!file) return;
   try {
-    const candidate = validateBank(withCompatibleEmbeddedFigures(JSON.parse(await file.text())));
-    configureBank(candidate, true);
+    const candidate = loader.decodeCustomBank(await file.text());
+    if (!candidate.ok) {
+      elements["bank-status"].textContent = `Bank not loaded: ${candidate.error.message || "invalid JSON"}`;
+      return;
+    }
+    store.configure({ bank: candidate.value, custom: true, variants: noVariants });
     state.mode = "settings";
-    try {
-      localStorage.setItem(customBankKey, JSON.stringify(candidate));
-    } catch {
+    if (!loader.saveCustomBank(candidate.value))
       elements["bank-status"].textContent +=
         " This browser could not persist the imported bank; it remains available in this tab.";
-    }
     render();
-    queueProgressSync();
+    sync.queue();
   } catch (error) {
     elements["bank-status"].textContent = `Bank not loaded: ${error.message || "invalid JSON"}`;
   } finally {
@@ -3495,11 +2596,7 @@ elements["bank-file"].addEventListener("change", async event => {
   }
 });
 elements["restore-bank"].addEventListener("click", () => {
-  try {
-    localStorage.removeItem(customBankKey);
-  } catch {
-    /* Reload still restores the embedded bank if storage is unavailable. */
-  }
+  loader.removeCustomBank();
   window.location.reload();
 });
 elements["progress-link"].addEventListener("click", openDeviceSettings);
@@ -3561,7 +2658,7 @@ tour.addEventListener("keydown", event => {
     if (event.key === "5") action = elements["tour-peek"];
   } else if (tourStep === 1 && event.key.toLowerCase() === "r") {
     action = elements["tour-review"];
-  } else if (tourStep === 1 && studyShortcutsEnabled && event.key.toLowerCase() === "f") {
+  } else if (tourStep === 1 && preferences.get("shortcuts") && event.key.toLowerCase() === "f") {
     action = elements["tour-expand-slide"];
   }
   if (!action && (event.key === "Enter" || event.key === " ") && !event.target.closest("button")) {
@@ -3572,8 +2669,8 @@ tour.addEventListener("keydown", event => {
   action.click();
 });
 elements["open-reset"].addEventListener("click", () => {
-  if (!syncKey || !state) return;
-  elements["old-resume-link"].value = resumeURL().href;
+  if (!device.key() || !state) return;
+  elements["old-resume-link"].value = device.resumeUrl(pageUrl());
   elements["copy-old-resume"].textContent = "Copy current link";
   elements["reset-status"].hidden = true;
   elements["reset-dialog"].showModal();
@@ -3589,10 +2686,8 @@ elements["copy-old-resume"].addEventListener("click", async () => {
   }
 });
 elements["confirm-reset"].addEventListener("click", () => {
-  if (!syncKey || !state) return;
-  try {
-    localStorage.setItem(syncKeyStorage, createProfileKey());
-  } catch {
+  if (!device.key() || !state) return;
+  if (!device.replace()) {
     elements["reset-status"].textContent = "Your browser is blocking storage. Allow site storage and try again.";
     elements["reset-status"].hidden = false;
     return;
@@ -3601,9 +2696,7 @@ elements["confirm-reset"].addEventListener("click", () => {
 });
 elements["export-progress"].addEventListener("click", () => {
   if (!state) return;
-  syncStudyStateFromStorage();
-  const snapshot = { schemaVersion: 1, bank: activeBank.id, records: progressSnapshot() };
-  downloadJSON("study-progress.json", snapshot);
+  downloadJSON("study-progress.json", store.exportProgress());
   elements["progress-status"].textContent = "Progress file downloaded.";
 });
 elements["import-progress"].addEventListener("click", () => elements["progress-file"].click());
@@ -3611,30 +2704,25 @@ elements["progress-file"].addEventListener("change", async event => {
   const file = event.target.files?.[0];
   if (!file || !state) return;
   try {
-    const saved = JSON.parse(await file.text());
-    if (
-      saved?.schemaVersion !== 1 ||
-      saved.bank !== activeBank.id ||
-      !saved.records ||
-      typeof saved.records !== "object" ||
-      Array.isArray(saved.records)
-    ) {
-      throw new Error("Choose a progress file for the current question bank.");
+    const parsed = parseJson(await file.text());
+    const result = parsed.ok ? store.importProgress(parsed.value) : { kind: "invalid-json" };
+    if (result.kind !== "merged") {
+      elements["progress-status"].textContent = {
+        "invalid-json": "Choose a valid progress JSON file.",
+        "wrong-file": "Choose a progress file for the current question bank.",
+        stale: "Reload this question bank and try again."
+      }[result.kind];
+      return;
     }
-    syncStudyStateFromStorage();
-    if (blockedByExternalRevision || saved.bank !== activeBank.id)
-      throw new Error("Reload this question bank and try again.");
-    const result = mergeProgress(saved.records);
     if (result.changed) render();
     elements["progress-status"].textContent = result.matched
       ? `Merged progress for ${result.matched} question${result.matched === 1 ? "" : "s"}.`
       : result.settingsChanged
         ? "Review schedule imported."
         : "No question records in this file match the current bank.";
-    queueProgressSync();
+    sync.queue();
   } catch (error) {
-    elements["progress-status"].textContent =
-      error instanceof SyntaxError ? "Choose a valid progress JSON file." : error.message;
+    elements["progress-status"].textContent = error.message;
   } finally {
     event.target.value = "";
   }
@@ -3644,7 +2732,7 @@ function refreshProgressDisplay() {
   const inQuestion = ["practice", "parked"].includes(state.mode) && !elements["question-view"].hidden;
   if (!tour.open && parkedQuestionWasUnparked()) {
     closeParkedQuestion();
-  } else if (inQuestion && !tour.open && !blockedByExternalRevision) {
+  } else if (inQuestion && !tour.open && !store.isStale()) {
     // Keep the displayed question and its controls mounted while shared progress arrives.
     changeDay();
     updateStudyProgress();
@@ -3652,183 +2740,114 @@ function refreshProgressDisplay() {
     const session = state.sessions[currentKey()];
     const question = questionById.get(session?.items[session.index]?.id);
     if (question) renderCardStats(question, session);
-    storeState();
+    store.save();
   } else {
     render();
   }
 }
 
 function refreshStudyView() {
-  const previous = state;
-  const changed = syncStudyStateFromStorage();
-  if (state !== previous) render();
-  else if (changed || (state && state.day !== localDay())) refreshProgressDisplay();
-  queueProgressSync();
+  const outcome = store.reconcile();
+  if (outcome === "reconfigured") render();
+  else if (outcome !== "same" || (state && state.day !== localDay())) refreshProgressDisplay();
+  sync.queue();
 }
-window.addEventListener("online", queueProgressSync);
+window.addEventListener("online", () => sync.queue());
 window.addEventListener("hashchange", () => {
-  if (syncEnabled && new URLSearchParams(window.location.hash.slice(1)).has("pair")) window.location.reload();
+  if (new URLSearchParams(window.location.hash.slice(1)).has("pair")) window.location.reload();
 });
 window.addEventListener("focus", () => refreshStudyView());
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refreshStudyView();
 });
+const applyPreference = {
+  sidebarCollapsed: () => setSidebarCollapsed(preferences.get("sidebarCollapsed")),
+  slidePreview: applySlidePreviewPreference,
+  sourcesOpen: () => setQuestionSourcesOpen(preferences.get("sourcesOpen")),
+  shortcuts: applyStudyShortcuts
+};
 window.addEventListener("storage", event => {
-  if (event.key === sidebarPreferenceKey) {
-    setSidebarCollapsed(event.newValue === "true");
-    return;
-  }
-  if (event.key === slidePreviewPreferenceKey) {
-    setSlidePreviewPreference(event.newValue);
-    return;
-  }
-  if (event.key === sourcesPreferenceKey) {
-    setQuestionSourcesOpen(event.newValue === "true");
-    return;
-  }
-  if (event.key === studyShortcutsPreferenceKey) {
-    setStudyShortcuts(event.newValue);
-    return;
-  }
-  if (
-    event.key === syncKeyStorage &&
-    syncEnabled &&
-    syncKeyPattern.test(event.newValue || "") &&
-    event.newValue !== syncKey
-  ) {
-    window.location.reload();
-    return;
-  }
-  if (event.key === customBankKey || event.key === null) {
-    try {
-      if (!event.newValue && syncEnabled && defaultBank === embeddedBank) {
-        initializeBank();
-        return;
-      }
-      const imported = event.newValue
-        ? validateBank(withCompatibleEmbeddedFigures(JSON.parse(event.newValue)))
-        : defaultBank;
-      configureBank(imported, Boolean(event.newValue));
-      render();
-      queueProgressSync();
-    } catch (error) {
-      blockedByExternalRevision = true;
-      elements["bank-status"].textContent =
-        `Question bank changed in another tab and could not be loaded (${error.message || "invalid JSON"}). Reload this page to continue.`;
-    }
-    return;
-  }
-  if (event.key === storageKey || event.key === `${storageKey}/scenario-samples`) {
-    const previous = state;
-    if (syncStudyStateFromStorage()) {
-      if (state !== previous) render();
-      else refreshProgressDisplay();
-    }
+  const bank = store.bank();
+  const profile = bank && keys.profile(device.key(), bank.bank.id);
+  const change = classifyStorageChange(keys, event.key, profile);
+  if (change.kind === "preference") {
+    preferences.receive(change.name, event.newValue);
+    applyPreference[change.name]();
+  } else if (change.kind === "device") {
+    if (device.isOtherKey(event.newValue)) window.location.reload();
+  } else if (change.kind === "custom-bank") {
+    switchBankFromOtherTab(event.newValue);
+  } else if (change.kind === "progress") {
+    const outcome = store.reconcile();
+    if (outcome === "reconfigured") render();
+    else if (outcome !== "same") refreshProgressDisplay();
   }
 });
+
+/** Another tab imported a bank (`text`) or went back to the default one (null). */
+function switchBankFromOtherTab(text) {
+  if (!text && !loader.servedDefault()) {
+    initializeBank();
+    return;
+  }
+  const imported = text ? loader.decodeCustomBank(text) : null;
+  if (imported && !imported.ok) {
+    store.markStale();
+    elements["bank-status"].textContent =
+      `Question bank changed in another tab and could not be loaded (${imported.error.message || "invalid JSON"}). Reload this page to continue.`;
+    return;
+  }
+  store.configure(imported ? { bank: imported.value, custom: true, variants: noVariants } : loader.defaults());
+  render();
+  sync.queue();
+}
 function adaptFilters() {
   elements["filter-panel"].open = !narrowScreen.matches;
 }
 narrowScreen.addEventListener("change", adaptFilters);
 adaptFilters();
 desktopSlideScreen.addEventListener("change", () => {
-  if (slidePreviewPreference === null) setSlidePreviewPreference(null);
+  if (preferences.get("slidePreview") === null) applySlidePreviewPreference();
 });
 
+function bankProblemText(problem) {
+  if (!problem) return "";
+  if (problem.kind === "saved-bank-invalid")
+    return `Saved bank could not be loaded (${problem.message || "invalid JSON"}); using the default bank.`;
+  if (problem.kind === "served-bank-unavailable")
+    return "Adjacent questions.json was unavailable; using the embedded default bank.";
+  return `Adjacent questions.json could not be loaded (${problem.message || "network error"}); using the embedded default bank.`;
+}
+
 async function initializeBank() {
-  let selected = defaultBank;
-  let custom = false;
-  let status = "";
-  try {
-    const imported = localStorage.getItem(customBankKey);
-    if (imported) {
-      selected = validateBank(withCompatibleEmbeddedFigures(JSON.parse(imported)));
-      custom = true;
-    }
-  } catch (error) {
-    status = `Saved bank could not be loaded (${error.message || "invalid JSON"}); using the default bank.`;
-  }
-  if (!custom && ["http:", "https:"].includes(window.location.protocol)) {
-    const variants = document.documentElement.hasAttribute("data-scenario-variants")
-      ? fetch(new URL("variants_patch.json", window.location.href), { cache: "no-store" })
-          .then(response => (response.ok ? response.json() : null))
-          .catch(() => null)
-      : Promise.resolve(null);
-    try {
-      const response = await fetch(new URL("questions.json", window.location.href), { cache: "no-store" });
-      if (response.ok) {
-        defaultBank = validateBank(withCompatibleEmbeddedFigures(await response.json()));
-        selected = defaultBank;
-      } else status = "Adjacent questions.json was unavailable; using the embedded default bank.";
-    } catch (error) {
-      status = `Adjacent questions.json could not be loaded (${error.message || "network error"}); using the embedded default bank.`;
-    }
-    try {
-      const patch = await variants;
-      if (patch && selected === defaultBank && selected.revision === embeddedBank.revision) {
-        defaultVariants = validateScenarioVariants(patch, selected);
-      }
-    } catch {
-      /* Continue with the canonical bank if a sample patch is incompatible. */
-    }
-  }
-  if (status && !selected.questions.length) {
+  const initial = await loader.loadInitial();
+  if (initial.variantsProblem) console.warn(`Scenario samples are off: ${initial.variantsProblem}`);
+  const status = bankProblemText(initial.problem);
+  if (status && !initial.bank.questions.length) {
     elements["empty-view"].hidden = false;
     elements["empty-title"].textContent = "Question bank could not load";
     elements["empty-message"].textContent = "Check your connection and reload to continue studying.";
     return;
   }
-  configureBank(selected, custom);
+  store.configure(initial);
   if (invalidResumeLink) state.mode = "settings";
   if (status) elements["bank-status"].textContent += ` ${status}`;
-  if (resumePending || moveToOrigin) {
-    resumePending = true;
+  if (resumePending) {
     elements["empty-view"].hidden = false;
     elements["empty-title"].textContent = "Opening your study progress";
     elements["empty-message"].textContent = "";
-    const synced = await syncProgress();
-    if (moveToOrigin && synced) {
-      window.location.replace(resumeURL());
-      return;
-    }
+    await sync.run();
     resumePending = false;
   } else {
-    queueProgressSync();
+    sync.queue();
   }
   render();
-  elements["copy-resume"].hidden = !syncKey;
-  if (selected.questions.length && !tourWasOpened) {
-    let tourSeen = false;
-    try {
-      tourSeen = localStorage.getItem(tourPreferenceKey) === "seen";
-    } catch {
-      /* Offer the tour in this tab. */
-    }
-    if (!tourSeen) openQuickTour();
-  }
+  elements["copy-resume"].hidden = !device.key();
+  if (initial.bank.questions.length && !tourWasOpened && !preferences.get("tourSeen")) openQuickTour();
 }
-clearRetiredProgress();
-try {
-  setSidebarCollapsed(localStorage.getItem(sidebarPreferenceKey) === "true");
-} catch {
-  /* Start expanded. */
-}
-try {
-  setQuestionSourcesOpen(localStorage.getItem(sourcesPreferenceKey) === "true");
-} catch {
-  /* Start collapsed. */
-}
-let savedSlidePreview = null;
-try {
-  savedSlidePreview = localStorage.getItem(slidePreviewPreferenceKey);
-} catch {
-  /* Use the screen default. */
-}
-setSlidePreviewPreference(savedSlidePreview);
-try {
-  setStudyShortcuts(localStorage.getItem(studyShortcutsPreferenceKey));
-} catch {
-  /* Use the default. */
-}
+setSidebarCollapsed(preferences.get("sidebarCollapsed"));
+setQuestionSourcesOpen(preferences.get("sourcesOpen"));
+applySlidePreviewPreference();
+applyStudyShortcuts();
 resumePending = connectProgress();
 initializeBank();

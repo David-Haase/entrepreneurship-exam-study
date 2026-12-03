@@ -1,6 +1,5 @@
 import { Buffer } from "node:buffer";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { Readable } from "node:stream";
 import type { Connect, Plugin } from "vite";
 import { createLocalProgressApi } from "../../src/server/progress/local.ts";
 import { progressApiPath } from "../../src/shared/progress.ts";
@@ -27,20 +26,24 @@ export function localProgressApi(): Plugin {
   };
 }
 
+async function requestBody(request: IncomingMessage): Promise<Uint8Array> {
+  const chunks: Uint8Array[] = [];
+  for await (const chunk of request) chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : Buffer.from(chunk));
+  return Buffer.concat(chunks);
+}
+
 async function respond(api: ProgressApi, request: IncomingMessage, response: ServerResponse) {
   const method = request.method ?? "GET";
   const headers = new Headers();
   for (const [name, value] of Object.entries(request.headers)) {
     if (value !== undefined) headers.set(name, Array.isArray(value) ? value.join(", ") : value);
   }
-  const body =
-    method === "GET" || method === "HEAD" ? undefined : (Readable.toWeb(request) as ReadableStream<Uint8Array>);
+  const body = method === "GET" || method === "HEAD" ? undefined : await requestBody(request);
   const result = await api(
     new Request(new URL(request.url ?? "/", `http://${request.headers.host ?? "localhost"}`), {
       method,
       headers,
-      body,
-      duplex: "half"
+      ...(body !== undefined && { body })
     })
   );
   response.statusCode = result.status;

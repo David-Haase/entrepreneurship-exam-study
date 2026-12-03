@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
 import { GetObjectCommand, PutObjectCommand, type S3Client } from "@aws-sdk/client-s3";
-import { isObject } from "../../shared/json.ts";
+import { isObject } from "../../shared/decode.ts";
 import type { ProgressDocument } from "../../shared/progress.ts";
 import { parseSavedProgress, savedProgressJson, type ProgressSlot, type ProgressStore } from "./api.ts";
 

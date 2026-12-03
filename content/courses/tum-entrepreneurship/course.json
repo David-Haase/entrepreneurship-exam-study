@@ -1,5 +1,4 @@
 {
-  "$schema": "../../schemas/course.schema.json",
   "id": "tum-entrepreneurship",
   "title": "Entrepreneurship",
   "examDate": "2026-12-11",

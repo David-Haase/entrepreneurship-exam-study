@@ -1,0 +1,227 @@
+// The tab view: what one tab shows (mode, filters, queues, drafts). It is saved per tab in sessionStorage and
+// restored only for the bank revision it was saved with.
+import {
+  emptyDict,
+  invalid,
+  isArrayOf,
+  isBoolean,
+  isCount,
+  isInteger,
+  isObject,
+  isOneOf,
+  isString,
+  ok,
+  type Dict,
+  type Result
+} from "../../shared/decode.ts";
+import type { BankIndex } from "./bank.ts";
+import type {
+  Draft,
+  Feedback,
+  HistorySort,
+  Mode,
+  ParkedSort,
+  QuestionOrder,
+  Session,
+  SessionItem,
+  TabView
+} from "./types.ts";
+
+export const historySorts: readonly HistorySort[] = [
+  "recent",
+  "most-attempts",
+  "fewest-attempts",
+  "accuracy",
+  "due",
+  "lecture"
+];
+export const parkedSorts: readonly ParkedSort[] = ["recent", "oldest", "lecture", "attempts"];
+const restoredModes: readonly Mode[] = ["parked", "history", "settings"];
+const origins = ["all", "original", "generated", "lecture"] as const;
+const questionOrders = ["slide", "shuffle"] as const;
+/** The saved fields, in the order of the stored text. */
+const viewFields = [
+  "day",
+  "mode",
+  "lecture",
+  "origin",
+  "paper",
+  "questionOrder",
+  "historySort",
+  "parkedSort",
+  "sessions",
+  "drafts",
+  "pendingPeeks"
+] as const;
+
+type ViewBank = Pick<BankIndex, "revision" | "signatures" | "lectureValues" | "paperValues" | "isCourseBank">;
+
+export function createTabView(): TabView {
+  return {
+    day: "",
+    mode: "practice",
+    lecture: "all",
+    origin: "all",
+    paper: "all",
+    questionOrder: "slide",
+    historySort: "recent",
+    parkedSort: "recent",
+    sessions: {},
+    drafts: emptyDict(),
+    pendingPeeks: emptyDict()
+  };
+}
+
+/** Sets `target[key]` when `value` passes `guard`; false when the value is present but invalid. */
+function optionalField<T, K extends keyof T>(
+  target: T,
+  key: K,
+  value: unknown,
+  guard: (value: unknown) => value is Exclude<T[K], undefined>
+): boolean {
+  if (value === undefined) return true;
+  if (!guard(value)) return false;
+  target[key] = value;
+  return true;
+}
+
+const isIndexList = (value: unknown): value is number[] => isArrayOf(value, isInteger);
+const isIntegerOrNull = (value: unknown): value is number | null => value === null || isInteger(value);
+const isStringOrNull = (value: unknown): value is string | null => value === null || isString(value);
+const isQuestionOrder = (value: unknown): value is QuestionOrder => isOneOf(questionOrders, value);
+
+function decodeSessionItem(value: unknown): SessionItem | null {
+  if (!isObject(value) || !isString(value["id"]) || !isBoolean(value["retry"])) return null;
+  const item: SessionItem = { id: value["id"], retry: value["retry"] };
+  const valid = [
+    optionalField(item, "optionOrder", value["optionOrder"], isIndexList),
+    optionalField(item, "sampleNumber", value["sampleNumber"], isInteger)
+  ];
+  return valid.every(Boolean) ? item : null;
+}
+
+function decodeFeedback(value: unknown): Result<Feedback | null> {
+  if (value === null || value === undefined) return ok(null);
+  if (!isObject(value) || !isString(value["title"])) return invalid("feedback needs a title");
+  const feedback: Feedback = { title: value["title"] };
+  const valid = [
+    optionalField(feedback, "schedule", value["schedule"], isString),
+    optionalField(feedback, "hard", value["hard"], isBoolean),
+    optionalField(feedback, "assisted", value["assisted"], isBoolean),
+    optionalField(feedback, "awaitingSelfRating", value["awaitingSelfRating"], isBoolean),
+    optionalField(feedback, "sample", value["sample"], isInteger),
+    optionalField(feedback, "sampleTitle", value["sampleTitle"], isString),
+    optionalField(feedback, "sampleSelected", value["sampleSelected"], isIntegerOrNull)
+  ];
+  return valid.every(Boolean) ? ok(feedback) : invalid("feedback has an invalid field");
+}
+
+function decodeSessionCore(value: unknown): Session | null {
+  if (!isObject(value) || !Array.isArray(value["items"]) || !isCount(value["index"])) return null;
+  const items = value["items"].map(decodeSessionItem).filter(item => item !== null);
+  const selected = value["selected"] ?? null;
+  const feedback = decodeFeedback(value["feedback"]);
+  if (items.length !== value["items"].length || !isIntegerOrNull(selected) || !feedback.ok) return null;
+  return { items, index: value["index"], selected, feedback: feedback.value };
+}
+
+function decodeSession(value: unknown): Session | null {
+  const session = decodeSessionCore(value);
+  if (!session || !isObject(value)) return null;
+  const valid = [
+    optionalField(session, "questionOrder", value["questionOrder"], isQuestionOrder),
+    optionalField(session, "continuous", value["continuous"], isBoolean),
+    optionalField(session, "retryDelay", value["retryDelay"], isCount),
+    optionalField(session, "openPeekId", value["openPeekId"], isStringOrNull),
+    optionalField(session, "response", value["response"], isString)
+  ];
+  return valid.every(Boolean) ? session : null;
+}
+
+/** The practice queues and the parked queue; an invalid queue is dropped and starts again. */
+function restoreSessions(value: unknown): Dict<Session> {
+  const sessions: Dict<Session> = {};
+  for (const [key, saved] of Object.entries(isObject(value) ? value : {})) {
+    const session = key === "parked" || key.startsWith("practice/") ? decodeSession(saved) : null;
+    if (session) sessions[key] = session;
+  }
+  return sessions;
+}
+
+function decodeDraft(value: unknown, signature: string): Draft | null {
+  if (!isObject(value) || !isString(value["text"])) return null;
+  const { updatedAt, writer } = value;
+  return {
+    text: value["text"],
+    cleared: Boolean(value["cleared"]),
+    updatedAt: typeof updatedAt === "number" && Number.isFinite(updatedAt) ? updatedAt : 0,
+    writer: isString(writer) ? writer : "",
+    signature: isString(value["signature"]) ? value["signature"] : signature
+  };
+}
+
+function restoreDrafts(value: unknown, signatureIfUnchanged: (id: string) => string | null): Dict<Draft> {
+  const drafts = emptyDict<Draft>();
+  for (const [id, saved] of Object.entries(isObject(value) ? value : {})) {
+    const signature = signatureIfUnchanged(id);
+    const draft = signature === null ? null : decodeDraft(saved, signature);
+    if (draft) drafts[id] = draft;
+  }
+  return drafts;
+}
+
+function restorePeeks(value: unknown, signatureIfUnchanged: (id: string) => string | null): Dict<true> {
+  const peeks = emptyDict<true>();
+  for (const id of Object.keys(isObject(value) ? value : {})) if (signatureIfUnchanged(id) !== null) peeks[id] = true;
+  return peeks;
+}
+
+type Filters = Pick<TabView, "mode" | "lecture" | "origin" | "paper">;
+
+/** Mode and filters, kept for the same revision and across revisions of the course's bank. */
+function restoreFilters(saved: Readonly<Dict<unknown>>, bank: ViewBank, keep: boolean): Filters {
+  if (!keep) return { mode: "practice", lecture: "all", origin: "all", paper: "all" };
+  const { mode, lecture, origin, paper } = saved;
+  return {
+    mode: isOneOf(restoredModes, mode) ? mode : "practice",
+    lecture: isOneOf(["all", ...bank.lectureValues], lecture) ? lecture : "all",
+    origin: isOneOf(origins, origin) ? origin : "all",
+    paper: isOneOf(["all", ...bank.paperValues], paper) ? paper : "all"
+  };
+}
+
+/** Question id → its signature, if it has the one it had when the view was saved. */
+function unchangedSignatures(saved: Readonly<Dict<unknown>>, bank: ViewBank) {
+  const previous = isObject(saved["questionSignatures"]) ? saved["questionSignatures"] : {};
+  return (id: string): string | null => {
+    const signature = bank.signatures[id];
+    return signature !== undefined && previous[id] === signature ? signature : null;
+  };
+}
+
+/**
+ * The saved view of this tab. Queues come back only for the same bank revision; mode and filters also for a new
+ * revision of the course's bank; drafts and peeks for every question whose signature did not change.
+ */
+export function restoreTabView(value: unknown, bank: ViewBank): TabView {
+  const saved = isObject(value) ? value : {};
+  const sameRevision = saved["bankRevision"] === bank.revision;
+  const signatureIfUnchanged = unchangedSignatures(saved, bank);
+  const { day, questionOrder, historySort, parkedSort } = saved;
+  return {
+    day: isString(day) ? day : "",
+    ...restoreFilters(saved, bank, sameRevision || bank.isCourseBank),
+    questionOrder: questionOrder === "shuffle" ? "shuffle" : "slide",
+    historySort: isOneOf(historySorts, historySort) ? historySort : "recent",
+    parkedSort: isOneOf(parkedSorts, parkedSort) ? parkedSort : "recent",
+    sessions: sameRevision ? restoreSessions(saved["sessions"]) : {},
+    drafts: restoreDrafts(saved["drafts"], signatureIfUnchanged),
+    pendingPeeks: restorePeeks(saved["pendingPeeks"], signatureIfUnchanged)
+  };
+}
+
+/** The sessionStorage text of this tab's view. */
+export function tabViewText(view: TabView, bank: Pick<BankIndex, "revision" | "signatures">): string {
+  const fields = Object.fromEntries(viewFields.map(field => [field, view[field]]));
+  return JSON.stringify({ ...fields, bankRevision: bank.revision, questionSignatures: bank.signatures });
+}

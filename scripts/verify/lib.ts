@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
-import { isObject } from "../../src/shared/json.ts";
+import { isObject, parseJson } from "../../src/shared/decode.ts";
 import { progressApiPath } from "../../src/shared/progress.ts";
 import { coursePaths } from "../lib/course.ts";
 import { readJson } from "../lib/json.ts";
@@ -65,7 +65,7 @@ export function isAlive(pid: number): boolean {
     process.kill(pid, 0);
     return true;
   } catch (error) {
-    return (error as NodeJS.ErrnoException).code === "EPERM";
+    return isObject(error) && error["code"] === "EPERM";
   }
 }
 
@@ -121,13 +121,8 @@ const serverInputs = ["src/server", "src/shared", "scripts/vite", "scripts/lib",
 
 /** The `revision` of a bank's JSON text; text that is no JSON object has none. */
 function bankRevision(json: string): unknown {
-  let bank: unknown;
-  try {
-    bank = JSON.parse(json);
-  } catch {
-    return undefined;
-  }
-  return isObject(bank) ? bank.revision : undefined;
+  const parsed = parseJson(json);
+  return parsed.ok && isObject(parsed.value) ? parsed.value["revision"] : undefined;
 }
 
 function contentRevision(): string {

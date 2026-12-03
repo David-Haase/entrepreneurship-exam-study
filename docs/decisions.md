@@ -95,7 +95,8 @@ Only these; everything else must stay identical.
    - malformed upstream analytics entries are skipped instead of causing 503; a 2xx `null` upstream body no longer throws;
    - a Lambda result with non-string headers is rejected with 503;
    - an over-long bank ID is rejected with 400 before the body is checked.
-5. Bug fixes, each added here with its test once confirmed (candidates in `docs/restructure-status.md`).
+5. Bug fixes, each added here with its test once confirmed (candidates in `docs/restructure-status.md`):
+   - unreadable stored progress under the profile key is logged and left untouched in `localStorage` instead of being overwritten with empty progress (`F10`, `tests/unit/progress-store.test.ts`, `tests/e2e/protocol.spec.ts`).
 
 ## D13 Question order setting
 

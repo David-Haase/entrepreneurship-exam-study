@@ -32,7 +32,12 @@ function apiRequest(event: LambdaProgressEvent, method: "GET" | "PUT"): Request 
     method === "PUT" && event.body != null
       ? Buffer.from(event.body, event.isBase64Encoded ? "base64" : "utf8")
       : undefined;
-  return new Request(url, { method, headers, body, signal: AbortSignal.timeout(requestTimeout) });
+  return new Request(url, {
+    method,
+    headers,
+    ...(body !== undefined && { body }),
+    signal: AbortSignal.timeout(requestTimeout)
+  });
 }
 
 export async function handler(event: LambdaProgressEvent): Promise<LambdaProgressResult> {

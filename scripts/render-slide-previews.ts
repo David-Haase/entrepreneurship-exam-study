@@ -9,6 +9,17 @@ import { PDFiumModule } from "@hyzyla/pdfium";
 import createWebPModule from "@jsquash/webp/codec/enc/webp_enc.js";
 import { defaultOptions, type EncodeOptions } from "@jsquash/webp/meta.js";
 import type { Question } from "../src/client/core/types.ts";
+import {
+  array,
+  decodeJson,
+  formatDecodeError,
+  integer,
+  nullable,
+  object,
+  optional,
+  record,
+  text
+} from "../src/shared/decode.ts";
 
 const usage = `usage: node scripts/render-slide-previews.ts <bank> <pdf_directory>
 
@@ -79,12 +90,36 @@ function selectPages(bank: SlideBank): Map<string, Set<number>> {
   return pages;
 }
 
+const decodeSlideSource = object({ lecture: integer, page: integer, title: optional(text) });
+const decodeSlideQuestion = object({
+  lecture: integer,
+  page: nullable(integer),
+  slideLecture: optional(integer),
+  slideSourceLecture: optional(integer),
+  slideSourcePage: optional(nullable(integer)),
+  additionalSlideSources: optional(array(decodeSlideSource))
+});
+const decodeSlideBank = object({
+  sourceFiles: object({ slides: record(text) }),
+  questions: array(decodeSlideQuestion)
+});
+
+function isPdfium(value: Awaited<ReturnType<typeof PDFiumModule>>): value is Pdfium {
+  return "_FPDF_InitLibrary" in value && typeof value._FPDF_InitLibrary === "function";
+}
+
+function isWebPModuleFactory(value: unknown): value is WebPModuleFactory {
+  return typeof value === "function";
+}
+
 async function loadTools(): Promise<Tools> {
-  const pdfium = (await PDFiumModule({})) as Pdfium;
-  pdfium._FPDF_InitLibrary();
+  const loaded = await PDFiumModule({});
+  if (!isPdfium(loaded)) throw new Error("PDFium module is missing _FPDF_InitLibrary");
+  loaded._FPDF_InitLibrary();
   const wasmBinary = readFileSync(new URL(import.meta.resolve("@jsquash/webp/codec/enc/webp_enc.wasm")));
-  const encoder = await (createWebPModule as WebPModuleFactory)({ noInitialRun: true, wasmBinary });
-  return { pdfium, encoder };
+  if (!isWebPModuleFactory(createWebPModule)) throw new Error("WebP encoder module is not callable");
+  const encoder = await createWebPModule({ noInitialRun: true, wasmBinary });
+  return { pdfium: loaded, encoder };
 }
 
 function openDeck(pdfium: Pdfium, pdfDirectory: string, file: string): Deck {
@@ -193,6 +228,7 @@ if (values.help) {
   console.error(usage);
   process.exitCode = 2;
 } else {
-  const bank = JSON.parse(readFileSync(bankFile, "utf8")) as SlideBank;
-  console.log(`Rendered ${String(await render(bank, pdfDirectory))} slide previews.`);
+  const decoded = decodeJson(readFileSync(bankFile, "utf8"), decodeSlideBank);
+  if (!decoded.ok) throw new Error(`${bankFile}: ${formatDecodeError(decoded.error)}`);
+  console.log(`Rendered ${String(await render(decoded.value, pdfDirectory))} slide previews.`);
 }

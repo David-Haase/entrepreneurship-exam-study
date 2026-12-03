@@ -68,7 +68,7 @@ async function upstreamRequest(request: Request, method: "GET" | "PUT", key: str
       Authorization: `Bearer ${sha256Hex(`study-progress-v2:${key}`)}`,
       ...(contentType !== null && { "Content-Type": contentType })
     },
-    body,
+    ...(body !== undefined && { body }),
     signal: AbortSignal.timeout(upstreamTimeout)
   };
 }

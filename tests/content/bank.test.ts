@@ -2,15 +2,17 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { courseProblems, loadCourse, type Course } from "../../scripts/lib/course.ts";
+import { decodeBank, decodeVariants } from "../../src/client/core/bank-schema.ts";
 import { bankIdentity, questionSignatures } from "../../src/client/core/fingerprint.ts";
 import type { Bank } from "../../src/client/core/types.ts";
+import { decodeCourseMeta } from "../../src/shared/course.ts";
+import { formatDecodeError } from "../../src/shared/decode.ts";
 import { currentBank } from "../../src/shared/progress.ts";
 
 // The bank contract (AGENTS.md): every edit to questions.json is a new bank revision, so these values change only
 // together with a planned release step.
 const course = loadCourse();
-const { bankJson } = course;
-const served = JSON.parse(bankJson) as Bank;
+const { bankJson, bank: served } = course;
 
 test("the served bank keeps its bytes, its content revision and its fingerprint", () => {
   // dist/client/questions.json
@@ -20,7 +22,7 @@ test("the served bank keeps its bytes, its content revision and its fingerprint"
   );
   // The proxy refuses saves to the main bank from other revisions with this identity, without loading the bank.
   assert.deepEqual({ id: served.id, revision: served.revision }, currentBank);
-  // The client fingerprints the bank after adding `figureFallbacks: {}` (D15 C8, phase C).
+  // The client fingerprints the bank after adding `figureFallbacks: {}`.
   const loaded: Bank = { ...served, figureFallbacks: {} };
   assert.equal(bankIdentity(loaded), "tum-entrepreneurship-study-ws2627-reviewed-ededd6e4");
 });
@@ -28,11 +30,35 @@ test("the served bank keeps its bytes, its content revision and its fingerprint"
 test("question signatures stay pinned, and an aliased question keeps its earlier signature", () => {
   const signatures = questionSignatures(served.questions, served.preservedProgressSignatures);
   assert.equal(signatures["S23-1"], "S23-1-a610822d");
-  assert.equal(signatures["G11-49"], "G11-49-7839eddc"); // D15 C4, phase C
+  assert.equal(signatures["G11-49"], "G11-49-7839eddc");
 });
 
 test("course.json names every lecture and paper of the bank, and every file the bank or the tour links is served", () => {
   assert.deepEqual(courseProblems(course), []);
+});
+
+test("shared content decoders reject one broken case per file with a pinpointed error", () => {
+  const brokenCourse = decodeCourseMeta({
+    ...course.meta,
+    tour: { ...course.meta.tour, slide: { href: "bad", title: "T" } }
+  });
+  assert.equal(brokenCourse.ok, false);
+  assert.match(formatDecodeError(brokenCourse.error), /^tour\.slide\.href:/);
+
+  const [firstQuestion] = served.questions;
+  assert.ok(firstQuestion);
+  const brokenBank = decodeBank({
+    ...served,
+    questions: [{ ...firstQuestion, answer: 99 }, ...served.questions.slice(1)]
+  });
+  assert.equal(brokenBank.ok, false);
+  assert.match(formatDecodeError(brokenBank.error), new RegExp(`^${firstQuestion.id}:`));
+
+  const [firstVariantId] = course.variants.keys();
+  assert.ok(firstVariantId);
+  const brokenVariants = decodeVariants({ [firstVariantId]: [] }, served);
+  assert.equal(brokenVariants.ok, false);
+  assert.match(formatDecodeError(brokenVariants.error), new RegExp(`^${firstVariantId}:`));
 });
 
 test("courseProblems reports each way course.json, the bank and the public files can disagree", () => {
@@ -44,11 +70,6 @@ test("courseProblems reports each way course.json, the bank and the public files
   assert.ok(first !== undefined && second !== undefined && paper !== undefined && figured && plainA && plainB);
   const without = (names: Readonly<Record<string, string>>, key: string) =>
     Object.fromEntries(Object.entries(names).filter(([name]) => name !== key));
-  const figures = new Map([
-    [figured.id, undefined],
-    [plainA.id, "assets/missing.png"],
-    [plainB.id, "figure.gif"]
-  ]);
   const broken: Course = {
     ...course,
     bank: {
@@ -56,11 +77,18 @@ test("courseProblems reports each way course.json, the bank and the public files
       title: "Another title",
       sourceFiles: {
         ...bank.sourceFiles,
-        slides: { ...bank.sourceFiles.slides, x: "slides/x.pdf", y: "slides/../y.pdf" }
+        slides: { ...bank.sourceFiles?.slides, x: "slides/x.pdf", y: "slides/../y.pdf" }
       },
-      questions: bank.questions.map(question =>
-        figures.has(question.id) ? { ...question, figure: figures.get(question.id) } : question
-      )
+      questions: bank.questions.map(question => {
+        if (question.id === figured.id) {
+          const withoutFigure = structuredClone(question);
+          Reflect.deleteProperty(withoutFigure, "figure");
+          return withoutFigure;
+        }
+        if (question.id === plainA.id) return { ...question, figure: "assets/missing.png" };
+        if (question.id === plainB.id) return { ...question, figure: "figure.gif" };
+        return question;
+      })
     },
     meta: {
       ...meta,

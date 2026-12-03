@@ -4,6 +4,7 @@ import { createServer } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { build, preview, type Plugin } from "vite";
+import { array, decodeJson, integer, object, optional, text } from "../../src/shared/decode.ts";
 import { host, playwrightCli, repoRoot } from "./lib.ts";
 
 // Usage: node scripts/verify/mutation-check.ts
@@ -12,15 +13,15 @@ import { host, playwrightCli, repoRoot } from "./lib.ts";
 const mutations = [
   {
     name: "first review interval 2 -> 3 days",
-    file: "src/client/main.js",
+    file: "src/client/core/records.ts",
     search: "[2, 4, 7, 14, 21]",
     replace: "[3, 4, 7, 14, 21]"
   },
   {
     name: "sync progressVersion 6 -> 5",
-    file: "src/client/main.js",
-    search: 'searchParams.set("progressVersion", "6")',
-    replace: 'searchParams.set("progressVersion", "5")'
+    file: "src/client/state/sync.ts",
+    search: 'url.searchParams.set("progressVersion", currentProgressVersion);',
+    replace: 'url.searchParams.set("progressVersion", "5");'
   },
   {
     name: "shuffleOptionOrder skips the last swap",
@@ -42,69 +43,75 @@ const mutations = [
   },
   {
     name: "sync gives up after a 409 instead of retrying",
-    file: "src/client/main.js",
-    search: "if (uploaded.status === 409) continue;",
-    replace: "if (uploaded.status === 409) break;"
+    file: "src/client/state/sync.ts",
+    search: 'if (status === 409) return "retry";',
+    replace: 'if (status === 409) return failed("busy");'
   },
   {
     name: "sync no longer recognises a 410",
-    file: "src/client/main.js",
-    search: "if (uploaded.status === 410) {",
-    replace: "if (uploaded.status === 411) {"
+    file: "src/client/state/sync.ts",
+    search: 'if (status === 410) return { kind: "reload-required", request: "PUT" };',
+    replace: 'if (status === 411) return { kind: "reload-required", request: "PUT" };'
   },
   {
     name: "progress saves skip the cross-tab Web Lock",
-    file: "src/client/main.js",
-    search: "if (!navigator.locks) {",
-    replace: "if (true) {"
+    file: "src/client/state/storage.ts",
+    search: "if (!locks) return Promise.resolve(runTask(task));",
+    replace: "if (true) return Promise.resolve(runTask(task));"
   },
   {
     name: "no pending-progress copy while a save waits",
-    file: "src/client/main.js",
-    search: "if (needsSave) sessionStorage.setItem(pendingKey, progress);",
-    replace: "if (false && needsSave) sessionStorage.setItem(pendingKey, progress);"
+    file: "src/client/state/progress-store.ts",
+    search: "writeTabState(deps.storage.session, target.keys, view, needsSave ? text : null);",
+    replace: "writeTabState(deps.storage.session, target.keys, view, null);"
   },
   {
     name: "a reload ignores pending-progress",
-    file: "src/client/main.js",
-    search: "if (pending?.bankRevision === activeBankRevision) mergeStoredProgress(pending);",
-    replace: "if (false && pending?.bankRevision === activeBankRevision) mergeStoredProgress(pending);"
+    file: "src/client/state/local-progress.ts",
+    search: 'return read.kind === "progress" && read.progress.bankRevision === bank.revision ? read.progress : null;',
+    replace: "return null;"
   },
   {
     name: "other tabs' progress writes are ignored",
-    file: "src/client/main.js",
-    search: "if (event.key === storageKey || event.key === `${storageKey}/scenario-samples`) {",
-    replace: "if (event.key === `${storageKey}/scenario-samples`) {"
+    file: "src/client/state/storage-keys.ts",
+    search: 'if (profile && (key === profile.progress || key === profile.samples)) return { kind: "progress" };',
+    replace: 'if (profile && key === profile.samples) return { kind: "progress" };'
   },
   {
     name: "other tabs' bank imports are ignored",
-    file: "src/client/main.js",
-    search: "if (event.key === customBankKey || event.key === null) {",
-    replace: "if (event.key === null) {"
+    file: "src/client/state/storage-keys.ts",
+    search: 'if (key === keys.customBank || key === null) return { kind: "custom-bank" };',
+    replace: 'if (key === null) return { kind: "custom-bank" };'
   },
   {
     name: "any non-empty pair link is accepted",
-    file: "src/client/main.js",
-    search: "const validLink = supplied !== null && syncKeyPattern.test(supplied);",
+    file: "src/client/state/device-key.ts",
+    search: "const validLink = supplied !== null && keyPattern.test(supplied);",
     replace: "const validLink = supplied !== null && supplied.length > 0;"
   },
   {
     name: "sync uploads despite an external bank revision",
-    file: "src/client/main.js",
-    search: "if (!isCurrent() || blockedByExternalRevision) return;",
-    replace: "if (!isCurrent()) return;"
+    file: "src/client/state/sync.ts",
+    search: "if (!isCurrent() || store.isStale()) return null;",
+    replace: "if (!isCurrent()) return null;"
   },
   {
     name: "sync sends an empty bankRevision",
-    file: "src/client/main.js",
-    search: 'endpoint.searchParams.set("bankRevision", embeddedBank.revision || "");',
-    replace: 'endpoint.searchParams.set("bankRevision", "");'
+    file: "src/client/state/sync.ts",
+    search: 'url.searchParams.set("bankRevision", deps.bankRevision);',
+    replace: 'url.searchParams.set("bankRevision", "");'
   },
   {
     name: "sync does not merge the server's records",
-    file: "src/client/main.js",
-    search: "const { changed } = mergeProgress(remote.records);",
+    file: "src/client/state/sync.ts",
+    search: "const { changed } = store.mergeRemote(remote.value.records);",
     replace: "const { changed } = { changed: false };"
+  },
+  {
+    name: "progress save overwrites corrupt localStorage",
+    file: "src/client/state/progress-store.ts",
+    search: 'return "corrupt-storage";',
+    replace: "void read;"
   }
 ] as const;
 
@@ -115,6 +122,11 @@ interface SuiteResult {
   skipped: number;
   errors: string[];
 }
+
+const decodePlaywrightReport = object({
+  stats: object({ expected: integer, unexpected: integer, flaky: integer, skipped: integer }),
+  errors: array(object({ message: optional(text) }))
+});
 
 process.chdir(repoRoot);
 const configFile = path.join(repoRoot, "vite.config.ts");
@@ -155,6 +167,18 @@ function freePort(): Promise<number> {
   });
 }
 
+function parseReport(report: string, stderr: string): SuiteResult {
+  const decoded = decodeJson(readFileSync(report, "utf8"), decodePlaywrightReport);
+  if (!decoded.ok) throw new Error(`Playwright wrote an invalid report: ${stderr.trim() || decoded.error.message}`);
+  const { stats, errors } = decoded.value;
+  return {
+    failing: stats.unexpected + stats.flaky,
+    passed: stats.expected,
+    skipped: stats.skipped,
+    errors: errors.map(error => error.message ?? "unknown error")
+  };
+}
+
 function runSuite(url: string, directory: string): Promise<SuiteResult> {
   const report = path.join(directory, "report.json");
   const args = [playwrightCli, "test", "--reporter=json", `--output=${path.join(directory, "results")}`];
@@ -171,16 +195,7 @@ function runSuite(url: string, directory: string): Promise<SuiteResult> {
     child.once("error", reject);
     child.once("close", () => {
       try {
-        const { stats, errors } = JSON.parse(readFileSync(report, "utf8")) as {
-          stats: { expected: number; unexpected: number; flaky: number; skipped: number };
-          errors: { message?: string }[];
-        };
-        resolve({
-          failing: stats.unexpected + stats.flaky,
-          passed: stats.expected,
-          skipped: stats.skipped,
-          errors: errors.map(error => error.message ?? "unknown error")
-        });
+        resolve(parseReport(report, stderr));
       } catch {
         reject(new Error(`Playwright wrote no report: ${stderr.trim() || "no output"}`));
       }
