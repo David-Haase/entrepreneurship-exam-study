@@ -4,7 +4,7 @@ Exam-study web app for the TUM Entrepreneurship course: a static Vite SPA on Net
 
 ## How work is done here
 
-- **Proof.** A change is done when you have driven it in the running app along the user's path and kept the evidence, with the `verify-app` skill. `npm run check` and `npm run test:e2e` are the regression net around the proof. Add a test when it would catch a real regression; a test that mirrors the implementation adds load and no confidence.
+- **Proof.** A change is done when you have driven it in the running app along the user's path and kept the evidence, with the `verify-app` skill. `npm run check` (format, lint, types, unit and server tests, build, browser suite) is the regression net around the proof; run `npm run verify:mutations` when you change tests, so the net is proven to catch breaks. Add a test when it would catch a real regression; a test that mirrors the implementation adds load and no confidence.
 - **One current version.** The code serves exactly one app version, one stored-data format and one question-bank revision (D15). When a shape changes, migrate the data once and delete the old path in the same change; stale browser tabs get a 410 and reload.
 - **Contract.** The bank fingerprint, storage key names, URLs and the S3 layout change only through a decision in `docs/decisions.md` and a planned release step. Every edit to `questions.json` is a new bank revision.
 - **Constraints.** When the same mistake appears twice, make it impossible: a type, a lint rule, a test or a module boundary.
@@ -25,7 +25,7 @@ Before an irreversible step: a dry run and a named recovery path (S3 object vers
 ## Facts the files don't tell you
 
 - Node ≥ 22.18 runs `.ts` directly (`node file.ts`, `node --test`); scripts and tests have no transpile step.
-- `src/client/main.js` is the original script moved verbatim while it is split into typed `core/`, `state/` and `ui/` modules. `app.html` is the 3.7 MB pre-restructure monolith with base64 lines: search it with `rg -n`, read ranges with `sed -n`.
+- `src/client/main.js` is the original script moved verbatim while it is split into typed `core/`, `state/` and `ui/` modules.
 - CSS ships unminified on purpose (D8).
 - The e2e suite pins the clock and seeds `Math.random`; adding, removing or reordering `Math.random` calls changes option order and screenshots.
 - The Netlify function ships `@aws-sdk/client-lambda` because `netlify.toml` lists it under `included_files`; `tests/server/netlify-bundle.test.ts` guards that list.

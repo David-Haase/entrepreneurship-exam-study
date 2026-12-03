@@ -1,7 +1,5 @@
 import { defineConfig } from "@playwright/test";
-
-// The frozen baseline build listens on 4101; point E2E_BASE_URL at another build to compare it.
-const baseURL = process.env.E2E_BASE_URL ?? "http://127.0.0.1:4101";
+import { baseUrl, ownServerPort } from "./tests/e2e/base-url.ts";
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -15,7 +13,7 @@ export default defineConfig({
     toHaveScreenshot: { animations: "disabled", caret: "hide" }
   },
   use: {
-    baseURL,
+    baseURL: baseUrl,
     browserName: "chromium",
     locale: "en-GB",
     timezoneId: "Europe/Berlin",
@@ -23,6 +21,12 @@ export default defineConfig({
     reducedMotion: "reduce",
     trace: "retain-on-failure"
   },
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : {
+        command: `npm run build && npx vite preview --host 127.0.0.1 --port ${String(ownServerPort)} --strictPort`,
+        url: baseUrl
+      },
   projects: [
     { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },
     { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } }

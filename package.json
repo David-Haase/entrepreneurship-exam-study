@@ -12,10 +12,15 @@
     "build:lambda": "node scripts/build-lambda.ts",
     "test": "node --test \"tests/{unit,server,content}/**/*.test.ts\"",
     "test:e2e": "playwright test",
+    "verify:serve": "node scripts/verify/serve.ts",
+    "verify:doctor": "node scripts/verify/doctor.ts",
+    "verify:drive": "node scripts/verify/drive.ts",
+    "verify:mutations": "node scripts/verify/mutation-check.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p tsconfig.e2e.json",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@aws-sdk/client-lambda": "3.1184.0",

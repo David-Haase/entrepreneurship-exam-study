@@ -2,9 +2,11 @@
 
 Live tracker for the `restructure/architecture` branch. Updated at every checkpoint; removed when the branch merges.
 
-**Updated:** 2026-12-03 20:37 CET
+**Updated:** 2026-12-03 20:55 CET
 
-**Production:** untouched. Nothing committed, pushed or deployed yet. Lambda redeploys only with David's go-ahead.
+**Production:** untouched. Nothing pushed or deployed. Lambda redeploys only with David's go-ahead.
+
+**Commits on the branch:** `f26b33e` Vite build and course folder · `5a819bc` TypeScript backend, Sites path removed · `f8d1e3d` Playwright suite · `d4b773b` docs and AGENTS.md.
 
 ## Done
 
@@ -33,19 +35,21 @@ Live tracker for the `restructure/architecture` branch. Updated at every checkpo
 - Gemini backend audit fixed (agent `9d19ca05`): Netlify bundle now ships the pinned AWS SDK and is tested end to end, Lambda bundle tested against an S3 stub with conditional writes, hardening, 39 server tests (re-run by me with typecheck and repo-wide lint: all clean). Its new tests for legacy proxy paths go away in phase C.
 - `AGENTS.md` (working rules after D16, autonomy boundary, repo facts) and `CLAUDE.md` (imports AGENTS.md).
 
+- `verify-app` skill (D16): launch, doctor, drive, evidence, cleanup, a feature map of 10 user-facing features, `verify-app-maintain`, and `scripts/verify/` (serve, doctor, drive, mutation check). Proven end to end once.
+- `npm run check` is the full gate (D17): format, lint, types, server tests, build, and the browser suite against its own fresh build on port 4175. Green; mutation check catches all 5 breaks.
+- Pre-Vite leftovers deleted (`app.html`, `scripts/build.mjs`, `scripts/preview.mjs`, `course-pdfs/`, the two one-off e2e skills); moved client code formatted with Prettier (minified JS and CSS identical before and after).
+
 ## In progress
 
-- Verification agent `fc5501c4`: `verify-app` skill, feature map, `scripts/verify/` tools (serve, doctor, mutation check), proof run.
+- Design agent `96576c82`: module plan for the client split (module map, state model, ESLint constraints, `course.json`, step sequence, unit tests). Gemini critiques the plan before implementation starts.
 
 ## Next, in order
 
-1. Verification skill and tools (agent running); prove them, add the npm scripts.
-2. Split `main.js` into typed `core/`, `state/`, `ui/` modules with the D16 constraints, deleting phase-A legacy (D15) instead of porting it. Course metadata moves to `course.json`; unit tests for `core/`. Suite green after each step.
-3. Delete `app.html`, `scripts/build.mjs`, `scripts/preview.mjs`, `course-pdfs/`.
-4. Phase C clean-cut release on the branch: content update (D14, C4, C8), one-rule server, migration-dependent fallbacks removed, S3 migration script with dry run, D13 and the F1/F4/F5 fixes, deliberate e2e updates.
-5. Cut the e2e suite down to lean user journeys (D17); it must still catch every mutation.
-6. Docs (README, deployment, content authoring) and CI.
-7. Gemini audit of the whole branch, Luna verification pass, commits in logical steps; deploy and migration only with David.
+1. Split `main.js` into typed `core/`, `state/`, `ui/` modules with the D16 constraints, deleting phase-A legacy (D15) instead of porting it. Course metadata moves to `course.json`; unit tests for `core/`. Suite green after each step.
+2. Phase C clean-cut release on the branch: content update (D14, C4, C8), one-rule server, migration-dependent fallbacks removed, S3 migration script with dry run, D13 and the F1/F4/F5 fixes, deliberate e2e updates.
+3. Cut the e2e suite down to lean user journeys (D17); it must still catch every mutation.
+4. Docs (README, deployment, content authoring) and CI.
+5. Gemini audit of the whole branch, Luna verification pass, commits in logical steps; deploy and migration only with David.
 
 ## Needs David
 

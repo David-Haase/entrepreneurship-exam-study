@@ -28,7 +28,7 @@ src/
                                      compatibility proxy, Lambda transport, local API
 netlify/functions/progress.mts       [exists] adapter: /api/progress -> proxy -> Lambda
 aws/progress.ts                      [exists] adapter: Lambda event -> API handler -> S3
-scripts/                             build-lambda.ts, render-slide-previews.py, lib/, vite/
+scripts/                             build-lambda.ts, render-slide-previews.py, lib/, vite/, verify/
 tests/
   e2e/                               [exists] Playwright characterization suite
   server/                            [exists] node --test server tests

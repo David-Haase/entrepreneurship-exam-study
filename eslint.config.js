@@ -6,7 +6,7 @@ import tseslint from "typescript-eslint";
 const layer = (files, patterns) => ({ files, rules: { "no-restricted-imports": ["error", { patterns }] } });
 
 export default defineConfig(
-  globalIgnores(["dist/", "content/", "playwright-report/", "test-results/", "app.html", "src/client/main.js"]),
+  globalIgnores(["dist/", "content/", "playwright-report/", "test-results/", ".evidence/", "src/client/main.js"]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {
@@ -22,12 +22,18 @@ export default defineConfig(
   },
   {
     languageOptions: {
-      parserOptions: { project: ["./tsconfig.json", "./tsconfig.node.json", "./tsconfig.e2e.json"], tsconfigRootDir: import.meta.dirname }
+      parserOptions: {
+        project: ["./tsconfig.json", "./tsconfig.node.json", "./tsconfig.e2e.json"],
+        tsconfigRootDir: import.meta.dirname
+      }
     }
   },
   { files: ["**/*.js", "**/*.mjs"], extends: [tseslint.configs.disableTypeChecked] },
   { files: ["src/client/**"], languageOptions: { globals: globals.browser } },
-  { files: ["src/server/**", "netlify/**", "aws/**", "scripts/**", "tests/**", "*.config.*"], languageOptions: { globals: globals.node } },
+  {
+    files: ["src/server/**", "netlify/**", "aws/**", "scripts/**", "tests/**", "*.config.*"],
+    languageOptions: { globals: globals.node }
+  },
   layer(["src/client/core/**"], ["**/app/**", "**/ui/**"]),
   layer(["src/client/app/**"], ["**/ui/**"]),
   layer(["src/server/**", "src/shared/**"], ["**/client/**"])

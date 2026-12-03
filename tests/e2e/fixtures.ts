@@ -10,12 +10,12 @@ import {
   type Page,
   type Request
 } from "@playwright/test";
+import { baseUrl } from "./base-url.ts";
 
 export { expect };
 export type { Page, Request } from "@playwright/test";
 
-export const BASE_URL = process.env.E2E_BASE_URL ?? "http://127.0.0.1:4101";
-export const ORIGIN = new URL(BASE_URL).origin;
+export const ORIGIN = new URL(baseUrl).origin;
 /** Tuesday 1 December 2026, 10:00 in Berlin: ten days before the exam on 11 December 2026. */
 export const NOW = new Date("2026-12-01T10:00:00+01:00");
 const RANDOM_SEED = 20_261_201;
@@ -107,7 +107,7 @@ let studyDataPromise: Promise<StudyData> | undefined;
 export function studyData(): Promise<StudyData> {
   studyDataPromise ??= (async () => {
     const load = async <T>(path: string): Promise<T> => {
-      const response = await fetch(new URL(path, BASE_URL));
+      const response = await fetch(new URL(path, baseUrl));
       if (!response.ok) throw new Error(`${path} returned HTTP ${String(response.status)}`);
       return (await response.json()) as T;
     };

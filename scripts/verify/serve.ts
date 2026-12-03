@@ -1,0 +1,163 @@
+import { spawn, spawnSync } from "node:child_process";
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
+import { parseArgs } from "node:util";
+import {
+  baseUrl,
+  buildDir,
+  doctor,
+  host,
+  isAlive,
+  isOurServer,
+  listeners,
+  parsePort,
+  pidfilePath,
+  readInstance,
+  repoRoot,
+  scratchDir,
+  viteBin,
+  type Instance
+} from "./lib.ts";
+
+const usage = "usage: node scripts/verify/serve.ts start|stop|status [--port N] [--no-build]";
+const readyTimeout = 30_000;
+const { values, positionals } = parseArgs({
+  options: { port: { type: "string" }, "no-build": { type: "boolean", default: false } },
+  allowPositionals: true
+});
+const port = parsePort(values.port);
+
+function fail(message: string): never {
+  console.error(`serve: ${message}`);
+  process.exit(1);
+}
+
+const tail = (file: string) => readFileSync(file, "utf8").trimEnd().split("\n").slice(-15).join("\n");
+
+/** Signal the process group serve.ts created (the preview and anything it spawned), then the pid alone. */
+function signal(pid: number, name: NodeJS.Signals) {
+  try {
+    process.kill(-pid, name);
+  } catch {
+    process.kill(pid, name);
+  }
+}
+
+async function terminate(pid: number) {
+  for (const name of ["SIGTERM", "SIGKILL"] as const) {
+    signal(pid, name);
+    for (let wait = 0; wait < 40 && isAlive(pid); wait += 1) await sleep(125);
+    if (!isAlive(pid)) return;
+  }
+  fail(`pid ${String(pid)} survived SIGKILL`);
+}
+
+async function start() {
+  const previous = readInstance(port);
+  if (previous && isAlive(previous.pid) && isOurServer(previous)) {
+    fail(`already running at ${baseUrl(port)} (pid ${String(previous.pid)}); stop it first or pick another --port`);
+  }
+  rmSync(pidfilePath(port), { force: true });
+  const holders = listeners(port);
+  if (holders.length)
+    fail(`port ${String(port)} is in use by pid ${holders.join(", ")}, not ours; pick another --port`);
+
+  const outDir = buildDir(port);
+  mkdirSync(scratchDir(port), { recursive: true });
+  if (values["no-build"]) {
+    if (!existsSync(path.join(outDir, "index.html")))
+      fail(`no earlier build for port ${String(port)}; drop --no-build`);
+  } else {
+    const build = spawnSync(
+      process.execPath,
+      [viteBin, "build", "--outDir", outDir, "--emptyOutDir", "--logLevel", "warn"],
+      { cwd: repoRoot, stdio: "inherit" }
+    );
+    if (build.status !== 0) fail(`vite build failed with status ${String(build.status)}`);
+  }
+
+  const log = path.join(scratchDir(port), "server.log");
+  const output = openSync(log, "w");
+  const startedAt = Date.now();
+  const child = spawn(
+    process.execPath,
+    [viteBin, "preview", "--host", host, "--port", String(port), "--strictPort", "--outDir", outDir],
+    { cwd: repoRoot, detached: true, stdio: ["ignore", output, output] }
+  );
+  closeSync(output);
+  const { pid } = child;
+  if (pid === undefined) fail(`vite preview did not start; see ${log}`);
+  child.unref();
+  const instance: Instance = {
+    pid,
+    port,
+    outDir,
+    log,
+    builtAt: statSync(path.join(outDir, "index.html")).mtimeMs,
+    startedAt
+  };
+  writeFileSync(pidfilePath(port), `${JSON.stringify(instance, null, 2)}\n`);
+
+  let health = await doctor(port);
+  while (!health.ok) {
+    if (child.exitCode !== null || child.signalCode !== null || !isAlive(pid)) {
+      rmSync(pidfilePath(port), { force: true });
+      fail(`vite preview exited before it was ready (${health.reason}); ${log}:\n${tail(log)}`);
+    }
+    if (Date.now() - startedAt > readyTimeout) {
+      await terminate(pid);
+      rmSync(pidfilePath(port), { force: true });
+      fail(`not ready after ${String(readyTimeout / 1000)} s: ${health.reason}; see ${log}`);
+    }
+    await sleep(250);
+    health = await doctor(port);
+  }
+  console.log(`ready: ${health.summary}`);
+  console.log(`log: ${log}`);
+  console.log(`stop: node scripts/verify/serve.ts stop --port ${String(port)}`);
+}
+
+async function stop() {
+  const instance = readInstance(port);
+  if (!instance) {
+    console.log(`nothing to stop: no instance recorded for port ${String(port)}`);
+    return;
+  }
+  const { pid } = instance;
+  if (isAlive(pid) && isOurServer(instance)) {
+    await terminate(pid);
+    console.log(`stopped pid ${String(pid)} on port ${String(port)}`);
+  } else if (isAlive(pid)) {
+    console.log(`pid ${String(pid)} is no longer our vite preview (recycled pid); left it running`);
+  } else {
+    console.log(`pid ${String(pid)} had already exited`);
+  }
+  rmSync(buildDir(port), { recursive: true, force: true });
+  rmSync(pidfilePath(port), { force: true });
+  const holders = listeners(port);
+  console.log(
+    holders.length
+      ? `port ${String(port)} is still held by pid ${holders.join(", ")}, not ours`
+      : `port ${String(port)} is free`
+  );
+  console.log(`build removed; server log kept at ${instance.log}`);
+}
+
+async function status() {
+  const instance = readInstance(port);
+  if (!instance) {
+    console.log(`not running: no instance recorded for port ${String(port)}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`pid ${String(instance.pid)} at ${baseUrl(port)}, log ${instance.log}`);
+  const health = await doctor(port);
+  console.log(health.ok ? health.summary : `doctor: ${health.reason}`);
+  if (!health.ok) process.exitCode = 1;
+}
+
+if (positionals[0] === "start") await start();
+else if (positionals[0] === "stop") await stop();
+else if (positionals[0] === "status") await status();
+else fail(usage);
