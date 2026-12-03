@@ -1,4 +1,6 @@
 import { questionBankId, questionBankRevision, retiredQuestionIds, revisedQuestionSignatures } from "./lib/retired-questions.mjs";
+import { configuredS3ProgressStore } from "./lib/progress-s3.mjs";
+import { handleProgress } from "../../worker/index.js";
 
 const progressEndpoint = "https://entrepreneurship-study.johannakrickow.chatgpt.site/api/progress";
 const maxBody = 1024 * 1024;
@@ -123,16 +125,20 @@ export default async function progress(request) {
     }
     const contentType = request.headers.get("Content-Type") || "application/json";
     const signal = AbortSignal.timeout(6000);
-    const send = (method, body, type = contentType) => fetch(target, {
-      method,
-      headers: {
-        Authorization: `Bearer ${upstreamKey}`,
-        "Content-Type": type
-      },
-      body,
-      redirect: "error",
-      signal
-    });
+    const s3 = process.env.ESHIP_PROGRESS_BACKEND === "s3" ? configuredS3ProgressStore() : null;
+    const send = (method, body, type = contentType) => {
+      const init = {
+        method,
+        headers: {
+          Authorization: `Bearer ${upstreamKey}`,
+          "Content-Type": type
+        },
+        body,
+        redirect: "error",
+        signal
+      };
+      return s3 ? handleProgress(new Request(target, init), s3, target) : fetch(target, init);
+    };
     const olderClient = version !== "6";
     if ((prune || olderClient) && body && contentType.split(";", 1)[0].trim().toLowerCase() === "application/json") {
       let progress;

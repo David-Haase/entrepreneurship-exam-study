@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
 import test from "node:test";
 import { createWorker } from "../worker/index.js";
+import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { createLocalD1 } from "./local-d1.mjs";
 import netlifyProgress from "../netlify/functions/progress.mjs";
 import { questionBankId, questionBankRevision } from "../netlify/functions/lib/retired-questions.mjs";
+import { progressObjectKey } from "../netlify/functions/lib/progress-s3.mjs";
 
 const bank = "Études am Montag 📝";
 const records = { "S23-1": { signature: "question-v1", record: { recallAttempts: 1, parked: true } } };
@@ -71,6 +73,93 @@ test("accepts at most one writer from each revision and leaves stale writes unap
   }
   assert.equal((await progress({ method: "PUT", body: { revision: 0, records: {} } })).status, 409);
   assert.equal((await (await progress()).json()).revision, 2);
+});
+
+test("exports full profiles without exposing them and freezes both creates and updates", async t => {
+  const { env, database, worker, progress } = setup(t);
+  const token = randomBytes(32).toString("hex");
+  env.ESHIP_MIGRATION_KEY = token;
+  const request = (query = "", method = "GET", credential = token) => worker.fetch(new Request(
+    `https://study.example/api/progress-migration${query}`,
+    { method, headers: { Authorization: `Bearer ${credential}` } }
+  ), env);
+  assert.equal((await request("?page=1", "GET", "0".repeat(64))).status, 404);
+  const largeRecords = { Q1: { signature: "v1", record: { detail: "ä".repeat(80_000) } } };
+  for (let index = 0; index < 5; index += 1) {
+    assert.equal((await progress({ method: "PUT", bankId: `bank-${index}`, body: { revision: 0, records: largeRecords } })).status, 200);
+  }
+  assert.deepEqual(await (await request("?action=freeze", "POST")).json(), { frozen: true, count: 5 });
+  assert.equal((await progress({ method: "PUT", bankId: "bank-0", body: { revision: 1, records: {} } })).status, 503);
+  assert.equal((await progress({ method: "PUT", bankId: "new-bank", body: { revision: 0, records: {} } })).status, 503);
+  assert.deepEqual(await (await progress({ bankId: "bank-0" })).json(), { revision: 1, records: largeRecords });
+  const page = await (await request("?page=1")).json();
+  assert.equal(page.rows.length, 4);
+  assert.deepEqual(JSON.parse(page.rows[0].records), largeRecords);
+  const cursor = new URLSearchParams({ page: "1", ...page.next });
+  const second = await (await request(`?${cursor}`)).json();
+  assert.deepEqual([...page.rows, ...second.rows].map(row => row.bank_id), ["bank-0", "bank-1", "bank-2", "bank-3", "bank-4"]);
+  assert.deepEqual(await (await request("?action=thaw", "POST")).json(), { frozen: false, count: 5 });
+  assert.equal((await progress({ method: "PUT", bankId: "bank-0", body: { revision: 1, records } })).status, 200);
+  assert.equal(database.prepare("SELECT COUNT(*) AS count FROM study_progress").get().count, 5);
+});
+
+test("S3 preserves existing resume links and protects concurrent and legacy saves", async t => {
+  const { env, key, worker, database } = setup(t);
+  t.mock.method(globalThis, "fetch", (url, init) => worker.fetch(new Request(url, init), env));
+  const objects = new Map();
+  let version = 0;
+  t.mock.method(S3Client.prototype, "send", async command => {
+    const { Key, Body, IfMatch, IfNoneMatch } = command.input;
+    const stored = objects.get(Key);
+    if (command instanceof GetObjectCommand) {
+      if (!stored) throw Object.assign(new Error(), { name: "NoSuchKey" });
+      return { Body: { transformToString: async () => stored.body }, ETag: stored.etag };
+    }
+    assert.ok(command instanceof PutObjectCommand);
+    if ((IfNoneMatch === "*" && stored) || (IfMatch && IfMatch !== stored?.etag)) {
+      throw Object.assign(new Error(), { $metadata: { httpStatusCode: 412 } });
+    }
+    objects.set(Key, { body: Body, etag: String(++version) });
+  });
+  const url = new URL("https://study.example/api/progress");
+  url.search = new URLSearchParams({ bank: questionBankId, generation: "2", bankRevision: questionBankRevision, progressVersion: "6" });
+  const sync = (body, client = "6") => {
+    url.searchParams.set("progressVersion", client);
+    return netlifyProgress(new Request(url, {
+      method: body === undefined ? "GET" : "PUT",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body)
+    }));
+  };
+  const savedRecords = {
+    Q1: { signature: "example", record: { recallAttempts: 1, practiceCount: 1, everIncorrect: true } }
+  };
+  const saved = await (await sync({ revision: 0, records: savedRecords })).json();
+  for (const row of database.prepare("SELECT * FROM study_progress").all()) {
+    objects.set(progressObjectKey(row.profile_hash, row.bank_id), {
+      etag: String(++version),
+      body: JSON.stringify({ revision: row.revision, records: JSON.parse(row.records) })
+    });
+  }
+  const testEnv = {
+    ESHIP_PROGRESS_BACKEND: "s3", ESHIP_S3_BUCKET: "test-bucket", ESHIP_S3_REGION: "eu-north-1",
+    ESHIP_S3_ACCESS_KEY_ID: "unused-test-key", ESHIP_S3_SECRET_ACCESS_KEY: "unused-test-secret"
+  };
+  for (const [name, value] of Object.entries(testEnv)) {
+    const previous = process.env[name];
+    t.after(() => { if (previous === undefined) delete process.env[name]; else process.env[name] = previous; });
+    process.env[name] = value;
+  }
+  assert.deepEqual(await (await sync()).json(), saved);
+  const legacy = await (await sync(undefined, "2")).json();
+  legacy.records.Q1.record = { recallAttempts: 2 };
+  const overlap = await Promise.all([sync(legacy, "2"), sync(legacy, "2")]);
+  assert.deepEqual(overlap.map(response => response.status).sort(), [200, 409]);
+  const latest = await (await sync()).json();
+  assert.deepEqual(latest, { revision: 2, records: {
+    Q1: { signature: "example", record: { recallAttempts: 2, practiceCount: 2, everIncorrect: true } }
+  } });
+  assert.equal(database.prepare("SELECT revision FROM study_progress").get().revision, 1);
 });
 
 test("legacy Netlify clients save progress without dropping recall history or activity", async t => {

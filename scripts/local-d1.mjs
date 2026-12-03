@@ -13,6 +13,7 @@ export function createLocalD1() {
           bind(...args) {
             return {
               first: async () => statement.get(...args) ?? null,
+              all: async () => ({ results: statement.all(...args) }),
               run: async () => ({ meta: statement.run(...args) })
             };
           }

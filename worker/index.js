@@ -79,7 +79,7 @@ async function profileHash(key) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
-async function handleProgress(request, database, url) {
+export async function handleProgress(request, store, url) {
   if (request.method !== "GET" && request.method !== "PUT") {
     return jsonError(405, "method_not_allowed", { Allow: "GET, PUT" });
   }
@@ -95,11 +95,7 @@ async function handleProgress(request, database, url) {
   try {
     const profile = await profileHash(key);
     if (request.method === "GET") {
-      // D1 sends queries made outside a read-replication session to the primary.
-      const row = await database.prepare(`
-        SELECT revision, records FROM study_progress WHERE profile_hash = ? AND bank_id = ?
-      `).bind(profile, bank).first();
-      const progress = row ? { revision: row.revision, records: JSON.parse(row.records) } : { revision: 0, records: {} };
+      const progress = await store.read(profile, bank, request.signal) ?? { revision: 0, records: {} };
       return Response.json(progress, { headers: responseHeaders });
     }
 
@@ -117,19 +113,95 @@ async function handleProgress(request, database, url) {
       return jsonError(413, "progress_too_large");
     }
 
-    // Each statement compares and writes atomically, including the first save.
-    const result = revision === 0
-      ? await database.prepare(`
-          INSERT INTO study_progress (profile_hash, bank_id, revision, records)
-          VALUES (?, ?, 1, ?) ON CONFLICT (profile_hash, bank_id) DO NOTHING
-        `).bind(profile, bank, recordsJson).run()
-      : await database.prepare(`
-          UPDATE study_progress SET revision = revision + 1, records = ?
-          WHERE profile_hash = ? AND bank_id = ? AND revision = ?
-        `).bind(recordsJson, profile, bank, revision).run();
-
-    if (result.meta.changes === 0) return jsonError(409, "revision_conflict");
+    const saved = await store.write(profile, bank, revision, recordsJson, request.signal);
+    if (saved === "frozen") return jsonError(503, "progress_unavailable", { "Retry-After": "30" });
+    if (!saved) return jsonError(409, "revision_conflict");
     return Response.json({ revision: revision + 1, records }, { headers: responseHeaders });
+  } catch {
+    return jsonError(503, "progress_unavailable");
+  }
+}
+
+// Real profile hashes are exactly 64 hexadecimal characters.
+const frozenProfile = "@study-progress-cutover";
+const freezeCheck = "SELECT 1 FROM study_progress WHERE profile_hash = ? AND bank_id = ''";
+
+function d1ProgressStore(database) {
+  return {
+    async read(profile, bank) {
+      const row = await database.prepare(`
+        SELECT revision, records FROM study_progress WHERE profile_hash = ? AND bank_id = ?
+      `).bind(profile, bank).first();
+      return row ? { revision: row.revision, records: JSON.parse(row.records) } : null;
+    },
+    async write(profile, bank, revision, records) {
+      // Check the cutover flag and compare the profile revision in the same statement as the write.
+      const result = revision === 0
+        ? await database.prepare(`
+            INSERT INTO study_progress (profile_hash, bank_id, revision, records)
+            SELECT ?, ?, 1, ? WHERE NOT EXISTS (${freezeCheck})
+            ON CONFLICT (profile_hash, bank_id) DO NOTHING
+          `).bind(profile, bank, records, frozenProfile).run()
+        : await database.prepare(`
+            UPDATE study_progress SET revision = revision + 1, records = ?
+            WHERE profile_hash = ? AND bank_id = ? AND revision = ? AND NOT EXISTS (${freezeCheck})
+          `).bind(records, profile, bank, revision, frozenProfile).run();
+      if (result.meta.changes > 0) return true;
+      return await database.prepare(freezeCheck).bind(frozenProfile).first() ? "frozen" : false;
+    }
+  };
+}
+
+function migrationAuthorized(request, secret) {
+  if (!/^[a-f0-9]{64}$/.test(secret || "")) return false;
+  const supplied = /^Bearer ([a-f0-9]{64})$/.exec(request.headers.get("Authorization") || "")?.[1];
+  if (!supplied) return false;
+  let difference = 0;
+  for (let index = 0; index < secret.length; index += 1) {
+    difference |= secret.charCodeAt(index) ^ supplied.charCodeAt(index);
+  }
+  return difference === 0;
+}
+
+async function handleMigration(request, env, url) {
+  if (!migrationAuthorized(request, env.ESHIP_MIGRATION_KEY)) return jsonError(404, "not_found");
+  if (request.method !== "GET" && request.method !== "POST") {
+    return jsonError(405, "method_not_allowed", { Allow: "GET, POST" });
+  }
+  try {
+    if (request.method === "POST") {
+      const action = url.searchParams.get("action");
+      if (action === "freeze") {
+        await env.DB.prepare(`
+          INSERT INTO study_progress (profile_hash, bank_id, revision, records)
+          VALUES (?, '', 1, '{}') ON CONFLICT (profile_hash, bank_id) DO NOTHING
+        `).bind(frozenProfile).run();
+      } else if (action === "thaw") {
+        await env.DB.prepare("DELETE FROM study_progress WHERE profile_hash = ? AND bank_id = ''")
+          .bind(frozenProfile).run();
+      } else {
+        return jsonError(400, "invalid_migration_action");
+      }
+    }
+    const frozen = Boolean(await env.DB.prepare(freezeCheck).bind(frozenProfile).first());
+    const count = await env.DB.prepare("SELECT COUNT(*) AS count FROM study_progress WHERE profile_hash <> ?")
+      .bind(frozenProfile).first();
+    if (request.method === "POST" || !url.searchParams.has("page")) {
+      return Response.json({ frozen, count: count.count }, { headers: responseHeaders });
+    }
+    const profile = url.searchParams.get("profile") ?? "";
+    const bank = url.searchParams.get("bank") ?? "";
+    if ((profile || bank) && (!/^[a-f0-9]{64}$/.test(profile) || !isId(bank))) {
+      return jsonError(400, "invalid_migration_cursor");
+    }
+    const { results: rows } = await env.DB.prepare(`
+      SELECT profile_hash, bank_id, revision, records FROM study_progress
+      WHERE profile_hash <> ? AND (profile_hash, bank_id) > (?, ?)
+      ORDER BY profile_hash, bank_id LIMIT 4
+    `).bind(frozenProfile, profile, bank).all();
+    const last = rows.at(-1);
+    const next = last ? { profile: last.profile_hash, bank: last.bank_id } : null;
+    return Response.json({ frozen, rows, next }, { headers: responseHeaders });
   } catch {
     return jsonError(503, "progress_unavailable");
   }
@@ -146,7 +218,8 @@ export function createWorker(appHtml, questionBank, figures = {}, assetPaths = [
   return {
     async fetch(request, env) {
       const url = new URL(request.url);
-      if (url.pathname === "/api/progress") return handleProgress(request, env.DB, url);
+      if (url.pathname === "/api/progress") return handleProgress(request, d1ProgressStore(env.DB), url);
+      if (url.pathname === "/api/progress-migration") return handleMigration(request, env, url);
       if (url.pathname === "/api" || url.pathname.startsWith("/api/")) return jsonError(404, "not_found");
       if (request.method !== "GET" && request.method !== "HEAD") {
         return jsonError(405, "method_not_allowed", { Allow: "GET, HEAD" });
