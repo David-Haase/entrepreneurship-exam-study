@@ -1,4 +1,5 @@
 import { isOneOf } from "../../shared/decode.ts";
+import { themeChoices, type ThemeChoice } from "../core/theme.ts";
 import { chartViews, questionOrders, type ChartView, type QuestionOrder } from "../core/types.ts";
 import type { KeyValueStore } from "./ports.ts";
 import { preferenceNames, type PreferenceName, type StorageKeys } from "./storage-keys.ts";
@@ -12,6 +13,7 @@ export interface PreferenceValues {
   readonly reviewsPaused: boolean;
   readonly chartView: ChartView | null;
   readonly tourSeen: boolean;
+  readonly theme: ThemeChoice;
 }
 
 interface Codec<T> {
@@ -31,7 +33,12 @@ const codecs: { readonly [K in PreferenceName]: Codec<PreferenceValues[K]> } = {
   questionOrder: { decode: text => (isOneOf(questionOrders, text) ? text : "slide"), encode: value => value },
   reviewsPaused: flag,
   chartView: { decode: text => (isOneOf(chartViews, text) ? text : null), encode: value => value },
-  tourSeen: { decode: text => text === "seen", encode: value => (value ? "seen" : null) }
+  tourSeen: { decode: text => text === "seen", encode: value => (value ? "seen" : null) },
+  // "system" is the default, so it is stored as the absence of a choice.
+  theme: {
+    decode: text => (isOneOf(themeChoices, text) ? text : "system"),
+    encode: value => (value === "system" ? null : value)
+  }
 };
 
 export interface Preferences {
@@ -78,7 +85,8 @@ export function createPreferences(local: KeyValueStore, keys: StorageKeys): Pref
     questionOrder: cell("questionOrder"),
     reviewsPaused: cell("reviewsPaused"),
     chartView: cell("chartView"),
-    tourSeen: cell("tourSeen")
+    tourSeen: cell("tourSeen"),
+    theme: cell("theme")
   };
   return {
     get: name => cells[name].get(),

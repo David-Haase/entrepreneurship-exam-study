@@ -82,7 +82,7 @@
 .mode[aria-pressed="true"] {
   color: var(--action);
   background: var(--soft);
-  border-color: #d0ddfb;
+  border-color: var(--soft-line);
   font-weight: 690;
 }
 

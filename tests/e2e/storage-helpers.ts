@@ -12,6 +12,7 @@ export const KEYS = {
   shortcuts: "tum-entrepreneurship-study-shortcuts-v1",
   questionOrder: "tum-entrepreneurship-question-order-v1",
   chartView: "tum-entrepreneurship-chart-view-v1",
+  theme: "tum-entrepreneurship-theme-v1",
   sidebar: "tum-entrepreneurship-sidebar-v1",
   profilePrefix: "tum-entrepreneurship-study-profile-v2/",
   customBankPrefix: "tum-entrepreneurship-custom-bank-v2/"

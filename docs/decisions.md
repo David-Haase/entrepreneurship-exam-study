@@ -32,6 +32,14 @@ David chose one owner for each state change. The controller applies commands and
 
 David requested a reversible pause for scheduled reviews. It is a preference shared by tabs in the same browser, like new question order. Study holds due cards and restores the mix of reviews and new cards on resume. New retries count cards available when they are queued. Pausing can bring an already queued retry forward. Due dates and the due count still reflect the saved review schedule.
 
+## Dark mode
+
+Felix chose a Theme setting with three values: match the device (the default), light or dark. David has not reviewed this change. The choice is a browser preference like question order, stored under `tum-entrepreneurship-theme-v1`, so it is never synced and needs no progress migration. It is the first new key since v7, so it is part of the release contract. The key is additive: the match-the-device choice stores nothing, a build without the setting ignores the key, and Start fresh clears it with the other app keys. Rolling back needs no data step.
+
+Colors come from the variables in [`base.css`](../src/client/styles/base.css). `:root[data-theme="dark"]` overrides them, and the attribute is always `light` or `dark`. CSS cannot read the saved choice, so a script at the top of `index.html` sets the attribute before the first paint. The course plugin fills in its storage key from `storageKeys`, so the key has one definition. The script and `resolveTheme` in [`theme.ts`](../src/client/core/theme.ts) apply the same rule, an explicit choice before the device setting, and the end-to-end tests check both. The chart card on the Progress screen was already dark and keeps its colors.
+
+Slide previews and question figures keep their own colors, because inverting exam material would distort diagrams. The text and button colors in both themes meet 4.5:1 contrast, and an end-to-end test checks it on rendered elements. [Theme tests](../tests/unit/theme.test.ts) · [Theme end-to-end tests](../tests/e2e/theme.spec.ts).
+
 ## Production builds from main
 
 David chose PRs for collaboration and automatic Netlify publication from `main`. The Netlify site holds the approved Lambda fingerprint and invoke credential. A production build copies the credential into its own deploy store only after matching the AWS bundle. This keeps credential access in Netlify and preserves the deploy-specific runtime setup. Use this site only for builds from trusted `main`.

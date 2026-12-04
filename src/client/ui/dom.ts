@@ -159,6 +159,7 @@ const elementSpec = {
   "settings-shortcuts": HTMLInputElement,
   "settings-show-sources": HTMLInputElement,
   "settings-slide-preview": HTMLSelectElement,
+  "settings-theme": HTMLSelectElement,
   "settings-title": HTMLHeadingElement,
   "settings-view": HTMLElement,
   "sidebar-controls": HTMLDivElement,

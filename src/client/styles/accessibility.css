@@ -45,7 +45,7 @@
     padding: 0.18rem;
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: #e9eef6;
+    background: var(--segmented);
   }
   .mode {
     justify-content: center;

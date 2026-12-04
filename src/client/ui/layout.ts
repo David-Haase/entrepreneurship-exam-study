@@ -8,6 +8,7 @@ import {
   type CourseLabels
 } from "../core/labels.ts";
 import { studyTotals } from "../core/scheduling.ts";
+import { resolveTheme, themeChoices } from "../core/theme.ts";
 import { modes, questionOrders } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
 import { origins } from "../core/view-state.ts";
@@ -46,6 +47,7 @@ interface LayoutState {
   readonly modeButtons: readonly HTMLButtonElement[];
   readonly narrowScreen: MediaQueryList;
   readonly desktopSlideScreen: MediaQueryList;
+  readonly darkScheme: MediaQueryList;
 }
 
 function updateTotals(dom: Dom, view: StudyProgressView): void {
@@ -160,6 +162,13 @@ function applyQuestionOrder(deps: LayoutDeps): void {
   deps.dom["question-order"].value = deps.preferences.get("questionOrder");
 }
 
+function applyTheme(state: LayoutState): void {
+  const { dom, preferences } = state.deps;
+  const choice = preferences.get("theme");
+  dom["settings-theme"].value = choice;
+  dom.quiz.ownerDocument.documentElement.dataset["theme"] = resolveTheme(choice, state.darkScheme.matches);
+}
+
 function applyExternalPreference(state: LayoutState, name: PreferenceName): void {
   switch (name) {
     case "sidebarCollapsed":
@@ -180,6 +189,9 @@ function applyExternalPreference(state: LayoutState, name: PreferenceName): void
       return;
     case "reviewsPaused":
       applyReviewPause(state.deps);
+      return;
+    case "theme":
+      applyTheme(state);
       return;
     case "chartView":
     case "tourSeen":
@@ -218,6 +230,12 @@ function bindPreferenceEvents(state: LayoutState): void {
     if (!isOneOf(questionOrders, value)) return;
     preferences.set("questionOrder", value);
     refreshStudy();
+  });
+  dom["settings-theme"].addEventListener("change", () => {
+    const { value } = dom["settings-theme"];
+    if (!isOneOf(themeChoices, value)) return;
+    preferences.set("theme", value);
+    applyTheme(state);
   });
 }
 
@@ -263,6 +281,9 @@ function bindMediaEvents(state: LayoutState): void {
   state.desktopSlideScreen.addEventListener("change", () => {
     if (state.deps.preferences.get("slidePreview") === null) applySlidePreview(state);
   });
+  state.darkScheme.addEventListener("change", () => {
+    applyTheme(state);
+  });
 }
 
 export function createLayoutUi(deps: LayoutDeps): LayoutUi {
@@ -270,7 +291,8 @@ export function createLayoutUi(deps: LayoutDeps): LayoutUi {
     deps,
     modeButtons: queryAll(deps.dom.quiz.ownerDocument, "[data-mode]", HTMLButtonElement),
     narrowScreen: window.matchMedia("(max-width: 47rem)"),
-    desktopSlideScreen: window.matchMedia("(min-width: 64rem)")
+    desktopSlideScreen: window.matchMedia("(min-width: 64rem)"),
+    darkScheme: window.matchMedia("(prefers-color-scheme: dark)")
   };
   return {
     renderChrome: view => {
@@ -292,6 +314,7 @@ export function createLayoutUi(deps: LayoutDeps): LayoutUi {
       applySlidePreview(state);
       applyShortcuts(deps);
       applyQuestionOrder(deps);
+      applyTheme(state);
     },
     applyExternalPreference: name => {
       applyExternalPreference(state, name);
