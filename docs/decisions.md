@@ -2,33 +2,33 @@
 
 One entry per decision: what was chosen, why, what was rejected, and its state on the `restructure/architecture` branch. New decisions are appended; superseded ones are marked, not deleted.
 
-| #   | Decision                                                                        | Agreed by                         | State                                                                             |
-| --- | ------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------- |
-| D1  | Strict TypeScript + Vite, no UI framework for now                               | David, Gemini audit               | Vite build works; client still the original JS, TS split next                     |
-| D2  | Keep Netlify Function → private Lambda → S3                                     | David, Gemini audit               | Backend rewritten in TS; 22 server tests pass; audit pending                      |
-| D3  | No infrastructure-as-code yet; document AWS resources instead                   | Gemini audit                      | Planned (`docs/deployment.md`)                                                    |
-| D4  | Remove the ChatGPT Sites / Cloudflare Worker / D1 path                          | David (migration done, site down) | Files deleted on branch                                                           |
-| D5  | One content folder per course; course metadata outside the bank                 | David, Gemini audit               | Folder done; metadata extraction with TS split                                    |
-| D6  | Compatibility contract is fixed (see architecture.md); narrowed by D15          | Gemini audit, David               | Verified for content; enforced by tests                                           |
-| D7  | Client layers core → state → ui, enforced by ESLint                             | Gemini audit                      | Lint rules in place; code split next                                              |
-| D8  | Build output: `static/` for Vite files, CSS not minified                        | own finding                       | Done                                                                              |
-| D9  | TypeScript 6.0.3, strict settings, Node 22 runs `.ts` tests directly            | own decision                      | Done                                                                              |
-| D10 | Lambda shipped as one esbuild ESM bundle                                        | Gemini audit (risk flagged)       | Script + smoke test written; no deploy without David's go-ahead                   |
-| D11 | Prove "nothing changed" with a characterization suite against a frozen baseline | own decision                      | Suite green 3/3 on baseline; mutation check 4/5                                   |
-| D12 | Only these deliberate behavior changes                                          | David (D4), own findings          | See list below                                                                    |
-| D13 | "New question order" is remembered like the other settings                      | David                             | After parity                                                                      |
-| D14 | Remove the "disputed" question category                                         | David                             | After parity, as a content update                                                 |
-| D15 | No compatibility layers anywhere: one client version, one data format           | David, Gemini inventory           | 27 mechanisms found (findings.md); phase A in TS split, phase C clean-cut release |
-| D16 | Proof-driven development after poteto's pstack                                  | David                             | Verification skill + tools being built; rules in AGENTS.md                        |
-| D17 | Verification layout: one gate, each behaviour tested once at its lowest layer   | own decision                      | Gate and CI in place; suite cut after the restructure                             |
-| D18 | Refactor to a quality target, not a verbatim port                               | David                             | Three direct rewrite steps (`client-split-plan.md`); step 1 running               |
+| #   | Decision                                                                        | Agreed by                                   | State                                                                                                    |
+| --- | ------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| D1  | Strict TypeScript + Vite, no UI framework for now                               | David, Gemini audit                         | Done: strict TS client (`core/`, `state/`, `ui/`) and Vite build; `main.js` deleted                      |
+| D2  | Keep Netlify Function → private Lambda → S3                                     | David, Gemini audit                         | Backend rewritten in TS; 22 server tests pass; audit pending                                             |
+| D3  | No infrastructure-as-code yet; document AWS resources instead                   | Gemini audit                                | Planned (`docs/deployment.md`)                                                                           |
+| D4  | Remove the ChatGPT Sites / Cloudflare Worker / D1 path                          | David (migration done, site down)           | Files deleted on branch                                                                                  |
+| D5  | One content folder per course; course metadata outside the bank                 | David, Gemini audit                         | Done (`course.json` via `virtual:course`); bank-field removal waits for phase C                          |
+| D6  | Compatibility contract is fixed (see architecture.md); narrowed by D15          | Gemini audit, David                         | Verified for content; enforced by tests                                                                  |
+| D7  | Client layers core → state → ui, enforced by ESLint                             | Gemini audit                                | Done (`core/`, `state/`, `ui/` split and enforced by ESLint)                                             |
+| D8  | Build output: `static/` for Vite files, CSS not minified                        | own finding                                 | Done                                                                                                     |
+| D9  | TypeScript 6.0.3, strict settings, Node 22 runs `.ts` tests directly            | own decision                                | Done                                                                                                     |
+| D10 | Lambda shipped as one esbuild ESM bundle                                        | Gemini audit (risk flagged)                 | Script + smoke test written; no deploy without David's go-ahead                                          |
+| D11 | Prove "nothing changed" with a characterization suite against a frozen baseline | own decision                                | Suite green 3/3 on baseline; mutation check 4/5                                                          |
+| D12 | Only these deliberate behavior changes                                          | David (D4), own findings                    | See list below                                                                                           |
+| D13 | "New question order" is remembered like the other settings                      | David                                       | After parity                                                                                             |
+| D14 | Remove the "disputed" question category                                         | David                                       | After parity, as a content update                                                                        |
+| D15 | No compatibility layers anywhere: one client version, one data format           | David, Gemini inventory                     | Phase A done (C5–C7, C9–C16, C24–C26 deleted) and server one-rule done; phase C clean-cut release next   |
+| D16 | Proof-driven development after poteto's pstack                                  | David                                       | Verification skill + tools being built; rules in AGENTS.md                                               |
+| D17 | Verification layout: one gate, each behaviour tested once at its lowest layer   | own decision (pending David's confirmation) | Gate and CI in place; suite cut after the restructure                                                    |
+| D18 | Refactor to a quality target, not a verbatim port                               | David                                       | Done: all 3 steps and consolidated review fixes landed; quality bar enforced on source and non-e2e tests |
 
 ## D1 Frontend stack
 
 - **Chosen:** strict TypeScript, Vite for dev server and build, plain DOM modules.
 - **Why:** the 3,250-line script is being split into modules anyway; types catch broken references and wrong progress-record shapes at the module boundaries. Vite needs no framework and handles TS natively.
 - **Rejected:** Next.js. All state is client-side (localStorage + one API), so server rendering adds hydration problems and no benefit; it would also force a full rewrite. React/Svelte now: same rewrite risk. Keeping `core/` framework-free means a framework can replace one screen at a time later.
-- **How the conversion stays safe:** stage 1 moved code verbatim (done). Stage 2 splits it into typed modules behind the same e2e suite.
+- **How the conversion stayed safe:** stage 1 moved code verbatim; stage 2 rewrote it into typed modules behind the same e2e suite (done, see D18).
 
 ## D2 Backend
 
@@ -43,12 +43,12 @@ One entry per decision: what was chosen, why, what was rejected, and its state o
 
 ## D4 Sites removal
 
-- Deleted: `worker/`, `drizzle/`, `.openai/hosting.json`, migration scripts and tests, the `--move-to` handoff build, the client's `moveToOrigin` path (pending with TS split), the Netlify function's fallback to the Sites endpoint.
+- Deleted: `worker/`, `drizzle/`, `.openai/hosting.json`, migration scripts and tests, the `--move-to` handoff build, the client's `moveToOrigin` path, the Netlify function's fallback to the Sites endpoint.
 
 ## D5 Course layout
 
 - `content/courses/<course-id>/` holds the bank, scenario variants, retired-question list and public files (figures, slides, papers, previews).
-- Lecture names, paper names and exam date currently hard-coded in the client move to a separate course file. They must not go into `questions.json`: any change to the served bank changes its fingerprint and resets saved progress.
+- Lecture names, paper names and exam date live in `course.json` (loaded via `virtual:course`) instead of `questions.json`: any change to the served bank changes its fingerprint and resets saved progress.
 
 ## D7 Client layers
 
@@ -173,6 +173,6 @@ Adopted from Lauren Tan (poteto) and her pstack skills: trust comes from agents 
   2. Unreadable stored progress is never overwritten, starting in step 1; the visible warning comes in phase C.
   3. The `Math.random` re-baseline (shuffle at session build, a fixed tour demo session) happens in phase C, with one reviewed screenshot re-record.
   4. No per-course storage keys until a second course exists: a new course gets new keys and the current one keeps its keys, so nothing migrates.
-- **Quality bar (ESLint):** `max-lines-per-function` 50 (blank lines and comments skipped), `complexity` 10, `max-statements` 25, `max-params` 4, `max-depth` 3, `max-nested-callbacks` 3, `no-empty` with `allowEmptyCatch: false` (plus no comment-only catch block), `max-lines` 350 per file. `globalThis`, `self` and `window.{Math,Date,crypto,performance,navigator}` only in the effect homes; no `DOMParser`, `createContextualFragment`, `parseFromString`, `setHTMLUnsafe` or `parseHTMLUnsafe` in `ui/`; extensionless, barrel and dynamic imports rejected by the layer rules and the import-cycle test. Type assertions only as `as const`, except in the decoder kit and the DOM registry. TypeScript: `exactOptionalPropertyTypes` on, `noPropertyAccessFromIndexSignature` off. The function limits hold for server, scripts, shared code and `core/` since `6d8f39d`; the rest of the bar applies from step 1, and to the remaining tests after the D17 suite cut.
+- **Quality bar (ESLint):** `max-lines-per-function` 50 (blank lines and comments skipped), `complexity` 10, `max-statements` 25, `max-params` 4, `max-depth` 3, `max-nested-callbacks` 3, `no-empty` with `allowEmptyCatch: false` (plus no comment-only catch block), `max-lines` 350 per file. `globalThis`, `self` and `window.{Math,Date,crypto,performance,navigator}` only in the effect homes; no `DOMParser`, `createContextualFragment`, `parseFromString`, `setHTMLUnsafe` or `parseHTMLUnsafe` in `ui/`; extensionless, barrel and dynamic imports rejected by the layer rules and the import-cycle test. Type assertions only as `as const`, except in the decoder kit and the DOM registry. TypeScript: `exactOptionalPropertyTypes` on, `noPropertyAccessFromIndexSignature` off. The full quality bar holds for all client, server, shared, adapter and script code and for non-e2e tests (`tests/{unit,server,content}/**`, 80 lines per function); `tests/e2e/**` joins after the D17 suite cut.
 - **Rejected:** the verbatim port, also as a first pass before the refactor (the same end state, slower and costlier); a big-bang rewrite or a framework now, which would lose the step-by-step parity proof (D1).
 - **Agreed:** David. Review: one consolidated code review after step 3.

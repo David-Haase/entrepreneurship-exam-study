@@ -17,6 +17,7 @@
     "tests/unit",
     "tests/server",
     "tests/content",
+    "eslint.config.ts",
     "vite.config.ts"
   ],
   // The browser homes of storage and fetch need the DOM types; every other state module is checked without them.

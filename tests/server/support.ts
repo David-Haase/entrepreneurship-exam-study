@@ -107,6 +107,19 @@ export interface StoredObject {
   etag?: string;
 }
 
+function readMockObject(stored: StoredObject | undefined) {
+  if (!stored) return Promise.reject(Object.assign(new Error("missing"), { name: "NoSuchKey" }));
+  return Promise.resolve({ Body: { transformToString: () => Promise.resolve(stored.body) }, ETag: stored.etag });
+}
+
+function putPreconditionFailed(
+  input: { IfMatch?: string | undefined; IfNoneMatch?: string | undefined },
+  stored: StoredObject | undefined
+): boolean {
+  if (input.IfNoneMatch === "*" && stored) return true;
+  return Boolean(input.IfMatch) && input.IfMatch !== stored?.etag;
+}
+
 /**
  * An in-memory S3 bucket named `test-bucket` behind `S3Client.prototype.send`, with ETags and the conditional writes
  * of the S3 store. `fail` makes every later call reject.
@@ -129,13 +142,10 @@ export function mockS3Bucket(t: TestContext) {
     assert.equal(command.input.Bucket, "test-bucket");
     const { Key = "" } = command.input;
     const stored = objects.get(Key);
-    if (command instanceof GetObjectCommand) {
-      if (!stored) return Promise.reject(Object.assign(new Error("missing"), { name: "NoSuchKey" }));
-      return Promise.resolve({ Body: { transformToString: () => Promise.resolve(stored.body) }, ETag: stored.etag });
-    }
+    if (command instanceof GetObjectCommand) return readMockObject(stored);
     const { Body, IfMatch, IfNoneMatch, ContentType } = command.input;
     puts.push({ Key, IfMatch, IfNoneMatch, ContentType });
-    if ((IfNoneMatch === "*" && stored) || (IfMatch && IfMatch !== stored?.etag)) {
+    if (putPreconditionFailed(command.input, stored)) {
       return Promise.reject(Object.assign(new Error("precondition"), { $metadata: { httpStatusCode: 412 } }));
     }
     assert.ok(typeof Body === "string");

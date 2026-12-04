@@ -152,7 +152,7 @@ Own zero-dependency decoders in `src/shared/decode.ts` (~150 lines with tests), 
 
 On since `6d8f39d` for backend, scripts, `src/shared` and `core/`: `max-lines-per-function` 50 (`skipBlankLines`, `skipComments`), `complexity` 10, `max-statements` 25, `max-params` 4 (more become an options object), `max-depth` 3, `max-nested-callbacks` 3, `no-empty` with `allowEmptyCatch: false`; `max-lines` 350 in all source; tests outside `tests/e2e` at 80 lines per function. Step 1 adds:
 
-- The function limits for all `src/client/**/*.ts` and `tests/unit/**`. Thin factories: helpers at module scope, the factory only wires.
+- The function limits for all `src/client/**/*.ts`, and for `tests/{unit,server,content}/**/*.ts` with 80 lines per function (and 350 lines per file). Thin factories: helpers at module scope, the factory only wires.
 - The comment-only-catch rule (§1.5) and `@typescript-eslint/switch-exhaustiveness-check`, all TS.
 - In `src/client/**` outside the effect homes: no `globalThis`, `self`, `window.{Math,Date,crypto,performance,navigator}`. In `ui/`: no `DOMParser`, `createContextualFragment`, `parseFromString`, `setHTMLUnsafe`, `parseHTMLUnsafe`; no synthetic `.click()` except in `io.ts` (the mistakes at 3258 and 3572).
 - Imports the layer rules can see (`src/client`, `src/shared`): relative specifiers end in `.ts` or `.css`; no `export *`, `index.ts` barrels or `import()`; layer patterns also match the bare folder. The import-cycle test resolves extensionless and folder specifiers, follows `import()` and `export * from`, and fails on an unresolved relative specifier.

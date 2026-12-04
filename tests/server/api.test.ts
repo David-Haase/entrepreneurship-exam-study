@@ -14,24 +14,29 @@ interface Options {
   headers?: Record<string, string>;
 }
 
+function buildHeaders(token: string | null, hasBody: boolean, headers: Record<string, string>): Headers {
+  const requestHeaders = new Headers(headers);
+  if (token !== null) requestHeaders.set("Authorization", `Bearer ${token}`);
+  if (hasBody && !requestHeaders.has("Content-Type")) requestHeaders.set("Content-Type", "application/json");
+  return requestHeaders;
+}
+
+function encodeBody(body: unknown): RequestInit["body"] {
+  if (body === undefined) return undefined;
+  if (typeof body === "string" || body instanceof ReadableStream || body instanceof Uint8Array) return body;
+  return JSON.stringify(body);
+}
+
 function setup() {
   const { store, saved } = recordingStore();
   const key = newKey();
   function progress({ method = "GET", token = key, bankId = bank, body, headers = {} }: Options = {}) {
     const url = new URL("https://progress.invalid/api/progress");
     if (bankId !== null) url.searchParams.set("bank", bankId);
-    const requestHeaders = new Headers(headers);
-    if (token !== null) requestHeaders.set("Authorization", `Bearer ${token}`);
-    if (body !== undefined && !requestHeaders.has("Content-Type"))
-      requestHeaders.set("Content-Type", "application/json");
-    const requestBody =
-      typeof body === "string" || body instanceof ReadableStream || body instanceof Uint8Array
-        ? body
-        : JSON.stringify(body);
-    return handleProgress(
-      new Request(url, { method, headers: requestHeaders, body: requestBody, duplex: "half" }),
-      store
-    );
+    const requestBody = encodeBody(body);
+    const init: RequestInit = { method, headers: buildHeaders(token, body !== undefined, headers) };
+    if (requestBody !== undefined) Object.assign(init, { body: requestBody, duplex: "half" });
+    return handleProgress(new Request(url, init), store);
   }
   return { key, saved, progress };
 }

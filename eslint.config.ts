@@ -1,18 +1,44 @@
 import js from "@eslint/js";
-import { defineConfig, globalIgnores } from "eslint/config";
+import type { Linter } from "eslint";
+import { defineConfig, globalIgnores, type ConfigObject } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
+interface ImportPattern {
+  readonly regex: string;
+  readonly message: string;
+}
+
+interface EffectHome {
+  readonly home: string;
+  readonly globals?: readonly string[];
+  readonly members: readonly (readonly [string, string])[];
+  readonly syntax?: readonly string[];
+}
+
+interface PropertyRule {
+  readonly object?: string;
+  readonly property: string;
+}
+
+type ClientTier = "ui" | "state" | "core";
+
+interface ClientRuleOptions {
+  readonly home?: string;
+  readonly tier?: ClientTier;
+  readonly allowClick?: boolean;
+}
+
 const layerMessage = "This import crosses a layer boundary (docs/architecture.md).";
-const relativeImportRules = [
+const relativeImportRules: readonly ImportPattern[] = [
   {
     regex: "^\\.(?:\\.?$|\\.?/.*(?<!\\.(?:ts|css)))$",
     message: "Relative imports must end in .ts or .css so layer rules and Node see them."
   },
   { regex: "(^|/)index(?:\\.ts)?$", message: "Import the module directly instead of using an index.ts barrel." }
 ];
-const folder = names => `(^|/)(${names.join("|")})(/|$)`;
-const layer = (files, forbidden, extra = []) => ({
+const folder = (names: readonly string[]): string => `(^|/)(${names.join("|")})(/|$)`;
+const layer = (files: string[], forbidden: readonly string[], extra: readonly ImportPattern[] = []): ConfigObject => ({
   files,
   rules: {
     "no-restricted-imports": [
@@ -51,7 +77,7 @@ const noJsonParse = {
   message: "Parse JSON through src/shared/decode.ts so syntax errors become Results."
 };
 
-const functionRules = {
+const functionRules: Linter.RulesRecord = {
   "max-lines-per-function": ["error", { max: 50, skipBlankLines: true, skipComments: true }],
   complexity: ["error", 10],
   "max-statements": ["error", 25],
@@ -62,7 +88,7 @@ const functionRules = {
 };
 
 // Each browser platform effect has a single home module; everything else receives values or functions as arguments.
-const effects = [
+const effects: readonly EffectHome[] = [
   {
     home: "src/client/state/random.ts",
     members: [
@@ -107,7 +133,7 @@ const moduleState = [
   "Program > VariableDeclaration[kind='let']",
   "Program > ExportNamedDeclaration > VariableDeclaration[kind='let']"
 ];
-const htmlStrings = [
+const htmlStrings: readonly PropertyRule[] = [
   { property: "innerHTML" },
   { property: "outerHTML" },
   { property: "insertAdjacentHTML" },
@@ -143,9 +169,9 @@ const clientCatchHomes = new Set([
 
 // Tiers: "ui" (DOM allowed), "state" (DOM-free), "core" (DOM-free and pure). Because a later flat-config block
 // replaces a rule whole, each tier builds the full rule set it needs.
-const clientRules = ({ home, tier = "ui", allowClick = false } = {}) => {
+const clientRules = ({ home, tier = "ui", allowClick = false }: ClientRuleOptions = {}): Linter.RulesRecord => {
   const others = effects.filter(effect => effect.home !== home);
-  const only = effect => `Only ${effect.home} may do this.`;
+  const only = (effect: EffectHome): string => `Only ${effect.home} may do this.`;
   const noDom = "core/ and state/ never touch the page; ui/ passes values or hooks in.";
   const dom =
     tier === "ui" ? [] : domGlobals.filter(name => !(name === "navigator" && home === "src/client/state/storage.ts"));
@@ -248,12 +274,13 @@ export default defineConfig(
       ]
     }
   },
-  // tests/e2e stays outside the 80-line limit until the characterization suite is slimmed down.
+  // tests/e2e stays outside the function and file limits until the characterization suite is slimmed down.
   {
-    files: ["tests/**"],
-    ignores: ["tests/e2e/**"],
+    files: ["tests/{unit,server,content}/**/*.ts"],
     rules: {
-      "max-lines-per-function": ["error", { max: 80, skipBlankLines: true, skipComments: true }]
+      ...functionRules,
+      "max-lines-per-function": ["error", { max: 80, skipBlankLines: true, skipComments: true }],
+      "max-lines": ["error", { max: 350, skipBlankLines: true, skipComments: true }]
     }
   },
   {

@@ -15,6 +15,7 @@ import {
   sha256,
   startStub,
   useEnvironment,
+  type StubRequest,
   type StubResponse
 } from "./support.ts";
 
@@ -58,6 +59,12 @@ function s3Error(status: number, code: string): StubResponse {
     headers: { "Content-Type": "application/xml" },
     body: `<?xml version="1.0" encoding="UTF-8"?><Error><Code>${code}</Code><Message>${code}</Message></Error>`
   };
+}
+
+function s3PreconditionFailed(headers: StubRequest["headers"], stored: { etag: string } | undefined): boolean {
+  if (headers["if-none-match"] === "*" && stored) return true;
+  const ifMatch = headers["if-match"];
+  return ifMatch !== undefined && ifMatch !== stored?.etag;
 }
 
 test("the bundled Lambda loads on its own and answers without AWS", async t => {
@@ -104,9 +111,7 @@ test("the bundled Lambda saves revisions in S3 with conditional writes", async t
     assert.equal(method, "PUT");
     assert.equal(headers["content-type"], "application/json");
     concurrentWrite?.();
-    const stored = objects.get(key);
-    const ifMatch = headers["if-match"];
-    if ((headers["if-none-match"] === "*" && stored) || (ifMatch !== undefined && ifMatch !== stored?.etag)) {
+    if (s3PreconditionFailed(headers, objects.get(key))) {
       return s3Error(412, "PreconditionFailed");
     }
     const etag = `"${String((version += 1))}"`;

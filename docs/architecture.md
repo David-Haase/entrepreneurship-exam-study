@@ -2,37 +2,36 @@
 
 Exam-study web app for TUM Entrepreneurship, built so further courses can be added as content. Decisions and their reasons are in [decisions.md](decisions.md).
 
-Markers: **[exists]** on the branch now, **[next]** being built, **[planned]** later in the restructure.
-
 ## Layout
 
 ```text
 content/
-  courses/tum-entrepreneurship/      [exists] one folder per course
+  courses/tum-entrepreneurship/      one folder per course
     questions.json                   question bank; fingerprinted, see contract below
     scenario-variants.json           alternative wordings, served as /variants_patch.json
-    course.json                      [planned] lecture names, papers, exam date
+    course.json                      lecture names, papers, exam date
     public/                          served unchanged: assets/ slides/ papers/ slide-previews/
 src/
   client/                            browser app, built by Vite
-    index.html                       [exists] markup, moved verbatim from app.html
-    main.js                          [exists] original script, moved verbatim; replaced by the modules below
-    styles/                          [exists] CSS split by area, original cascade order
-    core/                            [next] pure logic, no DOM
-    state/                           [next] storage, sync client, app context
-    ui/                              [next] one module per screen
-  shared/                            [exists] for client, server and scripts: zero-dependency decoders
+    index.html                       app markup
+    main.ts                          composition root, CSS imports, virtual:course
+    styles/                          CSS split by area, original cascade order
+    core/                            pure logic, no DOM
+    state/                           effect homes, storage, preferences, bank loader, store, sync, controller
+    ui/                              screens (study/, progress/, parked, settings, devices, tour), layout, bootstrap
+  shared/                            for client, server and scripts: zero-dependency decoders
                                      (decode.ts), course metadata type and decoder (course.ts), progress
                                      protocol constants, types and document decoder (progress.ts)
-  server/progress/                   [exists] API handler, HTTP helpers, S3 + memory stores,
+  server/progress/                   API handler, HTTP helpers, S3 + memory stores,
                                      proxy, Lambda transport, local API
-netlify/functions/progress.mts       [exists] adapter: /api/progress -> proxy -> Lambda
-aws/progress.ts                      [exists] adapter: Lambda event -> API handler -> S3
+netlify/functions/progress.mts       adapter: /api/progress -> proxy -> Lambda
+aws/progress.ts                      adapter: Lambda event -> API handler -> S3
 scripts/                             build-lambda.ts, render-slide-previews.ts, lib/, vite/, verify/
 tests/
-  e2e/                               [exists] Playwright characterization suite
-  server/                            [exists] node --test server tests
-  unit/                              [exists] node --test client core tests
+  content/                           node --test course/bank schema, fingerprint and asset tests
+  e2e/                               Playwright characterization suite
+  server/                            node --test server and bundle tests
+  unit/                              node --test client core and state tests
 docs/
 ```
 
@@ -48,7 +47,7 @@ Browser ──/api/progress──> Netlify Function
           ──> S3  profiles/<sha256 of key>/<base64url bank id>.json
 ```
 
-Locally, `npm run dev` and `npm run preview` serve the same content and mount the same API code with an in-memory store **[next]**.
+Locally, `npm run dev` and `npm run preview` serve the same content and mount the same API code with an in-memory store.
 
 ## Layer rules
 
@@ -59,7 +58,7 @@ Enforced by ESLint import restrictions:
 - `ui/` may import `state/` and `core/`.
 - `src/server/` never imports client code; `src/shared/` imports neither client nor server code.
 
-Function limits (ESLint, D16) for `src/server/`, `src/shared/`, `src/client/core/`, `aws/`, `netlify/` and `scripts/`: 50 lines, complexity 10, 25 statements, 4 parameters, nesting depth 3, 3 nested callbacks; tests (except `tests/e2e/` for now) 80 lines per function. A stateful factory that outgrows them keeps its helpers at module scope, taking a small deps object, and only wires them (`createS3ProgressStore`, `createProgressProxy`, `courseContent`). Rules are never disabled inline.
+Function and file limits (ESLint, D16, D18) for `src/client/**`, `src/server/**`, `src/shared/**`, `scripts/**`, `aws/**` and `netlify/**`: 50 lines per function, 350 lines per file, complexity 10, 25 statements, 4 parameters, nesting depth 3, 3 nested callbacks, and no empty or comment-only `catch` blocks. Tests under `tests/{unit,server,content}/**` enforce the same limits with 80 lines per function (`tests/e2e/**` stays outside them until the D17 suite cut). A stateful factory that outgrows them keeps its helpers at module scope, taking a small deps object, and only wires them (`createS3ProgressStore`, `createProgressProxy`, `courseContent`). Rules are never disabled inline.
 
 ## Contract
 

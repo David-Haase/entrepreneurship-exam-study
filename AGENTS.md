@@ -25,7 +25,7 @@ Before an irreversible step: a dry run and a named recovery path (S3 object vers
 ## Facts the files don't tell you
 
 - Node ≥ 22.18 runs `.ts` directly (`node file.ts`, `node --test`); scripts and tests have no transpile step.
-- `src/client/main.js` is the original script moved verbatim while it is split into typed `core/`, `state/` and `ui/` modules.
+- ESLint loads `eslint.config.ts` via Node's native type stripping (`npm run lint` passes `--flag unstable_native_nodejs_ts_config`).
 - CSS ships unminified on purpose (D8).
 - The e2e suite pins the clock and seeds `Math.random`; adding, removing or reordering `Math.random` calls changes option order and screenshots.
 - The Netlify function ships `@aws-sdk/client-lambda` because `netlify.toml` lists it under `included_files`; `tests/server/netlify-bundle.test.ts` guards that list.

@@ -6,7 +6,7 @@ Status values: **open**, **planned** (fix decided, phase named), **verified-in-c
 
 ## Grouped by cause
 
-### F1 Keyboard shortcuts are implemented twice (planned, TS split)
+### F1 Keyboard shortcuts are implemented twice (planned, phase C)
 
 The study view and the Quick Tour each parse keys with their own ad-hoc checks. Symptoms (verified-in-code):
 
@@ -22,7 +22,7 @@ Each preference has its own storage key and code path; "New question order" live
 
 ### F3 "Disputed" category (planned, D14)
 
-### F4 Sample rotation off → on (verified-in-code, TS split)
+### F4 Sample rotation off → on (verified-in-code, phase C)
 
 `entry.sampleNumber` is set to 0 while rotation is off and `0 ?? next` keeps it, so the current card loses its sample badge until the next card. Fix in the session model.
 
@@ -75,37 +75,37 @@ Fix: `decodeStoredProgress` reports corrupt local progress as `corrupt-storage`,
 
 ## Compatibility inventory (D15)
 
-From the Gemini inventory of 2026-12-03 (line numbers refer to `src/client/main.js` as moved verbatim, and the TS backend). Phase **A** = deleted during the TS split, invisible to current users and data, the e2e suite stays unchanged. Phase **C** = the clean-cut release, together with the bank revision bump and the S3 migration, with deliberate e2e updates.
+From the Gemini inventory of 2026-12-03. Phase **A** = deleted during the TS split (done), invisible to current users and data, the e2e suite stayed unchanged. Phase **C** = the clean-cut release, together with the bank revision bump and the S3 migration, with deliberate e2e updates.
 
-| ID  | What                                                                                            | Where                            | Replacement                                                     | Phase |
-| --- | ----------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------- | ----- |
-| C1  | Protocol versions 2–5: analytics strip/restore, practice-count and scenario carry-over          | `proxy.ts`, `shared/progress.ts` | One rule: writes need current version + bank revision, else 410 | C     |
-| C2  | `generation=2` gate from the 30 Nov reset                                                       | `proxy.ts`, client query         | Delete                                                          | C     |
-| C3  | Lazy pruning of 226 retired ids and 201 revised signatures, `retired-questions.json`            | `proxy.ts`, content              | S3 migration prunes once; delete file and pruner                | C     |
-| C4  | `preservedProgressSignatures`: 7 aliased signatures                                             | bank, client signature lookup    | S3 migration rewrites the 7; delete map (changes bank revision) | C     |
-| C5  | Sites handoff (`moveToOrigin`)                                                                  | client                           | Delete                                                          | A     |
-| C6  | Cleanup of retired localStorage keys                                                            | client                           | Delete                                                          | A     |
-| C7  | Standalone `file://` / no-sync mode, `data-progress-sync`, `data-scenario-variants` flags       | client, `index.html`             | Delete                                                          | A     |
-| C8  | `figureFallbacks` validation and `withCompatibleEmbeddedFigures` shim                           | client                           | Delete (changes bank revision, ships with C4)                   | C     |
-| C9  | `historyChart` fallback before the chart-view key                                               | client                           | Delete                                                          | A     |
-| C10 | Tab view read from localStorage when sessionStorage is empty                                    | client                           | Tab view only from sessionStorage                               | A     |
-| C11 | String drafts and `session.response` migration                                                  | client                           | Delete                                                          | A     |
-| C12 | `session.continuous` filter for pre-queue sessions                                              | client                           | Delete; use the mode                                            | A     |
-| C13 | `lectureOrdered` → `questionOrder` migration                                                    | client                           | Delete                                                          | A     |
-| C14 | Retry stripping on old `retryDelay`                                                             | client                           | Delete                                                          | A     |
-| C15 | Unshuffled-letters fallback for pre-shuffle sessions                                            | client                           | Delete                                                          | A     |
-| C16 | Old `entry.sample` field                                                                        | client                           | Delete                                                          | A     |
-| C17 | `sampleTitle`/`sampleSelected` shim for pre-v5 tabs                                             | client                           | Delete                                                          | A     |
-| C18 | `hadIncorrectAnswer` fallback and "older sessions may be missing" note                          | client, `index.html`             | S3 migration backfills `everIncorrect`; delete                  | C     |
-| C19 | `recordedPractices` fallback for records without `practiceCount`                                | client                           | S3 migration backfills; delete                                  | C     |
-| C20 | Dead record fields `firstSeenDay`, `stage`                                                      | client                           | S3 migration strips; stop writing                               | C     |
-| C21 | `Date.parse` fallback for missing `syncReviewedAt` / `syncParkedAt`                             | client                           | S3 migration backfills; delete                                  | C     |
-| C22 | "Activity starts with attempts recorded after this update." rollout copy                        | client                           | Neutral empty state                                             | A     |
-| C23 | `Retry-After` relay (D1 only)                                                                   | `proxy.ts`                       | Delete                                                          | C     |
-| C24 | `knownLectureNames`, `question.lectureTitle` (unused)                                           | client                           | Course data (`course.json`)                                     | A     |
-| C25 | `app.html`, `scripts/build.mjs`, `scripts/preview.mjs`, `course-pdfs/`, stale docs and comments | repo                             | Delete; rewrite docs                                            | A     |
-| C26 | Unused CSS `#question-order-field`, unused `id="sample-exam-settings"`                          | CSS, markup                      | Delete                                                          | A     |
-| C27 | Server tests for C1–C3                                                                          | `tests/server`                   | Replace with one-rule tests                                     | C     |
+| ID  | What                                                                                            | Where                            | Replacement                                                     | Phase     |
+| --- | ----------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------- | --------- |
+| C1  | Protocol versions 2–5: analytics strip/restore, practice-count and scenario carry-over          | `proxy.ts`, `shared/progress.ts` | One rule: writes need current version + bank revision, else 410 | C         |
+| C2  | `generation=2` gate from the 30 Nov reset                                                       | `proxy.ts`, client query         | Delete                                                          | C         |
+| C3  | Lazy pruning of 226 retired ids and 201 revised signatures, `retired-questions.json`            | `proxy.ts`, content              | S3 migration prunes once; delete file and pruner                | C         |
+| C4  | `preservedProgressSignatures`: 7 aliased signatures                                             | bank, client signature lookup    | S3 migration rewrites the 7; delete map (changes bank revision) | C         |
+| C5  | Sites handoff (`moveToOrigin`)                                                                  | client                           | Delete                                                          | A (fixed) |
+| C6  | Cleanup of retired localStorage keys                                                            | client                           | Delete                                                          | A (fixed) |
+| C7  | Standalone `file://` / no-sync mode, `data-progress-sync`, `data-scenario-variants` flags       | client, `index.html`             | Delete                                                          | A (fixed) |
+| C8  | `figureFallbacks` validation and `withCompatibleEmbeddedFigures` shim                           | client                           | Delete (changes bank revision, ships with C4)                   | C         |
+| C9  | `historyChart` fallback before the chart-view key                                               | client                           | Delete                                                          | A (fixed) |
+| C10 | Tab view read from localStorage when sessionStorage is empty                                    | client                           | Tab view only from sessionStorage                               | A (fixed) |
+| C11 | String drafts and `session.response` migration                                                  | client                           | Delete                                                          | A (fixed) |
+| C12 | `session.continuous` filter for pre-queue sessions                                              | client                           | Delete; use the mode                                            | A (fixed) |
+| C13 | `lectureOrdered` → `questionOrder` migration                                                    | client                           | Delete                                                          | A (fixed) |
+| C14 | Retry stripping on old `retryDelay`                                                             | client                           | Delete                                                          | A (fixed) |
+| C15 | Unshuffled-letters fallback for pre-shuffle sessions                                            | client                           | Delete                                                          | A (fixed) |
+| C16 | Old `entry.sample` field                                                                        | client                           | Delete                                                          | A (fixed) |
+| C17 | `sampleTitle`/`sampleSelected` shim for pre-v5 tabs                                             | client                           | Delete                                                          | C         |
+| C18 | `hadIncorrectAnswer` fallback and "older sessions may be missing" note                          | client, `index.html`             | S3 migration backfills `everIncorrect`; delete                  | C         |
+| C19 | `recordedPractices` fallback for records without `practiceCount`                                | client                           | S3 migration backfills; delete                                  | C         |
+| C20 | Dead record fields `firstSeenDay`, `stage`                                                      | client                           | S3 migration strips; stop writing                               | C         |
+| C21 | `Date.parse` fallback for missing `syncReviewedAt` / `syncParkedAt`                             | client                           | S3 migration backfills; delete                                  | C         |
+| C22 | "Activity starts with attempts recorded after this update." rollout copy                        | client                           | Neutral empty state                                             | C         |
+| C23 | `Retry-After` relay (D1 only)                                                                   | `proxy.ts`                       | Delete                                                          | C         |
+| C24 | `knownLectureNames`, `question.lectureTitle` (unused)                                           | client                           | Course data (`course.json`)                                     | A (fixed) |
+| C25 | `app.html`, `scripts/build.mjs`, `scripts/preview.mjs`, `course-pdfs/`, stale docs and comments | repo                             | Delete; rewrite docs                                            | A (fixed) |
+| C26 | Unused CSS `#question-order-field`, unused `id="sample-exam-settings"`                          | CSS, markup                      | Delete                                                          | A (fixed) |
+| C27 | Server tests for C1–C3                                                                          | `tests/server`                   | Replace with one-rule tests                                     | C         |
 
 Checked and not legacy: `#old-resume-link` (current Start-fresh backup), the `study-progress-v2:` key salt, `schemaVersion: 1`, `figureRevision`.
 
