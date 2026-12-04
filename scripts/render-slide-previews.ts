@@ -2,7 +2,7 @@
 // The output is byte-identical to the committed previews: PDFium (the WebAssembly build in @hyzyla/pdfium) draws
 // the page as pypdfium2's PdfPage.render(scale, fill_color=white) did, and libwebp (@jsquash/webp) encodes it as
 // Pillow's save(quality=83, method=5) did. Upgrading either package can change every preview.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { PDFiumModule } from "@hyzyla/pdfium";
@@ -21,11 +21,12 @@ import {
   text
 } from "../src/shared/decode.ts";
 
-const usage = `usage: node scripts/render-slide-previews.ts <bank> <pdf_directory>
+const usage = `usage: node scripts/render-slide-previews.ts [--course <course.json>] <bank> <pdf_directory>
 
 Render the reference slide for each study question.
   bank           the question bank, e.g. content/courses/<course>/questions.json
-  pdf_directory  the folder that holds slides/; the previews go to its slide-previews/`;
+  pdf_directory  the folder that holds slides/; the previews go to its slide-previews/
+  --course       course.json holding sourceFiles.slides (defaults to course.json beside bank)`;
 
 /** The largest preview that fits; the page keeps its aspect ratio. */
 const maxWidth = 1440;
@@ -100,9 +101,25 @@ const decodeSlideQuestion = object({
   additionalSlideSources: optional(array(decodeSlideSource))
 });
 const decodeSlideBank = object({
-  sourceFiles: object({ slides: record(text) }),
+  sourceFiles: optional(object({ slides: record(text) })),
   questions: array(decodeSlideQuestion)
 });
+const decodeCourseSlides = object({
+  sourceFiles: object({ slides: record(text) })
+});
+
+function loadSlideBank(bankFile: string, courseFile: string | undefined): SlideBank {
+  const decoded = decodeJson(readFileSync(bankFile, "utf8"), decodeSlideBank);
+  if (!decoded.ok) throw new Error(`${bankFile}: ${formatDecodeError(decoded.error)}`);
+  const metaPath = courseFile ?? path.join(path.dirname(bankFile), "course.json");
+  if (courseFile !== undefined || existsSync(metaPath)) {
+    const course = decodeJson(readFileSync(metaPath, "utf8"), decodeCourseSlides);
+    if (!course.ok) throw new Error(`${metaPath}: ${formatDecodeError(course.error)}`);
+    return { sourceFiles: course.value.sourceFiles, questions: decoded.value.questions };
+  }
+  if (!decoded.value.sourceFiles) throw new Error(`${bankFile}: missing sourceFiles and no sibling course.json`);
+  return { sourceFiles: decoded.value.sourceFiles, questions: decoded.value.questions };
+}
 
 function isPdfium(value: Awaited<ReturnType<typeof PDFiumModule>>): value is Pdfium {
   return "_FPDF_InitLibrary" in value && typeof value._FPDF_InitLibrary === "function";
@@ -218,7 +235,10 @@ async function render(bank: SlideBank, pdfDirectory: string): Promise<number> {
 }
 
 const { values, positionals } = parseArgs({
-  options: { help: { type: "boolean", short: "h" } },
+  options: {
+    help: { type: "boolean", short: "h" },
+    course: { type: "string" }
+  },
   allowPositionals: true
 });
 const [bankFile, pdfDirectory] = positionals;
@@ -228,7 +248,6 @@ if (values.help) {
   console.error(usage);
   process.exitCode = 2;
 } else {
-  const decoded = decodeJson(readFileSync(bankFile, "utf8"), decodeSlideBank);
-  if (!decoded.ok) throw new Error(`${bankFile}: ${formatDecodeError(decoded.error)}`);
-  console.log(`Rendered ${String(await render(decoded.value, pdfDirectory))} slide previews.`);
+  const slideBank = loadSlideBank(bankFile, values.course);
+  console.log(`Rendered ${String(await render(slideBank, pdfDirectory))} slide previews.`);
 }

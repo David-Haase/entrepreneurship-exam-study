@@ -8,6 +8,7 @@ import {
   type Dict,
   type Result
 } from "../../shared/decode.ts";
+import { decodeSavedSamplingPreferences } from "../../shared/progress.ts";
 import type { BankIndex } from "./bank.ts";
 import {
   decodeSamplingPreferences,
@@ -19,11 +20,6 @@ import {
   sameRecord
 } from "./records.ts";
 import type { ProgressRecord, ReviewSettings, SamplingPreferences } from "./types.ts";
-
-// Pseudo-records travel beside question records so older clients preserve them on upload.
-const reviewSettingsSignature = "study-review-settings/v1";
-const scenarioRecordId = "@study/scenario-samples";
-const scenarioSignature = "study-scenario-samples/v1";
 
 export type Records = Readonly<Dict<ProgressRecord>>;
 
@@ -54,9 +50,21 @@ export interface StoredProgress {
   readonly bankRevision: string | null;
 }
 
+export interface RemoteProgress {
+  readonly records: Readonly<Dict<unknown>>;
+  readonly reviewSettings?: ReviewSettings;
+  readonly sampling?: SamplingPreferences;
+}
+
 export interface SnapshotEntry {
   readonly signature: string;
-  readonly record: ProgressRecord | ReviewSettings | SamplingPreferences;
+  readonly record: ProgressRecord;
+}
+
+export interface ProgressSnapshot {
+  readonly records: Dict<SnapshotEntry>;
+  readonly reviewSettings?: ReviewSettings;
+  readonly sampling?: SamplingPreferences;
 }
 
 function mergeRecordSets(local: Records, incoming: IncomingProgress["records"]): { value: Records; changed: boolean } {
@@ -110,17 +118,26 @@ function storedRevision(value: unknown): Result<string | null> {
   return isString(value) ? ok(value) : invalid("The stored bank revision is not a string.", "bankRevision");
 }
 
+function storedReviewSettings(value: unknown): Result<ReviewSettings | null> {
+  if (isAbsent(value)) return ok(null);
+  if (!isObject(value)) return invalid("Stored review settings are not an object.", "reviewSettings");
+  // Default reviewSettings (updatedAt: 0) from previous saves decode as null so defaults stay in effect.
+  return ok(decodeSavedReviewSettings(value));
+}
+
 export function decodeStoredProgress(value: unknown): Result<StoredProgress> {
   if (!isObject(value)) return invalid("Stored progress is not an object.");
   const records = storedRecords(value["records"]);
+  const reviewSettings = storedReviewSettings(value["reviewSettings"]);
   const questionSignatures = storedSignatures(value["questionSignatures"]);
   const bankRevision = storedRevision(value["bankRevision"]);
   if (!records.ok) return records;
+  if (!reviewSettings.ok) return reviewSettings;
   if (!questionSignatures.ok) return questionSignatures;
   if (!bankRevision.ok) return bankRevision;
   return ok({
     records: records.value,
-    reviewSettings: decodeSavedReviewSettings(value["reviewSettings"]),
+    reviewSettings: reviewSettings.value,
     questionSignatures: questionSignatures.value,
     bankRevision: bankRevision.value
   });
@@ -143,41 +160,35 @@ export function storedToIncoming(stored: StoredProgress, bank: BankIndex): Incom
   return { records, reviewSettings: stored.reviewSettings, sampling: {} };
 }
 
-export function snapshotToIncoming(entries: Readonly<Dict<unknown>>, bank: BankIndex): IncomingProgress {
-  const records = Object.entries(entries).flatMap(([id, item]) =>
+export function snapshotToIncoming(remote: RemoteProgress, bank: BankIndex): IncomingProgress {
+  const records = Object.entries(remote.records).flatMap(([id, item]) =>
     bank.byId.has(id) && isObject(item) && item["signature"] === bank.signatures[id] && isObject(item["record"])
       ? [[id, normalizeProgressRecord(item["record"])] as const]
       : []
   );
-  const settings = entries[bank.reviewSettingsRecordId];
-  const samples = entries[scenarioRecordId];
   return {
     records,
-    reviewSettings:
-      isObject(settings) && settings["signature"] === reviewSettingsSignature
-        ? decodeSavedReviewSettings(settings["record"])
-        : null,
-    sampling:
-      bank.isCourseBank && isObject(samples) && samples["signature"] === scenarioSignature
-        ? decodeSamplingPreferences(samples["record"])
-        : {}
+    reviewSettings: remote.reviewSettings ? decodeSavedReviewSettings(remote.reviewSettings) : null,
+    sampling: bank.isCourseBank && remote.sampling ? decodeSamplingPreferences(remote.sampling) : {}
   };
 }
 
-export function progressSnapshot(data: ProgressData, bank: BankIndex): Dict<SnapshotEntry> {
-  const snapshot = emptyDict<SnapshotEntry>();
+export function progressSnapshot(data: ProgressData, bank: BankIndex): ProgressSnapshot {
+  const records = emptyDict<SnapshotEntry>();
   for (const [id, record] of Object.entries(data.records)) {
     const signature = bank.signatures[id];
     if (bank.byId.has(id) && signature !== undefined)
-      snapshot[id] = { signature, record: normalizeProgressRecord({ ...record }) };
+      records[id] = { signature, record: normalizeProgressRecord({ ...record }) };
   }
-  if (data.reviewSettings.updatedAt) {
-    snapshot[bank.reviewSettingsRecordId] = { signature: reviewSettingsSignature, record: data.reviewSettings };
-  }
+  const reviewSettings = data.reviewSettings.updatedAt > 0 ? data.reviewSettings : undefined;
   const { sampling, examSamples } = data.sampling;
-  if (bank.isCourseBank && (sampling.updatedAt || examSamples.updatedAt))
-    snapshot[scenarioRecordId] = { signature: scenarioSignature, record: data.sampling };
-  return snapshot;
+  const savedSampling =
+    bank.isCourseBank && (sampling.updatedAt > 0 || examSamples.updatedAt > 0) ? data.sampling : undefined;
+  return {
+    records,
+    ...(reviewSettings !== undefined && { reviewSettings }),
+    ...(savedSampling !== undefined && { sampling: savedSampling })
+  };
 }
 
 // Tabs compare localStorage text directly to skip re-reads, so the top-level key order must stay fixed.
@@ -190,10 +201,20 @@ export interface ProgressFile {
   readonly schemaVersion: 1;
   readonly bank: string;
   readonly records: Readonly<Dict<unknown>>;
+  readonly reviewSettings?: ReviewSettings;
+  readonly sampling?: SamplingPreferences;
 }
 
 export function decodeProgressFile(value: unknown, bankId: string): Result<ProgressFile> {
   if (!isObject(value) || value["schemaVersion"] !== 1 || value["bank"] !== bankId || !isObject(value["records"]))
     return invalid("Choose a progress file for the current question bank.");
-  return ok({ schemaVersion: 1, bank: bankId, records: value["records"] });
+  const reviewSettings = decodeSavedReviewSettings(value["reviewSettings"]) ?? undefined;
+  const sampling = decodeSavedSamplingPreferences(value["sampling"]) ?? undefined;
+  return ok({
+    schemaVersion: 1,
+    bank: bankId,
+    records: value["records"],
+    ...(reviewSettings !== undefined && { reviewSettings }),
+    ...(sampling !== undefined && { sampling })
+  });
 }

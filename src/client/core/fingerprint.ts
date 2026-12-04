@@ -31,15 +31,10 @@ export function encodeStorageId(id: string): string {
   return codeUnits.join("");
 }
 
-export function questionSignatures(
-  questions: readonly Question[],
-  aliases?: Readonly<Record<string, string>>
-): Record<string, string> {
+export function questionSignatures(questions: readonly Question[]): Record<string, string> {
   const signatures = emptyDict<string>();
   for (const question of questions) {
-    const signature = bankIdentity({ id: question.id, question });
-    signatures[question.id] =
-      (aliases && Object.hasOwn(aliases, signature) ? aliases[signature] : undefined) || signature;
+    signatures[question.id] = bankIdentity({ id: question.id, question });
   }
   return signatures;
 }

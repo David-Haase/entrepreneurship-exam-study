@@ -48,6 +48,7 @@ function buildView(
     bank,
     study: target.study,
     sampling: deps.store.sampling(),
+    questionOrder: deps.preferences.get("questionOrder"),
     shortcuts: deps.preferences.get("shortcuts"),
     autoSlidePreview: deps.hooks.autoSlidePreview(),
     card: target.card,
@@ -75,6 +76,7 @@ function render(deps: RenderLoopDeps, focus?: FocusTarget): void {
   const preview = previewMode !== null;
   const card = prepareStudy(targetStudy, bank, {
     sampling: deps.store.sampling(),
+    questionOrder: deps.preferences.get("questionOrder"),
     env: deps.prepareEnv(),
     preview
   });

@@ -39,7 +39,7 @@ test("growing schedule advances through 2, 4, 7, 14, 21 days capped by settings,
 });
 
 test("hard resets streak to 0, schedules tomorrow without pushing an earlier same-day due later, and repeat successes stay put", () => {
-  const original: ProgressRecord = { recallStreak: 3, stage: 3, lastReviewed: "2026-12-01", due: "2026-12-08" };
+  const original: ProgressRecord = { recallStreak: 3, lastReviewed: "2026-12-01", due: "2026-12-08" };
   const snapshot = structuredClone(original);
   const repeatSuccess = nextSchedule(original, false, growingPlan("2026-12-01"));
   assert.deepEqual(original, snapshot);
@@ -48,7 +48,6 @@ test("hard resets streak to 0, schedules tomorrow without pushing an earlier sam
 
   const reviewedAgain = nextSchedule(original, true, growingPlan("2026-12-01"));
   assert.equal(reviewedAgain.recallStreak, 0);
-  assert.equal(reviewedAgain.stage, 0);
   assert.equal(reviewedAgain.due, "2026-12-02");
 
   const alreadyDueToday: ProgressRecord = { recallStreak: 1, lastReviewed: "2026-12-01", due: "2026-12-01" };

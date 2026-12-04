@@ -7,10 +7,10 @@ import {
   studyTotalsDetail,
   type CourseLabels
 } from "../core/labels.ts";
-import { origins } from "../core/view-state.ts";
 import { studyTotals } from "../core/scheduling.ts";
 import { modes, questionOrders } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
+import { origins } from "../core/view-state.ts";
 import type { LoadReport } from "../state/local-progress.ts";
 import type { Preferences } from "../state/preferences.ts";
 import type { PreferenceName } from "../state/storage-keys.ts";
@@ -23,6 +23,7 @@ export interface LayoutDeps {
   readonly course: CourseLabels;
   readonly preferences: Preferences;
   readonly cardHost: Pick<StudyCardHost, "refreshSlidePreview" | "refreshShortcuts">;
+  readonly render: () => void;
   readonly dispatchView: (action: ViewAction) => void;
 }
 
@@ -62,14 +63,14 @@ function updateTotals(dom: Dom, view: RenderView): void {
 
 function renderChrome(state: LayoutState, view: RenderView): void {
   const { dom } = state.deps;
-  const { mode, lecture, origin, paper, questionOrder } = view.study;
+  const { mode, lecture, origin, paper } = view.study;
   for (const button of state.modeButtons) {
     button.setAttribute("aria-pressed", String(button.dataset["mode"] === mode));
   }
   dom["lecture-filter"].value = lecture;
   dom["origin-filter"].value = origin;
   dom["paper-filter"].value = paper;
-  dom["question-order"].value = questionOrder;
+  dom["question-order"].value = view.questionOrder;
   dom["filter-panel"].hidden = mode === "settings" || mode === "parked";
   dom["daily-plan-details"].hidden = mode === "settings" || mode === "parked";
   const active = [lecture, origin, paper].filter(value => value !== "all").length;
@@ -81,7 +82,7 @@ function showConfiguredBank(deps: LayoutDeps, bank: BankIndex, report: LoadRepor
   const { dom, course } = deps;
   const lectureOptions = [
     new Option("All lectures", "all"),
-    ...bank.lectureValues.map(number => new Option(lectureFilterLabel(bank.bank, course, number), number))
+    ...bank.lectureValues.map(number => new Option(lectureFilterLabel(course, number), number))
   ];
   dom["lecture-filter"].replaceChildren(...lectureOptions);
   const paperOptions = [
@@ -92,10 +93,10 @@ function showConfiguredBank(deps: LayoutDeps, bank: BankIndex, report: LoadRepor
   const notice = report.revisionChanged
     ? ` Bank updated. ${String(report.preserved)} unchanged question records kept. ${String(report.cleared)} records for revised or removed questions cleared.`
     : "";
-  dom["bank-title"].textContent = bank.bank.title;
+  dom["bank-title"].textContent = course.title;
   dom["exam-date-caption"].textContent = examCaption(bank.deadline);
   dom["bank-status"].textContent =
-    `${bank.bank.title} · ${String(bank.questions.length)} questions · ${bank.custom ? "imported bank" : "default bank"}.${notice}`;
+    `${course.title} · ${String(bank.questions.length)} questions · ${bank.custom ? "imported bank" : "default bank"}.${notice}`;
   dom["restore-bank"].disabled = !bank.custom;
 }
 
@@ -139,6 +140,10 @@ function applyShortcuts(deps: LayoutDeps): void {
   deps.cardHost.refreshShortcuts(deps.preferences.get("shortcuts"));
 }
 
+function applyQuestionOrder(deps: LayoutDeps): void {
+  deps.dom["question-order"].value = deps.preferences.get("questionOrder");
+}
+
 function applyExternalPreference(state: LayoutState, name: PreferenceName): void {
   switch (name) {
     case "sidebarCollapsed":
@@ -153,6 +158,10 @@ function applyExternalPreference(state: LayoutState, name: PreferenceName): void
     case "shortcuts":
       applyShortcuts(state.deps);
       return;
+    case "questionOrder":
+      applyQuestionOrder(state.deps);
+      state.deps.render();
+      return;
     case "chartView":
     case "tourSeen":
       return;
@@ -160,7 +169,7 @@ function applyExternalPreference(state: LayoutState, name: PreferenceName): void
 }
 
 function bindPreferenceEvents(state: LayoutState): void {
-  const { dom, preferences } = state.deps;
+  const { dom, preferences, render } = state.deps;
   const saveSources = (open: boolean) => {
     preferences.set("sourcesOpen", open);
     setQuestionSourcesOpen(dom, open);
@@ -185,6 +194,12 @@ function bindPreferenceEvents(state: LayoutState): void {
     preferences.set("shortcuts", dom["settings-shortcuts"].checked);
     applyShortcuts(state.deps);
   });
+  dom["question-order"].addEventListener("change", () => {
+    const { value } = dom["question-order"];
+    if (!isOneOf(questionOrders, value)) return;
+    preferences.set("questionOrder", value);
+    render();
+  });
 }
 
 function bindNavigationEvents(state: LayoutState): void {
@@ -205,10 +220,6 @@ function bindNavigationEvents(state: LayoutState): void {
   });
   dom["paper-filter"].addEventListener("change", () => {
     dispatchView({ type: "set-paper", paper: dom["paper-filter"].value });
-  });
-  dom["question-order"].addEventListener("change", () => {
-    const { value } = dom["question-order"];
-    if (isOneOf(questionOrders, value)) dispatchView({ type: "set-question-order", order: value });
   });
 }
 
@@ -247,6 +258,7 @@ export function createLayoutUi(deps: LayoutDeps): LayoutUi {
       setQuestionSourcesOpen(deps.dom, deps.preferences.get("sourcesOpen"));
       applySlidePreview(state);
       applyShortcuts(deps);
+      applyQuestionOrder(deps);
     },
     applyExternalPreference: name => {
       applyExternalPreference(state, name);

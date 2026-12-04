@@ -9,9 +9,9 @@ import {
   type ProgressData
 } from "../../src/client/core/progress-data.ts";
 import {
+  decodeSavedReviewSettings,
   defaultReviewSettings,
   defaultSamplingPreferences,
-  decodeSavedReviewSettings,
   latestReviewSettings,
   mergeFirstRecalls,
   mergeProgressRecords,
@@ -60,7 +60,6 @@ test("a merge keeps the earliest first sight, the latest park, the largest count
     parked: false,
     syncParkedAt: 80,
     practiceCount: 4,
-    firstSeenDay: "2026-11-20",
     reviewRequestedAt: 70,
     everIncorrect: true
   });
@@ -97,10 +96,11 @@ test("merging never changes its inputs and never hands out an input object", () 
 test("merging the same progress twice changes nothing (sync relies on this to skip the upload)", () => {
   const incoming = snapshotToIncoming(
     {
-      Q1: {
-        signature: signature("Q1"),
-        // Merging fills firstSeenDay alongside firstSeen when absent.
-        record: { recallAttempts: 2, syncReviewedAt: 10, firstSeen: "2026-12-01", firstSeenDay: "2026-12-01" }
+      records: {
+        Q1: {
+          signature: signature("Q1"),
+          record: { recallAttempts: 2, syncReviewedAt: 10, firstSeen: "2026-12-01" }
+        }
       }
     },
     bank
@@ -115,10 +115,12 @@ test("merging the same progress twice changes nothing (sync relies on this to sk
 test("only records whose question and signature match the bank are merged", () => {
   const incoming = snapshotToIncoming(
     {
-      Q1: { signature: signature("Q1"), record: { recallAttempts: 1 } },
-      Q2: { signature: "stale-signature", record: { recallAttempts: 1 } },
-      Q9: { signature: "unknown", record: { recallAttempts: 1 } },
-      Q3: { signature: signature("Q3"), record: "not a record" }
+      records: {
+        Q1: { signature: signature("Q1"), record: { recallAttempts: 1 } },
+        Q2: { signature: "stale-signature", record: { recallAttempts: 1 } },
+        Q9: { signature: "unknown", record: { recallAttempts: 1 } },
+        Q3: { signature: signature("Q3"), record: "not a record" }
+      }
     },
     bank
   );
@@ -140,21 +142,17 @@ test("only records whose question and signature match the bank are merged", () =
   );
 });
 
-test("the review schedule saved last wins, and the snapshot carries it once a user saved one", () => {
+test("the review schedule saved last wins, and the snapshot carries it at top level once saved", () => {
   const saved = { mode: "fixed" as const, days: 5, retry: false, updatedAt: 300 };
-  const settingsId = bank.reviewSettingsRecordId;
-  const incoming = snapshotToIncoming({ [settingsId]: { signature: "study-review-settings/v1", record: saved } }, bank);
+  const incoming = snapshotToIncoming({ records: {}, reviewSettings: saved }, bank);
   const merged = mergeProgressData(data({}), incoming);
   assert.deepEqual(merged.data.reviewSettings, saved);
   assert.equal(merged.settingsChanged, true);
   const older = mergeProgressData(data({}, { ...saved, days: 9, updatedAt: 400 }), incoming);
   assert.equal(older.data.reviewSettings.days, 9);
   assert.equal(older.settingsChanged, false);
-  assert.equal(progressSnapshot(data({}), bank)[settingsId], undefined);
-  assert.deepEqual(progressSnapshot(merged.data, bank)[settingsId], {
-    signature: "study-review-settings/v1",
-    record: saved
-  });
+  assert.equal(progressSnapshot(data({}), bank).reviewSettings, undefined);
+  assert.deepEqual(progressSnapshot(merged.data, bank).reviewSettings, saved);
 });
 
 test("the later sampling choice wins, and at the same time turning it off wins", () => {
@@ -167,10 +165,12 @@ test("the later sampling choice wins, and at the same time turning it off wins",
   assert.equal(mergeSamplingPreferences(current, { sampling: { enabled: false, updatedAt: 0 } }).changed, false);
 });
 
-test("normalizing keeps only valid known fields", () => {
+test("normalizing keeps only valid known fields and strips legacy fields", () => {
   assert.deepEqual(
     normalizeProgressRecord({
       firstSeen: "2026-02-30",
+      firstSeenDay: "2026-12-01",
+      stage: 3,
       due: "2026-12-03",
       recallAttempts: -1,
       recallCorrect: 1.5,
@@ -222,18 +222,16 @@ test("merging an __proto__ question id keeps it as ordinary data on a null-proto
   assert.equal(({} as Record<string, unknown>)["recallAttempts"], undefined);
 });
 
-test("scenario-samples pseudo-record round-trips on the course bank and is ignored on other banks", () => {
+test("top-level sampling preferences round-trip on the course bank and are ignored on other banks", () => {
   const updatedSampling = {
     sampling: { enabled: false, updatedAt: 250 },
     examSamples: { enabled: true, updatedAt: 300 }
   };
-  assert.equal(progressSnapshot(data({}), bank)["@study/scenario-samples"], undefined);
+  assert.equal(progressSnapshot(data({}), bank).sampling, undefined);
 
   const snapshot = progressSnapshot({ ...data({}), sampling: updatedSampling }, bank);
-  assert.deepEqual(snapshot["@study/scenario-samples"], {
-    signature: "study-scenario-samples/v1",
-    record: updatedSampling
-  });
+  assert.deepEqual(snapshot.sampling, updatedSampling);
+  assert.deepEqual(Object.keys(snapshot.records), []);
 
   const roundTripped = mergeProgressData(data({}), snapshotToIncoming(snapshot, bank));
   assert.equal(roundTripped.samplingChanged, true);
@@ -241,12 +239,9 @@ test("scenario-samples pseudo-record round-trips on the course bank and is ignor
 
   const foreignBank = createBankIndex(
     { bank: { ...testBank, id: "custom-bank" }, custom: true, variants: noVariants },
-    { id: testBank.id, aliases: undefined }
+    { bankId: testBank.id, examDate: null }
   );
-  assert.equal(
-    progressSnapshot({ ...data({}), sampling: updatedSampling }, foreignBank)["@study/scenario-samples"],
-    undefined
-  );
+  assert.equal(progressSnapshot({ ...data({}), sampling: updatedSampling }, foreignBank).sampling, undefined);
   assert.deepEqual(snapshotToIncoming(snapshot, foreignBank).sampling, {});
 });
 

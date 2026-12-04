@@ -68,14 +68,6 @@ export function readyForStudy(record: ReadonlyRecord | undefined, day: string): 
   return eligible(record, "practice") && (isDue(record, day) || isUnseen(record));
 }
 
-export function recordedPractices(record: ReadonlyRecord): number {
-  const recent = Object.values(record.activityByDay ?? {}).reduce(
-    (total, events) => total + Object.keys(events).length,
-    0
-  );
-  return Math.max(record.practiceCount || 0, record.recallAttempts || 0, recent, Number(Boolean(record.firstSeen)));
-}
-
 export function dueDateFor(day: string, days: number, recallStreak: number, consolidationDay: string | null): string {
   const candidate = localDay(calendarDate(day, days));
   if (
@@ -95,13 +87,11 @@ export function nextSchedule(record: ProgressRecord, hard: boolean, plan: Schedu
   if (hard) {
     const tomorrow = dueDateFor(plan.day, 1, 0, plan.consolidationDay);
     next.recallStreak = 0;
-    next.stage = 0;
     if (!alreadyReviewedToday || !next.due || tomorrow < next.due) next.due = tomorrow;
   } else if (!alreadyReviewedToday) {
     const streak = (record.recallStreak || 0) + 1;
     next.recallStreak = streak;
     const intervalIndex = Math.min(streak - 1, intervals.length - 1);
-    next.stage = Math.min(streak, intervals.length - 1);
     const { mode, days } = plan.reviewSettings;
     const stepDays = intervals[intervalIndex] ?? days;
     next.due =
@@ -115,17 +105,13 @@ export function nextSchedule(record: ProgressRecord, hard: boolean, plan: Schedu
 
 export function markAttemptSeen(existing: ProgressRecord | undefined, options: SeenAttemptOptions): ProgressRecord {
   const next: ProgressRecord = existing ? structuredClone(existing) : {};
-  next.practiceCount = recordedPractices(next) + 1;
+  next.practiceCount = (next.practiceCount || 0) + 1;
   if (options.mode === "practice") {
     const type = options.retry ? "retry" : next.firstSeen ? "recall" : "new";
     const id = options.nextAttemptId();
     next.activityByDay = mergeStudyActivity(next.activityByDay, { [options.day]: { [id]: type } });
   }
-  if (!next.firstSeen) {
-    next.firstSeen = options.day;
-    next.firstSeenDay = options.day;
-  }
-  if (next.lastResult === "incorrect") next.everIncorrect = true;
+  if (!next.firstSeen) next.firstSeen = options.day;
   next.syncReviewedAt = nextStamp(options.now, next.syncReviewedAt || 0, next.reviewRequestedAt || 0);
   return next;
 }

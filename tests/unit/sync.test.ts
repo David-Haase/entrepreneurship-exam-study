@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { noVariants } from "../../src/client/core/bank.ts";
+import type { Bank } from "../../src/client/core/types.ts";
 import type { Http, HttpRequest } from "../../src/client/state/ports.ts";
 import { createProgressStore } from "../../src/client/state/progress-store.ts";
 import { storageKeys } from "../../src/client/state/storage-keys.ts";
@@ -36,7 +37,7 @@ function scriptedService(replies: Reply[]) {
   return { http, requests };
 }
 
-function setup(replies: Reply[]) {
+function setup(replies: Reply[], bank: Bank = testBank) {
   const { storage } = memoryStorage();
   const store = createProgressStore({
     storage,
@@ -50,7 +51,7 @@ function setup(replies: Reply[]) {
     },
     hooks: { bankConfigured: () => undefined, staleTab: () => undefined, storageSaved: () => undefined }
   });
-  store.configure({ bank: testBank, custom: false, variants: noVariants });
+  store.configure({ bank, custom: bank !== testBank, variants: noVariants });
   const service = scriptedService(replies);
   const statuses: SyncStatus[] = [];
   let merged = 0;
@@ -58,7 +59,6 @@ function setup(replies: Reply[]) {
     http: service.http,
     device: { key: () => deviceKey },
     store,
-    bankRevision: "content-revision",
     pageUrl: () => "https://study.example/",
     hooks: {
       status: status => statuses.push(status),
@@ -114,8 +114,11 @@ test("a 410 on the read is told apart from an outage", async () => {
   assert.deepEqual(broken.statuses.at(-1), { kind: "failed", reason: "invalid-response" });
 });
 
-test("nothing is uploaded when the service already holds the merged records", async () => {
-  const { store, sync, requests, statuses } = setup([{ status: 200, body: { revision: 1, records: {} } }]);
+test("nothing is uploaded when the service already holds the merged records and settings", async () => {
+  const remoteSettings = { mode: "fixed" as const, days: 4, retry: false, updatedAt: 500 };
+  const { store, sync, requests, statuses } = setup([
+    { status: 200, body: { revision: 1, records: {}, reviewSettings: remoteSettings } }
+  ]);
   const study = store.study();
   assert.ok(study);
   study.records = {};
@@ -124,10 +127,35 @@ test("nothing is uploaded when the service already holds the merged records", as
     requests.map(({ request }) => request.method),
     ["GET"]
   );
+  assert.deepEqual(study.reviewSettings, remoteSettings);
   assert.deepEqual(statuses.at(-1), { kind: "synced" });
 });
 
-test("the request names the bank, the content revision and the protocol version, with the device key", async () => {
+test("uploads top-level reviewSettings and strips any legacy @study/* keys from records", async () => {
+  const { store, sync, requests } = setup([
+    {
+      status: 200,
+      body: {
+        revision: 1,
+        records: { "@study/review-settings": { signature: "study-review-settings/v1", record: {} } }
+      }
+    },
+    { status: 200, body: { revision: 2, records: {} } }
+  ]);
+  assert.equal(store.saveReviewSettings({ mode: "fixed", days: 6, retry: true }), "saved");
+  await sync.run();
+  const upload = requests[1]?.body as {
+    revision: number;
+    records: Record<string, unknown>;
+    reviewSettings?: { mode: string; days: number };
+  };
+  assert.equal(upload.records["@study/review-settings"], undefined);
+  assert.ok(upload.reviewSettings);
+  assert.equal(upload.reviewSettings.mode, "fixed");
+  assert.equal(upload.reviewSettings.days, 6);
+});
+
+test("the request names the active bank, its own content revision and protocol version 7 without generation", async () => {
   const { sync, requests } = setup([
     { status: 200, body: { revision: 0, records: {} } },
     { status: 200, body: {} }
@@ -139,9 +167,24 @@ test("the request names the bank, the content revision and the protocol version,
   assert.equal(url.origin + url.pathname, "https://study.example/api/progress");
   assert.deepEqual(Object.fromEntries(url.searchParams), {
     bank: testBank.id,
-    generation: "2",
     bankRevision: "content-revision",
-    progressVersion: "6"
+    progressVersion: "7"
   });
   assert.deepEqual(read.request.headers, { Authorization: `Bearer ${deviceKey}`, "Content-Type": "application/json" });
+
+  const customBank: Bank = { ...testBank, id: "custom-bank", revision: "custom-rev-42" };
+  const custom = setup(
+    [
+      { status: 200, body: { revision: 0, records: {} } },
+      { status: 200, body: {} }
+    ],
+    customBank
+  );
+  await custom.sync.run();
+  const customUrl = new URL(custom.requests[0]?.url ?? "");
+  assert.deepEqual(Object.fromEntries(customUrl.searchParams), {
+    bank: "custom-bank",
+    bankRevision: "custom-rev-42",
+    progressVersion: "7"
+  });
 });

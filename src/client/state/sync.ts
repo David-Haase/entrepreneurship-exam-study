@@ -3,6 +3,8 @@ import {
   currentProgressVersion,
   decodeProgressDocument,
   progressApiPath,
+  type ReviewSettings,
+  type SamplingPreferences,
   type SyncProgressDocument
 } from "../../shared/progress.ts";
 import type { BankIndex } from "../core/bank.ts";
@@ -14,6 +16,7 @@ const maxAttempts = 4;
 const requestTimeoutMs = 8000;
 // Browsers drop keepalive requests with bodies larger than 64 KiB.
 const keepaliveLimit = 64 * 1024;
+const pseudoRecordPrefix = "@study/";
 
 export type SyncFailure = "offline" | "unavailable" | "invalid-response" | "rejected" | "busy";
 
@@ -32,7 +35,6 @@ export interface SyncDeps {
   readonly http: Http;
   readonly device: { key(): string };
   readonly store: Pick<ProgressStore, "bank" | "reconcile" | "isStale" | "mergeRemote" | "snapshot">;
-  readonly bankRevision: string;
   pageUrl(): string;
   readonly hooks: SyncHooks;
 }
@@ -53,6 +55,13 @@ interface Identity {
   readonly key: string;
   readonly bankId: string;
   readonly revision: string;
+  readonly contentRevision: string;
+}
+
+interface SyncDocumentBody {
+  readonly records: Dict<unknown>;
+  readonly reviewSettings?: ReviewSettings;
+  readonly sampling?: SamplingPreferences;
 }
 
 const synced: SyncStatus = { kind: "synced" };
@@ -60,14 +69,15 @@ const failed = (reason: SyncFailure): SyncStatus => ({ kind: "failed", reason })
 
 function identityOf(deps: SyncDeps, bank: BankIndex | null): Identity | null {
   const key = deps.device.key();
-  return key && bank ? { key, bankId: bank.bank.id, revision: bank.revision } : null;
+  return key && bank
+    ? { key, bankId: bank.bank.id, revision: bank.revision, contentRevision: bank.bank.revision ?? "" }
+    : null;
 }
 
 function endpoint(deps: SyncDeps, identity: Identity): string {
   const url = new URL(progressApiPath, deps.pageUrl());
   url.searchParams.set("bank", identity.bankId);
-  url.searchParams.set("generation", "2");
-  url.searchParams.set("bankRevision", deps.bankRevision);
+  url.searchParams.set("bankRevision", identity.contentRevision);
   url.searchParams.set("progressVersion", currentProgressVersion);
   return url.href;
 }
@@ -96,13 +106,37 @@ async function readRemote(deps: SyncDeps, identity: Identity): Promise<Result<Sy
   return remote.ok ? remote : err(failed("invalid-response"));
 }
 
+function stripPseudoRecords(records: Readonly<Dict<unknown>>): Dict<unknown> {
+  return Object.fromEntries(Object.entries(records).filter(([id]) => !id.startsWith(pseudoRecordPrefix)));
+}
+
+function remoteDocumentBody(remote: SyncProgressDocument): SyncDocumentBody {
+  return {
+    records: { ...remote.records },
+    ...(remote.reviewSettings !== undefined && { reviewSettings: remote.reviewSettings }),
+    ...(remote.sampling !== undefined && { sampling: remote.sampling })
+  };
+}
+
+function nextDocumentBody(remote: SyncProgressDocument, store: SyncDeps["store"]): SyncDocumentBody {
+  const snap = store.snapshot();
+  const records: Dict<unknown> = { ...stripPseudoRecords(remote.records), ...snap.records };
+  const reviewSettings = snap.reviewSettings ?? remote.reviewSettings;
+  const sampling = snap.sampling ?? remote.sampling;
+  return {
+    records,
+    ...(reviewSettings !== undefined && { reviewSettings }),
+    ...(sampling !== undefined && { sampling })
+  };
+}
+
 async function upload(
   deps: SyncDeps,
   identity: Identity,
-  remote: SyncProgressDocument,
-  records: Dict<unknown>
+  revision: number,
+  body: SyncDocumentBody
 ): Promise<SyncStatus | "retry"> {
-  const sent = await send(deps, identity, { revision: remote.revision, records });
+  const sent = await send(deps, identity, { revision, ...body });
   if (!sent.ok) return sent.error;
   const { status, ok: accepted } = sent.value;
   if (status === 409) return "retry";
@@ -121,11 +155,11 @@ async function round(
   if (!isCurrent()) return null;
   const localChanged = store.reconcile() !== "same";
   if (!isCurrent() || store.isStale()) return null;
-  const { changed } = store.mergeRemote(remote.value.records);
+  const { changed } = store.mergeRemote(remote.value);
   if (changed || localChanged) hooks.progressMerged();
-  const records: Dict<unknown> = { ...remote.value.records, ...store.snapshot() };
-  if (stableStringify(records) === stableStringify(remote.value.records)) return synced;
-  return upload(deps, identity, remote.value, records);
+  const next = nextDocumentBody(remote.value, store);
+  if (stableStringify(next) === stableStringify(remoteDocumentBody(remote.value))) return synced;
+  return upload(deps, identity, remote.value.revision, next);
 }
 
 async function exchange(deps: SyncDeps, identity: Identity, isCurrent: () => boolean): Promise<SyncStatus | null> {

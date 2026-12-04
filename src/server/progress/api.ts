@@ -1,6 +1,12 @@
 import { Buffer } from "node:buffer";
 import { isObject, parseJson as parseUntrustedJson } from "../../shared/decode.ts";
-import type { ProgressDocument, ProgressEntry } from "../../shared/progress.ts";
+import {
+  decodeSavedReviewSettings,
+  decodeSavedSamplingPreferences,
+  type ProgressDocument,
+  type ProgressDocumentBody,
+  type ProgressEntry
+} from "../../shared/progress.ts";
 import {
   isJsonMediaType,
   jsonError,
@@ -24,6 +30,8 @@ const maxSignatureLength = 1024;
 export const maxBankBytes = Math.floor(((1024 - "profiles//.json".length - 64) * 3) / 4);
 const invalidIdCharacters = /[\p{Cc}\p{Cs}]/u;
 const objectPropertyNames = new Set(Object.getOwnPropertyNames(Object.prototype));
+const allowedDocumentKeys = new Set(["revision", "records", "reviewSettings", "sampling"]);
+const pseudoRecordPrefix = "@study/";
 
 /** Where one profile keeps its progress on one bank. */
 export interface ProgressSlot {
@@ -33,12 +41,21 @@ export interface ProgressSlot {
 
 export interface ProgressStore {
   read(slot: ProgressSlot, signal: AbortSignal): Promise<ProgressDocument | null>;
-  /** Saves `revision + 1` only while the saved revision is still `revision` (0 meaning nothing saved yet). */
-  write(slot: ProgressSlot, revision: number, recordsJson: string, signal: AbortSignal): Promise<boolean>;
+  /** Saves `documentJson` only while the saved revision is still `revision` (0 meaning nothing saved yet). */
+  write(slot: ProgressSlot, revision: number, documentJson: string, signal: AbortSignal): Promise<boolean>;
 }
 
-export function savedProgressJson(revision: number, recordsJson: string): string {
-  return `{"revision":${String(revision + 1)},"records":${recordsJson}}`;
+export function savedProgressDocument(revision: number, body: ProgressDocumentBody): ProgressDocument {
+  return {
+    revision: revision + 1,
+    records: body.records,
+    ...(body.reviewSettings !== undefined && { reviewSettings: body.reviewSettings }),
+    ...(body.sampling !== undefined && { sampling: body.sampling })
+  };
+}
+
+export function savedProgressJson(revision: number, body: ProgressDocumentBody): string {
+  return JSON.stringify(savedProgressDocument(revision, body));
 }
 
 export function parseSavedProgress(json: string): ProgressDocument {
@@ -47,14 +64,22 @@ export function parseSavedProgress(json: string): ProgressDocument {
   return progress;
 }
 
-// Entries were validated when they were saved.
+function hasValidOptionalSettings(value: Readonly<Record<string, unknown>>): boolean {
+  return (
+    (value["reviewSettings"] === undefined || decodeSavedReviewSettings(value["reviewSettings"]) !== null) &&
+    (value["sampling"] === undefined || decodeSavedSamplingPreferences(value["sampling"]) !== null)
+  );
+}
+
+// Entries were validated when they were saved; reads stay lenient on legacy `@study/*` keys until migration runs.
 function isSavedProgress(value: unknown): value is ProgressDocument {
   return (
     isObject(value) &&
     typeof value.revision === "number" &&
     Number.isSafeInteger(value.revision) &&
     value.revision > 0 &&
-    isObject(value.records)
+    isObject(value.records) &&
+    hasValidOptionalSettings(value)
   );
 }
 
@@ -65,6 +90,10 @@ function isId(value: unknown): value is string {
     value.trim().length > 0 &&
     !invalidIdCharacters.test(value)
   );
+}
+
+function isRecordId(value: string): boolean {
+  return isId(value) && !objectPropertyNames.has(value) && !value.startsWith(pseudoRecordPrefix);
 }
 
 function isBank(value: unknown): value is string {
@@ -87,14 +116,17 @@ function isProgressEntry(value: unknown): value is ProgressEntry {
 }
 
 function isProgressDocument(value: unknown): value is ProgressDocument {
-  if (!isObject(value) || Object.keys(value).length !== 2 || !isRevision(value.revision) || !isObject(value.records)) {
+  if (
+    !isObject(value) ||
+    !Object.keys(value).every(key => allowedDocumentKeys.has(key)) ||
+    !isRevision(value.revision) ||
+    !isObject(value.records) ||
+    !hasValidOptionalSettings(value)
+  ) {
     return false;
   }
   const entries = Object.entries(value.records);
-  return (
-    entries.length <= maxRecords &&
-    entries.every(([id, entry]) => isId(id) && !objectPropertyNames.has(id) && isProgressEntry(entry))
-  );
+  return entries.length <= maxRecords && entries.every(([id, entry]) => isRecordId(id) && isProgressEntry(entry));
 }
 
 /** The document a PUT sends, or the 415, 413 or 400 that refuses it. A body stream that fails to read throws. */
@@ -132,11 +164,12 @@ async function readSaved(store: ProgressStore, slot: ProgressSlot, signal: Abort
 async function save(store: ProgressStore, slot: ProgressSlot, request: Request): Promise<Response> {
   const progress = await readProgress(request);
   if (progress instanceof Response) return progress;
-  const { revision, records } = progress;
-  const recordsJson = JSON.stringify(records);
-  if (Buffer.byteLength(recordsJson, "utf8") > maxBodyBytes) return jsonError(413, "progress_too_large");
-  if (!(await store.write(slot, revision, recordsJson, request.signal))) return jsonError(409, "revision_conflict");
-  return Response.json({ revision: revision + 1, records }, { headers: responseHeaders });
+  const next = savedProgressDocument(progress.revision, progress);
+  const documentJson = JSON.stringify(next);
+  if (Buffer.byteLength(documentJson, "utf8") > maxBodyBytes) return jsonError(413, "progress_too_large");
+  if (!(await store.write(slot, progress.revision, documentJson, request.signal)))
+    return jsonError(409, "revision_conflict");
+  return Response.json(next, { headers: responseHeaders });
 }
 
 /** The progress API: GET reads a profile's progress on one bank, PUT replaces it with a conditional write. */

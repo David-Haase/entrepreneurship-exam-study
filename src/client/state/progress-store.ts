@@ -1,4 +1,3 @@
-import type { Dict } from "../../shared/decode.ts";
 import { createBankIndex, noVariants, type BankIndex, type BankSource, type CourseBank } from "../core/bank.ts";
 import { bankIdentity } from "../core/fingerprint.ts";
 import {
@@ -11,7 +10,8 @@ import {
   type IncomingProgress,
   type MergeResult,
   type ProgressFile,
-  type SnapshotEntry,
+  type ProgressSnapshot,
+  type RemoteProgress,
   type StoredProgress
 } from "../core/progress-data.ts";
 import {
@@ -79,8 +79,8 @@ export interface ProgressStore {
   save(): void;
   reconcile(): ReconcileResult;
   markStale(): void;
-  mergeRemote(entries: Readonly<Dict<unknown>>): MergeSummary;
-  snapshot(): Dict<SnapshotEntry>;
+  mergeRemote(remote: RemoteProgress): MergeSummary;
+  snapshot(): ProgressSnapshot;
   exportProgress(): ProgressFile | null;
   importProgress(value: unknown): ImportResult;
   saveReviewSettings(choice: Omit<ReviewSettings, "updatedAt">): ReviewSettingsResult;
@@ -255,16 +255,16 @@ function reconcile(store: Store): ReconcileResult {
   return outcome === "merged" || samplingChanged ? "merged" : "same";
 }
 
-function mergeRemote(store: Store, entries: Readonly<Dict<unknown>>): MergeSummary {
+function mergeRemote(store: Store, remote: RemoteProgress): MergeSummary {
   const target = store.active;
   if (!target) return unchanged;
-  const result = commit(target, snapshotToIncoming(entries, target.bank));
+  const result = commit(target, snapshotToIncoming(remote, target.bank));
   if (result.samplingChanged) storeSampling(store, target);
   return summary(result);
 }
 
-function snapshot({ active }: Store): Dict<SnapshotEntry> {
-  if (!active) return {};
+function snapshot({ active }: Store): ProgressSnapshot {
+  if (!active) return { records: {} };
   const { study, sampling, bank } = active;
   return progressSnapshot({ records: study.records, reviewSettings: study.reviewSettings, sampling }, bank);
 }
@@ -280,7 +280,7 @@ function importProgress(store: Store, value: unknown): ImportResult {
   if (!file?.ok) return { kind: "wrong-file" };
   const target = current(store);
   if (!target || target.stale || target.bank.bank.id !== file.value.bank) return { kind: "stale" };
-  return { kind: "merged", ...mergeRemote(store, file.value.records) };
+  return { kind: "merged", ...mergeRemote(store, file.value) };
 }
 
 function saveReviewSettings(store: Store, choice: Omit<ReviewSettings, "updatedAt">): ReviewSettingsResult {
@@ -323,11 +323,19 @@ export function createProgressStore(deps: ProgressStoreDeps): ProgressStore {
     markStale() {
       if (store.active) store.active.stale = true;
     },
-    mergeRemote: entries => mergeRemote(store, entries),
+    mergeRemote: remote => mergeRemote(store, remote),
     snapshot: () => snapshot(store),
     exportProgress() {
       const target = current(store);
-      return target && { schemaVersion: 1, bank: target.bank.bank.id, records: snapshot(store) };
+      if (!target) return null;
+      const snap = snapshot(store);
+      return {
+        schemaVersion: 1,
+        bank: target.bank.bank.id,
+        records: snap.records,
+        ...(snap.reviewSettings !== undefined && { reviewSettings: snap.reviewSettings }),
+        ...(snap.sampling !== undefined && { sampling: snap.sampling })
+      };
     },
     importProgress: value => importProgress(store, value),
     saveReviewSettings: choice => saveReviewSettings(store, choice),

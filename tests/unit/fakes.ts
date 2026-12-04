@@ -1,5 +1,6 @@
 // In-memory stand-ins for the platform ports, so the state services run under node --test.
 import { createBankIndex, noVariants, type BankIndex } from "../../src/client/core/bank.ts";
+import type { CourseLabels } from "../../src/client/core/labels.ts";
 import type { Bank, Question } from "../../src/client/core/types.ts";
 import type { BrowserStorage, ExclusiveRunner, KeyValueStore } from "../../src/client/state/ports.ts";
 import { err, ok } from "../../src/shared/decode.ts";
@@ -23,11 +24,19 @@ export function question(id: string, overrides: Partial<Question> = {}): Questio
 export const testBank: Bank = {
   schemaVersion: 1,
   id: "unit-bank",
-  title: "Unit bank",
+  revision: "content-revision",
   questions: [question("Q1"), question("Q2"), question("Q3")]
 };
 
-export const course = { id: testBank.id, aliases: undefined };
+export const course = { bankId: testBank.id, examDate: null };
+
+export const sampleCourseLabels: CourseLabels = {
+  title: "Unit course",
+  lectureNames: { "0": "Historical material", "1": "Intro", "2": "Business Models" },
+  nameOnlyLectures: [0],
+  paperNames: { S24: "Summer 2024" },
+  sourceFiles: { slides: { "1": "slides/L1.pdf" }, papers: { S24: "papers/S24.pdf" } }
+};
 
 export function indexOf(bank: Bank = testBank): BankIndex {
   return createBankIndex({ bank, custom: false, variants: noVariants }, course);

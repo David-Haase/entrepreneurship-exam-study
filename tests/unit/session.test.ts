@@ -67,7 +67,6 @@ test("startPracticeSession alternates due and new cards by due date and places r
   const bank = indexOf({
     schemaVersion: 1,
     id: "queue-bank",
-    title: "Queue bank",
     questions: [
       question("D2", { lecture: 1, page: 1 }),
       question("D1", { lecture: 2, page: 1 }),
@@ -85,7 +84,7 @@ test("startPracticeSession alternates due and new cards by due date and places r
       R1: { firstSeen: "2026-11-20", lastReviewed: "2026-12-01", syncReviewedAt: 10, reviewRequestedAt: 200 }
     }
   });
-  const session = startPracticeSession(study, bank, () => 0);
+  const session = startPracticeSession(study, bank, { questionOrder: "slide", random: () => 0 });
   assert.deepEqual(
     session.items.slice(0, 2).map(item => item.id),
     ["R1", "R2"]
@@ -100,7 +99,6 @@ test("updateSavedStudyOrder reorders only pending unseen non-retry items and pri
   const bank = indexOf({
     schemaVersion: 1,
     id: "reorder-bank",
-    title: "Reorder bank",
     questions: [
       question("Q1", { page: 5 }),
       question("Q2", { page: 2 }),
@@ -109,7 +107,6 @@ test("updateSavedStudyOrder reorders only pending unseen non-retry items and pri
     ]
   });
   const study = makeStudy({
-    questionOrder: "slide",
     records: { Q4: { firstSeen: "2026-11-25", syncReviewedAt: 10, reviewRequestedAt: 50 } }
   });
   const session: Session = {
@@ -123,7 +120,7 @@ test("updateSavedStudyOrder reorders only pending unseen non-retry items and pri
     selected: null,
     feedback: null
   };
-  updateSavedStudyOrder(session, study, bank, () => 0);
+  updateSavedStudyOrder(session, study, bank, { questionOrder: "slide", random: () => 0 });
   assert.deepEqual(
     session.items.map(item => item.id),
     ["Q3", "Q2", "Q1"]
@@ -141,7 +138,6 @@ test("changeDay keeps only answered or active sessions, and skipUnavailable clea
   const bank = indexOf({
     schemaVersion: 1,
     id: "session-bank",
-    title: "Session bank",
     questions: [question("Q1"), question("Q2"), question("Q3")]
   });
   const active: Session = {
@@ -181,7 +177,7 @@ test("changeDay keeps only answered or active sessions, and skipUnavailable clea
 
 test("addRetry inserts after 10 to 15 available cards and skips retries when short, disabled, or already a retry", () => {
   const cards = Array.from({ length: 20 }, (_, i) => question(`Q${String(i + 1)}`));
-  const bank = indexOf({ schemaVersion: 1, id: "retry-bank", title: "Retry bank", questions: cards });
+  const bank = indexOf({ schemaVersion: 1, id: "retry-bank", questions: cards });
   const study = makeStudy();
   const longSession: Session = {
     items: cards.map(item => ({ id: item.id, retry: false })),

@@ -1,4 +1,13 @@
 import { isBoolean, isCalendarDate, isCount, isObject, isOneOf, type Dict } from "../../shared/decode.ts";
+import {
+  decodeSamplingPreferences,
+  decodeSavedReviewSettings,
+  defaultReviewSettings,
+  defaultSamplingPreferences,
+  intervals,
+  maximumFixedInterval,
+  reviewDaysLimit
+} from "../../shared/progress.ts";
 import { stableStringify } from "./fingerprint.ts";
 import type {
   ActivityType,
@@ -9,15 +18,21 @@ import type {
   SamplingPreferences
 } from "./types.ts";
 
-export const intervals = [2, 4, 7, 14, 21] as const;
-export const maximumFixedInterval = 365;
-const maximumGrowingInterval: number = intervals[4];
+export {
+  decodeSamplingPreferences,
+  decodeSavedReviewSettings,
+  defaultReviewSettings,
+  defaultSamplingPreferences,
+  intervals,
+  maximumFixedInterval,
+  reviewDaysLimit
+};
+
 export const recallTrendDays = 7;
 export const activityTypes: readonly ActivityType[] = ["new", "recall", "retry"];
 const reviewResults: readonly ReviewResult[] = ["correct", "incorrect", "needs-review", "self-assessed", "assisted"];
-const dateFields = ["firstSeen", "firstSeenDay", "lastReviewed", "due"] as const;
+const dateFields = ["firstSeen", "lastReviewed", "due"] as const;
 const countFields = [
-  "stage",
   "recallStreak",
   "recallAttempts",
   "recallCorrect",
@@ -27,21 +42,8 @@ const countFields = [
   "reviewRequestedAt"
 ] as const;
 
-export const defaultReviewSettings: ReviewSettings = Object.freeze({
-  mode: "growing",
-  days: maximumGrowingInterval,
-  retry: true,
-  updatedAt: 0
-});
-
 export function nextStamp(now: number, previous = 0, floor = 0): number {
   return Math.max(now, previous + 1, floor);
-}
-
-export function hadIncorrectAnswer(
-  record: Readonly<Pick<ProgressRecord, "everIncorrect" | "lastResult">> | undefined
-): boolean {
-  return record?.everIncorrect === true || record?.lastResult === "incorrect";
 }
 
 const isFirstRecall = (value: unknown): value is [number, boolean] =>
@@ -98,14 +100,14 @@ function copyHistory(record: ProgressRecord, source: Readonly<Dict<unknown>>): v
   const { lastResult, parked, firstRecallByDay, activityByDay } = source;
   if (isOneOf(reviewResults, lastResult)) record.lastResult = lastResult;
   if (isBoolean(parked)) record.parked = parked;
-  if (source["everIncorrect"] === true || lastResult === "incorrect") record.everIncorrect = true;
+  if (source["everIncorrect"] === true) record.everIncorrect = true;
   const recalls = firstRecallByDay ? mergeFirstRecalls(firstRecallByDay) : {};
   if (Object.keys(recalls).length) record.firstRecallByDay = recalls;
   const activity = activityByDay ? mergeStudyActivity(activityByDay) : {};
   if (Object.keys(activity).length) record.activityByDay = activity;
 }
 
-// Fixed field order matches the sync upload contract.
+// Fixed field order keeps serialized records deterministic for sync comparisons.
 export function normalizeProgressRecord(source: Readonly<Dict<unknown>>): ProgressRecord {
   const record: ProgressRecord = {};
   copyScalars(record, source);
@@ -113,7 +115,7 @@ export function normalizeProgressRecord(source: Readonly<Dict<unknown>>): Progre
   return record;
 }
 
-const reviewedAt = (record: ProgressRecord) => record.syncReviewedAt || Date.parse(record.lastReviewed || "") || 0;
+const reviewedAt = (record: ProgressRecord) => record.syncReviewedAt || 0;
 const earliest = (...values: (string | undefined)[]) => values.filter(Boolean).sort()[0];
 
 function reviewWinner(local: ProgressRecord, incoming: ProgressRecord): ProgressRecord {
@@ -129,7 +131,6 @@ function mergeSameDay(merged: ProgressRecord, local: ProgressRecord, incoming: P
   const sameDay = Boolean(local.lastReviewed) && local.lastReviewed === incoming.lastReviewed;
   if (!sameDay || (local.recallStreak !== 0 && incoming.recallStreak !== 0)) return;
   merged.recallStreak = 0;
-  merged.stage = 0;
   const due = earliest(local.due, incoming.due);
   if (due !== undefined) merged.due = due;
   else delete merged.due;
@@ -148,7 +149,7 @@ function mergeParked(merged: ProgressRecord, local: ProgressRecord, incoming: Pr
 function mergeRequestsAndMistakes(merged: ProgressRecord, local: ProgressRecord, incoming: ProgressRecord): void {
   const requestTime = Math.max(local.reviewRequestedAt || 0, incoming.reviewRequestedAt || 0);
   if (requestTime) merged.reviewRequestedAt = requestTime;
-  if (hadIncorrectAnswer(local) || hadIncorrectAnswer(incoming)) merged.everIncorrect = true;
+  if (local.everIncorrect || incoming.everIncorrect) merged.everIncorrect = true;
 }
 
 function mergeDays(merged: ProgressRecord, local: ProgressRecord, incoming: ProgressRecord): void {
@@ -165,10 +166,7 @@ export function mergeProgressRecords(local: ProgressRecord | undefined, incoming
   const merged = structuredClone(reviewWinner(local, incoming));
   mergeSameDay(merged, local, incoming);
   const firstSeen = earliest(local.firstSeen, incoming.firstSeen);
-  if (firstSeen) {
-    merged.firstSeen = firstSeen;
-    merged.firstSeenDay = firstSeen;
-  }
+  if (firstSeen) merged.firstSeen = firstSeen;
   mergeParked(merged, local, incoming);
   mergeRequestsAndMistakes(merged, local, incoming);
   mergeDays(merged, local, incoming);
@@ -178,39 +176,9 @@ export function mergeProgressRecords(local: ProgressRecord | undefined, incoming
 export const sameRecord = (left: ProgressRecord | undefined, right: ProgressRecord | undefined): boolean =>
   stableStringify(left) === stableStringify(right);
 
-export function reviewDaysLimit(mode: ReviewSettings["mode"]): number {
-  return mode === "fixed" ? maximumFixedInterval : maximumGrowingInterval;
-}
-
-export function decodeSavedReviewSettings(value: unknown): ReviewSettings | null {
-  if (!isObject(value)) return null;
-  const { mode, days, retry, updatedAt } = value;
-  if (!isOneOf(["fixed", "growing"], mode) || !isCount(days) || days < 1 || days > reviewDaysLimit(mode)) return null;
-  if (!isBoolean(retry) || !isCount(updatedAt) || updatedAt <= 0) return null;
-  return { mode, days, retry, updatedAt };
-}
-
 export function latestReviewSettings(current: ReviewSettings, incoming: ReviewSettings): ReviewSettings {
   if (incoming.updatedAt !== current.updatedAt) return incoming.updatedAt > current.updatedAt ? incoming : current;
   return stableStringify(incoming) > stableStringify(current) ? incoming : current;
-}
-
-export function defaultSamplingPreferences(): SamplingPreferences {
-  return { sampling: { enabled: true, updatedAt: 0 }, examSamples: { enabled: true, updatedAt: 0 } };
-}
-
-export function decodeSamplingPreferences(value: unknown): Partial<SamplingPreferences> {
-  const decode = (preference: unknown): SamplingPreference | null =>
-    isObject(preference) && isBoolean(preference["enabled"]) && isCount(preference["updatedAt"])
-      ? { enabled: preference["enabled"], updatedAt: preference["updatedAt"] }
-      : null;
-  const fields = isObject(value) ? value : {};
-  const sampling = decode(fields["sampling"]);
-  const examSamples = decode(fields["examSamples"]);
-  const decoded: { sampling?: SamplingPreference; examSamples?: SamplingPreference } = {};
-  if (sampling) decoded.sampling = sampling;
-  if (examSamples) decoded.examSamples = examSamples;
-  return decoded;
 }
 
 const wins = (incoming: SamplingPreference | undefined, current: SamplingPreference): incoming is SamplingPreference =>

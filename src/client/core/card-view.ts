@@ -1,4 +1,4 @@
-import { figureSource, isUnscored, questionFormat, type BankIndex } from "./bank.ts";
+import { isUnscored, questionFormat, type BankIndex } from "./bank.ts";
 import { explanationForDisplay } from "./card.ts";
 import {
   contextFeedback,
@@ -10,9 +10,9 @@ import {
   type SlidePreviewView
 } from "./card-controls.ts";
 import { calendarDate, shortDayFormatter } from "./dates.ts";
-import { plural, recallAccuracy, type CourseLabels } from "./labels.ts";
+import { lectureDisplayName, plural, recallAccuracy, type CourseLabels } from "./labels.ts";
 import { lecturePage } from "./queue.ts";
-import { isUnseen, recordedPractices, reviewRequested } from "./scheduling.ts";
+import { isUnseen, reviewRequested } from "./scheduling.ts";
 import type { ActiveCard } from "./session.ts";
 import { primarySlide, resolveCitations, type Citations } from "./sources.ts";
 import type {
@@ -42,7 +42,6 @@ export interface FeedbackView {
   readonly writtenAnswer: string | null;
   readonly explanation: string;
   readonly explanationLabel: string | null;
-  readonly disputeNote: string | null;
   readonly awaitingSelfRating: boolean;
   readonly schedule: string;
 }
@@ -78,16 +77,10 @@ export interface CardViewOptions {
   readonly autoSlidePreview: boolean;
 }
 
-const defaultDisputeNote =
-  "The official key conflicts with the lecture source. The official answer is shown here, but this item is not scored and does not affect progress.";
 const selfRatingSchedule = "Compare your response with the expected response, then choose how soon to review it.";
 
-function choiceStatusLabel(disputed: boolean, isCorrect: boolean, isSelected: boolean): string | null {
+function choiceStatusLabel(isCorrect: boolean, isSelected: boolean): string | null {
   if (!isCorrect && !isSelected) return null;
-  if (disputed) {
-    if (isCorrect && isSelected) return "Your choice · official key";
-    return isCorrect ? "Official key" : "Your choice";
-  }
   if (isCorrect && isSelected) return "Your correct answer";
   return isCorrect ? "Correct answer" : "Your answer";
 }
@@ -97,7 +90,7 @@ function choiceOutcome(question: Question, index: number, selected: number | nul
   const isCorrect = index === question.answer;
   const isSelected = selected === index;
   const state = isCorrect ? ("correct" as const) : isSelected ? ("incorrect" as const) : ("neutral" as const);
-  return { state, statusLabel: choiceStatusLabel(Boolean(question.disputed), isCorrect, isSelected) };
+  return { state, statusLabel: choiceStatusLabel(isCorrect, isSelected) };
 }
 
 function buildChoiceItem(
@@ -152,7 +145,7 @@ export function selectCardStats(
   study: DeepReadonly<Pick<StudyState, "day" | "records">>
 ): readonly string[] {
   const record = context.kind === "history" ? context.record : study.records[question.id];
-  const practices = record ? recordedPractices(record) : 0;
+  const practices = record?.practiceCount || 0;
   if (!record || !practices) return [];
   const stats = [`${String(practices)} ${plural(practices, "practice")}`];
   const accuracy = accuracyStatLabel(question, record);
@@ -173,11 +166,11 @@ function writtenAnswerFor(card: ActiveCard, freeResponse: boolean): string | nul
   return card.context.session.response?.trim() || null;
 }
 
-function disputeNoteFor(question: Question): string | null {
-  return question.disputed ? question.disputeNote || defaultDisputeNote : null;
-}
-
-function selectFeedback(card: ActiveCard, allChoices: readonly ChoiceItemView[]): FeedbackView | null {
+function selectFeedback(
+  card: ActiveCard,
+  allChoices: readonly ChoiceItemView[],
+  overrides: CourseLabels["explanationOverrides"]
+): FeedbackView | null {
   const feedback = contextFeedback(card.context);
   if (!feedback) return null;
   const { question, context, optionOrder } = card;
@@ -190,13 +183,13 @@ function selectFeedback(card: ActiveCard, allChoices: readonly ChoiceItemView[])
     choice.index === question.answer;
   const awaitingSelfRating = Boolean(feedback.awaitingSelfRating);
   return {
-    title: feedback.sampleTitle || feedback.title,
+    title: feedback.title,
     tone: feedbackTone(question, feedback, selected),
     answers: allChoices.filter(showChoice),
     writtenAnswer: writtenAnswerFor(card, freeResponse),
-    explanation: context.kind === "session" ? explanationForDisplay(question, optionOrder) : question.explanation,
+    explanation:
+      context.kind === "session" ? explanationForDisplay(question, optionOrder, overrides) : question.explanation,
     explanationLabel: freeResponse ? "Expected response" : null,
-    disputeNote: disputeNoteFor(question),
     awaitingSelfRating,
     schedule: awaitingSelfRating ? selfRatingSchedule : (feedback.schedule ?? "")
   };
@@ -215,17 +208,17 @@ function selectStatusBadge(
   return { text, repeat: assisted || repeated };
 }
 
-function selectFigure(bank: BankIndex, question: Question) {
+function selectFigure(question: Question) {
   if (!question.figure) return null;
   return {
-    src: figureSource(bank.bank, question) ?? question.figure,
+    src: question.figure,
     alt: question.figureAlt || "Question illustration",
     caption: question.figureCaption || ""
   };
 }
 
-function selectLectureLabel(question: Question): string {
-  if (question.lecture <= 0) return "Historical exam material";
+function selectLectureLabel(question: Question, course: Pick<CourseLabels, "lectureNames">): string {
+  if (question.lecture <= 0) return lectureDisplayName(course, question.lecture);
   const page = lecturePage(question);
   return `Lecture ${String(question.lecture)}${page < Number.MAX_SAFE_INTEGER ? ` · Slide ${String(page)}` : ""}`;
 }
@@ -248,7 +241,7 @@ export function examWordingLabel(adaptedExam: boolean): string {
 export function selectCardView(card: ActiveCard, options: CardViewOptions): CardView {
   const { question, context, sampleNumber, optionOrder } = card;
   const adaptedExam = question.kind === "original" && sampleNumber > 1;
-  const citations = resolveCitations(question, options.bank.bank, options.course, adaptedExam);
+  const citations = resolveCitations(question, options.course, adaptedExam);
   const answered = contextFeedback(context) !== null;
   const format = questionFormat(question);
   const freeResponse = format.kind === "free-response";
@@ -272,11 +265,11 @@ export function selectCardView(card: ActiveCard, options: CardViewOptions): Card
     },
     sampleBadge: sampleBadgeText(sampleNumber, adaptedExam),
     statusBadge: selectStatusBadge(card, options.study, answered),
-    lectureLabel: selectLectureLabel(question),
+    lectureLabel: selectLectureLabel(question, options.course),
     citations,
     stats: selectCardStats(question, context, options.study),
     stem: question.stem,
-    figure: selectFigure(options.bank, question),
+    figure: selectFigure(question),
     format,
     answered,
     choicesHidden: freeResponse || answered,
@@ -290,7 +283,7 @@ export function selectCardView(card: ActiveCard, options: CardViewOptions): Card
       assisted,
       shortcuts: options.shortcuts
     }),
-    feedback: selectFeedback(card, choices),
+    feedback: selectFeedback(card, choices, options.course.explanationOverrides),
     slidePreview: selectSlidePreview(card, citations, options.autoSlidePreview)
   };
 }

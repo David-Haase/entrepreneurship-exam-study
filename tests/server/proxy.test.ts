@@ -43,11 +43,11 @@ test("reads return the stored progress unchanged to every app version and bank r
       "@study/scenario-samples": { signature: "study-scenario-samples/v1", record: { sampling: { enabled: false } } }
     }
   };
-  assert.equal(await store.write(slot(), 0, JSON.stringify(stored.records), signal), true);
+  assert.equal(await store.write(slot(), 0, JSON.stringify(stored), signal), true);
   const olderApps: Record<string, string>[] = [
     { progressVersion: "2", bankRevision: "outdated" },
-    { progressVersion: "7" },
-    { generation: "1" }
+    { progressVersion: "6" },
+    { progressVersion: "8" }
   ];
   for (const query of olderApps) {
     assert.deepEqual(await readProgress(await studyClient(api, key, query)()), stored);
@@ -58,10 +58,10 @@ test("reads return the stored progress unchanged to every app version and bank r
 test("saves need the current progress version on every bank and the current revision of the main bank", async () => {
   const { store, key, slot, api } = setup();
   const olderApps: Record<string, string>[] = [
-    { progressVersion: "5" },
+    { progressVersion: "6" },
     { progressVersion: "" },
     { bankRevision: "outdated" },
-    { bank: "Other Bank", progressVersion: "5" }
+    { bank: "Other Bank", progressVersion: "6" }
   ];
   for (const query of olderApps) {
     const outdated = await studyClient(api, key, query)({ revision: 0, records });
@@ -152,7 +152,7 @@ test("forwards only the bank under a derived key and relays a safe subset of the
     )
   );
   const key = newKey();
-  const url = `https://study.example/api/progress?bank=a&bank=b&progressVersion=6&ignored=1`;
+  const url = `https://study.example/api/progress?bank=a&bank=b&progressVersion=${currentProgressVersion}&ignored=1`;
   const headers = { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
   const body = new TextEncoder().encode("x");
   const relayed = await api(new Request(url, { method: "PUT", headers, body }));

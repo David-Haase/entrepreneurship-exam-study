@@ -8,13 +8,9 @@ import { createHistoryCard, type ActiveCard } from "../../src/client/core/sessio
 import { resolveStudyKey, type KeyInput, type StudyKeyContext } from "../../src/client/core/shortcuts.ts";
 import type { Question, Session, StudyState } from "../../src/client/core/types.ts";
 import { createTabView } from "../../src/client/core/view-state.ts";
-import { indexOf, question } from "./fakes.ts";
+import { indexOf, question, sampleCourseLabels } from "./fakes.ts";
 
-const sampleCourse: CourseLabels = {
-  lectureNames: { "1": "Intro" },
-  nameOnlyLectures: [0],
-  paperNames: { S24: "Summer 2024" }
-};
+const sampleCourse: CourseLabels = sampleCourseLabels;
 
 function keyEvent(key: string, overrides: Partial<KeyInput> = {}): KeyInput {
   return {
@@ -48,7 +44,7 @@ function makeCardView(
   sessionOverrides: Partial<Session> = {},
   studyOverrides: Partial<StudyState> = {}
 ) {
-  const bank = indexOf({ schemaVersion: 1, id: "vm-bank", title: "VM bank", questions: [cardQuestion] });
+  const bank = indexOf({ schemaVersion: 1, id: "vm-bank", questions: [cardQuestion] });
   const entry = { id: cardQuestion.id, retry: false, optionOrder: cardQuestion.options.map((_, i) => i).reverse() };
   const session: Session = { items: [entry], index: 0, selected: null, feedback: null, ...sessionOverrides };
   const study: StudyState = {
@@ -79,7 +75,7 @@ test("selectCardView computes choice labels, helpKey for 4 vs 5 options, history
   const fiveOpt = makeCardView(question("Q5", { kind: "lecture", options: ["A", "B", "C", "D", "E"], answer: 1 }));
   assert.equal(fiveOpt.controls.helpKey, "6");
 
-  const bank = indexOf({ schemaVersion: 1, id: "h-bank", title: "History bank", questions: [question("Q1")] });
+  const bank = indexOf({ schemaVersion: 1, id: "h-bank", questions: [question("Q1")] });
   const study: StudyState = {
     ...createTabView(),
     day: "2026-12-01",

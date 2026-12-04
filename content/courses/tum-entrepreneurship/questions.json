@@ -1,49 +1,6 @@
 {
   "schemaVersion": 1,
   "id": "tum-entrepreneurship-study-ws2627-reviewed",
-  "title": "Entrepreneurship",
-  "examDate": "2026-12-11",
-  "lectureNames": {
-    "0": "Historical exam material",
-    "1": "Introduction",
-    "2": "Entrepreneurial personality",
-    "3": "Opportunity identification",
-    "4": "Opportunity development",
-    "5": "Arctis",
-    "6": "Beautechful",
-    "7": "Structuring opportunities / Business Model Canvas",
-    "8": "Funding for Innovators",
-    "10": "Resource mobilization and negotiation",
-    "11": "Entrepreneurial teams",
-    "12": "Circular economy",
-    "13": "Market entry and growth",
-    "14": "Course wrap-up"
-  },
-  "sourceFiles": {
-    "slides": {
-      "1": "slides/L1.pdf",
-      "2": "slides/L2.pdf",
-      "3": "slides/L3.pdf",
-      "4": "slides/L4.pdf",
-      "5": "slides/L5.pdf",
-      "6": "slides/L6.pdf",
-      "7": "slides/L7.pdf",
-      "8": "slides/L8.pdf",
-      "10": "slides/L10.pdf",
-      "11": "slides/L11.pdf",
-      "12": "slides/L12.pdf",
-      "13": "slides/L13.pdf",
-      "14": "slides/L14.pdf"
-    },
-    "papers": {
-      "W22": "papers/W22.pdf",
-      "S23": "papers/S23.pdf",
-      "W23": "papers/W23.pdf",
-      "S24": "papers/S24.pdf",
-      "W24": "papers/W24.pdf",
-      "S25": "papers/S25.pdf"
-    }
-  },
   "questions": [
     {
       "id": "S23-1",
@@ -1535,8 +1492,7 @@
       "page": 24,
       "concept": "Derivative currency in multi-sided models",
       "slideTitle": "But what if your users are not your customers?",
-      "explanation": "The official key selects data, which users can generate through their activity and a platform can use to create value for advertisers. The lecture also explicitly lists user-generated content as a derivative currency, and the wording asks for “a main” currency. Both B and C are defensible under that wording.",
-      "disputed": true
+      "explanation": "In a multi-sided business model, users receive a free service while the platform captures value in a derivative currency that paying customers monetize on a secondary market. On an ad-supported platform like Instagram, user data is the derivative currency advertisers pay to target on that secondary market. Equity and US dollars are direct financial claims or monetary payments rather than derivative currencies captured from users."
     },
     {
       "id": "S25-2",
@@ -1856,8 +1812,7 @@
       "page": 21,
       "concept": "Vesting under contribution uncertainty",
       "slideTitle": "Static vs. dynamic split",
-      "explanation": "The official answer uses vesting. A funding milestone could tie part of B's stake to actually raising the money. A larger stake for A is also defensible under the lecture's backward orientation (p. 19), which considers the idea and contributions already made. The founders can give A a larger stake and still use vesting.",
-      "disputed": true
+      "explanation": "When co-founders’ future contributions are uncertain—such as Founder B’s promise to secure funding—the lecture recommends a dynamic split through vesting so equity is earned over time or by hitting milestones. If a founder leaves early or fails to deliver, unvested shares can be reallocated, protecting both sides better than locking in a static equal or unequal split upfront."
     },
     {
       "id": "S25-17",
@@ -1920,8 +1875,7 @@
       "page": 16,
       "concept": "Organizational challenges of scaling",
       "slideTitle": "Growing vs. scaling a firm",
-      "explanation": "The official answer gives the broader contrast between start-up resource constraints and managing a larger, more complex operation. The current lecture says internal organizing must keep pace with growth, for example through automation and standardization. Reconfiguring resources and activities is part of that challenge, which makes C defensible as well.",
-      "disputed": true
+      "explanation": "Piaskowska et al. (2021) contrast early-stage start-ups, which primarily face resource constraints, with scale-ups pursuing high growth for economies of scale, whose central challenge is managing at a larger size and complexity. Internal organizing through automation and standardization must keep pace as size and complexity grow, rather than simply maintaining efficiency or balancing exploration and exploitation."
     },
     {
       "id": "S25-20",
@@ -9531,14 +9485,5 @@
       "slideTitle": "A dangerous correlation: Materials with the highest dependency from one supplier show the lowest recycling rates."
     }
   ],
-  "preservedProgressSignatures": {
-    "G11-49-1d05247c": "G11-49-7839eddc",
-    "G7-43-380b916e": "G7-43-df645d1b",
-    "G13-46-1633a6f6": "G13-46-834721d6",
-    "G6-NEW-01-c55c773e": "G6-NEW-01-a181a160",
-    "G11-36-ad3e5efc": "G11-36-1e4247bc",
-    "G10-22-c2ddacb8": "G10-22-1326eaa2",
-    "G7-NEW-10-afee9b23": "G7-NEW-10-9b28e086"
-  },
-  "revision": "c5916b224d14428b"
+  "revision": "76857699af301890"
 }

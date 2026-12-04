@@ -13,12 +13,11 @@ import { defaultReviewSettings } from "../../src/client/core/records.ts";
 import type { Bank, ProgressRecord, StudyState } from "../../src/client/core/types.ts";
 import { applyViewAction } from "../../src/client/core/view-actions.ts";
 import { restoreTabView } from "../../src/client/core/view-state.ts";
-import { question } from "./fakes.ts";
+import { question, sampleCourseLabels } from "./fakes.ts";
 
 const course: CourseLabels = {
-  lectureNames: { "0": "Historical material", "1": "Introduction", "2": "Business Models" },
-  nameOnlyLectures: [0],
-  paperNames: { S24: "Summer 2024" }
+  ...sampleCourseLabels,
+  lectureNames: { "0": "Historical material", "1": "Introduction", "2": "Business Models" }
 };
 const day = "2026-12-01";
 
@@ -60,7 +59,7 @@ const sampleQuestions = [
   })
 ];
 
-const sampleBank: Bank = { schemaVersion: 1, id: "progress-bank", title: "Progress bank", questions: sampleQuestions };
+const sampleBank: Bank = { schemaVersion: 1, id: "progress-bank", questions: sampleQuestions };
 
 test("selectHistory counts statuses, filters by status/wrongOnly/query, and formats empty states", () => {
   const empty = selectHistory(
@@ -235,18 +234,18 @@ test("computeStatusRing, selectProgressSummary and selectLectureBreakdown format
   assert.equal(summary.repeated, "1");
   assert.equal(summary.recalled, "1");
 
-  const lectures = selectLectureBreakdown(sampleQuestions, sampleBank, records, { day, course });
+  const lectures = selectLectureBreakdown(sampleQuestions, records, { day, course });
   assert.deepEqual(
     lectures.map(row => row.title),
     ["Introduction", "Business Models", "Historical material"]
   );
-  assert.equal(selectLectureBreakdown(sampleQuestions.slice(0, 1), sampleBank, records, { day, course }).length, 0);
+  assert.equal(selectLectureBreakdown(sampleQuestions.slice(0, 1), records, { day, course }).length, 0);
 });
 
 test("selectParked supports multi-term search, origin filtering, sort orders and tie-breakers", () => {
   const bank = createBankIndex(
     { bank: sampleBank, custom: false, variants: noVariants },
-    { id: sampleBank.id, aliases: undefined }
+    { bankId: sampleBank.id, examDate: null }
   );
   const records: Record<string, ProgressRecord> = {
     Q1: { parked: true, syncParkedAt: 100, recallAttempts: 2 },
@@ -295,7 +294,7 @@ test("reviewIntervalSummary and view actions update sorts, parked session, and h
 
   const bank = createBankIndex(
     { bank: sampleBank, custom: false, variants: noVariants },
-    { id: sampleBank.id, aliases: undefined }
+    { bankId: sampleBank.id, examDate: null }
   );
   const records: Record<string, ProgressRecord> = {
     Q1: { firstSeen: day, parked: true, syncParkedAt: 100, syncReviewedAt: 50 },

@@ -6,7 +6,6 @@ const feedbackTextIds = [
   "written-answer-text",
   "explanation",
   "explanation-label",
-  "dispute-note",
   "schedule"
 ] as const;
 
@@ -53,8 +52,6 @@ export function renderFeedback(dom: Dom, feedback: FeedbackView): void {
   dom.explanation.textContent = feedback.explanation;
   dom["explanation-label"].hidden = feedback.explanationLabel === null;
   dom["explanation-label"].textContent = feedback.explanationLabel ?? "";
-  dom["dispute-note"].hidden = feedback.disputeNote === null;
-  dom["dispute-note"].textContent = feedback.disputeNote ?? "";
   dom["self-rating"].hidden = !feedback.awaitingSelfRating;
   dom.schedule.textContent = feedback.schedule;
 }

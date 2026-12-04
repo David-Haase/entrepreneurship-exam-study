@@ -9,7 +9,7 @@ import {
   type StudyActionContext,
   type StudyEnv
 } from "../core/study-actions.ts";
-import type { FocusTarget, Mode, Random } from "../core/types.ts";
+import type { FocusTarget, Mode, QuestionOrder, Random } from "../core/types.ts";
 import { applyViewAction, clearParkedSession, type ViewAction } from "../core/view-actions.ts";
 import type { Clock } from "./ports.ts";
 import type { ProgressStore } from "./progress-store.ts";
@@ -25,6 +25,7 @@ export interface StudyControllerHooks {
 export interface StudyControllerDeps {
   readonly store: Pick<ProgressStore, "bank" | "study" | "sampling" | "reconcile" | "isStale" | "save">;
   readonly sync: Pick<SyncClient, "queue">;
+  readonly questionOrder: () => QuestionOrder;
   readonly course: CourseLabels;
   readonly clock: Clock;
   readonly random: Random;
@@ -60,6 +61,7 @@ function makeContext(controller: Controller): StudyActionContext | null {
   return {
     bank,
     sampling: controller.deps.store.sampling(),
+    questionOrder: controller.deps.questionOrder(),
     course: controller.deps.course,
     env: makeEnv(controller)
   };
@@ -157,7 +159,6 @@ const viewRefreshPolicy: Readonly<Record<ViewAction["type"], ViewRefreshPolicy>>
   "set-parked-sort": "none",
   "close-parked": "none",
   "open-settings": "reconcile-stale-ok",
-  "set-question-order": "reconcile",
   "set-mode": "reconcile"
 };
 

@@ -1,11 +1,12 @@
 import type { BankIndex } from "../core/bank.ts";
 import type { ActiveCard } from "../core/session.ts";
-import type { DeepReadonly, FocusTarget, Mode, SamplingPreferences, StudyState } from "../core/types.ts";
+import type { DeepReadonly, FocusTarget, Mode, QuestionOrder, SamplingPreferences, StudyState } from "../core/types.ts";
 
 export interface RenderView {
   readonly bank: BankIndex;
   readonly study: DeepReadonly<StudyState>;
   readonly sampling: SamplingPreferences;
+  readonly questionOrder: QuestionOrder;
   readonly shortcuts: boolean;
   readonly autoSlidePreview: boolean;
   readonly card: ActiveCard | null;

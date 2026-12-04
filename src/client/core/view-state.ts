@@ -43,7 +43,6 @@ const viewFields = [
   "lecture",
   "origin",
   "paper",
-  "questionOrder",
   "historySort",
   "parkedSort",
   "sessions",
@@ -51,7 +50,7 @@ const viewFields = [
   "pendingPeeks"
 ] as const;
 
-type ViewBank = Pick<BankIndex, "revision" | "signatures" | "lectureValues" | "paperValues" | "isCourseBank">;
+type ViewBank = Pick<BankIndex, "revision" | "signatures" | "lectureValues" | "paperValues">;
 
 export function createTabView(): TabView {
   return {
@@ -60,7 +59,6 @@ export function createTabView(): TabView {
     lecture: "all",
     origin: "all",
     paper: "all",
-    questionOrder: "slide",
     historySort: "recent",
     parkedSort: "recent",
     sessions: {},
@@ -105,9 +103,7 @@ function decodeFeedback(value: unknown): Result<Feedback | null> {
     optionalField(feedback, "hard", value["hard"], isBoolean),
     optionalField(feedback, "assisted", value["assisted"], isBoolean),
     optionalField(feedback, "awaitingSelfRating", value["awaitingSelfRating"], isBoolean),
-    optionalField(feedback, "sample", value["sample"], isInteger),
-    optionalField(feedback, "sampleTitle", value["sampleTitle"], isString),
-    optionalField(feedback, "sampleSelected", value["sampleSelected"], isIntegerOrNull)
+    optionalField(feedback, "sample", value["sample"], isInteger)
   ];
   return valid.every(Boolean) ? ok(feedback) : invalid("feedback has an invalid field");
 }
@@ -171,8 +167,7 @@ function restorePeeks(value: unknown, signatureIfUnchanged: (id: string) => stri
 
 type Filters = Pick<TabView, "mode" | "lecture" | "origin" | "paper">;
 
-function restoreFilters(saved: Readonly<Dict<unknown>>, bank: ViewBank, keep: boolean): Filters {
-  if (!keep) return { mode: "practice", lecture: "all", origin: "all", paper: "all" };
+function restoreFilters(saved: Readonly<Dict<unknown>>, bank: ViewBank): Filters {
   const { mode, lecture, origin, paper } = saved;
   return {
     mode: isOneOf(restoredModes, mode) ? mode : "practice",
@@ -192,19 +187,17 @@ function unchangedSignatures(saved: Readonly<Dict<unknown>>, bank: ViewBank) {
 }
 
 export function restoreTabView(value: unknown, bank: ViewBank): TabView {
-  const saved = isObject(value) ? value : {};
-  const sameRevision = saved["bankRevision"] === bank.revision;
-  const signatureIfUnchanged = unchangedSignatures(saved, bank);
-  const { day, questionOrder, historySort, parkedSort } = saved;
+  if (!isObject(value) || value["bankRevision"] !== bank.revision) return createTabView();
+  const signatureIfUnchanged = unchangedSignatures(value, bank);
+  const { day, historySort, parkedSort } = value;
   return {
     day: isString(day) ? day : "",
-    ...restoreFilters(saved, bank, sameRevision || bank.isCourseBank),
-    questionOrder: questionOrder === "shuffle" ? "shuffle" : "slide",
+    ...restoreFilters(value, bank),
     historySort: isOneOf(historySorts, historySort) ? historySort : "recent",
     parkedSort: isOneOf(parkedSorts, parkedSort) ? parkedSort : "recent",
-    sessions: sameRevision ? restoreSessions(saved["sessions"]) : {},
-    drafts: restoreDrafts(saved["drafts"], signatureIfUnchanged),
-    pendingPeeks: restorePeeks(saved["pendingPeeks"], signatureIfUnchanged)
+    sessions: restoreSessions(value["sessions"]),
+    drafts: restoreDrafts(value["drafts"], signatureIfUnchanged),
+    pendingPeeks: restorePeeks(value["pendingPeeks"], signatureIfUnchanged)
   };
 }
 

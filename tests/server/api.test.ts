@@ -234,17 +234,42 @@ test("rejects ids with control or lone surrogate characters and accepts other Un
   assert.equal((await save(`${"x".repeat(254)}📝`)).status, 200);
 });
 
-test("rejects progress with extra keys", async () => {
+test("rejects progress with extra keys, @study pseudo-records, or invalid top-level settings, and saves valid v7 settings", async () => {
   const { saved, progress } = setup();
   const entry = { signature: "v1", record: {} };
+  const validSettings = { mode: "fixed", days: 7, retry: false, updatedAt: 500 };
+  const validSampling = {
+    sampling: { enabled: false, updatedAt: 600 },
+    examSamples: { enabled: true, updatedAt: 0 }
+  };
   for (const body of [
     { revision: 0, records: { Q1: entry }, extra: true },
     { revision: 0, records: { Q1: { ...entry, extra: true } } },
-    { revision: 0, records: { Q1: { signature: "v1" } } }
+    { revision: 0, records: { Q1: { signature: "v1" } } },
+    { revision: 0, records: { "@study/review-settings": entry } },
+    { revision: 0, records: {}, reviewSettings: { ...validSettings, updatedAt: 0 } },
+    { revision: 0, records: {}, reviewSettings: { ...validSettings, extra: 1 } },
+    { revision: 0, records: {}, sampling: { sampling: { enabled: true, updatedAt: 1 } } }
   ]) {
     await expectError(progress({ method: "PUT", body }), 400, "invalid_progress");
   }
   assert.equal(saved.length, 0);
+  const put = await progress({
+    method: "PUT",
+    body: { revision: 0, records: { Q1: entry }, reviewSettings: validSettings, sampling: validSampling }
+  });
+  assert.deepEqual(await readProgress(put), {
+    revision: 1,
+    records: { Q1: entry },
+    reviewSettings: validSettings,
+    sampling: validSampling
+  });
+  assert.deepEqual(await readProgress(await progress()), {
+    revision: 1,
+    records: { Q1: entry },
+    reviewSettings: validSettings,
+    sampling: validSampling
+  });
 });
 
 test("rejects revisions whose successor is not a safe integer", async () => {

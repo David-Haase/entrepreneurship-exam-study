@@ -11,7 +11,8 @@ import {
   retryDelay,
   scopedQuestions,
   startPracticeSession,
-  updateSavedStudyOrder
+  updateSavedStudyOrder,
+  type OrderOptions
 } from "./queue.ts";
 import { isDue, readyForStudy } from "./scheduling.ts";
 import type {
@@ -19,6 +20,7 @@ import type {
   DeepReadonly,
   ProgressRecord,
   Question,
+  QuestionOrder,
   Random,
   SamplingPreferences,
   Session,
@@ -45,6 +47,7 @@ export interface ActiveCard {
 
 export interface PrepareOptions {
   readonly sampling: SamplingPreferences;
+  readonly questionOrder: QuestionOrder;
   readonly env: PrepareEnv;
   readonly preview: boolean;
 }
@@ -148,24 +151,24 @@ function stripPendingRetries(session: Session): void {
   }
 }
 
-export function sessionForCurrentMode(study: StudyState, bank: BankIndex, random: Random): Session {
+export function sessionForCurrentMode(study: StudyState, bank: BankIndex, order: OrderOptions): Session {
   const session = study.sessions[currentKey(study)];
-  if (!session) return startPracticeSession(study, bank, random);
+  if (!session) return startPracticeSession(study, bank, order);
   if (!study.reviewSettings.retry) stripPendingRetries(session);
   if (study.mode === "parked") return session;
   if (session.index < session.items.length) {
-    updateSavedStudyOrder(session, study, bank, random);
+    updateSavedStudyOrder(session, study, bank, order);
     prioritizeRequestedReviews(session, study, bank);
     return session;
   }
   const hasReady =
     session.items.length > 0 ||
     scopedQuestions(bank.questions, study).some(q => readyForStudy(study.records[q.id], study.day));
-  return hasReady ? startPracticeSession(study, bank, random) : session;
+  return hasReady ? startPracticeSession(study, bank, order) : session;
 }
 
-export function currentSession(study: StudyState, bank: BankIndex, random: Random): Session {
-  return study.sessions[currentKey(study)] ?? sessionForCurrentMode(study, bank, random);
+export function currentSession(study: StudyState, bank: BankIndex, order: OrderOptions): Session {
+  return study.sessions[currentKey(study)] ?? sessionForCurrentMode(study, bank, order);
 }
 
 function dropStaleSampleFeedback(
@@ -185,15 +188,16 @@ function dropStaleSampleFeedback(
 function activeSession(
   study: StudyState,
   bank: BankIndex,
-  options: Pick<PrepareOptions, "sampling" | "env">
+  options: Pick<PrepareOptions, "sampling" | "questionOrder" | "env">
 ): Session | null {
   const parkedMode = study.mode === "parked";
   if (parkedMode && !study.sessions["parked"]) return null;
-  let session = sessionForCurrentMode(study, bank, options.env.random);
+  const order: OrderOptions = { questionOrder: options.questionOrder, random: options.env.random };
+  let session = sessionForCurrentMode(study, bank, order);
   dropStaleSampleFeedback(session, study, bank, options);
   skipUnavailable(session, study, bank, options.env);
   if (!parkedMode && session.items.length > 0 && session.index >= session.items.length) {
-    session = sessionForCurrentMode(study, bank, options.env.random);
+    session = sessionForCurrentMode(study, bank, order);
   }
   return session;
 }

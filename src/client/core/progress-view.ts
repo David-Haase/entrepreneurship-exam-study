@@ -10,9 +10,8 @@ import {
   type CourseLabels
 } from "./labels.ts";
 import { compareLectures, lecturePage } from "./queue.ts";
-import { hadIncorrectAnswer } from "./records.ts";
 import { progressStatus, studyTotals, type ProgressStatus } from "./scheduling.ts";
-import type { Bank, HistorySort, Question, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
+import type { HistorySort, Question, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
 
 export const historyStatusFilters = [
   "seen",
@@ -106,6 +105,8 @@ interface HistoryEntry {
   readonly nextReview: string;
 }
 
+type HistoryCourse = Pick<CourseLabels, "lectureNames" | "paperNames">;
+
 const reviewedMostRecently = (left: HistoryEntry, right: HistoryEntry) => right.reviewedAt - left.reviewedAt;
 
 const historyComparators: Readonly<Record<HistorySort, (left: HistoryEntry, right: HistoryEntry) => number>> = {
@@ -143,9 +144,8 @@ export function selectProgressSummary(
 
 export function selectLectureBreakdown(
   cards: readonly Question[],
-  bank: Pick<Bank, "lectureNames">,
   records: ReadonlyRecords,
-  options: { readonly day: string; readonly course: CourseLabels }
+  options: { readonly day: string; readonly course: Pick<CourseLabels, "lectureNames"> }
 ): readonly LectureProgressRow[] {
   const lectures = new Map<number, Question[]>();
   for (const question of cards) {
@@ -158,7 +158,7 @@ export function selectLectureBreakdown(
   return ordered.map(([lecture, group]) => {
     const stats = studyTotals(group, records, options.day);
     return {
-      title: lectureDisplayName(bank, options.course, lecture),
+      title: lectureDisplayName(options.course, lecture),
       seen: `${String(stats.seen)}/${String(group.length)}`,
       due: stats.due,
       accuracy: recallAccuracy(stats)
@@ -185,19 +185,13 @@ function historyMatches(
   question: Question,
   state: { readonly seen: boolean; readonly status: ProgressStatus; readonly record: ReadonlyRecord | undefined },
   filter: { readonly status: HistoryStatusFilter; readonly query: string; readonly wrongOnly: boolean },
-  course: CourseLabels
+  course: Pick<CourseLabels, "paperNames">
 ): boolean {
   if (filter.status === "seen" ? !state.seen : filter.status !== "all" && filter.status !== state.status) return false;
-  if (filter.wrongOnly && !hadIncorrectAnswer(state.record)) return false;
+  if (filter.wrongOnly && state.record?.everIncorrect !== true) return false;
   if (!filter.query) return true;
   const searchable = `${question.stem} ${question.concept || ""} ${originText(question, course)}`.toLowerCase();
   return searchable.includes(filter.query);
-}
-
-function reviewedTimestamp(record: ReadonlyRecord | undefined): number {
-  if (!record) return 0;
-  if (record.syncReviewedAt) return record.syncReviewedAt;
-  return Date.parse(record.lastReviewed || record.firstSeen || "") || 0;
 }
 
 function nextReviewDate(record: ReadonlyRecord | undefined, status: ProgressStatus, day: string): string {
@@ -219,7 +213,7 @@ function buildHistoryEntry(
     record,
     seen,
     status,
-    reviewedAt: reviewedTimestamp(record),
+    reviewedAt: record?.syncReviewedAt || 0,
     attempts,
     accuracy,
     nextReview: nextReviewDate(record, status, day)
@@ -240,7 +234,11 @@ function historyRowDetail(entry: HistoryEntry, sort: HistorySort): { text: strin
   return { text: `${String(attempts)} ${plural(attempts, "attempt")}`, title: null };
 }
 
-function toHistoryRow(entry: HistoryEntry, sort: HistorySort, course: CourseLabels): HistoryRowView {
+function toHistoryRow(
+  entry: HistoryEntry,
+  sort: HistorySort,
+  course: Pick<CourseLabels, "paperNames">
+): HistoryRowView {
   const { question, record, seen, status } = entry;
   const origin = originText(question, course);
   const detail = historyRowDetail(entry, sort);
@@ -271,7 +269,7 @@ function historyCountText(
 export function selectHistory(
   cards: readonly Question[],
   records: ReadonlyRecords,
-  options: { readonly day: string; readonly course: CourseLabels; readonly filter: HistoryFilter }
+  options: { readonly day: string; readonly course: HistoryCourse; readonly filter: HistoryFilter }
 ): HistorySelection {
   const { day, course, filter } = options;
   const query = filter.query.trim().toLowerCase();

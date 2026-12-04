@@ -33,19 +33,22 @@ test("writes with If-None-Match for new documents and If-Match for updates", asy
   const { store, objects, puts } = mockStore(t);
   const key = progressObjectKey(profile, "bank");
   assert.equal(await store.read(slot, signal), null);
-  assert.equal(await store.write(slot, 1, "{}", signal), false);
+  assert.equal(await store.write(slot, 1, '{"revision":2,"records":{}}', signal), false);
   assert.equal(puts.length, 0);
 
-  assert.equal(await store.write(slot, 0, '{"Q1":{"signature":"v1","record":{}}}', signal), true);
+  assert.equal(
+    await store.write(slot, 0, '{"revision":1,"records":{"Q1":{"signature":"v1","record":{}}}}', signal),
+    true
+  );
   assert.deepEqual(puts.at(-1), { Key: key, IfMatch: undefined, IfNoneMatch: "*", ContentType: "application/json" });
   assert.equal(objects.get(key)?.body, '{"revision":1,"records":{"Q1":{"signature":"v1","record":{}}}}');
-  assert.equal(await store.write(slot, 0, "{}", signal), false);
+  assert.equal(await store.write(slot, 0, '{"revision":1,"records":{}}', signal), false);
 
-  assert.equal(await store.write(slot, 1, "{}", signal), true);
+  assert.equal(await store.write(slot, 1, '{"revision":2,"records":{}}', signal), true);
   assert.deepEqual(puts.at(-1), { Key: key, IfMatch: "1", IfNoneMatch: undefined, ContentType: "application/json" });
   assert.deepEqual(await store.read(slot, signal), { revision: 2, records: {} });
   const attempts = puts.length;
-  assert.equal(await store.write(slot, 1, "{}", signal), false);
+  assert.equal(await store.write(slot, 1, '{"revision":2,"records":{}}', signal), false);
   assert.equal(puts.length, attempts);
 });
 
@@ -53,7 +56,7 @@ test("treats a changed ETag as a conflict and other failures as errors", async t
   const { store, objects, fail } = mockStore(t);
   const key = progressObjectKey(profile, "bank");
   objects.set(key, { body: '{"revision":1,"records":{}}', etag: "old" });
-  const concurrent = store.write(slot, 1, "{}", signal);
+  const concurrent = store.write(slot, 1, '{"revision":2,"records":{}}', signal);
   objects.set(key, { body: '{"revision":1,"records":{}}', etag: "new" });
   assert.equal(await concurrent, false);
   assert.equal(objects.get(key)?.etag, "new");
@@ -72,7 +75,7 @@ test("treats a changed ETag as a conflict and other failures as errors", async t
 
   fail(Object.assign(new Error("conflict"), { $metadata: { httpStatusCode: 409 } }));
   await assert.rejects(store.read(slot, signal));
-  assert.equal(await store.write(slot, 0, "{}", signal), false);
+  assert.equal(await store.write(slot, 0, '{"revision":1,"records":{}}', signal), false);
   fail(Object.assign(new Error("unavailable"), { $metadata: { httpStatusCode: 503 } }));
-  await assert.rejects(store.write(slot, 0, "{}", signal));
+  await assert.rejects(store.write(slot, 0, '{"revision":1,"records":{}}', signal));
 });

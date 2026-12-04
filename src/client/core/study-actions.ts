@@ -18,6 +18,7 @@ import { primarySlide, resolveCitations } from "./sources.ts";
 import type {
   FocusTarget,
   Question,
+  QuestionOrder,
   ReviewResult,
   SamplingPreferences,
   Session,
@@ -56,6 +57,7 @@ export interface StudyEnv extends PrepareEnv {
 export interface StudyActionContext {
   readonly bank: BankIndex;
   readonly sampling: SamplingPreferences;
+  readonly questionOrder: QuestionOrder;
   readonly course: CourseLabels;
   readonly env: StudyEnv;
 }
@@ -82,8 +84,15 @@ function seenOptions(study: StudyState, context: StudyActionContext, retry: bool
   };
 }
 
+function sessionOf(study: StudyState, context: StudyActionContext): Session {
+  return currentSession(study, context.bank, {
+    questionOrder: context.questionOrder,
+    random: context.env.random
+  });
+}
+
 function activeEntry(study: StudyState, context: StudyActionContext) {
-  const session = currentSession(study, context.bank, context.env.random);
+  const session = sessionOf(study, context);
   const entry = session.items[session.index];
   const canonical = entry ? context.bank.byId.get(entry.id) : undefined;
   return { session, entry, canonical };
@@ -141,10 +150,7 @@ function applyUnscoredAnswer(study: StudyState, context: StudyActionContext, tar
     study.records[target.question.id],
     seenOptions(study, context, target.entry.retry)
   );
-  target.session.feedback = {
-    title: target.question.disputed ? "Official key · disputed question" : "Self-study question",
-    schedule: "This question is ungraded."
-  };
+  target.session.feedback = { title: "Self-study question", schedule: "This question is ungraded." };
   return { kind: "changed", focus: "feedback-title", sync: true };
 }
 
@@ -186,7 +192,7 @@ function applyAnswer(study: StudyState, context: StudyActionContext, selected: n
 function applyPeekSlide(study: StudyState, context: StudyActionContext): ActionOutcome {
   const { session, entry, canonical } = activeEntry(study, context);
   if (!entry || !canonical || session.feedback) return ignored;
-  const citations = resolveCitations(canonical, context.bank.bank, context.course, false);
+  const citations = resolveCitations(canonical, context.course, false);
   if (primarySlide(citations) === null) return applyAnswer(study, context, null);
   study.pendingPeeks[entry.id] = true;
   session.openPeekId = entry.id;
@@ -194,7 +200,7 @@ function applyPeekSlide(study: StudyState, context: StudyActionContext): ActionO
 }
 
 function applyHideSlide(study: StudyState, context: StudyActionContext): ActionOutcome {
-  currentSession(study, context.bank, context.env.random).openPeekId = null;
+  sessionOf(study, context).openPeekId = null;
   return { kind: "changed", focus: "unknown-choice", sync: false };
 }
 
@@ -276,7 +282,7 @@ function applyParkToggle(study: StudyState, context: StudyActionContext): Action
 
 function applyNext(study: StudyState, context: StudyActionContext): ActionOutcome {
   if (study.mode === "history") return ignored;
-  const session = currentSession(study, context.bank, context.env.random);
+  const session = sessionOf(study, context);
   if (!session.feedback || session.feedback.awaitingSelfRating) return ignored;
   advance(session, study, context.bank, context.env);
   return { kind: "changed", focus: "question-title", sync: false };

@@ -48,8 +48,8 @@ export function ensureOptionOrder(question: Question, entry: SessionItem, random
   return entry.optionOrder;
 }
 
-export function selectedOption(session: DeepReadonly<Pick<Session, "selected" | "feedback">>): number | null {
-  return (session.feedback?.sample ?? 0) > 1 ? (session.feedback?.sampleSelected ?? null) : session.selected;
+export function selectedOption(session: DeepReadonly<Pick<Session, "selected">>): number | null {
+  return session.selected;
 }
 
 export function samplingEnabledFor(question: Question, sampling: SamplingPreferences): boolean {
@@ -86,20 +86,16 @@ export function sampleQuestion(question: Question, variants: Variants, sampleNum
 export function setSampleFeedback(session: Session, sampleNumber: number): void {
   if (!sampleNumber || !session.feedback) return;
   session.feedback.sample = sampleNumber;
-  if (sampleNumber > 1) {
-    session.feedback.sampleTitle = session.feedback.title;
-    session.feedback.title = "Practice sample completed";
-    session.feedback.sampleSelected = session.selected;
-    session.selected = null;
-  }
 }
 
 export function explanationForDisplay(
   question: Pick<Question, "id" | "explanation">,
-  optionOrder: readonly number[]
+  optionOrder: readonly number[],
+  overrides?: Readonly<Record<string, string>>
 ): string {
+  const base = overrides?.[question.id] ?? question.explanation;
   const position = (letter: string) => optionOrder.indexOf(letter.charCodeAt(0) - 65) + 1;
-  const explanation = question.explanation.replace(
+  return base.replace(
     /(\b[Oo]ptions? )([A-E])(?: (and|or) ([A-E]))?\b/g,
     (text: string, ...groups: [string, string, string | undefined, string | undefined, number, string]) => {
       const [label, first, join, second] = groups;
@@ -111,13 +107,4 @@ export function explanationForDisplay(
         : `${label}${String(firstPos)}`;
     }
   );
-  if (question.id === "W23-24") {
-    return explanation
-      .replace("novelty in C", `novelty in option ${String(position("C"))}`)
-      .replace("B captures the three activities", `Option ${String(position("B"))} captures the three activities`);
-  }
-  if (question.id === "S25-1") {
-    return explanation.replace("Both B and C", `Both options ${String(position("B"))} and ${String(position("C"))}`);
-  }
-  return explanation;
 }

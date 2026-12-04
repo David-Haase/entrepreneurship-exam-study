@@ -4,7 +4,6 @@ import { intervals } from "./records.ts";
 import type { ProgressStatus } from "./scheduling.ts";
 import type {
   ActivityType,
-  Bank,
   ChartView,
   DeepReadonly,
   ProgressRecord,
@@ -13,7 +12,10 @@ import type {
   ReviewSettings
 } from "./types.ts";
 
-export type CourseLabels = Pick<CourseMeta, "lectureNames" | "nameOnlyLectures" | "paperNames">;
+export type CourseLabels = Pick<
+  CourseMeta,
+  "title" | "lectureNames" | "nameOnlyLectures" | "paperNames" | "sourceFiles" | "explanationOverrides"
+>;
 
 export const progressStatusOrder: readonly ProgressStatus[] = [
   "new",
@@ -57,21 +59,16 @@ export function plural(count: number, singular: string, pluralForm = `${singular
   return count === 1 ? singular : pluralForm;
 }
 
-export function lectureDisplayName(
-  bank: Pick<Bank, "lectureNames">,
-  course: Pick<CourseLabels, "lectureNames">,
-  lecture: number | string
-): string {
+export function lectureDisplayName(course: Pick<CourseLabels, "lectureNames">, lecture: number | string): string {
   const key = String(lecture);
-  return bank.lectureNames?.[key] || course.lectureNames[key] || `Lecture ${key}`;
+  return course.lectureNames[key] || `Lecture ${key}`;
 }
 
 export function lectureFilterLabel(
-  bank: Pick<Bank, "lectureNames">,
   course: Pick<CourseLabels, "lectureNames" | "nameOnlyLectures">,
   lecture: number | string
 ): string {
-  const name = lectureDisplayName(bank, course, lecture);
+  const name = lectureDisplayName(course, lecture);
   if (course.nameOnlyLectures.some(item => String(item) === String(lecture))) return name;
   return `Lecture ${String(lecture)}: ${name}`;
 }

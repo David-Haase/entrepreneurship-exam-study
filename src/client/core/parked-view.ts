@@ -1,7 +1,7 @@
 import { questionFormat, type BankIndex } from "./bank.ts";
 import { lectureDisplayName, originText, plural, type CourseLabels } from "./labels.ts";
 import { compareLectures, lecturePage } from "./queue.ts";
-import type { Bank, ParkedSort, Question, QuestionKind, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
+import type { ParkedSort, Question, QuestionKind, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
 
 export interface ParkedFilter {
   readonly query: string;
@@ -30,6 +30,8 @@ interface ParkedEntry {
   readonly attempts: number;
 }
 
+type ParkedCourse = Pick<CourseLabels, "lectureNames" | "paperNames">;
+
 const mostRecentlyParked = (left: ParkedEntry, right: ParkedEntry) => right.parkedAt - left.parkedAt;
 
 const parkedComparators: Readonly<Record<ParkedSort, (left: ParkedEntry, right: ParkedEntry) => number>> = {
@@ -50,30 +52,32 @@ function parkedSummaryText(matched: number, total: number): string {
 function buildParkedEntry(
   question: Question,
   record: ReadonlyRecord,
-  context: {
-    readonly bank: Pick<Bank, "lectureNames">;
-    readonly course: CourseLabels;
-    readonly terms: readonly string[];
-  }
+  context: { readonly course: ParkedCourse; readonly terms: readonly string[] }
 ): ParkedEntry | null {
-  const lecture = question.lecture > 0 ? `Lecture ${String(question.lecture)}` : "Historical material";
+  const lectureName = lectureDisplayName(context.course, question.lecture);
+  const lecture = question.lecture > 0 ? `Lecture ${String(question.lecture)}` : lectureName;
   const format = questionFormat(question).kind === "free-response" ? "Written response" : "Multiple choice";
   const source = originText(question, context.course);
-  const lectureName = lectureDisplayName(context.bank, context.course, question.lecture);
   const text = `${question.stem} ${question.concept || ""} ${source} ${lecture} ${lectureName} ${format}`.toLowerCase();
   if (!context.terms.every(term => text.includes(term))) return null;
-  const parkedAt = record.syncParkedAt || record.syncReviewedAt || Date.parse(record.firstSeen || "") || 0;
-  return { question, source, lecture, format, parkedAt, attempts: record.recallAttempts || 0 };
+  return {
+    question,
+    source,
+    lecture,
+    format,
+    parkedAt: record.syncParkedAt || 0,
+    attempts: record.recallAttempts || 0
+  };
 }
 
 export function selectParked(
-  bank: Pick<BankIndex, "bank" | "questions">,
+  bank: Pick<BankIndex, "questions">,
   records: ReadonlyRecords,
-  options: { readonly course: CourseLabels; readonly filter: ParkedFilter }
+  options: { readonly course: ParkedCourse; readonly filter: ParkedFilter }
 ): ParkedSelection {
   const { course, filter } = options;
   const terms = filter.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const entryContext = { bank: bank.bank, course, terms };
+  const entryContext = { course, terms };
   const entries: ParkedEntry[] = [];
   let total = 0;
   for (const question of bank.questions) {

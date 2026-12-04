@@ -1,6 +1,6 @@
 import { err, invalid, ok, parseJson, type Result } from "../../shared/decode.ts";
 import { noVariants, type BankSource } from "../core/bank.ts";
-import { decodeBank, decodeVariants, withCompatibleEmbeddedFigures, type Variants } from "../core/bank-schema.ts";
+import { decodeBank, decodeVariants, type Variants } from "../core/bank-schema.ts";
 import type { Bank } from "../core/types.ts";
 import type { Http, KeyValueStore } from "./ports.ts";
 import type { StorageKeys } from "./storage-keys.ts";
@@ -36,15 +36,15 @@ export interface BankLoader {
 type FetchProblem = { readonly kind: "unavailable" } | { readonly kind: "failed"; readonly message: string };
 type Defaults = { readonly bank: Bank; readonly variants: Variants };
 
-function decodeCustomBank(text: string, embedded: Bank): Result<Bank> {
+function decodeCustomBank(text: string): Result<Bank> {
   const parsed = parseJson(text);
-  return parsed.ok ? decodeBank(withCompatibleEmbeddedFigures(parsed.value, embedded)) : parsed;
+  return parsed.ok ? decodeBank(parsed.value) : parsed;
 }
 
-function readCustomBank({ local, keys, embedded }: BankLoaderDeps): Result<Bank | null> {
+function readCustomBank({ local, keys }: BankLoaderDeps): Result<Bank | null> {
   const stored = local.read(keys.customBank);
   if (!stored.ok) return invalid(stored.error.message);
-  return stored.value ? decodeCustomBank(stored.value, embedded) : ok(null);
+  return stored.value ? decodeCustomBank(stored.value) : ok(null);
 }
 
 async function fetchJson(deps: BankLoaderDeps, path: string): Promise<Result<unknown, FetchProblem>> {
@@ -63,7 +63,7 @@ async function loadServedBank(deps: BankLoaderDeps): Promise<Result<Bank, BankPr
         ? { kind: "served-bank-unavailable" }
         : { kind: "served-bank-failed", message: served.error.message }
     );
-  const bank = decodeBank(withCompatibleEmbeddedFigures(served.value, deps.embedded));
+  const bank = decodeBank(served.value);
   return bank.ok ? bank : err({ kind: "served-bank-failed", message: bank.error.message });
 }
 
@@ -113,7 +113,7 @@ export function createBankLoader(deps: BankLoaderDeps): BankLoader {
     },
     defaults: () => ({ ...defaults, custom: false }),
     servedDefault: () => defaults.bank !== deps.embedded,
-    decodeCustomBank: text => decodeCustomBank(text, deps.embedded),
+    decodeCustomBank: text => decodeCustomBank(text),
     storedCustomBank() {
       const stored = readCustomBank(deps);
       return stored.ok ? stored.value : null;

@@ -18,6 +18,11 @@ export const minimumRetryDelay = 10;
 type ScopeFilters = Pick<TabView, "lecture" | "origin" | "paper">;
 type ModeScope = Pick<TabView, "mode" | "lecture" | "origin" | "paper">;
 
+export interface OrderOptions {
+  readonly questionOrder: QuestionOrder;
+  readonly random: Random;
+}
+
 export function scopedQuestions(questions: readonly Question[], filters: ScopeFilters): Question[] {
   return questions.filter(question => {
     if (filters.lecture !== "all" && filters.lecture !== String(question.lecture)) return false;
@@ -93,8 +98,13 @@ function reorderableUnseen(item: SessionItem | undefined, study: StudyState, ban
   return question && isUnseen(record) && eligible(record, "practice") ? question : null;
 }
 
-export function updateSavedStudyOrder(session: Session, study: StudyState, bank: BankIndex, random: Random): void {
-  if (session.questionOrder === study.questionOrder) return;
+export function updateSavedStudyOrder(
+  session: Session,
+  study: StudyState,
+  bank: BankIndex,
+  options: OrderOptions
+): void {
+  if (session.questionOrder === options.questionOrder) return;
   const positions: number[] = [];
   const unseen: Question[] = [];
   const start = session.index + (session.feedback ? 1 : 0);
@@ -105,12 +115,12 @@ export function updateSavedStudyOrder(session: Session, study: StudyState, bank:
       unseen.push(question);
     }
   }
-  const ordered = orderNewQuestions(unseen, study.questionOrder, random);
+  const ordered = orderNewQuestions(unseen, options.questionOrder, options.random);
   positions.forEach((position, offset) => {
     const question = ordered[offset];
     if (question) session.items[position] = { id: question.id, retry: false };
   });
-  session.questionOrder = study.questionOrder;
+  session.questionOrder = options.questionOrder;
 }
 
 export function prioritizeRequestedReviews(session: Session, study: StudyState, bank: BankIndex): void {
@@ -133,13 +143,13 @@ export function prioritizeRequestedReviews(session: Session, study: StudyState, 
   session.items = [...session.items.slice(0, pending), ...items, ...remaining];
 }
 
-export function startPracticeSession(study: StudyState, bank: BankIndex, random: Random): Session {
+export function startPracticeSession(study: StudyState, bank: BankIndex, options: OrderOptions): Session {
   const available = scopedQuestions(bank.questions, study).filter(q => readyForStudy(study.records[q.id], study.day));
   const due = diversify(available.filter(q => isDue(study.records[q.id], study.day)));
   const unseen = orderNewQuestions(
     available.filter(q => !isDue(study.records[q.id], study.day)),
-    study.questionOrder,
-    random
+    options.questionOrder,
+    options.random
   );
   const dueDate = (question: Question) => study.records[question.id]?.due || study.day;
   due.sort((a, b) => dueDate(a).localeCompare(dueDate(b)));
@@ -150,7 +160,7 @@ export function startPracticeSession(study: StudyState, bank: BankIndex, random:
     if (dueCard) items.push({ id: dueCard.id, retry: false });
     if (unseenCard) items.push({ id: unseenCard.id, retry: false });
   }
-  const session: Session = { questionOrder: study.questionOrder, items, index: 0, selected: null, feedback: null };
+  const session: Session = { questionOrder: options.questionOrder, items, index: 0, selected: null, feedback: null };
   prioritizeRequestedReviews(session, study, bank);
   study.sessions[currentKey(study)] = session;
   return session;

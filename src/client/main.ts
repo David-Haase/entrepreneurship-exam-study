@@ -48,7 +48,7 @@ const dom = collectDom(document);
 const embeddedBank = decodeEmbeddedBank(dom.questions.textContent || "");
 const pageUrl = () => window.location.href;
 const platform = browserStorage();
-const keys = storageKeys("tum-entrepreneurship", embeddedBank.id);
+const keys = storageKeys(course.id, embeddedBank.id);
 const preferences = createPreferences(platform.local, keys);
 const device = createDeviceKey(platform.local, keys, cryptoRandom);
 const loader = createBankLoader({ http: browserHttp, local: platform.local, keys, embedded: embeddedBank, pageUrl });
@@ -58,7 +58,7 @@ const store = createProgressStore({
   storage: platform,
   keys,
   device,
-  course: { id: embeddedBank.id, aliases: embeddedBank.preservedProgressSignatures },
+  course: { bankId: embeddedBank.id, examDate: course.examDate },
   clock: systemClock,
   storedCustomBank: () => loader.storedCustomBank(),
   report: error => {
@@ -71,9 +71,8 @@ const store = createProgressStore({
       layout.showConfiguredBank(bank, report);
     },
     staleTab: () => {
-      const bank = store.bank();
       dom["bank-status"].textContent =
-        `${bank ? bank.bank.title : embeddedBank.title} changed in another tab. Reload this page to continue with the current question bank.`;
+        `${course.title} changed in another tab. Reload this page to continue with the current question bank.`;
     },
     storageSaved: saved => {
       dom["storage-note"].hidden = saved;
@@ -88,7 +87,6 @@ const sync = createSyncClient({
   http: browserHttp,
   device,
   store,
-  bankRevision: embeddedBank.revision || "",
   pageUrl,
   hooks: {
     status: status => {
@@ -112,6 +110,7 @@ const dispatchView = (action: ViewAction) => {
 const controller = createStudyController({
   store,
   sync,
+  questionOrder: () => preferences.get("questionOrder"),
   course,
   clock: systemClock,
   random,
@@ -130,7 +129,7 @@ const controller = createStudyController({
   }
 });
 
-const layout = createLayoutUi({ dom, course, preferences, cardHost, dispatchView });
+const layout = createLayoutUi({ dom, course, preferences, cardHost, render, dispatchView });
 const parked = createParkedScreen({ dom, course, store, cardHost, render, dispatchView });
 const progress = createProgressScreen({ dom, course, store, preferences, cardHost, render, dispatchView });
 const settings = createSettingsScreen({ dom, store, loader, sync, cardHost, render });

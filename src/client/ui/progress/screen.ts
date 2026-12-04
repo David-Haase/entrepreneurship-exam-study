@@ -121,7 +121,7 @@ function renderProgressStats(state: ProgressState, cards: readonly Question[], v
   dom["history-repeat"].textContent = summary.repeated;
   dom["history-recalled"].textContent = summary.recalled;
   state.chart.render(cards, view.study);
-  const lectureRows = selectLectureBreakdown(cards, view.bank.bank, view.study.records, {
+  const lectureRows = selectLectureBreakdown(cards, view.study.records, {
     day: view.study.day,
     course
   });
@@ -151,7 +151,6 @@ function renderHistoryList(state: ProgressState, cards: readonly Question[], stu
   dom["history-status"].replaceChildren(
     ...result.statusOptions.map(option => new Option(option.label, option.value, false, option.selected))
   );
-  dom["history-wrong-note"].hidden = !state.wrongOnly;
   renderStatusChart(dom, result.counts, result.ring, state.status);
   const doc = dom["history-list"].ownerDocument;
   dom["history-list"].replaceChildren(...result.rows.map(row => buildHistoryRow(doc, row)));

@@ -5,13 +5,9 @@ import type { CourseLabels } from "../../src/client/core/labels.ts";
 import { createProgressStore } from "../../src/client/state/progress-store.ts";
 import { storageKeys } from "../../src/client/state/storage-keys.ts";
 import { createStudyController } from "../../src/client/state/study-controller.ts";
-import { course, memoryStorage, testBank } from "./fakes.ts";
+import { course, memoryStorage, sampleCourseLabels, testBank } from "./fakes.ts";
 
-const sampleCourse: CourseLabels = {
-  lectureNames: { "1": "Intro" },
-  nameOnlyLectures: [0],
-  paperNames: {}
-};
+const sampleCourse: CourseLabels = sampleCourseLabels;
 
 function makeController() {
   const { local, storage } = memoryStorage();
@@ -37,6 +33,7 @@ function makeController() {
   const controller = createStudyController({
     store,
     sync: { queue: () => events.push("sync") },
+    questionOrder: () => "slide",
     course: sampleCourse,
     clock: { now: () => 10_000, date: () => new Date(2026, 11, 1, 10, 0), preciseNow: () => 10_000.5 },
     random: () => 0.1,

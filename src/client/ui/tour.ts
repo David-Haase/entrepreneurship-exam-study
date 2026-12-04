@@ -1,4 +1,4 @@
-import type { CourseMeta } from "../../shared/course.ts";
+import type { CourseMeta, TourPracticeQuestion } from "../../shared/course.ts";
 import { isOneOf } from "../../shared/decode.ts";
 import { sampleQuestion, shuffleOptionOrder } from "../core/card.ts";
 import { examWordingLabel, sampleBadgeText } from "../core/card-view.ts";
@@ -49,6 +49,29 @@ interface TourState {
 const tourReviewHint = "Missed answers come back later in the session or the next day.";
 const tourDevicesHint =
   "Copy your private resume link here or at the top of the page and open it on another device. Settings also lets you adjust review timing and back up your progress.";
+
+function populatePracticeQuestion(dom: Dom, question: TourPracticeQuestion): HTMLButtonElement[] {
+  const doc = dom["quick-tour"].ownerDocument;
+  dom["tour-prompt"].textContent = question.stem;
+  const slideLabel = doc.createElement("strong");
+  slideLabel.textContent = "Example slide.";
+  dom["tour-slide"].replaceChildren(slideLabel, doc.createTextNode(` ${question.slideExcerpt}`));
+  const buttons = question.options.map((option, index) => {
+    const button = doc.createElement("button");
+    button.className = "choice-row";
+    button.type = "button";
+    button.dataset["tourAnswer"] = String(index);
+    button.setAttribute("aria-keyshortcuts", String(index + 1));
+    const letter = doc.createElement("span");
+    letter.className = "choice-letter";
+    letter.setAttribute("aria-hidden", "true");
+    letter.textContent = String(index + 1);
+    button.append(letter, doc.createTextNode(option));
+    return button;
+  });
+  dom["tour-peek"].before(...buttons);
+  return buttons;
+}
 
 function renderTourSample(state: TourState): void {
   const { dom, store } = state.deps;
@@ -164,21 +187,22 @@ function closeQuickTour(state: TourState): void {
 }
 
 function answerTourQuestion(state: TourState, choice: number | null): void {
-  const { dom } = state.deps;
+  const { dom, course } = state.deps;
   if (state.step !== 0 || state.answered) return;
   state.answered = true;
+  const { answer: correctIndex, assistedFeedback, correctFeedback, incorrectFeedback } = course.tour.question;
   for (const button of state.answers) {
     button.disabled = true;
     const answer = Number(button.dataset["tourAnswer"]);
-    button.classList.toggle("choice-correct", answer === 2);
-    button.classList.toggle("choice-incorrect", choice === answer && answer !== 2);
+    button.classList.toggle("choice-correct", answer === correctIndex);
+    button.classList.toggle("choice-incorrect", choice === answer && answer !== correctIndex);
   }
   const feedback = dom["tour-score"];
   feedback.textContent = state.slideRevealed
-    ? "Practiced with slide. Revenue Streams is the answer. In Study, this card comes back for another try."
-    : choice === 2
-      ? "Correct. Revenue Streams captures how the business gets paid."
-      : "The answer is Revenue Streams. The other blocks describe who you serve, how you reach them, or what you need.";
+    ? assistedFeedback
+    : choice === correctIndex
+      ? correctFeedback
+      : incorrectFeedback;
   dom["tour-peek"].hidden = true;
   feedback.hidden = false;
   feedback.focus();
@@ -211,53 +235,38 @@ function advanceTourStep(state: TourState): void {
   else closeQuickTour(state);
 }
 
-function resolveStepZeroKey(state: TourState, key: string): (() => void) | null {
+function handleStepZeroKey(state: TourState, key: string): boolean {
   if (/^[1-4]$/.test(key)) {
     const button = state.answers[Number(key) - 1];
-    return button
-      ? () => {
-          answerTourQuestion(state, Number(button.dataset["tourAnswer"]));
-        }
-      : null;
+    if (!button) return false;
+    answerTourQuestion(state, Number(button.dataset["tourAnswer"]));
+    return true;
   }
-  if (key === "5") {
-    return () => {
-      peekTourSlide(state);
-    };
-  }
-  return null;
+  if (key !== "5") return false;
+  peekTourSlide(state);
+  return true;
 }
 
-function resolveStepOneKey(state: TourState, key: string): (() => void) | null {
+function handleStepOneKey(state: TourState, key: string): boolean {
   const lower = key.toLowerCase();
   if (lower === "r") {
-    return () => {
-      queueTourSample(state.deps.dom);
-    };
+    queueTourSample(state.deps.dom);
+    return true;
   }
   if (lower === "f" && state.deps.preferences.get("shortcuts")) {
-    return () => {
-      expandTourSlide(state.deps);
-    };
+    expandTourSlide(state.deps);
+    return true;
   }
-  return null;
+  return false;
 }
 
-function resolveTourKeyAction(state: TourState, event: KeyboardEvent): (() => void) | null {
-  const stepAction =
-    state.step === 0 && !state.answered
-      ? resolveStepZeroKey(state, event.key)
-      : state.step === 1
-        ? resolveStepOneKey(state, event.key)
-        : null;
-  if (stepAction) return stepAction;
+function handleTourKey(state: TourState, event: KeyboardEvent): boolean {
+  if (state.step === 0 && !state.answered && handleStepZeroKey(state, event.key)) return true;
+  if (state.step === 1 && handleStepOneKey(state, event.key)) return true;
   const onButton = event.target instanceof Element && Boolean(event.target.closest("button"));
-  if ((event.key === "Enter" || event.key === " ") && !onButton) {
-    return () => {
-      advanceTourStep(state);
-    };
-  }
-  return null;
+  if ((event.key !== "Enter" && event.key !== " ") || onButton) return false;
+  advanceTourStep(state);
+  return true;
 }
 
 function bindEvents(state: TourState): void {
@@ -302,10 +311,7 @@ function bindEvents(state: TourState): void {
   });
   dialog.addEventListener("keydown", event => {
     if (ignoredKey(event)) return;
-    const action = resolveTourKeyAction(state, event);
-    if (!action) return;
-    event.preventDefault();
-    action();
+    if (handleTourKey(state, event)) event.preventDefault();
   });
 }
 
@@ -318,6 +324,7 @@ function previewMode(state: TourState): Mode | null {
 export function createTourUi(deps: TourDeps): TourUi {
   const dialog = deps.dom["quick-tour"];
   const allSections = queryAll(dialog, "[data-tour-step]", HTMLElement);
+  const answers = populatePracticeQuestion(deps.dom, deps.course.tour.question);
   const state: TourState = {
     deps,
     allSections,
@@ -328,7 +335,7 @@ export function createTourUi(deps: TourDeps): TourUi {
       "progress-tools": deps.dom["progress-tools"]
     },
     sections: allSections,
-    answers: queryAll(dialog, "[data-tour-answer]", HTMLButtonElement),
+    answers,
     step: 0,
     answered: false,
     slideRevealed: false,

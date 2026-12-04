@@ -216,7 +216,6 @@
                   </div>
                   <p id="explanation-label" class="feedback-note" hidden></p>
                   <p id="explanation" class="explanation"></p>
-                  <p id="dispute-note" class="feedback-note" hidden></p>
                   <p id="schedule" class="schedule"></p>
                   <div id="self-rating" class="self-rating" hidden role="group" aria-label="Self-assess your answer">
                     <button class="button button-secondary" type="button" data-self-rating="hard">
@@ -391,12 +390,11 @@
                 <option value="lecture">Lecture order</option>
               </select>
               <label class="history-wrong-filter">
-                <input id="history-wrong" type="checkbox" aria-describedby="history-wrong-note" />
+                <input id="history-wrong" type="checkbox" />
                 Wrong before
               </label>
             </div>
             <p id="history-count" class="history-meta" role="status"></p>
-            <p id="history-wrong-note" class="history-meta" hidden>Some mistakes from older sessions may be missing.</p>
             <ul id="history-list" class="history-list"></ul>
           </section>
 
@@ -488,7 +486,9 @@
                   <label class="settings-check"
                     ><input id="settings-shortcuts" type="checkbox" checked /> Enable study keyboard shortcuts</label
                   >
-                  <p class="settings-note">Preview, sources and shortcuts are remembered in this browser.</p>
+                  <p class="settings-note">
+                    Question order, preview, sources and shortcuts are remembered in this browser.
+                  </p>
                   <div id="sample-settings" hidden>
                     <label class="settings-check"
                       ><input id="sample-questions" type="checkbox" checked aria-describedby="sample-settings-note" />
@@ -557,14 +557,7 @@
                   <pre>
 {
   "schemaVersion": 1,
-  "id": "my-entrepreneurship-bank",
-  "title": "My study bank",
-  "examDate": "2026-12-11",
-  "lectureNames": {"1": "Introduction"},
-  "sourceFiles": {
-    "slides": {"1": "slides/L1.pdf"},
-    "papers": {"S24": "papers/S24.pdf"}
-  },
+  "id": "my-study-bank",
   "questions": [{
     "id": "G1-001", "lecture": 1, "kind": "generated",
     "stem": "Which answer is correct?", "options": ["A", "B", "C", "D"],
@@ -632,24 +625,9 @@
       <header class="tour-top"><span>Quick tour</span><span id="tour-counter"></span></header>
       <h2 id="tour-title" tabindex="-1"></h2>
       <section data-tour-step data-tour-mode="practice" data-tour-title="Try a sample question">
-        <p class="tour-prompt">Which Business Model Canvas block describes how a business earns money?</p>
-        <p id="tour-slide" class="tour-example" tabindex="-1" hidden>
-          <strong>Example slide.</strong> Revenue Streams describes the money a business earns from each customer
-          segment.
-        </p>
+        <p id="tour-prompt" class="tour-prompt"></p>
+        <p id="tour-slide" class="tour-example" tabindex="-1" hidden></p>
         <div class="tour-choices">
-          <button class="choice-row" type="button" data-tour-answer="1" aria-keyshortcuts="1">
-            <span class="choice-letter" aria-hidden="true">1</span>Customer Segments
-          </button>
-          <button class="choice-row" type="button" data-tour-answer="2" aria-keyshortcuts="2">
-            <span class="choice-letter" aria-hidden="true">2</span>Revenue Streams
-          </button>
-          <button class="choice-row" type="button" data-tour-answer="3" aria-keyshortcuts="3">
-            <span class="choice-letter" aria-hidden="true">3</span>Channels
-          </button>
-          <button class="choice-row" type="button" data-tour-answer="4" aria-keyshortcuts="4">
-            <span class="choice-letter" aria-hidden="true">4</span>Key Resources
-          </button>
           <button id="tour-peek" class="choice-row" type="button" aria-keyshortcuts="5">
             <span class="choice-letter" aria-hidden="true">5</span><span id="tour-peek-label">Practice with slide</span>
           </button>

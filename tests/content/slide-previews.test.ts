@@ -23,7 +23,8 @@ test("render-slide-previews reproduces the committed previews byte for byte", ()
       { lecture: 6, page: 41 }
     ];
     const bank = path.join(directory, "bank.json");
-    writeFileSync(bank, JSON.stringify({ sourceFiles: loadCourse().bank.sourceFiles, questions }));
+    writeFileSync(path.join(directory, "course.json"), JSON.stringify({ sourceFiles: loadCourse().meta.sourceFiles }));
+    writeFileSync(bank, JSON.stringify({ questions }));
     execFileSync(process.execPath, [script, bank, directory]);
     const rendered = path.join(directory, "slide-previews");
     assert.deepEqual(readdirSync(rendered).sort(), ["L1-27.webp", "L6-29.webp", "L6-41.webp"]);

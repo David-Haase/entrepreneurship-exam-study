@@ -5,13 +5,15 @@ import { explanationForDisplay, shuffleOptionOrder, studySampleNumber } from "..
 import type { CourseLabels } from "../../src/client/core/labels.ts";
 import { defaultSamplingPreferences } from "../../src/client/core/records.ts";
 import { primarySlide, resolveCitations, slidePreviewAsset } from "../../src/client/core/sources.ts";
-import type { Bank, ScenarioSample, Session, SessionItem } from "../../src/client/core/types.ts";
+import type { ScenarioSample, Session, SessionItem } from "../../src/client/core/types.ts";
 import { question } from "./fakes.ts";
 
 const sampleCourse: CourseLabels = {
+  title: "Sample course",
   lectureNames: { "1": "Introduction", "2": "Opportunity" },
   nameOnlyLectures: [0],
-  paperNames: { S24: "Summer 2024" }
+  paperNames: { S24: "Summer 2024" },
+  sourceFiles: { slides: { "1": "slides/L1.pdf", "2": "../evil.pdf" }, papers: { S24: "papers/S24.pdf" } }
 };
 
 const variantPair: readonly ScenarioSample[] = [
@@ -31,7 +33,7 @@ test("shuffleOptionOrder returns a permutation keeping All/None of the above las
   assert.deepEqual(order.slice(-2), [1, 3]);
 });
 
-test("explanationForDisplay renumbers Option references and course-specific phrasing", () => {
+test("explanationForDisplay renumbers Option references and applies course explanation overrides", () => {
   const order = [2, 0, 3, 1];
   const generic = explanationForDisplay(
     { id: "G1", explanation: "Option A is wrong, while options B and C differ from option D." },
@@ -39,14 +41,12 @@ test("explanationForDisplay renumbers Option references and course-specific phra
   );
   assert.equal(generic, "Option 2 is wrong, while options 4 and 1 differ from option 3.");
 
-  const w23 = explanationForDisplay(
-    { id: "W23-24", explanation: "There is novelty in C and B captures the three activities." },
-    order
+  const overridden = explanationForDisplay(
+    { id: "W23-24", explanation: "Raw explanation without option wording." },
+    order,
+    { "W23-24": "There is novelty in option C and Option B captures the three activities." }
   );
-  assert.equal(w23, "There is novelty in option 1 and Option 4 captures the three activities.");
-
-  const s25 = explanationForDisplay({ id: "S25-1", explanation: "Both B and C are supported." }, order);
-  assert.equal(s25, "Both options 4 and 1 are supported.");
+  assert.equal(overridden, "There is novelty in option 1 and Option 4 captures the three activities.");
 });
 
 test("studySampleNumber rotates 1-2-3-1 by recallCorrect, returns 0 when ineligible/off/preview, and resets optionOrder across variants", () => {
@@ -150,9 +150,6 @@ test("studySampleNumber keeps sampleNumber 0 when sampling turns off then back o
 });
 
 test("resolveCitations follows lecture -> prompt -> additional precedence, omits unsafe paths, and maps slide preview assets", () => {
-  const bank: Pick<Bank, "lectureNames" | "sourceFiles"> = {
-    sourceFiles: { slides: { "1": "slides/L1.pdf", "2": "../evil.pdf" }, papers: { S24: "papers/S24.pdf" } }
-  };
   const withLecture = question("Q1", {
     lecture: 1,
     page: 7,
@@ -160,7 +157,7 @@ test("resolveCitations follows lecture -> prompt -> additional precedence, omits
     slideSourcePage: 3,
     additionalSlideSources: [{ lecture: 1, page: 9 }]
   });
-  assert.equal(primarySlide(resolveCitations(withLecture, bank, sampleCourse, false))?.href, "slides/L1.pdf#page=7");
+  assert.equal(primarySlide(resolveCitations(withLecture, sampleCourse, false))?.href, "slides/L1.pdf#page=7");
 
   const withPromptOnly = question("Q2", {
     lecture: 1,
@@ -169,7 +166,7 @@ test("resolveCitations follows lecture -> prompt -> additional precedence, omits
     slideSourcePage: 4,
     additionalSlideSources: [{ lecture: 1, page: 9 }]
   });
-  assert.equal(primarySlide(resolveCitations(withPromptOnly, bank, sampleCourse, false))?.href, "slides/L1.pdf#page=4");
+  assert.equal(primarySlide(resolveCitations(withPromptOnly, sampleCourse, false))?.href, "slides/L1.pdf#page=4");
 
   const withAdditionalOnly = question("Q3", {
     lecture: 1,
@@ -177,13 +174,10 @@ test("resolveCitations follows lecture -> prompt -> additional precedence, omits
     slideTitle: "",
     additionalSlideSources: [{ lecture: 1, page: 9, title: "Extra slide" }]
   });
-  assert.equal(
-    primarySlide(resolveCitations(withAdditionalOnly, bank, sampleCourse, false))?.href,
-    "slides/L1.pdf#page=9"
-  );
+  assert.equal(primarySlide(resolveCitations(withAdditionalOnly, sampleCourse, false))?.href, "slides/L1.pdf#page=9");
 
   const unsafePath = question("Q4", { lecture: 2, page: 5, slideTitle: "Unsafe" });
-  const unsafeCitations = resolveCitations(unsafePath, bank, sampleCourse, false);
+  const unsafeCitations = resolveCitations(unsafePath, sampleCourse, false);
   assert.equal(unsafeCitations.lecture.kind, "text");
   assert.equal(primarySlide(unsafeCitations), null);
 

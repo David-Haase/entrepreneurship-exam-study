@@ -1,5 +1,5 @@
 import { isOneOf } from "../../shared/decode.ts";
-import { chartViews, type ChartView } from "../core/types.ts";
+import { chartViews, questionOrders, type ChartView, type QuestionOrder } from "../core/types.ts";
 import type { KeyValueStore } from "./ports.ts";
 import type { PreferenceName, StorageKeys } from "./storage-keys.ts";
 
@@ -8,6 +8,7 @@ export interface PreferenceValues {
   readonly sourcesOpen: boolean;
   readonly slidePreview: boolean | null;
   readonly shortcuts: boolean;
+  readonly questionOrder: QuestionOrder;
   readonly chartView: ChartView | null;
   readonly tourSeen: boolean;
 }
@@ -26,6 +27,7 @@ const codecs: { readonly [K in PreferenceName]: Codec<PreferenceValues[K]> } = {
     encode: value => (value === null ? null : String(value))
   },
   shortcuts: { decode: text => text !== "false", encode: String },
+  questionOrder: { decode: text => (isOneOf(questionOrders, text) ? text : "slide"), encode: value => value },
   chartView: { decode: text => (isOneOf(chartViews, text) ? text : null), encode: value => value },
   tourSeen: { decode: text => text === "seen", encode: value => (value ? "seen" : null) }
 };
@@ -70,6 +72,7 @@ export function createPreferences(local: KeyValueStore, keys: StorageKeys): Pref
     sourcesOpen: cell("sourcesOpen"),
     slidePreview: cell("slidePreview"),
     shortcuts: cell("shortcuts"),
+    questionOrder: cell("questionOrder"),
     chartView: cell("chartView"),
     tourSeen: cell("tourSeen")
   };

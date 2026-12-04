@@ -1,4 +1,4 @@
-import { parseSavedProgress, savedProgressJson, type ProgressSlot, type ProgressStore } from "./api.ts";
+import { parseSavedProgress, type ProgressSlot, type ProgressStore } from "./api.ts";
 
 /** Keeps progress in memory with the same compare-and-swap rules as the S3 store. */
 export function createMemoryProgressStore(): ProgressStore {
@@ -11,10 +11,10 @@ export function createMemoryProgressStore(): ProgressStore {
 
   return {
     read: slot => Promise.resolve(load(keyOf(slot))),
-    write(slot, revision, recordsJson) {
+    write(slot, revision, documentJson) {
       const key = keyOf(slot);
       const current = (load(key)?.revision ?? 0) === revision;
-      if (current) saved.set(key, savedProgressJson(revision, recordsJson));
+      if (current) saved.set(key, documentJson);
       return Promise.resolve(current);
     }
   };

@@ -6,20 +6,17 @@ import { applyStudyAction, type StudyActionContext } from "../../src/client/core
 import type { Question, StudyState } from "../../src/client/core/types.ts";
 import { applyViewAction } from "../../src/client/core/view-actions.ts";
 import { createTabView } from "../../src/client/core/view-state.ts";
-import { indexOf, question } from "./fakes.ts";
+import { indexOf, question, sampleCourseLabels } from "./fakes.ts";
 
-const sampleCourse: CourseLabels = {
-  lectureNames: { "1": "Intro" },
-  nameOnlyLectures: [0],
-  paperNames: { S24: "Summer 2024" }
-};
+const sampleCourse: CourseLabels = sampleCourseLabels;
 
 function setup(questions: Question[], studyOverrides: Partial<StudyState> = {}) {
-  const bank = indexOf({ schemaVersion: 1, id: "act-bank", title: "Action bank", questions });
+  const bank = indexOf({ schemaVersion: 1, id: "act-bank", questions });
   let seq = 0;
   const context: StudyActionContext = {
     bank,
     sampling: defaultSamplingPreferences(),
+    questionOrder: "slide",
     course: sampleCourse,
     env: {
       now: () => 5000,
@@ -158,8 +155,6 @@ test("applyViewAction validates filter bounds and sets settings focus on mode sw
   assert.equal(applyViewAction(study, viewContext, { type: "set-lecture", lecture: "2" }).kind, "changed");
   assert.equal(study.lecture, "2");
   assert.equal(applyViewAction(study, viewContext, { type: "set-paper", paper: "NOPE" }).kind, "ignored");
-  assert.equal(applyViewAction(study, viewContext, { type: "set-question-order", order: "shuffle" }).kind, "changed");
-  assert.equal(study.questionOrder, "shuffle");
   assert.deepEqual(applyViewAction(study, viewContext, { type: "set-mode", mode: "settings" }), {
     kind: "changed",
     focus: "settings-title",

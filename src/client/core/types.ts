@@ -1,3 +1,7 @@
+import type { ReviewSettings, SamplingPreference, SamplingPreferences } from "../../shared/progress.ts";
+
+export type { ReviewSettings, SamplingPreference, SamplingPreferences };
+
 export type Random = () => number;
 
 export type QuestionKind = "original" | "generated" | "lecture";
@@ -16,6 +20,7 @@ export interface SlideSource {
   readonly lecture: number;
   readonly page: number;
   readonly title?: string;
+  readonly stem?: string;
 }
 
 export interface Question {
@@ -46,29 +51,13 @@ export interface Question {
   readonly contextTitle?: string;
   readonly selfAssess?: boolean;
   readonly ungraded?: boolean;
-  readonly disputed?: boolean;
-  readonly disputeNote?: string;
-}
-
-export interface FigureFallback {
-  readonly path: string;
-  readonly figureRevision: string;
-  readonly data: string;
+  readonly relatedOriginals?: readonly string[];
 }
 
 export interface Bank {
   readonly schemaVersion: 1;
   readonly id: string;
-  readonly title: string;
   readonly questions: readonly Question[];
-  readonly examDate?: string;
-  readonly lectureNames?: Readonly<Record<string, string>>;
-  readonly sourceFiles?: {
-    readonly slides?: Readonly<Record<string, string>>;
-    readonly papers?: Readonly<Record<string, string>>;
-  };
-  readonly figureFallbacks?: Readonly<Record<string, FigureFallback>>;
-  readonly preservedProgressSignatures?: Readonly<Record<string, string>>;
   readonly revision?: string;
 }
 
@@ -82,10 +71,8 @@ export interface ScenarioSample {
 
 export interface ProgressRecord {
   firstSeen?: string;
-  firstSeenDay?: string;
   lastReviewed?: string;
   due?: string;
-  stage?: number;
   recallStreak?: number;
   recallAttempts?: number;
   recallCorrect?: number;
@@ -102,23 +89,6 @@ export interface ProgressRecord {
 
 export type ReadonlyRecord = DeepReadonly<ProgressRecord>;
 export type ReadonlyRecords = Readonly<Record<string, ReadonlyRecord | undefined>>;
-
-export interface ReviewSettings {
-  readonly mode: "fixed" | "growing";
-  readonly days: number;
-  readonly retry: boolean;
-  readonly updatedAt: number;
-}
-
-export interface SamplingPreference {
-  readonly enabled: boolean;
-  readonly updatedAt: number;
-}
-
-export interface SamplingPreferences {
-  readonly sampling: SamplingPreference;
-  readonly examSamples: SamplingPreference;
-}
 
 export interface Draft {
   text: string;
@@ -142,8 +112,6 @@ export interface Feedback {
   assisted?: boolean;
   awaitingSelfRating?: boolean;
   sample?: number;
-  sampleTitle?: string;
-  sampleSelected?: number | null;
 }
 
 export type DeepReadonly<T> = T extends (...args: never[]) => unknown
@@ -199,7 +167,6 @@ export interface TabView {
   lecture: string;
   origin: "all" | QuestionKind;
   paper: string;
-  questionOrder: QuestionOrder;
   historySort: HistorySort;
   parkedSort: ParkedSort;
   sessions: Record<string, Session>;

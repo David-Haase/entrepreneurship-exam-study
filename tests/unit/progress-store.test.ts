@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { noVariants } from "../../src/client/core/bank.ts";
+import { createPreferences } from "../../src/client/state/preferences.ts";
 import { createProgressStore } from "../../src/client/state/progress-store.ts";
-import { storageKeys } from "../../src/client/state/storage-keys.ts";
+import { classifyStorageChange, storageKeys } from "../../src/client/state/storage-keys.ts";
 import { course, indexOf, memoryStorage, settle, testBank } from "./fakes.ts";
 
 const deviceKey = "a".repeat(64);
@@ -70,6 +71,81 @@ test("progress that cannot be read is never overwritten and keeps the study stat
   assert.equal(local.items.get(profile.progress), "{ broken");
   assert.equal(store.persistStatus(), "corrupt-storage");
   assert.deepEqual(events, ["corrupt", "configured", "saved"]);
+});
+
+test("a realistic previous-version localStorage payload upgrades cleanly without triggering corrupt-storage", async () => {
+  const { local, store, events, configure } = setup();
+  const previousStored = {
+    records: {
+      Q1: {
+        firstSeen: "2026-12-01",
+        firstSeenDay: "2026-12-01",
+        lastReviewed: "2026-12-02",
+        due: "2026-12-06",
+        stage: 2,
+        recallStreak: 2,
+        recallAttempts: 2,
+        recallCorrect: 2,
+        practiceCount: 2,
+        syncReviewedAt: 1_796_200_000_000,
+        lastResult: "correct"
+      },
+      Q2: {
+        firstSeen: "2026-12-01",
+        firstSeenDay: "2026-12-01",
+        stage: 1,
+        recallAttempts: 1,
+        practiceCount: 1,
+        syncReviewedAt: 1_796_100_000_000
+      }
+    },
+    reviewSettings: { mode: "growing", days: 21, retry: true, updatedAt: 0 },
+    questionSignatures: { Q1: signature("Q1"), Q2: "outdated-signature" },
+    bankRevision: "previous-bank-revision"
+  };
+  local.items.set(profile.progress, JSON.stringify(previousStored));
+
+  configure();
+  assert.equal(store.persistStatus(), "ok");
+  assert.equal(events.includes("corrupt"), false);
+  assert.deepEqual(store.study()?.records["Q1"], {
+    firstSeen: "2026-12-01",
+    lastReviewed: "2026-12-02",
+    due: "2026-12-06",
+    recallStreak: 2,
+    recallAttempts: 2,
+    recallCorrect: 2,
+    practiceCount: 2,
+    syncReviewedAt: 1_796_200_000_000,
+    lastResult: "correct"
+  });
+  assert.equal(store.study()?.records["Q2"], undefined);
+
+  store.save();
+  await settle();
+  const upgraded = JSON.parse(local.items.get(profile.progress) ?? "{}") as {
+    records: Record<string, Record<string, unknown>>;
+    bankRevision: string;
+  };
+  assert.equal(upgraded.bankRevision, indexOf().revision);
+  assert.equal(upgraded.records["Q1"]?.["firstSeenDay"], undefined);
+  assert.equal(upgraded.records["Q1"]?.["stage"], undefined);
+  assert.equal(upgraded.records["Q2"], undefined);
+});
+
+test("questionOrder is persisted in Preferences and routed on cross-tab storage events", () => {
+  const { local } = memoryStorage();
+  const prefs = createPreferences(local, keys);
+  assert.equal(prefs.get("questionOrder"), "slide");
+  prefs.set("questionOrder", "shuffle");
+  assert.equal(local.items.get(keys.preferences.questionOrder), "shuffle");
+  assert.equal(createPreferences(local, keys).get("questionOrder"), "shuffle");
+  assert.deepEqual(classifyStorageChange(keys, keys.preferences.questionOrder, profile), {
+    kind: "preference",
+    name: "questionOrder"
+  });
+  prefs.receive("questionOrder", "slide");
+  assert.equal(prefs.get("questionOrder"), "slide");
 });
 
 test("a save first merges what another tab stored, so neither tab's answer is lost", async () => {

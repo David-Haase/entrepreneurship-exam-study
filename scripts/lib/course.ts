@@ -11,7 +11,7 @@ const contentRoot = path.resolve(import.meta.dirname, "../../content/courses");
 
 export interface Course {
   bank: Bank;
-  /** Served as /questions.json, byte-identical to the historical build output. */
+  /** Served as /questions.json. */
   bankJson: string;
   /** Served as /variants_patch.json. */
   variantsJson: string;
@@ -68,7 +68,7 @@ function listFiles(directory: string, prefix = ""): string[] {
   );
 }
 
-/** A file the bank links, the path pattern it must match and the problems it can have. */
+/** A file the course links, the path pattern it must match and the problems it can have. */
 interface Link {
   file: string;
   pattern: RegExp;
@@ -76,9 +76,9 @@ interface Link {
   missing: string;
 }
 
-function pdfLinks(bank: Bank): Link[] {
+function pdfLinks(meta: CourseMeta): Link[] {
   return (["slides", "papers"] as const).flatMap(group =>
-    Object.values(bank.sourceFiles?.[group] ?? {}).map(file => ({
+    Object.values(meta.sourceFiles[group]).map(file => ({
       file,
       pattern: new RegExp(`^${group}/[A-Za-z0-9_-]+\\.pdf$`),
       invalid: `Invalid course PDF path ${file}`,
@@ -118,7 +118,7 @@ function unexpectedFiles(publicDir: string, linked: ReadonlySet<string>): string
 export function courseProblems(course: Course, id = defaultCourseId): string[] {
   const { publicDir } = coursePaths(id);
   const isFile = (file: string) => statSync(path.join(publicDir, file), { throwIfNoEntry: false })?.isFile() === true;
-  const links = [...pdfLinks(course.bank), ...figureLinks(course.bank)];
+  const links = [...pdfLinks(course.meta), ...figureLinks(course.bank)];
   return [
     ...metaProblems(course, id, isFile),
     ...links.flatMap(link => linkProblems(link, isFile)),
@@ -126,28 +126,19 @@ export function courseProblems(course: Course, id = defaultCourseId): string[] {
   ];
 }
 
-function identityProblems({ bank, meta }: Course, id: string): string[] {
-  return [
-    ...(meta.id === id ? [] : [`course.json id ${meta.id} differs from its folder ${id}`]),
-    ...(meta.title === bank.title ? [] : [`course.json title ${meta.title} differs from the bank's ${bank.title}`]),
-    ...(meta.examDate === (bank.examDate ?? null)
-      ? []
-      : [`course.json examDate ${String(meta.examDate)} differs from the bank's ${String(bank.examDate)}`])
-  ];
+function identityProblems({ meta }: Course, id: string): string[] {
+  return meta.id === id ? [] : [`course.json id ${meta.id} differs from its folder ${id}`];
 }
 
 function lectureProblems({ bank, meta }: Course): string[] {
   const lectures = new Set(bank.questions.map(question => String(question.lecture)));
-  const named = [...lectures].flatMap(lecture => {
-    if (!Object.hasOwn(meta.lectureNames, lecture)) return [`course.json names no lecture ${lecture}`];
-    return meta.lectureNames[lecture] === bank.lectureNames?.[lecture]
-      ? []
-      : [`course.json names lecture ${lecture} differently from the bank`];
-  });
+  const missing = [...lectures]
+    .filter(lecture => !Object.hasOwn(meta.lectureNames, lecture))
+    .map(lecture => `course.json names no lecture ${lecture}`);
   const nameOnly = meta.nameOnlyLectures
     .filter(lecture => !lectures.has(String(lecture)))
     .map(lecture => `course.json nameOnlyLectures: ${String(lecture)} is no bank lecture`);
-  return [...named, ...nameOnly];
+  return [...missing, ...nameOnly];
 }
 
 function paperProblems({ bank, meta }: Course): string[] {
@@ -155,6 +146,13 @@ function paperProblems({ bank, meta }: Course): string[] {
   return [...papers]
     .filter(paper => !Object.hasOwn(meta.paperNames, paper))
     .map(paper => `course.json names no paper ${paper}`);
+}
+
+function overrideProblems({ bank, meta }: Course): string[] {
+  const ids = new Set(bank.questions.map(question => question.id));
+  return Object.keys(meta.explanationOverrides ?? {})
+    .filter(questionId => !ids.has(questionId))
+    .map(questionId => `course.json explanationOverrides: ${questionId} is no bank question`);
 }
 
 function tourProblems({ bank, variants, meta }: Course, isFile: (file: string) => boolean): string[] {
@@ -167,12 +165,12 @@ function tourProblems({ bank, variants, meta }: Course, isFile: (file: string) =
   return problems;
 }
 
-/** Checks course.json against the bank while the bank still carries its own title, exam date and lecture names. */
 function metaProblems(course: Course, id: string, isFile: (file: string) => boolean): string[] {
   return [
     ...identityProblems(course, id),
     ...lectureProblems(course),
     ...paperProblems(course),
+    ...overrideProblems(course),
     ...tourProblems(course, isFile)
   ];
 }

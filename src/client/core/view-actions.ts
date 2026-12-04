@@ -4,13 +4,12 @@ import { selectParked, type ParkedFilter } from "./parked-view.ts";
 import { nextStamp } from "./records.ts";
 import { reviewRequested } from "./scheduling.ts";
 import type { ActionOutcome } from "./study-actions.ts";
-import type { HistorySort, Mode, ParkedSort, ProgressRecord, QuestionOrder, StudyState, TabView } from "./types.ts";
+import type { HistorySort, Mode, ParkedSort, ProgressRecord, StudyState, TabView } from "./types.ts";
 
 export type ViewAction =
   | { readonly type: "set-lecture"; readonly lecture: string }
   | { readonly type: "set-origin"; readonly origin: TabView["origin"] }
   | { readonly type: "set-paper"; readonly paper: string }
-  | { readonly type: "set-question-order"; readonly order: QuestionOrder }
   | { readonly type: "set-mode"; readonly mode: Mode }
   | { readonly type: "open-settings" }
   | { readonly type: "set-history-sort"; readonly sort: HistorySort }
@@ -20,8 +19,8 @@ export type ViewAction =
   | { readonly type: "queue-history"; readonly questionId: string };
 
 export interface ViewActionContext {
-  readonly bank: Pick<BankIndex, "bank" | "questions" | "lectureValues" | "paperValues">;
-  readonly course: CourseLabels;
+  readonly bank: Pick<BankIndex, "questions" | "lectureValues" | "paperValues">;
+  readonly course: Pick<CourseLabels, "lectureNames" | "paperNames">;
   readonly now: () => number;
 }
 
@@ -107,11 +106,6 @@ const viewHandlers: Readonly<Record<ViewAction["type"], ViewHandler>> = {
   },
   "set-paper": (study, context, action) =>
     action.type === "set-paper" ? applySetPaper(study, context.bank.paperValues, action.paper) : ignored,
-  "set-question-order": (study, _context, action) => {
-    if (action.type !== "set-question-order") return ignored;
-    study.questionOrder = action.order;
-    return changed;
-  },
   "set-mode": (study, _context, action) => (action.type === "set-mode" ? applySetMode(study, action.mode) : ignored),
   "open-settings": study => {
     study.mode = "settings";
