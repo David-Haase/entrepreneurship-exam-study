@@ -274,9 +274,8 @@ export default defineConfig(
       ]
     }
   },
-  // tests/e2e stays outside the function and file limits until the characterization suite is slimmed down.
   {
-    files: ["tests/{unit,server,content}/**/*.ts"],
+    files: ["tests/**/*.ts"],
     rules: {
       ...functionRules,
       "max-lines-per-function": ["error", { max: 80, skipBlankLines: true, skipComments: true }],

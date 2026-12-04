@@ -12,7 +12,7 @@ The Study mode queue: one card at a time, multiple choice or written response, w
 - **Missed-card retry.** A wrong answer re-inserts the card 10–15 cards later in the same session (Settings can turn this off). Its badge then reads `Retry`.
 - **Park for later** (`#park-question`). End state: `#announcement` `Question parked.`, `#parked-count` increments, the next card shows, `#questions-done` increments, record `parked: true`. See [parked.md](parked.md) for the list.
 - **Continue.** `#next-question` (`Next question`), Enter or Space, or a left swipe of at least 72 px on `#feedback` (touch).
-- **Shortcuts.** Number keys answer by position (`data-position`, `aria-keyshortcuts`); `5` (or `6` on the one 5-option question) is the help key; Enter/Space continue; `r` review again; `f` expand slide. Settings can switch them off (see [settings.md](settings.md)). End state when off: no `aria-keyshortcuts` on choices, keys do nothing.
+- **Shortcuts.** Number keys answer by position (`data-position`, `aria-keyshortcuts`); `5` (or `6` on the one 5-option question) is the help key; Enter/Space continue; `r`/`R` review again; `f`/`F` expand slide. Settings can switch them off (see [settings.md](settings.md)). End state when off: no `aria-keyshortcuts` on choices, keys do nothing.
 - **Caught up.** When nothing is due or new: `#empty-title` `Caught up for now`, `#empty-message` `Next review on …`, `#empty-action` (`Review tomorrow’s card`, or `Review tomorrow’s cards (n)`) pulls tomorrow's reviews forward (`#announcement` `Tomorrow’s review is ready.`).
 
 ## How to get to it (user POV)
@@ -27,15 +27,15 @@ Open the site; Study is the default mode (`[data-mode="practice"]`). The first c
 - Written response: `#recall-box`, `#recall-response`, `#reveal-response`, `[data-self-rating="easy"|"hard"]`, `#self-rating button`.
 - Keys: focus `#question-title` first (`await page.locator("#question-title").focus()`), then `page.keyboard.press(position)`.
 - Side effects: `savedProgress(page)` → `.records[card.id]`; `page.waitForRequest(call => isProgressCall(call.url()) && call.method() === "PUT")` → `expectProgressRequest(put, await deviceKey(page), "PUT")`; `serverProgress(request, key)`.
-- Spec references: `study.spec.ts` (all sub-features above), `parked.spec.ts` (park), `data.spec.ts` (I don't know, caught up), `sync.spec.ts` (PUT and server record).
+- Spec references: `study.spec.ts` (all sub-features above), `navigation-parked.spec.ts` (park, mobile swipe), `settings-data.spec.ts` (I don't know, caught up), `sync.spec.ts` (PUT and server record).
 
 ## Gotchas
 
 - In the default bank, `I don't know` appears only on the 48 multiple-choice cards without a slide; 44 of them are lecture `0` (`#lecture-filter` value `0`, Historical exam material). Every other card offers "Practice with slide" in its place.
 - Keys typed while a select, input or textarea has focus go to that control; focus `#question-title` before pressing keys.
-- `r` works lowercase only, so not with Caps Lock or Shift (known bug, `docs/findings.md` item 3); `f` works in both cases.
+- `R` and `F` both work in lower- and upper-case (including Shift and Caps Lock).
 - The help key is `5`, or `6` when the card has 5 options; read `#unknown-key` instead of assuming.
-- `#explanation` renumbers "Option B" references to the shuffled positions; compare with `expectExplanation`, which only checks plain explanations verbatim.
+- `#explanation` renumbers "Option B" references to the shuffled positions; compare with `expectExplanation` (pass `order` from `displayedOrder(page)` before answering).
 - "Review again later in this session" needs 10 or more available cards after the current one; with a tight filter the app says `tomorrow` instead.
 - A card answered today is not due again today (`lastReviewed`), so re-driving the same profile shows the next card, not the same one.
-- Three disputed (S25-1, S25-16, S25-19) and one ungraded question record no score; D14 turns the disputed ones into normal questions later.
+- One ungraded question records no score; all other scored questions (including S25-1, S25-16 and S25-19) score normally.

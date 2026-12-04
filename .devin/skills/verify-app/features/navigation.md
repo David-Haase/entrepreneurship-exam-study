@@ -20,14 +20,14 @@ The sidebar holds the mode buttons, counters and filters; on phones tap "Filters
 
 - `switchMode(page, mode)` clicks the mode and waits for `aria-pressed="true"`.
 - `setFilter(page, "lecture" | "origin" | "paper", value)` opens the narrow-screen panel first when needed.
-- Layout per viewport: run with `--project=mobile` (narrow, touch) or `--project=desktop`; branch on the `isMobile` fixture.
+- Layout per viewport: run with `--project=mobile` (narrow, touch, `@mobile` tests) or `--project=desktop`.
 - Bank failure: `page.route("**/questions.json", route => route.abort())` before `page.goto("/")` (the only mock the suite uses for the network).
 - Side effects: `localStorage.getItem(KEYS.sidebar)`; mode and filters live in the tab's sessionStorage view.
-- Spec reference: `navigation.spec.ts` (modes, filters and empty state, mobile panel, sidebar, bank load error).
+- Spec reference: `navigation-parked.spec.ts` (modes, filters and empty state, mobile panel and touch swipe, sidebar, bank load error).
 
 ## Gotchas
 
-- The sidebar toggle does not exist on narrow screens; the suite skips that test on mobile.
+- The sidebar toggle does not exist on narrow screens; desktop-only tests run in the `desktop` project and narrow-screen tests use the `@mobile` tag in `mobile`.
 - Mode and filters are remembered per tab (sessionStorage): a new browser context starts in Study with all filters at `all`.
 - The filter panel is hidden in Parked and Settings, so `setFilter` works only from Study or Progress.
 - Each filter combination keeps its own queue (session `practice/<lecture>/<origin>/<paper>`): switching back returns to that queue's position, not to a fresh card.

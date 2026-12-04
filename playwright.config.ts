@@ -9,8 +9,7 @@ export default defineConfig({
   timeout: 60_000,
   reporter: [["list"], ["html", { open: "never" }]],
   expect: {
-    timeout: 10_000,
-    toHaveScreenshot: { animations: "disabled", caret: "hide" }
+    timeout: 10_000
   },
   use: {
     baseURL: baseUrl,
@@ -30,7 +29,11 @@ export default defineConfig({
         }
       }),
   projects: [
-    { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },
-    { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } }
+    { name: "desktop", grepInvert: /@mobile/, use: { viewport: { width: 1280, height: 800 } } },
+    {
+      name: "mobile",
+      grep: /@mobile/,
+      use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
+    }
   ]
 });

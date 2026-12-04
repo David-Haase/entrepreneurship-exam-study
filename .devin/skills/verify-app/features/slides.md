@@ -19,7 +19,7 @@ Answer any card with a slide on a wide screen and the preview appears beside the
 - Peek: focus `#question-title`, `page.keyboard.press("5")`, assert `#slide-peek-tools`, then `answer(page, "correct")`.
 - Viewer: `#expand-slide` click, `page.keyboard.press("f")`, backdrop `page.mouse.click(2, 2)`.
 - PDFs: `setFilter(page, "paper", "S24")`, `#question-meta-toggle` click, read `#question-meta a` hrefs, then `request.head("/" + href.split("#")[0])` and `request.get(path, { headers: { Range: "bytes=0-4" } })`.
-- Spec reference: `slides.spec.ts` (preview per viewport, viewer close paths, assisted attempt, PDF links, HEAD and range support).
+- Spec reference: `slides-variants.spec.ts` (preview, viewer close paths, assisted attempt, PDF links, HEAD and range support); `navigation-parked.spec.ts` (narrow-screen auto preview).
 
 ## Gotchas
 

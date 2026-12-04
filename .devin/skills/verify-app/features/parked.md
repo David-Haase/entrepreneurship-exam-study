@@ -20,7 +20,7 @@ In Study, press "Park for later" on a card. Open the Parked mode in the sidebar 
 - Park through the UI: `openApp(page)`, `currentCard(page)`, `page.locator("#park-question").click()`, then `switchMode(page, "parked")`.
 - Selectors: `#parked-summary`, `#parked-list .history-stem`, `[data-parked-question="<id>"]`, `#parked-search`, `#parked-origin`, `#parked-sort`, `#parked-actions`, `#parked-back`, `#park-question`, `#announcement`.
 - Side effects: `savedProgress(page)` → `.records[id].parked`; `serverProgress(request, await deviceKey(page))` → `.records[id].record.parked`.
-- Spec reference: `parked.spec.ts` (list, search, sort, open, unpark, back); `sync.spec.ts` (`answerAndPark`, parked state in a second browser).
+- Spec reference: `navigation-parked.spec.ts` (list, search, sort, open, unpark, back); `sync.spec.ts` (parked state restored in a second browser).
 
 ## Gotchas
 

@@ -10,7 +10,7 @@ A six-step modal walkthrough (`#quick-tour`) that opens once on the first visit 
 - **Step 3, samples** ("See how samples rotate"): `#settings-view` visible behind, `#sample-settings` highlighted (`data-tour-highlight`), `#tour-sample-status` `Sample 1/3`, `#tour-next-sample` cycles W23-27's three wordings.
 - **Steps 4–6**: `#history-view` with `#history-title` highlighted; `#parked-view`; `#progress-tools` open with `#tour-devices` text.
 - **Navigation.** `#tour-next` (label names the next step, `Done` last), `#tour-back`, `#tour-skip`, Escape. End state after Done: dialog closed, Study visible with `[data-mode="practice"]` pressed, `#progress-tools` closed, focus on `#question-title`; reopened from Settings, focus returns to `#open-tour` and Settings stays selected.
-- **Keys inside the tour.** 1–4 answer and 5 peeks on step 1, R reviews on step 2, F expands (when shortcuts are on), Enter/Space advance.
+- **Keys inside the tour.** When study shortcuts are enabled: 1–4 answer and 5 peeks on step 1, `r`/`R` reviews on step 2, `f`/`F` expands, Enter/Space advance. When shortcuts are off in Settings, `aria-keyshortcuts` are removed and tour keys do nothing (Escape still closes the dialog).
 
 ## How to get to it (user POV)
 
@@ -21,12 +21,11 @@ Opens by itself on a first visit. Later: Settings → "Progress and devices" (or
 - First run: `test.use({ tourSeen: false })` in a `test.describe` block, then `openApp(page)`; reopen: `openDevices(page)` then `page.locator("#open-tour").click()`.
 - Selectors: `#quick-tour`, `#tour-counter`, `#tour-title`, `#tour-next`, `#tour-back`, `#tour-skip`, `tour.getByRole("button", { name: "Revenue Streams", exact: true })`, `#tour-score`, `#tour-review`, `#tour-park`, `#tour-review-note`, `#tour-expand-slide`, `#tour-sample-status`, `#tour-sample-stem`, `#tour-next-sample`, `#tour-devices`.
 - Side effects: `localStorage.getItem(KEYS.tour)`; the study queue and mode are unchanged after closing (compare `currentCard` before and after).
-- Spec reference: `tour.spec.ts` (first run through all steps; reopen, keyboard answer, Escape).
+- Spec reference: `tour.spec.ts` (first run through all steps; reopen, keyboard answer, Escape, shortcuts off).
 
 ## Gotchas
 
 - Every drive's `test` marks the tour seen before the page loads; without `tourSeen: false` the first-run path never happens. `agent-browser` sessions see the tour on first open.
 - The answer order is shuffled with `Math.random`; find answers by name, never by position.
 - Step 3 exists only when scenario samples are loaded (default bank); with a custom bank the tour has 5 steps.
-- With shortcuts off the tour still reacts to 1–5 and R (known bug, `docs/findings.md` item 4).
-- An invalid resume link and the first-run tour may open on top of each other (unchecked candidate bug, item 7).
+- An invalid `#pair` resume link suppresses the first-run tour so Devices stays visible on load.

@@ -13,15 +13,15 @@ import { host, playwrightCli, repoRoot } from "./lib.ts";
 const mutations = [
   {
     name: "first review interval 2 -> 3 days",
-    file: "src/client/core/records.ts",
+    file: "src/shared/progress.ts",
     search: "[2, 4, 7, 14, 21]",
     replace: "[3, 4, 7, 14, 21]"
   },
   {
-    name: "sync progressVersion 6 -> 5",
+    name: "sync progressVersion 7 -> 6",
     file: "src/client/state/sync.ts",
     search: 'url.searchParams.set("progressVersion", currentProgressVersion);',
-    replace: 'url.searchParams.set("progressVersion", "5");'
+    replace: 'url.searchParams.set("progressVersion", "6");'
   },
   {
     name: "shuffleOptionOrder skips the last swap",
@@ -80,8 +80,8 @@ const mutations = [
   {
     name: "other tabs' bank imports are ignored",
     file: "src/client/state/storage-keys.ts",
-    search: 'if (key === keys.customBank || key === null) return { kind: "custom-bank" };',
-    replace: 'if (key === null) return { kind: "custom-bank" };'
+    search: 'if (key === keys.customBank) return { kind: "custom-bank" };',
+    replace: 'if (key === "") return { kind: "custom-bank" };'
   },
   {
     name: "any non-empty pair link is accepted",
@@ -98,13 +98,13 @@ const mutations = [
   {
     name: "sync sends an empty bankRevision",
     file: "src/client/state/sync.ts",
-    search: 'url.searchParams.set("bankRevision", deps.bankRevision);',
+    search: 'url.searchParams.set("bankRevision", identity.contentRevision);',
     replace: 'url.searchParams.set("bankRevision", "");'
   },
   {
     name: "sync does not merge the server's records",
     file: "src/client/state/sync.ts",
-    search: "const { changed } = store.mergeRemote(remote.value.records);",
+    search: "const { changed } = store.mergeRemote(remote.value);",
     replace: "const { changed } = { changed: false };"
   },
   {
@@ -112,6 +112,24 @@ const mutations = [
     file: "src/client/state/progress-store.ts",
     search: 'return "corrupt-storage";',
     replace: "void read;"
+  },
+  {
+    name: "sample rotation off -> on keeps sampleNumber 0",
+    file: "src/client/core/card.ts",
+    search: "return saved && saved <= count ? saved : nextSampleForRecord(context.record, count);",
+    replace: "return saved !== undefined && saved <= count ? saved : nextSampleForRecord(context.record, count);"
+  },
+  {
+    name: "410 on GET hides reload prompt",
+    file: "src/client/state/sync.ts",
+    search: 'if (response.status === 410) return err({ kind: "reload-required", request: "GET" });',
+    replace: 'if (response.status === 410) return err(failed("unavailable"));'
+  },
+  {
+    name: "Start fresh leaves app keys behind",
+    file: "src/client/state/device-key.ts",
+    search: "const cleared = clearAppKeys(storage, keys.prefix);",
+    replace: 'const cleared = clearAppKeys(storage, "\\0");'
   }
 ] as const;
 
