@@ -2,7 +2,17 @@
 
 Netlify serves the app and forwards progress requests to a private AWS Lambda. The Lambda stores progress in versioned S3 objects under `profiles/`. See the [adapter configuration](../aws/README.md).
 
-## Before a release
+## Routine releases from main
+
+GitHub requires a PR and the `check` job. Every merge into `main` triggers the production Netlify build. The build checks that its Lambda bundle matches the AWS rollout approved by the release operator. It gives the candidate its own invoke credential, then checks a progress read and a write-shaped request that stops before saving. A failed check blocks publication. Check the Netlify deploy against the merged commit and test sync on the public app.
+
+The production site builds `main` only. It receives GitHub push events, and branch deploys and PR previews stay off. Use the private local preview for feature testing. To roll back a Netlify-only release, lock publishing, restore the last verified deploy and verify sync. Fix or revert through a PR before unlocking.
+
+When enabling the connection on a site, hold the verified live deploy in place. Check for untrusted branch or PR deploys and queued builds before adding the site-wide release entry. Verify the first Git-triggered candidate on its draft URL before enabling automatic publishing.
+
+## Before a coordinated cutover
+
+Use the steps below when the question bank, progress format or AWS code changes. Coordinate with the release operator before merging so automatic publishing cannot get ahead of AWS or a data migration.
 
 1. Get David's approval for production changes. For a release that requires a sync pause, agree on the window and tell David when sync stops and resumes. Coordinate changes to the protocol version or course release revision across the browser, Netlify function and Lambda. Use the data migration steps only when saved progress needs conversion.
 2. Run `npm run check` and keep the [browser proof](../.devin/skills/verify-app/SKILL.md) for the candidate. Run `npm run verify:mutations` if tests or a mutation target changed. Build the Lambda with `npm run build:lambda` when its code or release stamp changes. Check whether merging can publish the app. If it can, lock auto-publishing before merging.
@@ -20,7 +30,7 @@ The v7 converter takes `--source-dir` pointing at the snapshot or its `profiles/
 
 1. For a migration, set reserved concurrency to `0` with `aws lambda put-function-concurrency` and pause any other identified writer. Wait at least the longest configured timeout for in-flight requests to drain. Confirm that AWS throttles a direct invocation using the current deploy's invoke identity.
 2. Capture the latest `VersionId` of each progress object with `aws s3api list-object-versions`. Back up those exact versions, verify the copies, and repeat the dry run while sync is paused. Retain the manifest and original concurrency setting for rollback.
-3. If the Lambda changes, upload the candidate ZIP and wait for `aws lambda wait function-updated`. Verify its code digest and any alias target. Before reopening sync, block previous deploys from invoking any old target still able to write. The release check only protects requests that reach the current Lambda.
+3. If the Lambda changes, upload the candidate ZIP and wait for `aws lambda wait function-updated`. Verify its code digest and any alias target. Update the approved Netlify release entry with the SHA-256 of `aws/progress.mjs` extracted from that verified ZIP. Before reopening sync, block previous deploys from invoking any old target still able to write. The release check only protects requests that reach the current Lambda.
 4. If saved data needs conversion, apply the rehearsed migration conditionally against the ETags it read. Rerun its dry run and check for zero changes, conflicts or corrupt objects across the frozen inventory before inviting writes. On interruption, inspect the manifest and dry-run result before resuming.
 5. Attach the invoke credential to the staged deploy's `study-sync-private` Blobs store under `aws-lambda-invoke`. Restore the original Lambda concurrency if it was paused. Use an approved disposable profile on the draft. An authenticated GET should return HTTP 200 and revision 0. Save an answer, update a preference and open the resume link in a fresh browser context. Verify both changes reached storage. For a protocol or bank change, confirm a stale client cannot write. Retry transient connection failures. If the check still fails after a migration, pause sync again and establish the state of the staged release and data before deciding whether to roll back. [Deploy-specific Blobs](https://docs.netlify.com/build/data-and-storage/netlify-blobs/)
 6. Publish the tested deploy by ID. Verify the public assets and bank revision, reopen the disposable profile from the public URL and confirm the answer and preference. Check the sync responses and function logs. Restore auto-publishing if you changed it. Confirm the public app is syncing before announcing the end of the pause.
@@ -30,6 +40,8 @@ The v7 converter takes `--source-dir` pointing at the snapshot or its `profiles/
 Before rolling back, pause and drain all progress writers. Detach the candidate deploy's invoke credential and preserve any writes received since the cutover. If learners already wrote with the new release, reconcile those changes with the previous format before restoring data, or fix the release in place and keep the writes.
 
 Restore the previous Lambda version or load the verified ZIP from its exact S3 object version. If data changed, read the saved `VersionId` for each changed profile and write those bytes back as a new version with `aws s3api put-object --if-match` against the current ETag. Stop if a conditional restore fails. Verify the restored bytes against the frozen manifest. Restore the previous deployment's invoke access and publish it by ID if needed. Restore concurrency and verify authenticated sync on the public app.
+
+Restore the matching fingerprint in the approved Netlify release entry after restoring Lambda. Keep automatic publishing locked until `main` matches the restored Lambda and progress format.
 
 ## Recover a v6 progress backup
 

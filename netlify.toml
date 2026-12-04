@@ -2,6 +2,12 @@
   command = "npm run build"
   publish = "dist/client"
 
+[context.production]
+  command = "npm run build && npm run build:lambda -- --no-zip"
+
+[[context.production.plugins]]
+  package = "./scripts/netlify-progress"
+
 # Netlify always bundles V2 functions such as `/api/progress` with NFT, which ignores `node_bundler` and
 # `external_node_modules` and leaves `@aws-sdk/*` out for the Lambda runtime to supply. Ship the pinned client
 # and its dependencies instead. `tests/server/netlify-bundle.test.ts` reads this list and checks the archive.
