@@ -36,6 +36,7 @@ function makeController(variants: Variants = noVariants, render?: StudyControlle
     studySession,
     sync: { queue: () => events.push("sync") },
     questionOrder: () => "slide",
+    reviewsPaused: () => false,
     course: sampleCourse,
     clock: { now: () => 10_000, date: () => new Date(2026, 11, 1, 10, 0), preciseNow: () => 10_000.5 },
     random: () => 0.1,

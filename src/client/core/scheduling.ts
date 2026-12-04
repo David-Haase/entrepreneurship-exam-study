@@ -64,8 +64,8 @@ export function eligible(record: ReadonlyRecord | undefined, mode: Mode): boolea
   return mode === "parked" ? parked : !parked;
 }
 
-export function readyForStudy(record: ReadonlyRecord | undefined, day: string): boolean {
-  return eligible(record, "practice") && (isDue(record, day) || isUnseen(record));
+export function readyForStudy(record: ReadonlyRecord | undefined, day: string, reviewsPaused = false): boolean {
+  return eligible(record, "practice") && (isDue(record, day) ? !reviewsPaused : isUnseen(record));
 }
 
 export function dueDateFor(day: string, days: number, recallStreak: number, consolidationDay: string | null): string {

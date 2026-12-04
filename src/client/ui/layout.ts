@@ -72,11 +72,26 @@ function renderChrome(state: LayoutState, view: RenderView): void {
   dom["origin-filter"].value = origin;
   dom["paper-filter"].value = paper;
   dom["question-order"].value = view.questionOrder;
+  renderReviewPause(dom, view.reviewsPaused);
   dom["filter-panel"].hidden = mode === "settings" || mode === "parked";
   dom["daily-plan-details"].hidden = mode === "settings" || mode === "parked";
   const active = [lecture, origin, paper].filter(value => value !== "all").length;
   dom["filter-summary"].textContent = active ? `Filters (${String(active)} active)` : "Filters";
   updateTotals(dom, view);
+}
+
+function renderReviewPause(dom: Dom, paused: boolean): void {
+  const toggle = dom["reviews-pause-toggle"];
+  const action = paused ? "Resume" : "Pause";
+  toggle.textContent = action;
+  toggle.setAttribute("aria-label", `${action} reviews`);
+  toggle.classList.toggle("button-secondary", !paused);
+  dom["settings-pause-reviews"].checked = paused;
+}
+
+function applyReviewPause({ dom, preferences, refreshStudy }: LayoutDeps): void {
+  if (dom["daily-plan"].hidden) renderReviewPause(dom, preferences.get("reviewsPaused"));
+  else refreshStudy();
 }
 
 function showConfiguredBank(deps: LayoutDeps, bank: BankIndex, report: LoadReport): void {
@@ -163,6 +178,9 @@ function applyExternalPreference(state: LayoutState, name: PreferenceName): void
       applyQuestionOrder(state.deps);
       state.deps.refreshStudy();
       return;
+    case "reviewsPaused":
+      applyReviewPause(state.deps);
+      return;
     case "chartView":
     case "tourSeen":
       return;
@@ -200,6 +218,20 @@ function bindPreferenceEvents(state: LayoutState): void {
     if (!isOneOf(questionOrders, value)) return;
     preferences.set("questionOrder", value);
     refreshStudy();
+  });
+}
+
+function bindReviewPauseEvents(deps: LayoutDeps): void {
+  const { dom, preferences } = deps;
+  const setPaused = (paused: boolean) => {
+    preferences.set("reviewsPaused", paused);
+    applyReviewPause(deps);
+  };
+  dom["settings-pause-reviews"].addEventListener("change", () => {
+    setPaused(dom["settings-pause-reviews"].checked);
+  });
+  dom["reviews-pause-toggle"].addEventListener("click", () => {
+    setPaused(!preferences.get("reviewsPaused"));
   });
 }
 
@@ -266,6 +298,7 @@ export function createLayoutUi(deps: LayoutDeps): LayoutUi {
     },
     bindPreferenceEvents: () => {
       bindPreferenceEvents(state);
+      bindReviewPauseEvents(deps);
     },
     bindNavigationEvents: () => {
       bindNavigationEvents(state);

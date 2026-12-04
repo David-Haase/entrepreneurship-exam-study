@@ -87,7 +87,17 @@
                     <dt>Done</dt>
                   </div>
                   <div>
-                    <dd id="daily-due">0</dd>
+                    <dd class="due-metric">
+                      <span id="daily-due">0</span>
+                      <button
+                        id="reviews-pause-toggle"
+                        class="button button-secondary reviews-pause-toggle"
+                        type="button"
+                        aria-label="Pause reviews"
+                      >
+                        Pause
+                      </button>
+                    </dd>
                     <dt>Due now</dt>
                   </div>
                   <div>
@@ -482,6 +492,11 @@
               <section class="settings-card" aria-labelledby="study-preferences-heading">
                 <h3 id="study-preferences-heading">Study preferences</h3>
                 <div class="settings-fields">
+                  <label class="settings-check">
+                    <input id="settings-pause-reviews" type="checkbox" aria-describedby="pause-reviews-note" />
+                    Pause scheduled reviews
+                  </label>
+                  <p id="pause-reviews-note" class="settings-note">Study only new cards and same-session retries.</p>
                   <div class="field">
                     <label for="question-order">New question order</label>
                     <select id="question-order">
@@ -503,9 +518,7 @@
                   <label class="settings-check"
                     ><input id="settings-shortcuts" type="checkbox" checked /> Enable study keyboard shortcuts</label
                   >
-                  <p class="settings-note">
-                    Question order, preview, sources and shortcuts are remembered in this browser.
-                  </p>
+                  <p class="settings-note">These study preferences are remembered in this browser.</p>
                   <div id="sample-settings" hidden>
                     <label class="settings-check"
                       ><input id="sample-questions" type="checkbox" checked aria-describedby="sample-settings-note" />

@@ -122,6 +122,7 @@ function decodeSession(value: unknown): Session | null {
   if (!session || !isObject(value)) return null;
   const valid = [
     optionalField(session, "questionOrder", value["questionOrder"], isQuestionOrder),
+    optionalField(session, "reviewsWerePaused", value["reviewsWerePaused"], isBoolean),
     optionalField(session, "openPeekId", value["openPeekId"], isStringOrNull),
     optionalField(session, "response", value["response"], isString)
   ];

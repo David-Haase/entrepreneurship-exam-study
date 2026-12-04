@@ -213,6 +213,13 @@ test("addRetry inserts after 10 to 15 available cards with eager optionOrder and
     feedback: null
   };
   assert.equal(addRetry(shortSession, first, { study, bank, random }), false);
+
+  const tenth = cards[10];
+  assert.ok(tenth);
+  shortSession.items.push({ id: tenth.id, retry: false });
+  study.records[tenth.id] = { firstSeen: "2026-11-24", due: study.day };
+  assert.equal(addRetry(shortSession, first, { study, bank, random, reviewsPaused: true }), false);
+  assert.equal(addRetry(shortSession, first, { study, bank, random }), true);
 });
 
 test("startPracticeSession shuffles options eagerly so prepareStudy makes zero random calls on existing sessions", () => {
@@ -245,6 +252,7 @@ test("startPracticeSession shuffles options eagerly so prepareStudy makes zero r
   const card = prepareStudy(study, bank, {
     sampling,
     questionOrder: "slide",
+    reviewsPaused: false,
     env: { ...draftEnv, random: neverRandom },
     preview: false
   });

@@ -39,6 +39,7 @@ export interface StudyProgressView {
 export interface StudyFrame extends StudyProgressView {
   readonly sampling: SamplingPreferences;
   readonly questionOrder: QuestionOrder;
+  readonly reviewsPaused: boolean;
   readonly card: ActiveCard | null;
   readonly preview: boolean;
 }
@@ -58,6 +59,7 @@ export interface StudyControllerDeps {
   readonly studySession: StudySessionStore;
   readonly sync: Pick<SyncClient, "queue">;
   readonly questionOrder: () => QuestionOrder;
+  readonly reviewsPaused: () => boolean;
   readonly course: CourseLabels;
   readonly clock: Clock;
   readonly random: Random;
@@ -81,7 +83,7 @@ interface Controller {
   displayed: StudyFrame | null;
 }
 
-type StudyFrameInputs = Pick<StudyFrame, "bank" | "sampling" | "questionOrder">;
+type StudyFrameInputs = Pick<StudyFrame, "bank" | "sampling" | "questionOrder" | "reviewsPaused">;
 
 function previewFrame(study: StudyState, data: StudyFrameInputs, mode: Mode): StudyFrame {
   const preview: StudyState = { ...study, mode, sessions: {}, drafts: { ...study.drafts } };
@@ -99,11 +101,12 @@ function refreshStudy(controller: Controller, focus?: FocusTarget, day?: string)
   const mode = hooks.previewMode();
   const sampling = store.sampling();
   const questionOrder = deps.questionOrder();
-  const data = { bank, sampling, questionOrder };
+  const reviewsPaused = deps.reviewsPaused();
+  const data = { bank, sampling, questionOrder, reviewsPaused };
   const frame = studySession.edit(study => {
     changeDay(study, day ?? localDay(clock.date()));
     if (mode !== null) return previewFrame(study, data, mode);
-    const card = prepareStudy(study, bank, { sampling, questionOrder, env, preview: false });
+    const card = prepareStudy(study, bank, { sampling, questionOrder, reviewsPaused, env, preview: false });
     return { ...data, study, card, preview: false };
   });
   if (!frame) return;
@@ -215,6 +218,7 @@ function dispatchStudy(controller: Controller, action: StudyAction): void {
     bank,
     sampling: deps.store.sampling(),
     questionOrder: deps.questionOrder(),
+    reviewsPaused: deps.reviewsPaused(),
     course: deps.course,
     env,
     displayedCard: controller.displayed?.card ?? null

@@ -176,7 +176,7 @@ function nextDueMessage(active: readonly { readonly id: string }[], study: DeepR
     : "You’ve seen every available question in this selection.";
 }
 
-export function selectEmptyView(bank: BankIndex, study: DeepReadonly<StudyState>): EmptyView {
+export function selectEmptyView(bank: BankIndex, study: DeepReadonly<StudyState>, reviewsPaused: boolean): EmptyView {
   if (!bank.questions.length) {
     return { title: "Question bank unavailable", message: "This copy has no questions.", actionLabel: null };
   }
@@ -189,6 +189,13 @@ export function selectEmptyView(bank: BankIndex, study: DeepReadonly<StudyState>
     return {
       title: "All matching questions are parked",
       message: "Open Parked to review or unpark them, or change your filters.",
+      actionLabel: null
+    };
+  }
+  if (reviewsPaused) {
+    return {
+      title: "No new cards or retries",
+      message: "Resume reviews under Due now or in Settings.",
       actionLabel: null
     };
   }
