@@ -20,7 +20,10 @@ This is the TUM Entrepreneurship exam-study app. The Vite client runs on Netlify
 1. **Trace.** Identify the owner, callers and data that must survive before changing shared code. For a structural refactor, record the observable behavior you will compare on the same user path before and after.
 2. **Implement.** Reuse the normal entry point and keep the diff focused on the cause. Put a recurring mistake behind a type, lint rule, test or module boundary. Turn an operation you need a second time into a script under `scripts/` and document its invocation.
 3. **Prove.** Use [verify-app](.devin/skills/verify-app/SKILL.md) to drive the changed behavior in the private running app and keep evidence. Run `npm run check`. Run `npm run verify:mutations` when you change tests or a mutation target. Add a test at the lowest layer that can catch the regression. Assert what the caller or user can observe.
-4. **Review.** Read the finished diff through its callers. For a change spanning modules, check who writes each piece of state, what a caller has to know, how retries and concurrent edits behave, and where the next related change belongs. Resolve review findings you can reproduce and document any remaining risk in the handoff.
+4. **Review.** Every change needs an audit by an independent review agent before handoff or push. Give the reviewer the request, base revision, final diff and verification evidence. Have them trace the affected callers and assess both the quality of the code and the behavior it delivers.
+   - **Maintainability.** Check that functions have a clear purpose, module boundaries separate responsibilities, and interfaces say what callers need to know. Trace each affected state write to its sole owner. Look for duplicate rules and abstractions that add work. Identify where the next related change belongs.
+   - **Correctness.** Check the requested behavior and existing contracts. Where relevant, inspect saved data, errors, retries and concurrent writes. Verify that tests catch observable regressions and that docs match the code and release procedure.
+   - **Close the review.** Reproduce or verify each finding yourself and decide how to address it. Have the reviewer recheck the fixes. Record the evidence and any remaining risk in the handoff.
 
 ## Autonomy
 

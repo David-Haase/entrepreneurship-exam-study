@@ -75,7 +75,7 @@ Enforced by ESLint import restrictions:
 - `ui/` may import `state/` and `core/`.
 - `src/server/` never imports client code; `src/shared/` imports neither client nor server code.
 
-Function and file limits (ESLint, D16, D18) for `src/client/**`, `src/server/**`, `src/shared/**`, `scripts/**`, `aws/**` and `netlify/**`: 50 lines per function, 350 lines per file, complexity 10, 25 statements, 4 parameters, nesting depth 3, 3 nested callbacks, and no empty or comment-only `catch` blocks. Tests use the same limits with 80 lines per function. A stateful factory that outgrows them keeps its helpers at module scope and wires them in the factory (`createS3ProgressStore`, `createProgressProxy`, `courseContent`). Rules are never disabled inline.
+The [ESLint configuration](../eslint.config.ts) sets size and complexity limits for application code, adapters, scripts and tests. A stateful factory that outgrows them keeps its helpers at module scope and wires them in the factory (`createS3ProgressStore`, `createProgressProxy`, `courseContent`). Keep lint rules active in source files.
 
 ## Contract
 
