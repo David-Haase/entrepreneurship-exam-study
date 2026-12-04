@@ -10,12 +10,12 @@ import {
 import { studyTotals } from "../core/scheduling.ts";
 import { modes, questionOrders } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
-import { origins } from "../core/view-state.ts";
 import type { LoadReport } from "../state/local-progress.ts";
 import type { Preferences } from "../state/preferences.ts";
 import type { PreferenceName } from "../state/storage-keys.ts";
 import type { StudyProgressView } from "../state/study-controller.ts";
 import { queryAll, type Dom } from "./dom.ts";
+import { bindDropdownBehavior, createFilterGroup, type FilterGroup, type FilterOption } from "./filter-group.ts";
 import type { RenderView } from "./screen.ts";
 import type { StudyCardHost } from "./study/screen.ts";
 
@@ -41,8 +41,15 @@ export interface LayoutUi {
   bindMediaEvents(): void;
 }
 
+const originOptions: readonly FilterOption[] = [
+  { value: "original", label: "Original exam questions" },
+  { value: "generated", label: "Generated questions" },
+  { value: "lecture", label: "Lecture questions" }
+];
+
 interface LayoutState {
   readonly deps: LayoutDeps;
+  readonly filters: { readonly lectures: FilterGroup; readonly origins: FilterGroup; readonly papers: FilterGroup };
   readonly modeButtons: readonly HTMLButtonElement[];
   readonly narrowScreen: MediaQueryList;
   readonly desktopSlideScreen: MediaQueryList;
@@ -64,18 +71,19 @@ function updateTotals(dom: Dom, view: StudyProgressView): void {
 
 function renderChrome(state: LayoutState, view: RenderView): void {
   const { dom } = state.deps;
-  const { mode, lecture, origin, paper } = view.study;
+  const { mode, lectures, origins, papers } = view.study;
   for (const button of state.modeButtons) {
     button.setAttribute("aria-pressed", String(button.dataset["mode"] === mode));
   }
-  dom["lecture-filter"].value = lecture;
-  dom["origin-filter"].value = origin;
-  dom["paper-filter"].value = paper;
+  state.filters.lectures.showSelection(lectures);
+  state.filters.origins.showSelection(origins);
+  state.filters.papers.showSelection(papers);
   dom["question-order"].value = view.questionOrder;
   renderReviewPause(dom, view.reviewsPaused);
   dom["filter-panel"].hidden = mode === "settings" || mode === "parked";
+  if (dom["filter-panel"].hidden) closeFilterMenus(dom);
   dom["daily-plan-details"].hidden = mode === "settings" || mode === "parked";
-  const active = [lecture, origin, paper].filter(value => value !== "all").length;
+  const active = [lectures, origins, papers].filter(selected => selected.length > 0).length;
   dom["filter-summary"].textContent = active ? `Filters (${String(active)} active)` : "Filters";
   updateTotals(dom, view);
 }
@@ -94,18 +102,12 @@ function applyReviewPause({ dom, preferences, refreshStudy }: LayoutDeps): void 
   else refreshStudy();
 }
 
-function showConfiguredBank(deps: LayoutDeps, bank: BankIndex, report: LoadReport): void {
-  const { dom, course } = deps;
-  const lectureOptions = [
-    new Option("All lectures", "all"),
-    ...bank.lectureValues.map(number => new Option(lectureFilterLabel(course, number), number))
-  ];
-  dom["lecture-filter"].replaceChildren(...lectureOptions);
-  const paperOptions = [
-    new Option("All exam papers", "all"),
-    ...bank.paperValues.map(paper => new Option(paperFilterLabel(course, paper), paper))
-  ];
-  dom["paper-filter"].replaceChildren(...paperOptions);
+function showConfiguredBank(state: LayoutState, bank: BankIndex, report: LoadReport): void {
+  const { dom, course } = state.deps;
+  state.filters.lectures.showOptions(
+    bank.lectureValues.map(value => ({ value, label: lectureFilterLabel(course, value) }))
+  );
+  state.filters.papers.showOptions(bank.paperValues.map(value => ({ value, label: paperFilterLabel(course, value) })));
   const notice = report.revisionChanged
     ? ` Bank updated. ${String(report.preserved)} unchanged question records kept. ${String(report.cleared)} records for revised or removed questions cleared.`
     : "";
@@ -236,7 +238,7 @@ function bindReviewPauseEvents(deps: LayoutDeps): void {
 }
 
 function bindNavigationEvents(state: LayoutState): void {
-  const { dom, dispatchView } = state.deps;
+  const { dispatchView } = state.deps;
   for (const button of state.modeButtons) {
     const mode = button.dataset["mode"];
     if (!isOneOf(modes, mode)) continue;
@@ -244,15 +246,14 @@ function bindNavigationEvents(state: LayoutState): void {
       dispatchView({ type: "set-mode", mode });
     });
   }
-  dom["lecture-filter"].addEventListener("change", () => {
-    dispatchView({ type: "set-lecture", lecture: dom["lecture-filter"].value });
+  state.filters.lectures.onSelectionChange(lectures => {
+    dispatchView({ type: "set-lectures", lectures });
   });
-  dom["origin-filter"].addEventListener("change", () => {
-    const { value } = dom["origin-filter"];
-    if (isOneOf(origins, value)) dispatchView({ type: "set-origin", origin: value });
+  state.filters.origins.onSelectionChange(origins => {
+    dispatchView({ type: "set-origins", origins });
   });
-  dom["paper-filter"].addEventListener("change", () => {
-    dispatchView({ type: "set-paper", paper: dom["paper-filter"].value });
+  state.filters.papers.onSelectionChange(papers => {
+    dispatchView({ type: "set-papers", papers });
   });
 }
 
@@ -265,9 +266,31 @@ function bindMediaEvents(state: LayoutState): void {
   });
 }
 
+const filterMenus = (dom: Dom) => [dom["lecture-filter"], dom["origin-filter"], dom["paper-filter"]];
+
+/** A menu left open inside a hidden or collapsed filter panel would reappear open. */
+function closeFilterMenus(dom: Dom): void {
+  for (const menu of filterMenus(dom)) menu.open = false;
+}
+
+function createFilters(dom: Dom): LayoutState["filters"] {
+  const filters = {
+    lectures: createFilterGroup(dom["lecture-filter"], "All lectures"),
+    origins: createFilterGroup(dom["origin-filter"], "All question origins"),
+    papers: createFilterGroup(dom["paper-filter"], "All exam papers")
+  };
+  filters.origins.showOptions(originOptions);
+  bindDropdownBehavior(filterMenus(dom));
+  dom["filter-panel"].addEventListener("toggle", () => {
+    if (!dom["filter-panel"].open) closeFilterMenus(dom);
+  });
+  return filters;
+}
+
 export function createLayoutUi(deps: LayoutDeps): LayoutUi {
   const state: LayoutState = {
     deps,
+    filters: createFilters(deps.dom),
     modeButtons: queryAll(deps.dom.quiz.ownerDocument, "[data-mode]", HTMLButtonElement),
     narrowScreen: window.matchMedia("(max-width: 47rem)"),
     desktopSlideScreen: window.matchMedia("(min-width: 64rem)")
@@ -280,7 +303,7 @@ export function createLayoutUi(deps: LayoutDeps): LayoutUi {
       updateTotals(deps.dom, view);
     },
     showConfiguredBank: (bank, report) => {
-      showConfiguredBank(deps, bank, report);
+      showConfiguredBank(state, bank, report);
     },
     autoSlidePreview: () => autoSlidePreview(state),
     adaptFilters: () => {

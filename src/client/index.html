@@ -109,27 +109,27 @@
               <details id="filter-panel" class="filter-panel" open>
                 <summary id="filter-summary">Filters</summary>
                 <div class="filters">
-                  <div class="field">
-                    <label for="lecture-filter">Lecture</label>
-                    <select id="lecture-filter">
-                      <option value="all">All lectures</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="origin-filter">Question origin</label>
-                    <select id="origin-filter">
-                      <option value="all">All question origins</option>
-                      <option value="original">Original exam questions</option>
-                      <option value="generated">Generated questions</option>
-                      <option value="lecture">Lecture questions</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="paper-filter">Exam paper</label>
-                    <select id="paper-filter">
-                      <option value="all">All exam papers</option>
-                    </select>
-                  </div>
+                  <details id="lecture-filter" class="filter-group">
+                    <summary>
+                      <span class="filter-name">Lecture</span>
+                      <span class="filter-value">All lectures</span>
+                    </summary>
+                    <div class="filter-options" role="group" aria-label="Lecture"></div>
+                  </details>
+                  <details id="origin-filter" class="filter-group">
+                    <summary>
+                      <span class="filter-name">Question origin</span>
+                      <span class="filter-value">All question origins</span>
+                    </summary>
+                    <div class="filter-options" role="group" aria-label="Question origin"></div>
+                  </details>
+                  <details id="paper-filter" class="filter-group">
+                    <summary>
+                      <span class="filter-name">Exam paper</span>
+                      <span class="filter-value">All exam papers</span>
+                    </summary>
+                    <div class="filter-options" role="group" aria-label="Exam paper"></div>
+                  </details>
                 </div>
               </details>
             </div>

@@ -5,21 +5,13 @@ import { selectParked, type ParkedFilter } from "./parked-view.ts";
 import { nextStamp } from "./records.ts";
 import { reviewRequested } from "./scheduling.ts";
 import type { ActionOutcome } from "./study-actions.ts";
-import type {
-  FocusTarget,
-  HistorySort,
-  Mode,
-  ParkedSort,
-  ProgressRecord,
-  Random,
-  StudyState,
-  TabView
-} from "./types.ts";
+import type { FocusTarget, HistorySort, Mode, ParkedSort, ProgressRecord, Random, StudyState } from "./types.ts";
+import { orderedSelection, questionKinds } from "./view-state.ts";
 
 export type ViewAction =
-  | { readonly type: "set-lecture"; readonly lecture: string }
-  | { readonly type: "set-origin"; readonly origin: TabView["origin"] }
-  | { readonly type: "set-paper"; readonly paper: string }
+  | { readonly type: "set-lectures"; readonly lectures: readonly string[] }
+  | { readonly type: "set-origins"; readonly origins: readonly string[] }
+  | { readonly type: "set-papers"; readonly papers: readonly string[] }
   | { readonly type: "set-mode"; readonly mode: Mode }
   | { readonly type: "open-settings" }
   | { readonly type: "set-history-sort"; readonly sort: HistorySort }
@@ -46,21 +38,32 @@ const modeFocusTarget: Readonly<Record<Mode, FocusTarget>> = {
   settings: "settings-title"
 };
 
-const validChoice = (value: string, allowed: readonly string[]) => value === "all" || allowed.includes(value);
-
 export function clearParkedSession(study: StudyState): void {
   Reflect.deleteProperty(study.sessions, "parked");
 }
 
-function applySetLecture(study: StudyState, lectureValues: readonly string[], lecture: string): ActionOutcome {
-  if (!validChoice(lecture, lectureValues)) return ignored;
-  study.lecture = lecture;
+function applySetLectures(
+  study: StudyState,
+  lectureValues: readonly string[],
+  chosen: readonly string[]
+): ActionOutcome {
+  const lectures = orderedSelection(lectureValues, chosen);
+  if (!lectures) return ignored;
+  study.lectures = lectures;
   return changed;
 }
 
-function applySetPaper(study: StudyState, paperValues: readonly string[], paper: string): ActionOutcome {
-  if (!validChoice(paper, paperValues)) return ignored;
-  study.paper = paper;
+function applySetOrigins(study: StudyState, chosen: readonly string[]): ActionOutcome {
+  const origins = orderedSelection(questionKinds, chosen);
+  if (!origins) return ignored;
+  study.origins = origins;
+  return changed;
+}
+
+function applySetPapers(study: StudyState, paperValues: readonly string[], chosen: readonly string[]): ActionOutcome {
+  const papers = orderedSelection(paperValues, chosen);
+  if (!papers) return ignored;
+  study.papers = papers;
   return changed;
 }
 
@@ -123,12 +126,9 @@ type ViewHandlers = {
 };
 
 const viewHandlers: ViewHandlers = {
-  "set-lecture": (study, context, action) => applySetLecture(study, context.bank.lectureValues, action.lecture),
-  "set-origin": (study, _context, action) => {
-    study.origin = action.origin;
-    return changed;
-  },
-  "set-paper": (study, context, action) => applySetPaper(study, context.bank.paperValues, action.paper),
+  "set-lectures": (study, context, action) => applySetLectures(study, context.bank.lectureValues, action.lectures),
+  "set-origins": (study, _context, action) => applySetOrigins(study, action.origins),
+  "set-papers": (study, context, action) => applySetPapers(study, context.bank.paperValues, action.papers),
   "set-mode": (study, _context, action) => applySetMode(study, action.mode),
   "open-settings": study => {
     if (study.mode === "parked") clearParkedSession(study);

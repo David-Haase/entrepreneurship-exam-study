@@ -4,7 +4,7 @@ import type { CourseLabels } from "../core/labels.ts";
 import { selectParked, type ParkedRowView } from "../core/parked-view.ts";
 import type { DeepReadonly, FocusTarget, QuestionKind, StudyState } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
-import { origins, parkedSorts } from "../core/view-state.ts";
+import { parkedOriginChoices, parkedSorts } from "../core/view-state.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import type { Dom } from "./dom.ts";
 import type { RenderView, Screen } from "./screen.ts";
@@ -101,7 +101,7 @@ function bindEvents(state: ParkedState): void {
   });
   dom["parked-origin"].addEventListener("change", () => {
     const { value } = dom["parked-origin"];
-    if (!isOneOf(origins, value)) return;
+    if (!isOneOf(parkedOriginChoices, value)) return;
     state.origin = value;
     renderListFromStore(state);
   });

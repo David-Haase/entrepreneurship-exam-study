@@ -165,9 +165,10 @@ export type CardContext =
 export interface TabView {
   day: string;
   mode: Mode;
-  lecture: string;
-  origin: "all" | QuestionKind;
-  paper: string;
+  /** Selected lectures, origins and papers. An empty list means no restriction. */
+  lectures: string[];
+  origins: QuestionKind[];
+  papers: string[];
   historySort: HistorySort;
   parkedSort: ParkedSort;
   sessions: Record<string, Session>;

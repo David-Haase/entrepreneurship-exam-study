@@ -10,6 +10,7 @@ import {
   openApp,
   reloadApp,
   requireValue,
+  expectFilterSelection,
   setFilter,
   studyData,
   switchMode,
@@ -66,8 +67,8 @@ async function expectFiltersNarrowAndPersist(page: Page) {
   await switchMode(page, "history");
   await reloadApp(page);
   await expect(modeButton(page, "history")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByLabel("Question origin", { exact: true })).toHaveValue("generated");
-  await expect(page.getByLabel("Exam paper", { exact: true })).toHaveValue("S24");
+  await expectFilterSelection(page, "origin", ["generated"]);
+  await expectFilterSelection(page, "paper", ["S24"]);
 }
 
 test("modes switch views, filters narrow the queue, and collapsed sidebar persists", async ({ page }) => {

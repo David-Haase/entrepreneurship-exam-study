@@ -16,8 +16,12 @@ import type {
 export const retryDelay = 15;
 export const minimumRetryDelay = 10;
 
-type ScopeFilters = Pick<TabView, "lecture" | "origin" | "paper">;
-type ModeScope = Pick<TabView, "mode" | "lecture" | "origin" | "paper">;
+interface ScopeFilters {
+  readonly lectures: readonly string[];
+  readonly origins: readonly string[];
+  readonly papers: readonly string[];
+}
+type ModeScope = ScopeFilters & Pick<TabView, "mode">;
 
 export interface OrderOptions {
   readonly questionOrder: QuestionOrder;
@@ -52,17 +56,25 @@ export function createSessionItem(question: Question, options: SessionItemOption
   };
 }
 
+// Within one filter any selected value matches; across filters every filter must match.
+// An empty selection places no restriction.
+const matchesSelection = (selected: readonly string[], value: string | undefined): boolean =>
+  selected.length === 0 || (value !== undefined && selected.includes(value));
+
 export function scopedQuestions(questions: readonly Question[], filters: ScopeFilters): Question[] {
-  return questions.filter(question => {
-    if (filters.lecture !== "all" && filters.lecture !== String(question.lecture)) return false;
-    if (filters.origin !== "all" && filters.origin !== question.kind) return false;
-    if (filters.paper !== "all" && question.paper !== filters.paper) return false;
-    return true;
-  });
+  return questions.filter(
+    question =>
+      matchesSelection(filters.lectures, String(question.lecture)) &&
+      matchesSelection(filters.origins, question.kind) &&
+      matchesSelection(filters.papers, question.paper)
+  );
 }
 
+const selectionKey = (selected: readonly string[]): string => (selected.length ? selected.join("+") : "all");
+
 export function currentKey(view: ModeScope): string {
-  return view.mode === "parked" ? "parked" : `${view.mode}/${view.lecture}/${view.origin}/${view.paper}`;
+  if (view.mode === "parked") return "parked";
+  return `${view.mode}/${selectionKey(view.lectures)}/${selectionKey(view.origins)}/${selectionKey(view.papers)}`;
 }
 
 export function diversify(items: readonly Question[]): Question[] {
