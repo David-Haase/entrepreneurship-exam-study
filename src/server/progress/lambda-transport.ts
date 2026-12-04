@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
 import { InvokeCommand, LambdaClient } from "@aws-sdk/client-lambda";
-import { getDeployStore } from "@netlify/blobs";
+import { getDeployStore, getStore } from "@netlify/blobs";
 import { isObject } from "../../shared/decode.ts";
 import { currentBank, currentProgressVersion, progressApiPath } from "../../shared/progress.ts";
 import { parseJson } from "./http.ts";
@@ -87,14 +87,28 @@ function lambdaTarget(): { functionName: string; region: string } {
   return { functionName, region };
 }
 
-/** The invoke-only credentials kept in the deploy's Blobs store. */
-async function invokeCredentials(): Promise<Credentials> {
-  const store = getDeployStore({ name: "study-sync-private", consistency: "strong" });
-  // A missing key reads as null at runtime, although the typings promise a string.
-  const text: unknown = await store.get("aws-lambda-invoke", { type: "text" });
+const invokeCredentialKey = "aws-lambda-invoke";
+const invokeStore = () => getDeployStore({ name: "study-sync-private", consistency: "strong" });
+
+function decodeInvokeCredentials(text: unknown): Credentials {
   const credentials = typeof text === "string" ? parseJson(text, "The AWS invoke credentials blob") : null;
   if (!isCredentials(credentials)) throw new Error("AWS progress invocation credentials are missing");
   return credentials;
+}
+
+export async function provisionProgressInvokeCredential(bundleSha256: string): Promise<void> {
+  const releaseStore = getStore({ name: "study-sync-release", consistency: "strong" });
+  const text = await releaseStore.get("approved-release", { type: "text" });
+  const release = parseJson(text, "The approved progress release");
+  if (!isObject(release) || release.lambdaBundleSha256 !== bundleSha256) {
+    throw new Error("The Lambda bundle needs an approved AWS rollout.");
+  }
+  if (!isCredentials(release.credentials)) throw new Error("The release invoke credential is missing");
+  await invokeStore().setJSON(invokeCredentialKey, release.credentials);
+}
+
+async function invokeCredentials(): Promise<Credentials> {
+  return decodeInvokeCredentials(await invokeStore().get(invokeCredentialKey, { type: "text" }));
 }
 
 /** One Lambda client at a time, replaced when the region or the credentials change. */

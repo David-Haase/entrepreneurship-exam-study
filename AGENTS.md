@@ -6,6 +6,8 @@ This is the TUM Entrepreneurship exam-study app. The Vite client runs on Netlify
 - **Decisions.** Read the relevant [docs/decisions.md](docs/decisions.md) entries before revisiting a design or changing behavior. Record the choice, reason and who agreed.
 - **Findings.** Record a problem in [docs/findings.md](docs/findings.md) under its cause before fixing it. Fix the cause and point to the evidence.
 - **Releases.** Follow [docs/deployment.md](docs/deployment.md) for staging, migration and rollback.
+- **Collaboration.** Work on a branch and open a PR. GitHub requires the `check` job to pass before merging into `main`. A merge starts the Netlify production release. Coordinate changes to the question bank, progress format or AWS code with the release operator before merging.
+- **Backend.** The Netlify Function at `/api/progress` calls the private `entrepreneurship-study-progress` Lambda in `eu-north-1`. Lambda owns access to versioned S3 progress records. See [AWS configuration](aws/README.md) for adapter paths, access and release checks. Local development uses an in-memory store.
 
 ## Code quality
 
@@ -28,10 +30,10 @@ This is the TUM Entrepreneurship exam-study app. The Vite client runs on Netlify
 
 ## Autonomy
 
-| Proceed on your own                                                | Ask David first                                                                                                                   |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Code, tests, docs and config on a branch, proven with `verify-app` | Anything that writes to production: Netlify deploys, Lambda updates, S3 writes and migrations, environment variables, credentials |
-| Local servers, builds, read-only inspection of AWS and Netlify     | Pushing, merging, rewriting git history, deleting branches                                                                        |
-| Dev dependencies pinned to a version published at least 7 days ago | New runtime dependencies and user-visible behavior changes                                                                        |
+| Proceed on your own                                                | Ask David first                                                                                         |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Code, tests, docs and config on a branch, proven with `verify-app` | Manual production deploys, Lambda updates, S3 writes and migrations, environment variables, credentials |
+| Local servers, builds, read-only inspection of AWS and Netlify     | Pushing, merging (which triggers production), rewriting git history, deleting branches                  |
+| Dev dependencies pinned to a version published at least 7 days ago | New runtime dependencies and user-visible behavior changes                                              |
 
 Before an irreversible step, do a dry run and name the recovery path, such as S3 object versions, the previous Lambda version or Netlify's previous deploy.
