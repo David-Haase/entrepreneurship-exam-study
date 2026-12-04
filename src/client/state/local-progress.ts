@@ -96,11 +96,6 @@ export function clearProfileProgress(storage: BrowserStorage, keys: ProfileKeys)
   return ok(null);
 }
 
-function readPending(area: KeyValueStore, bank: BankIndex, keys: ProfileKeys): StoredProgress | null {
-  const read = readProgress(area, keys.pending);
-  return read.kind === "progress" && read.progress.bankRevision === bank.revision ? read.progress : null;
-}
-
 function readTabView(area: KeyValueStore, bank: BankIndex, keys: ProfileKeys) {
   const read = area.read(keys.progress);
   const parsed = read.ok && read.value !== null ? parseJson(read.value) : null;
@@ -134,10 +129,12 @@ export function loadProgress(storage: BrowserStorage, bank: BankIndex, keys: Pro
     ...incoming,
     sampling: readSampling(storage.local, bank, keys)
   });
-  const pending = readPending(storage.session, bank, keys);
-  const { records, reviewSettings, sampling } = pending
-    ? mergeProgressData(saved.data, storedToIncoming(pending, bank)).data
-    : saved.data;
+  // An answer waiting to save survives a bank update if its question signature still matches.
+  const pending = readProgress(storage.session, keys.pending);
+  const { records, reviewSettings, sampling } =
+    pending.kind === "progress"
+      ? mergeProgressData(saved.data, storedToIncoming(pending.progress, bank)).data
+      : saved.data;
   const study: StudyState = Object.seal({ ...readTabView(storage.session, bank, keys), records, reviewSettings });
   return {
     study,

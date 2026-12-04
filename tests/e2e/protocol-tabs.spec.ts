@@ -25,6 +25,7 @@ import {
 } from "./fixtures.ts";
 import {
   expectCalls,
+  expectRecoveryIgnoresBankSwitch,
   holdSaveLock,
   localStorageSnapshot,
   releaseSaveLock,
@@ -290,6 +291,7 @@ test("corrupt localStorage stays byte-identical and offers Use synced copy and S
   await expect(page.getByRole("alert")).toBeHidden();
   await expectSavedAnswer(page, card.id);
   await expectCorruptStartFreshRecovery(page, storageKey, corrupt);
+  await expectRecoveryIgnoresBankSwitch(page, { id: bank.id, progressKey: storageKey }, strictCustomBank);
 });
 
 test("two tabs sync answers and custom banks, keep tab-local view, and recover from localStorage.clear()", async ({

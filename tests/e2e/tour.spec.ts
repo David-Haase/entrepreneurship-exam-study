@@ -28,11 +28,11 @@ async function walkSampleAndReviewSteps(page: Page) {
   await expect(tour.getByRole("button", { name: "Revenue Streams", exact: true })).toHaveClass(/choice-correct/);
   await expect(tour.getByRole("button", { name: "Channels", exact: true })).toHaveClass(/choice-incorrect/);
 
-  await page.locator("#tour-next").click();
+  await tour.getByRole("button", { name: "Review options" }).click();
   await expectStep(page, "2 of 6", "Choose what comes back", "Show sampling");
-  await page.locator("#tour-review").click();
+  await tour.getByRole("button", { name: "Review again" }).click();
   await expect(page.locator("#tour-review-note")).toContainText("Sample queued.");
-  await page.locator("#tour-park").click();
+  await tour.getByRole("button", { name: "Park for later" }).click();
   await expect(page.locator("#tour-review-note")).toContainText("Sample parked.");
   await page.getByRole("button", { name: "Try expanding a slide" }).click();
   await expect(page.locator("#slide-viewer")).toBeVisible();

@@ -8,6 +8,7 @@ import test, { type TestContext } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { LambdaProgressEvent } from "../../src/server/progress/lambda-transport.ts";
 import { progressObjectKey } from "../../src/server/progress/s3-store.ts";
+import { currentProgressVersion } from "../../src/shared/progress.ts";
 import {
   bank,
   isolatedAwsEnvironment,
@@ -48,6 +49,7 @@ function progressEvent(key: string, method: string, body?: unknown): LambdaProgr
     rawPath: "/api/progress",
     rawQueryString: new URLSearchParams({ bank }).toString(),
     requestContext: { http: { method } },
+    ...(method === "PUT" && { writeVersion: currentProgressVersion }),
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     ...(body !== undefined && { body: Buffer.from(JSON.stringify(body)).toString("base64"), isBase64Encoded: true })
   };

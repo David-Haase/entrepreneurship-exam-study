@@ -12,6 +12,7 @@ import {
   type Dict,
   type Result
 } from "../../shared/decode.ts";
+import { isProgressRecordId } from "../../shared/progress.ts";
 import type { Bank, Question, ScenarioSample } from "./types.ts";
 
 type Fields = Readonly<Dict<unknown>>;
@@ -227,6 +228,7 @@ function questionsProblem(questions: readonly unknown[]): string | null {
       return `Question ${idLabel(id, "(unknown)")} is missing a required field.`;
     if (!isString(id) || !id || ids.has(id))
       return `Question ids must be non-empty and unique (${idLabel(id, "unknown")}).`;
+    if (!isProgressRecordId(id)) return `Question id ${JSON.stringify(id)} cannot be used to save progress.`;
     ids.add(id);
     const problem = firstProblem(questionChecks, question);
     if (problem !== null) return `${id}: ${problem}`;

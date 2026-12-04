@@ -22,14 +22,11 @@ import {
 } from "../core/records.ts";
 import type { Bank, Mode, ReviewSettings, SamplingPreference, SamplingPreferences, StudyState } from "../core/types.ts";
 import { tabViewText } from "../core/view-state.ts";
+import { beginCorruptRecovery, type CorruptRecovery, type RecoveryTarget } from "./corrupt-recovery.ts";
 import {
-  applyProgressData,
-  clearProfileProgress,
-  emptyProgressData,
   loadProgress,
   readProgress,
   readSampling,
-  writeRecoveredProgress,
   writeSampling,
   writeTabState,
   type LoadReport,
@@ -39,7 +36,7 @@ import {
 } from "./local-progress.ts";
 import type { BrowserStorage, Clock } from "./ports.ts";
 import { createSaveQueue, type SaveQueue } from "./save-queue.ts";
-import type { ProfileKeys, StorageKeys } from "./storage-keys.ts";
+import type { StorageKeys } from "./storage-keys.ts";
 
 export interface StoreHooks {
   bankConfigured(bank: BankIndex, report: LoadReport): void;
@@ -73,7 +70,6 @@ export type ImportResult =
 
 export type ReviewSettingsResult = "saved" | "stale" | "invalid";
 export type SamplingResult = "saved" | "stale" | "unavailable";
-export type RecoveryResult = "recovered" | "stale" | "storage-unavailable";
 
 export interface ProgressStore {
   bank(): BankIndex | null;
@@ -86,8 +82,7 @@ export interface ProgressStore {
   reconcile(): ReconcileResult;
   markStale(): void;
   mergeRemote(remote: RemoteProgress): MergeSummary;
-  recoverFromSynced(remote: RemoteProgress): RecoveryResult;
-  resetLocalProgress(): RecoveryResult;
+  beginCorruptRecovery(): CorruptRecovery | null;
   snapshot(): ProgressSnapshot;
   exportProgress(): ProgressFile | null;
   importProgress(value: unknown): ImportResult;
@@ -95,14 +90,8 @@ export interface ProgressStore {
   setSampling(name: keyof SamplingPreferences, enabled: boolean): SamplingResult;
 }
 
-interface Active {
-  readonly bank: BankIndex;
-  readonly keys: ProfileKeys;
-  readonly study: StudyState;
+interface Active extends RecoveryTarget {
   readonly queue: SaveQueue;
-  sampling: SamplingPreferences;
-  persist: PersistState;
-  stale: boolean;
 }
 
 const unchanged: MergeSummary = { changed: false, matched: 0, settingsChanged: false };
@@ -274,26 +263,6 @@ function mergeRemote(store: Store, remote: RemoteProgress): MergeSummary {
   return summary(result);
 }
 
-function recoverProgress(store: Store, remote: RemoteProgress | null): RecoveryResult {
-  const target = store.active;
-  if (!target || target.stale) return "stale";
-  const data = remote
-    ? mergeProgressData(emptyProgressData(), snapshotToIncoming(remote, target.bank)).data
-    : emptyProgressData();
-  const persisted = remote
-    ? writeRecoveredProgress(store.deps.storage, target.keys, target.bank, data)
-    : clearProfileProgress(store.deps.storage, target.keys);
-  if (!persisted.ok) return "storage-unavailable";
-  applyProgressData(target.study, data);
-  target.sampling = data.sampling;
-  target.persist = { kind: "ok", text: persisted.value };
-  if (persisted.value !== null) {
-    writeTabState(store.deps.storage.session, target.keys, tabViewText(target.study, target.bank), null);
-  }
-  store.deps.hooks.corruptStorageCleared?.();
-  return "recovered";
-}
-
 function snapshot({ active }: Store): ProgressSnapshot {
   if (!active) return { records: {} };
   const { study, sampling, bank } = active;
@@ -355,20 +324,23 @@ export function createProgressStore(deps: ProgressStoreDeps): ProgressStore {
       if (store.active) store.active.stale = true;
     },
     mergeRemote: remote => mergeRemote(store, remote),
-    recoverFromSynced: remote => recoverProgress(store, remote),
-    resetLocalProgress: () => recoverProgress(store, null),
+    beginCorruptRecovery() {
+      const target = store.active;
+      if (!target) return null;
+      const key = deps.device.key();
+      return beginCorruptRecovery(target, {
+        storage: deps.storage,
+        report: deps.report,
+        isActive: () => store.active === target && deps.device.key() === key,
+        reconcile: read => (reconcileProgressRead(store, target, read) === "stale" ? "stale" : "changed"),
+        recovered: () => deps.hooks.corruptStorageCleared?.()
+      });
+    },
     snapshot: () => snapshot(store),
     exportProgress() {
       const target = current(store);
       if (!target) return null;
-      const snap = snapshot(store);
-      return {
-        schemaVersion: 1,
-        bank: target.bank.bank.id,
-        records: snap.records,
-        ...(snap.reviewSettings !== undefined && { reviewSettings: snap.reviewSettings }),
-        ...(snap.sampling !== undefined && { sampling: snap.sampling })
-      };
+      return { schemaVersion: 1, bank: target.bank.bank.id, ...snapshot(store) };
     },
     importProgress: value => importProgress(store, value),
     saveReviewSettings: choice => saveReviewSettings(store, choice),

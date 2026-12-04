@@ -4,7 +4,22 @@ import test from "node:test";
 import { S3Client } from "@aws-sdk/client-s3";
 import { handler as lambdaProgress } from "../../aws/progress.ts";
 import type { LambdaProgressEvent } from "../../src/server/progress/lambda-transport.ts";
+import { currentProgressVersion } from "../../src/shared/progress.ts";
 import { bank } from "./support.ts";
+
+test("an older Netlify deploy cannot write to the current Lambda", async t => {
+  const s3 = t.mock.method(S3Client.prototype, "send", () => Promise.reject(new Error("Unexpected bucket access")));
+  const result = await lambdaProgress({
+    rawPath: "/api/progress",
+    rawQueryString: new URLSearchParams({ bank }).toString(),
+    requestContext: { http: { method: "PUT" } },
+    headers: { Authorization: `Bearer ${"a".repeat(64)}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ revision: 0, records: {} })
+  });
+  assert.equal(result.statusCode, 410);
+  assert.deepEqual(JSON.parse(result.body), { error: "reload_after_bank_update" });
+  assert.equal(s3.mock.callCount(), 0);
+});
 
 test("Lambda bounds requests and only accepts the progress route", async t => {
   const s3 = t.mock.method(S3Client.prototype, "send", () =>
@@ -13,6 +28,7 @@ test("Lambda bounds requests and only accepts the progress route", async t => {
   const event: LambdaProgressEvent = {
     rawPath: "/api/progress",
     rawQueryString: new URLSearchParams({ bank }).toString(),
+    writeVersion: currentProgressVersion,
     requestContext: { http: { method: "PUT" } },
     headers: { Authorization: `Bearer ${"a".repeat(64)}`, "Content-Type": "application/json" }
   };

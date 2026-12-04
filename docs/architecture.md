@@ -29,7 +29,7 @@ aws/progress.ts                      adapter: Lambda event -> API handler -> S3
 scripts/                             build-lambda.ts, render-slide-previews.ts, lib/, vite/, verify/
 tests/
   content/                           node --test course/bank schema, fingerprint and asset tests
-  e2e/                               Playwright characterization suite
+  e2e/                               Playwright user journeys
   server/                            node --test server and bundle tests
   unit/                              node --test client core and state tests
 docs/
@@ -43,7 +43,7 @@ Browser ──/api/progress──> Netlify Function
             checks the key; a write also needs the current progress version and,
             on the main bank, the current bank revision, else 410; derives the storage key
           ──Lambda invoke (credentials from Netlify Blobs, per deploy)──> Lambda
-            validates, conditional write
+            validates the request and current transport version before a conditional write
           ──> S3  profiles/<sha256 of key>/<base64url bank id>.json
 ```
 
@@ -58,13 +58,13 @@ Enforced by ESLint import restrictions:
 - `ui/` may import `state/` and `core/`.
 - `src/server/` never imports client code; `src/shared/` imports neither client nor server code.
 
-Function and file limits (ESLint, D16, D18) for `src/client/**`, `src/server/**`, `src/shared/**`, `scripts/**`, `aws/**` and `netlify/**`: 50 lines per function, 350 lines per file, complexity 10, 25 statements, 4 parameters, nesting depth 3, 3 nested callbacks, and no empty or comment-only `catch` blocks. Tests under `tests/{unit,server,content}/**` enforce the same limits with 80 lines per function (`tests/e2e/**` stays outside them until the D17 suite cut). A stateful factory that outgrows them keeps its helpers at module scope, taking a small deps object, and only wires them (`createS3ProgressStore`, `createProgressProxy`, `courseContent`). Rules are never disabled inline.
+Function and file limits (ESLint, D16, D18) for `src/client/**`, `src/server/**`, `src/shared/**`, `scripts/**`, `aws/**` and `netlify/**`: 50 lines per function, 350 lines per file, complexity 10, 25 statements, 4 parameters, nesting depth 3, 3 nested callbacks, and no empty or comment-only `catch` blocks. Tests use the same limits with 80 lines per function. A stateful factory that outgrows them keeps its helpers at module scope and wires them in the factory (`createS3ProgressStore`, `createProgressProxy`, `courseContent`). Rules are never disabled inline.
 
 ## Contract
 
 These are stable on purpose; changing one is a decision in `decisions.md` and a release step:
 
-- **Bank fingerprint.** `activeBankRevision` is FNV-1a over the stable-stringified bank; question signatures hash `{ id, question }`. Any content change to the served bank is a new revision: open tabs must reload, and a changed question loses its progress unless the release migrates it. Until the clean-cut release (D15 phase C) the fingerprint also covers the `figureFallbacks: {}` the client adds and the bank's `preservedProgressSignatures`.
+- **Bank fingerprint.** `activeBankRevision` is FNV-1a over the stable-stringified bank; question signatures hash `{ id, question }`. Any content change to the served bank is a new revision: open tabs must reload, and a changed question loses its progress unless the release migrates it.
 - **Storage names.** All `tum-entrepreneurship-*` keys in localStorage and sessionStorage, the S3 key layout and the key-derivation salt.
 - **Protocol.** One current version (D15): reads always allowed for a valid key, writes need the current version and bank revision, otherwise 410 and the app reloads.
 - **URLs.** `/`, `/questions.json`, `/variants_patch.json`, `/assets/*`, `/slides/*`, `/papers/*`, `/slide-previews/*`, `/api/progress`.

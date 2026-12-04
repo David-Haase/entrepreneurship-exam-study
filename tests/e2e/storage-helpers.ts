@@ -133,6 +133,81 @@ export async function stubProgress(
 export const expectCalls = (calls: ProgressCall[], expected: { method: string; status: number }[]) =>
   expect.poll(() => calls.map(({ method, status }) => ({ method, status }))).toEqual(expected);
 
+function deferredSignal() {
+  let resolve!: () => void;
+  const promise = new Promise<void>(done => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
+
+async function holdProgressGet(page: Page, bankId: string) {
+  const held = deferredSignal();
+  const release = deferredSignal();
+  await page.route("**/api/progress?**", async route => {
+    const request = route.request();
+    if (request.method() === "GET" && new URL(request.url()).searchParams.get("bank") === bankId) {
+      held.resolve();
+      await release.promise;
+    }
+    await route.fallback();
+  });
+  return { held: held.promise, release: release.resolve };
+}
+
+const brokenOriginal = "{ broken original progress";
+const brokenImport = "{ broken imported progress";
+
+async function corruptBothBanks(second: Page, originalKey: string, importedKey: string) {
+  await second.evaluate(
+    entries => {
+      for (const [key, text] of entries) localStorage.setItem(key, text);
+    },
+    [
+      [originalKey, brokenOriginal],
+      [importedKey, brokenImport]
+    ] as const
+  );
+}
+
+export async function expectRecoveryIgnoresBankSwitch(
+  page: Page,
+  original: { id: string; progressKey: string },
+  customBank: { id: string; questions: readonly { stem: string }[] }
+) {
+  const importedKey = `${KEYS.profilePrefix}${await deviceKey(page)}/${encodeStorageId(customBank.id)}`;
+  const second = await page.context().newPage();
+  const delayed = await holdProgressGet(page, original.id);
+  try {
+    await second.goto("/");
+    await expect(second.getByRole("banner").getByRole("button", { name: "Copy resume link" })).toBeVisible();
+    await corruptBothBanks(second, original.progressKey, importedKey);
+    const recover = page.getByRole("button", { name: "Use synced copy" });
+    await recover.click();
+    await delayed.held;
+    await expect(page.getByRole("alert")).toContainText("Checking synced progress");
+
+    await second.getByRole("navigation", { name: "Study mode" }).getByRole("button", { name: "Settings" }).click();
+    await chooseFile(second, second.getByRole("button", { name: "Import JSON bank" }), {
+      name: "tabs-bank.json",
+      json: customBank
+    });
+    const question = requireValue(customBank.questions[0], "imported question");
+    await expect(page.getByRole("heading", { name: question.stem })).toBeVisible();
+    await expect(recover).toBeDisabled();
+    delayed.release();
+
+    await expect(recover).toBeEnabled();
+    await expect(page.getByRole("alert")).not.toContainText("Checking synced progress");
+    const storage = await localStorageSnapshot(page);
+    expect(storage[original.progressKey]).toBe(brokenOriginal);
+    expect(storage[importedKey]).toBe(brokenImport);
+  } finally {
+    delayed.release();
+    await second.close();
+  }
+}
+
 export const localStorageSnapshot = (page: Page) =>
   page.evaluate(() =>
     Object.fromEntries(

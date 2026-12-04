@@ -245,6 +245,30 @@ test("backfills practiceCount, everIncorrect, syncReviewedAt, syncParkedAt and s
   assert.equal(JSON.stringify(second.document), JSON.stringify(first.document));
 });
 
+test("a migration re-run keeps a v7 count when two devices recorded activity offline", () => {
+  const current: ProgressDocument = {
+    revision: 3,
+    records: {
+      "S23-1": {
+        signature: sig("S23-1"),
+        record: {
+          firstSeen: "2026-12-01",
+          lastReviewed: "2026-12-01",
+          recallAttempts: 1,
+          practiceCount: 1,
+          syncReviewedAt: Date.parse("2026-12-01T10:00:00Z"),
+          activityByDay: { "2026-12-01": { "first-device": "new", "second-device": "new" } }
+        }
+      }
+    }
+  };
+
+  const result = migrateProgressDocument(current, bank);
+  assert.equal(result.status, "unchanged");
+  assert.equal(JSON.stringify(result.document), JSON.stringify(current));
+  assert.equal(result.stats.backfilledPracticeCount, 0);
+});
+
 function writeFixtureFiles(sourceDir: string) {
   const profile = "a".repeat(64);
   const mainPath = progressObjectKey(profile, bank.id);

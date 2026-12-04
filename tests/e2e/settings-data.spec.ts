@@ -60,7 +60,7 @@ const customBank = {
 async function saveFixedReviewSchedule(page: Page) {
   await switchMode(page, "settings");
   const mode = page.getByLabel("After a correct answer");
-  const days = page.locator("#review-days");
+  const days = page.getByRole("spinbutton", { name: /^(Maximum interval|Repeat every) \(days\)$/ });
   const retries = page.getByLabel("Retry missed questions in the same session");
   await expect(mode).toHaveValue("growing");
   await expect(days).toHaveValue("21");
@@ -197,7 +197,7 @@ async function studyCustomBankAndCatchUp(page: Page) {
   const secondQuestion = requireValue(customBank.questions[1], "second custom question");
   await expect(page.locator("#question-title")).toHaveText(firstQuestion.stem);
   await expect(page.locator("#unknown-label")).toHaveText("I don’t know");
-  await page.locator("#unknown-choice").click();
+  await page.getByRole("button", { name: "I don’t know", exact: true }).click();
   await expect(page.locator("#feedback-title")).toHaveText("Answer revealed");
   await nextQuestion(page);
   await choice(page, secondQuestion.answer).click();

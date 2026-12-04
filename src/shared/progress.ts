@@ -18,6 +18,18 @@ export const maximumFixedInterval = 365;
 const maximumGrowingInterval: number = intervals[4];
 const reviewModes = ["fixed", "growing"] as const;
 const documentKeys = new Set(["revision", "records", "reviewSettings", "sampling"]);
+const invalidIdCharacters = /[\p{Cc}\p{Cs}]/u;
+const objectPropertyNames = new Set(Object.getOwnPropertyNames(Object.prototype));
+
+export function isProgressId(value: unknown): value is string {
+  return (
+    typeof value === "string" && value.length <= 256 && value.trim().length > 0 && !invalidIdCharacters.test(value)
+  );
+}
+
+export function isProgressRecordId(value: unknown): value is string {
+  return isProgressId(value) && !objectPropertyNames.has(value) && !value.startsWith("@study/");
+}
 
 export interface ReviewSettings {
   readonly mode: (typeof reviewModes)[number];

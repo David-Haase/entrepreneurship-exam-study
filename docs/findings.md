@@ -34,7 +34,7 @@ Each preference has its own storage key and code path; "New question order" live
 ### F6 Stale tabs are not clearly told to reload
 
 - Every app version handles 410 only on PUT ("Reload to sync with the updated question bank"); a 410 on GET shows "Sync will retry when you return" forever (verified in v2–v6 by Gemini).
-- When another tab has stored a newer bank revision, this tab silently ignores answer clicks: the explanation is written to `#bank-status`, which is hidden in the study view (verified live, `tests/e2e/protocol.spec.ts`).
+- When another tab has stored a newer bank revision, this tab silently ignores answer clicks: the explanation is written to `#bank-status`, which is hidden in the study view (verified live, `tests/e2e/protocol-tabs.spec.ts`).
 
 Fix (D15, phase C): reads are always allowed and writes require the current release; one visible reload prompt serves every stale-tab case, including 410 on GET.
 
@@ -71,7 +71,34 @@ Fix: ESLint function limits for backend, shared, client core, adapters and scrip
 
 From the client data/storage audit (2026-12-03, verified in code). Cause: `loadState` wrapped reading and decoding `localStorage` in a single `catch { return initial; }` without marking storage corrupt, so the next save overwrote the unreadable progress key with empty progress.
 
-Fix: `decodeStoredProgress` reports corrupt local progress as `corrupt-storage`, logs the error through `console.error`, leaves the key untouched in `localStorage` on every subsequent save, and keeps the in-memory session and sync working (the visible warning waits for phase C). Tests: `tests/unit/progress-store.test.ts`, `tests/e2e/protocol.spec.ts`.
+Fix: `decodeStoredProgress` reports corrupt local progress as `corrupt-storage`, logs the error through `console.error`, leaves the key untouched in `localStorage` on every subsequent save, and keeps the in-memory session and sync working. Tests: `tests/unit/progress-store.test.ts`, `tests/e2e/protocol-tabs.spec.ts`.
+
+Final standards review: while "Use synced copy" waits for the server, another tab can switch the active bank or repair the same local progress. The delayed response then replaces the current browser progress. Bind the recovery to the active bank and corrupt bytes at the click, and verify both again under the progress write lock.
+
+### F11 The cutover does not isolate old and new sync writes
+
+- The v7 app syncs on startup. A GET before migration can lead to a PUT that drops the `@study/*` records containing review and sample settings, before the migration can extract them.
+- Published Netlify deploys retain their own functions. A v6 function reached through its deploy URL can still invoke the shared Lambda with a legacy write, bypassing the version check in the v7 proxy.
+
+Fix: pause sync while capturing and migrating production data. Require the current transport version on Lambda writes so the pause can end without reopening the old write path.
+
+### F12 A bank update could discard an answer waiting to save (fixed)
+
+Startup treats a pending progress document like the tab view and requires an exact bank revision. If another tab holds the write lock when the user reloads, a pending answer for an unchanged question can disappear before it reaches localStorage or sync. Pending progress needs the same per-question signature check as saved progress. The tab view still requires the current revision.
+
+### F13 Migration re-runs could change recorded v7 practice counts (fixed)
+
+Two devices can record separate activity events for the same card while offline. The merge retains both event IDs and keeps the larger of the two practice counts. The migration mistakes the event count for a missing practice count and rewrites an existing value. A backfill should compute a practice count only when the stored value is absent or invalid.
+
+### F14 Old progress backups need offline conversion
+
+Both backup formats have `schemaVersion: 1`. A v6 backup stores review and sampling settings as `@study/*` records, which the v7 importer skips. The offline backup mode in `scripts/migrate-progress-v7.ts` moves those settings, updates known question signatures, and writes a separate file for the current importer.
+
+### F15 Custom question IDs can be accepted by import and rejected by sync
+
+The bank decoder accepts any non-empty question ID. The progress API rejects reserved names such as `@study/...`, control characters and oversized IDs. An answer to one of these imported questions blocks the entire progress upload.
+
+Fix: validate question IDs against the same rule before installing the bank.
 
 ## Compatibility inventory (D15)
 

@@ -6,7 +6,7 @@ One entry per decision: what was chosen, why, what was rejected, and its state o
 | --- | ------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | D1  | Strict TypeScript + Vite, no UI framework for now                               | David, Gemini audit                         | Done: strict TS client (`core/`, `state/`, `ui/`) and Vite build; `main.js` deleted                      |
 | D2  | Keep Netlify Function → private Lambda → S3                                     | David, Gemini audit                         | Backend rewritten in TS; 22 server tests pass; audit pending                                             |
-| D3  | No infrastructure-as-code yet; document AWS resources instead                   | Gemini audit                                | Planned (`docs/deployment.md`)                                                                           |
+| D3  | No infrastructure-as-code yet; document AWS resources instead                   | Gemini audit                                | [Release and rollback runbook](deployment.md)                                                            |
 | D4  | Remove the ChatGPT Sites / Cloudflare Worker / D1 path                          | David (migration done, site down)           | Files deleted on branch                                                                                  |
 | D5  | One content folder per course; course metadata outside the bank                 | David, Gemini audit                         | Done (`course.json` via `virtual:course`); bank-field removal waits for phase C                          |
 | D6  | Compatibility contract is fixed (see architecture.md); narrowed by D15          | Gemini audit, David                         | Verified for content; enforced by tests                                                                  |
@@ -20,7 +20,7 @@ One entry per decision: what was chosen, why, what was rejected, and its state o
 | D14 | Remove the "disputed" question category                                         | David                                       | After parity, as a content update                                                                        |
 | D15 | No compatibility layers anywhere: one client version, one data format           | David, Gemini inventory                     | Phase A done (C5–C7, C9–C16, C24–C26 deleted) and server one-rule done; phase C clean-cut release next   |
 | D16 | Proof-driven development after poteto's pstack                                  | David                                       | Verification skill + tools being built; rules in AGENTS.md                                               |
-| D17 | Verification layout: one gate, each behaviour tested once at its lowest layer   | own decision (pending David's confirmation) | Gate and CI in place; suite cut after the restructure                                                    |
+| D17 | Verification layout: one gate, each behaviour tested once at its lowest layer   | own decision (pending David's confirmation) | Browser suite reduced; CI on Ubuntu; all 21 deliberate breaks caught                                     |
 | D18 | Refactor to a quality target, not a verbatim port                               | David                                       | Done: all 3 steps and consolidated review fixes landed; quality bar enforced on source and non-e2e tests |
 
 ## D1 Frontend stack
@@ -79,7 +79,7 @@ One entry per decision: what was chosen, why, what was rejected, and its state o
 
 - Frozen baseline: commit `b773c7e` built in `/tmp/eship-baseline`, served at `http://127.0.0.1:4101`.
 - Playwright suite (`tests/e2e`, 32 tests × desktop + mobile, 43 screenshots) with fixed clock, seeded `Math.random` and stubbed clipboard. The same suite must pass unchanged on the new build.
-- Mutation check: five deliberate breaks of the baseline; the suite must fail on each. Result so far in `docs/restructure-status.md`.
+- The baseline suite included five deliberate breaks. D17 replaced the characterization suite after the rewrite.
 
 ## D12 Deliberate behavior changes
 
@@ -95,8 +95,7 @@ Only these; everything else must stay identical.
    - malformed upstream analytics entries are skipped instead of causing 503; a 2xx `null` upstream body no longer throws;
    - a Lambda result with non-string headers is rejected with 503;
    - an over-long bank ID is rejected with 400 before the body is checked.
-5. Bug fixes, each added here with its test once confirmed (candidates in `docs/restructure-status.md`):
-   - unreadable stored progress under the profile key is logged and left untouched in `localStorage` instead of being overwritten with empty progress (`F10`, `tests/unit/progress-store.test.ts`, `tests/e2e/protocol.spec.ts`).
+5. Unreadable stored progress under the profile key is logged and left untouched in `localStorage` instead of being overwritten with empty progress (`F10`, `tests/unit/progress-store.test.ts`, `tests/e2e/protocol-tabs.spec.ts`).
 
 ## D13 Question order setting
 
@@ -125,7 +124,7 @@ Only these; everything else must stay identical.
 - **Two phases, one deployment:**
   - **Phase A** (during the TS split): delete everything invisible to current users and data (C5–C7, C9–C16, C24–C26 in `findings.md`). The e2e suite stays unchanged and proves it.
   - **Phase C** (clean-cut release): one bank revision for D14, C4 and C8 together; `progressVersion` 7; server reduced to the one rule (C1–C3, C23, C27); migration-dependent fallbacks deleted (C17–C21); the rollout copy C22 replaced; course content still in code (the `explanationForDisplay` cases, the tour sample question) moves into the content, and `title`, `examDate`, `lectureNames` and `sourceFiles` leave the bank so `course.json` is their only source; browser rule: keep only records whose id and signature match the current bank, tab view only from sessionStorage with a matching bank revision. The e2e suite is updated deliberately where the protocol and removed UI change.
-- **S3 migration:** prune retired and revised records, rewrite the 7 aliased signatures, backfill `practiceCount`, `everIncorrect`, `syncReviewedAt`/`syncParkedAt`, strip `firstSeenDay`/`stage`, normalise to the current record schema, conditional writes. Dry run against a copy of the real objects first. Order: deploy the new function and app, then migrate immediately, so no open old tab can write old shapes back. Rollback: S3 object versions.
+- **S3 migration:** prune retired and revised records, rewrite the 7 aliased signatures, backfill `practiceCount`, `everIncorrect`, `syncReviewedAt`/`syncParkedAt`, strip `firstSeenDay`/`stage`, normalise to the current record schema, conditional writes. Dry run against a copy of the real objects first. Pause sync at the shared Lambda before migrating so v7 startup cannot discard legacy settings. The current Lambda refuses writes from older Netlify deploys even after sync resumes. The [release runbook](deployment.md) covers cutover and recovery.
 - **Accepted loss:** unsynced changes on the 7 aliased cards, made in a tab that stays open across the deploy.
 
 ## D16 Proof-driven development
@@ -149,24 +148,24 @@ Adopted from Lauren Tan (poteto) and her pstack skills: trust comes from agents 
 - **Gate:** `npm run check` runs everything below except the mutation check. It passing means the change is formatted, follows the architecture rules, is typed, keeps the content contract, keeps the API contract and works for a user in a real browser. CI runs the same command.
 - **Layers, each behaviour tested once, at the lowest layer that can observe it:**
 
-  | Layer   | Tool                                                  | Covers                                                                                                                    |
-  | ------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-  | Static  | Prettier, ESLint, `tsc` (3 projects), dead-code check | Format, layer boundaries and the D16 constraints, types, unused files/exports/dependencies                                |
-  | Unit    | `node --test tests/unit`                              | Pure `core/` logic with many cases: scheduling, merging, fingerprint, sampling, option order                              |
-  | Content | `node --test tests/content`                           | Strict course schemas, pinned bank fingerprint and signatures, every referenced figure, slide and paper exists            |
-  | Server  | `node --test tests/server`                            | API contract, conditional writes, both deploy bundles end to end against local stubs                                      |
-  | User    | Playwright `tests/e2e`                                | One spec per feature in the `verify-app` feature map, desktop and mobile, against the production build with the local API |
+  | Layer   | Tool                                 | Covers                                                                                                                    |
+  | ------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+  | Static  | Prettier, ESLint, `tsc` (3 projects) | Format, layer boundaries and the D16 constraints, types and unused local bindings                                         |
+  | Unit    | `node --test tests/unit`             | Pure `core/` logic with many cases: scheduling, merging, fingerprint, sampling, option order                              |
+  | Content | `node --test tests/content`          | Strict course schemas, pinned bank fingerprint and signatures, every referenced figure, slide and paper exists            |
+  | Server  | `node --test tests/server`           | API contract, conditional writes, both deploy bundles end to end against local stubs                                      |
+  | User    | Playwright `tests/e2e`               | One spec per feature in the `verify-app` feature map, desktop and mobile, against the production build with the local API |
 
 - **The net is tested too:** `scripts/verify/mutation-check.ts` breaks the app on purpose and requires the suite to fail; run it when tests or the feature map change.
 - **Live proof for new work:** an agent drives the change with `verify-app` and saves evidence. A journey worth keeping becomes an e2e spec.
 - **Lean rules:** a test earns its place by failing on a plausible regression; tests that mirror the implementation get deleted.
 - **After the restructure the characterization suite is cut down** (it exists to prove the new build is identical to the old one): about one spec per feature, 15–25 journeys that check what the user achieves (progress saved, card due again, resume link restores progress, settings kept). Elements are found by role and accessible name, not by id or CSS; wording is checked only where the words are the feature; a handful of layout screenshots at most; the mobile project runs only the specs whose behaviour differs on a phone. The baseline comparison setup and the one-off `e2e-baseline` / `e2e-new-build` skills are deleted. The cut-down suite must still catch every mutation in the mutation check. A deliberate behaviour change updates its spec in the same change.
-- **Philosophy as checks:** layers and module size through ESLint; randomness, clock and storage only through their modules (lint); one current version through strict schemas that reject unknown or old fields, plus the dead-code check; the contract through pinned content tests and the e2e protocol assertions.
+- **Philosophy as checks:** layers and module size through ESLint; randomness, clock and storage only through their modules (lint); one current version through strict schemas; the contract through pinned content tests and the e2e protocol assertions.
 - **Deploy previews:** a read-only smoke check (the `doctor` checks against the preview URL). Full user journeys stay local, because the preview writes to the production bucket.
 
 ## D18 Refactor to a quality target, not a verbatim port
 
-- **Chosen:** `main.js` is rewritten directly into the target design in `client-split-plan.md` (one owner per piece of state, decoders at every boundary, one merge engine, a pure view model with dumb renderers, a screen registry, typed sync and storage results) in three steps, one agent each: (1) the data, storage and sync core; (2) the study screen; (3) the other screens, layout and bootstrap, after which `main.ts` replaces `main.js`. Each step deletes the `main.js` code it replaces, runs its targeted specs while working, the full `npm run check` once before its commit and `npm run verify:mutations` once. There is no verbatim move pass and no review round between steps; one consolidated code review follows step 3. Refactors that keep `Math.random` order, DOM output, focus and stored data identical happen in the rewrite; the others are listed for phase C with their e2e updates.
+- **Chosen:** The client has one owner per piece of state, decoders at data boundaries, one progress merge engine, a pure study view model, a screen registry, and typed sync and storage results. The rewrite covered data and sync first, then Study, then the remaining screens and bootstrap. `main.ts` replaced `main.js` in the last step. Phase C covers the deliberate changes to storage, bank content and behavior.
 - **Why:** David's top goal is code quality: a base that takes more courses, new features and redesigns. Four Gemini 4 Neon High code-quality reviews of `main.js` at `5d7ffbd` (state and sync `81a37dc8`, study `2f4be5be`, screens and startup `f177b137`, backend and scripts `41d06b49`) agree that a statement-for-statement port is not a sound base: 49 module-level variables without an owner, rendering that mutates state, draws random numbers and swaps globals for the tour preview, two diverging merge paths, 38 `catch` blocks of which most are silent and one lets the next save overwrite unreadable progress, hand-written validation at every boundary, five hard-coded mode switches, functions of up to 161 lines. Split verbatim, that coupling would spread over some 40 files and be frozen behind types. The first draft paired a move commit with a refactor commit in 12 steps; David chose three direct steps for speed and cost, with the invariants in the plan, the e2e suite and the mutation check carrying the parity proof.
 - **Open questions of the plan (agreed: David):**
   1. Validation: own zero-dependency decoders for client and scripts; the two JSON Schema files under `content/schemas/` are deleted, so there is one source of truth.

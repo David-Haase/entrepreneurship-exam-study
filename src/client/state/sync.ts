@@ -42,7 +42,7 @@ export interface SyncDeps {
 export interface SyncClient {
   queue(): void;
   run(): Promise<void>;
-  fetchRemote(): Promise<Result<SyncProgressDocument, SyncStatus>>;
+  fetchRemote(isCurrent?: () => boolean): Promise<Result<SyncProgressDocument, SyncStatus>>;
 }
 
 export function hasSyncedCopy(remote: SyncProgressDocument): boolean {
@@ -257,12 +257,12 @@ function finish(sync: Sync): void {
   if (sync.queued) queue(sync);
 }
 
-async function fetchRemote(sync: Sync): Promise<Result<SyncProgressDocument, SyncStatus>> {
+async function fetchRemote(sync: Sync, isCurrent: () => boolean): Promise<Result<SyncProgressDocument, SyncStatus>> {
   const { deps } = sync;
   const identity = identityOf(deps, deps.store.bank());
   if (!identity) return err(failed("unavailable"));
   const remote = await readRemote(deps, identity);
-  if (!remote.ok) deps.hooks.status(remote.error);
+  if (!remote.ok && isCurrent()) deps.hooks.status(remote.error);
   return remote;
 }
 
@@ -273,6 +273,6 @@ export function createSyncClient(deps: SyncDeps): SyncClient {
       queue(sync);
     },
     run: () => run(sync),
-    fetchRemote: () => fetchRemote(sync)
+    fetchRemote: (isCurrent = () => true) => fetchRemote(sync, isCurrent)
   };
 }

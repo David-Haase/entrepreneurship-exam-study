@@ -28,7 +28,7 @@ ESLint loads `eslint.config.ts` through Node's built-in type stripping (`--flag 
 
 - **Client:** TypeScript and plain DOM modules built by Vite (`src/client`).
 - **Course content:** `content/courses/<course>/`, one folder per course: question bank, scenario variants, figures, slides, papers, slide previews.
-- **Progress backend:** Netlify Function → private AWS Lambda → S3 (`src/server`, `netlify/`, `aws/`). Deployment notes: [`aws/README.md`](aws/README.md).
+- **Progress backend:** Netlify Function → private AWS Lambda → S3 (`src/server`, `netlify/`, `aws/`). See the [release runbook](docs/deployment.md).
 
 [`docs/architecture.md`](docs/architecture.md) describes the layout and the contract that keeps saved progress valid, [`docs/decisions.md`](docs/decisions.md) why things are the way they are, and [`docs/findings.md`](docs/findings.md) known problems. Coding agents start at [`AGENTS.md`](AGENTS.md).
 

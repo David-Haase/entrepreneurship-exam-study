@@ -68,8 +68,8 @@ const mutations = [
   {
     name: "a reload ignores pending-progress",
     file: "src/client/state/local-progress.ts",
-    search: 'return read.kind === "progress" && read.progress.bankRevision === bank.revision ? read.progress : null;',
-    replace: "return null;"
+    search: 'pending.kind === "progress"',
+    replace: 'false && pending.kind === "progress"'
   },
   {
     name: "other tabs' progress writes are ignored",
@@ -112,6 +112,13 @@ const mutations = [
     file: "src/client/state/progress-store.ts",
     search: 'return "corrupt-storage";',
     replace: "void read;"
+  },
+  {
+    name: "corrupt recovery continues after the active bank changes",
+    file: "src/client/state/corrupt-recovery.ts",
+    search:
+      'const isCurrent = () => deps.isActive() && target.persist.kind === "corrupt-storage" && target.persist.text === text;',
+    replace: "const isCurrent = () => true;"
   },
   {
     name: "sample rotation off -> on keeps sampleNumber 0",

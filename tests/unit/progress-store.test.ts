@@ -191,6 +191,28 @@ test("a reload keeps progress whose save was still waiting for the lock", () => 
   assert.deepEqual(store.study()?.records["Q3"], { recallAttempts: 2, lastResult: "correct" });
 });
 
+test("a bank update saves pending answers with matching signatures and resets the old tab view", async () => {
+  const { local, session, store, configure } = setup();
+  const pending = {
+    records: { Q1: { recallAttempts: 1 }, Q2: { recallAttempts: 2 } },
+    questionSignatures: { Q1: signature("Q1"), Q2: "outdated-signature" },
+    bankRevision: "previous-bank-revision"
+  };
+  session.items.set(profile.pending, JSON.stringify(pending));
+  session.items.set(profile.progress, JSON.stringify({ mode: "settings", bankRevision: pending.bankRevision }));
+
+  configure();
+  assert.deepEqual(store.study()?.records["Q1"], { recallAttempts: 1 });
+  assert.equal(store.study()?.records["Q2"], undefined);
+  assert.equal(store.study()?.mode, "practice");
+
+  store.save();
+  await settle();
+  const saved = JSON.parse(local.items.get(profile.progress) ?? "{}") as { records: Record<string, unknown> };
+  assert.deepEqual(saved.records, { Q1: { recallAttempts: 1 } });
+  assert.equal(session.items.has(profile.pending), false);
+});
+
 test("unreadable storage reports the failed save and keeps the progress in memory", async () => {
   const { local, store, events, configure } = setup();
   configure();
@@ -211,15 +233,17 @@ test("corrupt local progress stays untouched until user explicitly recovers from
   await settle();
   assert.equal(synced.local.items.get(profile.progress), "{ broken");
 
+  const recovery = synced.store.beginCorruptRecovery();
+  assert.ok(recovery);
   synced.local.failing = true;
-  assert.equal(synced.store.recoverFromSynced({ records: {} }), "storage-unavailable");
+  assert.equal(await recovery.replace({ records: {} }), "storage-unavailable");
   assert.equal(synced.store.persistStatus(), "corrupt-storage");
   synced.local.failing = false;
 
   const remote = {
     records: { Q2: { signature: signature("Q2"), record: { recallAttempts: 3, lastResult: "correct" } } }
   };
-  assert.equal(synced.store.recoverFromSynced(remote), "recovered");
+  assert.equal(await recovery.replace(remote), "recovered");
   assert.equal(synced.store.persistStatus(), "ok");
   assert.equal(synced.events.at(-1), "corrupt-cleared");
   assert.equal(synced.store.study()?.records["Q1"], undefined);
@@ -227,16 +251,37 @@ test("corrupt local progress stays untouched until user explicitly recovers from
   assert.notEqual(synced.local.items.get(profile.progress), "{ broken");
 });
 
-test("corrupt local progress can be explicitly cleared to start fresh", () => {
+test("corrupt local progress can be explicitly cleared to start fresh", async () => {
   const fresh = setup();
   fresh.local.items.set(profile.progress, "{ broken");
   fresh.local.items.set(profile.samples, '{"sampling":{"enabled":false,"updatedAt":1}}');
   fresh.configure();
   assert.equal(fresh.store.persistStatus(), "corrupt-storage");
-  assert.equal(fresh.store.resetLocalProgress(), "recovered");
+  const recovery = fresh.store.beginCorruptRecovery();
+  assert.ok(recovery);
+  assert.equal(await recovery.replace(null), "recovered");
   assert.equal(fresh.store.persistStatus(), "ok");
   assert.equal(fresh.local.items.get(profile.progress), undefined);
   assert.equal(fresh.local.items.get(profile.samples), undefined);
   assert.deepEqual(Object.keys(fresh.store.study()?.records ?? {}), []);
   assert.equal(fresh.events.at(-1), "corrupt-cleared");
+});
+
+test("a delayed recovery leaves the same bank's progress intact after another tab repairs it", async () => {
+  const { local, store, configure, events } = setup();
+  local.items.set(profile.progress, "{ broken");
+  configure();
+  const recovery = store.beginCorruptRecovery();
+  assert.ok(recovery);
+  const repaired = JSON.stringify({
+    records: { Q1: { recallAttempts: 2 } },
+    questionSignatures: { Q1: signature("Q1") },
+    bankRevision: indexOf().revision
+  });
+  local.items.set(profile.progress, repaired);
+
+  assert.equal(await recovery.replace({ records: {} }), "changed");
+  assert.equal(local.items.get(profile.progress), repaired);
+  assert.deepEqual(store.study()?.records["Q1"], { recallAttempts: 2 });
+  assert.equal(events.at(-1), "corrupt-cleared");
 });

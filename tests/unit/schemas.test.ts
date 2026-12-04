@@ -128,6 +128,12 @@ test("broken stored progress is rejected as a whole, so the store can refuse to 
   assert.equal(valid.ok, true);
 });
 
+test("bank import rejects question IDs the progress API cannot store", () => {
+  for (const id of ["@study/custom-card", "constructor", "Q\n1", "x".repeat(257)]) {
+    assert.equal(decodeBank({ ...testBank, questions: [question(id)] }).ok, false, JSON.stringify(id));
+  }
+});
+
 test("decodeBank keeps input identity on valid banks and strictly rejects unknown fields", () => {
   const bankWithRelated = {
     ...testBank,

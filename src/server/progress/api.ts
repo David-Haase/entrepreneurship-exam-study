@@ -3,6 +3,8 @@ import { isObject, parseJson as parseUntrustedJson } from "../../shared/decode.t
 import {
   decodeSavedReviewSettings,
   decodeSavedSamplingPreferences,
+  isProgressId,
+  isProgressRecordId,
   type ProgressDocument,
   type ProgressDocumentBody,
   type ProgressEntry
@@ -23,15 +25,11 @@ import {
 } from "./http.ts";
 
 const maxRecords = 4096;
-const maxIdLength = 256;
 const maxSignatureLength = 1024;
 // Banks are stored at "profiles/<64-hex profile>/<base64url(bank)>.json" and S3 keys hold at most 1024 bytes.
 // Base64url spends four characters on every three bytes, which leaves room for 708 bytes of bank id.
 export const maxBankBytes = Math.floor(((1024 - "profiles//.json".length - 64) * 3) / 4);
-const invalidIdCharacters = /[\p{Cc}\p{Cs}]/u;
-const objectPropertyNames = new Set(Object.getOwnPropertyNames(Object.prototype));
 const allowedDocumentKeys = new Set(["revision", "records", "reviewSettings", "sampling"]);
-const pseudoRecordPrefix = "@study/";
 
 /** Where one profile keeps its progress on one bank. */
 export interface ProgressSlot {
@@ -83,21 +81,8 @@ function isSavedProgress(value: unknown): value is ProgressDocument {
   );
 }
 
-function isId(value: unknown): value is string {
-  return (
-    typeof value === "string" &&
-    value.length <= maxIdLength &&
-    value.trim().length > 0 &&
-    !invalidIdCharacters.test(value)
-  );
-}
-
-function isRecordId(value: string): boolean {
-  return isId(value) && !objectPropertyNames.has(value) && !value.startsWith(pseudoRecordPrefix);
-}
-
 function isBank(value: unknown): value is string {
-  return isId(value) && Buffer.byteLength(value, "utf8") <= maxBankBytes;
+  return isProgressId(value) && Buffer.byteLength(value, "utf8") <= maxBankBytes;
 }
 
 function isRevision(value: unknown): value is number {
@@ -126,7 +111,9 @@ function isProgressDocument(value: unknown): value is ProgressDocument {
     return false;
   }
   const entries = Object.entries(value.records);
-  return entries.length <= maxRecords && entries.every(([id, entry]) => isRecordId(id) && isProgressEntry(entry));
+  return (
+    entries.length <= maxRecords && entries.every(([id, entry]) => isProgressRecordId(id) && isProgressEntry(entry))
+  );
 }
 
 /** The document a PUT sends, or the 415, 413 or 400 that refuses it. A body stream that fails to read throws. */

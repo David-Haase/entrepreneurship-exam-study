@@ -126,8 +126,7 @@ function countActivityEvents(value: unknown): number {
   return total;
 }
 
-function resolvePracticeCount(raw: Readonly<Dict<unknown>>): number {
-  const existing = isCount(raw["practiceCount"]) ? raw["practiceCount"] : 0;
+function inferPracticeCount(raw: Readonly<Dict<unknown>>): number {
   const recorded = isCount(raw["recordedPractices"]) ? raw["recordedPractices"] : 0;
   const attempts = isCount(raw["recallAttempts"])
     ? raw["recallAttempts"]
@@ -135,7 +134,7 @@ function resolvePracticeCount(raw: Readonly<Dict<unknown>>): number {
       ? raw["attempts"]
       : 0;
   const seenFloor = isCalendarDate(raw["firstSeen"]) || isCalendarDate(raw["firstSeenDay"]) ? 1 : 0;
-  return Math.max(existing, recorded, attempts, countActivityEvents(raw["activityByDay"]), seenFloor);
+  return Math.max(recorded, attempts, countActivityEvents(raw["activityByDay"]), seenFloor);
 }
 
 function hasLegacyIncorrect(raw: Readonly<Dict<unknown>>): boolean {
@@ -167,11 +166,12 @@ function backfillCountsAndFlags(raw: Readonly<Dict<unknown>>, enriched: Dict<unk
   if (!isCalendarDate(raw["firstSeen"]) && isCalendarDate(raw["firstSeenDay"])) {
     enriched["firstSeen"] = raw["firstSeenDay"];
   }
-  const existingPractice = isCount(raw["practiceCount"]) ? raw["practiceCount"] : 0;
-  const practiceCount = resolvePracticeCount(raw);
-  if (practiceCount > 0 && (raw["practiceCount"] === undefined || practiceCount > existingPractice)) {
-    enriched["practiceCount"] = practiceCount;
-    stats.backfilledPracticeCount += 1;
+  if (!isCount(raw["practiceCount"])) {
+    const practiceCount = inferPracticeCount(raw);
+    if (practiceCount > 0) {
+      enriched["practiceCount"] = practiceCount;
+      stats.backfilledPracticeCount += 1;
+    }
   }
   if (raw["everIncorrect"] !== true && hasLegacyIncorrect(raw)) {
     enriched["everIncorrect"] = true;

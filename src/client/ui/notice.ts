@@ -1,10 +1,11 @@
+import type { RecoveryResult } from "../state/corrupt-recovery.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import { hasSyncedCopy, type SyncClient } from "../state/sync.ts";
 import type { Dom } from "./dom.ts";
 
 export interface NoticeDeps {
   readonly dom: Dom;
-  readonly store: Pick<ProgressStore, "recoverFromSynced" | "resetLocalProgress">;
+  readonly store: Pick<ProgressStore, "beginCorruptRecovery">;
   readonly sync: Pick<SyncClient, "fetchRemote">;
   readonly render: () => void;
   readonly reloadPage: () => void;
@@ -67,46 +68,47 @@ function showReloadRequired(state: NoticeState, message: string): void {
   syncAlertBanner(state);
 }
 
-function applyRecoveryOutcome(state: NoticeState, result: "recovered" | "stale" | "storage-unavailable"): void {
+function applyRecoveryOutcome(state: NoticeState, result: RecoveryResult): void {
+  state.busy = false;
   if (result === "stale") {
     showReloadRequired(state, reloadFallbackMessage);
     return;
   }
-  if (result === "storage-unavailable") {
-    state.corruptDetail = storageBlockedMessage;
-    syncAlertBanner(state);
-    return;
-  }
-  state.corruptStorage = false;
-  state.corruptDetail = null;
+  state.corruptDetail = result === "storage-unavailable" ? storageBlockedMessage : null;
   syncAlertBanner(state);
-  state.deps.render();
+  if (result === "recovered") state.deps.render();
 }
 
 async function handleUseSyncedCopy(state: NoticeState): Promise<void> {
   if (state.busy) return;
+  const recovery = state.deps.store.beginCorruptRecovery();
+  if (!recovery) return;
   state.busy = true;
   state.corruptDetail = "Checking synced progress…";
   syncAlertBanner(state);
-  const fetched = await state.deps.sync.fetchRemote();
+  const fetched = await state.deps.sync.fetchRemote(recovery.isCurrent);
+  if (!recovery.isCurrent()) {
+    applyRecoveryOutcome(state, "changed");
+    return;
+  }
+  if (fetched.ok && hasSyncedCopy(fetched.value)) {
+    applyRecoveryOutcome(state, await recovery.replace(fetched.value));
+    return;
+  }
   state.busy = false;
-  if (!fetched.ok) {
-    if (fetched.error.kind === "reload-required") return;
-    state.corruptDetail = "Could not load your synced copy right now. Your local data was left untouched.";
-    syncAlertBanner(state);
-    return;
-  }
-  if (!hasSyncedCopy(fetched.value)) {
-    state.corruptDetail = "No synced copy was found on the server. Choose Start fresh to clear unreadable local data.";
-    syncAlertBanner(state);
-    return;
-  }
-  applyRecoveryOutcome(state, state.deps.store.recoverFromSynced(fetched.value));
+  state.corruptDetail = fetched.ok
+    ? "No synced copy was found on the server. Choose Start fresh to clear unreadable local data."
+    : "Could not load your synced copy right now. Your local data was left untouched.";
+  syncAlertBanner(state);
 }
 
-function handleStartFresh(state: NoticeState): void {
+async function handleStartFresh(state: NoticeState): Promise<void> {
   if (state.busy) return;
-  applyRecoveryOutcome(state, state.deps.store.resetLocalProgress());
+  const recovery = state.deps.store.beginCorruptRecovery();
+  if (!recovery) return;
+  state.busy = true;
+  syncAlertBanner(state);
+  applyRecoveryOutcome(state, await recovery.replace(null));
 }
 
 export function createNoticeUi(deps: NoticeDeps): NoticeUi {
@@ -127,6 +129,7 @@ export function createNoticeUi(deps: NoticeDeps): NoticeUi {
     },
     showCorruptStorage: () => {
       state.corruptStorage = true;
+      state.corruptDetail = null;
       syncAlertBanner(state);
     },
     clearCorruptStorage: () => {
@@ -149,7 +152,7 @@ export function createNoticeUi(deps: NoticeDeps): NoticeUi {
         void handleUseSyncedCopy(state);
       });
       deps.dom["notice-start-fresh"].addEventListener("click", () => {
-        handleStartFresh(state);
+        void handleStartFresh(state);
       });
       deps.dom["dismiss-variants-notice"].addEventListener("click", () => {
         deps.dom["variants-notice"].hidden = true;
