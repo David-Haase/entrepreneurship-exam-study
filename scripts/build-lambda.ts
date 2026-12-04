@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { build } from "esbuild";
+import { loadCourse } from "./lib/course.ts";
 
 // `--no-zip` only builds the bundle, for checks that load it without deploying it.
 const { values: flags, positionals } = parseArgs({
@@ -17,6 +18,7 @@ const archive = path.join(outRoot, "lambda.zip");
 // Lambda resolves the handler string "aws/progress.handler" against the archive root.
 const entry = path.join(lambdaDirectory, "aws/progress.mjs");
 
+loadCourse();
 rmSync(lambdaDirectory, { recursive: true, force: true });
 rmSync(archive, { force: true });
 await build({

@@ -1,4 +1,6 @@
+import type { CourseMeta } from "../../shared/course.ts";
 import type { Variants } from "./bank-schema.ts";
+import { bankIdentity } from "./fingerprint.ts";
 import type {
   DeepReadonly,
   Mode,
@@ -115,11 +117,15 @@ export function setSampleFeedback(session: Session, sampleNumber: number): void 
 }
 
 export function explanationForDisplay(
-  question: Pick<Question, "id" | "explanation">,
+  question: Question,
   optionOrder: readonly number[],
-  overrides?: Readonly<Record<string, string>>
+  overrides?: CourseMeta["explanationOverrides"]
 ): string {
-  const base = overrides?.[question.id] ?? question.explanation;
+  const override = overrides?.[question.id];
+  const base =
+    override && override.signature === bankIdentity({ id: question.id, question })
+      ? override.explanation
+      : question.explanation;
   const position = (letter: string) => optionOrder.indexOf(letter.charCodeAt(0) - 65) + 1;
   return base.replace(
     /(\b[Oo]ptions? )([A-E])(?: (and|or) ([A-E]))?\b/g,

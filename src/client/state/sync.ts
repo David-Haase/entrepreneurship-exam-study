@@ -1,11 +1,14 @@
 import { err, ok, type Dict, type Result } from "../../shared/decode.ts";
 import {
+  currentBank,
   currentProgressVersion,
   decodeProgressDocument,
+  hasProgressSettings,
   progressApiPath,
-  type ReviewSettings,
-  type SamplingPreferences,
-  type SyncProgressDocument
+  progressSettingsOf,
+  type ProgressDocument,
+  type ProgressDocumentBody,
+  type ProgressSettings
 } from "../../shared/progress.ts";
 import type { BankIndex } from "../core/bank.ts";
 import { stableStringify } from "../core/fingerprint.ts";
@@ -16,7 +19,6 @@ const maxAttempts = 4;
 const requestTimeoutMs = 8000;
 // Browsers drop keepalive requests with bodies larger than 64 KiB.
 const keepaliveLimit = 64 * 1024;
-const pseudoRecordPrefix = "@study/";
 
 export type SyncFailure = "offline" | "unavailable" | "unauthorized" | "invalid-response" | "rejected" | "busy";
 
@@ -42,16 +44,11 @@ export interface SyncDeps {
 export interface SyncClient {
   queue(): void;
   run(): Promise<void>;
-  fetchRemote(isCurrent?: () => boolean): Promise<Result<SyncProgressDocument, SyncStatus>>;
+  fetchRemote(isCurrent?: () => boolean): Promise<Result<ProgressDocument, SyncStatus>>;
 }
 
-export function hasSyncedCopy(remote: SyncProgressDocument): boolean {
-  return (
-    remote.revision > 0 ||
-    Object.keys(remote.records).length > 0 ||
-    remote.reviewSettings !== undefined ||
-    remote.sampling !== undefined
-  );
+export function hasSyncedCopy(remote: ProgressDocument): boolean {
+  return remote.revision > 0 || Object.keys(remote.records).length > 0 || hasProgressSettings(remote);
 }
 
 const syncStatusText = {
@@ -96,7 +93,7 @@ export function syncStatusMessage(status: SyncStatus): string {
 interface Sync {
   readonly deps: SyncDeps;
   timer: ReturnType<typeof setTimeout> | undefined;
-  running: boolean;
+  running: Promise<void> | null;
   queued: boolean;
 }
 
@@ -104,13 +101,10 @@ interface Identity {
   readonly key: string;
   readonly bankId: string;
   readonly revision: string;
-  readonly contentRevision: string;
 }
 
-interface SyncDocumentBody {
-  readonly records: Dict<unknown>;
-  readonly reviewSettings?: ReviewSettings;
-  readonly sampling?: SamplingPreferences;
+interface SyncUpload extends ProgressSettings {
+  readonly records: Readonly<Dict<unknown>>;
 }
 
 const synced: SyncStatus = { kind: "synced" };
@@ -118,15 +112,13 @@ const failed = (reason: SyncFailure): SyncStatus => ({ kind: "failed", reason })
 
 function identityOf(deps: SyncDeps, bank: BankIndex | null): Identity | null {
   const key = deps.device.key();
-  return key && bank
-    ? { key, bankId: bank.bank.id, revision: bank.revision, contentRevision: bank.bank.revision ?? "" }
-    : null;
+  return key && bank ? { key, bankId: bank.bank.id, revision: bank.revision } : null;
 }
 
 function endpoint(deps: SyncDeps, identity: Identity): string {
   const url = new URL(progressApiPath, deps.pageUrl());
   url.searchParams.set("bank", identity.bankId);
-  url.searchParams.set("bankRevision", identity.contentRevision);
+  url.searchParams.set("bankRevision", currentBank.revision);
   url.searchParams.set("progressVersion", currentProgressVersion);
   return url.href;
 }
@@ -143,7 +135,7 @@ async function send(deps: SyncDeps, identity: Identity, body?: unknown): Promise
   return sent.ok ? ok(sent.value) : err(failed("offline"));
 }
 
-async function readRemote(deps: SyncDeps, identity: Identity): Promise<Result<SyncProgressDocument, SyncStatus>> {
+async function readRemote(deps: SyncDeps, identity: Identity): Promise<Result<ProgressDocument, SyncStatus>> {
   const sent = await send(deps, identity);
   if (!sent.ok) return sent;
   const response = sent.value;
@@ -156,35 +148,21 @@ async function readRemote(deps: SyncDeps, identity: Identity): Promise<Result<Sy
   return remote.ok ? remote : err(failed("invalid-response"));
 }
 
-function stripPseudoRecords(records: Readonly<Dict<unknown>>): Dict<unknown> {
-  return Object.fromEntries(Object.entries(records).filter(([id]) => !id.startsWith(pseudoRecordPrefix)));
+function remoteDocumentBody(remote: ProgressDocument): ProgressDocumentBody {
+  return { records: { ...remote.records }, ...progressSettingsOf(remote) };
 }
 
-function remoteDocumentBody(remote: SyncProgressDocument): SyncDocumentBody {
-  return {
-    records: { ...remote.records },
-    ...(remote.reviewSettings !== undefined && { reviewSettings: remote.reviewSettings }),
-    ...(remote.sampling !== undefined && { sampling: remote.sampling })
-  };
-}
-
-function nextDocumentBody(remote: SyncProgressDocument, store: SyncDeps["store"]): SyncDocumentBody {
+function nextDocumentBody(remote: ProgressDocument, store: SyncDeps["store"]): SyncUpload {
   const snap = store.snapshot();
-  const records: Dict<unknown> = { ...stripPseudoRecords(remote.records), ...snap.records };
-  const reviewSettings = snap.reviewSettings ?? remote.reviewSettings;
-  const sampling = snap.sampling ?? remote.sampling;
-  return {
-    records,
-    ...(reviewSettings !== undefined && { reviewSettings }),
-    ...(sampling !== undefined && { sampling })
-  };
+  const records = { ...remote.records, ...snap.records };
+  return { records, ...progressSettingsOf(snap, remote) };
 }
 
 async function upload(
   deps: SyncDeps,
   identity: Identity,
   revision: number,
-  body: SyncDocumentBody
+  body: SyncUpload
 ): Promise<SyncStatus | "retry"> {
   const sent = await send(deps, identity, { revision, ...body });
   if (!sent.ok) return sent.error;
@@ -223,41 +201,54 @@ async function exchange(deps: SyncDeps, identity: Identity, isCurrent: () => boo
 
 function queue(sync: Sync): void {
   if (!sync.deps.device.key()) return;
+  if (sync.running) {
+    sync.queued = true;
+    return;
+  }
   clearTimeout(sync.timer);
   sync.timer = setTimeout(() => {
     void run(sync);
   }, 0);
 }
 
-async function run(sync: Sync): Promise<void> {
-  const { deps } = sync;
-  const identity = identityOf(deps, deps.store.bank());
+async function exchangeCurrent(deps: SyncDeps): Promise<void> {
+  const bank = deps.store.bank();
+  const identity = identityOf(deps, bank);
   if (!identity) return;
+  const isCurrent = () => deps.store.bank() === bank && deps.device.key() === identity.key;
+  deps.hooks.status({ kind: "syncing" });
+  const outcome = await exchange(deps, identity, isCurrent);
+  if (outcome && isCurrent()) deps.hooks.status(outcome);
+}
+
+function takeQueuedRun(sync: Sync): boolean {
+  const queued = sync.queued;
+  sync.queued = false;
+  return queued;
+}
+
+async function drain(sync: Sync): Promise<void> {
+  try {
+    takeQueuedRun(sync);
+    do {
+      await exchangeCurrent(sync.deps);
+    } while (takeQueuedRun(sync));
+  } finally {
+    sync.running = null;
+  }
+}
+
+function run(sync: Sync): Promise<void> {
+  clearTimeout(sync.timer);
   if (sync.running) {
     sync.queued = true;
-    return;
+    return sync.running;
   }
-  sync.running = true;
-  sync.queued = false;
-  const isCurrent = () => {
-    const now = identityOf(deps, deps.store.bank());
-    return now?.key === identity.key && now.bankId === identity.bankId && now.revision === identity.revision;
-  };
-  deps.hooks.status({ kind: "syncing" });
-  try {
-    const outcome = await exchange(deps, identity, isCurrent);
-    if (outcome && isCurrent()) deps.hooks.status(outcome);
-  } finally {
-    finish(sync);
-  }
+  sync.running = Promise.resolve().then(() => drain(sync));
+  return sync.running;
 }
 
-function finish(sync: Sync): void {
-  sync.running = false;
-  if (sync.queued) queue(sync);
-}
-
-async function fetchRemote(sync: Sync, isCurrent: () => boolean): Promise<Result<SyncProgressDocument, SyncStatus>> {
+async function fetchRemote(sync: Sync, isCurrent: () => boolean): Promise<Result<ProgressDocument, SyncStatus>> {
   const { deps } = sync;
   const identity = identityOf(deps, deps.store.bank());
   if (!identity) return err(failed("unavailable"));
@@ -267,7 +258,7 @@ async function fetchRemote(sync: Sync, isCurrent: () => boolean): Promise<Result
 }
 
 export function createSyncClient(deps: SyncDeps): SyncClient {
-  const sync: Sync = { deps, timer: undefined, running: false, queued: false };
+  const sync: Sync = { deps, timer: undefined, running: null, queued: false };
   return {
     queue: () => {
       queue(sync);

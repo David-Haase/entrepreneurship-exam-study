@@ -53,13 +53,15 @@ const strictCustomBank = {
 };
 
 async function expectSavedAnswer(page: Page, questionId: string) {
-  expect((await savedProgress(page))?.records?.[questionId]).toMatchObject({
-    lastResult: "correct",
-    recallAttempts: 1,
-    recallCorrect: 1,
-    firstSeen: "2026-12-01",
-    due: "2026-12-03"
-  });
+  await expect
+    .poll(async () => (await savedProgress(page))?.records?.[questionId])
+    .toMatchObject({
+      lastResult: "correct",
+      recallAttempts: 1,
+      recallCorrect: 1,
+      firstSeen: "2026-12-01",
+      due: "2026-12-03"
+    });
 }
 
 async function openSecondTab(page: Page) {
@@ -197,13 +199,11 @@ async function expectBlockedSavesAndPuts(
   expect(calls).toEqual([]);
   expect(await localStorageSnapshot(page)).toEqual(snapshot);
 
-  await page.evaluate(() => window.dispatchEvent(new Event("online")));
-  await expectCalls(calls, [{ method: "GET", status: 200 }]);
-  await page.evaluate(() => window.dispatchEvent(new Event("online")));
-  await expectCalls(calls, [
-    { method: "GET", status: 200 },
-    { method: "GET", status: 200 }
-  ]);
+  const read = { method: "GET", status: 200 };
+  for (const expected of [[read], [read, read]]) {
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
+    await expectCalls(calls, expected, "Returning online on a stale bank sends only GET requests");
+  }
   expect(await localStorageSnapshot(page)).toEqual(snapshot);
   await expect(page.getByRole("alert")).toContainText(blocked);
 }
@@ -217,6 +217,7 @@ test("an external bank revision blocks local saves and PUTs and shows the visibl
   await setFilter(page, "origin", "generated");
   const answered = await answer(page, "correct");
   await expectSavedAnswer(page, answered.id);
+  await expect(page.locator("#sync-status")).toHaveText("Saved on this device. Sync could not upload this update.");
   await nextQuestion(page);
   calls.length = 0;
 

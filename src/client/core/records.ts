@@ -6,17 +6,11 @@ import {
   defaultSamplingPreferences,
   intervals,
   maximumFixedInterval,
+  mergeSamplingPreferences,
   reviewDaysLimit
 } from "../../shared/progress.ts";
 import { stableStringify } from "./fingerprint.ts";
-import type {
-  ActivityType,
-  ProgressRecord,
-  ReviewResult,
-  ReviewSettings,
-  SamplingPreference,
-  SamplingPreferences
-} from "./types.ts";
+import type { ActivityType, ProgressRecord, ReadonlyRecord, ReviewResult, ReviewSettings } from "./types.ts";
 
 export {
   decodeSamplingPreferences,
@@ -25,6 +19,7 @@ export {
   defaultSamplingPreferences,
   intervals,
   maximumFixedInterval,
+  mergeSamplingPreferences,
   reviewDaysLimit
 };
 
@@ -115,6 +110,12 @@ export function normalizeProgressRecord(source: Readonly<Dict<unknown>>): Progre
   return record;
 }
 
+export function recordedPractices(record: ReadonlyRecord | undefined): number {
+  if (!record) return 0;
+  const recent = Object.values(record.activityByDay ?? {}).reduce((total, day) => total + Object.keys(day).length, 0);
+  return Math.max(record.practiceCount ?? 0, record.recallAttempts ?? 0, recent, Number(Boolean(record.firstSeen)));
+}
+
 const reviewedAt = (record: ProgressRecord) => record.syncReviewedAt || 0;
 const earliest = (...values: (string | undefined)[]) => values.filter(Boolean).sort()[0];
 
@@ -179,19 +180,4 @@ export const sameRecord = (left: ProgressRecord | undefined, right: ProgressReco
 export function latestReviewSettings(current: ReviewSettings, incoming: ReviewSettings): ReviewSettings {
   if (incoming.updatedAt !== current.updatedAt) return incoming.updatedAt > current.updatedAt ? incoming : current;
   return stableStringify(incoming) > stableStringify(current) ? incoming : current;
-}
-
-const wins = (incoming: SamplingPreference | undefined, current: SamplingPreference): incoming is SamplingPreference =>
-  incoming !== undefined &&
-  (incoming.updatedAt > current.updatedAt ||
-    (incoming.updatedAt > 0 && incoming.updatedAt === current.updatedAt && !incoming.enabled && current.enabled));
-
-export function mergeSamplingPreferences(
-  current: SamplingPreferences,
-  incoming: Partial<SamplingPreferences>
-): { readonly value: SamplingPreferences; readonly changed: boolean } {
-  const sampling = wins(incoming.sampling, current.sampling) ? incoming.sampling : current.sampling;
-  const examSamples = wins(incoming.examSamples, current.examSamples) ? incoming.examSamples : current.examSamples;
-  const changed = sampling !== current.sampling || examSamples !== current.examSamples;
-  return { value: changed ? { sampling, examSamples } : current, changed };
 }

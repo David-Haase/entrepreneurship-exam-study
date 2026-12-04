@@ -28,7 +28,7 @@ export interface RecoveryTarget {
   readonly study: StudyState;
   sampling: SamplingPreferences;
   persist: PersistState;
-  stale: boolean;
+  stale: "revision" | "bank-recovery" | null;
 }
 
 interface RecoveryDeps {

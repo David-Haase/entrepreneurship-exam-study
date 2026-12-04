@@ -17,7 +17,7 @@ import {
   refine,
   text
 } from "../../src/shared/decode.ts";
-import { decodeProgressDocument } from "../../src/shared/progress.ts";
+import { decodeProgressDocument, decodeSamplingPreferences } from "../../src/shared/progress.ts";
 import { indexOf, question, testBank } from "./fakes.ts";
 
 /** Shapes a hostile or broken storage entry, response or file can have. */
@@ -128,6 +128,31 @@ test("broken stored progress is rejected as a whole, so the store can refuse to 
   assert.equal(valid.ok, true);
 });
 
+test("backup import keeps a valid settings section when the other would make sync fail", () => {
+  const reviewSettings = { mode: "fixed", days: 7, retry: false, updatedAt: 10 };
+  const sampling = { sampling: { enabled: false, updatedAt: 11 }, examSamples: { enabled: true, updatedAt: 0 } };
+  const records = { Q1: { signature: "v1", record: { parked: true } } };
+  const backup = { schemaVersion: 1, bank: testBank.id, records };
+  for (const [invalidSettings, recoveredSettings] of [
+    [{ reviewSettings: { ...reviewSettings, updatedAt: 0 }, sampling }, { sampling }],
+    [{ reviewSettings, sampling: { sampling: sampling.sampling } }, { reviewSettings }]
+  ]) {
+    assert.equal(decodeProgressDocument({ revision: 1, records, ...invalidSettings }).ok, false);
+    assert.deepEqual(decodeProgressFile({ ...backup, ...invalidSettings }, testBank.id), {
+      ok: true,
+      value: { ...backup, ...recoveredSettings }
+    });
+  }
+});
+
+test("local sampling recovery keeps a valid preference when another preference is malformed", () => {
+  const examSamples = { enabled: false, updatedAt: 12 };
+  assert.deepEqual(
+    decodeSamplingPreferences({ sampling: { enabled: true, updatedAt: 0, extra: true }, examSamples, extra: true }),
+    { examSamples }
+  );
+});
+
 test("bank import rejects question IDs the progress API cannot store", () => {
   for (const id of ["@study/custom-card", "constructor", "Q\n1", "x".repeat(257)]) {
     assert.equal(decodeBank({ ...testBank, questions: [question(id)] }).ok, false, JSON.stringify(id));
@@ -169,6 +194,15 @@ test("decodeBank keeps input identity on valid banks and strictly rejects unknow
       }
     }
   );
+});
+
+test("the bank decoder accepts only IDs that fit a sync progress slot", () => {
+  for (const id of ["a".repeat(256), "漢".repeat(236)]) {
+    assert.equal(decodeBank({ ...testBank, id }).ok, true);
+  }
+  for (const id of ["a".repeat(257), "漢".repeat(237), "bad\u0000id", "\ud800"]) {
+    assert.equal(decodeBank({ ...testBank, id }).ok, false, JSON.stringify(id));
+  }
 });
 
 test("safeRelativePath rejects traversal, absolute, Windows, encoded and empty segments", () => {

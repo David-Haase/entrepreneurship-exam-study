@@ -23,7 +23,7 @@ export interface TourDeps {
   readonly preferences: Preferences;
   readonly slides: Pick<SlideUi, "openViewer">;
   readonly random: Random;
-  readonly render: () => void;
+  readonly refreshStudy: () => void;
   readonly focusTarget: () => HTMLElement | null;
 }
 
@@ -110,7 +110,7 @@ function applyTourHighlight(state: TourState, target: string | undefined): void 
 }
 
 function showTourStep(state: TourState, index: number): void {
-  const { dom, render } = state.deps;
+  const { dom, refreshStudy } = state.deps;
   const current = state.sections[index];
   if (!current) return;
   state.step = index;
@@ -122,7 +122,7 @@ function showTourStep(state: TourState, index: number): void {
   applyTourHighlight(state, current.dataset["tourTarget"]);
   const dialog = dom["quick-tour"];
   if (!dialog.open) return;
-  render();
+  refreshStudy();
   state.highlighted?.setAttribute("data-tour-highlight", "");
   dom["tour-title"].focus({ preventScroll: true });
   dialog.scrollTop = 0;
@@ -186,7 +186,7 @@ function openQuickTour(state: TourState, opener: HTMLElement | null = null): voi
 }
 
 function closeQuickTour(state: TourState): void {
-  const { dom, render, focusTarget } = state.deps;
+  const { dom, refreshStudy, focusTarget } = state.deps;
   const dialog = dom["quick-tour"];
   if (!dialog.open) return;
   dialog.close();
@@ -194,7 +194,7 @@ function closeQuickTour(state: TourState): void {
   state.highlighted = null;
   dialog.removeAttribute("data-walkthrough");
   dom["progress-tools"].open = state.devicePanelWasOpen;
-  render();
+  refreshStudy();
   window.scrollTo({ top: state.scrollY, behavior: "instant" });
   (state.opener ?? focusTarget() ?? dom.quiz).focus({ preventScroll: true });
 }

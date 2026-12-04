@@ -11,8 +11,7 @@ import "./styles/tour.css";
 import "./styles/responsive.css";
 import { decodeJson } from "../shared/decode.ts";
 import { decodeBank } from "./core/bank-schema.ts";
-import type { Bank, FocusTarget } from "./core/types.ts";
-import type { ViewAction } from "./core/view-actions.ts";
+import type { Bank } from "./core/types.ts";
 import { createBankLoader } from "./state/bank-loader.ts";
 import { systemClock } from "./state/clock.ts";
 import { createDeviceKey } from "./state/device-key.ts";
@@ -31,7 +30,7 @@ import { createLayoutUi } from "./ui/layout.ts";
 import { createNoticeUi } from "./ui/notice.ts";
 import { createParkedScreen } from "./ui/parked.ts";
 import { createProgressScreen } from "./ui/progress/screen.ts";
-import { createRenderLoop } from "./ui/render-loop.ts";
+import { createScreenRenderer } from "./ui/screen-renderer.ts";
 import { createSettingsScreen } from "./ui/settings.ts";
 import { mountStudyEvents } from "./ui/study/events.ts";
 import { createPracticeScreen, createStudyCardHost } from "./ui/study/screen.ts";
@@ -55,7 +54,7 @@ const device = createDeviceKey(platform, keys, cryptoRandom);
 const loader = createBankLoader({ http: browserHttp, local: platform.local, keys, embedded: embeddedBank, pageUrl });
 const writerId = createWriterId(systemClock);
 
-const store = createProgressStore({
+const { store, studySession } = createProgressStore({
   storage: platform,
   keys,
   device,
@@ -79,8 +78,8 @@ const store = createProgressStore({
     storageSaved: saved => {
       dom["storage-note"].hidden = saved;
     },
-    corruptStorage: (key, message) => {
-      console.error(`Stored progress at ${key} could not be read (${message}); leaving it untouched.`);
+    corruptStorage: message => {
+      console.error(`Stored progress could not be read (${message}); leaving it untouched.`);
       notice.showCorruptStorage();
     },
     corruptStorageCleared: () => {
@@ -99,22 +98,16 @@ const sync = createSyncClient({
       devices.renderSyncStatus(status);
     },
     progressMerged: () => {
-      renderLoop.refreshProgressDisplay();
+      controller.refreshProgress();
     }
   }
 });
 
 const slides = createSlideUi(dom);
 const cardHost = createStudyCardHost(dom, slides, course);
-const render = (focus?: FocusTarget) => {
-  renderLoop.render(focus);
-};
-const dispatchView = (action: ViewAction) => {
-  controller.dispatchView(action);
-};
-
 const controller = createStudyController({
   store,
+  studySession,
   sync,
   questionOrder: () => preferences.get("questionOrder"),
   course,
@@ -122,25 +115,31 @@ const controller = createStudyController({
   random,
   writerId,
   hooks: {
-    render,
+    isSuspended: () => isResumePending(),
+    previewMode: () => tour.previewMode(),
+    render: (frame, focus) => {
+      renderer.render(frame, focus);
+    },
+    updateProgress: frame => renderer.updateProgress(frame),
     announce: message => {
       dom.announcement.textContent = message;
     },
-    closeParked: focusId => {
-      parked.closeQuestion(focusId);
+    focusParkedRow: questionId => {
+      parked.focusRow(questionId);
     },
     leaveScreen: mode => {
-      renderLoop.leave(mode);
+      renderer.leave(mode);
     }
   }
 });
 
-const notice = createNoticeUi({ dom, store, sync, render, reloadPage });
-const layout = createLayoutUi({ dom, course, preferences, cardHost, render, dispatchView });
-const parked = createParkedScreen({ dom, course, store, cardHost, render, dispatchView });
-const progress = createProgressScreen({ dom, course, store, preferences, cardHost, render, dispatchView });
-const settings = createSettingsScreen({ dom, store, loader, sync, cardHost, reloadPage, render });
-const devices = createDevicesUi({ dom, device, store, sync, notice, pageUrl, reloadPage, render, dispatchView });
+const { refreshStudy, dispatchView } = controller;
+const notice = createNoticeUi({ dom, store, sync, refreshStudy, reloadPage });
+const layout = createLayoutUi({ dom, course, preferences, cardHost, refreshStudy, dispatchView });
+const parked = createParkedScreen({ dom, course, store, cardHost, dispatchView });
+const progress = createProgressScreen({ dom, course, store, preferences, cardHost, refreshStudy, dispatchView });
+const settings = createSettingsScreen({ dom, store, loader, sync, cardHost, reloadPage, refreshStudy });
+const devices = createDevicesUi({ dom, device, store, sync, notice, pageUrl, reloadPage, refreshStudy, dispatchView });
 const tour = createTourUi({
   dom,
   course,
@@ -148,33 +147,26 @@ const tour = createTourUi({
   preferences,
   slides,
   random,
-  render,
-  focusTarget: () => renderLoop.focusTarget()
+  refreshStudy,
+  focusTarget: () => {
+    const study = store.study();
+    return study ? renderer.focusTarget(study.mode) : null;
+  }
 });
-const renderLoop = createRenderLoop({
-  store,
-  preferences,
-  clock: systemClock,
-  prepareEnv: () => controller.prepareEnv(),
+const renderer = createScreenRenderer({
   screens: {
     practice: createPracticeScreen(dom, cardHost),
     parked: parked.screen,
     history: progress.screen,
     settings: settings.screen
   },
-  hooks: {
-    isSuspended: () => devices.isResumePending(),
-    previewMode: () => tour.previewMode(),
-    autoSlidePreview: () => layout.autoSlidePreview(),
-    renderChrome: view => {
-      layout.renderChrome(view);
-    },
-    updateTotals: view => {
-      layout.updateTotals(view);
-    },
-    closeParked: () => {
-      parked.closeQuestion();
-    }
+  shortcuts: () => preferences.get("shortcuts"),
+  autoSlidePreview: () => layout.autoSlidePreview(),
+  renderChrome: view => {
+    layout.renderChrome(view);
+  },
+  updateTotals: view => {
+    layout.updateTotals(view);
   }
 });
 
@@ -197,10 +189,9 @@ settings.bindEvents();
 devices.bindEvents();
 tour.bindEvents();
 
-startApp({
+const isResumePending = startApp({
   dom,
   keys,
-  clock: systemClock,
   preferences,
   device,
   loader,
@@ -210,6 +201,6 @@ startApp({
   devices,
   notice,
   tour,
-  renderLoop,
+  study: controller,
   reloadPage
 });

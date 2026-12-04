@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import { S3Client } from "@aws-sdk/client-s3";
-import { maxBankBytes } from "../../src/server/progress/api.ts";
+import { maxBankBytes } from "../../src/shared/progress.ts";
 import { createS3ProgressStore, progressObjectKey } from "../../src/server/progress/s3-store.ts";
 import { mockS3Bucket } from "./support.ts";
 

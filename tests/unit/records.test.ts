@@ -17,9 +17,10 @@ import {
   mergeProgressRecords,
   mergeSamplingPreferences,
   mergeStudyActivity,
-  normalizeProgressRecord
+  normalizeProgressRecord,
+  recordedPractices
 } from "../../src/client/core/records.ts";
-import { nextSchedule, recordAttempt } from "../../src/client/core/scheduling.ts";
+import { markAttemptSeen, nextSchedule, recordAttempt } from "../../src/client/core/scheduling.ts";
 import type { ProgressRecord } from "../../src/client/core/types.ts";
 import { indexOf, question, testBank } from "./fakes.ts";
 
@@ -29,6 +30,17 @@ const data = (records: Record<string, ProgressRecord>, reviewSettings = defaultR
   records,
   reviewSettings,
   sampling: defaultSamplingPreferences()
+});
+
+test("the next practice counts both attempts made offline before syncing", () => {
+  const day = "2026-12-01";
+  const first: ProgressRecord = { firstSeen: day, practiceCount: 1, activityByDay: { [day]: { a: "new" } } };
+  const second: ProgressRecord = { firstSeen: day, practiceCount: 1, activityByDay: { [day]: { b: "new" } } };
+  const merged = mergeProgressRecords(first, second);
+  assert.equal(recordedPractices(merged), 2);
+  const next = markAttemptSeen(merged, { day, mode: "practice", now: 1, retry: false, nextAttemptId: () => "c" });
+  assert.equal(next.practiceCount, 3);
+  assert.equal(recordedPractices({ ...next, practiceCount: 7 }), 7);
 });
 
 test("the later review wins; on a tie, the record with more attempts", () => {

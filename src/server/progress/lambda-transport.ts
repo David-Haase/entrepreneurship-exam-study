@@ -2,7 +2,7 @@ import { Buffer } from "node:buffer";
 import { InvokeCommand, LambdaClient } from "@aws-sdk/client-lambda";
 import { getDeployStore } from "@netlify/blobs";
 import { isObject } from "../../shared/decode.ts";
-import { currentProgressVersion, progressApiPath } from "../../shared/progress.ts";
+import { currentBank, currentProgressVersion, progressApiPath } from "../../shared/progress.ts";
 import { parseJson } from "./http.ts";
 import type { Upstream, UpstreamRequest } from "./proxy.ts";
 
@@ -10,6 +10,7 @@ export interface LambdaProgressEvent {
   rawPath: string;
   rawQueryString?: string;
   writeVersion?: string;
+  writeBankRevision?: string;
   requestContext: { http: { method: string } };
   headers?: Record<string, string>;
   body?: string | null;
@@ -57,7 +58,7 @@ async function invoke(client: LambdaClient, functionName: string, request: Upstr
     rawQueryString: query,
     requestContext: { http: { method } },
     headers,
-    ...(method === "PUT" && { writeVersion: currentProgressVersion }),
+    ...(method === "PUT" && { writeVersion: currentProgressVersion, writeBankRevision: currentBank.revision }),
     ...(body && { body: Buffer.from(body).toString("base64"), isBase64Encoded: true })
   };
   const { StatusCode, FunctionError, Payload } = await client.send(

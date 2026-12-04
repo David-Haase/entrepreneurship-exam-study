@@ -20,7 +20,15 @@ import {
   mergeSamplingPreferences,
   nextStamp
 } from "../core/records.ts";
-import type { Bank, Mode, ReviewSettings, SamplingPreference, SamplingPreferences, StudyState } from "../core/types.ts";
+import type {
+  Bank,
+  DeepReadonly,
+  Mode,
+  ReviewSettings,
+  SamplingPreference,
+  SamplingPreferences,
+  StudyState
+} from "../core/types.ts";
 import { tabViewText } from "../core/view-state.ts";
 import { beginCorruptRecovery, type CorruptRecovery, type RecoveryTarget } from "./corrupt-recovery.ts";
 import {
@@ -42,7 +50,7 @@ export interface StoreHooks {
   bankConfigured(bank: BankIndex, report: LoadReport): void;
   staleTab(): void;
   storageSaved(saved: boolean): void;
-  corruptStorage?(key: string, message: string): void;
+  corruptStorage?(message: string): void;
   corruptStorageCleared?(): void;
 }
 
@@ -73,14 +81,13 @@ export type SamplingResult = "saved" | "stale" | "unavailable";
 
 export interface ProgressStore {
   bank(): BankIndex | null;
-  study(): StudyState | null;
+  study(): DeepReadonly<StudyState> | null;
   sampling(): SamplingPreferences;
   persistStatus(): PersistStatus;
   isStale(): boolean;
   configure(source: BankSource, initialMode?: Mode): void;
-  save(): void;
   reconcile(): ReconcileResult;
-  markStale(): void;
+  requireBankRecovery(): void;
   mergeRemote(remote: RemoteProgress): MergeSummary;
   beginCorruptRecovery(): CorruptRecovery | null;
   snapshot(): ProgressSnapshot;
@@ -88,6 +95,11 @@ export interface ProgressStore {
   importProgress(value: unknown): ImportResult;
   saveReviewSettings(choice: Omit<ReviewSettings, "updatedAt">): ReviewSettingsResult;
   setSampling(name: keyof SamplingPreferences, enabled: boolean): SamplingResult;
+}
+
+export interface StudySessionStore {
+  edit<T>(update: (study: StudyState) => T): T | undefined;
+  save(): void;
 }
 
 interface Active extends RecoveryTarget {
@@ -120,7 +132,7 @@ interface Store {
 function reportCorrupt({ deps }: Store, target: Active, text: string, message: string): void {
   const alreadyReported = target.persist.kind === "corrupt-storage" && target.persist.text === text;
   target.persist = { kind: "corrupt-storage", text, message };
-  if (!alreadyReported) deps.hooks.corruptStorage?.(target.keys.progress, message);
+  if (!alreadyReported) deps.hooks.corruptStorage?.(message);
 }
 
 function mergeLocalSampling({ deps }: Store, target: Active): boolean {
@@ -173,11 +185,11 @@ function saveLocked(store: Store, target: Active): void {
   store.deps.hooks.storageSaved(status !== "storage-unavailable");
 }
 
-function save({ deps, active: target }: Store): void {
+function save({ deps, active: target }: Store, scope: "progress" | "study"): void {
   if (!target || target.stale) return;
   const text = storedProgressText(target.study, target.bank);
   const needsSave = !matchesStoredText(target.persist, text);
-  const view = tabViewText(target.study, target.bank);
+  const view = scope === "study" ? tabViewText(target.study, target.bank) : null;
   writeTabState(deps.storage.session, target.keys, view, needsSave ? text : null);
   if (needsSave) target.queue.request();
 }
@@ -202,10 +214,10 @@ function configure(store: Store, source: BankSource, initialMode?: Mode): void {
     ),
     sampling: loaded.sampling,
     persist: loaded.persist,
-    stale: false
+    stale: null
   };
   store.active = next;
-  if (loaded.persist.kind === "corrupt-storage") deps.hooks.corruptStorage?.(keys.progress, loaded.persist.message);
+  if (loaded.persist.kind === "corrupt-storage") deps.hooks.corruptStorage?.(loaded.persist.message);
   else deps.hooks.corruptStorageCleared?.();
   deps.hooks.bankConfigured(bank, loaded.report);
 }
@@ -216,7 +228,7 @@ function followRevision(store: Store, target: Active, revision: string): "reconf
     configure(store, { bank: custom, custom: true, variants: noVariants });
     return "reconfigured";
   }
-  target.stale = true;
+  target.stale = "revision";
   store.deps.hooks.staleTab();
   return "stale";
 }
@@ -224,7 +236,7 @@ function followRevision(store: Store, target: Active, revision: string): "reconf
 function mergeStored(store: Store, target: Active, stored: StoredProgress | null): ReconcileResult {
   if (stored?.bankRevision && stored.bankRevision !== target.bank.revision)
     return followRevision(store, target, stored.bankRevision);
-  target.stale = false;
+  target.stale = null;
   return stored && commit(target, storedToIncoming(stored, target.bank)).changed ? "merged" : "same";
 }
 
@@ -248,6 +260,7 @@ function reconcileProgressRead(store: Store, target: Active, read: StoredRead): 
 function reconcile(store: Store): ReconcileResult {
   const target = store.active;
   if (!target) return "same";
+  if (target.stale === "bank-recovery") return "stale";
   const samplingChanged = mergeLocalSampling(store, target);
   const read = readProgress(store.deps.storage.local, target.keys.progress);
   const outcome = reconcileProgressRead(store, target, read);
@@ -257,9 +270,10 @@ function reconcile(store: Store): ReconcileResult {
 
 function mergeRemote(store: Store, remote: RemoteProgress): MergeSummary {
   const target = store.active;
-  if (!target) return unchanged;
+  if (!target || target.stale === "bank-recovery") return unchanged;
   const result = commit(target, snapshotToIncoming(remote, target.bank));
   if (result.samplingChanged) storeSampling(store, target);
+  if (result.changed) save(store, "progress");
   return summary(result);
 }
 
@@ -269,7 +283,7 @@ function snapshot({ active }: Store): ProgressSnapshot {
   return progressSnapshot({ records: study.records, reviewSettings: study.reviewSettings, sampling }, bank);
 }
 
-function current(store: Store): Active | null {
+function reconcileActive(store: Store): Active | null {
   reconcile(store);
   return store.active;
 }
@@ -278,55 +292,52 @@ function importProgress(store: Store, value: unknown): ImportResult {
   const bankId = store.active?.bank.bank.id;
   const file = bankId === undefined ? null : decodeProgressFile(value, bankId);
   if (!file?.ok) return { kind: "wrong-file" };
-  const target = current(store);
+  const target = reconcileActive(store);
   if (!target || target.stale || target.bank.bank.id !== file.value.bank) return { kind: "stale" };
   return { kind: "merged", ...mergeRemote(store, file.value) };
 }
 
 function saveReviewSettings(store: Store, choice: Omit<ReviewSettings, "updatedAt">): ReviewSettingsResult {
-  const target = current(store);
+  const target = reconcileActive(store);
   if (!target || target.stale) return "stale";
   const updatedAt = nextStamp(store.deps.clock.now(), target.study.reviewSettings.updatedAt);
   const settings = decodeSavedReviewSettings({ ...choice, updatedAt });
   if (!settings) return "invalid";
   target.study.reviewSettings = settings;
+  save(store, "progress");
   return "saved";
 }
 
 function setSampling(store: Store, name: keyof SamplingPreferences, enabled: boolean): SamplingResult {
-  const target = current(store);
+  const target = reconcileActive(store);
   if (!target?.bank.variants.size) return "unavailable";
   if (target.stale) return "stale";
   const updatedAt = nextStamp(store.deps.clock.now(), target.sampling[name].updatedAt);
   const preference: SamplingPreference = { enabled, updatedAt };
-  const incoming = name === "sampling" ? { sampling: preference } : { examSamples: preference };
-  target.sampling = mergeSamplingPreferences(target.sampling, incoming).value;
+  target.sampling = mergeSamplingPreferences(target.sampling, { [name]: preference }).value;
   storeSampling(store, target);
   return "saved";
 }
 
-export function createProgressStore(deps: ProgressStoreDeps): ProgressStore {
-  const store: Store = { deps, active: null };
+function createProgressOperations(store: Store): ProgressStore {
+  const { deps } = store;
   return {
     bank: () => store.active?.bank ?? null,
     study: () => store.active?.study ?? null,
     sampling: () => store.active?.sampling ?? defaultSamplingPreferences(),
     persistStatus: () => store.active?.persist.kind ?? "ok",
-    isStale: () => store.active?.stale ?? false,
+    isStale: () => Boolean(store.active?.stale),
     configure: (source, initialMode) => {
       configure(store, source, initialMode);
     },
-    save: () => {
-      save(store);
-    },
     reconcile: () => reconcile(store),
-    markStale() {
-      if (store.active) store.active.stale = true;
+    requireBankRecovery() {
+      if (store.active) store.active.stale = "bank-recovery";
     },
     mergeRemote: remote => mergeRemote(store, remote),
     beginCorruptRecovery() {
       const target = store.active;
-      if (!target) return null;
+      if (!target || target.stale === "bank-recovery") return null;
       const key = deps.device.key();
       return beginCorruptRecovery(target, {
         storage: deps.storage,
@@ -338,12 +349,28 @@ export function createProgressStore(deps: ProgressStoreDeps): ProgressStore {
     },
     snapshot: () => snapshot(store),
     exportProgress() {
-      const target = current(store);
-      if (!target) return null;
+      const target = reconcileActive(store);
+      if (!target || target.stale === "bank-recovery") return null;
       return { schemaVersion: 1, bank: target.bank.bank.id, ...snapshot(store) };
     },
     importProgress: value => importProgress(store, value),
     saveReviewSettings: choice => saveReviewSettings(store, choice),
     setSampling: (name, enabled) => setSampling(store, name, enabled)
+  };
+}
+
+export function createProgressStore(deps: ProgressStoreDeps): {
+  readonly store: ProgressStore;
+  readonly studySession: StudySessionStore;
+} {
+  const state: Store = { deps, active: null };
+  return {
+    store: createProgressOperations(state),
+    studySession: {
+      edit: update => (state.active ? update(state.active.study) : undefined),
+      save: () => {
+        save(state, "study");
+      }
+    }
   };
 }

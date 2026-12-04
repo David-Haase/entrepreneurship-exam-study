@@ -18,7 +18,7 @@ node scripts/verify/serve.ts start --port 4180
 - Builds the checkout into `node_modules/.cache/verify-app/<port>/client` (`dist/` and servers reading it stay untouched), starts `vite preview` detached, records its pid in `server.json` beside the build, then waits until doctor passes.
 - Ready means usable: `start` prints `ready: ok http://127.0.0.1:<port> …` only after the doctor checks below pass. Any failure prints one `serve:` line naming the log.
 - Empty state: a new process starts with an empty progress store. Each Playwright browser context starts with empty storage and a new random device key, so drives on one instance stay apart while server-side profiles accumulate. Restart the instance when a claim needs an empty server.
-- `start` refuses a port that is already in use, including by our own running instance: stop that instance first. `--no-build` restarts from the last private build of that port after a crash.
+- `start` refuses a port that is already in use, including by our own running instance: stop that instance first. `--no-build` reuses that port's last private build after a crash if the recorded build inputs still match.
 - Teardown is section 5. `npm run dev` (HMR) serves the same app for humans; drive the preview build, which is what Netlify serves.
 
 ## 2. Doctor
@@ -27,7 +27,7 @@ node scripts/verify/serve.ts start --port 4180
 node scripts/verify/doctor.ts --port 4180
 ```
 
-Read-only. Prints `ok …`, or exits 1 with `doctor: <reason>` and the fix. It passes when the pidfile's pid is alive and is still our `vite preview`, the port is owned by that pid, `/` serves the app (bootstrap `<script id="questions">` and its `/static/` bundle), the bootstrap and `/questions.json` revisions equal `content/courses/tum-entrepreneurship/questions.json`, `/api/progress` without auth answers 401, and no build or server input changed after the build or start (stale means restart). Run it before the first drive, after any failed drive, and whenever anything looks off; `drive.ts` runs it before every drive.
+Read-only. Prints `ok …`, or exits 1 with `doctor: <reason>` and the fix. It checks the preview PID and port, the app and its static bundle, the current bank revision, and that `/api/progress` without auth returns 401. It compares recorded build and server input fingerprints so removed inputs also make a preview stale. `drive.ts` runs it before every drive.
 
 ## 3. Drive
 
@@ -38,7 +38,7 @@ Read-only. Prints `ok …`, or exits 1 with `doctor: <reason>` and the fix. It p
 
 Done when the drive passes and every claim it makes is an `expect` on what the user sees or on a recorded side effect. A drive that fails because the app lacks a precondition stays failed: record the reason in the feature's `Gotchas`.
 
-The existing suite against an instance: `E2E_BASE_URL=http://127.0.0.1:4180 npx playwright test --reporter=list --output "$RUN/suite" --update-snapshots=none` (the flags keep the shared `test-results/`, `playwright-report/` and snapshot baselines untouched).
+The existing suite against an instance: `E2E_BASE_URL=http://127.0.0.1:4180 npx playwright test --reporter=list --output "$RUN/suite" --update-snapshots=none` (the flags keep the shared `test-results/`, `playwright-report/` and snapshot baselines untouched). Use a literal loopback IP address for `E2E_BASE_URL`.
 
 For exploration (never proof), `agent-browser` drives a real browser with the real clock, where the first-run tour opens: `agent-browser --session verify-app open http://127.0.0.1:4180/`, then `snapshot -i`, `click <sel>`, `eval 'JSON.stringify(localStorage)'`, `screenshot "$RUN/explore.png"`.
 
@@ -67,7 +67,7 @@ agent-browser --session verify-app close   # when you opened it
 - `node scripts/verify/serve.ts start|stop|status [--port N] [--no-build]`: instance lifecycle (sections 1 and 5); `status` prints the pid, log and doctor line.
 - `node scripts/verify/doctor.ts [--port N]`: the health check (section 2).
 - `node scripts/verify/drive.ts <spec.js> [--port N] [playwright args]`: doctor, then `playwright test` on one drive with `scripts/verify/playwright.drive.config.ts` (the suite's config with trace and screenshots on and output in the run).
-- `node scripts/verify/mutation-check.ts`: the suite's own verification, about 7 minutes. A control build must pass the whole suite; then each mutation in the `mutations` list at the top of the file is built into a temp outDir, served on a free port, and must make the suite fail. Prints one line per mutation (`caught`, `MISSED` or `error`, with the failing count) and exits 1 on any miss or error.
+- `npm run verify:mutations` checks the browser suite. First the unmodified build must pass. Each mutation then runs the same test inventory against its own private build and port. The checker prints `caught` with the failed assertion from the designated test. It exits 1 for a miss, a runner error or a flaky result.
 - `scripts/verify/lib.ts`: shared pidfile, port and doctor code.
 
 Run the mutation check after changing the suite or code a mutation targets. An `error` line saying a search string was found 0 or 2 times means the code moved: point the mutation at the equivalent code, keeping the same break. A `MISSED` line is a gap in the suite; report it.

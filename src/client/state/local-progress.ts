@@ -144,8 +144,13 @@ export function loadProgress(storage: BrowserStorage, bank: BankIndex, keys: Pro
   };
 }
 
-export function writeTabState(area: KeyValueStore, keys: ProfileKeys, view: string, pending: string | null): void {
+export function writeTabState(
+  area: KeyValueStore,
+  keys: ProfileKeys,
+  view: string | null,
+  pending: string | null
+): void {
   if (pending === null) area.remove(keys.pending);
   else area.write(keys.pending, pending);
-  area.write(keys.progress, view);
+  if (view !== null) area.write(keys.progress, view);
 }

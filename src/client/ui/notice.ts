@@ -7,7 +7,7 @@ export interface NoticeDeps {
   readonly dom: Dom;
   readonly store: Pick<ProgressStore, "beginCorruptRecovery">;
   readonly sync: Pick<SyncClient, "fetchRemote">;
-  readonly render: () => void;
+  readonly refreshStudy: () => void;
   readonly reloadPage: () => void;
 }
 
@@ -76,7 +76,7 @@ function applyRecoveryOutcome(state: NoticeState, result: RecoveryResult): void 
   }
   state.corruptDetail = result === "storage-unavailable" ? storageBlockedMessage : null;
   syncAlertBanner(state);
-  if (result === "recovered") state.deps.render();
+  if (result === "recovered") state.deps.refreshStudy();
 }
 
 async function handleUseSyncedCopy(state: NoticeState): Promise<void> {

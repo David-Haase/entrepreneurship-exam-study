@@ -39,8 +39,7 @@ test("reads return the stored progress unchanged to every app version and bank r
           firstRecallByDay: { "2026-12-02": [1796217600000, false] },
           activityByDay: { "2026-12-02": { a: "recall" } }
         }
-      },
-      "@study/scenario-samples": { signature: "study-scenario-samples/v1", record: { sampling: { enabled: false } } }
+      }
     }
   };
   assert.equal(await store.write(slot(), 0, JSON.stringify(stored), signal), true);
@@ -55,13 +54,14 @@ test("reads return the stored progress unchanged to every app version and bank r
   assert.deepEqual(await store.read(slot(), signal), stored);
 });
 
-test("saves need the current progress version on every bank and the current revision of the main bank", async () => {
+test("saves on any bank need the current protocol and app release", async () => {
   const { store, key, slot, api } = setup();
   const olderApps: Record<string, string>[] = [
     { progressVersion: "6" },
     { progressVersion: "" },
     { bankRevision: "outdated" },
-    { bank: "Other Bank", progressVersion: "6" }
+    { bank: "Other Bank", progressVersion: "6" },
+    { bank: "Other Bank", bankRevision: "outdated" }
   ];
   for (const query of olderApps) {
     const outdated = await studyClient(api, key, query)({ revision: 0, records });
@@ -72,7 +72,7 @@ test("saves need the current progress version on every bank and the current revi
   assert.equal(await store.read(slot(), signal), null);
   assert.equal(await store.read(slot("Other Bank"), signal), null);
 
-  const otherBank = studyClient(api, key, { bank: "Other Bank", bankRevision: "outdated" });
+  const otherBank = studyClient(api, key, { bank: "Other Bank" });
   assert.deepEqual(await readProgress(await otherBank({ revision: 0, records })), { revision: 1, records });
   assert.deepEqual(await store.read(slot("Other Bank"), signal), { revision: 1, records });
 });
@@ -152,7 +152,8 @@ test("forwards only the bank under a derived key and relays a safe subset of the
     )
   );
   const key = newKey();
-  const url = `https://study.example/api/progress?bank=a&bank=b&progressVersion=${currentProgressVersion}&ignored=1`;
+  const query = `bank=a&bank=b&progressVersion=${currentProgressVersion}&bankRevision=${bankRevision}&ignored=1`;
+  const url = `https://study.example/api/progress?${query}`;
   const headers = { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
   const body = new TextEncoder().encode("x");
   const relayed = await api(new Request(url, { method: "PUT", headers, body }));

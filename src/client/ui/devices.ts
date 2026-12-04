@@ -1,7 +1,7 @@
 import { parseJson, type Result } from "../../shared/decode.ts";
 import { plural } from "../core/labels.ts";
 import type { ViewAction } from "../core/view-actions.ts";
-import type { DeviceKey } from "../state/device-key.ts";
+import type { DeviceConnection, DeviceKey } from "../state/device-key.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import { syncStatusMessage, type SyncClient, type SyncStatus } from "../state/sync.ts";
 import type { Dom } from "./dom.ts";
@@ -16,24 +16,15 @@ export interface DevicesDeps {
   readonly notice: Pick<NoticeUi, "showReloadRequired" | "clearReloadRequired">;
   readonly pageUrl: () => string;
   readonly reloadPage: () => void;
-  readonly render: () => void;
+  readonly refreshStudy: () => void;
   readonly dispatchView: (action: ViewAction) => void;
 }
 
 export interface DevicesUi {
-  connect(): void;
-  isResumePending(): boolean;
-  finishResume(): void;
-  hasInvalidResumeLink(): boolean;
+  connect(): DeviceConnection["link"];
   renderSyncStatus(status: SyncStatus): void;
   showCopyResumeButton(): void;
   bindEvents(): void;
-}
-
-interface DevicesState {
-  readonly deps: DevicesDeps;
-  resumePending: boolean;
-  invalidResumeLink: boolean;
 }
 
 function renderSyncStatus(deps: DevicesDeps, status: SyncStatus): void {
@@ -43,20 +34,19 @@ function renderSyncStatus(deps: DevicesDeps, status: SyncStatus): void {
   else if (status.kind === "synced" && !deps.store.isStale()) deps.notice.clearReloadRequired();
 }
 
-function connect(state: DevicesState): void {
-  const { dom, device, pageUrl } = state.deps;
+function connect(deps: DevicesDeps): DeviceConnection["link"] {
+  const { dom, device, pageUrl } = deps;
   const connection = device.connect(pageUrl());
   if (connection.cleanUrl !== null) {
     window.history.replaceState(null, "", connection.cleanUrl);
     if (connection.link === "invalid") {
-      state.invalidResumeLink = true;
       dom["progress-tools"].open = true;
       dom["progress-status"].textContent = "This resume link is incomplete.";
     }
   }
   dom["online-progress"].hidden = false;
-  renderSyncStatus(state.deps, { kind: "syncing" });
-  state.resumePending = connection.link === "valid";
+  renderSyncStatus(deps, { kind: "syncing" });
+  return connection.link;
 }
 
 function openDeviceSettings(deps: DevicesDeps): void {
@@ -99,7 +89,7 @@ async function copyOldResumeLink(dom: Dom): Promise<void> {
 }
 
 function handleProgressImport(deps: DevicesDeps, file: Result<string, string>): void {
-  const { dom, store, sync, render } = deps;
+  const { dom, store, sync, refreshStudy } = deps;
   if (!store.study()) return;
   if (!file.ok) {
     dom["progress-status"].textContent = file.error;
@@ -119,7 +109,7 @@ function handleProgressImport(deps: DevicesDeps, file: Result<string, string>): 
       dom["progress-status"].textContent = "Reload this question bank and try again.";
       return;
     case "merged":
-      if (result.changed) render();
+      if (result.changed) refreshStudy();
       dom["progress-status"].textContent = result.matched
         ? `Merged progress for ${String(result.matched)} ${plural(result.matched, "question")}.`
         : result.settingsChanged
@@ -176,16 +166,8 @@ function bindEvents(deps: DevicesDeps): void {
 }
 
 export function createDevicesUi(deps: DevicesDeps): DevicesUi {
-  const state: DevicesState = { deps, resumePending: false, invalidResumeLink: false };
   return {
-    connect: () => {
-      connect(state);
-    },
-    isResumePending: () => state.resumePending,
-    finishResume: () => {
-      state.resumePending = false;
-    },
-    hasInvalidResumeLink: () => state.invalidResumeLink,
+    connect: () => connect(deps),
     renderSyncStatus: status => {
       renderSyncStatus(deps, status);
     },

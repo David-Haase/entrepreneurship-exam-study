@@ -1,7 +1,11 @@
 import { err, ok, type Result } from "../../shared/decode.ts";
 
 export function downloadJson(name: string, payload: unknown): void {
-  const url = URL.createObjectURL(new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: "application/json" }));
+  downloadJsonText(name, `${JSON.stringify(payload, null, 2)}\n`);
+}
+
+export function downloadJsonText(name: string, text: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url;
   link.download = name;

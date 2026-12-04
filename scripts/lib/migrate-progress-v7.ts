@@ -1,10 +1,7 @@
 import { questionSignatures } from "../../src/client/core/fingerprint.ts";
-import {
-  latestReviewSettings,
-  mergeSamplingPreferences,
-  normalizeProgressRecord
-} from "../../src/client/core/records.ts";
+import { latestReviewSettings, normalizeProgressRecord } from "../../src/client/core/records.ts";
 import type { Bank, ProgressRecord } from "../../src/client/core/types.ts";
+import { parseSavedProgress } from "../../src/server/progress/api.ts";
 import {
   emptyDict,
   isCalendarDate,
@@ -18,6 +15,8 @@ import {
   decodeSamplingPreferences,
   decodeSavedReviewSettings,
   defaultSamplingPreferences,
+  mergeSamplingPreferences,
+  updatedProgressSettings,
   type ProgressDocument,
   type ProgressEntry,
   type ReviewSettings,
@@ -33,6 +32,13 @@ export const legacySignatureAliases: Readonly<Record<string, string>> = Object.f
   "G11-36-1e4247bc": "G11-36-ad3e5efc",
   "G10-22-1326eaa2": "G10-22-c2ddacb8",
   "G7-NEW-10-9b28e086": "G7-NEW-10-afee9b23"
+});
+
+/** Official v6 signatures for the three exam questions revised in this release. */
+const legacyResetSignatures: Readonly<Record<string, string>> = Object.freeze({
+  "S25-1": "S25-1-4e04dd19",
+  "S25-16": "S25-16-1ad2fada",
+  "S25-19": "S25-19-a0e2e505"
 });
 
 const pseudoRecordPrefix = "@study/";
@@ -59,8 +65,8 @@ const canonicalRecordKeys = new Set([
 export interface MigrationStats {
   keptRecords: number;
   remappedAliases: number;
-  droppedUnknownOrRetired: number;
-  droppedSignatureMismatch: number;
+  unmatchedCourseRecordsKept: number;
+  resetCourseRecords: number;
   droppedInvalidEntries: number;
   removedPseudoRecords: number;
   extractedReviewSettings: boolean;
@@ -97,8 +103,8 @@ export function emptyStats(): MigrationStats {
   return {
     keptRecords: 0,
     remappedAliases: 0,
-    droppedUnknownOrRetired: 0,
-    droppedSignatureMismatch: 0,
+    unmatchedCourseRecordsKept: 0,
+    resetCourseRecords: 0,
     droppedInvalidEntries: 0,
     removedPseudoRecords: 0,
     extractedReviewSettings: false,
@@ -221,24 +227,25 @@ function extractPseudoRecord(entry: unknown, settings: SettingsAccumulator, stat
   if (entry["signature"] === scenarioSignature) {
     const extracted = decodeSamplingPreferences(entry["record"]);
     settings.sampling = mergeSamplingPreferences(settings.sampling, extracted).value;
-    if (extracted.sampling !== undefined || extracted.examSamples !== undefined) stats.extractedSampling = true;
+    if (Object.keys(extracted).length > 0) stats.extractedSampling = true;
   }
 }
 
 function resolveSignature(id: string, signature: string, context: MigrationContext): string | null {
   if (context.signatures === null) return signature;
   const expected = context.signatures[id];
-  if (expected === undefined) {
-    context.stats.droppedUnknownOrRetired += 1;
-    return null;
-  }
   if (signature === expected) return signature;
-  if (Object.hasOwn(context.aliases, signature) && context.aliases[signature] === expected) {
+  if (expected !== undefined && Object.hasOwn(context.aliases, signature) && context.aliases[signature] === expected) {
     context.stats.remappedAliases += 1;
     return expected;
   }
-  context.stats.droppedSignatureMismatch += 1;
-  return null;
+  if (legacyResetSignatures[id] === signature) {
+    context.stats.resetCourseRecords += 1;
+    return null;
+  }
+  // v6 uploads could share the official course ID. Their signatures are the only evidence they have.
+  context.stats.unmatchedCourseRecordsKept += 1;
+  return signature;
 }
 
 function validRawDocument(rawDoc: unknown): {
@@ -250,9 +257,6 @@ function validRawDocument(rawDoc: unknown): {
   const { revision, records } = rawDoc;
   if (typeof revision !== "number" || !Number.isSafeInteger(revision) || revision < 1) {
     throw new Error("Progress document revision must be a positive safe integer");
-  }
-  if (revision >= Number.MAX_SAFE_INTEGER) {
-    throw new Error("Progress document revision cannot be incremented");
   }
   if (!isObject(records)) throw new Error("Progress document records must be an object");
   return { raw: rawDoc, revision, records };
@@ -294,14 +298,15 @@ function migrateWithSignatures(
   };
   const records = migrateEntries(rawRecords, context);
   const { reviewSettings, sampling } = context.settings;
-  const hasSampling = sampling.sampling.updatedAt > 0 || sampling.examSamples.updatedAt > 0;
   const candidate: ProgressDocument = {
     revision,
     records,
-    ...(reviewSettings !== null && { reviewSettings }),
-    ...(hasSampling && { sampling })
+    ...updatedProgressSettings(reviewSettings, sampling)
   };
   const unchanged = JSON.stringify(candidate) === JSON.stringify(raw);
+  if (!unchanged && revision === Number.MAX_SAFE_INTEGER) {
+    throw new Error("Progress document revision cannot be incremented");
+  }
   const document: ProgressDocument = unchanged ? candidate : { ...candidate, revision: revision + 1 };
   return { status: unchanged ? "unchanged" : "migrated", document, stats: context.stats };
 }
@@ -331,7 +336,9 @@ export function migrateProgressJson(
       bank === null
         ? migrateCustomBankDocument(parsed.value)
         : migrateProgressDocument(parsed.value, bank, legacyAliases);
-    return { ...result, json: JSON.stringify(result.document) };
+    const json = JSON.stringify(result.document);
+    parseSavedProgress(json);
+    return { ...result, json };
   } catch (error) {
     return { status: "corrupt", error: error instanceof Error ? error.message : String(error) };
   }

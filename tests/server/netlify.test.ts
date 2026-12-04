@@ -7,9 +7,11 @@ import { handler as lambdaProgress } from "../../aws/progress.ts";
 import netlifyProgress from "../../netlify/functions/progress.mts";
 import type { LambdaProgressEvent } from "../../src/server/progress/lambda-transport.ts";
 import { progressObjectKey } from "../../src/server/progress/s3-store.ts";
+import { currentProgressVersion } from "../../src/shared/progress.ts";
 import {
   bank,
   bankId,
+  bankRevision,
   blobsEnvironment,
   entryOf,
   invokeCredentialsUrl,
@@ -163,7 +165,10 @@ test("Netlify and Lambda let exactly one of two concurrent saves win", async t =
   assert.deepEqual(await readProgress(await sync()), latest);
   assert.deepEqual(JSON.parse(bucket.objects.get(objectKey)?.body ?? ""), latest);
   const save = lambda.events.find(event => event.requestContext.http.method === "PUT");
-  assert.deepEqual(save?.headers, {
+  assert.ok(save);
+  assert.equal(save.writeVersion, currentProgressVersion);
+  assert.equal(save.writeBankRevision, bankRevision);
+  assert.deepEqual(save.headers, {
     Authorization: `Bearer ${sha256(`study-progress-v2:${key}`)}`,
     "Content-Type": "application/json"
   });

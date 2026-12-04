@@ -6,6 +6,8 @@ import { parseArgs } from "node:util";
 import {
   baseUrl,
   buildDir,
+  buildFingerprint,
+  buildFingerprintPath,
   doctor,
   host,
   isAlive,
@@ -13,9 +15,11 @@ import {
   listeners,
   parsePort,
   pidfilePath,
+  readBuildFingerprint,
   readInstance,
   repoRoot,
   scratchDir,
+  serverFingerprint,
   viteBin,
   type Instance
 } from "./lib.ts";
@@ -68,27 +72,36 @@ function ensurePortFree() {
 /** Builds the checkout into the port's private build, or with --no-build checks that an earlier one exists. */
 function buildClient(outDir: string) {
   mkdirSync(scratchDir(port), { recursive: true });
+  const fingerprint = buildFingerprint();
+  const recorded = buildFingerprintPath(port);
   if (values["no-build"]) {
     if (!existsSync(path.join(outDir, "index.html")))
       fail(`no earlier build for port ${String(port)}; drop --no-build`);
+    if (readBuildFingerprint(port) !== fingerprint)
+      fail(`build inputs changed or were never recorded for port ${String(port)}; drop --no-build`);
     return;
   }
+  rmSync(recorded, { force: true });
   const build = spawnSync(
     process.execPath,
     [viteBin, "build", "--outDir", outDir, "--emptyOutDir", "--logLevel", "warn"],
     { cwd: repoRoot, stdio: "inherit" }
   );
   if (build.status !== 0) fail(`vite build failed with status ${String(build.status)}`);
+  if (fingerprint !== buildFingerprint()) fail("build inputs changed during the build; start again");
+  writeFileSync(recorded, `${fingerprint}\n`);
 }
 
 /** Starts `vite preview` detached in its own process group, logging to the scratch dir, and records it. */
 function spawnPreview(outDir: string): { child: ChildProcess; instance: Instance } {
   const log = path.join(scratchDir(port), "server.log");
+  const fingerprint = serverFingerprint();
   const output = openSync(log, "w");
   const startedAt = Date.now();
+  // The TCP port and build directory belong to this instance. Vite's checkout-wide preview lock ignores both.
   const child = spawn(
     process.execPath,
-    [viteBin, "preview", "--host", host, "--port", String(port), "--strictPort", "--outDir", outDir],
+    [viteBin, "preview", "--host", host, "--port", String(port), "--strictPort", "--outDir", outDir, "--bypass-lock"],
     { cwd: repoRoot, detached: true, stdio: ["ignore", output, output] }
   );
   closeSync(output);
@@ -96,7 +109,7 @@ function spawnPreview(outDir: string): { child: ChildProcess; instance: Instance
   if (pid === undefined) fail(`vite preview did not start; see ${log}`);
   child.unref();
   const builtAt = statSync(path.join(outDir, "index.html")).mtimeMs;
-  const instance: Instance = { pid, port, outDir, log, builtAt, startedAt };
+  const instance: Instance = { pid, port, outDir, log, builtAt, startedAt, serverFingerprint: fingerprint };
   writeFileSync(pidfilePath(port), `${JSON.stringify(instance, null, 2)}\n`);
   return { child, instance };
 }
@@ -147,6 +160,7 @@ async function stop() {
     console.log(`pid ${String(pid)} had already exited`);
   }
   rmSync(buildDir(port), { recursive: true, force: true });
+  rmSync(buildFingerprintPath(port), { force: true });
   rmSync(pidfilePath(port), { force: true });
   const holders = listeners(port);
   console.log(

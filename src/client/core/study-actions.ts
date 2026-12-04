@@ -1,8 +1,8 @@
 import { isProgressQuestion, isUnscored, questionFormat, type BankIndex } from "./bank.ts";
-import { sampleQuestion, setSampleFeedback, studySampleNumber } from "./card.ts";
+import { setSampleFeedback } from "./card.ts";
 import { bankIdentity } from "./fingerprint.ts";
 import type { CourseLabels } from "./labels.ts";
-import { scopedQuestions } from "./queue.ts";
+import { currentKey, scopedQuestions } from "./queue.ts";
 import { nextStamp } from "./records.ts";
 import {
   dueDateFor,
@@ -13,7 +13,7 @@ import {
   type SchedulePlan,
   type SeenAttemptOptions
 } from "./scheduling.ts";
-import { addRetry, advance, canReviewAgain, currentSession, type PrepareEnv } from "./session.ts";
+import { addRetry, advance, canReviewAgain, currentSession, type ActiveCard, type PrepareEnv } from "./session.ts";
 import { primarySlide, resolveCitations } from "./sources.ts";
 import type {
   FocusTarget,
@@ -32,7 +32,7 @@ export type StudyAction =
   | { readonly type: "hide-slide" }
   | { readonly type: "reveal-response"; readonly response: string }
   | { readonly type: "self-rate"; readonly rating: "easy" | "hard" }
-  | { readonly type: "review-again"; readonly expectedId?: string }
+  | { readonly type: "review-again" }
   | { readonly type: "park-toggle" }
   | { readonly type: "next" }
   | { readonly type: "queue-tomorrow" }
@@ -60,6 +60,7 @@ export interface StudyActionContext {
   readonly questionOrder: QuestionOrder;
   readonly course: CourseLabels;
   readonly env: StudyEnv;
+  readonly displayedCard: ActiveCard | null;
 }
 
 interface ActiveTarget {
@@ -129,27 +130,6 @@ function finishAssistedAttempt(
   return { kind: "changed", focus: "feedback-title", sync: true };
 }
 
-function resolveQuestionSample(
-  study: StudyState,
-  context: StudyActionContext,
-  target: { readonly canonical: Question; readonly session: Session; readonly entry: SessionItem }
-) {
-  const sampleNumber = studySampleNumber(target.canonical, {
-    mode: study.mode,
-    session: target.session,
-    entry: target.entry,
-    record: study.records[target.canonical.id],
-    variants: context.bank.variants,
-    sampling: context.sampling,
-    preview: false
-  });
-  return { sampleNumber, question: sampleQuestion(target.canonical, context.bank.variants, sampleNumber) };
-}
-
-function isValidSelection(selected: number | null, optionCount: number): boolean {
-  return selected === null || (Number.isInteger(selected) && selected >= 0 && selected < optionCount);
-}
-
 function applyUnscoredAnswer(study: StudyState, context: StudyActionContext, target: ActiveTarget): ActionOutcome {
   study.records[target.question.id] = markAttemptSeen(
     study.records[target.question.id],
@@ -182,22 +162,33 @@ function applyGradedAnswer(
   return { kind: "changed", focus: "feedback-title", sync: true };
 }
 
+function displayedTarget(study: StudyState, context: StudyActionContext) {
+  const card = context.displayedCard;
+  if (card?.context.kind !== "session" || card.context.mode !== study.mode) return null;
+  const session = study.sessions[currentKey(study)];
+  const entry = session?.items[session.index];
+  if (session !== card.context.session || !entry || entry !== card.context.entry) return null;
+  if (context.bank.byId.get(entry.id) !== card.canonical) return null;
+  return { session, entry, question: card.question, sampleNumber: card.sampleNumber, optionOrder: card.optionOrder };
+}
+
 function applyAnswer(study: StudyState, context: StudyActionContext, selected: number | null): ActionOutcome {
-  const { session, entry, canonical } = activeEntry(study, context);
-  if (!entry || !canonical || questionFormat(canonical).kind === "free-response" || session.feedback) return ignored;
-  const { sampleNumber, question } = resolveQuestionSample(study, context, { canonical, session, entry });
-  if (!isValidSelection(selected, question.options.length)) return ignored;
+  const target = displayedTarget(study, context);
+  if (!target || target.session.feedback || questionFormat(target.question).kind === "free-response") return ignored;
+  const { session, question } = target;
+  if (selected !== null && !target.optionOrder.includes(selected)) return ignored;
   session.selected = selected;
-  const assisted = finishAssistedAttempt(study, context, { question, session, entry, sampleNumber });
+  const assisted = finishAssistedAttempt(study, context, target);
   if (assisted) return assisted;
-  if (isUnscored(question)) return applyUnscoredAnswer(study, context, { question, session, entry });
-  return applyGradedAnswer(study, context, { question, session, entry, sampleNumber, selected });
+  if (isUnscored(question)) return applyUnscoredAnswer(study, context, target);
+  return applyGradedAnswer(study, context, { ...target, selected });
 }
 
 function applyPeekSlide(study: StudyState, context: StudyActionContext): ActionOutcome {
-  const { session, entry, canonical } = activeEntry(study, context);
-  if (!entry || !canonical || session.feedback) return ignored;
-  const citations = resolveCitations(canonical, context.course, false);
+  const target = displayedTarget(study, context);
+  if (!target || target.session.feedback) return ignored;
+  const { question, session, entry } = target;
+  const citations = resolveCitations(question, context.course, false);
   if (primarySlide(citations) === null) return applyAnswer(study, context, null);
   study.pendingPeeks[entry.id] = true;
   session.openPeekId = entry.id;
@@ -247,11 +238,11 @@ function applySelfRate(study: StudyState, context: StudyActionContext, rating: "
   return { kind: "changed", focus: "question-title", sync: true };
 }
 
-function applyReviewAgain(study: StudyState, context: StudyActionContext, expectedId?: string): ActionOutcome {
+function applyReviewAgain(study: StudyState, context: StudyActionContext): ActionOutcome {
   if (study.mode !== "practice") return ignored;
-  const { session, entry, canonical } = activeEntry(study, context);
-  if (!entry || !canonical || (expectedId !== undefined && entry.id !== expectedId)) return ignored;
-  const { question } = resolveQuestionSample(study, context, { canonical, session, entry });
+  const target = displayedTarget(study, context);
+  if (!target) return ignored;
+  const { session, entry, question } = target;
   if (!canReviewAgain(question, session, study)) return ignored;
   const existing = study.records[question.id];
   if (!existing) return ignored;
@@ -323,26 +314,32 @@ function applyUpdateDraft(study: StudyState, context: StudyActionContext, text: 
   return { kind: "view-saved" };
 }
 
-type StudyHandler = (study: StudyState, context: StudyActionContext, action: StudyAction) => ActionOutcome;
+type StudyActions = { [K in StudyAction["type"]]: Extract<StudyAction, { readonly type: K }> };
+type StudyHandlers = {
+  readonly [K in keyof StudyActions]: (
+    study: StudyState,
+    context: StudyActionContext,
+    action: StudyActions[K]
+  ) => ActionOutcome;
+};
 
-const studyHandlers: Readonly<Record<StudyAction["type"], StudyHandler>> = {
-  answer: (study, context, action) =>
-    action.type === "answer" ? applyAnswer(study, context, action.selected) : ignored,
+const studyHandlers: StudyHandlers = {
+  answer: (study, context, action) => applyAnswer(study, context, action.selected),
   "peek-slide": applyPeekSlide,
   "hide-slide": applyHideSlide,
-  "reveal-response": (study, context, action) =>
-    action.type === "reveal-response" ? applyRevealResponse(study, context, action.response) : ignored,
-  "self-rate": (study, context, action) =>
-    action.type === "self-rate" ? applySelfRate(study, context, action.rating) : ignored,
-  "review-again": (study, context, action) =>
-    action.type === "review-again" ? applyReviewAgain(study, context, action.expectedId) : ignored,
+  "reveal-response": (study, context, action) => applyRevealResponse(study, context, action.response),
+  "self-rate": (study, context, action) => applySelfRate(study, context, action.rating),
+  "review-again": applyReviewAgain,
   "park-toggle": applyParkToggle,
   next: applyNext,
   "queue-tomorrow": applyQueueTomorrow,
-  "update-draft": (study, context, action) =>
-    action.type === "update-draft" ? applyUpdateDraft(study, context, action.text) : ignored
+  "update-draft": (study, context, action) => applyUpdateDraft(study, context, action.text)
 };
 
-export function applyStudyAction(study: StudyState, context: StudyActionContext, action: StudyAction): ActionOutcome {
+export function applyStudyAction<K extends keyof StudyActions>(
+  study: StudyState,
+  context: StudyActionContext,
+  action: StudyActions[K] & { readonly type: K }
+): ActionOutcome {
   return studyHandlers[action.type](study, context, action);
 }

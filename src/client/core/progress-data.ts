@@ -8,17 +8,16 @@ import {
   type Dict,
   type Result
 } from "../../shared/decode.ts";
-import { decodeSavedSamplingPreferences } from "../../shared/progress.ts";
-import type { BankIndex } from "./bank.ts";
 import {
+  decodeProgressSettings,
   decodeSamplingPreferences,
   decodeSavedReviewSettings,
-  latestReviewSettings,
-  mergeProgressRecords,
   mergeSamplingPreferences,
-  normalizeProgressRecord,
-  sameRecord
-} from "./records.ts";
+  updatedProgressSettings,
+  type ProgressSettings
+} from "../../shared/progress.ts";
+import type { BankIndex } from "./bank.ts";
+import { latestReviewSettings, mergeProgressRecords, normalizeProgressRecord, sameRecord } from "./records.ts";
 import type { ProgressRecord, ReviewSettings, SamplingPreferences } from "./types.ts";
 
 export type Records = Readonly<Dict<ProgressRecord>>;
@@ -50,10 +49,8 @@ export interface StoredProgress {
   readonly bankRevision: string | null;
 }
 
-export interface RemoteProgress {
+export interface RemoteProgress extends ProgressSettings {
   readonly records: Readonly<Dict<unknown>>;
-  readonly reviewSettings?: ReviewSettings;
-  readonly sampling?: SamplingPreferences;
 }
 
 export interface SnapshotEntry {
@@ -61,10 +58,8 @@ export interface SnapshotEntry {
   readonly record: ProgressRecord;
 }
 
-export interface ProgressSnapshot {
+export interface ProgressSnapshot extends ProgressSettings {
   readonly records: Dict<SnapshotEntry>;
-  readonly reviewSettings?: ReviewSettings;
-  readonly sampling?: SamplingPreferences;
 }
 
 function mergeRecordSets(local: Records, incoming: IncomingProgress["records"]): { value: Records; changed: boolean } {
@@ -180,14 +175,9 @@ export function progressSnapshot(data: ProgressData, bank: BankIndex): ProgressS
     if (bank.byId.has(id) && signature !== undefined)
       records[id] = { signature, record: normalizeProgressRecord({ ...record }) };
   }
-  const reviewSettings = data.reviewSettings.updatedAt > 0 ? data.reviewSettings : undefined;
-  const { sampling, examSamples } = data.sampling;
-  const savedSampling =
-    bank.isCourseBank && (sampling.updatedAt > 0 || examSamples.updatedAt > 0) ? data.sampling : undefined;
   return {
     records,
-    ...(reviewSettings !== undefined && { reviewSettings }),
-    ...(savedSampling !== undefined && { sampling: savedSampling })
+    ...updatedProgressSettings(data.reviewSettings, bank.isCourseBank ? data.sampling : undefined)
   };
 }
 
@@ -197,24 +187,18 @@ export function storedProgressText(data: Pick<ProgressData, "records" | "reviewS
   return JSON.stringify({ records, reviewSettings, questionSignatures: bank.signatures, bankRevision: bank.revision });
 }
 
-export interface ProgressFile {
+export interface ProgressFile extends RemoteProgress {
   readonly schemaVersion: 1;
   readonly bank: string;
-  readonly records: Readonly<Dict<unknown>>;
-  readonly reviewSettings?: ReviewSettings;
-  readonly sampling?: SamplingPreferences;
 }
 
 export function decodeProgressFile(value: unknown, bankId: string): Result<ProgressFile> {
   if (!isObject(value) || value["schemaVersion"] !== 1 || value["bank"] !== bankId || !isObject(value["records"]))
     return invalid("Choose a progress file for the current question bank.");
-  const reviewSettings = decodeSavedReviewSettings(value["reviewSettings"]) ?? undefined;
-  const sampling = decodeSavedSamplingPreferences(value["sampling"]) ?? undefined;
   return ok({
     schemaVersion: 1,
     bank: bankId,
     records: value["records"],
-    ...(reviewSettings !== undefined && { reviewSettings }),
-    ...(sampling !== undefined && { sampling })
+    ...decodeProgressSettings(value, "omit")
   });
 }

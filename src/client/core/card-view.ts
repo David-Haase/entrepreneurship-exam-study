@@ -12,6 +12,7 @@ import {
 import { calendarDate, shortDayFormatter } from "./dates.ts";
 import { lectureDisplayName, plural, recallAccuracy, type CourseLabels } from "./labels.ts";
 import { lecturePage } from "./queue.ts";
+import { recordedPractices } from "./records.ts";
 import { isUnseen, reviewRequested } from "./scheduling.ts";
 import type { ActiveCard } from "./session.ts";
 import { choiceShortcutKey } from "./shortcuts.ts";
@@ -146,7 +147,7 @@ export function selectCardStats(
   study: DeepReadonly<Pick<StudyState, "day" | "records">>
 ): readonly string[] {
   const record = context.kind === "history" ? context.record : study.records[question.id];
-  const practices = record?.practiceCount || 0;
+  const practices = recordedPractices(record);
   if (!record || !practices) return [];
   const stats = [`${String(practices)} ${plural(practices, "practice")}`];
   const accuracy = accuracyStatLabel(question, record);

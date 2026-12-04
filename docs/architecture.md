@@ -40,14 +40,31 @@ docs/
 ```text
 Browser ──static files──> Netlify CDN (dist/client)
 Browser ──/api/progress──> Netlify Function
-            checks the key; a write also needs the current progress version and,
-            on the main bank, the current bank revision, else 410; derives the storage key
+            checks the key and derives the storage key
+            rejects writes without the current progress version and course release revision
           ──Lambda invoke (credentials from Netlify Blobs, per deploy)──> Lambda
-            validates the request and current transport version before a conditional write
+            checks the invoking deployment's release before opening the store
+            validates one progress document format and writes conditionally
           ──> S3  profiles/<sha256 of key>/<base64url bank id>.json
 ```
 
 Locally, `npm run dev` and `npm run preview` serve the same content and mount the same API code with an in-memory store.
+
+## Where a change belongs
+
+| Change                                                  | Start here                                                                                                                             |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Card layout, labels or controls                         | The view model in `src/client/core/card-view.ts` and the DOM code in `src/client/ui/study/`.                                           |
+| Study behavior                                          | A command in `src/client/core/study-actions.ts` or `view-actions.ts`. Put scheduling and session rules in their existing core modules. |
+| Progress settings in sync and backups                   | The settings definitions in `src/shared/progress.ts`. Review the release contract before changing saved data.                          |
+| Browser preferences such as question order or shortcuts | The typed preferences in `src/client/state/preferences.ts`.                                                                            |
+| A slide reference                                       | `src/shared/reference-slide.ts` owns the selection order. The browser resolves links and the generator validates PDFs.                 |
+
+### Study state and progress
+
+`main.ts` wires a study controller to the progress store and the screen renderer. The controller applies study and navigation commands, prepares the session and requests its save through the store. Only the controller receives the study session's edit capability. Screens can read the model and send commands. The renderer receives a prepared frame and owns DOM updates and focus.
+
+The progress store merges and saves records independently of the renderer. A sync response can update stats in place so the current card and response draft stay on screen. Full preparation runs on a transition or when the screen needs to be drawn again. The Quick Tour displays a separate preview session.
 
 ## Layer rules
 
@@ -64,9 +81,9 @@ Function and file limits (ESLint, D16, D18) for `src/client/**`, `src/server/**`
 
 These are stable on purpose; changing one is a decision in `decisions.md` and a release step:
 
-- **Bank fingerprint.** `activeBankRevision` is FNV-1a over the stable-stringified bank; question signatures hash `{ id, question }`. Any content change to the served bank is a new revision: open tabs must reload, and a changed question loses its progress unless the release migrates it.
+- **Bank fingerprint.** The browser's bank identity uses FNV-1a over the stable-stringified bank. Question signatures hash `{ id, question }`. A changed question loses its progress unless the release migrates it. The network release revision is the first 16 hex digits of SHA-256 over compact bank JSON with the `revision` field omitted. The build compares it with the small metadata used by the browser and adapters.
 - **Storage names.** All `tum-entrepreneurship-*` keys in localStorage and sessionStorage, the S3 key layout and the key-derivation salt.
-- **Protocol.** One current version (D15): reads always allowed for a valid key, writes need the current version and bank revision, otherwise 410 and the app reloads.
+- **Protocol.** Reads remain available with a valid key. A write requires the current progress version and course release revision on every bank. The active bank ID selects the storage slot. A stale write returns 410 and the app asks the user to reload (D15). Browser sync, the write API and saved documents share one wire decoder. One-time converters run offline or during an approved migration and stay outside the deployed application.
 - **URLs.** `/`, `/questions.json`, `/variants_patch.json`, `/assets/*`, `/slides/*`, `/papers/*`, `/slide-previews/*`, `/api/progress`.
 
 ## Build output

@@ -1,6 +1,6 @@
 import { isProgressQuestion, isUnscored, questionFormat } from "./bank.ts";
 import { calendarDate, localDay } from "./dates.ts";
-import { intervals, mergeFirstRecalls, mergeStudyActivity, nextStamp } from "./records.ts";
+import { intervals, mergeFirstRecalls, mergeStudyActivity, nextStamp, recordedPractices } from "./records.ts";
 import type {
   Mode,
   ProgressRecord,
@@ -105,7 +105,7 @@ export function nextSchedule(record: ProgressRecord, hard: boolean, plan: Schedu
 
 export function markAttemptSeen(existing: ProgressRecord | undefined, options: SeenAttemptOptions): ProgressRecord {
   const next: ProgressRecord = existing ? structuredClone(existing) : {};
-  next.practiceCount = (next.practiceCount || 0) + 1;
+  next.practiceCount = recordedPractices(existing) + 1;
   if (options.mode === "practice") {
     const type = options.retry ? "retry" : next.firstSeen ? "recall" : "new";
     const id = options.nextAttemptId();

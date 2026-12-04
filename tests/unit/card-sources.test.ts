@@ -8,6 +8,7 @@ import {
   studySampleNumber
 } from "../../src/client/core/card.ts";
 import { sampleBadgeText } from "../../src/client/core/card-view.ts";
+import { bankIdentity } from "../../src/client/core/fingerprint.ts";
 import type { CourseLabels } from "../../src/client/core/labels.ts";
 import { defaultSamplingPreferences } from "../../src/client/core/records.ts";
 import { primarySlide, resolveCitations, slidePreviewAsset } from "../../src/client/core/sources.ts";
@@ -39,20 +40,27 @@ test("shuffleOptionOrder returns a permutation keeping All/None of the above las
   assert.deepEqual(order.slice(-2), [1, 3]);
 });
 
-test("explanationForDisplay renumbers Option references and applies course explanation overrides", () => {
+test("feedback renumbers option references and applies overrides only to matching question signatures", () => {
   const order = [2, 0, 3, 1];
   const generic = explanationForDisplay(
-    { id: "G1", explanation: "Option A is wrong, while options B and C differ from option D." },
+    question("G1", { explanation: "Option A is wrong, while options B and C differ from option D." }),
     order
   );
   assert.equal(generic, "Option 2 is wrong, while options 4 and 1 differ from option 3.");
 
-  const overridden = explanationForDisplay(
-    { id: "W23-24", explanation: "Raw explanation without option wording." },
-    order,
-    { "W23-24": "There is novelty in option C and Option B captures the three activities." }
+  const original = question("W23-24", { explanation: "Raw explanation without option wording." });
+  const overrides = {
+    [original.id]: {
+      signature: bankIdentity({ id: original.id, question: original }),
+      explanation: "There is novelty in option C and Option B captures the three activities."
+    }
+  };
+  assert.equal(
+    explanationForDisplay(original, order, overrides),
+    "There is novelty in option 1 and Option 4 captures the three activities."
   );
-  assert.equal(overridden, "There is novelty in option 1 and Option 4 captures the three activities.");
+  const uploaded = { ...original, stem: "An uploaded question", explanation: "The upload explains option A." };
+  assert.equal(explanationForDisplay(uploaded, order, overrides), "The upload explains option 2.");
 });
 
 test("studySampleNumber rotates 1-2-3-1 by recallCorrect, returns 0 when ineligible/off/preview, and resets optionOrder across variants", () => {
@@ -256,4 +264,29 @@ test("resolveCitations follows lecture -> prompt -> additional precedence, omits
     alt: "Lecture slide 11"
   });
   assert.equal(slidePreviewAsset("papers/S24.pdf#page=2"), null);
+});
+
+test("primarySlide falls through unavailable links to the first resolved additional slide", () => {
+  const withUnavailableSlides = question("Q5", {
+    lecture: 1,
+    page: 5,
+    slideLecture: 2,
+    slideTitle: "Explanation slide",
+    slideSourcePage: 6,
+    additionalSlideSources: [
+      { lecture: 2, page: 7 },
+      { lecture: 1, page: 8 },
+      { lecture: 1, page: 9, title: "Later slide" }
+    ]
+  });
+  const course = {
+    ...sampleCourse,
+    sourceFiles: {
+      ...sampleCourse.sourceFiles,
+      slides: { ...sampleCourse.sourceFiles.slides, "1": "slides/Intro.pdf" }
+    }
+  };
+  const citations = resolveCitations(withUnavailableSlides, course, false);
+  assert.deepEqual(citations.lecture, { kind: "text", text: "Opportunity · Explanation slide" });
+  assert.deepEqual(primarySlide(citations), { label: "Introduction, PDF page 8", href: "slides/Intro.pdf#page=8" });
 });

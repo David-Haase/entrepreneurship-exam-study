@@ -8,7 +8,7 @@ import { parseArgs } from "node:util";
 import { PDFiumModule } from "@hyzyla/pdfium";
 import createWebPModule from "@jsquash/webp/codec/enc/webp_enc.js";
 import { defaultOptions, type EncodeOptions } from "@jsquash/webp/meta.js";
-import type { Question } from "../src/client/core/types.ts";
+import type { Question, SlideSource } from "../src/client/core/types.ts";
 import {
   array,
   decodeJson,
@@ -20,6 +20,7 @@ import {
   record,
   text
 } from "../src/shared/decode.ts";
+import { selectReferenceSlide } from "../src/shared/reference-slide.ts";
 
 const usage = `usage: node scripts/render-slide-previews.ts [--course <course.json>] <bank> <pdf_directory>
 
@@ -67,13 +68,15 @@ interface Image {
   rgba: Uint8Array;
 }
 
-/** The explanation slide, else the prompt slide, else the first additional slide. */
-function reference(question: SlideQuestion): [lecture: number, page: number] | null {
+function reference(question: SlideQuestion): SlideSource | null {
   const lecture = question.slideLecture ?? question.lecture;
-  if (question.page) return [lecture, question.page];
-  if (question.slideSourcePage) return [question.slideSourceLecture ?? lecture, question.slideSourcePage];
-  const [additional] = question.additionalSlideSources ?? [];
-  return additional ? [additional.lecture, additional.page] : null;
+  return selectReferenceSlide({
+    lecture: question.page ? { lecture, page: question.page } : null,
+    prompt: question.slideSourcePage
+      ? { lecture: question.slideSourceLecture ?? lecture, page: question.slideSourcePage }
+      : null,
+    additional: question.additionalSlideSources ?? []
+  });
 }
 
 /** Slide deck path (as in the bank's sourceFiles.slides) → the pages to render. */
@@ -82,7 +85,7 @@ function selectPages(bank: SlideBank): Map<string, Set<number>> {
   for (const question of bank.questions) {
     const source = reference(question);
     if (!source) continue;
-    const [lecture, page] = source;
+    const { lecture, page } = source;
     const file = bank.sourceFiles.slides[String(lecture)];
     if (file === undefined) throw new Error(`No slide deck for lecture ${String(lecture)}`);
     if (!/^slides\/[A-Za-z0-9_-]+\.pdf$/.test(file)) throw new Error(`Invalid slide deck path: ${file}`);

@@ -7,7 +7,7 @@ import type { BankLoader } from "../state/bank-loader.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import type { SyncClient } from "../state/sync.ts";
 import type { Dom } from "./dom.ts";
-import { bindFileImport, downloadJson } from "./io.ts";
+import { bindFileImport, downloadJson, downloadJsonText } from "./io.ts";
 import type { RenderView, Screen } from "./screen.ts";
 import type { StudyCardHost } from "./study/screen.ts";
 
@@ -17,11 +17,14 @@ export interface SettingsScreenDeps {
     ProgressStore,
     "bank" | "study" | "configure" | "reconcile" | "saveReviewSettings" | "setSampling"
   >;
-  readonly loader: Pick<BankLoader, "decodeCustomBank" | "saveCustomBank" | "removeCustomBank">;
+  readonly loader: Pick<
+    BankLoader,
+    "decodeCustomBank" | "saveCustomBank" | "removeCustomBank" | "readUnreadableBankText"
+  >;
   readonly sync: Pick<SyncClient, "queue">;
   readonly cardHost: Pick<StudyCardHost, "hideCard">;
   readonly reloadPage: () => void;
-  readonly render: (focus?: FocusTarget) => void;
+  readonly refreshStudy: (focus?: FocusTarget) => void;
 }
 
 export interface SettingsScreenUi {
@@ -70,7 +73,7 @@ function renderScreen(state: SettingsState, view: RenderView, focus?: FocusTarge
 }
 
 function bindReviewFormEvents(state: SettingsState): void {
-  const { dom, store, sync, render } = state.deps;
+  const { dom, store, sync, refreshStudy } = state.deps;
   dom["review-mode"].addEventListener("change", () => {
     const study = store.study();
     if (!study) return;
@@ -105,13 +108,13 @@ function bindReviewFormEvents(state: SettingsState): void {
     if (result !== "saved") return;
     state.reviewFormDirty = false;
     status.textContent = "Review schedule saved.";
-    render();
+    refreshStudy();
     sync.queue();
   });
 }
 
 function handleImportedBank(deps: SettingsScreenDeps, file: Result<string, string>): void {
-  const { dom, loader, store, sync, render } = deps;
+  const { dom, loader, store, sync, refreshStudy } = deps;
   if (!file.ok) {
     dom["bank-status"].textContent = `Bank not loaded: ${file.error}`;
     return;
@@ -121,17 +124,25 @@ function handleImportedBank(deps: SettingsScreenDeps, file: Result<string, strin
     dom["bank-status"].textContent = `Bank not loaded: ${candidate.error.message || "invalid JSON"}`;
     return;
   }
+  const saved = loader.saveCustomBank(candidate.value);
+  if (!saved && !dom["download-saved-bank"].hidden) {
+    dom["bank-status"].textContent =
+      "The browser could not save the replacement bank. Download the original to keep a copy.";
+    return;
+  }
+  dom["download-saved-bank"].hidden = true;
+  dom["download-bank"].hidden = false;
   store.configure({ bank: candidate.value, custom: true, variants: noVariants }, "settings");
-  if (!loader.saveCustomBank(candidate.value)) {
+  if (!saved) {
     dom["bank-status"].textContent +=
       " This browser could not persist the imported bank; it remains available in this tab.";
   }
-  render();
+  refreshStudy();
   sync.queue();
 }
 
 function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
-  const { dom, store, loader, sync, render } = deps;
+  const { dom, store, loader, sync, refreshStudy } = deps;
   const samplingBindings: readonly [HTMLInputElement, keyof SamplingPreferences][] = [
     [dom["sample-questions"], "sampling"],
     [dom["sample-exam-questions"], "examSamples"]
@@ -139,7 +150,7 @@ function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
   for (const [checkbox, key] of samplingBindings) {
     checkbox.addEventListener("change", () => {
       if (store.setSampling(key, checkbox.checked) !== "saved") return;
-      render();
+      refreshStudy();
       sync.queue();
     });
   }
@@ -150,12 +161,16 @@ function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
     if (!bank) return;
     downloadJson("questions.json", bank.bank);
   });
+  dom["download-saved-bank"].addEventListener("click", () => {
+    const text = loader.readUnreadableBankText();
+    if (text !== null) downloadJsonText("saved-questions.json", text);
+  });
   bindFileImport(dom["import-bank"], dom["bank-file"], result => {
     handleImportedBank(deps, result);
   });
   dom["restore-bank"].addEventListener("click", () => {
-    loader.removeCustomBank();
-    deps.reloadPage();
+    if (loader.removeCustomBank()) deps.reloadPage();
+    else dom["bank-status"].textContent = "The browser could not restore the default bank.";
   });
 }
 

@@ -1,3 +1,4 @@
+import { selectReferenceSlide } from "../../shared/reference-slide.ts";
 import { sourcePath } from "./bank.ts";
 import { adaptedOriginText, lectureDisplayName, originText, paperDisplayName, type CourseLabels } from "./labels.ts";
 import type { Question } from "./types.ts";
@@ -100,9 +101,11 @@ export function resolveCitations(question: Question, course: CourseSources, adap
 }
 
 export function primarySlide(citations: Citations): SourceLink | null {
-  if (citations.lecture.kind === "link") return citations.lecture.link;
-  if (citations.promptSlide) return citations.promptSlide;
-  return citations.additionalSlides[0] ?? null;
+  return selectReferenceSlide({
+    lecture: citations.lecture.kind === "link" ? citations.lecture.link : null,
+    prompt: citations.promptSlide,
+    additional: citations.additionalSlides
+  });
 }
 
 export function slidePreviewAsset(href: string | null | undefined): SlidePreviewAsset | null {

@@ -1,16 +1,9 @@
-import type { BankIndex } from "../core/bank.ts";
-import type { ActiveCard } from "../core/session.ts";
-import type { DeepReadonly, FocusTarget, Mode, QuestionOrder, SamplingPreferences, StudyState } from "../core/types.ts";
+import type { FocusTarget, Mode } from "../core/types.ts";
+import type { StudyFrame, StudyProgressView } from "../state/study-controller.ts";
 
-export interface RenderView {
-  readonly bank: BankIndex;
-  readonly study: DeepReadonly<StudyState>;
-  readonly sampling: SamplingPreferences;
-  readonly questionOrder: QuestionOrder;
+export interface RenderView extends StudyFrame {
   readonly shortcuts: boolean;
   readonly autoSlidePreview: boolean;
-  readonly card: ActiveCard | null;
-  readonly preview: boolean;
 }
 
 export interface Screen {
@@ -19,7 +12,7 @@ export interface Screen {
   focusTarget?(): HTMLElement | null;
   leave?(): void;
   // Returns false to request a full render when an in-place update is not possible.
-  update?(view: RenderView): boolean;
+  updateProgress?(view: StudyProgressView): boolean;
 }
 
 export type Screens = { readonly [M in Mode]: Screen };

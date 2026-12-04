@@ -13,7 +13,7 @@ export function stableStringify(value: unknown): string {
   return JSON.stringify(value);
 }
 
-export function bankIdentity(bank: { readonly id: unknown; readonly question?: Question }): string {
+export function bankIdentity(bank: { readonly id: unknown; readonly question?: unknown }): string {
   const source = stableStringify(bank);
   let hash = 2166136261;
   for (let index = 0; index < source.length; index += 1) {

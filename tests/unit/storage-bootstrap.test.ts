@@ -107,8 +107,8 @@ test("createBankLoader keeps the latest loadInitial result when an older slower 
     pageUrl: () => "https://study.example/"
   });
 
-  const olderBank = { ...testBank, revision: "rev-old", questions: [question("Q-OLD")] };
-  const newerBank = { ...testBank, revision: "rev-new", questions: [question("Q-NEW")] };
+  const olderBank = { ...testBank, questions: [question("Q-OLD")] };
+  const newerBank = { ...testBank, questions: [question("Q-NEW")] };
   const firstLoad = loader.loadInitial();
   const secondLoad = loader.loadInitial();
 
@@ -122,5 +122,41 @@ test("createBankLoader keeps the latest loadInitial result when an older slower 
   resolveResponse(0, olderBank);
   await firstLoad;
 
-  assert.equal(loader.defaults().bank.revision, "rev-new");
+  assert.equal(loader.defaults().bank.questions[0]?.id, "Q-NEW");
+});
+
+test("the served question bank must belong to the app release", async () => {
+  const { local } = memoryStorage();
+  const embedded = { ...testBank, questions: [] };
+  const previous = { ...testBank, revision: "previous-release" };
+  const http: Http = {
+    send: url => {
+      const body = url.endsWith("questions.json") ? previous : {};
+      return Promise.resolve(ok({ ok: true, status: 200, json: () => Promise.resolve(ok(body)) }));
+    }
+  };
+  const loader = createBankLoader({ http, local, keys, embedded, pageUrl: () => "https://study.example/" });
+  const loaded = await loader.loadInitial();
+  assert.equal(loaded.problem?.kind, "served-bank-failed");
+  assert.equal(loaded.bank, embedded);
+  assert.equal(loader.servedDefault(), false);
+});
+
+test("an unreadable upload stays available verbatim for recovery without loading the default bank", async () => {
+  const { local } = memoryStorage();
+  const original = ` {"schemaVersion":1,"id":"upload","title":"Saved bank","questions":[]}\n`;
+  local.items.set(keys.customBank, original);
+  const loader = createBankLoader({
+    http: { send: () => assert.fail("Default bank fetched during upload recovery") },
+    local,
+    keys,
+    embedded: { ...testBank, questions: [] },
+    pageUrl: () => "https://study.example/"
+  });
+
+  const loaded = await loader.loadInitial();
+  assert.equal(loaded.problem?.kind, "saved-bank-invalid");
+  assert.equal(loader.storedCustomBank(), null);
+  assert.equal(loader.readUnreadableBankText(), original);
+  assert.equal(local.items.get(keys.customBank), original);
 });

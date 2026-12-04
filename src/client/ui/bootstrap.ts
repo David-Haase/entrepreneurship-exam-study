@@ -1,45 +1,42 @@
 import { noVariants } from "../core/bank.ts";
-import { localDay } from "../core/dates.ts";
 import { shouldOpenFirstRunTour } from "../core/view-state.ts";
-import type { BankLoader, BankProblem } from "../state/bank-loader.ts";
+import type { BankLoader, BankProblem, InitialBank } from "../state/bank-loader.ts";
 import type { DeviceKey } from "../state/device-key.ts";
-import type { Clock } from "../state/ports.ts";
 import type { Preferences } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import { classifyStorageChange, type StorageKeys } from "../state/storage-keys.ts";
+import type { StudyController } from "../state/study-controller.ts";
 import type { SyncClient } from "../state/sync.ts";
 import type { DevicesUi } from "./devices.ts";
 import type { Dom } from "./dom.ts";
 import type { LayoutUi } from "./layout.ts";
 import type { NoticeUi } from "./notice.ts";
-import type { RenderLoop } from "./render-loop.ts";
 import type { TourUi } from "./tour.ts";
 
 export interface BootstrapDeps {
   readonly dom: Dom;
   readonly keys: StorageKeys;
-  readonly clock: Pick<Clock, "date">;
   readonly preferences: Preferences;
   readonly device: Pick<DeviceKey, "key" | "isOtherKey">;
   readonly loader: Pick<BankLoader, "loadInitial" | "servedDefault" | "decodeCustomBank" | "defaults">;
-  readonly store: Pick<ProgressStore, "bank" | "study" | "configure" | "reconcile" | "markStale">;
+  readonly store: Pick<ProgressStore, "bank" | "configure" | "reconcile" | "requireBankRecovery" | "isStale">;
   readonly sync: SyncClient;
   readonly layout: Pick<LayoutUi, "applyExternalPreference" | "bindMediaEvents" | "adaptFilters" | "applyPreferences">;
-  readonly devices: Pick<
-    DevicesUi,
-    "connect" | "isResumePending" | "finishResume" | "hasInvalidResumeLink" | "showCopyResumeButton"
-  >;
+  readonly devices: Pick<DevicesUi, "connect" | "showCopyResumeButton">;
   readonly notice: Pick<
     NoticeUi,
     "showReloadRequired" | "clearReloadRequired" | "showVariantsNotice" | "clearVariantsNotice"
   >;
   readonly tour: Pick<TourUi, "open" | "wasOpened">;
-  readonly renderLoop: Pick<RenderLoop, "render" | "refreshProgressDisplay">;
+  readonly study: Pick<StudyController, "refreshStudy" | "refreshFromStorage">;
   readonly reloadPage: () => void;
 }
 
 interface BootstrapState {
   readonly deps: BootstrapDeps;
+  readonly invalidResumeLink: boolean;
+  resumePending: boolean;
+  ready: boolean;
   loadToken: number;
 }
 
@@ -51,7 +48,9 @@ function bankProblemText(problem: BankProblem | null): string {
   if (!problem) return "";
   switch (problem.kind) {
     case "saved-bank-invalid":
-      return `Saved bank could not be loaded (${problem.message || "invalid JSON"}); using the default bank.`;
+      return `The saved bank could not be loaded (${problem.message}). Download the original, then import a valid bank or restore the default to resume studying. Your progress is unchanged.`;
+    case "saved-bank-unavailable":
+      return `Browser storage could not be read (${problem.message}); using the default bank.`;
     case "served-bank-unavailable":
       return "Adjacent questions.json was unavailable; using the embedded default bank.";
     case "served-bank-failed":
@@ -59,14 +58,9 @@ function bankProblemText(problem: BankProblem | null): string {
   }
 }
 
-function refreshStudyView(deps: BootstrapDeps): void {
-  const outcome = deps.store.reconcile();
-  const study = deps.store.study();
-  if (outcome === "reconfigured") deps.renderLoop.render();
-  else if (outcome !== "same" || (study && study.day !== localDay(deps.clock.date()))) {
-    deps.renderLoop.refreshProgressDisplay();
-  }
-  deps.sync.queue();
+function refreshOnTabReturn({ deps, resumePending }: BootstrapState): void {
+  deps.study.refreshFromStorage("tab-return");
+  if (!resumePending && !deps.store.isStale()) deps.sync.queue();
 }
 
 function showLoadFailure(dom: Dom): void {
@@ -86,19 +80,43 @@ function reportVariantsNotice(deps: BootstrapDeps, problem: string | null): void
   }
 }
 
-async function finishInitialSync(state: BootstrapState, token: number, configuredBank: unknown): Promise<boolean> {
+function showOpeningProgress(dom: Dom): void {
+  dom["empty-view"].hidden = false;
+  dom["empty-title"].textContent = "Opening your study progress";
+  dom["empty-message"].textContent = "";
+}
+
+async function finishBankActivation(state: BootstrapState, token: number): Promise<void> {
   const { deps } = state;
-  if (!deps.devices.isResumePending()) {
+  const bank = deps.store.bank();
+  if (!bank) return;
+  if (state.resumePending && !deps.store.isStale()) {
+    showOpeningProgress(deps.dom);
+    await deps.sync.run().catch((error: unknown) => {
+      console.error("Failed to open synced study progress.", error);
+    });
+    if (token !== state.loadToken) return;
+    // Reconciliation can reconfigure the store before the custom-bank storage event arrives.
+    if (deps.store.bank() !== bank) return finishBankActivation(state, token);
+  } else if (!deps.store.isStale()) {
     deps.sync.queue();
-    return true;
   }
-  deps.dom["empty-view"].hidden = false;
-  deps.dom["empty-title"].textContent = "Opening your study progress";
-  deps.dom["empty-message"].textContent = "";
-  await deps.sync.run();
-  if (token !== state.loadToken || deps.store.bank() !== configuredBank) return false;
-  deps.devices.finishResume();
-  return true;
+  state.resumePending = false;
+  deps.study.refreshStudy();
+  deps.devices.showCopyResumeButton();
+  if (state.ready) return;
+  state.ready = true;
+  if (
+    !deps.store.isStale() &&
+    shouldOpenFirstRunTour({
+      hasQuestions: bank.questions.length > 0,
+      tourWasOpened: deps.tour.wasOpened(),
+      tourSeen: deps.preferences.get("tourSeen"),
+      hasInvalidResumeLink: state.invalidResumeLink
+    })
+  ) {
+    deps.tour.open();
+  }
 }
 
 async function initializeBank(state: BootstrapState, token: number): Promise<void> {
@@ -107,25 +125,39 @@ async function initializeBank(state: BootstrapState, token: number): Promise<voi
   const initial = await deps.loader.loadInitial();
   if (token !== state.loadToken || deps.store.bank() !== bankBefore) return;
   reportVariantsNotice(deps, initial.variantsProblem);
-  const status = bankProblemText(initial.problem);
-  if (status && !initial.bank.questions.length) {
-    showLoadFailure(deps.dom);
-    return;
+  if (!configureInitialBank(state, initial)) return;
+  await finishBankActivation(state, token);
+  if (token === state.loadToken && initial.problem?.kind === "saved-bank-invalid") {
+    deps.dom["download-saved-bank"].focus();
   }
-  deps.store.configure(initial, deps.devices.hasInvalidResumeLink() ? "settings" : undefined);
-  if (status) deps.dom["bank-status"].textContent += ` ${status}`;
-  if (!(await finishInitialSync(state, token, deps.store.bank()))) return;
-  deps.renderLoop.render();
-  deps.devices.showCopyResumeButton();
-  if (
-    shouldOpenFirstRunTour({
-      hasQuestions: initial.bank.questions.length > 0,
-      tourWasOpened: deps.tour.wasOpened(),
-      tourSeen: deps.preferences.get("tourSeen"),
-      hasInvalidResumeLink: deps.devices.hasInvalidResumeLink()
-    })
-  ) {
-    deps.tour.open();
+}
+
+function configureInitialBank(state: BootstrapState, initial: InitialBank): boolean {
+  const { deps } = state;
+  const status = bankProblemText(initial.problem);
+  if (initial.problem?.kind === "saved-bank-invalid") {
+    // The unreadable upload may share the course ID. Do not write to that progress slot.
+    deps.store.configure(initial, "settings");
+    deps.store.requireBankRecovery();
+    showBankRecovery(deps.dom, status);
+  } else if (status && !initial.bank.questions.length) {
+    state.resumePending = false;
+    showLoadFailure(deps.dom);
+    return false;
+  } else {
+    deps.store.configure(initial, state.invalidResumeLink ? "settings" : undefined);
+    showBankRecovery(deps.dom, "");
+    if (status) deps.dom["bank-status"].textContent += ` ${status}`;
+  }
+  return true;
+}
+
+function showBankRecovery(dom: Dom, message: string): void {
+  dom["download-bank"].hidden = Boolean(message);
+  dom["download-saved-bank"].hidden = !message;
+  if (message) {
+    dom["restore-bank"].disabled = false;
+    dom["bank-status"].textContent = message;
   }
 }
 
@@ -138,26 +170,24 @@ function runInitializeBank(state: BootstrapState): void {
 
 function switchBankFromOtherTab(state: BootstrapState, text: string | null): void {
   const { deps } = state;
-  if (!text && !deps.loader.servedDefault()) {
+  if (text === null && !deps.loader.servedDefault()) {
     runInitializeBank(state);
     return;
   }
-  state.loadToken += 1;
-  const imported = text ? deps.loader.decodeCustomBank(text) : null;
+  const imported = text === null ? null : deps.loader.decodeCustomBank(text);
   if (imported && !imported.ok) {
-    deps.store.markStale();
-    const message = `Question bank changed in another tab and could not be loaded (${imported.error.message || "invalid JSON"}). Reload this page to continue.`;
-    deps.dom["bank-status"].textContent = message;
-    deps.notice.showReloadRequired(message);
+    deps.store.requireBankRecovery();
+    runInitializeBank(state);
     return;
   }
+  const token = ++state.loadToken;
   deps.notice.clearReloadRequired();
   if (imported) deps.notice.clearVariantsNotice();
   deps.store.configure(
     imported ? { bank: imported.value, custom: true, variants: noVariants } : deps.loader.defaults()
   );
-  deps.renderLoop.render();
-  deps.sync.queue();
+  showBankRecovery(deps.dom, "");
+  void finishBankActivation(state, token);
 }
 
 function handleClearedStorage(state: BootstrapState): void {
@@ -166,12 +196,6 @@ function handleClearedStorage(state: BootstrapState): void {
   deps.layout.applyPreferences();
   deps.store.reconcile();
   switchBankFromOtherTab(state, null);
-}
-
-function handleProgressStorageEvent(deps: BootstrapDeps): void {
-  const outcome = deps.store.reconcile();
-  if (outcome === "reconfigured") deps.renderLoop.render();
-  else if (outcome !== "same") deps.renderLoop.refreshProgressDisplay();
 }
 
 function handleStorageEvent(state: BootstrapState, event: StorageEvent): void {
@@ -194,7 +218,7 @@ function handleStorageEvent(state: BootstrapState, event: StorageEvent): void {
       switchBankFromOtherTab(state, event.newValue);
       return;
     case "progress":
-      handleProgressStorageEvent(deps);
+      deps.study.refreshFromStorage("storage-event");
       return;
     case "other":
       return;
@@ -205,28 +229,35 @@ function bindGlobalEvents(state: BootstrapState): void {
   const { deps } = state;
   const doc = deps.dom.quiz.ownerDocument;
   window.addEventListener("online", () => {
-    deps.sync.queue();
+    if (!state.resumePending) deps.sync.queue();
   });
   window.addEventListener("hashchange", () => {
     if (new URLSearchParams(window.location.hash.slice(1)).has("pair")) deps.reloadPage();
   });
   window.addEventListener("focus", () => {
-    refreshStudyView(deps);
+    refreshOnTabReturn(state);
   });
   doc.addEventListener("visibilitychange", () => {
-    if (!doc.hidden) refreshStudyView(deps);
+    if (!doc.hidden) refreshOnTabReturn(state);
   });
   window.addEventListener("storage", event => {
     handleStorageEvent(state, event);
   });
 }
 
-export function startApp(deps: BootstrapDeps): void {
-  const state: BootstrapState = { deps, loadToken: 0 };
+export function startApp(deps: BootstrapDeps): () => boolean {
+  const link = deps.devices.connect();
+  const state: BootstrapState = {
+    deps,
+    loadToken: 0,
+    resumePending: link === "valid",
+    invalidResumeLink: link === "invalid",
+    ready: false
+  };
   bindGlobalEvents(state);
   deps.layout.bindMediaEvents();
   deps.layout.adaptFilters();
   deps.layout.applyPreferences();
-  deps.devices.connect();
   runInitializeBank(state);
+  return () => state.resumePending;
 }

@@ -103,15 +103,15 @@ async function expectReloadPreservesQueueAndStorage(page: Page, firstId: string)
   expect(keys).toEqual(expect.arrayContaining([KEYS.device, KEYS.tour, await progressKey(page)]));
 }
 
-async function expectOptionShufflePlacesSecondOptionFirst(page: Page, seenFirstPositions: (number | undefined)[]) {
-  if (seenFirstPositions.includes(1)) return;
+async function shufflePlacesSecondOptionFirst(page: Page, seenFirstPositions: (number | undefined)[]) {
+  if (seenFirstPositions.includes(1)) return true;
   for (let step = 0; step < 16; step += 1) {
     const order = await displayedOrder(page);
-    if (order[0] === 1) return;
+    if (order[0] === 1) return true;
     await answer(page, "correct");
     await nextQuestion(page);
   }
-  throw new Error("Expected option shuffling to place bank option index 1 in the first position");
+  return false;
 }
 
 test("fresh session, multiple-choice feedback, geometry, shuffle, review-again, and reload persistence", async ({
@@ -130,7 +130,10 @@ test("fresh session, multiple-choice feedback, geometry, shuffle, review-again, 
   await expect(page.locator("#announcement")).toHaveText("Review again later in this session.");
   expect((await currentCard(page)).id).not.toBe(third.id);
 
-  await expectOptionShufflePlacesSecondOptionFirst(page, firstPositions);
+  expect(
+    await shufflePlacesSecondOptionFirst(page, firstPositions),
+    "Shuffling can place the second bank option first"
+  ).toBe(true);
   await expectReloadPreservesQueueAndStorage(page, first.id);
 });
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { courseProblems, loadCourse, type Course } from "../../scripts/lib/course.ts";
+import { assertReleasedBank, courseProblems, loadCourse, type Course } from "../../scripts/lib/course.ts";
 import { decodeBank, decodeVariants } from "../../src/client/core/bank-schema.ts";
 import { bankIdentity, questionSignatures } from "../../src/client/core/fingerprint.ts";
 import { decodeCourseMeta } from "../../src/shared/course.ts";
@@ -28,6 +28,15 @@ test("question signatures stay pinned directly to each question's content", () =
   const signatures = questionSignatures(served.questions);
   assert.equal(signatures["S23-1"], "S23-1-a610822d");
   assert.equal(signatures["G11-49"], "G11-49-1d05247c");
+});
+
+test("editing question content without a release revision fails validation", () => {
+  const [first, ...others] = served.questions;
+  assert.ok(first);
+  const edited = { ...served, questions: [{ ...first, stem: `${first.stem} Edited.` }, ...others] };
+  assert.throws(() => {
+    assertReleasedBank(edited);
+  }, /must match the released bank metadata/);
 });
 
 test("course.json names every lecture and paper of the bank, and every file the course or tour links is served", () => {
@@ -88,7 +97,10 @@ test("courseProblems reports each way course.json, the bank and the public files
       lectureNames: without(meta.lectureNames, first),
       nameOnlyLectures: [...meta.nameOnlyLectures, 999],
       paperNames: without(meta.paperNames, paper),
-      explanationOverrides: { ...meta.explanationOverrides, "NO-SUCH-Q": "Override" },
+      explanationOverrides: {
+        [plainA.id]: { signature: "unknown", explanation: "Override" },
+        "NO-SUCH-Q": { signature: "unknown", explanation: "Override" }
+      },
       sourceFiles: {
         ...meta.sourceFiles,
         slides: { ...meta.sourceFiles.slides, x: "slides/x.pdf", y: "slides/../y.pdf" }
@@ -105,6 +117,7 @@ test("courseProblems reports each way course.json, the bank and the public files
     `course.json names no lecture ${first}`,
     "course.json nameOnlyLectures: 999 is no bank lecture",
     `course.json names no paper ${paper}`,
+    `course.json explanationOverrides: ${plainA.id} has a different signature`,
     "course.json explanationOverrides: NO-SUCH-Q is no bank question",
     "course.json tour: no-such-question is no bank question with scenario variants",
     "course.json tour: missing slide preview slide-previews/x-1.webp",

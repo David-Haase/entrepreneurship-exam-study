@@ -14,6 +14,7 @@ import { origins } from "../core/view-state.ts";
 import type { LoadReport } from "../state/local-progress.ts";
 import type { Preferences } from "../state/preferences.ts";
 import type { PreferenceName } from "../state/storage-keys.ts";
+import type { StudyProgressView } from "../state/study-controller.ts";
 import { queryAll, type Dom } from "./dom.ts";
 import type { RenderView } from "./screen.ts";
 import type { StudyCardHost } from "./study/screen.ts";
@@ -23,13 +24,13 @@ export interface LayoutDeps {
   readonly course: CourseLabels;
   readonly preferences: Preferences;
   readonly cardHost: Pick<StudyCardHost, "refreshSlidePreview" | "refreshShortcuts">;
-  readonly render: () => void;
+  readonly refreshStudy: () => void;
   readonly dispatchView: (action: ViewAction) => void;
 }
 
 export interface LayoutUi {
   renderChrome(view: RenderView): void;
-  updateTotals(view: RenderView): void;
+  updateTotals(view: StudyProgressView): void;
   showConfiguredBank(bank: BankIndex, report: LoadReport): void;
   autoSlidePreview(): boolean;
   adaptFilters(): void;
@@ -47,7 +48,7 @@ interface LayoutState {
   readonly desktopSlideScreen: MediaQueryList;
 }
 
-function updateTotals(dom: Dom, view: RenderView): void {
+function updateTotals(dom: Dom, view: StudyProgressView): void {
   const { questions } = view.bank;
   const totals = studyTotals(questions, view.study.records, view.study.day);
   dom["daily-plan"].hidden = view.study.mode !== "practice";
@@ -160,7 +161,7 @@ function applyExternalPreference(state: LayoutState, name: PreferenceName): void
       return;
     case "questionOrder":
       applyQuestionOrder(state.deps);
-      state.deps.render();
+      state.deps.refreshStudy();
       return;
     case "chartView":
     case "tourSeen":
@@ -169,7 +170,7 @@ function applyExternalPreference(state: LayoutState, name: PreferenceName): void
 }
 
 function bindPreferenceEvents(state: LayoutState): void {
-  const { dom, preferences, render } = state.deps;
+  const { dom, preferences, refreshStudy } = state.deps;
   const saveSources = (open: boolean) => {
     preferences.set("sourcesOpen", open);
     setQuestionSourcesOpen(dom, open);
@@ -198,7 +199,7 @@ function bindPreferenceEvents(state: LayoutState): void {
     const { value } = dom["question-order"];
     if (!isOneOf(questionOrders, value)) return;
     preferences.set("questionOrder", value);
-    render();
+    refreshStudy();
   });
 }
 

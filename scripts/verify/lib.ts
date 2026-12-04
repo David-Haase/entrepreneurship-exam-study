@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
-import { readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { isObject, parseJson } from "../../src/shared/decode.ts";
 import { progressApiPath } from "../../src/shared/progress.ts";
@@ -20,6 +21,7 @@ export interface Instance {
   log: string;
   builtAt: number;
   startedAt: number;
+  serverFingerprint?: string;
 }
 
 export type Health = { ok: true; summary: string } | { ok: false; reason: string };
@@ -28,6 +30,7 @@ export type Health = { ok: true; summary: string } | { ok: false; reason: string
 export const scratchDir = (port: number) => path.join(repoRoot, "node_modules/.cache/verify-app", String(port));
 export const pidfilePath = (port: number) => path.join(scratchDir(port), "server.json");
 export const buildDir = (port: number) => path.join(scratchDir(port), "client");
+export const buildFingerprintPath = (port: number) => path.join(scratchDir(port), "build-inputs.sha256");
 export const baseUrl = (port: number) => `http://${host}:${String(port)}`;
 
 export function parsePort(value: string | undefined): number {
@@ -43,7 +46,8 @@ function isInstance(value: unknown): value is Instance {
     isObject(value) &&
     ["pid", "port", "builtAt", "startedAt"].every(name => Number.isFinite(value[name])) &&
     typeof value.outDir === "string" &&
-    typeof value.log === "string"
+    typeof value.log === "string" &&
+    (value.serverFingerprint === undefined || typeof value.serverFingerprint === "string")
   );
 }
 
@@ -87,20 +91,26 @@ async function get(url: string, headers: Record<string, string> = {}) {
   return { status: response.status, text: await response.text() };
 }
 
-function newestFile(entries: string[]): { file: string; mtime: number } {
-  let newest = { file: "", mtime: 0 };
-  const visit = (file: string) => {
-    const stat = statSync(file, { throwIfNoEntry: false });
-    if (!stat) return;
-    if (stat.isDirectory()) {
-      for (const child of readdirSync(file)) visit(path.join(file, child));
-    } else if (stat.mtimeMs > newest.mtime) {
-      newest = { file, mtime: stat.mtimeMs };
-    }
-  };
-  for (const entry of entries) visit(path.resolve(repoRoot, entry));
-  return newest;
+function inputEntries(root: string, file: string): string[] {
+  const name = path.relative(root, file);
+  const stat = statSync(file, { throwIfNoEntry: false });
+  if (!stat) return [JSON.stringify([name, "missing"])];
+  if (!stat.isDirectory()) return [JSON.stringify([name, "file", stat.size, stat.mtimeMs])];
+  return [
+    JSON.stringify([name, "directory"]),
+    ...readdirSync(file).flatMap(child => inputEntries(root, path.join(file, child)))
+  ];
 }
+
+export const inputFingerprint = (root: string, entries: readonly string[]) =>
+  createHash("sha256")
+    .update(
+      entries
+        .flatMap(entry => inputEntries(root, path.resolve(root, entry)))
+        .sort()
+        .join("\n")
+    )
+    .digest("hex");
 
 // Inputs of `vite build`, and of the preview server process (it loads vite.config.ts and the local progress API).
 const buildInputs = () => {
@@ -118,6 +128,13 @@ const buildInputs = () => {
   ];
 };
 const serverInputs = ["src/server", "src/shared", "scripts/vite", "scripts/lib", "vite.config.ts"];
+export const buildFingerprint = () => inputFingerprint(repoRoot, buildInputs());
+export const serverFingerprint = () => inputFingerprint(repoRoot, serverInputs);
+
+export function readBuildFingerprint(port: number): string | undefined {
+  const file = buildFingerprintPath(port);
+  return statSync(file, { throwIfNoEntry: false })?.isFile() ? readFileSync(file, "utf8").trim() : undefined;
+}
 
 /** The `revision` of a bank's JSON text; text that is no JSON object has none. */
 function bankRevision(json: string): unknown {
@@ -174,17 +191,13 @@ async function checkEndpoints(url: string, expected: string): Promise<string | u
   return undefined;
 }
 
-/** Why the build or the server is older than its inputs, or undefined when neither is. */
+/** Why the build or server no longer has the same inputs it started with. */
 function checkFreshness(instance: Instance): string | undefined {
   const restart = restartCommand(instance.port);
-  const build = newestFile(buildInputs());
-  if (build.mtime > instance.builtAt) {
-    return `stale build: ${path.relative(repoRoot, build.file)} changed after the build; restart: ${restart}`;
-  }
-  const server = newestFile(serverInputs);
-  if (server.mtime > instance.startedAt) {
-    return `stale server: ${path.relative(repoRoot, server.file)} changed after start; restart: ${restart}`;
-  }
+  if (readBuildFingerprint(instance.port) !== buildFingerprint())
+    return `stale build: build inputs changed or were never recorded; restart: ${restart}`;
+  if (instance.serverFingerprint !== serverFingerprint())
+    return `stale server: server inputs changed or were never recorded; restart: ${restart}`;
   return undefined;
 }
 
@@ -196,15 +209,15 @@ export async function doctor(port: number): Promise<Health> {
     return { ok: false, reason: `nothing recorded for port ${String(port)}; start: ${start}` };
   }
   const url = baseUrl(port);
-  const expected = contentRevision();
-  let reason = checkProcess(instance);
   try {
-    reason ??= (await checkPage(url, expected)) ?? (await checkEndpoints(url, expected));
+    const invalid = checkProcess(instance) ?? checkFreshness(instance);
+    if (invalid) return { ok: false, reason: invalid };
+    const expected = contentRevision();
+    const reason = (await checkPage(url, expected)) ?? (await checkEndpoints(url, expected));
+    if (reason) return { ok: false, reason };
+    const built = new Date(instance.builtAt).toISOString();
+    return { ok: true, summary: `ok ${url} pid ${String(instance.pid)}, bank revision ${expected}, built ${built}` };
   } catch (error) {
-    reason = `${url} is not answering: ${error instanceof Error ? error.message : String(error)}`;
+    return { ok: false, reason: `${url}: ${error instanceof Error ? error.message : String(error)}` };
   }
-  reason ??= checkFreshness(instance);
-  if (reason !== undefined) return { ok: false, reason };
-  const built = new Date(instance.builtAt).toISOString();
-  return { ok: true, summary: `ok ${url} pid ${String(instance.pid)}, bank revision ${expected}, built ${built}` };
 }

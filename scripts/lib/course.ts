@@ -1,9 +1,12 @@
+import { createHash } from "node:crypto";
 import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { decodeBank, decodeVariants, type Variants } from "../../src/client/core/bank-schema.ts";
+import { questionSignatures } from "../../src/client/core/fingerprint.ts";
 import type { Bank } from "../../src/client/core/types.ts";
 import { decodeCourseMeta, type CourseMeta } from "../../src/shared/course.ts";
 import { formatDecodeError } from "../../src/shared/decode.ts";
+import { currentBank } from "../../src/shared/progress.ts";
 import { readJson } from "./json.ts";
 
 export const defaultCourseId = "tum-entrepreneurship";
@@ -44,9 +47,18 @@ function decodeOrThrow<T>(
   return result.value;
 }
 
+export function assertReleasedBank({ revision, ...bank }: Bank): void {
+  // The network revision is based on the compact bank JSON with the revision field omitted.
+  const expected = createHash("sha256").update(JSON.stringify(bank)).digest("hex").slice(0, 16);
+  if (revision !== expected || bank.id !== currentBank.id || revision !== currentBank.revision) {
+    throw new Error(`questions.json must match the released bank metadata (expected ${bank.id} @ ${expected}).`);
+  }
+}
+
 export function loadCourse(id = defaultCourseId): Course {
   const paths = coursePaths(id);
   const bank = decodeOrThrow(paths.questions, decodeBank(readJson(paths.questions)));
+  if (id === defaultCourseId) assertReleasedBank(bank);
   const rawVariants = readJson(paths.variants);
   const variants = decodeOrThrow(paths.variants, decodeVariants(rawVariants, bank));
   const meta = decodeOrThrow(paths.course, decodeCourseMeta(readJson(paths.course)));
@@ -149,10 +161,14 @@ function paperProblems({ bank, meta }: Course): string[] {
 }
 
 function overrideProblems({ bank, meta }: Course): string[] {
-  const ids = new Set(bank.questions.map(question => question.id));
-  return Object.keys(meta.explanationOverrides ?? {})
-    .filter(questionId => !ids.has(questionId))
-    .map(questionId => `course.json explanationOverrides: ${questionId} is no bank question`);
+  const signatures = questionSignatures(bank.questions);
+  return Object.entries(meta.explanationOverrides ?? {}).flatMap(([questionId, override]) => {
+    const signature = signatures[questionId];
+    if (signature === undefined) return [`course.json explanationOverrides: ${questionId} is no bank question`];
+    if (signature !== override.signature)
+      return [`course.json explanationOverrides: ${questionId} has a different signature`];
+    return [];
+  });
 }
 
 function tourProblems({ bank, variants, meta }: Course, isFile: (file: string) => boolean): string[] {

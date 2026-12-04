@@ -12,7 +12,7 @@ import {
   type Dict,
   type Result
 } from "../../shared/decode.ts";
-import { isProgressRecordId } from "../../shared/progress.ts";
+import { isProgressBankId, isProgressRecordId } from "../../shared/progress.ts";
 import type { Bank, Question, ScenarioSample } from "./types.ts";
 
 type Fields = Readonly<Dict<unknown>>;
@@ -81,7 +81,7 @@ const headerChecks: readonly Check<Fields>[] = [
     return extra === undefined ? null : `Unexpected bank field "${extra}".`;
   },
   bank => (bank["schemaVersion"] === 1 ? null : "Unsupported schemaVersion; expected 1."),
-  bank => (nonEmpty(bank["id"]) ? null : "The bank needs a non-empty id."),
+  bank => (isProgressBankId(bank["id"]) ? null : "The bank id cannot be used to save progress."),
   bank => (Array.isArray(bank["questions"]) ? null : "The bank needs a questions array."),
   ({ revision }) => (revision === undefined || isString(revision) ? null : "revision must be a string.")
 ];

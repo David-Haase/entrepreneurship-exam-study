@@ -13,7 +13,7 @@ const profile = keys.profile(deviceKey, testBank.id);
 function setup() {
   const { local, session, storage } = memoryStorage();
   const events: string[] = [];
-  const store = createProgressStore({
+  const { store, studySession } = createProgressStore({
     storage,
     keys,
     device: { key: () => deviceKey },
@@ -34,23 +34,23 @@ function setup() {
   const configure = () => {
     store.configure({ bank: testBank, custom: false, variants: noVariants });
   };
-  return { local, session, store, events, configure };
+  return { local, session, store, studySession, events, configure };
 }
 
 const signature = (id: string) => indexOf().signatures[id] ?? "";
 
 /** Simulates answering a card: update the study state in place, then save. */
-function record(store: ReturnType<typeof setup>["store"], id: string, value: Record<string, number>) {
-  const study = store.study();
-  assert.ok(study);
-  study.records[id] = value;
-  store.save();
+function record(studySession: ReturnType<typeof setup>["studySession"], id: string, value: Record<string, number>) {
+  studySession.edit(study => {
+    study.records[id] = value;
+  });
+  studySession.save();
 }
 
 test("a save writes the progress document in its contract key order", async () => {
-  const { local, store, configure } = setup();
+  const { local, store, studySession, configure } = setup();
   configure();
-  record(store, "Q1", { recallAttempts: 1 });
+  record(studySession, "Q1", { recallAttempts: 1 });
   await settle();
   const text = local.items.get(profile.progress) ?? "";
   assert.deepEqual(Object.keys(JSON.parse(text) as object), [
@@ -63,11 +63,11 @@ test("a save writes the progress document in its contract key order", async () =
 });
 
 test("progress that cannot be read is never overwritten and keeps the study state sealed", async () => {
-  const { local, store, events, configure } = setup();
+  const { local, store, studySession, events, configure } = setup();
   local.items.set(profile.progress, "{ broken");
   configure();
   assert.equal(Object.isSealed(store.study()), true);
-  record(store, "Q1", { recallAttempts: 1 });
+  record(studySession, "Q1", { recallAttempts: 1 });
   await settle();
   assert.equal(local.items.get(profile.progress), "{ broken");
   assert.equal(store.persistStatus(), "corrupt-storage");
@@ -75,7 +75,7 @@ test("progress that cannot be read is never overwritten and keeps the study stat
 });
 
 test("a realistic previous-version localStorage payload upgrades cleanly without triggering corrupt-storage", async () => {
-  const { local, store, events, configure } = setup();
+  const { local, store, studySession, events, configure } = setup();
   const previousStored = {
     records: {
       Q1: {
@@ -122,7 +122,7 @@ test("a realistic previous-version localStorage payload upgrades cleanly without
   });
   assert.equal(store.study()?.records["Q2"], undefined);
 
-  store.save();
+  studySession.save();
   await settle();
   const upgraded = JSON.parse(local.items.get(profile.progress) ?? "{}") as {
     records: Record<string, Record<string, unknown>>;
@@ -150,32 +150,51 @@ test("questionOrder is persisted in Preferences and routed on cross-tab storage 
 });
 
 test("a save first merges what another tab stored, so neither tab's answer is lost", async () => {
-  const { local, store, configure } = setup();
+  const { local, studySession, configure } = setup();
   configure();
-  store.save();
+  studySession.save();
   await settle();
   const stored = JSON.parse(local.items.get(profile.progress) ?? "{}") as { records: Record<string, unknown> };
   stored.records["Q2"] = { recallAttempts: 3, syncReviewedAt: 50 };
   local.items.set(profile.progress, JSON.stringify(stored));
-  record(store, "Q1", { recallAttempts: 1, syncReviewedAt: 60 });
+  record(studySession, "Q1", { recallAttempts: 1, syncReviewedAt: 60 });
   await settle();
   const saved = JSON.parse(local.items.get(profile.progress) ?? "{}") as { records: Record<string, unknown> };
   assert.deepEqual(Object.keys(saved.records).sort(), ["Q1", "Q2"]);
 });
 
 test("another tab's other bank revision stops this tab from saving", async () => {
-  const { local, store, events, configure } = setup();
+  const { local, store, studySession, events, configure } = setup();
   configure();
-  store.save();
+  studySession.save();
   await settle();
   const foreign = JSON.stringify({ records: {}, questionSignatures: {}, bankRevision: "another-revision" });
   local.items.set(profile.progress, foreign);
   assert.equal(store.reconcile(), "stale");
   assert.equal(store.isStale(), true);
-  record(store, "Q1", { recallAttempts: 1 });
+  record(studySession, "Q1", { recallAttempts: 1 });
   await settle();
   assert.equal(local.items.get(profile.progress), foreign);
   assert.equal(events.at(-1), "stale");
+});
+
+test("reconciling another tab's progress keeps an unreadable bank blocked", async () => {
+  const { local, session, store, studySession, configure } = setup();
+  configure();
+  store.requireBankRecovery();
+  const otherTab = JSON.stringify({ records: {}, questionSignatures: {}, bankRevision: indexOf().revision });
+  local.items.set(profile.progress, otherTab);
+  assert.equal(store.reconcile(), "stale");
+  assert.equal(store.saveReviewSettings({ mode: "fixed", days: 7, retry: false }), "stale");
+  assert.equal(store.exportProgress(), null);
+  studySession.save();
+  await settle();
+  assert.equal(local.items.get(profile.progress), otherTab);
+  assert.equal(session.items.has(profile.pending), false);
+
+  configure();
+  assert.equal(store.isStale(), false);
+  assert.equal(store.saveReviewSettings({ mode: "fixed", days: 7, retry: false }), "saved");
 });
 
 test("a reload keeps progress whose save was still waiting for the lock", () => {
@@ -192,7 +211,7 @@ test("a reload keeps progress whose save was still waiting for the lock", () => 
 });
 
 test("a bank update saves pending answers with matching signatures and resets the old tab view", async () => {
-  const { local, session, store, configure } = setup();
+  const { local, session, store, studySession, configure } = setup();
   const pending = {
     records: { Q1: { recallAttempts: 1 }, Q2: { recallAttempts: 2 } },
     questionSignatures: { Q1: signature("Q1"), Q2: "outdated-signature" },
@@ -206,7 +225,7 @@ test("a bank update saves pending answers with matching signatures and resets th
   assert.equal(store.study()?.records["Q2"], undefined);
   assert.equal(store.study()?.mode, "practice");
 
-  store.save();
+  studySession.save();
   await settle();
   const saved = JSON.parse(local.items.get(profile.progress) ?? "{}") as { records: Record<string, unknown> };
   assert.deepEqual(saved.records, { Q1: { recallAttempts: 1 } });
@@ -214,14 +233,30 @@ test("a bank update saves pending answers with matching signatures and resets th
 });
 
 test("unreadable storage reports the failed save and keeps the progress in memory", async () => {
-  const { local, store, events, configure } = setup();
+  const { local, store, studySession, events, configure } = setup();
   configure();
   local.failing = true;
-  record(store, "Q1", { recallAttempts: 1 });
+  record(studySession, "Q1", { recallAttempts: 1 });
   await settle();
   assert.equal(store.persistStatus(), "storage-unavailable");
   assert.equal(events.at(-1), "not saved");
   assert.deepEqual(store.study()?.records["Q1"], { recallAttempts: 1 });
+});
+
+test("sync and review settings persist without preparing or rendering a tab view", async () => {
+  const { local, session, store, configure } = setup();
+  configure();
+  store.mergeRemote({ records: { Q1: { signature: signature("Q1"), record: { recallAttempts: 2 } } } });
+  await settle();
+  const records = JSON.parse(local.items.get(profile.progress) ?? "{}") as Record<string, unknown>;
+  assert.deepEqual(records["records"], { Q1: { recallAttempts: 2 } });
+
+  assert.equal(store.saveReviewSettings({ mode: "fixed", days: 3, retry: false }), "saved");
+  await settle();
+  const saved = JSON.parse(local.items.get(profile.progress) ?? "{}") as Record<string, unknown>;
+  assert.deepEqual(saved["reviewSettings"], { mode: "fixed", days: 3, retry: false, updatedAt: 1_000 });
+  assert.equal(session.items.has(profile.progress), false);
+  assert.equal(session.items.has(profile.pending), false);
 });
 
 test("corrupt local progress stays untouched until user explicitly recovers from synced copy", async () => {
@@ -229,7 +264,7 @@ test("corrupt local progress stays untouched until user explicitly recovers from
   synced.local.items.set(profile.progress, "{ broken");
   synced.configure();
   assert.equal(synced.store.persistStatus(), "corrupt-storage");
-  record(synced.store, "Q1", { recallAttempts: 1 });
+  record(synced.studySession, "Q1", { recallAttempts: 1 });
   await settle();
   assert.equal(synced.local.items.get(profile.progress), "{ broken");
 

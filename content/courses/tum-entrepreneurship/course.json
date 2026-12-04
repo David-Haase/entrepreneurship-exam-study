@@ -53,7 +53,10 @@
     }
   },
   "explanationOverrides": {
-    "W23-24": "The lecture defines entrepreneurship as discovering, evaluating and exploiting opportunities to create something new by mobilizing resources. The novelty in option C is part of that definition. Option B captures the three activities, but adds a profit requirement that the slide's definition omits."
+    "W23-24": {
+      "signature": "W23-24-d3772d86",
+      "explanation": "The lecture defines entrepreneurship as discovering, evaluating and exploiting opportunities to create something new by mobilizing resources. The novelty in option C is part of that definition. Option B captures the three activities, but adds a profit requirement that the slide's definition omits."
+    }
   },
   "tour": {
     "sampleQuestionId": "W23-27",

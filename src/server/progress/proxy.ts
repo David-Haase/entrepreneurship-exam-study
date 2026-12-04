@@ -1,4 +1,4 @@
-import { currentBank, currentProgressVersion, type BankIdentity } from "../../shared/progress.ts";
+import { isCurrentProgressRelease } from "../../shared/progress.ts";
 import {
   isJsonMediaType,
   jsonError,
@@ -26,28 +26,22 @@ export interface UpstreamRequest {
 export type Upstream = (request: UpstreamRequest) => Promise<Response>;
 
 export interface ProxyOptions {
-  /** The main bank, whose saves need its current revision. */
-  bank?: BankIdentity;
   onError?: ErrorReporter;
 }
 
 const upstreamTimeout = 6000;
 
-function isCurrentApp(search: URLSearchParams, bank: BankIdentity): boolean {
-  return (
-    search.get("progressVersion") === currentProgressVersion &&
-    (search.get("bank") !== bank.id || search.get("bankRevision") === bank.revision)
-  );
-}
-
-function admit(request: Request, bank: BankIdentity): { method: "GET" | "PUT"; key: string } | Response {
+function admit(request: Request): { method: "GET" | "PUT"; key: string } | Response {
   const method = progressMethod(request.method);
   if (method instanceof Response) return method;
   const key = syncKey(request);
   if (key instanceof Response) return key;
-  // Keep GET open to older clients because they treat a 410 on GET as an outage.
-  if (method === "PUT" && !isCurrentApp(new URL(request.url).searchParams, bank)) {
-    return jsonError(410, "reload_after_bank_update");
+  // Reads are independent of the app release. The release gate only protects writes.
+  if (method === "PUT") {
+    const query = new URL(request.url).searchParams;
+    if (!isCurrentProgressRelease(query.get("progressVersion"), query.get("bankRevision"))) {
+      return jsonError(410, "reload_after_bank_update");
+    }
   }
   return { method, key };
 }
@@ -80,12 +74,8 @@ function relay(response: Response): Response {
   });
 }
 
-async function proxy(
-  request: Request,
-  upstream: Upstream,
-  { bank, onError }: Required<ProxyOptions>
-): Promise<Response> {
-  const admitted = admit(request, bank);
+async function proxy(request: Request, upstream: Upstream, onError: ErrorReporter): Promise<Response> {
+  const admitted = admit(request);
   if (admitted instanceof Response) return admitted;
   try {
     const forwarded = await upstreamRequest(request, admitted.method, admitted.key);
@@ -99,7 +89,7 @@ async function proxy(
 /** The public progress endpoint: refuses what it can, then forwards to `upstream` under a derived key. */
 export function createProgressProxy(
   upstream: Upstream,
-  { bank = currentBank, onError = logError }: ProxyOptions = {}
+  { onError = logError }: ProxyOptions = {}
 ): (request: Request) => Promise<Response> {
-  return request => proxy(request, upstream, { bank, onError });
+  return request => proxy(request, upstream, onError);
 }

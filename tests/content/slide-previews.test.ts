@@ -11,16 +11,29 @@ const script = fileURLToPath(new URL("../../scripts/render-slide-previews.ts", i
 
 // The committed previews are this script's output byte for byte. A @hyzyla/pdfium or @jsquash/webp upgrade that
 // changes the pixels fails here instead of in the next regeneration of every preview.
-test("render-slide-previews reproduces the committed previews byte for byte", () => {
+test("render-slide-previews selects the primary slides and reproduces their committed previews byte for byte", () => {
   const { publicDir } = coursePaths();
   const directory = mkdtempSync(path.join(tmpdir(), "slide-previews-"));
   try {
     symlinkSync(path.join(publicDir, "slides"), path.join(directory, "slides"));
     // Plain text; a photo under an underlined heading; two underlined lines (where PDFium builds differ most).
     const questions = [
-      { lecture: 1, page: 27 },
-      { lecture: 6, page: 29 },
-      { lecture: 6, page: 41 }
+      { lecture: 6, slideLecture: 1, page: 27, slideSourcePage: 1, additionalSlideSources: [{ lecture: 6, page: 2 }] },
+      {
+        lecture: 1,
+        page: null,
+        slideSourceLecture: 6,
+        slideSourcePage: 29,
+        additionalSlideSources: [{ lecture: 1, page: 1 }]
+      },
+      {
+        lecture: 6,
+        page: null,
+        additionalSlideSources: [
+          { lecture: 6, page: 41 },
+          { lecture: 6, page: 1 }
+        ]
+      }
     ];
     const bank = path.join(directory, "bank.json");
     writeFileSync(path.join(directory, "course.json"), JSON.stringify({ sourceFiles: loadCourse().meta.sourceFiles }));

@@ -220,3 +220,42 @@ test("scenario samples rotate 1 to 2 and toggling rotation syncs and immediately
   const nextSample = requireValue(requireValue(variants[card.id], `samples for ${card.id}`)[0], "sample 2");
   await queueAndAnswerSampleTwo(page, card.id, nextSample.stem);
 });
+
+test("another tab's sampling change redraws the open question before grading", async ({ page }) => {
+  const { variants } = await studyData();
+  await openApp(page);
+  await setFilter(page, "lecture", "1");
+  await setFilter(page, "origin", "generated");
+  const original = await advanceUntil(page, card => {
+    const sample = variants[card.id]?.[0];
+    return sample !== undefined && sample.answer !== card.answer;
+  });
+  const alternate = requireValue(variants[original.id]?.[0], "sample two with a different correct answer");
+  await answer(page, "correct");
+  await switchMode(page, "history");
+  await page.getByRole("button").filter({ hasText: original.stem }).click();
+  await page.getByRole("button", { name: "Queue for review" }).click();
+  await switchMode(page, "practice");
+  await nextQuestion(page);
+  await expect(page.getByRole("heading", { name: alternate.stem, exact: true })).toBeVisible();
+
+  const other = await page.context().newPage();
+  try {
+    await openApp(other);
+    await switchMode(other, "settings");
+    await other.getByLabel("Rotate question samples").uncheck();
+    await expect(page.getByRole("heading", { name: original.stem, exact: true })).toBeVisible();
+    await expect(page.locator("#sample-status")).toBeHidden();
+    const correct = requireValue(
+      original.options[requireValue(original.answer, "correct index")],
+      "correct answer text"
+    );
+    await page.getByRole("button", { name: correct, exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Correct", exact: true })).toBeVisible();
+    await expect
+      .poll(async () => (await savedProgress(page))?.records?.[original.id])
+      .toMatchObject({ recallAttempts: 2, recallCorrect: 2, lastResult: "correct" });
+  } finally {
+    await other.close();
+  }
+});

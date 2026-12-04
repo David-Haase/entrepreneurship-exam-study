@@ -7,6 +7,7 @@ import { createProgressStore } from "../../src/client/state/progress-store.ts";
 import { storageKeys } from "../../src/client/state/storage-keys.ts";
 import { createSyncClient, hasSyncedCopy, syncStatusMessage, type SyncStatus } from "../../src/client/state/sync.ts";
 import { err, ok } from "../../src/shared/decode.ts";
+import { currentBank, currentProgressVersion } from "../../src/shared/progress.ts";
 import { course, indexOf, memoryStorage, testBank } from "./fakes.ts";
 
 const deviceKey = "b".repeat(64);
@@ -39,7 +40,7 @@ function scriptedService(replies: Reply[]) {
 
 function setup(replies: Reply[], bank: Bank = testBank) {
   const { storage } = memoryStorage();
-  const store = createProgressStore({
+  const { store, studySession } = createProgressStore({
     storage,
     keys: storageKeys("unit", testBank.id),
     device: { key: () => deviceKey },
@@ -67,10 +68,10 @@ function setup(replies: Reply[], bank: Bank = testBank) {
       }
     }
   });
-  const study = store.study();
-  assert.ok(study);
-  study.records["Q1"] = { recallAttempts: 1, syncReviewedAt: 900, lastResult: "correct" };
-  return { store, sync, statuses, requests: service.requests, merges: () => merged };
+  studySession.edit(study => {
+    study.records["Q1"] = { recallAttempts: 1, syncReviewedAt: 900, lastResult: "correct" };
+  });
+  return { store, studySession, sync, statuses, requests: service.requests, merges: () => merged };
 }
 
 const remoteQ2 = { Q2: { signature: signature("Q2"), record: { recallAttempts: 4, syncReviewedAt: 500 } } };
@@ -148,28 +149,28 @@ test("fetchRemote retrieves remote progress and hasSyncedCopy distinguishes empt
 
 test("nothing is uploaded when the service already holds the merged records and settings", async () => {
   const remoteSettings = { mode: "fixed" as const, days: 4, retry: false, updatedAt: 500 };
-  const { store, sync, requests, statuses } = setup([
+  const { store, studySession, sync, requests, statuses } = setup([
     { status: 200, body: { revision: 1, records: {}, reviewSettings: remoteSettings } }
   ]);
-  const study = store.study();
-  assert.ok(study);
-  study.records = {};
+  studySession.edit(study => {
+    study.records = {};
+  });
   await sync.run();
   assert.deepEqual(
     requests.map(({ request }) => request.method),
     ["GET"]
   );
-  assert.deepEqual(study.reviewSettings, remoteSettings);
+  assert.deepEqual(store.study()?.reviewSettings, remoteSettings);
   assert.deepEqual(statuses.at(-1), { kind: "synced" });
 });
 
-test("uploads top-level reviewSettings and strips any legacy @study/* keys from records", async () => {
+test("uploads review settings separately from question records", async () => {
   const { store, sync, requests } = setup([
     {
       status: 200,
       body: {
         revision: 1,
-        records: { "@study/review-settings": { signature: "study-review-settings/v1", record: {} } }
+        records: {}
       }
     },
     { status: 200, body: { revision: 2, records: {} } }
@@ -181,13 +182,13 @@ test("uploads top-level reviewSettings and strips any legacy @study/* keys from 
     records: Record<string, unknown>;
     reviewSettings?: { mode: string; days: number };
   };
-  assert.equal(upload.records["@study/review-settings"], undefined);
+  assert.deepEqual(Object.keys(upload.records), ["Q1"]);
   assert.ok(upload.reviewSettings);
   assert.equal(upload.reviewSettings.mode, "fixed");
   assert.equal(upload.reviewSettings.days, 6);
 });
 
-test("the request names the active bank, its own content revision and protocol version 7 without generation", async () => {
+test("the request names the active bank independently of the app release", async () => {
   const { sync, requests } = setup([
     { status: 200, body: { revision: 0, records: {} } },
     { status: 200, body: {} }
@@ -199,8 +200,8 @@ test("the request names the active bank, its own content revision and protocol v
   assert.equal(url.origin + url.pathname, "https://study.example/api/progress");
   assert.deepEqual(Object.fromEntries(url.searchParams), {
     bank: testBank.id,
-    bankRevision: "content-revision",
-    progressVersion: "7"
+    bankRevision: currentBank.revision,
+    progressVersion: currentProgressVersion
   });
   assert.deepEqual(read.request.headers, { Authorization: `Bearer ${deviceKey}`, "Content-Type": "application/json" });
 
@@ -216,7 +217,7 @@ test("the request names the active bank, its own content revision and protocol v
   const customUrl = new URL(custom.requests[0]?.url ?? "");
   assert.deepEqual(Object.fromEntries(customUrl.searchParams), {
     bank: "custom-bank",
-    bankRevision: "custom-rev-42",
-    progressVersion: "7"
+    bankRevision: currentBank.revision,
+    progressVersion: currentProgressVersion
   });
 });

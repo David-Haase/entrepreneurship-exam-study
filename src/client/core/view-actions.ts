@@ -113,41 +113,45 @@ function applyQueueHistory(study: StudyState, context: ViewActionContext, questi
   return { kind: "changed", announce: "Question added to Study.", sync: true };
 }
 
-type ViewHandler = (study: StudyState, context: ViewActionContext, action: ViewAction) => ActionOutcome;
+type ViewActions = { [K in ViewAction["type"]]: Extract<ViewAction, { readonly type: K }> };
+type ViewHandlers = {
+  readonly [K in keyof ViewActions]: (
+    study: StudyState,
+    context: ViewActionContext,
+    action: ViewActions[K]
+  ) => ActionOutcome;
+};
 
-const viewHandlers: Readonly<Record<ViewAction["type"], ViewHandler>> = {
-  "set-lecture": (study, context, action) =>
-    action.type === "set-lecture" ? applySetLecture(study, context.bank.lectureValues, action.lecture) : ignored,
+const viewHandlers: ViewHandlers = {
+  "set-lecture": (study, context, action) => applySetLecture(study, context.bank.lectureValues, action.lecture),
   "set-origin": (study, _context, action) => {
-    if (action.type !== "set-origin") return ignored;
     study.origin = action.origin;
     return changed;
   },
-  "set-paper": (study, context, action) =>
-    action.type === "set-paper" ? applySetPaper(study, context.bank.paperValues, action.paper) : ignored,
-  "set-mode": (study, _context, action) => (action.type === "set-mode" ? applySetMode(study, action.mode) : ignored),
+  "set-paper": (study, context, action) => applySetPaper(study, context.bank.paperValues, action.paper),
+  "set-mode": (study, _context, action) => applySetMode(study, action.mode),
   "open-settings": study => {
     if (study.mode === "parked") clearParkedSession(study);
     study.mode = "settings";
     return changed;
   },
   "set-history-sort": (study, _context, action) => {
-    if (action.type !== "set-history-sort") return ignored;
     study.historySort = action.sort;
     return savedView;
   },
   "set-parked-sort": (study, _context, action) => {
-    if (action.type !== "set-parked-sort") return ignored;
     study.parkedSort = action.sort;
     return savedView;
   },
-  "open-parked": (study, context, action) =>
-    action.type === "open-parked" ? applyOpenParked(study, context, action.questionId, action.filter) : ignored,
+  "open-parked": (study, context, action) => applyOpenParked(study, context, action.questionId, action.filter),
   "close-parked": applyCloseParked,
-  "queue-history": (study, context, action) =>
-    action.type === "queue-history" ? applyQueueHistory(study, context, action.questionId) : ignored
+  "queue-history": (study, context, action) => applyQueueHistory(study, context, action.questionId)
 };
 
-export function applyViewAction(study: StudyState, context: ViewActionContext, action: ViewAction): ActionOutcome {
+export function applyViewAction<K extends keyof ViewActions>(
+  study: StudyState,
+  context: ViewActionContext,
+  action: ViewActions[K] & { readonly type: K }
+): ActionOutcome {
   return viewHandlers[action.type](study, context, action);
 }

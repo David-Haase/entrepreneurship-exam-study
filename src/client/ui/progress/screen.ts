@@ -29,7 +29,7 @@ export interface ProgressScreenDeps {
   readonly store: Pick<ProgressStore, "bank" | "study">;
   readonly preferences: Preferences;
   readonly cardHost: Pick<StudyCardHost, "showCard" | "hideCard">;
-  readonly render: (focus?: FocusTarget) => void;
+  readonly refreshStudy: (focus?: FocusTarget) => void;
   readonly dispatchView: (action: ViewAction) => void;
 }
 
@@ -224,17 +224,17 @@ function bindFilterEvents(state: ProgressState): void {
 }
 
 function bindDetailEvents(state: ProgressState): void {
-  const { dom, render, dispatchView } = state.deps;
+  const { dom, refreshStudy, dispatchView } = state.deps;
   dom["history-list"].addEventListener("click", event => {
     const button = event.target instanceof Element ? event.target.closest("button[data-history-question]") : null;
     const id = button instanceof HTMLButtonElement ? button.dataset["historyQuestion"] : undefined;
     if (!id) return;
     state.openQuestionId = id;
-    render("question-title");
+    refreshStudy("question-title");
   });
   dom["history-back"].addEventListener("click", () => {
     state.openQuestionId = null;
-    render("history-title");
+    refreshStudy("history-title");
   });
   dom["queue-history-question"].addEventListener("click", () => {
     if (state.openQuestionId) dispatchView({ type: "queue-history", questionId: state.openQuestionId });

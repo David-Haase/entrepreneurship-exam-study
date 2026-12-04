@@ -1,16 +1,26 @@
 # AGENTS.md
 
-Exam-study web app for the TUM Entrepreneurship course: a static Vite SPA on Netlify with one progress API (Netlify Function → private AWS Lambda → S3). `docs/architecture.md` has the layout, layer rules and contract; `docs/decisions.md` has every decision with its reason; `docs/findings.md` has known problems grouped by cause.
+This is the TUM Entrepreneurship exam-study app. The Vite client runs on Netlify. Progress sync runs through a Netlify Function, a private AWS Lambda and S3. People rely on the app to keep their study progress across tabs, reloads and devices.
 
-## How work is done here
+- **Architecture.** Read [docs/architecture.md](docs/architecture.md) before changing a module boundary, storage, sync, course content or a public URL. It maps the owners and the release contract.
+- **Decisions.** Read the relevant [docs/decisions.md](docs/decisions.md) entries before revisiting a design or changing behavior. Record the choice, reason and who agreed.
+- **Findings.** Record a problem in [docs/findings.md](docs/findings.md) under its cause before fixing it. Fix the cause and point to the evidence.
+- **Releases.** Follow [docs/deployment.md](docs/deployment.md) for staging, migration and rollback.
 
-- **Proof.** A change is done when you have driven it in the running app along the user's path and kept the evidence, with the `verify-app` skill. `npm run check` (format, lint, types, unit and server tests, build, browser suite) is the regression net around the proof; run `npm run verify:mutations` when you change tests, so the net is proven to catch breaks. Add a test when it would catch a real regression; a test that mirrors the implementation adds load and no confidence.
-- **One current version.** The code serves exactly one app version, one stored-data format and one question-bank revision (D15). When a shape changes, migrate the data once and delete the old path in the same change; stale browser tabs get a 410 and reload.
-- **Contract.** The bank fingerprint, storage key names, URLs and the S3 layout change only through a decision in `docs/decisions.md` and a planned release step. Every edit to `questions.json` is a new bank revision.
-- **Constraints.** When the same mistake appears twice, make it impossible: a type, a lint rule, a test or a module boundary.
-- **Findings.** Record a problem in `docs/findings.md` under its cause before fixing it, then fix the cause.
-- **Tools.** An operation you need a second time becomes a script under `scripts/`, with its invocation written where agents look (a skill or this file).
-- **Decisions.** Architecture and behaviour decisions go into `docs/decisions.md` with the reason and who agreed.
+## Code quality
+
+- **One owner per state change.** Trace the normal entry point through the domain rule and any writes before editing. The study controller drives study transitions, the progress store owns persistence, and screens render read-only study data. A card layout change should leave saving and sync alone. Look up the owner in the architecture map before adding a callback or second write path.
+- **Interfaces that explain themselves.** Pass the data or operations a caller needs. Name reads like reads and commands like commands. Validate external data where it enters, then use typed values in domain code. Use a typed result when the caller must distinguish outcomes such as stale data, corrupt storage or a failed write.
+- **One place to change a rule.** Reuse the existing owner for a setting, a scheduling rule or a content decision. Share code when the callers must follow the same rule and keep separate rules where their inputs or failure policies differ. Prefer a direct function or a small cohesive module. Add an abstraction only when you can name the duplication or coupling it removes.
+- **Functions with a readable path.** Give each function one purpose a caller can describe. Keep decisions and effects visible at the call site. Split by responsibility and name the resulting functions for what they do. Use comments to explain an invariant or an unexpected choice.
+- **Guard the contract.** Serve one current app version, data format and bank revision (D15). When stored data changes shape, migrate it once and remove the old path in the same change. The bank fingerprint, storage keys, URLs and S3 layout require a recorded decision and a release step. Every edit to `questions.json` creates a new revision.
+
+## How to work here
+
+1. **Trace.** Identify the owner, callers and data that must survive before changing shared code. For a structural refactor, record the observable behavior you will compare on the same user path before and after.
+2. **Implement.** Reuse the normal entry point and keep the diff focused on the cause. Put a recurring mistake behind a type, lint rule, test or module boundary. Turn an operation you need a second time into a script under `scripts/` and document its invocation.
+3. **Prove.** Use [verify-app](.devin/skills/verify-app/SKILL.md) to drive the changed behavior in the private running app and keep evidence. Run `npm run check`. Run `npm run verify:mutations` when you change tests or a mutation target. Add a test at the lowest layer that can catch the regression. Assert what the caller or user can observe.
+4. **Review.** Read the finished diff through its callers. For a change spanning modules, check who writes each piece of state, what a caller has to know, how retries and concurrent edits behave, and where the next related change belongs. Resolve review findings you can reproduce and document any remaining risk in the handoff.
 
 ## Autonomy
 
@@ -18,20 +28,6 @@ Exam-study web app for the TUM Entrepreneurship course: a static Vite SPA on Net
 | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | Code, tests, docs and config on a branch, proven with `verify-app` | Anything that writes to production: Netlify deploys, Lambda updates, S3 writes and migrations, environment variables, credentials |
 | Local servers, builds, read-only inspection of AWS and Netlify     | Pushing, merging, rewriting git history, deleting branches                                                                        |
-| Dev dependencies pinned to a version published at least 7 days ago | New runtime dependencies; user-visible behaviour changes (record them in `docs/decisions.md`)                                     |
+| Dev dependencies pinned to a version published at least 7 days ago | New runtime dependencies and user-visible behavior changes                                                                        |
 
-Before an irreversible step: a dry run and a named recovery path (S3 object versions, the previous Lambda version, Netlify's previous deploy).
-
-## Facts the files don't tell you
-
-- Node ≥ 22.18 runs `.ts` directly (`node file.ts`, `node --test`); scripts and tests have no transpile step.
-- ESLint loads `eslint.config.ts` via Node's native type stripping (`npm run lint` passes `--flag unstable_native_nodejs_ts_config`).
-- CSS ships unminified on purpose (D8).
-- The e2e suite pins the clock and seeds `Math.random`; adding, removing or reordering `Math.random` calls changes option order and screenshots.
-- The Netlify function ships `@aws-sdk/client-lambda` because `netlify.toml` lists it under `included_files`; `tests/server/netlify-bundle.test.ts` guards that list.
-- Background subagents can use only the tools allowed in `.devin/config.local.json` (local, gitignored).
-
-## Agents
-
-- Architecture and code audits: the `architecture-auditor` profile (Gemini 4 Neon High).
-- Browser verification and e2e runs: the `e2e-tester` profile (GPT-6 Luna XHigh Fast), driving the app through `verify-app`.
+Before an irreversible step, do a dry run and name the recovery path, such as S3 object versions, the previous Lambda version or Netlify's previous deploy.

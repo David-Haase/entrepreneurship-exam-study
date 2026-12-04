@@ -8,7 +8,7 @@ import test, { type TestContext } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { LambdaProgressEvent } from "../../src/server/progress/lambda-transport.ts";
 import { progressObjectKey } from "../../src/server/progress/s3-store.ts";
-import { currentProgressVersion } from "../../src/shared/progress.ts";
+import { currentBank, currentProgressVersion } from "../../src/shared/progress.ts";
 import {
   bank,
   isolatedAwsEnvironment,
@@ -49,7 +49,7 @@ function progressEvent(key: string, method: string, body?: unknown): LambdaProgr
     rawPath: "/api/progress",
     rawQueryString: new URLSearchParams({ bank }).toString(),
     requestContext: { http: { method } },
-    ...(method === "PUT" && { writeVersion: currentProgressVersion }),
+    ...(method === "PUT" && { writeVersion: currentProgressVersion, writeBankRevision: currentBank.revision }),
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     ...(body !== undefined && { body: Buffer.from(JSON.stringify(body)).toString("base64"), isBase64Encoded: true })
   };
@@ -182,6 +182,29 @@ test("the bundled Lambda reports progress as unavailable without a bucket and se
     const result = await handler(event);
     assert.equal(result.statusCode, 503);
     assert.deepEqual(JSON.parse(result.body), { error: "progress_unavailable" });
+  }
+  assert.equal(requests, 0);
+});
+
+test("an older deploy cannot touch S3 even when it uses the current protocol", async t => {
+  let requests = 0;
+  const endpoint = await startStub(t, () => {
+    requests += 1;
+    return s3Error(500, "InternalError");
+  });
+  useEnvironment(t, {
+    ...isolatedAwsEnvironment,
+    AWS_REGION: "eu-north-1",
+    AWS_ENDPOINT_URL_S3: endpoint,
+    ESHIP_S3_BUCKET: bucket
+  });
+  const handler = await bundledHandler(t);
+  const preRelease = progressEvent(newKey(), "PUT", { revision: 0, records: {} });
+  delete preRelease.writeBankRevision;
+  for (const event of [preRelease, { ...preRelease, writeBankRevision: "old-bank" }]) {
+    const result = await handler(event);
+    assert.equal(result.statusCode, 410);
+    assert.deepEqual(JSON.parse(result.body), { error: "reload_after_bank_update" });
   }
   assert.equal(requests, 0);
 });

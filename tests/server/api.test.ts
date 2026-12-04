@@ -237,10 +237,10 @@ test("rejects ids with control or lone surrogate characters and accepts other Un
 test("rejects progress with extra keys, @study pseudo-records, or invalid top-level settings, and saves valid v7 settings", async () => {
   const { saved, progress } = setup();
   const entry = { signature: "v1", record: {} };
-  const validSettings = { mode: "fixed", days: 7, retry: false, updatedAt: 500 };
+  const validSettings = { updatedAt: 500, mode: "fixed", days: 7, retry: false };
   const validSampling = {
-    sampling: { enabled: false, updatedAt: 600 },
-    examSamples: { enabled: true, updatedAt: 0 }
+    examSamples: { updatedAt: 0, enabled: true },
+    sampling: { updatedAt: 600, enabled: false }
   };
   for (const body of [
     { revision: 0, records: { Q1: entry }, extra: true },
@@ -256,20 +256,17 @@ test("rejects progress with extra keys, @study pseudo-records, or invalid top-le
   assert.equal(saved.length, 0);
   const put = await progress({
     method: "PUT",
-    body: { revision: 0, records: { Q1: entry }, reviewSettings: validSettings, sampling: validSampling }
+    body: { sampling: validSampling, reviewSettings: validSettings, records: { Q1: entry }, revision: 0 }
   });
-  assert.deepEqual(await readProgress(put), {
+  const documentJson = JSON.stringify({
     revision: 1,
     records: { Q1: entry },
     reviewSettings: validSettings,
     sampling: validSampling
   });
-  assert.deepEqual(await readProgress(await progress()), {
-    revision: 1,
-    records: { Q1: entry },
-    reviewSettings: validSettings,
-    sampling: validSampling
-  });
+  assert.equal(put.status, 200);
+  assert.equal(await put.text(), documentJson);
+  assert.equal(await (await progress()).text(), documentJson);
 });
 
 test("rejects revisions whose successor is not a safe integer", async () => {

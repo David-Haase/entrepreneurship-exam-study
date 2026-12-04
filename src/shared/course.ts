@@ -26,6 +26,11 @@ export interface TourPracticeQuestion {
   readonly assistedFeedback: string;
 }
 
+export interface ExplanationOverride {
+  readonly signature: string;
+  readonly explanation: string;
+}
+
 /**
  * Course metadata from `content/courses/<id>/course.json`. It stays outside the fingerprinted bank so display-name
  * changes never reset saved progress; the build checks it in `scripts/lib/course.ts` and serves it as `virtual:course`.
@@ -44,8 +49,8 @@ export interface CourseMeta {
   readonly paperNames: Readonly<Record<string, string>>;
   /** Relative paths to lecture slide decks and past-exam PDFs. */
   readonly sourceFiles: CourseSourceFiles;
-  /** Optional display explanation overrides keyed by question id. */
-  readonly explanationOverrides?: Readonly<Record<string, string>>;
+  /** Optional display explanations for exact revisions of course questions. */
+  readonly explanationOverrides?: Readonly<Record<string, ExplanationOverride>>;
   readonly tour: {
     /** A bank question with scenario variants. */
     readonly sampleQuestionId: string;
@@ -99,7 +104,9 @@ export const decodeCourseMeta: Decoder<CourseMeta> = object(
     ),
     paperNames: record(nonEmptyText, paperKey),
     sourceFiles: decodeSourceFiles,
-    explanationOverrides: optional(record(nonEmptyText)),
+    explanationOverrides: optional(
+      record(object({ signature: nonEmptyText, explanation: nonEmptyText }, { extra: "reject" }))
+    ),
     tour: object(
       {
         sampleQuestionId: nonEmptyText,

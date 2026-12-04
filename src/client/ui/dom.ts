@@ -30,6 +30,7 @@ const elementSpec = {
   "daily-recalled": HTMLElement,
   "dismiss-variants-notice": HTMLButtonElement,
   "download-bank": HTMLButtonElement,
+  "download-saved-bank": HTMLButtonElement,
   "empty-action": HTMLButtonElement,
   "empty-message": HTMLParagraphElement,
   "empty-title": HTMLHeadingElement,

@@ -130,8 +130,8 @@ export async function stubProgress(
   return calls;
 }
 
-export const expectCalls = (calls: ProgressCall[], expected: { method: string; status: number }[]) =>
-  expect.poll(() => calls.map(({ method, status }) => ({ method, status }))).toEqual(expected);
+export const expectCalls = (calls: ProgressCall[], expected: { method: string; status: number }[], message?: string) =>
+  expect.poll(() => calls.map(({ method, status }) => ({ method, status })), message).toEqual(expected);
 
 function deferredSignal() {
   let resolve!: () => void;
@@ -141,7 +141,7 @@ function deferredSignal() {
   return { promise, resolve };
 }
 
-async function holdProgressGet(page: Page, bankId: string) {
+export async function holdProgressGet(page: Page, bankId: string) {
   const held = deferredSignal();
   const release = deferredSignal();
   await page.route("**/api/progress?**", async route => {

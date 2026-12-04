@@ -4,6 +4,7 @@ import type { CourseLabels } from "../../core/labels.ts";
 import { currentKey } from "../../core/queue.ts";
 import type { ActiveCard } from "../../core/session.ts";
 import type { CardContext, FocusTarget } from "../../core/types.ts";
+import type { StudyProgressView } from "../../state/study-controller.ts";
 import type { Dom } from "../dom.ts";
 import type { RenderView, Screen } from "../screen.ts";
 import {
@@ -21,7 +22,7 @@ import type { SlideUi } from "./slides.ts";
 export interface StudyCardHost {
   showCard(card: ActiveCard, view: RenderView): CardView;
   hideCard(): void;
-  updateStats(view: RenderView): boolean;
+  updateStats(view: StudyProgressView): boolean;
   refreshSlidePreview(autoSlidePreview: boolean): void;
   refreshShortcuts(enabled: boolean): void;
   currentCard(): CardView | null;
@@ -61,7 +62,7 @@ function hideCard(state: HostState): void {
   state.slides.hidePreview();
 }
 
-function updateStats(state: HostState, view: RenderView): boolean {
+function updateStats(state: HostState, view: StudyProgressView): boolean {
   if (!state.mounted || state.mounted.cardView.isHistory) return false;
   const mode = view.study.mode;
   if (mode !== "practice" && mode !== "parked") return false;
@@ -146,7 +147,7 @@ export function createPracticeScreen(dom: Dom, host: StudyCardHost): Screen {
       dom["empty-view"].hidden = true;
     },
     focusTarget: () => (host.currentCard() ? dom["question-title"] : dom["empty-title"]),
-    update(view: RenderView) {
+    updateProgress(view) {
       return host.updateStats(view);
     }
   };
