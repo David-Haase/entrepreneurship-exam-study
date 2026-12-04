@@ -27,7 +27,8 @@ function setup() {
       bankConfigured: () => events.push("configured"),
       staleTab: () => events.push("stale"),
       storageSaved: saved => events.push(saved ? "saved" : "not saved"),
-      corruptStorage: () => events.push("corrupt")
+      corruptStorage: () => events.push("corrupt"),
+      corruptStorageCleared: () => events.push("corrupt-cleared")
     }
   });
   const configure = () => {
@@ -199,4 +200,43 @@ test("unreadable storage reports the failed save and keeps the progress in memor
   assert.equal(store.persistStatus(), "storage-unavailable");
   assert.equal(events.at(-1), "not saved");
   assert.deepEqual(store.study()?.records["Q1"], { recallAttempts: 1 });
+});
+
+test("corrupt local progress stays untouched until user explicitly recovers from synced copy", async () => {
+  const synced = setup();
+  synced.local.items.set(profile.progress, "{ broken");
+  synced.configure();
+  assert.equal(synced.store.persistStatus(), "corrupt-storage");
+  record(synced.store, "Q1", { recallAttempts: 1 });
+  await settle();
+  assert.equal(synced.local.items.get(profile.progress), "{ broken");
+
+  synced.local.failing = true;
+  assert.equal(synced.store.recoverFromSynced({ records: {} }), "storage-unavailable");
+  assert.equal(synced.store.persistStatus(), "corrupt-storage");
+  synced.local.failing = false;
+
+  const remote = {
+    records: { Q2: { signature: signature("Q2"), record: { recallAttempts: 3, lastResult: "correct" } } }
+  };
+  assert.equal(synced.store.recoverFromSynced(remote), "recovered");
+  assert.equal(synced.store.persistStatus(), "ok");
+  assert.equal(synced.events.at(-1), "corrupt-cleared");
+  assert.equal(synced.store.study()?.records["Q1"], undefined);
+  assert.deepEqual(synced.store.study()?.records["Q2"], { recallAttempts: 3, lastResult: "correct" });
+  assert.notEqual(synced.local.items.get(profile.progress), "{ broken");
+});
+
+test("corrupt local progress can be explicitly cleared to start fresh", () => {
+  const fresh = setup();
+  fresh.local.items.set(profile.progress, "{ broken");
+  fresh.local.items.set(profile.samples, '{"sampling":{"enabled":false,"updatedAt":1}}');
+  fresh.configure();
+  assert.equal(fresh.store.persistStatus(), "corrupt-storage");
+  assert.equal(fresh.store.resetLocalProgress(), "recovered");
+  assert.equal(fresh.store.persistStatus(), "ok");
+  assert.equal(fresh.local.items.get(profile.progress), undefined);
+  assert.equal(fresh.local.items.get(profile.samples), undefined);
+  assert.deepEqual(Object.keys(fresh.store.study()?.records ?? {}), []);
+  assert.equal(fresh.events.at(-1), "corrupt-cleared");
 });

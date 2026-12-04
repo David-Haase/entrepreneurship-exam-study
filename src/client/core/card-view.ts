@@ -1,5 +1,5 @@
 import { isUnscored, questionFormat, type BankIndex } from "./bank.ts";
-import { explanationForDisplay } from "./card.ts";
+import { explanationForDisplay, sampleCountFor } from "./card.ts";
 import {
   contextFeedback,
   contextSelected,
@@ -14,6 +14,7 @@ import { lectureDisplayName, plural, recallAccuracy, type CourseLabels } from ".
 import { lecturePage } from "./queue.ts";
 import { isUnseen, reviewRequested } from "./scheduling.ts";
 import type { ActiveCard } from "./session.ts";
+import { choiceShortcutKey } from "./shortcuts.ts";
 import { primarySlide, resolveCitations, type Citations } from "./sources.ts";
 import type {
   CardContext,
@@ -99,7 +100,7 @@ function buildChoiceItem(
   state: { readonly answered: boolean; readonly selected: number | null; readonly shortcuts: boolean }
 ): ChoiceItemView {
   const keyLabel = card.context.kind === "history" ? String.fromCharCode(65 + entry.index) : String(entry.position + 1);
-  const shortcut = !state.answered && state.shortcuts && entry.position < 5 ? String(entry.position + 1) : null;
+  const shortcut = !state.answered && state.shortcuts ? choiceShortcutKey(entry.position + 1) : null;
   const outcome = choiceOutcome(card.question, entry.index, state.selected, state.answered);
   return {
     index: entry.index,
@@ -229,9 +230,9 @@ function selectDraftText(card: ActiveCard, study: DeepReadonly<Pick<StudyState, 
   return draft?.cleared ? "" : (draft?.text ?? card.context.session.response ?? "");
 }
 
-export function sampleBadgeText(sampleNumber: number, adaptedExam: boolean): string | null {
-  if (!sampleNumber) return null;
-  return `${adaptedExam ? "Practice sample" : "Sample"} ${String(sampleNumber)}/3`;
+export function sampleBadgeText(sampleNumber: number, sampleCount: number, adaptedExam: boolean): string | null {
+  if (!sampleNumber || sampleCount < 2) return null;
+  return `${adaptedExam ? "Practice sample" : "Sample"} ${String(sampleNumber)}/${String(sampleCount)}`;
 }
 
 export function examWordingLabel(adaptedExam: boolean): string {
@@ -241,6 +242,7 @@ export function examWordingLabel(adaptedExam: boolean): string {
 export function selectCardView(card: ActiveCard, options: CardViewOptions): CardView {
   const { question, context, sampleNumber, optionOrder } = card;
   const adaptedExam = question.kind === "original" && sampleNumber > 1;
+  const sampleCount = sampleCountFor(card.canonical.id, options.bank.variants);
   const citations = resolveCitations(question, options.course, adaptedExam);
   const answered = contextFeedback(context) !== null;
   const format = questionFormat(question);
@@ -263,7 +265,7 @@ export function selectCardView(card: ActiveCard, options: CardViewOptions): Card
       text: examWordingLabel(adaptedExam),
       modified: adaptedExam
     },
-    sampleBadge: sampleBadgeText(sampleNumber, adaptedExam),
+    sampleBadge: sampleBadgeText(sampleNumber, sampleCount, adaptedExam),
     statusBadge: selectStatusBadge(card, options.study, answered),
     lectureLabel: selectLectureLabel(question, options.course),
     citations,

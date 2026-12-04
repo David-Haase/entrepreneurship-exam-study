@@ -18,6 +18,23 @@
         </div>
       </header>
 
+      <div id="app-notice" class="app-notice" role="alert" aria-live="assertive" hidden>
+        <div class="app-notice-body">
+          <p id="app-notice-message" class="app-notice-message"></p>
+          <p id="app-notice-detail" class="app-notice-detail" hidden></p>
+        </div>
+        <div class="app-notice-actions">
+          <button id="notice-reload" class="button" type="button" hidden>Reload</button>
+          <button id="notice-use-synced" class="button" type="button" hidden>Use synced copy</button>
+          <button id="notice-start-fresh" class="button button-secondary" type="button" hidden>Start fresh</button>
+        </div>
+      </div>
+
+      <div id="variants-notice" class="status-banner" role="status" hidden>
+        <p id="variants-notice-message" class="status-banner-message"></p>
+        <button id="dismiss-variants-notice" class="text-button" type="button">Dismiss</button>
+      </div>
+
       <div id="study-layout" class="layout">
         <aside class="rail" aria-label="Study settings">
           <div class="study-nav">

@@ -1,5 +1,6 @@
 import { noVariants } from "../core/bank.ts";
 import { localDay } from "../core/dates.ts";
+import { shouldOpenFirstRunTour } from "../core/view-state.ts";
 import type { BankLoader, BankProblem } from "../state/bank-loader.ts";
 import type { DeviceKey } from "../state/device-key.ts";
 import type { Clock } from "../state/ports.ts";
@@ -10,6 +11,7 @@ import type { SyncClient } from "../state/sync.ts";
 import type { DevicesUi } from "./devices.ts";
 import type { Dom } from "./dom.ts";
 import type { LayoutUi } from "./layout.ts";
+import type { NoticeUi } from "./notice.ts";
 import type { RenderLoop } from "./render-loop.ts";
 import type { TourUi } from "./tour.ts";
 
@@ -27,8 +29,22 @@ export interface BootstrapDeps {
     DevicesUi,
     "connect" | "isResumePending" | "finishResume" | "hasInvalidResumeLink" | "showCopyResumeButton"
   >;
+  readonly notice: Pick<
+    NoticeUi,
+    "showReloadRequired" | "clearReloadRequired" | "showVariantsNotice" | "clearVariantsNotice"
+  >;
   readonly tour: Pick<TourUi, "open" | "wasOpened">;
   readonly renderLoop: Pick<RenderLoop, "render" | "refreshProgressDisplay">;
+  readonly reloadPage: () => void;
+}
+
+interface BootstrapState {
+  readonly deps: BootstrapDeps;
+  loadToken: number;
+}
+
+export function reloadPage(): void {
+  window.location.reload();
 }
 
 function bankProblemText(problem: BankProblem | null): string {
@@ -53,52 +69,90 @@ function refreshStudyView(deps: BootstrapDeps): void {
   deps.sync.queue();
 }
 
-async function initializeBank(deps: BootstrapDeps): Promise<void> {
+function showLoadFailure(dom: Dom): void {
+  dom["empty-view"].hidden = false;
+  dom["empty-title"].textContent = "Question bank could not load";
+  dom["empty-message"].textContent = "Check your connection and reload to continue studying.";
+}
+
+function reportVariantsNotice(deps: BootstrapDeps, problem: string | null): void {
+  if (problem) {
+    console.warn(`Scenario samples are off: ${problem}`);
+    deps.notice.showVariantsNotice(
+      "Practice question variations could not be loaded. Studying with original questions."
+    );
+  } else {
+    deps.notice.clearVariantsNotice();
+  }
+}
+
+async function finishInitialSync(state: BootstrapState, token: number, configuredBank: unknown): Promise<boolean> {
+  const { deps } = state;
+  if (!deps.devices.isResumePending()) {
+    deps.sync.queue();
+    return true;
+  }
+  deps.dom["empty-view"].hidden = false;
+  deps.dom["empty-title"].textContent = "Opening your study progress";
+  deps.dom["empty-message"].textContent = "";
+  await deps.sync.run();
+  if (token !== state.loadToken || deps.store.bank() !== configuredBank) return false;
+  deps.devices.finishResume();
+  return true;
+}
+
+async function initializeBank(state: BootstrapState, token: number): Promise<void> {
+  const { deps } = state;
+  const bankBefore = deps.store.bank();
   const initial = await deps.loader.loadInitial();
-  if (initial.variantsProblem) console.warn(`Scenario samples are off: ${initial.variantsProblem}`);
+  if (token !== state.loadToken || deps.store.bank() !== bankBefore) return;
+  reportVariantsNotice(deps, initial.variantsProblem);
   const status = bankProblemText(initial.problem);
   if (status && !initial.bank.questions.length) {
-    deps.dom["empty-view"].hidden = false;
-    deps.dom["empty-title"].textContent = "Question bank could not load";
-    deps.dom["empty-message"].textContent = "Check your connection and reload to continue studying.";
+    showLoadFailure(deps.dom);
     return;
   }
   deps.store.configure(initial, deps.devices.hasInvalidResumeLink() ? "settings" : undefined);
   if (status) deps.dom["bank-status"].textContent += ` ${status}`;
-  if (deps.devices.isResumePending()) {
-    deps.dom["empty-view"].hidden = false;
-    deps.dom["empty-title"].textContent = "Opening your study progress";
-    deps.dom["empty-message"].textContent = "";
-    await deps.sync.run();
-    deps.devices.finishResume();
-  } else {
-    deps.sync.queue();
-  }
+  if (!(await finishInitialSync(state, token, deps.store.bank()))) return;
   deps.renderLoop.render();
   deps.devices.showCopyResumeButton();
-  if (initial.bank.questions.length && !deps.tour.wasOpened() && !deps.preferences.get("tourSeen")) {
+  if (
+    shouldOpenFirstRunTour({
+      hasQuestions: initial.bank.questions.length > 0,
+      tourWasOpened: deps.tour.wasOpened(),
+      tourSeen: deps.preferences.get("tourSeen"),
+      hasInvalidResumeLink: deps.devices.hasInvalidResumeLink()
+    })
+  ) {
     deps.tour.open();
   }
 }
 
-function runInitializeBank(deps: BootstrapDeps): void {
-  void initializeBank(deps).catch((error: unknown) => {
+function runInitializeBank(state: BootstrapState): void {
+  const token = ++state.loadToken;
+  void initializeBank(state, token).catch((error: unknown) => {
     console.error("Failed to initialize question bank.", error);
   });
 }
 
-function switchBankFromOtherTab(deps: BootstrapDeps, text: string | null): void {
+function switchBankFromOtherTab(state: BootstrapState, text: string | null): void {
+  const { deps } = state;
   if (!text && !deps.loader.servedDefault()) {
-    runInitializeBank(deps);
+    runInitializeBank(state);
     return;
   }
+  state.loadToken += 1;
   const imported = text ? deps.loader.decodeCustomBank(text) : null;
   if (imported && !imported.ok) {
     deps.store.markStale();
-    deps.dom["bank-status"].textContent =
-      `Question bank changed in another tab and could not be loaded (${imported.error.message || "invalid JSON"}). Reload this page to continue.`;
+    const message = `Question bank changed in another tab and could not be loaded (${imported.error.message || "invalid JSON"}). Reload this page to continue.`;
+    deps.dom["bank-status"].textContent = message;
+    deps.notice.showReloadRequired(message);
     return;
   }
+  deps.notice.clearReloadRequired();
+  if (imported) deps.notice.clearVariantsNotice();
   deps.store.configure(
     imported ? { bank: imported.value, custom: true, variants: noVariants } : deps.loader.defaults()
   );
@@ -106,39 +160,55 @@ function switchBankFromOtherTab(deps: BootstrapDeps, text: string | null): void 
   deps.sync.queue();
 }
 
-function handleStorageEvent(deps: BootstrapDeps, event: StorageEvent): void {
+function handleClearedStorage(state: BootstrapState): void {
+  const { deps } = state;
+  deps.preferences.resetFromStorage();
+  deps.layout.applyPreferences();
+  deps.store.reconcile();
+  switchBankFromOtherTab(state, null);
+}
+
+function handleProgressStorageEvent(deps: BootstrapDeps): void {
+  const outcome = deps.store.reconcile();
+  if (outcome === "reconfigured") deps.renderLoop.render();
+  else if (outcome !== "same") deps.renderLoop.refreshProgressDisplay();
+}
+
+function handleStorageEvent(state: BootstrapState, event: StorageEvent): void {
+  const { deps } = state;
   const bank = deps.store.bank();
   const profile = bank ? deps.keys.profile(deps.device.key(), bank.bank.id) : null;
   const change = classifyStorageChange(deps.keys, event.key, profile);
   switch (change.kind) {
+    case "cleared":
+      handleClearedStorage(state);
+      return;
     case "preference":
       deps.preferences.receive(change.name, event.newValue);
       deps.layout.applyExternalPreference(change.name);
       return;
     case "device":
-      if (deps.device.isOtherKey(event.newValue)) window.location.reload();
+      if (deps.device.isOtherKey(event.newValue)) deps.reloadPage();
       return;
     case "custom-bank":
-      switchBankFromOtherTab(deps, event.newValue);
+      switchBankFromOtherTab(state, event.newValue);
       return;
-    case "progress": {
-      const outcome = deps.store.reconcile();
-      if (outcome === "reconfigured") deps.renderLoop.render();
-      else if (outcome !== "same") deps.renderLoop.refreshProgressDisplay();
+    case "progress":
+      handleProgressStorageEvent(deps);
       return;
-    }
     case "other":
       return;
   }
 }
 
-function bindGlobalEvents(deps: BootstrapDeps): void {
+function bindGlobalEvents(state: BootstrapState): void {
+  const { deps } = state;
   const doc = deps.dom.quiz.ownerDocument;
   window.addEventListener("online", () => {
     deps.sync.queue();
   });
   window.addEventListener("hashchange", () => {
-    if (new URLSearchParams(window.location.hash.slice(1)).has("pair")) window.location.reload();
+    if (new URLSearchParams(window.location.hash.slice(1)).has("pair")) deps.reloadPage();
   });
   window.addEventListener("focus", () => {
     refreshStudyView(deps);
@@ -147,15 +217,16 @@ function bindGlobalEvents(deps: BootstrapDeps): void {
     if (!doc.hidden) refreshStudyView(deps);
   });
   window.addEventListener("storage", event => {
-    handleStorageEvent(deps, event);
+    handleStorageEvent(state, event);
   });
 }
 
 export function startApp(deps: BootstrapDeps): void {
-  bindGlobalEvents(deps);
+  const state: BootstrapState = { deps, loadToken: 0 };
+  bindGlobalEvents(state);
   deps.layout.bindMediaEvents();
   deps.layout.adaptFilters();
   deps.layout.applyPreferences();
   deps.devices.connect();
-  runInitializeBank(deps);
+  runInitializeBank(state);
 }

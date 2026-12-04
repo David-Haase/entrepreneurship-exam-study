@@ -1,5 +1,6 @@
-import { controlShortcuts, type CardControlsView, type EmptyView } from "../../core/card-controls.ts";
+import type { CardControlsView, EmptyView } from "../../core/card-controls.ts";
 import type { CardView, ChoiceItemView } from "../../core/card-view.ts";
+import { choiceShortcutKey, controlShortcuts, helpKeyForOptionCount } from "../../core/shortcuts.ts";
 import { queryAll, type Dom } from "../dom.ts";
 import { buildChoiceRow, clearFeedback, renderFeedback } from "./feedback.ts";
 import type { SlideUi } from "./slides.ts";
@@ -91,6 +92,12 @@ export function renderGlobalShortcuts(dom: Dom, enabled: boolean): void {
   dom["settings-shortcuts"].checked = enabled;
   const { key, title } = controlShortcuts.expand;
   setShortcut(dom["tour-expand-slide"], enabled ? key : null, enabled ? title : null);
+  setShortcut(dom["tour-review"], enabled ? controlShortcuts.reviewAgain.key : null);
+  const tourButtons = queryAll(dom["quick-tour"], "button[data-tour-answer]", HTMLButtonElement);
+  tourButtons.forEach((button, index) => {
+    setShortcut(button, enabled ? choiceShortcutKey(index + 1) : null);
+  });
+  setShortcut(dom["tour-peek"], enabled ? helpKeyForOptionCount(tourButtons.length) : null);
 }
 
 export function renderDefaultControlShortcuts(dom: Dom, enabled: boolean): void {
@@ -101,9 +108,8 @@ export function renderDefaultControlShortcuts(dom: Dom, enabled: boolean): void 
   setShortcut(dom["review-again"], when(controlShortcuts.reviewAgain.key), when(controlShortcuts.reviewAgain.title));
   setShortcut(dom["next-question"], when(controlShortcuts.next.key), when(controlShortcuts.next.title));
   for (const button of queryAll(dom.choices, "button[data-answer]", HTMLButtonElement)) {
-    const position = Number(button.dataset["position"]);
-    const active = enabled && position >= 1 && position <= 5;
-    if (active) button.setAttribute("aria-keyshortcuts", String(position));
+    const shortcut = enabled ? choiceShortcutKey(Number(button.dataset["position"])) : null;
+    if (shortcut !== null) button.setAttribute("aria-keyshortcuts", shortcut);
     else button.removeAttribute("aria-keyshortcuts");
   }
 }

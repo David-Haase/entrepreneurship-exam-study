@@ -1,7 +1,9 @@
 import { localDay } from "../core/dates.ts";
+import { currentKey } from "../core/queue.ts";
 import {
   changeDay,
   parkedQuestionWasUnparked,
+  preparePreviewStudy,
   prepareStudy,
   type ActiveCard,
   type PrepareEnv
@@ -65,24 +67,36 @@ function renderFrame(deps: RenderLoopDeps, view: RenderView, focus?: FocusTarget
   deps.screens[mode].render(view, focus);
 }
 
+function buildPreviewFrame(study: StudyState, previewMode: Mode, deps: RenderLoopDeps) {
+  const bank = deps.store.bank();
+  const targetStudy: StudyState = { ...study, mode: previewMode, sessions: {}, drafts: { ...study.drafts } };
+  if (!bank || previewMode !== "practice") return { study: targetStudy, card: null };
+  const preview = preparePreviewStudy(targetStudy, bank);
+  targetStudy.sessions[currentKey(targetStudy)] = preview.session;
+  return { study: targetStudy, card: preview.card };
+}
+
 function render(deps: RenderLoopDeps, focus?: FocusTarget): void {
   const study = deps.store.study();
   const bank = deps.store.bank();
   if (!study || !bank || deps.hooks.isSuspended()) return;
   changeDay(study, localDay(deps.clock.date()));
   const previewMode = deps.hooks.previewMode();
-  const targetStudy: StudyState =
-    previewMode !== null ? { ...study, mode: previewMode, sessions: {}, drafts: { ...study.drafts } } : study;
   const preview = previewMode !== null;
-  const card = prepareStudy(targetStudy, bank, {
-    sampling: deps.store.sampling(),
-    questionOrder: deps.preferences.get("questionOrder"),
-    env: deps.prepareEnv(),
-    preview
-  });
-  const view = buildView(deps, { study: targetStudy, card, preview });
+  const frame = preview
+    ? buildPreviewFrame(study, previewMode, deps)
+    : {
+        study,
+        card: prepareStudy(study, bank, {
+          sampling: deps.store.sampling(),
+          questionOrder: deps.preferences.get("questionOrder"),
+          env: deps.prepareEnv(),
+          preview: false
+        })
+      };
+  const view = buildView(deps, { ...frame, preview });
   if (view) renderFrame(deps, view, preview ? undefined : focus);
-  deps.store.save();
+  if (!preview) deps.store.save();
 }
 
 function refreshProgressDisplay(deps: RenderLoopDeps): void {

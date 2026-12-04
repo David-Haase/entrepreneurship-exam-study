@@ -5,7 +5,14 @@ import { selectCardView, type CardView } from "../../src/client/core/card-view.t
 import type { CourseLabels } from "../../src/client/core/labels.ts";
 import { defaultReviewSettings } from "../../src/client/core/records.ts";
 import { createHistoryCard, type ActiveCard } from "../../src/client/core/session.ts";
-import { resolveStudyKey, type KeyInput, type StudyKeyContext } from "../../src/client/core/shortcuts.ts";
+import {
+  helpKeyForOptionCount,
+  resolveStudyKey,
+  resolveTourKey,
+  type KeyInput,
+  type StudyKeyContext,
+  type TourKeyContext
+} from "../../src/client/core/shortcuts.ts";
 import type { Question, Session, StudyState } from "../../src/client/core/types.ts";
 import { createTabView } from "../../src/client/core/view-state.ts";
 import { indexOf, question, sampleCourseLabels } from "./fakes.ts";
@@ -109,7 +116,7 @@ test("selectCardView computes choice labels, helpKey for 4 vs 5 options, history
   );
 });
 
-test("resolveStudyKey maps digits, help key 5/6, lowercase r, f in either case, and ignores modifiers, repeats and editable targets", () => {
+test("resolveStudyKey maps digits without collision on 6+ options, supports r/R and f/F, and ignores modifiers", () => {
   const fourOpt = makeCardView(question("Q4"));
   assert.deepEqual(resolveStudyKey(keyEvent("1"), keyContext(fourOpt)), {
     kind: "action",
@@ -120,12 +127,31 @@ test("resolveStudyKey maps digits, help key 5/6, lowercase r, f in either case, 
     action: { type: "peek-slide" }
   });
 
-  const fiveOpt = makeCardView(question("Q5", { kind: "lecture", options: ["A", "B", "C", "D", "E"], answer: 1 }));
-  assert.deepEqual(resolveStudyKey(keyEvent("5"), keyContext(fiveOpt)), {
+  const sixOpt = makeCardView(question("Q6", { kind: "lecture", options: ["A", "B", "C", "D", "E", "F"], answer: 1 }));
+  assert.equal(sixOpt.controls.helpKey, "7");
+  assert.deepEqual(resolveStudyKey(keyEvent("5"), keyContext(sixOpt)), {
+    kind: "action",
+    action: { type: "answer", selected: 1 }
+  });
+  assert.deepEqual(resolveStudyKey(keyEvent("6"), keyContext(sixOpt)), {
     kind: "action",
     action: { type: "answer", selected: 0 }
   });
-  assert.deepEqual(resolveStudyKey(keyEvent("6"), keyContext(fiveOpt)), {
+  assert.deepEqual(resolveStudyKey(keyEvent("7"), keyContext(sixOpt)), {
+    kind: "action",
+    action: { type: "peek-slide" }
+  });
+
+  const nineOpt = makeCardView(
+    question("Q9", { kind: "lecture", options: ["1", "2", "3", "4", "5", "6", "7", "8", "9"], answer: 0 })
+  );
+  assert.equal(nineOpt.controls.helpKey, "0");
+  assert.equal(helpKeyForOptionCount(10), "0");
+  assert.deepEqual(resolveStudyKey(keyEvent("9"), keyContext(nineOpt)), {
+    kind: "action",
+    action: { type: "answer", selected: 0 }
+  });
+  assert.deepEqual(resolveStudyKey(keyEvent("0"), keyContext(nineOpt)), {
     kind: "action",
     action: { type: "peek-slide" }
   });
@@ -135,19 +161,24 @@ test("resolveStudyKey maps digits, help key 5/6, lowercase r, f in either case, 
     { selected: 0, feedback: { title: "Correct" } },
     { records: { Q4: { firstSeen: "2026-12-01", lastResult: "correct" } } }
   );
-  assert.deepEqual(resolveStudyKey(keyEvent("r"), keyContext(answered)), {
-    kind: "action",
-    action: { type: "review-again" }
-  });
-  assert.equal(resolveStudyKey(keyEvent("R"), keyContext(answered)), null);
+  for (const input of [keyEvent("r"), keyEvent("R"), keyEvent("R", { shiftKey: true })]) {
+    assert.deepEqual(resolveStudyKey(input, keyContext(answered)), {
+      kind: "action",
+      action: { type: "review-again" }
+    });
+  }
   assert.deepEqual(resolveStudyKey(keyEvent("Enter"), keyContext(answered)), {
     kind: "action",
     action: { type: "next" }
   });
+  assert.equal(resolveStudyKey(keyEvent("Enter", { shiftKey: true }), keyContext(answered)), null);
   assert.equal(resolveStudyKey(keyEvent("Enter"), keyContext(answered, { interactiveTarget: true })), null);
-  assert.deepEqual(resolveStudyKey(keyEvent("F"), keyContext(answered, { slideExpandable: true })), {
-    kind: "expand-slide"
-  });
+  assert.deepEqual(
+    resolveStudyKey(keyEvent("F", { shiftKey: true }), keyContext(answered, { slideExpandable: true })),
+    {
+      kind: "expand-slide"
+    }
+  );
   assert.deepEqual(resolveStudyKey(keyEvent("f"), keyContext(null, { slideViewerOpen: true })), {
     kind: "close-viewer"
   });
@@ -155,4 +186,24 @@ test("resolveStudyKey maps digits, help key 5/6, lowercase r, f in either case, 
   assert.equal(resolveStudyKey(keyEvent("1", { repeat: true }), keyContext(fourOpt)), null);
   assert.equal(resolveStudyKey(keyEvent("1"), keyContext(fourOpt, { editableTarget: true })), null);
   assert.equal(resolveStudyKey(keyEvent("1"), keyContext(fourOpt, { enabled: false })), null);
+});
+
+test("resolveTourKey shares shortcut rules with Study and obeys the shortcuts-off preference", () => {
+  const step0: TourKeyContext = { enabled: true, step: 0, answered: false, optionCount: 4, interactiveTarget: false };
+  const step1: TourKeyContext = { enabled: true, step: 1, answered: true, optionCount: 4, interactiveTarget: false };
+
+  assert.deepEqual(resolveTourKey(keyEvent("2"), step0), { kind: "answer", position: 2 });
+  assert.deepEqual(resolveTourKey(keyEvent("5"), step0), { kind: "peek" });
+  assert.deepEqual(resolveTourKey(keyEvent("R", { shiftKey: true }), step1), { kind: "review-again" });
+  assert.deepEqual(resolveTourKey(keyEvent("r"), step1), { kind: "review-again" });
+  assert.deepEqual(resolveTourKey(keyEvent("F"), step1), { kind: "expand-slide" });
+  assert.deepEqual(resolveTourKey(keyEvent("Enter"), step1), { kind: "advance" });
+  assert.equal(resolveTourKey(keyEvent("Enter"), { ...step1, interactiveTarget: true }), null);
+
+  assert.equal(resolveTourKey(keyEvent("1"), { ...step0, enabled: false }), null);
+  assert.equal(resolveTourKey(keyEvent("5"), { ...step0, enabled: false }), null);
+  assert.equal(resolveTourKey(keyEvent("r"), { ...step1, enabled: false }), null);
+  assert.equal(resolveTourKey(keyEvent("R"), { ...step1, enabled: false }), null);
+  assert.equal(resolveTourKey(keyEvent("f"), { ...step1, enabled: false }), null);
+  assert.equal(resolveTourKey(keyEvent("Enter"), { ...step1, enabled: false }), null);
 });

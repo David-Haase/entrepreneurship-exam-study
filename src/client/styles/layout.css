@@ -134,3 +134,75 @@
   color: var(--secondary);
   font-size: 0.78rem;
 }
+
+.app-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 0.9rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--action);
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.app-notice[data-tone="error"] {
+  border-color: var(--error-line);
+  background: var(--error-paper);
+}
+.app-notice-body {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.app-notice-message {
+  font-size: 0.92rem;
+  font-weight: 640;
+  line-height: 1.4;
+}
+.app-notice[data-tone="error"] .app-notice-message {
+  color: var(--error-ink);
+}
+.app-notice-detail {
+  margin-top: 0.25rem;
+  color: var(--secondary);
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+.app-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.app-notice-actions .button {
+  min-height: 2.35rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.85rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--paper);
+  color: var(--secondary);
+  font-size: 0.84rem;
+}
+.status-banner-message {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.status-banner .text-button {
+  min-height: 2rem;
+  padding-block: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--action);
+}

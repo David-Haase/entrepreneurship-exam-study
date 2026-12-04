@@ -24,10 +24,11 @@ import { browserStorage } from "./state/storage.ts";
 import { storageKeys } from "./state/storage-keys.ts";
 import { createStudyController } from "./state/study-controller.ts";
 import { createSyncClient } from "./state/sync.ts";
-import { startApp } from "./ui/bootstrap.ts";
+import { reloadPage, startApp } from "./ui/bootstrap.ts";
 import { createDevicesUi } from "./ui/devices.ts";
 import { collectDom } from "./ui/dom.ts";
 import { createLayoutUi } from "./ui/layout.ts";
+import { createNoticeUi } from "./ui/notice.ts";
 import { createParkedScreen } from "./ui/parked.ts";
 import { createProgressScreen } from "./ui/progress/screen.ts";
 import { createRenderLoop } from "./ui/render-loop.ts";
@@ -50,7 +51,7 @@ const pageUrl = () => window.location.href;
 const platform = browserStorage();
 const keys = storageKeys(course.id, embeddedBank.id);
 const preferences = createPreferences(platform.local, keys);
-const device = createDeviceKey(platform.local, keys, cryptoRandom);
+const device = createDeviceKey(platform, keys, cryptoRandom);
 const loader = createBankLoader({ http: browserHttp, local: platform.local, keys, embedded: embeddedBank, pageUrl });
 const writerId = createWriterId(systemClock);
 
@@ -71,14 +72,19 @@ const store = createProgressStore({
       layout.showConfiguredBank(bank, report);
     },
     staleTab: () => {
-      dom["bank-status"].textContent =
-        `${course.title} changed in another tab. Reload this page to continue with the current question bank.`;
+      const message = `${course.title} changed in another tab. Reload this page to continue with the current question bank.`;
+      dom["bank-status"].textContent = message;
+      notice.showReloadRequired(message);
     },
     storageSaved: saved => {
       dom["storage-note"].hidden = saved;
     },
     corruptStorage: (key, message) => {
       console.error(`Stored progress at ${key} could not be read (${message}); leaving it untouched.`);
+      notice.showCorruptStorage();
+    },
+    corruptStorageCleared: () => {
+      notice.clearCorruptStorage();
     }
   }
 });
@@ -129,11 +135,12 @@ const controller = createStudyController({
   }
 });
 
+const notice = createNoticeUi({ dom, store, sync, render, reloadPage });
 const layout = createLayoutUi({ dom, course, preferences, cardHost, render, dispatchView });
 const parked = createParkedScreen({ dom, course, store, cardHost, render, dispatchView });
 const progress = createProgressScreen({ dom, course, store, preferences, cardHost, render, dispatchView });
-const settings = createSettingsScreen({ dom, store, loader, sync, cardHost, render });
-const devices = createDevicesUi({ dom, device, store, sync, pageUrl, render, dispatchView });
+const settings = createSettingsScreen({ dom, store, loader, sync, cardHost, reloadPage, render });
+const devices = createDevicesUi({ dom, device, store, sync, notice, pageUrl, reloadPage, render, dispatchView });
 const tour = createTourUi({
   dom,
   course,
@@ -171,6 +178,7 @@ const renderLoop = createRenderLoop({
   }
 });
 
+notice.bindEvents();
 layout.bindPreferenceEvents();
 slides.bindEvents();
 mountStudyEvents({
@@ -200,6 +208,8 @@ startApp({
   sync,
   layout,
   devices,
+  notice,
   tour,
-  renderLoop
+  renderLoop,
+  reloadPage
 });

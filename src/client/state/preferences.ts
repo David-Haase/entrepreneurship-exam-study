@@ -1,7 +1,7 @@
 import { isOneOf } from "../../shared/decode.ts";
 import { chartViews, questionOrders, type ChartView, type QuestionOrder } from "../core/types.ts";
 import type { KeyValueStore } from "./ports.ts";
-import type { PreferenceName, StorageKeys } from "./storage-keys.ts";
+import { preferenceNames, type PreferenceName, type StorageKeys } from "./storage-keys.ts";
 
 export interface PreferenceValues {
   readonly sidebarCollapsed: boolean;
@@ -36,6 +36,7 @@ export interface Preferences {
   get<K extends PreferenceName>(name: K): PreferenceValues[K];
   set<K extends PreferenceName>(name: K, value: PreferenceValues[K]): void;
   receive(name: PreferenceName, text: string | null): void;
+  resetFromStorage(): void;
 }
 
 interface Cell<T> {
@@ -83,6 +84,9 @@ export function createPreferences(local: KeyValueStore, keys: StorageKeys): Pref
     },
     receive: (name, text) => {
       cells[name].receive(text);
+    },
+    resetFromStorage: () => {
+      for (const name of preferenceNames) cells[name].receive(null);
     }
   };
 }

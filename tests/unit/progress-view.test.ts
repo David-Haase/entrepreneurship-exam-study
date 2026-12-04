@@ -307,7 +307,7 @@ test("reviewIntervalSummary and view actions update sorts, parked session, and h
     records,
     reviewSettings: defaultReviewSettings
   };
-  const context = { bank, course, now: () => 500 };
+  const context = { bank, course, now: () => 500, random: () => 0 };
 
   assert.equal(applyViewAction(study, context, { type: "set-parked-sort", sort: "oldest" }).kind, "view-saved");
   assert.equal(study.parkedSort, "oldest");

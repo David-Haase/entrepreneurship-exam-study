@@ -298,7 +298,7 @@ export function selectedDetailText(trend: RecallTrend, selectedKey: string): str
   const matched = trend.series.find(point => point.key === selectedKey);
   if (matched) return matched.label;
   return trend.isActivity
-    ? "Activity starts with attempts recorded after this update."
+    ? "No study activity recorded yet."
     : "The timeline starts with your first multiple-choice answer without slides.";
 }
 

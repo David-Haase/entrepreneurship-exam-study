@@ -62,7 +62,7 @@ export interface Bank {
 }
 
 export interface ScenarioSample {
-  readonly id: "v2" | "v3";
+  readonly id: `v${number}`;
   readonly stem: string;
   readonly explanation: string;
   readonly options: readonly string[];

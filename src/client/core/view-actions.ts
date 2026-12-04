@@ -1,10 +1,20 @@
 import type { BankIndex } from "./bank.ts";
+import { shuffleOptionOrder } from "./card.ts";
 import type { CourseLabels } from "./labels.ts";
 import { selectParked, type ParkedFilter } from "./parked-view.ts";
 import { nextStamp } from "./records.ts";
 import { reviewRequested } from "./scheduling.ts";
 import type { ActionOutcome } from "./study-actions.ts";
-import type { HistorySort, Mode, ParkedSort, ProgressRecord, StudyState, TabView } from "./types.ts";
+import type {
+  FocusTarget,
+  HistorySort,
+  Mode,
+  ParkedSort,
+  ProgressRecord,
+  Random,
+  StudyState,
+  TabView
+} from "./types.ts";
 
 export type ViewAction =
   | { readonly type: "set-lecture"; readonly lecture: string }
@@ -19,14 +29,22 @@ export type ViewAction =
   | { readonly type: "queue-history"; readonly questionId: string };
 
 export interface ViewActionContext {
-  readonly bank: Pick<BankIndex, "questions" | "lectureValues" | "paperValues">;
+  readonly bank: Pick<BankIndex, "questions" | "byId" | "lectureValues" | "paperValues">;
   readonly course: Pick<CourseLabels, "lectureNames" | "paperNames">;
   readonly now: () => number;
+  readonly random: Random;
 }
 
 const changed: ActionOutcome = { kind: "changed", sync: false };
 const ignored: ActionOutcome = { kind: "ignored" };
 const savedView: ActionOutcome = { kind: "view-saved" };
+
+const modeFocusTarget: Readonly<Record<Mode, FocusTarget>> = {
+  practice: "question-title",
+  parked: "parked-title",
+  history: "history-title",
+  settings: "settings-title"
+};
 
 const validChoice = (value: string, allowed: readonly string[]) => value === "all" || allowed.includes(value);
 
@@ -47,12 +65,9 @@ function applySetPaper(study: StudyState, paperValues: readonly string[], paper:
 }
 
 function applySetMode(study: StudyState, mode: Mode): ActionOutcome {
+  if (study.mode === "parked" || mode === "parked") clearParkedSession(study);
   study.mode = mode;
-  if (mode === "parked") {
-    clearParkedSession(study);
-    return { kind: "changed", sync: false, closeParked: { focusId: undefined } };
-  }
-  return mode === "settings" ? { kind: "changed", focus: "settings-title", sync: false } : changed;
+  return { kind: "changed", focus: modeFocusTarget[mode], sync: false };
 }
 
 function applyOpenParked(
@@ -65,7 +80,11 @@ function applyOpenParked(
   const { rows } = selectParked(context.bank, study.records, { course: context.course, filter });
   const index = rows.findIndex(row => row.id === questionId);
   if (index < 0) return changed;
-  const items = rows.slice(index).map(row => ({ id: row.id, retry: false }));
+  const items = rows.slice(index).map(row => {
+    const question = context.bank.byId.get(row.id);
+    const optionOrder = question ? shuffleOptionOrder(question.options, context.random) : undefined;
+    return { id: row.id, retry: false, ...(optionOrder !== undefined && { optionOrder }) };
+  });
   study.sessions["parked"] = { items, index: 0, selected: null, feedback: null };
   return { kind: "changed", focus: "question-title", sync: false };
 }
@@ -108,6 +127,7 @@ const viewHandlers: Readonly<Record<ViewAction["type"], ViewHandler>> = {
     action.type === "set-paper" ? applySetPaper(study, context.bank.paperValues, action.paper) : ignored,
   "set-mode": (study, _context, action) => (action.type === "set-mode" ? applySetMode(study, action.mode) : ignored),
   "open-settings": study => {
+    if (study.mode === "parked") clearParkedSession(study);
     study.mode = "settings";
     return changed;
   },

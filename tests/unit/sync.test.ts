@@ -5,7 +5,7 @@ import type { Bank } from "../../src/client/core/types.ts";
 import type { Http, HttpRequest } from "../../src/client/state/ports.ts";
 import { createProgressStore } from "../../src/client/state/progress-store.ts";
 import { storageKeys } from "../../src/client/state/storage-keys.ts";
-import { createSyncClient, type SyncStatus } from "../../src/client/state/sync.ts";
+import { createSyncClient, hasSyncedCopy, syncStatusMessage, type SyncStatus } from "../../src/client/state/sync.ts";
 import { err, ok } from "../../src/shared/decode.ts";
 import { course, indexOf, memoryStorage, testBank } from "./fakes.ts";
 
@@ -102,16 +102,48 @@ test("a 410 on the upload asks for a reload and keeps the progress on this devic
   assert.ok(store.study()?.records["Q1"]);
 });
 
-test("a 410 on the read is told apart from an outage", async () => {
+test("a 410 on read or write asks for a reload, and 401/403 and bad responses get distinct messages", async () => {
   const gone = setup([{ status: 410 }]);
   await gone.sync.run();
   assert.deepEqual(gone.statuses.at(-1), { kind: "reload-required", request: "GET" });
+  assert.equal(
+    syncStatusMessage({ kind: "reload-required", request: "GET" }),
+    syncStatusMessage({ kind: "reload-required", request: "PUT" })
+  );
+  assert.match(syncStatusMessage({ kind: "reload-required", request: "GET" }), /Reload to sync/);
+
+  const unauthorizedGet = setup([{ status: 401 }]);
+  await unauthorizedGet.sync.run();
+  assert.deepEqual(unauthorizedGet.statuses.at(-1), { kind: "failed", reason: "unauthorized" });
+
+  const forbiddenPut = setup([{ status: 200, body: { revision: 0, records: {} } }, { status: 403 }]);
+  await forbiddenPut.sync.run();
+  assert.deepEqual(forbiddenPut.statuses.at(-1), { kind: "failed", reason: "unauthorized" });
+  assert.match(syncStatusMessage({ kind: "failed", reason: "unauthorized" }), /rejected for this resume link/);
+
   const down = setup([]);
   await down.sync.run();
   assert.deepEqual(down.statuses.at(-1), { kind: "failed", reason: "offline" });
+  assert.match(syncStatusMessage({ kind: "failed", reason: "offline" }), /retry when you return/);
+
   const broken = setup([{ status: 200, body: { revision: "1", records: {} } }]);
   await broken.sync.run();
   assert.deepEqual(broken.statuses.at(-1), { kind: "failed", reason: "invalid-response" });
+  assert.match(syncStatusMessage({ kind: "failed", reason: "invalid-response" }), /unexpected response/);
+  assert.match(syncStatusMessage({ kind: "failed", reason: "rejected" }), /could not upload/);
+});
+
+test("fetchRemote retrieves remote progress and hasSyncedCopy distinguishes empty from populated server copies", async () => {
+  const fetched = setup([
+    { status: 200, body: { revision: 0, records: {} } },
+    { status: 200, body: { revision: 2, records: remoteQ2 } }
+  ]);
+  const emptyRemote = await fetched.sync.fetchRemote();
+  assert.ok(emptyRemote.ok);
+  assert.equal(hasSyncedCopy(emptyRemote.value), false);
+  const populatedRemote = await fetched.sync.fetchRemote();
+  assert.ok(populatedRemote.ok);
+  assert.equal(hasSyncedCopy(populatedRemote.value), true);
 });
 
 test("nothing is uploaded when the service already holds the merged records and settings", async () => {

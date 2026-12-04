@@ -5,8 +5,10 @@ import { bankIdentity } from "./fingerprint.ts";
 import { historyResultLabel } from "./labels.ts";
 import {
   availableInSession,
+  createSessionItem,
   currentKey,
   minimumRetryDelay,
+  orderNewQuestions,
   prioritizeRequestedReviews,
   retryDelay,
   scopedQuestions,
@@ -50,6 +52,13 @@ export interface PrepareOptions {
   readonly questionOrder: QuestionOrder;
   readonly env: PrepareEnv;
   readonly preview: boolean;
+}
+
+export interface RetryContext {
+  readonly study: StudyState;
+  readonly bank: BankIndex;
+  readonly random: Random;
+  readonly sampling?: SamplingPreferences;
 }
 
 export function changeDay(study: StudyState, today: string): void {
@@ -102,7 +111,8 @@ export function skipUnavailable(session: Session, study: StudyState, bank: BankI
   }
 }
 
-export function addRetry(session: Session, entry: SessionItem, study: StudyState, bank: BankIndex): boolean {
+export function addRetry(session: Session, entry: SessionItem, context: RetryContext): boolean {
+  const { study, bank, random, sampling } = context;
   if (entry.retry || !study.reviewSettings.retry) return false;
   let intervening = 0;
   let index = session.index + 1;
@@ -110,11 +120,19 @@ export function addRetry(session: Session, entry: SessionItem, study: StudyState
     const candidate = session.items[index];
     if (candidate && availableInSession(candidate, study, bank)) intervening += 1;
   }
-  if (intervening >= minimumRetryDelay) {
-    session.items.splice(index, 0, { id: entry.id, retry: true });
-    return true;
-  }
-  return false;
+  if (intervening < minimumRetryDelay) return false;
+  const question = bank.byId.get(entry.id);
+  const retryItem = question
+    ? createSessionItem(question, {
+        retry: true,
+        study,
+        bank,
+        random,
+        ...(sampling !== undefined && { sampling })
+      })
+    : { id: entry.id, retry: true };
+  session.items.splice(index, 0, retryItem);
+  return true;
 }
 
 export function canReviewAgain(
@@ -158,7 +176,7 @@ export function sessionForCurrentMode(study: StudyState, bank: BankIndex, order:
   if (study.mode === "parked") return session;
   if (session.index < session.items.length) {
     updateSavedStudyOrder(session, study, bank, order);
-    prioritizeRequestedReviews(session, study, bank);
+    prioritizeRequestedReviews(session, study, bank, order);
     return session;
   }
   const hasReady =
@@ -192,7 +210,11 @@ function activeSession(
 ): Session | null {
   const parkedMode = study.mode === "parked";
   if (parkedMode && !study.sessions["parked"]) return null;
-  const order: OrderOptions = { questionOrder: options.questionOrder, random: options.env.random };
+  const order: OrderOptions = {
+    questionOrder: options.questionOrder,
+    random: options.env.random,
+    sampling: options.sampling
+  };
   let session = sessionForCurrentMode(study, bank, order);
   dropStaleSampleFeedback(session, study, bank, options);
   skipUnavailable(session, study, bank, options.env);
@@ -228,6 +250,31 @@ export function prepareStudy(study: StudyState, bank: BankIndex, options: Prepar
     sampleNumber,
     optionOrder,
     context: { kind: "session", mode: study.mode, session, entry }
+  };
+}
+
+export function preparePreviewStudy(
+  study: DeepReadonly<Pick<StudyState, "day" | "lecture" | "origin" | "paper" | "records">>,
+  bank: BankIndex
+): { readonly session: Session; readonly card: ActiveCard | null } {
+  const ordered = orderNewQuestions(scopedQuestions(bank.questions, study), "slide", () => 0);
+  const candidate =
+    ordered.find(question => readyForStudy(study.records[question.id], study.day)) ?? ordered[0] ?? bank.questions[0];
+  if (!candidate) {
+    return { session: { questionOrder: "slide", items: [], index: 0, selected: null, feedback: null }, card: null };
+  }
+  const optionOrder = candidate.options.map((_, index) => index);
+  const entry: SessionItem = { id: candidate.id, retry: false, optionOrder };
+  const session: Session = { questionOrder: "slide", items: [entry], index: 0, selected: null, feedback: null };
+  return {
+    session,
+    card: {
+      canonical: candidate,
+      question: candidate,
+      sampleNumber: 0,
+      optionOrder,
+      context: { kind: "session", mode: "practice", session, entry }
+    }
   };
 }
 

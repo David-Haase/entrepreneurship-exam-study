@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createBankIndex, type BankIndex } from "../../src/client/core/bank.ts";
 import {
   diversify,
   orderNewQuestions,
@@ -7,11 +8,17 @@ import {
   startPracticeSession,
   updateSavedStudyOrder
 } from "../../src/client/core/queue.ts";
-import { defaultReviewSettings } from "../../src/client/core/records.ts";
-import { addRetry, changeDay, skipUnavailable } from "../../src/client/core/session.ts";
-import type { Session, StudyState } from "../../src/client/core/types.ts";
+import { defaultReviewSettings, defaultSamplingPreferences } from "../../src/client/core/records.ts";
+import {
+  addRetry,
+  changeDay,
+  preparePreviewStudy,
+  prepareStudy,
+  skipUnavailable
+} from "../../src/client/core/session.ts";
+import type { ScenarioSample, Session, StudyState } from "../../src/client/core/types.ts";
 import { createTabView } from "../../src/client/core/view-state.ts";
-import { indexOf, question } from "./fakes.ts";
+import { course, indexOf, question } from "./fakes.ts";
 
 function makeStudy(overrides: Partial<StudyState> = {}): StudyState {
   return {
@@ -175,10 +182,11 @@ test("changeDay keeps only answered or active sessions, and skipUnavailable clea
   assert.equal(study.drafts["Q1"]?.cleared, true);
 });
 
-test("addRetry inserts after 10 to 15 available cards and skips retries when short, disabled, or already a retry", () => {
+test("addRetry inserts after 10 to 15 available cards with eager optionOrder and skips when short, disabled, or already a retry", () => {
   const cards = Array.from({ length: 20 }, (_, i) => question(`Q${String(i + 1)}`));
   const bank = indexOf({ schemaVersion: 1, id: "retry-bank", questions: cards });
   const study = makeStudy();
+  const random = () => 0;
   const longSession: Session = {
     items: cards.map(item => ({ id: item.id, retry: false })),
     index: 0,
@@ -187,12 +195,16 @@ test("addRetry inserts after 10 to 15 available cards and skips retries when sho
   };
   const first = longSession.items[0];
   assert.ok(first);
-  assert.equal(addRetry(longSession, first, study, bank), true);
-  assert.deepEqual(longSession.items[16], { id: "Q1", retry: true });
+  assert.equal(addRetry(longSession, first, { study, bank, random }), true);
+  const inserted = longSession.items[16];
+  assert.ok(inserted);
+  assert.equal(inserted.id, "Q1");
+  assert.equal(inserted.retry, true);
+  assert.equal(inserted.optionOrder?.length, 4);
 
-  assert.equal(addRetry(longSession, { id: "Q1", retry: true }, study, bank), false);
+  assert.equal(addRetry(longSession, { id: "Q1", retry: true }, { study, bank, random }), false);
   const noRetryStudy = makeStudy({ reviewSettings: { ...defaultReviewSettings, retry: false } });
-  assert.equal(addRetry(longSession, first, noRetryStudy, bank), false);
+  assert.equal(addRetry(longSession, first, { study: noRetryStudy, bank, random }), false);
 
   const shortSession: Session = {
     items: cards.slice(0, 10).map(item => ({ id: item.id, retry: false })),
@@ -200,5 +212,60 @@ test("addRetry inserts after 10 to 15 available cards and skips retries when sho
     selected: null,
     feedback: null
   };
-  assert.equal(addRetry(shortSession, first, study, bank), false);
+  assert.equal(addRetry(shortSession, first, { study, bank, random }), false);
+});
+
+test("startPracticeSession shuffles options eagerly so prepareStudy makes zero random calls on existing sessions", () => {
+  const variantPair: readonly ScenarioSample[] = [
+    { id: "v2", stem: "V2 stem", explanation: "V2 exp", options: ["A", "B", "C", "D"], answer: 1 },
+    { id: "v3", stem: "V3 stem", explanation: "V3 exp", options: ["A", "B", "C", "D"], answer: 2 }
+  ];
+  const bank: BankIndex = createBankIndex(
+    {
+      bank: { schemaVersion: 1, id: "eager-bank", questions: [question("Q1"), question("Q2")] },
+      custom: false,
+      variants: new Map([["Q1", variantPair]])
+    },
+    course
+  );
+  const sampling = defaultSamplingPreferences();
+  const study = makeStudy({ records: { Q1: { recallCorrect: 1, due: "2026-12-01" } } });
+  const session = startPracticeSession(study, bank, { questionOrder: "slide", random: () => 0.2, sampling });
+
+  assert.equal(session.items.length, 2);
+  for (const item of session.items) {
+    assert.equal(item.optionOrder?.length, 4);
+    assert.deepEqual([...(item.optionOrder ?? [])].sort(), [0, 1, 2, 3]);
+  }
+  assert.equal(session.items[0]?.sampleNumber, 2);
+
+  const neverRandom = () => {
+    throw new Error("prepareStudy should not draw random numbers for an existing session");
+  };
+  const card = prepareStudy(study, bank, {
+    sampling,
+    questionOrder: "slide",
+    env: { ...draftEnv, random: neverRandom },
+    preview: false
+  });
+  assert.ok(card);
+  assert.equal(card.canonical.id, "Q1");
+  assert.equal(card.sampleNumber, 2);
+  assert.deepEqual(card.optionOrder, session.items[0].optionOrder);
+});
+
+test("preparePreviewStudy builds a deterministic fixed demo session without randomness", () => {
+  const bank = indexOf({
+    schemaVersion: 1,
+    id: "preview-bank",
+    questions: [question("Q2", { lecture: 2, page: 1 }), question("Q1", { lecture: 1, page: 1 })]
+  });
+  const study = makeStudy();
+  const preview = preparePreviewStudy(study, bank);
+  assert.ok(preview.card);
+  assert.equal(preview.card.canonical.id, "Q1");
+  assert.equal(preview.card.sampleNumber, 0);
+  assert.deepEqual(preview.card.optionOrder, [0, 1, 2, 3]);
+  assert.equal(preview.session.items.length, 1);
+  assert.deepEqual(preview.session.items[0]?.optionOrder, [0, 1, 2, 3]);
 });

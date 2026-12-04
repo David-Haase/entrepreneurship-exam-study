@@ -51,15 +51,6 @@ function openViewer(dom: Dom, slide: SlideViewerRequest): void {
   viewer.showModal();
 }
 
-function positionPreviewFigure(dom: Dom, peekOpen: boolean): void {
-  const figure = dom["slide-preview"];
-  if (peekOpen) {
-    if (figure.nextElementSibling !== dom["question-inputs"]) dom["question-inputs"].before(figure);
-  } else if (figure !== dom["question-form"].lastElementChild) {
-    dom["question-form"].append(figure);
-  }
-}
-
 function updatePreviewImage(dom: Dom, preview: SlidePreviewView): void {
   const image = dom["slide-preview-image"];
   const expand = dom["expand-slide"];
@@ -103,7 +94,6 @@ function renderPreview(state: SlideState, preview: SlidePreviewView): void {
   dom["question-form"].classList.toggle("slide-peek-open", preview.peekOpen);
   dom["slide-peek-tools"].hidden = !preview.peekOpen;
   if (preview.peekNote) dom["slide-peek-note"].textContent = preview.peekNote;
-  positionPreviewFigure(dom, preview.peekOpen);
   updatePreviewImage(dom, preview);
 }
 

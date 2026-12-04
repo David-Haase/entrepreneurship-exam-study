@@ -94,18 +94,20 @@ async function loadDefaults(deps: BankLoaderDeps, current: Defaults) {
 
 export function createBankLoader(deps: BankLoaderDeps): BankLoader {
   let defaults: Defaults = { bank: deps.embedded, variants: noVariants };
+  let loadToken = 0;
   return {
     async loadInitial() {
+      const token = ++loadToken;
       const saved = readCustomBank(deps);
       if (saved.ok && saved.value)
         return { bank: saved.value, custom: true, variants: noVariants, problem: null, variantsProblem: null };
       const loaded = await loadDefaults(deps, defaults);
-      defaults = loaded.defaults;
+      if (token === loadToken) defaults = loaded.defaults;
       const savedProblem: BankProblem | null = saved.ok
         ? null
         : { kind: "saved-bank-invalid", message: saved.error.message };
       return {
-        ...defaults,
+        ...loaded.defaults,
         custom: false,
         problem: loaded.problem ?? savedProblem,
         variantsProblem: loaded.variantsProblem

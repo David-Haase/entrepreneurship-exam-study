@@ -1,8 +1,9 @@
-import { decodeJson, emptyDict, formatDecodeError, parseJson } from "../../shared/decode.ts";
+import { decodeJson, emptyDict, formatDecodeError, ok, parseJson, type Result } from "../../shared/decode.ts";
 import type { BankIndex } from "../core/bank.ts";
 import {
   decodeStoredProgress,
   mergeProgressData,
+  storedProgressText,
   storedToIncoming,
   type ProgressData,
   type StoredProgress
@@ -10,7 +11,7 @@ import {
 import { decodeSamplingPreferences, defaultReviewSettings, defaultSamplingPreferences } from "../core/records.ts";
 import type { SamplingPreferences, StudyState } from "../core/types.ts";
 import { restoreTabView } from "../core/view-state.ts";
-import type { BrowserStorage, KeyValueStore } from "./ports.ts";
+import type { BrowserStorage, KeyValueStore, StorageFailure } from "./ports.ts";
 import type { ProfileKeys } from "./storage-keys.ts";
 
 export type PersistState =
@@ -39,6 +40,18 @@ export interface LoadedProgress {
   readonly report: LoadReport;
 }
 
+export function emptyProgressData(): ProgressData {
+  return { records: emptyDict(), reviewSettings: defaultReviewSettings, sampling: defaultSamplingPreferences() };
+}
+
+export function applyProgressData(study: StudyState, data: ProgressData): void {
+  study.records = data.records;
+  study.reviewSettings = data.reviewSettings;
+  study.sessions = {};
+  study.drafts = emptyDict();
+  study.pendingPeeks = emptyDict();
+}
+
 export function readProgress(area: KeyValueStore, key: string): StoredRead {
   const read = area.read(key);
   if (!read.ok) return { kind: "unreadable" };
@@ -59,6 +72,28 @@ export function readSampling(area: KeyValueStore, bank: BankIndex, keys: Profile
 
 export function writeSampling(area: KeyValueStore, bank: BankIndex, keys: ProfileKeys, sampling: SamplingPreferences) {
   if (bank.isCourseBank) area.write(keys.samples, JSON.stringify(sampling));
+}
+
+export function writeRecoveredProgress(
+  storage: BrowserStorage,
+  keys: ProfileKeys,
+  bank: BankIndex,
+  data: ProgressData
+): Result<string, StorageFailure> {
+  const serialized = storedProgressText(data, bank);
+  const wrote = storage.local.write(keys.progress, serialized);
+  if (!wrote.ok) return wrote;
+  writeSampling(storage.local, bank, keys, data.sampling);
+  return ok(serialized);
+}
+
+export function clearProfileProgress(storage: BrowserStorage, keys: ProfileKeys): Result<null, StorageFailure> {
+  const removed = storage.local.remove(keys.progress);
+  if (!removed.ok) return removed;
+  storage.local.remove(keys.samples);
+  storage.session.remove(keys.progress);
+  storage.session.remove(keys.pending);
+  return ok(null);
 }
 
 function readPending(area: KeyValueStore, bank: BankIndex, keys: ProfileKeys): StoredProgress | null {
@@ -94,13 +129,11 @@ function persistStateOf(read: StoredRead): PersistState {
 export function loadProgress(storage: BrowserStorage, bank: BankIndex, keys: ProfileKeys): LoadedProgress {
   const read = readProgress(storage.local, keys.progress);
   const stored = read.kind === "progress" ? read.progress : null;
-  const empty: ProgressData = {
-    records: emptyDict(),
-    reviewSettings: defaultReviewSettings,
-    sampling: defaultSamplingPreferences()
-  };
   const incoming = stored ? storedToIncoming(stored, bank) : { records: [], reviewSettings: null };
-  const saved = mergeProgressData(empty, { ...incoming, sampling: readSampling(storage.local, bank, keys) });
+  const saved = mergeProgressData(emptyProgressData(), {
+    ...incoming,
+    sampling: readSampling(storage.local, bank, keys)
+  });
   const pending = readPending(storage.session, bank, keys);
   const { records, reviewSettings, sampling } = pending
     ? mergeProgressData(saved.data, storedToIncoming(pending, bank)).data

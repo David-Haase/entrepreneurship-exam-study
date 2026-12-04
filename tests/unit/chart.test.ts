@@ -85,7 +85,7 @@ test("buildRecallTrend aggregates 7-day activity counts, rounds scale to multipl
   const emptyActivity = buildRecallTrend(cards, {}, { day: today, preference: "activity" });
   assert.equal(emptyActivity.scale.max, 4);
   assert.deepEqual([emptyActivity.scale.top, emptyActivity.scale.middle, emptyActivity.scale.zero], ["4", "2", "0"]);
-  assert.equal(selectedDetailText(emptyActivity, ""), "Activity starts with attempts recorded after this update.");
+  assert.equal(selectedDetailText(emptyActivity, ""), "No study activity recorded yet.");
 
   const records: Record<string, ProgressRecord> = {
     Q1: {

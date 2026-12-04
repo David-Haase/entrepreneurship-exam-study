@@ -18,7 +18,7 @@ const requestTimeoutMs = 8000;
 const keepaliveLimit = 64 * 1024;
 const pseudoRecordPrefix = "@study/";
 
-export type SyncFailure = "offline" | "unavailable" | "invalid-response" | "rejected" | "busy";
+export type SyncFailure = "offline" | "unavailable" | "unauthorized" | "invalid-response" | "rejected" | "busy";
 
 export type SyncStatus =
   | { readonly kind: "syncing" }
@@ -42,6 +42,55 @@ export interface SyncDeps {
 export interface SyncClient {
   queue(): void;
   run(): Promise<void>;
+  fetchRemote(): Promise<Result<SyncProgressDocument, SyncStatus>>;
+}
+
+export function hasSyncedCopy(remote: SyncProgressDocument): boolean {
+  return (
+    remote.revision > 0 ||
+    Object.keys(remote.records).length > 0 ||
+    remote.reviewSettings !== undefined ||
+    remote.sampling !== undefined
+  );
+}
+
+const syncStatusText = {
+  syncing: "Syncing…",
+  synced: "Progress synced.",
+  reload: "Saved on this device. Reload to sync with the updated question bank.",
+  retry: "Saved on this device. Sync will retry when you return.",
+  unauthorized:
+    "Saved on this device. Sync was rejected for this resume link. Copy a new link or start fresh to sync again.",
+  invalidResponse: "Saved on this device. Sync received an unexpected response from the server.",
+  rejected: "Saved on this device. Sync could not upload this update."
+} as const;
+
+function syncFailureMessage(reason: SyncFailure): string {
+  switch (reason) {
+    case "unauthorized":
+      return syncStatusText.unauthorized;
+    case "invalid-response":
+      return syncStatusText.invalidResponse;
+    case "rejected":
+      return syncStatusText.rejected;
+    case "offline":
+    case "unavailable":
+    case "busy":
+      return syncStatusText.retry;
+  }
+}
+
+export function syncStatusMessage(status: SyncStatus): string {
+  switch (status.kind) {
+    case "syncing":
+      return syncStatusText.syncing;
+    case "synced":
+      return syncStatusText.synced;
+    case "reload-required":
+      return syncStatusText.reload;
+    case "failed":
+      return syncFailureMessage(status.reason);
+  }
 }
 
 interface Sync {
@@ -99,6 +148,7 @@ async function readRemote(deps: SyncDeps, identity: Identity): Promise<Result<Sy
   if (!sent.ok) return sent;
   const response = sent.value;
   if (response.status === 410) return err({ kind: "reload-required", request: "GET" });
+  if (response.status === 401 || response.status === 403) return err(failed("unauthorized"));
   if (!response.ok) return err(failed("unavailable"));
   const body = await response.json();
   if (!body.ok) return err(failed("invalid-response"));
@@ -141,6 +191,7 @@ async function upload(
   const { status, ok: accepted } = sent.value;
   if (status === 409) return "retry";
   if (status === 410) return { kind: "reload-required", request: "PUT" };
+  if (status === 401 || status === 403) return failed("unauthorized");
   return accepted ? synced : failed("rejected");
 }
 
@@ -206,12 +257,22 @@ function finish(sync: Sync): void {
   if (sync.queued) queue(sync);
 }
 
+async function fetchRemote(sync: Sync): Promise<Result<SyncProgressDocument, SyncStatus>> {
+  const { deps } = sync;
+  const identity = identityOf(deps, deps.store.bank());
+  if (!identity) return err(failed("unavailable"));
+  const remote = await readRemote(deps, identity);
+  if (!remote.ok) deps.hooks.status(remote.error);
+  return remote;
+}
+
 export function createSyncClient(deps: SyncDeps): SyncClient {
   const sync: Sync = { deps, timer: undefined, running: false, queued: false };
   return {
     queue: () => {
       queue(sync);
     },
-    run: () => run(sync)
+    run: () => run(sync),
+    fetchRemote: () => fetchRemote(sync)
   };
 }

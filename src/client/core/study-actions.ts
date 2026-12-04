@@ -87,8 +87,13 @@ function seenOptions(study: StudyState, context: StudyActionContext, retry: bool
 function sessionOf(study: StudyState, context: StudyActionContext): Session {
   return currentSession(study, context.bank, {
     questionOrder: context.questionOrder,
-    random: context.env.random
+    random: context.env.random,
+    sampling: context.sampling
   });
+}
+
+function retryContext(study: StudyState, context: StudyActionContext) {
+  return { study, bank: context.bank, random: context.env.random, sampling: context.sampling };
 }
 
 function activeEntry(study: StudyState, context: StudyActionContext) {
@@ -113,7 +118,7 @@ function finishAssistedAttempt(
   if (isProgressQuestion(question)) {
     record.due = dueDateFor(study.day, 1, record.recallStreak || 0, context.bank.consolidationDay);
     if (study.mode === "practice") {
-      schedule = addRetry(session, entry, study, context.bank)
+      schedule = addRetry(session, entry, retryContext(study, context))
         ? "Try it from memory after 10–15 other questions."
         : "Try it from memory tomorrow.";
     }
@@ -171,7 +176,7 @@ function applyGradedAnswer(
     result
   });
   if (next) study.records[question.id] = next;
-  if (hard && (study.mode === "practice" || !unknown)) addRetry(session, entry, study, context.bank);
+  if (hard && (study.mode === "practice" || !unknown)) addRetry(session, entry, retryContext(study, context));
   session.feedback = { title: unknown ? "Answer revealed" : correct ? "Correct" : "Incorrect", hard };
   setSampleFeedback(session, sampleNumber);
   return { kind: "changed", focus: "feedback-title", sync: true };
@@ -237,7 +242,7 @@ function applySelfRate(study: StudyState, context: StudyActionContext, rating: "
     result: hard ? "needs-review" : "self-assessed"
   });
   if (next) study.records[canonical.id] = next;
-  if (hard) addRetry(session, entry, study, context.bank);
+  if (hard) addRetry(session, entry, retryContext(study, context));
   advance(session, study, context.bank, context.env);
   return { kind: "changed", focus: "question-title", sync: true };
 }
@@ -254,7 +259,7 @@ function applyReviewAgain(study: StudyState, context: StudyActionContext, expect
   scheduled.lastResult = "needs-review";
   scheduled.syncReviewedAt = nextStamp(context.env.now(), scheduled.syncReviewedAt || 0);
   study.records[question.id] = scheduled;
-  const announce = addRetry(session, entry, study, context.bank)
+  const announce = addRetry(session, entry, retryContext(study, context))
     ? "Review again later in this session."
     : "Review again tomorrow.";
   advance(session, study, context.bank, context.env);

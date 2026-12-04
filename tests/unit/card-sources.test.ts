@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Variants } from "../../src/client/core/bank-schema.ts";
-import { explanationForDisplay, shuffleOptionOrder, studySampleNumber } from "../../src/client/core/card.ts";
+import {
+  explanationForDisplay,
+  sampleCountFor,
+  shuffleOptionOrder,
+  studySampleNumber
+} from "../../src/client/core/card.ts";
+import { sampleBadgeText } from "../../src/client/core/card-view.ts";
 import type { CourseLabels } from "../../src/client/core/labels.ts";
 import { defaultSamplingPreferences } from "../../src/client/core/records.ts";
 import { primarySlide, resolveCitations, slidePreviewAsset } from "../../src/client/core/sources.ts";
@@ -113,19 +119,19 @@ test("studySampleNumber rotates 1-2-3-1 by recallCorrect, returns 0 when ineligi
   assert.deepEqual(sampleOneEntry.optionOrder, [1, 0, 2, 3]);
 });
 
-test("studySampleNumber keeps sampleNumber 0 when sampling turns off then back on", () => {
+test("studySampleNumber recovers active sample immediately when sampling turns off then back on", () => {
   const q = question("Q1");
   const variants: Variants = new Map([["Q1", variantPair]]);
   const sampling = defaultSamplingPreferences();
   const offSampling = { sampling: { enabled: false, updatedAt: 1 }, examSamples: { enabled: true, updatedAt: 0 } };
-  const entry: SessionItem = { id: "Q1", retry: false, optionOrder: [2, 1, 0, 3] };
-  const session: Session = { items: [entry], index: 0, selected: null, feedback: null };
 
+  const rotatedEntry: SessionItem = { id: "Q1", retry: false, optionOrder: [2, 1, 0, 3] };
+  const rotatedSession: Session = { items: [rotatedEntry], index: 0, selected: null, feedback: null };
   assert.equal(
     studySampleNumber(q, {
       mode: "practice",
-      session,
-      entry,
+      session: rotatedSession,
+      entry: rotatedEntry,
       record: { recallCorrect: 1 },
       variants,
       sampling: offSampling,
@@ -133,20 +139,84 @@ test("studySampleNumber keeps sampleNumber 0 when sampling turns off then back o
     }),
     0
   );
-  assert.equal(entry.sampleNumber, 0);
+  assert.equal(rotatedEntry.sampleNumber, 0);
   assert.equal(
     studySampleNumber(q, {
       mode: "practice",
-      session,
-      entry,
+      session: rotatedSession,
+      entry: rotatedEntry,
       record: { recallCorrect: 1 },
       variants,
       sampling,
       preview: false
     }),
-    0
+    2
   );
-  assert.deepEqual(entry.optionOrder, [2, 1, 0, 3]);
+  assert.equal(rotatedEntry.sampleNumber, 2);
+  assert.equal(rotatedEntry.optionOrder, undefined);
+
+  const firstEntry: SessionItem = { id: "Q1", retry: false, optionOrder: [1, 3, 0, 2] };
+  const firstSession: Session = { items: [firstEntry], index: 0, selected: null, feedback: null };
+  studySampleNumber(q, {
+    mode: "practice",
+    session: firstSession,
+    entry: firstEntry,
+    record: { recallCorrect: 0 },
+    variants,
+    sampling: offSampling,
+    preview: false
+  });
+  assert.equal(
+    studySampleNumber(q, {
+      mode: "practice",
+      session: firstSession,
+      entry: firstEntry,
+      record: { recallCorrect: 0 },
+      variants,
+      sampling,
+      preview: false
+    }),
+    1
+  );
+  assert.deepEqual(firstEntry.optionOrder, [1, 3, 0, 2]);
+});
+
+test("sample rotation and badge text scale dynamically with 1, 2, or 3 scenario variants", () => {
+  const q = question("Q1");
+  const sampling = defaultSamplingPreferences();
+  const v4: ScenarioSample = {
+    id: "v4",
+    stem: "V4 stem",
+    explanation: "V4 exp",
+    options: ["A", "B", "C", "D"],
+    answer: 3
+  };
+  const makeSession = (entry: SessionItem): Session => ({ items: [entry], index: 0, selected: null, feedback: null });
+  const sequence = (list: readonly ScenarioSample[], recalls: readonly number[]) => {
+    const map: Variants = new Map([["Q1", list]]);
+    return recalls.map(recallCorrect => {
+      const entry: SessionItem = { id: "Q1", retry: false };
+      return studySampleNumber(q, {
+        mode: "practice",
+        session: makeSession(entry),
+        entry,
+        record: { recallCorrect },
+        variants: map,
+        sampling,
+        preview: false
+      });
+    });
+  };
+
+  assert.equal(sampleCountFor("Q1", new Map([["Q1", variantPair.slice(0, 1)]])), 2);
+  assert.equal(sampleCountFor("Q1", new Map([["Q1", variantPair]])), 3);
+  assert.equal(sampleCountFor("Q1", new Map([["Q1", [...variantPair, v4]]])), 4);
+  assert.deepEqual(sequence(variantPair.slice(0, 1), [0, 1, 2]), [1, 2, 1]);
+  assert.deepEqual(sequence([...variantPair, v4], [0, 1, 2, 3, 4]), [1, 2, 3, 4, 1]);
+  assert.equal(sampleBadgeText(2, 2, false), "Sample 2/2");
+  assert.equal(sampleBadgeText(2, 3, true), "Practice sample 2/3");
+  assert.equal(sampleBadgeText(4, 4, false), "Sample 4/4");
+  assert.equal(sampleBadgeText(0, 3, false), null);
 });
 
 test("resolveCitations follows lecture -> prompt -> additional precedence, omits unsafe paths, and maps slide preview assets", () => {

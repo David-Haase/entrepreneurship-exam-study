@@ -59,12 +59,12 @@ test("study controller dispatches study and view actions, coordinates sync/rende
   assert.deepEqual(events.slice(-2), ["leave:practice", "render:settings-title"]);
 
   controller.dispatchView({ type: "set-mode", mode: "parked" });
-  assert.deepEqual(events.slice(-2), ["leave:settings", "closeParked:none"]);
+  assert.deepEqual(events.slice(-2), ["leave:settings", "render:parked-title"]);
 
   controller.dispatchView({ type: "set-mode", mode: "history" });
   events.length = 0;
   controller.dispatchView({ type: "open-settings" });
-  assert.deepEqual(events, ["render:none"]);
+  assert.deepEqual(events, ["leave:history", "render:none"]);
   assert.equal(store.study()?.mode, "settings");
 
   const profileKey = keys.profile("dev-1", testBank.id).progress;
@@ -73,6 +73,11 @@ test("study controller dispatches study and view actions, coordinates sync/rende
   controller.dispatch({ type: "answer", selected: 0 });
   assert.equal(store.isStale(), true);
   assert.deepEqual(events, ["stale", "render:none"]);
+
+  events.length = 0;
+  controller.dispatchView({ type: "set-mode", mode: "practice" });
+  assert.equal(store.study()?.mode, "settings");
+  assert.deepEqual(events, []);
 });
 
 test("study controller closes parked view when another tab unparked the open card before an action", () => {

@@ -8,6 +8,7 @@ export interface KeyValueStore {
   read(key: string): Result<string | null, StorageFailure>;
   write(key: string, value: string): Result<null, StorageFailure>;
   remove(key: string): Result<null, StorageFailure>;
+  keys(): Result<readonly string[], StorageFailure>;
 }
 
 export type ExclusiveRunner = (name: string, task: () => void) => Promise<Result<null, unknown>>;

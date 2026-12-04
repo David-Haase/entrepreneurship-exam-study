@@ -172,7 +172,15 @@ html:has(.slide-viewer[open]) {
   flex: 0 0 auto;
   color: var(--action);
 }
+#question-form {
+  display: flex;
+  flex-direction: column;
+}
+.question-inputs {
+  min-width: 0;
+}
 .slide-peek-open .slide-preview {
+  order: -1;
   margin: 0 0 0.7rem;
 }
 .answer-help {
@@ -223,6 +231,7 @@ html:has(.slide-viewer[open]) {
   }
   .with-slide-preview .slide-preview,
   .slide-peek-open .slide-preview {
+    order: 0;
     grid-area: 1 / 2;
     margin: 0;
   }

@@ -63,7 +63,8 @@ export function memoryArea(): MemoryArea {
       if (area.failing) return err({ message: "blocked" });
       items.delete(key);
       return ok(null);
-    }
+    },
+    keys: () => (area.failing ? err({ message: "blocked" }) : ok([...items.keys()]))
   };
   return area;
 }

@@ -4,14 +4,9 @@ import { calendarDate, dayFormatter } from "./dates.ts";
 import { scopedQuestions } from "./queue.ts";
 import { eligible, tomorrowReviews } from "./scheduling.ts";
 import { canReviewAgain, type ActiveCard } from "./session.ts";
+import { controlShortcuts, helpKeyForOptionCount } from "./shortcuts.ts";
 import { primarySlide, slidePreviewAsset, type Citations, type SlidePreviewAsset, type SourceLink } from "./sources.ts";
 import type { CardContext, DeepReadonly, Feedback, StudyState } from "./types.ts";
-
-export const controlShortcuts = {
-  expand: { key: "F", title: "Expand slide (F)" },
-  reviewAgain: { key: "R", title: "Press R to review again" },
-  next: { key: "Enter Space", title: "Enter or Space" }
-} as const;
 
 export interface SlidePreviewView {
   readonly visible: boolean;
@@ -23,7 +18,7 @@ export interface SlidePreviewView {
 }
 
 export interface CardControlsView {
-  readonly helpKey: "5" | "6";
+  readonly helpKey: string;
   readonly unknownHidden: boolean;
   readonly unknownLabel: string;
   readonly unknownShortcut: string | null;
@@ -91,7 +86,7 @@ function unknownAria(canPeek: boolean, peekOpen: boolean) {
 
 function selectHelpControls(card: ActiveCard, flags: ControlFlags) {
   const freeResponse = questionFormat(card.question).kind === "free-response";
-  const helpKey: "5" | "6" = card.question.options.length === 5 ? "6" : "5";
+  const helpKey = helpKeyForOptionCount(card.question.options.length);
   const assistedRevealHidden = flags.answered || freeResponse || !flags.assisted;
   const assistedRevealKeyVisible = flags.peekOpen && !assistedRevealHidden;
   return {

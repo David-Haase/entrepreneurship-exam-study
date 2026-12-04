@@ -1,11 +1,12 @@
 import type { BankIndex } from "./bank.ts";
-import { shuffle } from "./card.ts";
+import { initialSampleNumber, sampleQuestion, shuffle, shuffleOptionOrder } from "./card.ts";
 import { eligible, isDue, isUnseen, readyForStudy, reviewRequested } from "./scheduling.ts";
 import type {
   DeepReadonly,
   Question,
   QuestionOrder,
   Random,
+  SamplingPreferences,
   Session,
   SessionItem,
   StudyState,
@@ -21,6 +22,34 @@ type ModeScope = Pick<TabView, "mode" | "lecture" | "origin" | "paper">;
 export interface OrderOptions {
   readonly questionOrder: QuestionOrder;
   readonly random: Random;
+  readonly sampling?: SamplingPreferences;
+}
+
+export interface SessionItemOptions {
+  readonly retry: boolean;
+  readonly study: Pick<StudyState, "mode" | "records">;
+  readonly bank: Pick<BankIndex, "variants">;
+  readonly random: Random;
+  readonly sampling?: SamplingPreferences;
+}
+
+export function createSessionItem(question: Question, options: SessionItemOptions): SessionItem {
+  const sampleNumber = options.sampling
+    ? initialSampleNumber(question, {
+        mode: options.study.mode,
+        record: options.study.records[question.id],
+        variants: options.bank.variants,
+        sampling: options.sampling
+      })
+    : 0;
+  const displayed = sampleQuestion(question, options.bank.variants, sampleNumber);
+  const optionOrder = shuffleOptionOrder(displayed.options, options.random);
+  return {
+    id: question.id,
+    retry: options.retry,
+    optionOrder,
+    ...(sampleNumber > 0 && { sampleNumber })
+  };
 }
 
 export function scopedQuestions(questions: readonly Question[], filters: ScopeFilters): Question[] {
@@ -107,23 +136,41 @@ export function updateSavedStudyOrder(
   if (session.questionOrder === options.questionOrder) return;
   const positions: number[] = [];
   const unseen: Question[] = [];
+  const existingById = new Map<string, SessionItem>();
   const start = session.index + (session.feedback ? 1 : 0);
   for (let index = start; index < session.items.length; index += 1) {
-    const question = reorderableUnseen(session.items[index], study, bank);
-    if (question) {
+    const entry = session.items[index];
+    const question = reorderableUnseen(entry, study, bank);
+    if (entry && question) {
       positions.push(index);
       unseen.push(question);
+      existingById.set(question.id, entry);
     }
   }
   const ordered = orderNewQuestions(unseen, options.questionOrder, options.random);
   positions.forEach((position, offset) => {
     const question = ordered[offset];
-    if (question) session.items[position] = { id: question.id, retry: false };
+    if (!question) return;
+    const saved = existingById.get(question.id);
+    session.items[position] = saved?.optionOrder
+      ? saved
+      : createSessionItem(question, {
+          retry: false,
+          study,
+          bank,
+          random: options.random,
+          ...(options.sampling !== undefined && { sampling: options.sampling })
+        });
   });
   session.questionOrder = options.questionOrder;
 }
 
-export function prioritizeRequestedReviews(session: Session, study: StudyState, bank: BankIndex): void {
+export function prioritizeRequestedReviews(
+  session: Session,
+  study: StudyState,
+  bank: BankIndex,
+  options?: Pick<OrderOptions, "random" | "sampling">
+): void {
   const current = session.items[session.index];
   const inProgress = Boolean(!session.feedback && current?.optionOrder && availableInSession(current, study, bank));
   const requested = scopedQuestions(bank.questions, study)
@@ -137,31 +184,61 @@ export function prioritizeRequestedReviews(session: Session, study: StudyState, 
   if (!requested.length) return;
   const ids = new Set(requested.map(question => question.id));
   const pending = session.index + Number(Boolean(session.feedback || inProgress));
-  const next = session.items[pending];
-  const items = requested.map(question => (next?.id === question.id ? next : { id: question.id, retry: false }));
+  const pendingById = new Map(session.items.slice(pending).map(item => [item.id, item]));
+  const items = requested.map(question => {
+    const existing = pendingById.get(question.id);
+    if (existing) return existing;
+    return options
+      ? createSessionItem(question, {
+          retry: false,
+          study,
+          bank,
+          random: options.random,
+          ...(options.sampling !== undefined && { sampling: options.sampling })
+        })
+      : { id: question.id, retry: false };
+  });
   const remaining = session.items.slice(pending).filter(item => !ids.has(item.id));
   session.items = [...session.items.slice(0, pending), ...items, ...remaining];
 }
 
+function interleavePracticeQuestions(due: readonly Question[], unseen: readonly Question[]): Question[] {
+  const ordered: Question[] = [];
+  for (let index = 0; index < Math.max(due.length, unseen.length); index += 1) {
+    const dueCard = due[index];
+    const unseenCard = unseen[index];
+    if (dueCard) ordered.push(dueCard);
+    if (unseenCard) ordered.push(unseenCard);
+  }
+  return ordered;
+}
+
 export function startPracticeSession(study: StudyState, bank: BankIndex, options: OrderOptions): Session {
   const available = scopedQuestions(bank.questions, study).filter(q => readyForStudy(study.records[q.id], study.day));
-  const due = diversify(available.filter(q => isDue(study.records[q.id], study.day)));
+  const requested = available
+    .filter(q => reviewRequested(study.records[q.id]))
+    .sort((a, b) => (study.records[a.id]?.reviewRequestedAt ?? 0) - (study.records[b.id]?.reviewRequestedAt ?? 0));
+  const requestedIds = new Set(requested.map(q => q.id));
+  const rest = available.filter(q => !requestedIds.has(q.id));
+  const due = diversify(rest.filter(q => isDue(study.records[q.id], study.day)));
   const unseen = orderNewQuestions(
-    available.filter(q => !isDue(study.records[q.id], study.day)),
+    rest.filter(q => !isDue(study.records[q.id], study.day)),
     options.questionOrder,
     options.random
   );
   const dueDate = (question: Question) => study.records[question.id]?.due || study.day;
   due.sort((a, b) => dueDate(a).localeCompare(dueDate(b)));
-  const items: SessionItem[] = [];
-  for (let index = 0; index < Math.max(due.length, unseen.length); index += 1) {
-    const dueCard = due[index];
-    const unseenCard = unseen[index];
-    if (dueCard) items.push({ id: dueCard.id, retry: false });
-    if (unseenCard) items.push({ id: unseenCard.id, retry: false });
-  }
+  const ordered = [...requested, ...interleavePracticeQuestions(due, unseen)];
+  const items = ordered.map(question =>
+    createSessionItem(question, {
+      retry: false,
+      study,
+      bank,
+      random: options.random,
+      ...(options.sampling !== undefined && { sampling: options.sampling })
+    })
+  );
   const session: Session = { questionOrder: options.questionOrder, items, index: 0, selected: null, feedback: null };
-  prioritizeRequestedReviews(session, study, bank);
   study.sessions[currentKey(study)] = session;
   return session;
 }

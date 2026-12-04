@@ -1,8 +1,14 @@
 import type { CourseMeta, TourPracticeQuestion } from "../../shared/course.ts";
 import { isOneOf } from "../../shared/decode.ts";
-import { sampleQuestion, shuffleOptionOrder } from "../core/card.ts";
+import { sampleCountFor, sampleQuestion, shuffleOptionOrder } from "../core/card.ts";
 import { examWordingLabel, sampleBadgeText } from "../core/card-view.ts";
-import { ignoredKey } from "../core/shortcuts.ts";
+import {
+  choiceShortcutKey,
+  controlShortcuts,
+  helpKeyForOptionCount,
+  resolveTourKey,
+  type TourKeyCommand
+} from "../core/shortcuts.ts";
 import { slidePreviewAsset } from "../core/sources.ts";
 import { modes, type Mode, type Question, type Random } from "../core/types.ts";
 import type { Preferences } from "../state/preferences.ts";
@@ -50,6 +56,11 @@ const tourReviewHint = "Missed answers come back later in the session or the nex
 const tourDevicesHint =
   "Copy your private resume link here or at the top of the page and open it on another device. Settings also lets you adjust review timing and back up your progress.";
 
+function setKeyShortcut(button: HTMLElement, value: string | null): void {
+  if (value !== null) button.setAttribute("aria-keyshortcuts", value);
+  else button.removeAttribute("aria-keyshortcuts");
+}
+
 function populatePracticeQuestion(dom: Dom, question: TourPracticeQuestion): HTMLButtonElement[] {
   const doc = dom["quick-tour"].ownerDocument;
   dom["tour-prompt"].textContent = question.stem;
@@ -61,7 +72,6 @@ function populatePracticeQuestion(dom: Dom, question: TourPracticeQuestion): HTM
     button.className = "choice-row";
     button.type = "button";
     button.dataset["tourAnswer"] = String(index);
-    button.setAttribute("aria-keyshortcuts", String(index + 1));
     const letter = doc.createElement("span");
     letter.className = "choice-letter";
     letter.setAttribute("aria-hidden", "true");
@@ -69,6 +79,8 @@ function populatePracticeQuestion(dom: Dom, question: TourPracticeQuestion): HTM
     button.append(letter, doc.createTextNode(option));
     return button;
   });
+  const peekBadge = dom["tour-peek"].querySelector(".choice-letter");
+  if (peekBadge) peekBadge.textContent = helpKeyForOptionCount(question.options.length);
   dom["tour-peek"].before(...buttons);
   return buttons;
 }
@@ -77,10 +89,11 @@ function renderTourSample(state: TourState): void {
   const { dom, store } = state.deps;
   const bank = store.bank();
   if (!bank || !state.sampleQuestion) return;
+  const sampleCount = sampleCountFor(state.sampleQuestion.id, bank.variants);
   const sample = sampleQuestion(state.sampleQuestion, bank.variants, state.sampleNumber);
   const isExam = sample.kind === "original";
   const modified = isExam && state.sampleNumber > 1;
-  dom["tour-sample-status"].textContent = sampleBadgeText(state.sampleNumber, modified) ?? "";
+  dom["tour-sample-status"].textContent = sampleBadgeText(state.sampleNumber, sampleCount, modified) ?? "";
   const wording = dom["tour-exam-wording"];
   wording.hidden = !isExam;
   wording.textContent = examWordingLabel(modified);
@@ -118,10 +131,12 @@ function showTourStep(state: TourState, index: number): void {
 }
 
 function resetTourAnswers(state: TourState): void {
+  const { dom, preferences, random } = state.deps;
+  const shortcuts = preferences.get("shortcuts");
   const previous = state.answers;
   const order = shuffleOptionOrder(
     previous.map(button => button.textContent || ""),
-    state.deps.random
+    random
   );
   state.answers = order
     .map(index => previous[index])
@@ -129,11 +144,13 @@ function resetTourAnswers(state: TourState): void {
   state.answers.forEach((button, index) => {
     button.disabled = false;
     button.classList.remove("choice-correct", "choice-incorrect");
-    button.setAttribute("aria-keyshortcuts", String(index + 1));
+    setKeyShortcut(button, shortcuts ? choiceShortcutKey(index + 1) : null);
     const badge = button.querySelector(".choice-letter");
     if (badge) badge.textContent = String(index + 1);
   });
-  state.deps.dom["tour-peek"].before(...state.answers);
+  setKeyShortcut(dom["tour-peek"], shortcuts ? helpKeyForOptionCount(state.answers.length) : null);
+  setKeyShortcut(dom["tour-review"], shortcuts ? controlShortcuts.reviewAgain.key : null);
+  dom["tour-peek"].before(...state.answers);
 }
 
 function openQuickTour(state: TourState, opener: HTMLElement | null = null): void {
@@ -168,12 +185,8 @@ function openQuickTour(state: TourState, opener: HTMLElement | null = null): voi
   showTourStep(state, 0);
 }
 
-function focusAfterTourClose(deps: TourDeps, opener: HTMLElement | null): void {
-  (opener ?? deps.focusTarget() ?? deps.dom.quiz).focus({ preventScroll: true });
-}
-
 function closeQuickTour(state: TourState): void {
-  const { dom, render } = state.deps;
+  const { dom, render, focusTarget } = state.deps;
   const dialog = dom["quick-tour"];
   if (!dialog.open) return;
   dialog.close();
@@ -183,7 +196,7 @@ function closeQuickTour(state: TourState): void {
   dom["progress-tools"].open = state.devicePanelWasOpen;
   render();
   window.scrollTo({ top: state.scrollY, behavior: "instant" });
-  focusAfterTourClose(state.deps, state.opener);
+  (state.opener ?? focusTarget() ?? dom.quiz).focus({ preventScroll: true });
 }
 
 function answerTourQuestion(state: TourState, choice: number | null): void {
@@ -220,10 +233,8 @@ function peekTourSlide(state: TourState): void {
   dom["tour-slide"].focus();
 }
 
-function queueTourSample(dom: Dom): void {
-  dom["tour-review-note"].textContent =
-    "Sample queued. In Study, this returns after 10–15 other questions when the queue allows.";
-}
+const tourQueuedNote = "Sample queued. In Study, this returns after 10–15 other questions when the queue allows.";
+const tourParkedNote = "Sample parked. In Study, you can bring it back from the Parked tab.";
 
 function expandTourSlide(deps: TourDeps): void {
   const { href, title } = deps.course.tour.slide;
@@ -235,84 +246,85 @@ function advanceTourStep(state: TourState): void {
   else closeQuickTour(state);
 }
 
-function handleStepZeroKey(state: TourState, key: string): boolean {
-  if (/^[1-4]$/.test(key)) {
-    const button = state.answers[Number(key) - 1];
-    if (!button) return false;
-    answerTourQuestion(state, Number(button.dataset["tourAnswer"]));
-    return true;
-  }
-  if (key !== "5") return false;
-  peekTourSlide(state);
-  return true;
+function cycleTourSample(state: TourState): void {
+  const bank = state.deps.store.bank();
+  const count = bank && state.sampleQuestion ? sampleCountFor(state.sampleQuestion.id, bank.variants) : 0;
+  if (count < 2) return;
+  state.sampleNumber = (state.sampleNumber % count) + 1;
+  renderTourSample(state);
 }
 
-function handleStepOneKey(state: TourState, key: string): boolean {
-  const lower = key.toLowerCase();
-  if (lower === "r") {
-    queueTourSample(state.deps.dom);
-    return true;
+function runTourCommand(state: TourState, command: TourKeyCommand): void {
+  switch (command.kind) {
+    case "answer": {
+      const button = state.answers[command.position - 1];
+      if (button) answerTourQuestion(state, Number(button.dataset["tourAnswer"]));
+      return;
+    }
+    case "peek":
+      peekTourSlide(state);
+      return;
+    case "review-again":
+      state.deps.dom["tour-review-note"].textContent = tourQueuedNote;
+      return;
+    case "expand-slide":
+      expandTourSlide(state.deps);
+      return;
+    case "advance":
+      advanceTourStep(state);
   }
-  if (lower === "f" && state.deps.preferences.get("shortcuts")) {
-    expandTourSlide(state.deps);
-    return true;
-  }
-  return false;
 }
 
-function handleTourKey(state: TourState, event: KeyboardEvent): boolean {
-  if (state.step === 0 && !state.answered && handleStepZeroKey(state, event.key)) return true;
-  if (state.step === 1 && handleStepOneKey(state, event.key)) return true;
-  const onButton = event.target instanceof Element && Boolean(event.target.closest("button"));
-  if ((event.key !== "Enter" && event.key !== " ") || onButton) return false;
-  advanceTourStep(state);
-  return true;
+function bindClick<T>(button: HTMLElement, handler: (value: T) => void, value: T): void {
+  button.addEventListener("click", () => {
+    handler(value);
+  });
+}
+
+function bindTourKeydown(state: TourState): void {
+  state.deps.dom["quick-tour"].addEventListener("keydown", event => {
+    const interactiveTarget = event.target instanceof Element && Boolean(event.target.closest("button"));
+    const command = resolveTourKey(event, {
+      enabled: state.deps.preferences.get("shortcuts"),
+      step: state.step,
+      answered: state.answered,
+      optionCount: state.answers.length,
+      interactiveTarget
+    });
+    if (!command) return;
+    event.preventDefault();
+    runTourCommand(state, command);
+  });
 }
 
 function bindEvents(state: TourState): void {
   const { dom } = state.deps;
-  const dialog = dom["quick-tour"];
+  const setNote = (note: string) => {
+    dom["tour-review-note"].textContent = note;
+  };
   dom["open-tour"].addEventListener("click", () => {
     openQuickTour(state, dom["open-tour"]);
-  });
-  dom["tour-skip"].addEventListener("click", () => {
-    closeQuickTour(state);
   });
   dom["tour-back"].addEventListener("click", () => {
     showTourStep(state, state.step - 1);
   });
-  dom["tour-next-sample"].addEventListener("click", () => {
-    state.sampleNumber = (state.sampleNumber % 3) + 1;
-    renderTourSample(state);
-  });
-  dom["tour-next"].addEventListener("click", () => {
-    advanceTourStep(state);
-  });
-  dialog.addEventListener("cancel", event => {
+  dom["quick-tour"].addEventListener("cancel", event => {
     event.preventDefault();
     closeQuickTour(state);
   });
+  bindClick(dom["tour-skip"], closeQuickTour, state);
+  bindClick(dom["tour-next-sample"], cycleTourSample, state);
+  bindClick(dom["tour-next"], advanceTourStep, state);
+  bindClick(dom["tour-peek"], peekTourSlide, state);
+  bindClick(dom["tour-review"], setNote, tourQueuedNote);
+  bindClick(dom["tour-park"], setNote, tourParkedNote);
+  bindClick(dom["tour-expand-slide"], expandTourSlide, state.deps);
   for (const button of state.answers) {
     button.addEventListener("click", () => {
       answerTourQuestion(state, Number(button.dataset["tourAnswer"]));
     });
   }
-  dom["tour-peek"].addEventListener("click", () => {
-    peekTourSlide(state);
-  });
-  dom["tour-review"].addEventListener("click", () => {
-    queueTourSample(dom);
-  });
-  dom["tour-expand-slide"].addEventListener("click", () => {
-    expandTourSlide(state.deps);
-  });
-  dom["tour-park"].addEventListener("click", () => {
-    dom["tour-review-note"].textContent = "Sample parked. In Study, you can bring it back from the Parked tab.";
-  });
-  dialog.addEventListener("keydown", event => {
-    if (ignoredKey(event)) return;
-    if (handleTourKey(state, event)) event.preventDefault();
-  });
+  bindTourKeydown(state);
 }
 
 function previewMode(state: TourState): Mode | null {

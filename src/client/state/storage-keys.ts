@@ -1,5 +1,7 @@
 // Storage key names are part of the persistence contract; renaming one drops saved browser state.
+import { ok, type Result } from "../../shared/decode.ts";
 import { encodeStorageId } from "../core/fingerprint.ts";
+import type { BrowserStorage, StorageFailure } from "./ports.ts";
 
 export const preferenceNames = [
   "sidebarCollapsed",
@@ -26,6 +28,7 @@ export interface ProfileKeys {
 }
 
 export interface StorageKeys {
+  readonly prefix: string;
   readonly device: string;
   readonly customBank: string;
   readonly preferences: Readonly<Record<PreferenceName, string>>;
@@ -34,6 +37,7 @@ export interface StorageKeys {
 
 export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
   return {
+    prefix: `${prefix}-`,
     device: `${prefix}-device-sync-v1`,
     customBank: `${prefix}-custom-bank-v2/${encodeStorageId(courseBankId)}`,
     preferences: {
@@ -53,6 +57,7 @@ export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
 }
 
 export type StorageChange =
+  | { readonly kind: "cleared" }
   | { readonly kind: "preference"; readonly name: PreferenceName }
   | { readonly kind: "device" }
   | { readonly kind: "custom-bank" }
@@ -64,11 +69,27 @@ export function classifyStorageChange(
   key: string | null,
   profile: ProfileKeys | null
 ): StorageChange {
+  if (key === null) return { kind: "cleared" };
   const name = sharedPreferences.find(preference => keys.preferences[preference] === key);
   if (name) return { kind: "preference", name };
   if (key === keys.device) return { kind: "device" };
-  // A null storage-event key means another tab cleared storage, which also clears any imported bank.
-  if (key === keys.customBank || key === null) return { kind: "custom-bank" };
+  if (key === keys.customBank) return { kind: "custom-bank" };
   if (profile && (key === profile.progress || key === profile.samples)) return { kind: "progress" };
   return { kind: "other" };
+}
+
+export function clearAppKeys(
+  storage: Pick<BrowserStorage, "local" | "session">,
+  prefix: string
+): Result<null, StorageFailure> {
+  for (const store of [storage.local, storage.session]) {
+    const listed = store.keys();
+    if (!listed.ok) return listed;
+    for (const key of listed.value) {
+      if (!key.startsWith(prefix)) continue;
+      const removed = store.remove(key);
+      if (!removed.ok) return removed;
+    }
+  }
+  return ok(null);
 }

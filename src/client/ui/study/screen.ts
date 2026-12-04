@@ -145,7 +145,7 @@ export function createPracticeScreen(dom: Dom, host: StudyCardHost): Screen {
     hide() {
       dom["empty-view"].hidden = true;
     },
-    focusTarget: () => (host.currentCard() ? dom["question-title"] : null),
+    focusTarget: () => (host.currentCard() ? dom["question-title"] : dom["empty-title"]),
     update(view: RenderView) {
       return host.updateStats(view);
     }

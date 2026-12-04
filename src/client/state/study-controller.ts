@@ -125,15 +125,6 @@ function finishOutcome(controller: Controller, outcome: ActionOutcome): void {
 }
 
 function dispatchStudy(controller: Controller, action: StudyAction): void {
-  const { store, clock } = controller.deps;
-  if (action.type === "update-draft") {
-    const study = store.study();
-    const context = makeContext(controller);
-    if (!study || !context) return;
-    changeDay(study, localDay(clock.date()));
-    finishOutcome(controller, applyStudyAction(study, context, action));
-    return;
-  }
   let resolvedAction: StudyAction = action;
   if (action.type === "review-again") {
     const displayedId = reviewAgainDisplayedId(controller);
@@ -141,51 +132,21 @@ function dispatchStudy(controller: Controller, action: StudyAction): void {
     resolvedAction = { type: "review-again", expectedId: displayedId };
   }
   if (refreshBeforeAction(controller)) return;
-  const study = store.study();
+  const study = controller.deps.store.study();
   const context = makeContext(controller);
   if (!study || !context) return;
   finishOutcome(controller, applyStudyAction(study, context, resolvedAction));
 }
 
-type ViewRefreshPolicy = "refresh" | "reconcile" | "reconcile-stale-ok" | "none";
-
-const viewRefreshPolicy: Readonly<Record<ViewAction["type"], ViewRefreshPolicy>> = {
-  "set-lecture": "refresh",
-  "set-origin": "refresh",
-  "set-paper": "refresh",
-  "open-parked": "refresh",
-  "queue-history": "refresh",
-  "set-history-sort": "none",
-  "set-parked-sort": "none",
-  "close-parked": "none",
-  "open-settings": "reconcile-stale-ok",
-  "set-mode": "reconcile"
-};
-
-function canDispatchView(controller: Controller, action: ViewAction): boolean {
-  const { store } = controller.deps;
-  switch (viewRefreshPolicy[action.type]) {
-    case "refresh":
-      return !refreshBeforeAction(controller);
-    case "none":
-      return Boolean(store.study());
-    case "reconcile-stale-ok":
-      store.reconcile();
-      return Boolean(store.study());
-    case "reconcile":
-      store.reconcile();
-      return Boolean(store.study()) && !store.isStale();
-  }
-}
-
 function dispatchView(controller: Controller, action: ViewAction): void {
-  if (!canDispatchView(controller, action)) return;
-  const { store, hooks, course, clock } = controller.deps;
+  if (refreshBeforeAction(controller)) return;
+  const { store, hooks, course, clock, random } = controller.deps;
   const study = store.study();
   const bank = store.bank();
   if (!study || !bank) return;
-  if (action.type === "set-mode" && study.mode !== action.mode) hooks.leaveScreen(study.mode);
-  const outcome = applyViewAction(study, { bank, course, now: () => clock.now() }, action);
+  const previousMode = study.mode;
+  const outcome = applyViewAction(study, { bank, course, now: () => clock.now(), random }, action);
+  if (study.mode !== previousMode) hooks.leaveScreen(previousMode);
   finishOutcome(controller, outcome);
 }
 

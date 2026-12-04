@@ -3,16 +3,19 @@ import { plural } from "../core/labels.ts";
 import type { ViewAction } from "../core/view-actions.ts";
 import type { DeviceKey } from "../state/device-key.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
-import type { SyncClient, SyncStatus } from "../state/sync.ts";
+import { syncStatusMessage, type SyncClient, type SyncStatus } from "../state/sync.ts";
 import type { Dom } from "./dom.ts";
 import { bindFileImport, copyText, downloadJson } from "./io.ts";
+import type { NoticeUi } from "./notice.ts";
 
 export interface DevicesDeps {
   readonly dom: Dom;
   readonly device: DeviceKey;
-  readonly store: Pick<ProgressStore, "study" | "exportProgress" | "importProgress">;
+  readonly store: Pick<ProgressStore, "study" | "isStale" | "exportProgress" | "importProgress">;
   readonly sync: Pick<SyncClient, "queue">;
+  readonly notice: Pick<NoticeUi, "showReloadRequired" | "clearReloadRequired">;
   readonly pageUrl: () => string;
+  readonly reloadPage: () => void;
   readonly render: () => void;
   readonly dispatchView: (action: ViewAction) => void;
 }
@@ -33,28 +36,11 @@ interface DevicesState {
   invalidResumeLink: boolean;
 }
 
-const syncStatusText = {
-  syncing: "Syncing…",
-  synced: "Progress synced.",
-  reload: "Saved on this device. Reload to sync with the updated question bank.",
-  retry: "Saved on this device. Sync will retry when you return."
-} as const;
-
-function syncStatusMessage(status: SyncStatus): string {
-  switch (status.kind) {
-    case "syncing":
-      return syncStatusText.syncing;
-    case "synced":
-      return syncStatusText.synced;
-    case "reload-required":
-      return status.request === "PUT" ? syncStatusText.reload : syncStatusText.retry;
-    case "failed":
-      return syncStatusText.retry;
-  }
-}
-
-function renderSyncStatus(dom: Dom, status: SyncStatus): void {
-  dom["sync-status"].textContent = syncStatusMessage(status);
+function renderSyncStatus(deps: DevicesDeps, status: SyncStatus): void {
+  const message = syncStatusMessage(status);
+  deps.dom["sync-status"].textContent = message;
+  if (status.kind === "reload-required") deps.notice.showReloadRequired(message);
+  else if (status.kind === "synced" && !deps.store.isStale()) deps.notice.clearReloadRequired();
 }
 
 function connect(state: DevicesState): void {
@@ -69,7 +55,7 @@ function connect(state: DevicesState): void {
     }
   }
   dom["online-progress"].hidden = false;
-  renderSyncStatus(dom, { kind: "syncing" });
+  renderSyncStatus(state.deps, { kind: "syncing" });
   state.resumePending = connection.link === "valid";
 }
 
@@ -144,7 +130,7 @@ function handleProgressImport(deps: DevicesDeps, file: Result<string, string>): 
 }
 
 function bindResetEvents(deps: DevicesDeps): void {
-  const { dom, device, store, pageUrl } = deps;
+  const { dom, device, store, pageUrl, reloadPage } = deps;
   dom["open-reset"].addEventListener("click", () => {
     if (!device.key() || !store.study()) return;
     dom["old-resume-link"].value = device.resumeUrl(pageUrl());
@@ -162,7 +148,7 @@ function bindResetEvents(deps: DevicesDeps): void {
       dom["reset-status"].hidden = false;
       return;
     }
-    window.location.reload();
+    reloadPage();
   });
 }
 
@@ -201,7 +187,7 @@ export function createDevicesUi(deps: DevicesDeps): DevicesUi {
     },
     hasInvalidResumeLink: () => state.invalidResumeLink,
     renderSyncStatus: status => {
-      renderSyncStatus(deps.dom, status);
+      renderSyncStatus(deps, status);
     },
     showCopyResumeButton: () => {
       deps.dom["copy-resume"].hidden = !deps.device.key();

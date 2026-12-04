@@ -146,11 +146,12 @@ test("free-response draft updates, reveal, self-rating, parking, unparking, and 
   assert.ok((early.study.records["E1"]?.reviewRequestedAt ?? 0) > 10);
 });
 
-test("applyViewAction validates filter bounds and sets settings focus on mode switch", () => {
-  const { bank, study, context } = setup([
-    question("Q1", { lecture: 2, kind: "original", paper: "S24", number: 1, examPage: 1 })
-  ]);
-  const viewContext = { bank, course: context.course, now: context.env.now };
+test("applyViewAction validates filter bounds, focuses every mode switch, and shuffles parked sessions eagerly", () => {
+  const { bank, study, context } = setup(
+    [question("Q1", { lecture: 2, kind: "original", paper: "S24", number: 1, examPage: 1 })],
+    { records: { Q1: { parked: true, syncParkedAt: 100 } } }
+  );
+  const viewContext = { bank, course: context.course, now: context.env.now, random: context.env.random };
   assert.equal(applyViewAction(study, viewContext, { type: "set-lecture", lecture: "99" }).kind, "ignored");
   assert.equal(applyViewAction(study, viewContext, { type: "set-lecture", lecture: "2" }).kind, "changed");
   assert.equal(study.lecture, "2");
@@ -160,4 +161,18 @@ test("applyViewAction validates filter bounds and sets settings focus on mode sw
     focus: "settings-title",
     sync: false
   });
+  assert.deepEqual(applyViewAction(study, viewContext, { type: "set-mode", mode: "parked" }), {
+    kind: "changed",
+    focus: "parked-title",
+    sync: false
+  });
+  assert.deepEqual(
+    applyViewAction(study, viewContext, {
+      type: "open-parked",
+      questionId: "Q1",
+      filter: { query: "", origin: "all", sort: "recent" }
+    }),
+    { kind: "changed", focus: "question-title", sync: false }
+  );
+  assert.equal(study.sessions["parked"]?.items[0]?.optionOrder?.length, 4);
 });

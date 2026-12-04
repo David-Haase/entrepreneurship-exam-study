@@ -11,6 +11,15 @@ function attempt<T>(action: () => T): Result<T, StorageFailure> {
   }
 }
 
+function listKeys(storage: Storage): readonly string[] {
+  const found: string[] = [];
+  for (let index = 0; index < storage.length; index += 1) {
+    const name = storage.key(index);
+    if (name !== null) found.push(name);
+  }
+  return found;
+}
+
 function area(storage: () => Storage): KeyValueStore {
   return {
     read: key => attempt(() => storage().getItem(key)),
@@ -23,7 +32,8 @@ function area(storage: () => Storage): KeyValueStore {
       attempt(() => {
         storage().removeItem(key);
         return null;
-      })
+      }),
+    keys: () => attempt(() => listKeys(storage()))
   };
 }
 

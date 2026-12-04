@@ -201,6 +201,17 @@ export function restoreTabView(value: unknown, bank: ViewBank): TabView {
   };
 }
 
+export interface FirstRunTourInput {
+  readonly hasQuestions: boolean;
+  readonly tourWasOpened: boolean;
+  readonly tourSeen: boolean;
+  readonly hasInvalidResumeLink: boolean;
+}
+
+export function shouldOpenFirstRunTour(input: FirstRunTourInput): boolean {
+  return input.hasQuestions && !input.tourWasOpened && !input.tourSeen && !input.hasInvalidResumeLink;
+}
+
 export function tabViewText(view: TabView, bank: Pick<BankIndex, "revision" | "signatures">): string {
   const fields = Object.fromEntries(viewFields.map(field => [field, view[field]]));
   return JSON.stringify({ ...fields, bankRevision: bank.revision, questionSignatures: bank.signatures });

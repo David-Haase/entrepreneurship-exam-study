@@ -20,6 +20,7 @@ export interface SettingsScreenDeps {
   readonly loader: Pick<BankLoader, "decodeCustomBank" | "saveCustomBank" | "removeCustomBank">;
   readonly sync: Pick<SyncClient, "queue">;
   readonly cardHost: Pick<StudyCardHost, "hideCard">;
+  readonly reloadPage: () => void;
   readonly render: (focus?: FocusTarget) => void;
 }
 
@@ -154,7 +155,7 @@ function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
   });
   dom["restore-bank"].addEventListener("click", () => {
     loader.removeCustomBank();
-    window.location.reload();
+    deps.reloadPage();
   });
 }
 
@@ -172,6 +173,7 @@ export function createSettingsScreen(deps: SettingsScreenDeps): SettingsScreenUi
       hide: () => {
         deps.dom["settings-view"].hidden = true;
       },
+      focusTarget: () => deps.dom["settings-title"],
       leave: reset
     },
     resetOnBankChange: reset,

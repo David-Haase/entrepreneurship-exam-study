@@ -44,7 +44,8 @@ export function shuffleOptionOrder(options: readonly string[], random: Random): 
 }
 
 export function ensureOptionOrder(question: Question, entry: SessionItem, random: Random): readonly number[] {
-  entry.optionOrder ??= shuffleOptionOrder(question.options, random);
+  if (entry.optionOrder?.length === question.options.length) return entry.optionOrder;
+  entry.optionOrder = shuffleOptionOrder(question.options, random);
   return entry.optionOrder;
 }
 
@@ -56,21 +57,46 @@ export function samplingEnabledFor(question: Question, sampling: SamplingPrefere
   return sampling.sampling.enabled && (question.kind !== "original" || sampling.examSamples.enabled);
 }
 
-function nextSampleForRecord(record: ProgressRecord | undefined): number {
-  return ((record?.recallCorrect ?? 0) % 3) + 1;
+export function sampleCountFor(questionId: string, variants: Variants): number {
+  const list = variants.get(questionId);
+  return list?.length ? list.length + 1 : 0;
+}
+
+function nextSampleForRecord(record: ProgressRecord | undefined, count: number): number {
+  return ((record?.recallCorrect ?? 0) % count) + 1;
+}
+
+export function initialSampleNumber(
+  question: Question,
+  context: Pick<SampleContext, "mode" | "record" | "variants" | "sampling">
+): number {
+  const count = sampleCountFor(question.id, context.variants);
+  if (count < 2 || context.mode !== "practice" || !samplingEnabledFor(question, context.sampling)) return 0;
+  return nextSampleForRecord(context.record, count);
 }
 
 function resetOptionOrderIfSampleChanged(entry: SessionItem, previous: number, next: number): void {
   if (next !== previous && (next > 1 || previous > 1)) delete entry.optionOrder;
 }
 
+function resolveActiveSample(
+  question: Question,
+  context: Pick<SampleContext, "entry" | "record" | "sampling">,
+  count: number
+): number {
+  if (!samplingEnabledFor(question, context.sampling)) return 0;
+  const saved = context.entry.sampleNumber;
+  return saved && saved <= count ? saved : nextSampleForRecord(context.record, count);
+}
+
 export function studySampleNumber(question: Question, context: SampleContext): number {
-  const { mode, session, entry, record, variants, sampling, preview } = context;
-  if (!variants.has(question.id) || mode !== "practice" || preview) return 0;
+  const { mode, session, entry, variants, preview } = context;
+  const count = sampleCountFor(question.id, variants);
+  if (count < 2 || mode !== "practice" || preview) return 0;
   if (session.feedback) return session.feedback.sample || 0;
   if (entry.id !== question.id) return 0;
   const previousSample = entry.sampleNumber ?? 0;
-  const sampleNumber = samplingEnabledFor(question, sampling) ? (entry.sampleNumber ?? nextSampleForRecord(record)) : 0;
+  const sampleNumber = resolveActiveSample(question, context, count);
   resetOptionOrderIfSampleChanged(entry, previousSample, sampleNumber);
   entry.sampleNumber = sampleNumber;
   return sampleNumber;
