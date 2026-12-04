@@ -1,0 +1,33 @@
+# AGENTS.md
+
+This is the TUM Entrepreneurship exam-study app. The Vite client runs on Netlify. Progress sync runs through a Netlify Function, a private AWS Lambda and S3. People rely on the app to keep their study progress across tabs, reloads and devices.
+
+- **Architecture.** Read [docs/architecture.md](docs/architecture.md) before changing a module boundary, storage, sync, course content or a public URL. It maps the owners and the release contract.
+- **Decisions.** Read the relevant [docs/decisions.md](docs/decisions.md) entries before revisiting a design or changing behavior. Record the choice, reason and who agreed.
+- **Findings.** Record a problem in [docs/findings.md](docs/findings.md) under its cause before fixing it. Fix the cause and point to the evidence.
+- **Releases.** Follow [docs/deployment.md](docs/deployment.md) for staging, migration and rollback.
+
+## Code quality
+
+- **One owner per state change.** Trace the normal entry point through the domain rule and any writes before editing. The study controller drives study transitions, the progress store owns persistence, and screens render read-only study data. A card layout change should leave saving and sync alone. Look up the owner in the architecture map before adding a callback or second write path.
+- **Interfaces that explain themselves.** Pass the data or operations a caller needs. Name reads like reads and commands like commands. Validate external data where it enters, then use typed values in domain code. Use a typed result when the caller must distinguish outcomes such as stale data, corrupt storage or a failed write.
+- **One place to change a rule.** Reuse the existing owner for a setting, a scheduling rule or a content decision. Share code when the callers must follow the same rule and keep separate rules where their inputs or failure policies differ. Prefer a direct function or a small cohesive module. Add an abstraction only when you can name the duplication or coupling it removes.
+- **Functions with a readable path.** Give each function one purpose a caller can describe. Keep decisions and effects visible at the call site. Split by responsibility and name the resulting functions for what they do. Use comments to explain an invariant or an unexpected choice.
+- **Guard the contract.** Serve one current app version, data format and bank revision (D15). When stored data changes shape, migrate it once and remove the old path in the same change. The bank fingerprint, storage keys, URLs and S3 layout require a recorded decision and a release step. Every edit to `questions.json` creates a new revision.
+
+## How to work here
+
+1. **Trace.** Identify the owner, callers and data that must survive before changing shared code. For a structural refactor, record the observable behavior you will compare on the same user path before and after.
+2. **Implement.** Reuse the normal entry point and keep the diff focused on the cause. Put a recurring mistake behind a type, lint rule, test or module boundary. Turn an operation you need a second time into a script under `scripts/` and document its invocation.
+3. **Prove.** Use [verify-app](.devin/skills/verify-app/SKILL.md) to drive the changed behavior in the private running app and keep evidence. Run `npm run check`. Run `npm run verify:mutations` when you change tests or a mutation target. Add a test at the lowest layer that can catch the regression. Assert what the caller or user can observe.
+4. **Review.** Read the finished diff through its callers. For a change spanning modules, check who writes each piece of state, what a caller has to know, how retries and concurrent edits behave, and where the next related change belongs. Resolve review findings you can reproduce and document any remaining risk in the handoff.
+
+## Autonomy
+
+| Proceed on your own                                                | Ask David first                                                                                                                   |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Code, tests, docs and config on a branch, proven with `verify-app` | Anything that writes to production: Netlify deploys, Lambda updates, S3 writes and migrations, environment variables, credentials |
+| Local servers, builds, read-only inspection of AWS and Netlify     | Pushing, merging, rewriting git history, deleting branches                                                                        |
+| Dev dependencies pinned to a version published at least 7 days ago | New runtime dependencies and user-visible behavior changes                                                                        |
+
+Before an irreversible step, do a dry run and name the recovery path, such as S3 object versions, the previous Lambda version or Netlify's previous deploy.

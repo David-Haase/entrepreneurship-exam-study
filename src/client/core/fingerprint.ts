@@ -1,0 +1,40 @@
+import { emptyDict } from "../../shared/decode.ts";
+import type { Question } from "./types.ts";
+
+export function stableStringify(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
+  if (value && typeof value === "object") {
+    // Sorted by UTF-16 code units, matching Array.prototype.sort.
+    return `{${Object.entries(value)
+      .sort(([left], [right]) => (left < right ? -1 : 1))
+      .map(([key, item]) => `${JSON.stringify(key)}:${stableStringify(item)}`)
+      .join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+export function bankIdentity(bank: { readonly id: unknown; readonly question?: unknown }): string {
+  const source = stableStringify(bank);
+  let hash = 2166136261;
+  for (let index = 0; index < source.length; index += 1) {
+    hash ^= source.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return `${String(bank.id).replace(/[^A-Za-z0-9_-]/g, "_")}-${(hash >>> 0).toString(16)}`;
+}
+
+export function encodeStorageId(id: string): string {
+  const codeUnits = [];
+  for (let index = 0; index < id.length; index += 1) {
+    codeUnits.push(id.charCodeAt(index).toString(16).padStart(4, "0"));
+  }
+  return codeUnits.join("");
+}
+
+export function questionSignatures(questions: readonly Question[]): Record<string, string> {
+  const signatures = emptyDict<string>();
+  for (const question of questions) {
+    signatures[question.id] = bankIdentity({ id: question.id, question });
+  }
+  return signatures;
+}

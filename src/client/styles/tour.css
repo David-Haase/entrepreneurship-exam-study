@@ -1,0 +1,154 @@
+.tour-dialog {
+  width: min(100% - 1.5rem, 29rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(0.9rem, 4vw, 1.35rem);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 54px #101f4140;
+  overscroll-behavior: contain;
+}
+.tour-dialog[open] {
+  animation: tour-enter 170ms ease-out both;
+}
+.tour-dialog::backdrop {
+  background: rgb(23 38 60 / 52%);
+}
+.tour-dialog[data-walkthrough] {
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+}
+.tour-dialog[data-walkthrough]::backdrop {
+  background: rgb(23 38 60 / 22%);
+}
+[data-tour-highlight] {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+  scroll-margin-top: 0.75rem;
+}
+@keyframes tour-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-dialog[open] {
+    animation: none;
+  }
+}
+.tour-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  color: var(--secondary);
+  font-size: 0.79rem;
+}
+.tour-dialog h2 {
+  margin: 0.3rem 0 0.58rem;
+  font-size: 1.27rem;
+  letter-spacing: -0.024em;
+}
+.tour-dialog h2:focus,
+.tour-feedback:focus,
+.tour-example:focus {
+  outline: none;
+}
+.tour-prompt {
+  margin-bottom: 0.62rem;
+  font-size: 0.94rem;
+  font-weight: 640;
+}
+.tour-choices {
+  display: grid;
+  gap: 0.35rem;
+}
+.tour-choices .choice-row {
+  min-height: 2.4rem;
+  padding: 0.33rem 0.5rem;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 0.875rem;
+}
+.tour-choices .choice-row:disabled {
+  opacity: 1;
+}
+.tour-choices button.choice-correct,
+.tour-choices button.choice-correct:hover {
+  background: var(--correct-paper);
+  border-color: var(--correct-line);
+}
+.tour-choices button.choice-incorrect,
+.tour-choices button.choice-incorrect:hover {
+  background: var(--error-paper);
+  border-color: var(--error-line);
+}
+.tour-example,
+.tour-feedback,
+.tour-feature {
+  padding: 0.58rem 0.68rem;
+  border-radius: var(--control-radius);
+  background: var(--canvas);
+  font-size: 0.84rem;
+}
+.tour-example {
+  margin-bottom: 0.55rem;
+}
+.tour-feedback {
+  margin-top: 0.55rem;
+}
+.tour-note {
+  margin-top: 0.55rem;
+  color: var(--secondary);
+  font-size: 0.81rem;
+}
+#tour-expand-slide {
+  margin-top: 0.45rem;
+}
+.tour-note kbd {
+  display: inline-block;
+  padding: 0 0.24rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+}
+.tour-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+.tour-sample-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.4rem;
+}
+.tour-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  margin-top: 0.95rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+.tour-footer #tour-skip {
+  margin-right: auto;
+}
+@media (max-width: 47rem) {
+  .tour-dialog[data-walkthrough] {
+    inset: auto 0.75rem 0.75rem;
+    width: auto;
+    max-width: none;
+    max-height: 55dvh;
+  }
+}

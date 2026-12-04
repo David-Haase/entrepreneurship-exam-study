@@ -1,0 +1,72 @@
+.feedback-answers {
+  margin-top: 0.6rem;
+}
+.feedback-answers .choice-row {
+  min-height: auto;
+  align-items: start;
+}
+.written-answer {
+  margin: 0.65rem 0 0;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--line);
+}
+.written-answer p:last-child {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+button.unknown-choice {
+  margin-top: 0.6rem;
+  color: var(--secondary);
+  background: var(--canvas);
+}
+.unknown-choice .choice-letter {
+  font-size: 0.88rem;
+}
+.explanation {
+  margin-top: 0.48rem;
+  max-width: 72ch;
+  white-space: pre-line;
+}
+.citations {
+  display: grid;
+  gap: 0.26rem;
+  margin: 0.85rem 0 0;
+  color: var(--secondary);
+}
+.citations.question-citations {
+  margin: 0.55rem 0 0.7rem;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--canvas);
+}
+.citations div {
+  display: grid;
+  grid-template-columns: 5.3rem minmax(0, 1fr);
+  gap: 0.45rem;
+}
+.citations dt,
+.citations dd {
+  margin: 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.citations dt {
+  font-weight: 650;
+}
+.schedule {
+  margin-top: 0.85rem;
+  font-size: 0.865rem;
+  color: var(--secondary);
+}
+.empty {
+  padding-block: 1.1rem;
+}
+.empty p {
+  max-width: 56ch;
+  margin-top: 0.75rem;
+  color: var(--secondary);
+}
+.empty .button {
+  margin-top: 1.25rem;
+}

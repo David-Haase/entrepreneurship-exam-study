@@ -1,0 +1,183 @@
+import { isBoolean, isCalendarDate, isCount, isObject, isOneOf, type Dict } from "../../shared/decode.ts";
+import {
+  decodeSamplingPreferences,
+  decodeSavedReviewSettings,
+  defaultReviewSettings,
+  defaultSamplingPreferences,
+  intervals,
+  maximumFixedInterval,
+  mergeSamplingPreferences,
+  reviewDaysLimit
+} from "../../shared/progress.ts";
+import { stableStringify } from "./fingerprint.ts";
+import type { ActivityType, ProgressRecord, ReadonlyRecord, ReviewResult, ReviewSettings } from "./types.ts";
+
+export {
+  decodeSamplingPreferences,
+  decodeSavedReviewSettings,
+  defaultReviewSettings,
+  defaultSamplingPreferences,
+  intervals,
+  maximumFixedInterval,
+  mergeSamplingPreferences,
+  reviewDaysLimit
+};
+
+export const recallTrendDays = 7;
+export const activityTypes: readonly ActivityType[] = ["new", "recall", "retry"];
+const reviewResults: readonly ReviewResult[] = ["correct", "incorrect", "needs-review", "self-assessed", "assisted"];
+const dateFields = ["firstSeen", "lastReviewed", "due"] as const;
+const countFields = [
+  "recallStreak",
+  "recallAttempts",
+  "recallCorrect",
+  "practiceCount",
+  "syncReviewedAt",
+  "syncParkedAt",
+  "reviewRequestedAt"
+] as const;
+
+export function nextStamp(now: number, previous = 0, floor = 0): number {
+  return Math.max(now, previous + 1, floor);
+}
+
+const isFirstRecall = (value: unknown): value is [number, boolean] =>
+  Array.isArray(value) && value.length === 2 && isCount(value[0]) && value[0] > 0 && isBoolean(value[1]);
+
+const lastDays = <T>(byDay: Dict<T>): Dict<T> =>
+  Object.fromEntries(
+    Object.entries(byDay)
+      .sort(([left], [right]) => (left < right ? -1 : 1))
+      .slice(-recallTrendDays)
+  );
+
+export function mergeFirstRecalls(...sources: unknown[]): Dict<[number, boolean]> {
+  const byDay: Dict<[number, boolean]> = {};
+  for (const source of sources) {
+    for (const [day, attempt] of Object.entries(isObject(source) ? source : {})) {
+      if (!isCalendarDate(day) || !isFirstRecall(attempt)) continue;
+      const previous = byDay[day];
+      if (!previous || attempt[0] < previous[0] || (attempt[0] === previous[0] && !attempt[1]))
+        byDay[day] = [attempt[0], attempt[1]];
+    }
+  }
+  return lastDays(byDay);
+}
+
+function addActivity(byDay: Dict<Dict<ActivityType>>, day: string, events: Readonly<Dict<unknown>>): void {
+  for (const [id, type] of Object.entries(events)) {
+    if (/^[a-z0-9-]{1,48}$/.test(id) && isOneOf(activityTypes, type)) (byDay[day] ??= {})[id] = type;
+  }
+}
+
+export function mergeStudyActivity(...sources: unknown[]): Dict<Dict<ActivityType>> {
+  const byDay: Dict<Dict<ActivityType>> = {};
+  for (const source of sources) {
+    for (const [day, events] of Object.entries(isObject(source) ? source : {})) {
+      if (isCalendarDate(day) && isObject(events)) addActivity(byDay, day, events);
+    }
+  }
+  return lastDays(byDay);
+}
+
+function copyScalars(record: ProgressRecord, source: Readonly<Dict<unknown>>): void {
+  for (const name of dateFields) {
+    const value = source[name];
+    if (isCalendarDate(value)) record[name] = value;
+  }
+  for (const name of countFields) {
+    const value = source[name];
+    if (isCount(value)) record[name] = value;
+  }
+}
+
+function copyHistory(record: ProgressRecord, source: Readonly<Dict<unknown>>): void {
+  const { lastResult, parked, firstRecallByDay, activityByDay } = source;
+  if (isOneOf(reviewResults, lastResult)) record.lastResult = lastResult;
+  if (isBoolean(parked)) record.parked = parked;
+  if (source["everIncorrect"] === true) record.everIncorrect = true;
+  const recalls = firstRecallByDay ? mergeFirstRecalls(firstRecallByDay) : {};
+  if (Object.keys(recalls).length) record.firstRecallByDay = recalls;
+  const activity = activityByDay ? mergeStudyActivity(activityByDay) : {};
+  if (Object.keys(activity).length) record.activityByDay = activity;
+}
+
+// Fixed field order keeps serialized records deterministic for sync comparisons.
+export function normalizeProgressRecord(source: Readonly<Dict<unknown>>): ProgressRecord {
+  const record: ProgressRecord = {};
+  copyScalars(record, source);
+  copyHistory(record, source);
+  return record;
+}
+
+export function recordedPractices(record: ReadonlyRecord | undefined): number {
+  if (!record) return 0;
+  const recent = Object.values(record.activityByDay ?? {}).reduce((total, day) => total + Object.keys(day).length, 0);
+  return Math.max(record.practiceCount ?? 0, record.recallAttempts ?? 0, recent, Number(Boolean(record.firstSeen)));
+}
+
+const reviewedAt = (record: ProgressRecord) => record.syncReviewedAt || 0;
+const earliest = (...values: (string | undefined)[]) => values.filter(Boolean).sort()[0];
+
+function reviewWinner(local: ProgressRecord, incoming: ProgressRecord): ProgressRecord {
+  const localTime = reviewedAt(local);
+  const remoteTime = reviewedAt(incoming);
+  const remoteWins =
+    remoteTime > localTime ||
+    (remoteTime === localTime && (incoming.recallAttempts || 0) > (local.recallAttempts || 0));
+  return remoteWins ? incoming : local;
+}
+
+function mergeSameDay(merged: ProgressRecord, local: ProgressRecord, incoming: ProgressRecord): void {
+  const sameDay = Boolean(local.lastReviewed) && local.lastReviewed === incoming.lastReviewed;
+  if (!sameDay || (local.recallStreak !== 0 && incoming.recallStreak !== 0)) return;
+  merged.recallStreak = 0;
+  const due = earliest(local.due, incoming.due);
+  if (due !== undefined) merged.due = due;
+  else delete merged.due;
+}
+
+function mergeParked(merged: ProgressRecord, local: ProgressRecord, incoming: ProgressRecord): void {
+  const remoteWins =
+    (incoming.syncParkedAt || 0) > (local.syncParkedAt || 0) ||
+    (local.parked === undefined && incoming.parked !== undefined);
+  const source = remoteWins ? incoming : local;
+  if (typeof source.parked !== "boolean") return;
+  merged.parked = source.parked;
+  if (source.syncParkedAt) merged.syncParkedAt = source.syncParkedAt;
+}
+
+function mergeRequestsAndMistakes(merged: ProgressRecord, local: ProgressRecord, incoming: ProgressRecord): void {
+  const requestTime = Math.max(local.reviewRequestedAt || 0, incoming.reviewRequestedAt || 0);
+  if (requestTime) merged.reviewRequestedAt = requestTime;
+  if (local.everIncorrect || incoming.everIncorrect) merged.everIncorrect = true;
+}
+
+function mergeDays(merged: ProgressRecord, local: ProgressRecord, incoming: ProgressRecord): void {
+  if (local.firstRecallByDay || incoming.firstRecallByDay)
+    merged.firstRecallByDay = mergeFirstRecalls(local.firstRecallByDay, incoming.firstRecallByDay);
+  if (local.activityByDay || incoming.activityByDay)
+    merged.activityByDay = mergeStudyActivity(local.activityByDay, incoming.activityByDay);
+  const practices = Math.max(local.practiceCount || 0, incoming.practiceCount || 0);
+  if (practices) merged.practiceCount = practices;
+}
+
+export function mergeProgressRecords(local: ProgressRecord | undefined, incoming: ProgressRecord): ProgressRecord {
+  if (!local) return structuredClone(incoming);
+  const merged = structuredClone(reviewWinner(local, incoming));
+  mergeSameDay(merged, local, incoming);
+  const firstSeen = earliest(local.firstSeen, incoming.firstSeen);
+  if (firstSeen) merged.firstSeen = firstSeen;
+  mergeParked(merged, local, incoming);
+  mergeRequestsAndMistakes(merged, local, incoming);
+  mergeDays(merged, local, incoming);
+  return merged;
+}
+
+export const sameRecord = (left: ProgressRecord | undefined, right: ProgressRecord | undefined): boolean =>
+  stableStringify(left) === stableStringify(right);
+
+export function latestReviewSettings(current: ReviewSettings, incoming: ReviewSettings): ReviewSettings {
+  if (incoming.updatedAt !== current.updatedAt) return incoming.updatedAt > current.updatedAt ? incoming : current;
+  return stableStringify(incoming) > stableStringify(current) ? incoming : current;
+}

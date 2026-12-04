@@ -1,0 +1,200 @@
+import { isOneOf, type Result } from "../../shared/decode.ts";
+import { noVariants } from "../core/bank.ts";
+import { reviewIntervalSummary } from "../core/labels.ts";
+import { defaultReviewSettings, intervals, reviewDaysLimit } from "../core/records.ts";
+import type { FocusTarget, ReviewSettings, SamplingPreferences } from "../core/types.ts";
+import type { BankLoader } from "../state/bank-loader.ts";
+import type { ProgressStore } from "../state/progress-store.ts";
+import type { SyncClient } from "../state/sync.ts";
+import type { Dom } from "./dom.ts";
+import { bindFileImport, downloadJson, downloadJsonText } from "./io.ts";
+import type { RenderView, Screen } from "./screen.ts";
+import type { StudyCardHost } from "./study/screen.ts";
+
+export interface SettingsScreenDeps {
+  readonly dom: Dom;
+  readonly store: Pick<
+    ProgressStore,
+    "bank" | "study" | "configure" | "reconcile" | "saveReviewSettings" | "setSampling"
+  >;
+  readonly loader: Pick<
+    BankLoader,
+    "decodeCustomBank" | "saveCustomBank" | "removeCustomBank" | "readUnreadableBankText"
+  >;
+  readonly sync: Pick<SyncClient, "queue">;
+  readonly cardHost: Pick<StudyCardHost, "hideCard">;
+  readonly reloadPage: () => void;
+  readonly refreshStudy: (focus?: FocusTarget) => void;
+}
+
+export interface SettingsScreenUi {
+  readonly screen: Screen;
+  resetOnBankChange(): void;
+  bindEvents(): void;
+}
+
+interface SettingsState {
+  readonly deps: SettingsScreenDeps;
+  reviewFormDirty: boolean;
+}
+
+const reviewModes: readonly ReviewSettings["mode"][] = ["growing", "fixed"];
+
+function readReviewMode(dom: Dom): ReviewSettings["mode"] {
+  const { value } = dom["review-mode"];
+  return isOneOf(reviewModes, value) ? value : "growing";
+}
+
+function updateReviewIntervalPreview(dom: Dom): void {
+  const mode = readReviewMode(dom);
+  const input = dom["review-days"];
+  input.max = String(reviewDaysLimit(mode));
+  dom["review-days-label"].textContent = mode === "fixed" ? "Repeat every (days)" : "Maximum interval (days)";
+  dom["review-intervals"].textContent = reviewIntervalSummary(mode, input.valueAsNumber, input.validity.valid);
+}
+
+function renderScreen(state: SettingsState, view: RenderView, focus?: FocusTarget): void {
+  const { dom, cardHost } = state.deps;
+  cardHost.hideCard();
+  dom["settings-view"].hidden = false;
+  dom["sample-settings"].hidden = !view.bank.variants.size;
+  const { sampling, examSamples } = view.sampling;
+  dom["sample-exam-questions"].disabled = !sampling.enabled;
+  dom["sample-questions"].checked = sampling.enabled;
+  dom["sample-exam-questions"].checked = examSamples.enabled;
+  if (!state.reviewFormDirty) {
+    const { mode, days, retry } = view.study.reviewSettings;
+    dom["review-mode"].value = mode;
+    dom["review-days"].value = String(days);
+    dom["same-session-retries"].checked = retry;
+    updateReviewIntervalPreview(dom);
+  }
+  if (focus) dom["settings-title"].focus();
+}
+
+function bindReviewFormEvents(state: SettingsState): void {
+  const { dom, store, sync, refreshStudy } = state.deps;
+  dom["review-mode"].addEventListener("change", () => {
+    const study = store.study();
+    if (!study) return;
+    const mode = readReviewMode(dom);
+    const nextDays =
+      study.reviewSettings.mode === mode
+        ? study.reviewSettings.days
+        : mode === "fixed"
+          ? intervals[0]
+          : defaultReviewSettings.days;
+    dom["review-days"].value = String(nextDays);
+    updateReviewIntervalPreview(dom);
+  });
+  dom["review-settings"].addEventListener("input", () => {
+    state.reviewFormDirty = true;
+    dom["review-settings-status"].textContent = "";
+    updateReviewIntervalPreview(dom);
+  });
+  dom["review-settings"].addEventListener("submit", event => {
+    event.preventDefault();
+    if (!store.study() || !dom["review-settings"].reportValidity()) return;
+    const result = store.saveReviewSettings({
+      mode: readReviewMode(dom),
+      days: dom["review-days"].valueAsNumber,
+      retry: dom["same-session-retries"].checked
+    });
+    const status = dom["review-settings-status"];
+    if (result === "stale") {
+      status.textContent = "Reload to use the current question bank before saving.";
+      return;
+    }
+    if (result !== "saved") return;
+    state.reviewFormDirty = false;
+    status.textContent = "Review schedule saved.";
+    refreshStudy();
+    sync.queue();
+  });
+}
+
+function handleImportedBank(deps: SettingsScreenDeps, file: Result<string, string>): void {
+  const { dom, loader, store, sync, refreshStudy } = deps;
+  if (!file.ok) {
+    dom["bank-status"].textContent = `Bank not loaded: ${file.error}`;
+    return;
+  }
+  const candidate = loader.decodeCustomBank(file.value);
+  if (!candidate.ok) {
+    dom["bank-status"].textContent = `Bank not loaded: ${candidate.error.message || "invalid JSON"}`;
+    return;
+  }
+  const saved = loader.saveCustomBank(candidate.value);
+  if (!saved && !dom["download-saved-bank"].hidden) {
+    dom["bank-status"].textContent =
+      "The browser could not save the replacement bank. Download the original to keep a copy.";
+    return;
+  }
+  dom["download-saved-bank"].hidden = true;
+  dom["download-bank"].hidden = false;
+  store.configure({ bank: candidate.value, custom: true, variants: noVariants }, "settings");
+  if (!saved) {
+    dom["bank-status"].textContent +=
+      " This browser could not persist the imported bank; it remains available in this tab.";
+  }
+  refreshStudy();
+  sync.queue();
+}
+
+function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
+  const { dom, store, loader, sync, refreshStudy } = deps;
+  const samplingBindings: readonly [HTMLInputElement, keyof SamplingPreferences][] = [
+    [dom["sample-questions"], "sampling"],
+    [dom["sample-exam-questions"], "examSamples"]
+  ];
+  for (const [checkbox, key] of samplingBindings) {
+    checkbox.addEventListener("change", () => {
+      if (store.setSampling(key, checkbox.checked) !== "saved") return;
+      refreshStudy();
+      sync.queue();
+    });
+  }
+  dom["download-bank"].addEventListener("click", () => {
+    if (!store.study()) return;
+    store.reconcile();
+    const bank = store.bank();
+    if (!bank) return;
+    downloadJson("questions.json", bank.bank);
+  });
+  dom["download-saved-bank"].addEventListener("click", () => {
+    const text = loader.readUnreadableBankText();
+    if (text !== null) downloadJsonText("saved-questions.json", text);
+  });
+  bindFileImport(dom["import-bank"], dom["bank-file"], result => {
+    handleImportedBank(deps, result);
+  });
+  dom["restore-bank"].addEventListener("click", () => {
+    if (loader.removeCustomBank()) deps.reloadPage();
+    else dom["bank-status"].textContent = "The browser could not restore the default bank.";
+  });
+}
+
+export function createSettingsScreen(deps: SettingsScreenDeps): SettingsScreenUi {
+  const state: SettingsState = { deps, reviewFormDirty: false };
+  const reset = () => {
+    state.reviewFormDirty = false;
+    deps.dom["review-settings-status"].textContent = "";
+  };
+  return {
+    screen: {
+      render: (view, focus) => {
+        renderScreen(state, view, focus);
+      },
+      hide: () => {
+        deps.dom["settings-view"].hidden = true;
+      },
+      focusTarget: () => deps.dom["settings-title"],
+      leave: reset
+    },
+    resetOnBankChange: reset,
+    bindEvents: () => {
+      bindReviewFormEvents(state);
+      bindBankAndSamplingEvents(deps);
+    }
+  };
+}

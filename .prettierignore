@@ -1,0 +1,5 @@
+/content/
+dist/
+package-lock.json
+tests/e2e/**/*-snapshots/
+.evidence/

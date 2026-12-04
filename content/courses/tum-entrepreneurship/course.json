@@ -1,0 +1,74 @@
+{
+  "id": "tum-entrepreneurship",
+  "title": "Entrepreneurship",
+  "examDate": "2026-12-11",
+  "lectureNames": {
+    "0": "Historical exam material",
+    "1": "Introduction",
+    "2": "Entrepreneurial personality",
+    "3": "Opportunity identification",
+    "4": "Opportunity development",
+    "5": "Arctis",
+    "6": "Beautechful",
+    "7": "Structuring opportunities / Business Model Canvas",
+    "8": "Funding for Innovators",
+    "10": "Resource mobilization and negotiation",
+    "11": "Entrepreneurial teams",
+    "12": "Circular economy",
+    "13": "Market entry and growth",
+    "14": "Course wrap-up"
+  },
+  "nameOnlyLectures": [0, 5, 6, 8, 12],
+  "paperNames": {
+    "W22": "Winter 2022/23",
+    "S23": "Summer 2023",
+    "W23": "Winter 2023/24",
+    "S24": "Summer 2024",
+    "W24": "Winter 2024/25",
+    "S25": "Summer 2025"
+  },
+  "sourceFiles": {
+    "slides": {
+      "1": "slides/L1.pdf",
+      "2": "slides/L2.pdf",
+      "3": "slides/L3.pdf",
+      "4": "slides/L4.pdf",
+      "5": "slides/L5.pdf",
+      "6": "slides/L6.pdf",
+      "7": "slides/L7.pdf",
+      "8": "slides/L8.pdf",
+      "10": "slides/L10.pdf",
+      "11": "slides/L11.pdf",
+      "12": "slides/L12.pdf",
+      "13": "slides/L13.pdf",
+      "14": "slides/L14.pdf"
+    },
+    "papers": {
+      "W22": "papers/W22.pdf",
+      "S23": "papers/S23.pdf",
+      "W23": "papers/W23.pdf",
+      "S24": "papers/S24.pdf",
+      "W24": "papers/W24.pdf",
+      "S25": "papers/S25.pdf"
+    }
+  },
+  "explanationOverrides": {
+    "W23-24": {
+      "signature": "W23-24-d3772d86",
+      "explanation": "The lecture defines entrepreneurship as discovering, evaluating and exploiting opportunities to create something new by mobilizing resources. The novelty in option C is part of that definition. Option B captures the three activities, but adds a profit requirement that the slide's definition omits."
+    }
+  },
+  "tour": {
+    "sampleQuestionId": "W23-27",
+    "slide": { "href": "slides/L4.pdf#page=11", "title": "Opportunity development and planning" },
+    "question": {
+      "stem": "Which Business Model Canvas block describes how a business earns money?",
+      "options": ["Customer Segments", "Revenue Streams", "Channels", "Key Resources"],
+      "answer": 1,
+      "slideExcerpt": "Revenue Streams describes the money a business earns from each customer segment.",
+      "correctFeedback": "Correct. Revenue Streams captures how the business gets paid.",
+      "incorrectFeedback": "The answer is Revenue Streams. The other blocks describe who you serve, how you reach them, or what you need.",
+      "assistedFeedback": "Practiced with slide. Revenue Streams is the answer. In Study, this card comes back for another try."
+    }
+  }
+}
