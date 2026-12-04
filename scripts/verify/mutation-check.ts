@@ -30,6 +30,16 @@ const corrupt = protocol(
 
 const mutations = [
   {
+    name: "paused reviews still appear in Study",
+    test: {
+      file: "review-pause.spec.ts",
+      title: "pause reviews keeps due dates intact across settings, the Due now control, tabs, and reload"
+    },
+    file: "src/client/core/scheduling.ts",
+    search: "isDue(record, day) ? !reviewsPaused : isUnseen(record)",
+    replace: "isDue(record, day) || isUnseen(record)"
+  },
+  {
     name: "first review interval 2 -> 3 days",
     test: study,
     file: "src/shared/progress.ts",

@@ -9,6 +9,7 @@ export interface PreferenceValues {
   readonly slidePreview: boolean | null;
   readonly shortcuts: boolean;
   readonly questionOrder: QuestionOrder;
+  readonly reviewsPaused: boolean;
   readonly chartView: ChartView | null;
   readonly tourSeen: boolean;
 }
@@ -28,6 +29,7 @@ const codecs: { readonly [K in PreferenceName]: Codec<PreferenceValues[K]> } = {
   },
   shortcuts: { decode: text => text !== "false", encode: String },
   questionOrder: { decode: text => (isOneOf(questionOrders, text) ? text : "slide"), encode: value => value },
+  reviewsPaused: flag,
   chartView: { decode: text => (isOneOf(chartViews, text) ? text : null), encode: value => value },
   tourSeen: { decode: text => text === "seen", encode: value => (value ? "seen" : null) }
 };
@@ -74,6 +76,7 @@ export function createPreferences(local: KeyValueStore, keys: StorageKeys): Pref
     slidePreview: cell("slidePreview"),
     shortcuts: cell("shortcuts"),
     questionOrder: cell("questionOrder"),
+    reviewsPaused: cell("reviewsPaused"),
     chartView: cell("chartView"),
     tourSeen: cell("tourSeen")
   };

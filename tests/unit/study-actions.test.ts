@@ -18,6 +18,7 @@ function setup(questions: Question[], studyOverrides: Partial<StudyState> = {}) 
     bank,
     sampling: defaultSamplingPreferences(),
     questionOrder: "slide",
+    reviewsPaused: false,
     course: sampleCourse,
     env: {
       now: () => 5000,
@@ -111,7 +112,7 @@ test("peeking a slide marks the subsequent attempt as assisted without scoring, 
   assert.equal(study.records["Q2"]?.lastResult, "needs-review");
 });
 
-test("free-response draft updates, reveal, self-rating, parking, unparking, and queue-tomorrow", () => {
+test("free-response draft updates, reveal, self-rating, parking and unparking", () => {
   const free = question("F1", { kind: "lecture", options: [], answer: null, selfAssess: true });
   const mcq = question("M1");
   const { study, act } = setup([free, mcq]);
@@ -144,10 +145,22 @@ test("free-response draft updates, reveal, self-rating, parking, unparking, and 
     closeParked: { focusId: undefined }
   });
   assert.equal(study.records["M1"].parked, false);
+});
 
+test("queueing tomorrow's reviews works in mixed practice and is ignored while paused", () => {
   const early = setup([question("E1")], {
     records: { E1: { firstSeen: "2026-12-01", due: "2026-12-02", syncReviewedAt: 10 } }
   });
+  const before = structuredClone(early.study.records);
+  assert.deepEqual(
+    applyStudyAction(
+      early.study,
+      { ...early.context, reviewsPaused: true, displayedCard: null },
+      { type: "queue-tomorrow" }
+    ),
+    { kind: "ignored" }
+  );
+  assert.deepEqual(early.study.records, before);
   const queued = early.act({ type: "queue-tomorrow" });
   assert.deepEqual(queued, {
     kind: "changed",

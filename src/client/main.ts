@@ -110,6 +110,7 @@ const controller = createStudyController({
   studySession,
   sync,
   questionOrder: () => preferences.get("questionOrder"),
+  reviewsPaused: () => preferences.get("reviewsPaused"),
   course,
   clock: systemClock,
   random,

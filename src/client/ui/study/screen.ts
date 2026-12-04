@@ -128,20 +128,39 @@ export function createStudyCardHost(dom: Dom, slides: SlideUi, course: CourseLab
   };
 }
 
+function restorePracticeFocus(
+  dom: Dom,
+  previous: { readonly inStudy: boolean; readonly cardChanged: boolean },
+  focus?: FocusTarget
+): void {
+  const card = dom["question-view"];
+  const visible = card.hidden ? dom["empty-view"] : card;
+  const active = card.ownerDocument.activeElement;
+  const focusWasLost = !visible.contains(active) || (active === dom["empty-action"] && dom["empty-action"].hidden);
+  const target = focus ?? (previous.inStudy && (previous.cardChanged || focusWasLost) ? "question-title" : undefined);
+  if (target) dom[card.hidden ? "empty-title" : target].focus();
+}
+
 export function createPracticeScreen(dom: Dom, host: StudyCardHost): Screen {
   return {
     render(view: RenderView, focus?: FocusTarget) {
       dom["parked-actions"].hidden = true;
+      const card = dom["question-view"];
+      const empty = dom["empty-view"];
+      const active = card.ownerDocument.activeElement;
+      const previous = {
+        inStudy: card.contains(active) || empty.contains(active),
+        cardChanged: host.currentCard()?.questionId !== view.card?.canonical.id
+      };
       if (view.card) {
-        dom["empty-view"].hidden = true;
+        empty.hidden = true;
         host.showCard(view.card, view);
-        if (focus) dom[focus].focus();
-        return;
+      } else {
+        host.hideCard();
+        empty.hidden = false;
+        renderEmpty(dom, selectEmptyView(view.bank, view.study, view.reviewsPaused));
       }
-      host.hideCard();
-      dom["empty-view"].hidden = false;
-      renderEmpty(dom, selectEmptyView(view.bank, view.study));
-      if (focus) dom["empty-title"].focus();
+      restorePracticeFocus(dom, previous, focus);
     },
     hide() {
       dom["empty-view"].hidden = true;

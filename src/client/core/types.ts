@@ -144,6 +144,7 @@ export interface Session {
   selected: number | null;
   feedback: Feedback | null;
   questionOrder?: QuestionOrder;
+  reviewsWerePaused?: boolean;
   openPeekId?: string | null;
   response?: string;
 }

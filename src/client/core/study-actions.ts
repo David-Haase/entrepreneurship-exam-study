@@ -58,6 +58,7 @@ export interface StudyActionContext {
   readonly bank: BankIndex;
   readonly sampling: SamplingPreferences;
   readonly questionOrder: QuestionOrder;
+  readonly reviewsPaused: boolean;
   readonly course: CourseLabels;
   readonly env: StudyEnv;
   readonly displayedCard: ActiveCard | null;
@@ -94,7 +95,13 @@ function sessionOf(study: StudyState, context: StudyActionContext): Session {
 }
 
 function retryContext(study: StudyState, context: StudyActionContext) {
-  return { study, bank: context.bank, random: context.env.random, sampling: context.sampling };
+  return {
+    study,
+    bank: context.bank,
+    random: context.env.random,
+    sampling: context.sampling,
+    reviewsPaused: context.reviewsPaused
+  };
 }
 
 function activeEntry(study: StudyState, context: StudyActionContext) {
@@ -285,7 +292,7 @@ function applyNext(study: StudyState, context: StudyActionContext): ActionOutcom
 }
 
 function applyQueueTomorrow(study: StudyState, context: StudyActionContext): ActionOutcome {
-  if (study.mode !== "practice") return ignored;
+  if (study.mode !== "practice" || context.reviewsPaused) return ignored;
   const early = tomorrowReviews(scopedQuestions(context.bank.questions, study), study.records, study.day);
   if (!early.length) return ignored;
   const now = context.env.now();

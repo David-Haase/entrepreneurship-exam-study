@@ -9,6 +9,7 @@ export const preferenceNames = [
   "slidePreview",
   "shortcuts",
   "questionOrder",
+  "reviewsPaused",
   "chartView",
   "tourSeen"
 ] as const;
@@ -18,7 +19,8 @@ const sharedPreferences: readonly PreferenceName[] = [
   "slidePreview",
   "sourcesOpen",
   "shortcuts",
-  "questionOrder"
+  "questionOrder",
+  "reviewsPaused"
 ];
 
 export interface ProfileKeys {
@@ -46,6 +48,7 @@ export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
       slidePreview: `${prefix}-slide-preview-v1`,
       shortcuts: `${prefix}-study-shortcuts-v1`,
       questionOrder: `${prefix}-question-order-v1`,
+      reviewsPaused: `${prefix}-reviews-paused-v1`,
       chartView: `${prefix}-chart-view-v1`,
       tourSeen: `${prefix}-quick-tour-v2`
     },

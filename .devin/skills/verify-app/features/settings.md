@@ -9,6 +9,7 @@ The Settings mode: the review schedule (synced), study preferences (remembered p
 - **Slide preview after answering.** `#settings-slide-preview`: `auto` (Desktop only), `true` (all screen sizes), `false` (off). End state: localStorage `tum-entrepreneurship-slide-preview-v1` `"true"`/`"false"`, removed for `auto`; `body` has class `slide-preview-enabled` when the preview is on for this screen. Behaviour of the preview itself: [slides.md](slides.md).
 - **Keyboard shortcuts.** `#settings-shortcuts`. End state: localStorage `tum-entrepreneurship-study-shortcuts-v1` `"false"`, no `aria-keyshortcuts` on study or tour buttons, keys do nothing, survives reload.
 - **New question order.** `#question-order`: `slide` (Slide order, default) or `shuffle` (Shuffle within lectures). End state: unseen cards later in the queue are reordered randomly inside each lecture (lectures stay in order); remembered in localStorage `tum-entrepreneurship-question-order-v1` across reloads and synced across tabs.
+- **Pause scheduled reviews.** `#settings-pause-reviews` mirrors the Pause or Resume button beside Due now. While paused, Study serves new cards and same-session retries. Due now still shows the waiting reviews. The setting is remembered across reloads and tabs in this browser.
 - **Scenario sample switches** `#sample-questions`, `#sample-exam-questions`: see [scenario-samples.md](scenario-samples.md). **Progress and devices** panel `#progress-tools`: see [sync.md](sync.md) and [data.md](data.md). **Question bank** card: see [data.md](data.md). `#open-tour`: see [quick-tour.md](quick-tour.md).
 
 ## How to get to it (user POV)
@@ -19,6 +20,7 @@ Sidebar → Settings (sliders icon); focus lands on `#settings-title`. The heade
 
 - `switchMode(page, "settings")`; `page.locator("#review-mode").selectOption("fixed")`, `#review-days` `.fill("5")`, `#same-session-retries` `.uncheck()`, `page.getByRole("button", { name: "Save review schedule" }).click()`.
 - Preferences: `#settings-show-sources` `.check()`, `#settings-slide-preview` `.selectOption("true")`, `#settings-shortcuts` `.uncheck()`, `#question-order` `.selectOption("shuffle")`.
+- Review pause: answer a question and advance the test clock to its due date. Use the Study button and Settings checkbox in separate tabs. Verify the count, the next card and the same due date after resuming. See `review-pause.spec.ts`.
 - Side effects: `expect.poll(async () => (await savedProgress(page))?.reviewSettings).toMatchObject({ mode: "fixed", days: 5, retry: false })`; `page.evaluate(key => localStorage.getItem(key), KEYS.sources)` (also `KEYS.slidePreview`, `KEYS.shortcuts`, `KEYS.questionOrder`); `reloadApp(page)` to prove persistence.
 - Spec reference: `settings-data.spec.ts` (review schedule, persistent question order, sources and slide preview); `study.spec.ts` and `tour.spec.ts` (shortcuts off); `slides-variants.spec.ts` and `navigation-parked.spec.ts` (preview preference per viewport).
 

@@ -112,12 +112,15 @@ export function orderNewQuestions(unseen: readonly Question[], order: QuestionOr
 export function availableInSession(
   item: DeepReadonly<SessionItem>,
   study: DeepReadonly<Pick<StudyState, "mode" | "day" | "records">>,
-  bank: Pick<BankIndex, "byId">
+  bank: Pick<BankIndex, "byId">,
+  reviewsPaused = false
 ): boolean {
   const question = bank.byId.get(item.id);
   if (!question) return false;
   const record = study.records[question.id];
-  return study.mode === "parked" || item.retry ? eligible(record, study.mode) : readyForStudy(record, study.day);
+  return study.mode === "parked" || item.retry
+    ? eligible(record, study.mode)
+    : readyForStudy(record, study.day, reviewsPaused);
 }
 
 function reorderableUnseen(item: SessionItem | undefined, study: StudyState, bank: BankIndex): Question | null {
@@ -202,15 +205,33 @@ export function prioritizeRequestedReviews(
   session.items = [...session.items.slice(0, pending), ...items, ...remaining];
 }
 
-function interleavePracticeQuestions(due: readonly Question[], unseen: readonly Question[]): Question[] {
-  const ordered: Question[] = [];
+function interleavePracticeItems<T>(due: readonly T[], unseen: readonly T[]): T[] {
+  const ordered: T[] = [];
   for (let index = 0; index < Math.max(due.length, unseen.length); index += 1) {
     const dueCard = due[index];
     const unseenCard = unseen[index];
-    if (dueCard) ordered.push(dueCard);
-    if (unseenCard) ordered.push(unseenCard);
+    if (dueCard !== undefined) ordered.push(dueCard);
+    if (unseenCard !== undefined) ordered.push(unseenCard);
   }
   return ordered;
+}
+
+export function restoreMixedPracticeOrder(session: Session, study: StudyState, bank: BankIndex): void {
+  const start = session.index + Number(Boolean(session.feedback || session.openPeekId || session.response));
+  const positions: number[] = [];
+  const due: SessionItem[] = [];
+  const unseen: SessionItem[] = [];
+  for (let index = start; index < session.items.length; index += 1) {
+    const item = session.items[index];
+    if (!item || item.retry || !availableInSession(item, study, bank)) continue;
+    positions.push(index);
+    const group = isDue(study.records[item.id], study.day) ? due : unseen;
+    group.push(item);
+  }
+  interleavePracticeItems(due, unseen).forEach((item, index) => {
+    const position = positions[index];
+    if (position !== undefined) session.items[position] = item;
+  });
 }
 
 export function startPracticeSession(study: StudyState, bank: BankIndex, options: OrderOptions): Session {
@@ -228,7 +249,7 @@ export function startPracticeSession(study: StudyState, bank: BankIndex, options
   );
   const dueDate = (question: Question) => study.records[question.id]?.due || study.day;
   due.sort((a, b) => dueDate(a).localeCompare(dueDate(b)));
-  const ordered = [...requested, ...interleavePracticeQuestions(due, unseen)];
+  const ordered = [...requested, ...interleavePracticeItems(due, unseen)];
   const items = ordered.map(question =>
     createSessionItem(question, {
       retry: false,
