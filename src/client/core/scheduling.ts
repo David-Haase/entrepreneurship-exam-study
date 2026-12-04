@@ -1,7 +1,15 @@
 import { isProgressQuestion, isUnscored, questionFormat } from "./bank.ts";
 import { calendarDate, localDay } from "./dates.ts";
 import { intervals, mergeFirstRecalls, mergeStudyActivity, nextStamp } from "./records.ts";
-import type { DeepReadonly, Mode, ProgressRecord, Question, ReviewResult, ReviewSettings } from "./types.ts";
+import type {
+  Mode,
+  ProgressRecord,
+  Question,
+  ReadonlyRecord,
+  ReadonlyRecords,
+  ReviewResult,
+  ReviewSettings
+} from "./types.ts";
 
 export const establishedRecallDays = 2;
 
@@ -38,9 +46,6 @@ export interface StudyTotals {
   readonly repeated: number;
   readonly recalled: number;
 }
-
-type ReadonlyRecord = DeepReadonly<ProgressRecord>;
-type ReadonlyRecords = Readonly<Record<string, ReadonlyRecord | undefined>>;
 
 export function reviewRequested(record: ReadonlyRecord | undefined): boolean {
   return (record?.reviewRequestedAt || 0) > (record?.syncReviewedAt || 0);

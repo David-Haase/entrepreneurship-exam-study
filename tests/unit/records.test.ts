@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createBankIndex, noVariants } from "../../src/client/core/bank.ts";
 import {
   mergeProgressData,
   progressSnapshot,
@@ -18,8 +19,9 @@ import {
   mergeStudyActivity,
   normalizeProgressRecord
 } from "../../src/client/core/records.ts";
+import { nextSchedule, recordAttempt } from "../../src/client/core/scheduling.ts";
 import type { ProgressRecord } from "../../src/client/core/types.ts";
-import { indexOf } from "./fakes.ts";
+import { indexOf, question, testBank } from "./fakes.ts";
 
 const bank = indexOf();
 const signature = (id: string) => bank.signatures[id] ?? "";
@@ -218,4 +220,64 @@ test("merging an __proto__ question id keeps it as ordinary data on a null-proto
   assert.equal(Object.getPrototypeOf(merged.data.records), null);
   assert.deepEqual(merged.data.records["__proto__"], { recallAttempts: 1 });
   assert.equal(({} as Record<string, unknown>)["recallAttempts"], undefined);
+});
+
+test("scenario-samples pseudo-record round-trips on the course bank and is ignored on other banks", () => {
+  const updatedSampling = {
+    sampling: { enabled: false, updatedAt: 250 },
+    examSamples: { enabled: true, updatedAt: 300 }
+  };
+  assert.equal(progressSnapshot(data({}), bank)["@study/scenario-samples"], undefined);
+
+  const snapshot = progressSnapshot({ ...data({}), sampling: updatedSampling }, bank);
+  assert.deepEqual(snapshot["@study/scenario-samples"], {
+    signature: "study-scenario-samples/v1",
+    record: updatedSampling
+  });
+
+  const roundTripped = mergeProgressData(data({}), snapshotToIncoming(snapshot, bank));
+  assert.equal(roundTripped.samplingChanged, true);
+  assert.deepEqual(roundTripped.data.sampling, updatedSampling);
+
+  const foreignBank = createBankIndex(
+    { bank: { ...testBank, id: "custom-bank" }, custom: true, variants: noVariants },
+    { id: testBank.id, aliases: undefined }
+  );
+  assert.equal(
+    progressSnapshot({ ...data({}), sampling: updatedSampling }, foreignBank)["@study/scenario-samples"],
+    undefined
+  );
+  assert.deepEqual(snapshotToIncoming(snapshot, foreignBank).sampling, {});
+});
+
+test("every field written by recordAttempt and nextSchedule survives normalizeProgressRecord", () => {
+  const plan = { day: "2026-12-01", reviewSettings: defaultReviewSettings, consolidationDay: "2026-12-20" };
+  let attemptId = 0;
+  const base = {
+    day: "2026-12-01",
+    mode: "practice" as const,
+    now: 10_000,
+    retry: false,
+    nextAttemptId: () => `tab-${String(++attemptId)}`,
+    plan
+  };
+  const mcq = question("Q1");
+  const correct = recordAttempt(undefined, mcq, { ...base, hard: false, result: "correct" });
+  assert.ok(correct);
+  assert.deepEqual(normalizeProgressRecord({ ...correct }), correct);
+
+  const incorrect = recordAttempt(correct, mcq, {
+    ...base,
+    day: "2026-12-02",
+    now: 20_000,
+    retry: true,
+    plan: { ...plan, day: "2026-12-02" },
+    hard: true,
+    result: "incorrect"
+  });
+  assert.ok(incorrect);
+  assert.deepEqual(normalizeProgressRecord({ ...incorrect }), incorrect);
+
+  const rescheduled = nextSchedule(incorrect, true, { ...plan, day: "2026-12-03" });
+  assert.deepEqual(normalizeProgressRecord({ ...rescheduled }), rescheduled);
 });

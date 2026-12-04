@@ -1,4 +1,4 @@
-import type { SlidePreviewView } from "../../core/card-view.ts";
+import type { SlidePreviewView } from "../../core/card-controls.ts";
 import type { SlidePreviewAsset, SourceLink } from "../../core/sources.ts";
 import type { Dom } from "../dom.ts";
 

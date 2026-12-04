@@ -1,4 +1,4 @@
-// The bank fingerprint and storage ids: changing either resets revisions, signatures or browser storage keys.
+import { emptyDict } from "../../shared/decode.ts";
 import type { Question } from "./types.ts";
 
 export function stableStringify(value: unknown): string {
@@ -13,7 +13,6 @@ export function stableStringify(value: unknown): string {
   return JSON.stringify(value);
 }
 
-/** FNV-1a over the stable text: of a whole bank (its revision) or of `{ id, question }` (one question's signature). */
 export function bankIdentity(bank: { readonly id: unknown; readonly question?: Question }): string {
   const source = stableStringify(bank);
   let hash = 2166136261;
@@ -32,15 +31,15 @@ export function encodeStorageId(id: string): string {
   return codeUnits.join("");
 }
 
-/** Maps each question id to its content signature, applying preserved aliases where configured. */
 export function questionSignatures(
   questions: readonly Question[],
   aliases?: Readonly<Record<string, string>>
 ): Record<string, string> {
-  return Object.fromEntries(
-    questions.map(question => {
-      const signature = bankIdentity({ id: question.id, question });
-      return [question.id, aliases?.[signature] || signature];
-    })
-  );
+  const signatures = emptyDict<string>();
+  for (const question of questions) {
+    const signature = bankIdentity({ id: question.id, question });
+    signatures[question.id] =
+      (aliases && Object.hasOwn(aliases, signature) ? aliases[signature] : undefined) || signature;
+  }
+  return signatures;
 }

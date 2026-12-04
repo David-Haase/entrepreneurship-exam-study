@@ -1,5 +1,3 @@
-// The tab view: what one tab shows (mode, filters, queues, drafts). It is saved per tab in sessionStorage and
-// restored only for the bank revision it was saved with.
 import {
   emptyDict,
   invalid,
@@ -15,16 +13,17 @@ import {
   type Result
 } from "../../shared/decode.ts";
 import type { BankIndex } from "./bank.ts";
-import type {
-  Draft,
-  Feedback,
-  HistorySort,
-  Mode,
-  ParkedSort,
-  QuestionOrder,
-  Session,
-  SessionItem,
-  TabView
+import {
+  questionOrders,
+  type Draft,
+  type Feedback,
+  type HistorySort,
+  type Mode,
+  type ParkedSort,
+  type QuestionOrder,
+  type Session,
+  type SessionItem,
+  type TabView
 } from "./types.ts";
 
 export const historySorts: readonly HistorySort[] = [
@@ -38,8 +37,6 @@ export const historySorts: readonly HistorySort[] = [
 export const parkedSorts: readonly ParkedSort[] = ["recent", "oldest", "lecture", "attempts"];
 const restoredModes: readonly Mode[] = ["parked", "history", "settings"];
 export const origins = ["all", "original", "generated", "lecture"] as const;
-const questionOrders = ["slide", "shuffle"] as const;
-/** The saved fields, in the order of the stored text. */
 const viewFields = [
   "day",
   "mode",
@@ -72,7 +69,6 @@ export function createTabView(): TabView {
   };
 }
 
-/** Sets `target[key]` when `value` passes `guard`; false when the value is present but invalid. */
 function optionalField<T, K extends keyof T>(
   target: T,
   key: K,
@@ -136,7 +132,6 @@ function decodeSession(value: unknown): Session | null {
   return valid.every(Boolean) ? session : null;
 }
 
-/** The practice queues and the parked queue; an invalid queue is dropped and starts again. */
 function restoreSessions(value: unknown): Dict<Session> {
   const sessions: Dict<Session> = {};
   for (const [key, saved] of Object.entries(isObject(value) ? value : {})) {
@@ -176,7 +171,6 @@ function restorePeeks(value: unknown, signatureIfUnchanged: (id: string) => stri
 
 type Filters = Pick<TabView, "mode" | "lecture" | "origin" | "paper">;
 
-/** Mode and filters, kept for the same revision and across revisions of the course's bank. */
 function restoreFilters(saved: Readonly<Dict<unknown>>, bank: ViewBank, keep: boolean): Filters {
   if (!keep) return { mode: "practice", lecture: "all", origin: "all", paper: "all" };
   const { mode, lecture, origin, paper } = saved;
@@ -188,19 +182,15 @@ function restoreFilters(saved: Readonly<Dict<unknown>>, bank: ViewBank, keep: bo
   };
 }
 
-/** Question id → its signature, if it has the one it had when the view was saved. */
 function unchangedSignatures(saved: Readonly<Dict<unknown>>, bank: ViewBank) {
-  const previous = isObject(saved["questionSignatures"]) ? saved["questionSignatures"] : {};
+  const previous = isObject(saved["questionSignatures"]) ? saved["questionSignatures"] : emptyDict();
   return (id: string): string | null => {
+    if (!Object.hasOwn(bank.signatures, id) || !Object.hasOwn(previous, id)) return null;
     const signature = bank.signatures[id];
     return signature !== undefined && previous[id] === signature ? signature : null;
   };
 }
 
-/**
- * The saved view of this tab. Queues come back only for the same bank revision; mode and filters also for a new
- * revision of the course's bank; drafts and peeks for every question whose signature did not change.
- */
 export function restoreTabView(value: unknown, bank: ViewBank): TabView {
   const saved = isObject(value) ? value : {};
   const sameRevision = saved["bankRevision"] === bank.revision;
@@ -218,7 +208,6 @@ export function restoreTabView(value: unknown, bank: ViewBank): TabView {
   };
 }
 
-/** The sessionStorage text of this tab's view. */
 export function tabViewText(view: TabView, bank: Pick<BankIndex, "revision" | "signatures">): string {
   const fields = Object.fromEntries(viewFields.map(field => [field, view[field]]));
   return JSON.stringify({ ...fields, bankRevision: bank.revision, questionSignatures: bank.signatures });

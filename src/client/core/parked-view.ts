@@ -1,7 +1,7 @@
 import { questionFormat, type BankIndex } from "./bank.ts";
 import { lectureDisplayName, originText, plural, type CourseLabels } from "./labels.ts";
 import { compareLectures, lecturePage } from "./queue.ts";
-import type { Bank, DeepReadonly, ParkedSort, ProgressRecord, Question, QuestionKind } from "./types.ts";
+import type { Bank, ParkedSort, Question, QuestionKind, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
 
 export interface ParkedFilter {
   readonly query: string;
@@ -20,9 +20,6 @@ export interface ParkedSelection {
   readonly total: number;
   readonly summaryText: string;
 }
-
-type ReadonlyRecord = DeepReadonly<ProgressRecord>;
-type ReadonlyRecords = Readonly<Record<string, ReadonlyRecord | undefined>>;
 
 interface ParkedEntry {
   readonly question: Question;

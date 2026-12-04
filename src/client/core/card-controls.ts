@@ -7,6 +7,12 @@ import { canReviewAgain, type ActiveCard } from "./session.ts";
 import { primarySlide, slidePreviewAsset, type Citations, type SlidePreviewAsset, type SourceLink } from "./sources.ts";
 import type { CardContext, DeepReadonly, Feedback, StudyState } from "./types.ts";
 
+export const controlShortcuts = {
+  expand: { key: "F", title: "Expand slide (F)" },
+  reviewAgain: { key: "R", title: "Press R to review again" },
+  next: { key: "Enter Space", title: "Enter or Space" }
+} as const;
+
 export interface SlidePreviewView {
   readonly visible: boolean;
   readonly peekOpen: boolean;
@@ -112,16 +118,16 @@ function selectActionControls(
   const isParked = context.kind === "session" && context.mode === "parked";
   return {
     reviewAgainHidden: context.kind !== "session" || !canReviewAgain(question, context.session, study),
-    reviewAgainShortcut: shortcut(flags.shortcuts, "R"),
-    reviewAgainTitle: shortcut(flags.shortcuts, "Press R to review again"),
+    reviewAgainShortcut: shortcut(flags.shortcuts, controlShortcuts.reviewAgain.key),
+    reviewAgainTitle: shortcut(flags.shortcuts, controlShortcuts.reviewAgain.title),
     nextHidden: context.kind === "history" || !flags.answered || awaiting,
     nextLabel: isLastParked(context, study) ? "Back to Parked" : "Next question",
-    nextShortcut: shortcut(flags.shortcuts, "Enter Space"),
-    nextTitle: shortcut(flags.shortcuts, "Enter or Space"),
+    nextShortcut: shortcut(flags.shortcuts, controlShortcuts.next.key),
+    nextTitle: shortcut(flags.shortcuts, controlShortcuts.next.title),
     parkHidden: context.kind === "history" || awaiting,
     parkLabel: isParked ? "Unpark question" : "Park for later",
-    expandShortcut: shortcut(flags.shortcuts, "F"),
-    expandTitle: shortcut(flags.shortcuts, "Expand slide (F)")
+    expandShortcut: shortcut(flags.shortcuts, controlShortcuts.expand.key),
+    expandTitle: shortcut(flags.shortcuts, controlShortcuts.expand.title)
   };
 }
 

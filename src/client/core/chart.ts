@@ -1,7 +1,7 @@
 import { calendarDate, localDay, shortDayFormatter, timeFormatter, weekdayFormatter } from "./dates.ts";
 import { chartViewTitles, plural, recallAccuracy } from "./labels.ts";
 import { activityTypes, recallTrendDays } from "./records.ts";
-import type { ActivityType, ChartView, DeepReadonly, ProgressRecord, Question } from "./types.ts";
+import type { ActivityType, ChartView, Question, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
 
 export interface DayActivityStats {
   readonly day: string;
@@ -93,8 +93,6 @@ export type ChartLayout =
       readonly points: readonly PlotPoint[];
     };
 
-type ReadonlyRecords = Readonly<Record<string, DeepReadonly<ProgressRecord> | undefined>>;
-
 interface MutableDayStats {
   readonly day: string;
   attempts: number;
@@ -127,10 +125,7 @@ function emptyWindow(day: string, days: number): Map<string, MutableDayStats> {
   return byDay;
 }
 
-function addCardActivity(
-  record: DeepReadonly<ProgressRecord> | undefined,
-  byDay: ReadonlyMap<string, MutableDayStats>
-): number {
+function addCardActivity(record: ReadonlyRecord | undefined, byDay: ReadonlyMap<string, MutableDayStats>): number {
   let added = 0;
   for (const [day, events] of Object.entries(record?.activityByDay ?? {})) {
     const stats = byDay.get(day);
@@ -145,7 +140,7 @@ function addCardActivity(
 }
 
 function addCardRecalls(
-  record: DeepReadonly<ProgressRecord> | undefined,
+  record: ReadonlyRecord | undefined,
   byDay: ReadonlyMap<string, MutableDayStats>,
   todayDay: string,
   today: [number, boolean][]

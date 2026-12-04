@@ -1,5 +1,3 @@
-// The owner of the active bank and of this tab's study state. It loads them, saves them under the cross-tab lock,
-// takes in other tabs' saves and remote progress through the single merge engine, and notifies the UI through hooks.
 import type { Dict } from "../../shared/decode.ts";
 import { createBankIndex, noVariants, type BankIndex, type BankSource, type CourseBank } from "../core/bank.ts";
 import { bankIdentity } from "../core/fingerprint.ts";
@@ -28,24 +26,21 @@ import {
   loadProgress,
   readProgress,
   readSampling,
-  storedText,
   writeSampling,
   writeTabState,
   type LoadReport,
-  type PersistStatus
+  type PersistState,
+  type PersistStatus,
+  type StoredRead
 } from "./local-progress.ts";
 import type { BrowserStorage, Clock } from "./ports.ts";
 import { createSaveQueue, type SaveQueue } from "./save-queue.ts";
 import type { ProfileKeys, StorageKeys } from "./storage-keys.ts";
 
 export interface StoreHooks {
-  /** A bank was configured; `study()` is a new state and the bank's UI needs rebuilding. */
   bankConfigured(bank: BankIndex, report: LoadReport): void;
-  /** Another tab saved progress of another bank revision: this tab must reload before it may save. */
   staleTab(): void;
-  /** Whether localStorage is accepting writes (false when browser storage is blocked or full). */
   storageSaved(saved: boolean): void;
-  /** Stored progress could not be decoded and was left untouched in localStorage. */
   corruptStorage?(key: string, message: string): void;
 }
 
@@ -55,14 +50,11 @@ export interface ProgressStoreDeps {
   readonly device: { key(): string };
   readonly course: CourseBank;
   readonly clock: Pick<Clock, "now">;
-  /** The imported bank another tab may have switched to. */
   storedCustomBank(): Bank | null;
-  /** Reports a save that failed with a programming error. */
   readonly report: (error: unknown) => void;
   readonly hooks: StoreHooks;
 }
 
-/** What `reconcile` found in storage: nothing new, merged progress, a bank switch, or another bank revision. */
 export type ReconcileResult = "same" | "merged" | "reconfigured" | "stale";
 
 export interface MergeSummary {
@@ -74,15 +66,14 @@ export interface MergeSummary {
 export type ImportResult =
   { readonly kind: "wrong-file" } | { readonly kind: "stale" } | ({ readonly kind: "merged" } & MergeSummary);
 
-export type ActionResult = "saved" | "stale" | "invalid" | "unavailable";
+export type ReviewSettingsResult = "saved" | "stale" | "invalid";
+export type SamplingResult = "saved" | "stale" | "unavailable";
 
 export interface ProgressStore {
   bank(): BankIndex | null;
-  /** The sealed study state of this tab, replaced only by `configure`. */
   study(): StudyState | null;
   sampling(): SamplingPreferences;
   persistStatus(): PersistStatus;
-  /** Whether another tab moved to another bank revision; then nothing is saved or synced. */
   isStale(): boolean;
   configure(source: BankSource, initialMode?: Mode): void;
   save(): void;
@@ -92,26 +83,22 @@ export interface ProgressStore {
   snapshot(): Dict<SnapshotEntry>;
   exportProgress(): ProgressFile | null;
   importProgress(value: unknown): ImportResult;
-  saveReviewSettings(choice: Omit<ReviewSettings, "updatedAt">): ActionResult;
-  setSampling(name: keyof SamplingPreferences, enabled: boolean): ActionResult;
+  saveReviewSettings(choice: Omit<ReviewSettings, "updatedAt">): ReviewSettingsResult;
+  setSampling(name: keyof SamplingPreferences, enabled: boolean): SamplingResult;
 }
 
-/** The state of one configured bank; `configure` replaces it whole. */
 interface Active {
   readonly bank: BankIndex;
   readonly keys: ProfileKeys;
   readonly study: StudyState;
   readonly queue: SaveQueue;
   sampling: SamplingPreferences;
-  lastStored: string | null | undefined;
-  status: PersistStatus;
-  reportedCorrupt: string | null;
+  persist: PersistState;
   stale: boolean;
 }
 
 const unchanged: MergeSummary = { changed: false, matched: 0, settingsChanged: false };
 
-/** Merges into the active state, updating its records and review settings in place. */
 function commit(target: Active, incoming: IncomingProgress): MergeResult {
   const { study } = target;
   const local = { records: study.records, reviewSettings: study.reviewSettings, sampling: target.sampling };
@@ -128,16 +115,15 @@ const summary = ({ changed, matched, settingsChanged }: MergeResult): MergeSumma
   settingsChanged
 });
 
-/** The mutable state of one store instance; the functions below take it explicitly. */
 interface Store {
   readonly deps: ProgressStoreDeps;
   active: Active | null;
 }
 
 function reportCorrupt({ deps }: Store, target: Active, text: string, message: string): void {
-  if (target.reportedCorrupt === text) return;
-  target.reportedCorrupt = text;
-  deps.hooks.corruptStorage?.(target.keys.progress, message);
+  const alreadyReported = target.persist.kind === "corrupt-storage" && target.persist.text === text;
+  target.persist = { kind: "corrupt-storage", text, message };
+  if (!alreadyReported) deps.hooks.corruptStorage?.(target.keys.progress, message);
 }
 
 function mergeLocalSampling({ deps }: Store, target: Active): boolean {
@@ -152,29 +138,33 @@ function storeSampling(store: Store, target: Active): void {
   writeSampling(store.deps.storage.local, target.bank, target.keys, target.sampling);
 }
 
-/**
- * Writes the progress document; runs under the lock and re-reads first, so a save never overwrites another tab's
- * write or a document it cannot read. Returns the new status, or null when another revision owns the document.
- */
+function matchesStoredText(persist: PersistState, text: string | null): boolean {
+  return persist.kind === "ok" && persist.text === text;
+}
+
 function writeLocked(store: Store, target: Active): PersistStatus | null {
   const { local, session } = store.deps.storage;
   const read = readProgress(local, target.keys.progress);
-  if (read.kind === "unreadable") return "storage-unavailable";
+  if (read.kind === "unreadable") {
+    target.persist = { kind: "storage-unavailable" };
+    return "storage-unavailable";
+  }
   if (read.kind === "corrupt") {
     reportCorrupt(store, target, read.text, read.message);
     return "corrupt-storage";
   }
-  const text = storedText(read);
-  if (text !== target.lastStored && read.kind === "progress") {
+  const text = read.kind === "absent" ? null : read.text;
+  if (!matchesStoredText(target.persist, text) && read.kind === "progress") {
     const revision = read.progress.bankRevision;
     if (revision !== null && revision !== target.bank.revision) return null;
     commit(target, storedToIncoming(read.progress, target.bank));
   }
   const serialized = storedProgressText(target.study, target.bank);
-  if (text !== serialized && !local.write(target.keys.progress, serialized).ok) return "storage-unavailable";
-  target.lastStored = serialized;
-  target.reportedCorrupt = null;
-  // The pending copy is redundant now; if it cannot be removed, the next load merges identical progress.
+  if (text !== serialized && !local.write(target.keys.progress, serialized).ok) {
+    target.persist = { kind: "storage-unavailable" };
+    return "storage-unavailable";
+  }
+  target.persist = { kind: "ok", text: serialized };
   session.remove(target.keys.pending);
   return "ok";
 }
@@ -183,14 +173,13 @@ function saveLocked(store: Store, target: Active): void {
   if (target !== store.active || target.stale) return;
   const status = writeLocked(store, target);
   if (status === null) return;
-  target.status = status;
   store.deps.hooks.storageSaved(status !== "storage-unavailable");
 }
 
 function save({ deps, active: target }: Store): void {
   if (!target || target.stale) return;
   const text = storedProgressText(target.study, target.bank);
-  const needsSave = text !== target.lastStored;
+  const needsSave = !matchesStoredText(target.persist, text);
   const view = tabViewText(target.study, target.bank);
   writeTabState(deps.storage.session, target.keys, view, needsSave ? text : null);
   if (needsSave) target.queue.request();
@@ -215,17 +204,14 @@ function configure(store: Store, source: BankSource, initialMode?: Mode): void {
       deps.report
     ),
     sampling: loaded.sampling,
-    lastStored: loaded.lastStored,
-    status: loaded.status,
-    reportedCorrupt: null,
+    persist: loaded.persist,
     stale: false
   };
   store.active = next;
-  if (loaded.corrupt) reportCorrupt(store, next, loaded.corrupt.text, loaded.corrupt.message);
+  if (loaded.persist.kind === "corrupt-storage") deps.hooks.corruptStorage?.(keys.progress, loaded.persist.message);
   deps.hooks.bankConfigured(bank, loaded.report);
 }
 
-/** Another tab saved another revision: follow it if it imported a bank this tab can load, else stop saving. */
 function followRevision(store: Store, target: Active, revision: string): "reconfigured" | "stale" {
   const custom = store.deps.storedCustomBank();
   if (custom && custom.id === target.bank.bank.id && bankIdentity(custom) === revision) {
@@ -237,13 +223,26 @@ function followRevision(store: Store, target: Active, revision: string): "reconf
   return "stale";
 }
 
-function mergeStored(store: Store, target: Active, stored: StoredProgress | null): boolean | "reconfigured" | "stale" {
+function mergeStored(store: Store, target: Active, stored: StoredProgress | null): ReconcileResult {
   if (stored?.bankRevision && stored.bankRevision !== target.bank.revision)
     return followRevision(store, target, stored.bankRevision);
   target.stale = false;
-  if (target.status === "corrupt-storage") target.status = "ok";
-  target.reportedCorrupt = null;
-  return stored ? commit(target, storedToIncoming(stored, target.bank)).changed : false;
+  return stored && commit(target, storedToIncoming(stored, target.bank)).changed ? "merged" : "same";
+}
+
+function reconcileProgressRead(store: Store, target: Active, read: StoredRead): ReconcileResult {
+  if (read.kind === "unreadable") return "same";
+  if (read.kind === "corrupt") {
+    reportCorrupt(store, target, read.text, read.message);
+    return "same";
+  }
+  const text = read.kind === "absent" ? null : read.text;
+  if (matchesStoredText(target.persist, text)) return "same";
+  const outcome = mergeStored(store, target, read.kind === "progress" ? read.progress : null);
+  if (outcome !== "reconfigured" && target.persist.kind !== "storage-unavailable") {
+    target.persist = { kind: "ok", text };
+  }
+  return outcome;
 }
 
 function reconcile(store: Store): ReconcileResult {
@@ -251,16 +250,9 @@ function reconcile(store: Store): ReconcileResult {
   if (!target) return "same";
   const samplingChanged = mergeLocalSampling(store, target);
   const read = readProgress(store.deps.storage.local, target.keys.progress);
-  let outcome: boolean | "reconfigured" | "stale" = false;
-  if (read.kind === "corrupt") {
-    target.status = "corrupt-storage";
-    reportCorrupt(store, target, read.text, read.message);
-  } else if (read.kind !== "unreadable" && storedText(read) !== target.lastStored) {
-    target.lastStored = storedText(read);
-    outcome = mergeStored(store, target, read.kind === "progress" ? read.progress : null);
-  }
-  if (typeof outcome === "string") return outcome;
-  return outcome || samplingChanged ? "merged" : "same";
+  const outcome = reconcileProgressRead(store, target, read);
+  if (outcome === "reconfigured" || outcome === "stale") return outcome;
+  return outcome === "merged" || samplingChanged ? "merged" : "same";
 }
 
 function mergeRemote(store: Store, entries: Readonly<Dict<unknown>>): MergeSummary {
@@ -277,7 +269,6 @@ function snapshot({ active }: Store): Dict<SnapshotEntry> {
   return progressSnapshot({ records: study.records, reviewSettings: study.reviewSettings, sampling }, bank);
 }
 
-/** Takes in other tabs' saves first; the caller then acts unless the tab is stale. */
 function current(store: Store): Active | null {
   reconcile(store);
   return store.active;
@@ -292,7 +283,7 @@ function importProgress(store: Store, value: unknown): ImportResult {
   return { kind: "merged", ...mergeRemote(store, file.value.records) };
 }
 
-function saveReviewSettings(store: Store, choice: Omit<ReviewSettings, "updatedAt">): ActionResult {
+function saveReviewSettings(store: Store, choice: Omit<ReviewSettings, "updatedAt">): ReviewSettingsResult {
   const target = current(store);
   if (!target || target.stale) return "stale";
   const updatedAt = nextStamp(store.deps.clock.now(), target.study.reviewSettings.updatedAt);
@@ -302,7 +293,7 @@ function saveReviewSettings(store: Store, choice: Omit<ReviewSettings, "updatedA
   return "saved";
 }
 
-function setSampling(store: Store, name: keyof SamplingPreferences, enabled: boolean): ActionResult {
+function setSampling(store: Store, name: keyof SamplingPreferences, enabled: boolean): SamplingResult {
   const target = current(store);
   if (!target?.bank.variants.size) return "unavailable";
   if (target.stale) return "stale";
@@ -320,7 +311,7 @@ export function createProgressStore(deps: ProgressStoreDeps): ProgressStore {
     bank: () => store.active?.bank ?? null,
     study: () => store.active?.study ?? null,
     sampling: () => store.active?.sampling ?? defaultSamplingPreferences(),
-    persistStatus: () => store.active?.status ?? "ok",
+    persistStatus: () => store.active?.persist.kind ?? "ok",
     isStale: () => store.active?.stale ?? false,
     configure: (source, initialMode) => {
       configure(store, source, initialMode);

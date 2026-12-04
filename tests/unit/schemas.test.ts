@@ -11,14 +11,11 @@ import { restoreTabView } from "../../src/client/core/view-state.ts";
 import { decodeCourseMeta } from "../../src/shared/course.ts";
 import {
   array,
-  boolean,
   decodeJson,
-  guard,
+  guardBy,
   integer,
-  literal,
   nullable,
   object,
-  oneOf,
   optional,
   parseJson,
   record,
@@ -74,12 +71,11 @@ test("every decoder answers malformed input with a value, never an exception", (
   assert.equal(({} as Record<string, unknown>)["polluted"], undefined);
 });
 
-test("shared decoder combinators report exact paths, syntax vs shape, extra keys and guard identity", () => {
+test("shared decoder combinators report exact paths, syntax vs shape, extra keep/reject, and guardBy identity", () => {
   const schema = object(
     {
-      version: literal(1),
-      mode: oneOf(["a", "b"] as const),
-      flag: optional(boolean),
+      version: refine(integer, n => n === 1, "expected 1"),
+      flag: optional(text),
       note: nullable(text),
       counts: record(refine(integer, n => n >= 0, "must be non-negative")),
       questions: array(object({ options: array(text) }, { extra: "reject" }))
@@ -93,7 +89,6 @@ test("shared decoder combinators report exact paths, syntax vs shape, extra keys
 
   const nested = schema({
     version: 1,
-    mode: "a",
     note: null,
     counts: { one: 1 },
     questions: [{ options: ["ok"] }, { options: ["ok"] }, { options: ["ok"] }, { options: ["ok", 42] }]
@@ -103,14 +98,23 @@ test("shared decoder combinators report exact paths, syntax vs shape, extra keys
     error: { kind: "shape", path: "questions[3].options[1]", message: "expected a string" }
   });
 
-  const extra = schema({ version: 1, mode: "a", note: null, counts: {}, questions: [], stray: true });
+  const extra = schema({ version: 1, note: null, counts: {}, questions: [], stray: true });
   assert.equal(extra.ok, false);
   assert.equal(extra.error.kind, "shape");
   assert.equal(extra.error.path, "stray");
   assert.match(extra.error.message, /stray/);
 
-  const original = { version: 1, mode: "b", note: "hi", counts: { a: 2 }, questions: [{ options: ["x"] }] };
-  const guarded = guard(schema)(original);
+  const kept = object(
+    { known: text },
+    { extra: "keep" }
+  )(JSON.parse('{"known":"ok","extra":42,"__proto__":{"polluted":true}}') as unknown);
+  assert.ok(kept.ok);
+  assert.equal(kept.value.known, "ok");
+  assert.equal((kept.value as Record<string, unknown>)["extra"], 42);
+  assert.equal(({} as Record<string, unknown>)["polluted"], undefined);
+
+  const original = { version: 1 };
+  const guarded = guardBy<typeof original>(value => (value === original ? null : "mismatch"))(original);
   assert.ok(guarded.ok);
   assert.equal(guarded.value, original);
 });
@@ -157,10 +161,44 @@ test("bank problems keep the messages the import shows", () => {
       { ...testBank, questions: [question("Q1", { answer: 4 })] },
       "Q1: answer must be null or a valid zero-based option index."
     ],
-    [{ ...testBank, questions: [question("Q1", { figure: "a/../b.png" })] }, "Q1: figure must be a safe relative path."]
+    [
+      { ...testBank, questions: [question("Q1", { figure: "a/../b.png" })] },
+      "Q1: figure must be a safe relative path."
+    ],
+    [{ ...testBank, questions: [{ ...question("Q1"), kind: ["lecture"] }] }, "Q1: invalid kind."],
+    [
+      { ...testBank, preservedProgressSignatures: { a: 1 } },
+      "preservedProgressSignatures must map signatures to strings."
+    ],
+    [{ ...testBank, revision: 123 }, "revision must be a string."],
+    [{ ...testBank, questions: [{ ...question("Q1"), selfAssess: "yes" }] }, "Q1: selfAssess must be a boolean."],
+    [{ ...testBank, questions: [{ ...question("Q1"), ungraded: 1 }] }, "Q1: ungraded must be a boolean."],
+    [{ ...testBank, questions: [{ ...question("Q1"), disputed: "true" }] }, "Q1: disputed must be a boolean."]
   ];
   for (const [value, message] of cases)
     assert.deepEqual(decodeBank(value), { ok: false, error: { kind: "shape", path: "", message } });
+});
+
+test("withCompatibleEmbeddedFigures preserves invalid figureFallbacks for decodeBank to reject", () => {
+  const hash = "a".repeat(64);
+  const validFallback = { path: "assets/fig.png", figureRevision: hash, data: "data:image/png;base64,AAAA" };
+  const embedded = {
+    ...testBank,
+    questions: [question("Q1", { figure: "assets/fig.png", figureRevision: hash })],
+    figureFallbacks: { Q1: validFallback }
+  };
+  for (const bad of ["bad", [], 123, null]) {
+    const candidate = { ...embedded, figureFallbacks: bad };
+    assert.deepEqual(decodeBank(withCompatibleEmbeddedFigures(candidate, embedded)), {
+      ok: false,
+      error: { kind: "shape", path: "", message: "figureFallbacks must map question ids to inline images." }
+    });
+  }
+  const badEntry = { ...embedded, figureFallbacks: { Q1: "bad" } };
+  assert.deepEqual(decodeBank(withCompatibleEmbeddedFigures(badEntry, embedded)), {
+    ok: false,
+    error: { kind: "shape", path: "", message: "figureFallbacks contains an invalid path or image." }
+  });
 });
 
 test("scenario samples need exactly v2 and v3 for an eligible non-disputed question", () => {
@@ -219,4 +257,16 @@ test("a tab view keeps valid queues of the same revision and falls back per inva
     restoreTabView({ bankRevision: "old", sessions: { "practice/all/all/all": session } }, bank).sessions,
     {}
   );
+});
+
+test("restoreTabView ignores Object.prototype keys in drafts and pendingPeeks", () => {
+  const bank = indexOf();
+  assert.equal(Object.getPrototypeOf(bank.signatures), null);
+  const hostile = JSON.parse(
+    '{"drafts":{"toString":{"text":"x"},"__proto__":{"text":"y"}},"pendingPeeks":{"toString":true,"__proto__":true},"questionSignatures":{}}'
+  ) as unknown;
+  const view = restoreTabView(hostile, bank);
+  assert.deepEqual(Object.keys(view.drafts), []);
+  assert.deepEqual(Object.keys(view.pendingPeeks), []);
+  assert.equal(({} as Record<string, unknown>)["text"], undefined);
 });

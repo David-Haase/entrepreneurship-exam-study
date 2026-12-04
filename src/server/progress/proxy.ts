@@ -33,7 +33,6 @@ export interface ProxyOptions {
 
 const upstreamTimeout = 6000;
 
-/** Saving needs the current app: its progress version on every bank, and its bank revision on the main bank (D15). */
 function isCurrentApp(search: URLSearchParams, bank: BankIdentity): boolean {
   return (
     search.get("progressVersion") === currentProgressVersion &&
@@ -41,13 +40,12 @@ function isCurrentApp(search: URLSearchParams, bank: BankIdentity): boolean {
   );
 }
 
-/** The method and sync key of a request the proxy forwards, or the 405, 401 or 410 that refuses it. */
 function admit(request: Request, bank: BankIdentity): { method: "GET" | "PUT"; key: string } | Response {
   const method = progressMethod(request.method);
   if (method instanceof Response) return method;
   const key = syncKey(request);
   if (key instanceof Response) return key;
-  // Reads stay open to every app version, because apps before phase C show a 410 on GET as an outage (F6).
+  // Keep GET open to older clients because they treat a 410 on GET as an outage.
   if (method === "PUT" && !isCurrentApp(new URL(request.url).searchParams, bank)) {
     return jsonError(410, "reload_after_bank_update");
   }

@@ -17,7 +17,6 @@ import { addRetry, advance, canReviewAgain, currentSession, type PrepareEnv } fr
 import { primarySlide, resolveCitations } from "./sources.ts";
 import type {
   FocusTarget,
-  ProgressRecord,
   Question,
   ReviewResult,
   SamplingPreferences,
@@ -40,7 +39,7 @@ export type StudyAction =
 
 export type ActionOutcome =
   | { readonly kind: "ignored" }
-  | { readonly kind: "draft-saved" }
+  | { readonly kind: "view-saved" }
   | {
       readonly kind: "changed";
       readonly focus?: FocusTarget;
@@ -68,10 +67,6 @@ interface ActiveTarget {
 }
 
 const ignored: ActionOutcome = { kind: "ignored" };
-
-function setRecord(records: Record<string, ProgressRecord>, id: string, record: ProgressRecord): void {
-  Object.defineProperty(records, id, { value: record, enumerable: true, writable: true, configurable: true });
-}
 
 function schedulePlan(study: StudyState, bank: BankIndex): SchedulePlan {
   return { day: study.day, reviewSettings: study.reviewSettings, consolidationDay: bank.consolidationDay };
@@ -114,7 +109,7 @@ function finishAssistedAttempt(
         : "Try it from memory tomorrow.";
     }
   }
-  setRecord(study.records, question.id, record);
+  study.records[question.id] = record;
   session.feedback = { title: "Practiced with slide", assisted: true, schedule };
   setSampleFeedback(session, sampleNumber);
   return { kind: "changed", focus: "feedback-title", sync: true };
@@ -142,8 +137,10 @@ function isValidSelection(selected: number | null, optionCount: number): boolean
 }
 
 function applyUnscoredAnswer(study: StudyState, context: StudyActionContext, target: ActiveTarget): ActionOutcome {
-  const record = markAttemptSeen(study.records[target.question.id], seenOptions(study, context, target.entry.retry));
-  setRecord(study.records, target.question.id, record);
+  study.records[target.question.id] = markAttemptSeen(
+    study.records[target.question.id],
+    seenOptions(study, context, target.entry.retry)
+  );
   target.session.feedback = {
     title: target.question.disputed ? "Official key · disputed question" : "Self-study question",
     schedule: "This question is ungraded."
@@ -167,7 +164,7 @@ function applyGradedAnswer(
     hard,
     result
   });
-  if (next) setRecord(study.records, question.id, next);
+  if (next) study.records[question.id] = next;
   if (hard && (study.mode === "practice" || !unknown)) addRetry(session, entry, study, context.bank);
   session.feedback = { title: unknown ? "Answer revealed" : correct ? "Correct" : "Incorrect", hard };
   setSampleFeedback(session, sampleNumber);
@@ -215,10 +212,9 @@ function applyRevealResponse(study: StudyState, context: StudyActionContext, res
     schedule: awaitingSelfRating ? "" : "No score or spaced-review progress is recorded for this self-study item."
   };
   if (!awaitingSelfRating) {
-    setRecord(
-      study.records,
-      canonical.id,
-      markAttemptSeen(study.records[canonical.id], seenOptions(study, context, entry.retry))
+    study.records[canonical.id] = markAttemptSeen(
+      study.records[canonical.id],
+      seenOptions(study, context, entry.retry)
     );
   }
   return { kind: "changed", focus: "feedback-title", sync: !awaitingSelfRating };
@@ -234,7 +230,7 @@ function applySelfRate(study: StudyState, context: StudyActionContext, rating: "
     hard,
     result: hard ? "needs-review" : "self-assessed"
   });
-  if (next) setRecord(study.records, canonical.id, next);
+  if (next) study.records[canonical.id] = next;
   if (hard) addRetry(session, entry, study, context.bank);
   advance(session, study, context.bank, context.env);
   return { kind: "changed", focus: "question-title", sync: true };
@@ -251,7 +247,7 @@ function applyReviewAgain(study: StudyState, context: StudyActionContext, expect
   const scheduled = nextSchedule(existing, true, schedulePlan(study, context.bank));
   scheduled.lastResult = "needs-review";
   scheduled.syncReviewedAt = nextStamp(context.env.now(), scheduled.syncReviewedAt || 0);
-  setRecord(study.records, question.id, scheduled);
+  study.records[question.id] = scheduled;
   const announce = addRetry(session, entry, study, context.bank)
     ? "Review again later in this session."
     : "Review again tomorrow.";
@@ -264,11 +260,11 @@ function applyParkToggle(study: StudyState, context: StudyActionContext): Action
   if (!entry) return ignored;
   const existing = study.records[entry.id];
   const parked = study.mode !== "parked";
-  setRecord(study.records, entry.id, {
+  study.records[entry.id] = {
     ...existing,
     parked,
     syncParkedAt: nextStamp(context.env.now(), existing?.syncParkedAt || 0)
-  });
+  };
   const announce = parked ? "Question parked." : "Question unparked.";
   if (parked) {
     advance(session, study, context.bank, context.env);
@@ -294,7 +290,7 @@ function applyQueueTomorrow(study: StudyState, context: StudyActionContext): Act
   for (const question of early) {
     const record = study.records[question.id];
     if (!record) continue;
-    setRecord(study.records, question.id, { ...record, reviewRequestedAt: nextStamp(now, record.syncReviewedAt || 0) });
+    study.records[question.id] = { ...record, reviewRequestedAt: nextStamp(now, record.syncReviewedAt || 0) };
   }
   const announce =
     early.length === 1 ? "Tomorrow’s review is ready." : `${String(early.length)} reviews moved to today’s queue.`;
@@ -313,51 +309,29 @@ function applyUpdateDraft(study: StudyState, context: StudyActionContext, text: 
       signature: bankIdentity({ id: canonical.id, question: canonical })
     };
   }
-  return { kind: "draft-saved" };
+  return { kind: "view-saved" };
 }
 
-type ResponseAction = Extract<
-  StudyAction,
-  { readonly type: "answer" | "peek-slide" | "hide-slide" | "reveal-response" | "self-rate" }
->;
+type StudyHandler = (study: StudyState, context: StudyActionContext, action: StudyAction) => ActionOutcome;
 
-function isResponseAction(action: StudyAction): action is ResponseAction {
-  return (
-    action.type === "answer" ||
-    action.type === "peek-slide" ||
-    action.type === "hide-slide" ||
-    action.type === "reveal-response" ||
-    action.type === "self-rate"
-  );
-}
-
-function applyResponseAction(study: StudyState, context: StudyActionContext, action: ResponseAction): ActionOutcome {
-  switch (action.type) {
-    case "answer":
-      return applyAnswer(study, context, action.selected);
-    case "peek-slide":
-      return applyPeekSlide(study, context);
-    case "hide-slide":
-      return applyHideSlide(study, context);
-    case "reveal-response":
-      return applyRevealResponse(study, context, action.response);
-    case "self-rate":
-      return applySelfRate(study, context, action.rating);
-  }
-}
+const studyHandlers: Readonly<Record<StudyAction["type"], StudyHandler>> = {
+  answer: (study, context, action) =>
+    action.type === "answer" ? applyAnswer(study, context, action.selected) : ignored,
+  "peek-slide": applyPeekSlide,
+  "hide-slide": applyHideSlide,
+  "reveal-response": (study, context, action) =>
+    action.type === "reveal-response" ? applyRevealResponse(study, context, action.response) : ignored,
+  "self-rate": (study, context, action) =>
+    action.type === "self-rate" ? applySelfRate(study, context, action.rating) : ignored,
+  "review-again": (study, context, action) =>
+    action.type === "review-again" ? applyReviewAgain(study, context, action.expectedId) : ignored,
+  "park-toggle": applyParkToggle,
+  next: applyNext,
+  "queue-tomorrow": applyQueueTomorrow,
+  "update-draft": (study, context, action) =>
+    action.type === "update-draft" ? applyUpdateDraft(study, context, action.text) : ignored
+};
 
 export function applyStudyAction(study: StudyState, context: StudyActionContext, action: StudyAction): ActionOutcome {
-  if (isResponseAction(action)) return applyResponseAction(study, context, action);
-  switch (action.type) {
-    case "review-again":
-      return applyReviewAgain(study, context, action.expectedId);
-    case "park-toggle":
-      return applyParkToggle(study, context);
-    case "next":
-      return applyNext(study, context);
-    case "queue-tomorrow":
-      return applyQueueTomorrow(study, context);
-    case "update-draft":
-      return applyUpdateDraft(study, context, action.text);
-  }
+  return studyHandlers[action.type](study, context, action);
 }

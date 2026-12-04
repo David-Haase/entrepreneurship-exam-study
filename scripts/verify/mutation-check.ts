@@ -26,8 +26,8 @@ const mutations = [
   {
     name: "shuffleOptionOrder skips the last swap",
     file: "src/client/core/card.ts",
-    search: "order.length - 1; index > 0;",
-    replace: "order.length - 1; index > 1;"
+    search: "copy.length - 1; index > 0;",
+    replace: "copy.length - 1; index > 1;"
   },
   {
     name: "review-again announcement text",

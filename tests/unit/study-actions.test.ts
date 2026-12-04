@@ -108,7 +108,7 @@ test("free-response draft updates, reveal, self-rating, parking, unparking, and 
   const { study, context } = setup([free, mcq]);
 
   assert.deepEqual(applyStudyAction(study, context, { type: "update-draft", text: "My answer" }), {
-    kind: "draft-saved"
+    kind: "view-saved"
   });
   assert.equal(study.drafts["F1"]?.text, "My answer");
 

@@ -12,7 +12,7 @@ import {
 import { compareLectures, lecturePage } from "./queue.ts";
 import { hadIncorrectAnswer } from "./records.ts";
 import { progressStatus, studyTotals, type ProgressStatus } from "./scheduling.ts";
-import type { Bank, DeepReadonly, HistorySort, ProgressRecord, Question } from "./types.ts";
+import type { Bank, HistorySort, Question, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
 
 export const historyStatusFilters = [
   "seen",
@@ -94,9 +94,6 @@ export interface LectureProgressRow {
   readonly due: number;
   readonly accuracy: string;
 }
-
-type ReadonlyRecord = DeepReadonly<ProgressRecord>;
-type ReadonlyRecords = Readonly<Record<string, ReadonlyRecord | undefined>>;
 
 interface HistoryEntry {
   readonly question: Question;

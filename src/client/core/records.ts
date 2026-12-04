@@ -1,5 +1,3 @@
-// Merge rules for the synced data of one profile: question records, the review schedule and the sampling choice.
-// Every function is pure and returns new objects, so a merge never changes its inputs.
 import { isBoolean, isCalendarDate, isCount, isObject, isOneOf, type Dict } from "../../shared/decode.ts";
 import { stableStringify } from "./fingerprint.ts";
 import type {
@@ -11,11 +9,9 @@ import type {
   SamplingPreferences
 } from "./types.ts";
 
-/** Growing review intervals in days; the last one is the default and the largest maximum. */
 export const intervals = [2, 4, 7, 14, 21] as const;
 export const maximumFixedInterval = 365;
 const maximumGrowingInterval: number = intervals[4];
-/** The per-day maps keep this many days. */
 export const recallTrendDays = 7;
 export const activityTypes: readonly ActivityType[] = ["new", "recall", "retry"];
 const reviewResults: readonly ReviewResult[] = ["correct", "incorrect", "needs-review", "self-assessed", "assisted"];
@@ -38,7 +34,6 @@ export const defaultReviewSettings: ReviewSettings = Object.freeze({
   updatedAt: 0
 });
 
-/** Monotonic millisecond timestamp, strictly above `previous` and at least `floor`. */
 export function nextStamp(now: number, previous = 0, floor = 0): number {
   return Math.max(now, previous + 1, floor);
 }
@@ -59,7 +54,6 @@ const lastDays = <T>(byDay: Dict<T>): Dict<T> =>
       .slice(-recallTrendDays)
   );
 
-/** The first recall attempt per day (on a tie the incorrect one), for the last seven days. */
 export function mergeFirstRecalls(...sources: unknown[]): Dict<[number, boolean]> {
   const byDay: Dict<[number, boolean]> = {};
   for (const source of sources) {
@@ -79,7 +73,6 @@ function addActivity(byDay: Dict<Dict<ActivityType>>, day: string, events: Reado
   }
 }
 
-/** Attempt id → activity type per day, for the last seven days. */
 export function mergeStudyActivity(...sources: unknown[]): Dict<Dict<ActivityType>> {
   const byDay: Dict<Dict<ActivityType>> = {};
   for (const source of sources) {
@@ -93,7 +86,7 @@ export function mergeStudyActivity(...sources: unknown[]): Dict<Dict<ActivityTyp
 function copyScalars(record: ProgressRecord, source: Readonly<Dict<unknown>>): void {
   for (const name of dateFields) {
     const value = source[name];
-    if (typeof value === "string" && isCalendarDate(value)) record[name] = value;
+    if (isCalendarDate(value)) record[name] = value;
   }
   for (const name of countFields) {
     const value = source[name];
@@ -112,7 +105,7 @@ function copyHistory(record: ProgressRecord, source: Readonly<Dict<unknown>>): v
   if (Object.keys(activity).length) record.activityByDay = activity;
 }
 
-/** Keeps exactly the known fields with valid values, in a fixed order (the order the sync upload sends). */
+// Fixed field order matches the sync upload contract.
 export function normalizeProgressRecord(source: Readonly<Dict<unknown>>): ProgressRecord {
   const record: ProgressRecord = {};
   copyScalars(record, source);
@@ -123,7 +116,6 @@ export function normalizeProgressRecord(source: Readonly<Dict<unknown>>): Progre
 const reviewedAt = (record: ProgressRecord) => record.syncReviewedAt || Date.parse(record.lastReviewed || "") || 0;
 const earliest = (...values: (string | undefined)[]) => values.filter(Boolean).sort()[0];
 
-/** The later review wins; on a tie, the record with more attempts. */
 function reviewWinner(local: ProgressRecord, incoming: ProgressRecord): ProgressRecord {
   const localTime = reviewedAt(local);
   const remoteTime = reviewedAt(incoming);
@@ -133,7 +125,6 @@ function reviewWinner(local: ProgressRecord, incoming: ProgressRecord): Progress
   return remoteWins ? incoming : local;
 }
 
-/** A failure on the day both sides last reviewed resets the streak and keeps the earlier due day. */
 function mergeSameDay(merged: ProgressRecord, local: ProgressRecord, incoming: ProgressRecord): void {
   const sameDay = Boolean(local.lastReviewed) && local.lastReviewed === incoming.lastReviewed;
   if (!sameDay || (local.recallStreak !== 0 && incoming.recallStreak !== 0)) return;
@@ -144,7 +135,6 @@ function mergeSameDay(merged: ProgressRecord, local: ProgressRecord, incoming: P
   else delete merged.due;
 }
 
-/** The parked flag of the record that parked or unparked last; an unset flag takes the other side's. */
 function mergeParked(merged: ProgressRecord, local: ProgressRecord, incoming: ProgressRecord): void {
   const remoteWins =
     (incoming.syncParkedAt || 0) > (local.syncParkedAt || 0) ||
@@ -170,10 +160,6 @@ function mergeDays(merged: ProgressRecord, local: ProgressRecord, incoming: Prog
   if (practices) merged.practiceCount = practices;
 }
 
-/**
- * One question's record from two devices or tabs: the later review wins (on a tie, more attempts), a same-day
- * failure resets the streak, the earliest first sight is kept, and the counters and per-day maps combine.
- */
 export function mergeProgressRecords(local: ProgressRecord | undefined, incoming: ProgressRecord): ProgressRecord {
   if (!local) return structuredClone(incoming);
   const merged = structuredClone(reviewWinner(local, incoming));
@@ -192,11 +178,10 @@ export function mergeProgressRecords(local: ProgressRecord | undefined, incoming
 export const sameRecord = (left: ProgressRecord | undefined, right: ProgressRecord | undefined): boolean =>
   stableStringify(left) === stableStringify(right);
 
-export function reviewDaysLimit(mode: string): number {
+export function reviewDaysLimit(mode: ReviewSettings["mode"]): number {
   return mode === "fixed" ? maximumFixedInterval : maximumGrowingInterval;
 }
 
-/** Review settings a user saved: valid days for the mode and a save time; the defaults (time 0) never qualify. */
 export function decodeSavedReviewSettings(value: unknown): ReviewSettings | null {
   if (!isObject(value)) return null;
   const { mode, days, retry, updatedAt } = value;
@@ -214,7 +199,6 @@ export function defaultSamplingPreferences(): SamplingPreferences {
   return { sampling: { enabled: true, updatedAt: 0 }, examSamples: { enabled: true, updatedAt: 0 } };
 }
 
-/** The valid parts of an incoming sampling choice; anything else is ignored. */
 export function decodeSamplingPreferences(value: unknown): Partial<SamplingPreferences> {
   const decode = (preference: unknown): SamplingPreference | null =>
     isObject(preference) && isBoolean(preference["enabled"]) && isCount(preference["updatedAt"])
@@ -234,7 +218,6 @@ const wins = (incoming: SamplingPreference | undefined, current: SamplingPrefere
   (incoming.updatedAt > current.updatedAt ||
     (incoming.updatedAt > 0 && incoming.updatedAt === current.updatedAt && !incoming.enabled && current.enabled));
 
-/** The later choice wins; at the same time, turning sampling off wins. */
 export function mergeSamplingPreferences(
   current: SamplingPreferences,
   incoming: Partial<SamplingPreferences>

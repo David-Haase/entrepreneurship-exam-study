@@ -6,20 +6,16 @@ import {
   type ActiveCard,
   type PrepareEnv
 } from "../core/session.ts";
-import type { FocusTarget, Mode, StudyState } from "../core/types.ts";
+import { modes, type FocusTarget, type Mode, type StudyState } from "../core/types.ts";
 import { clearParkedSession } from "../core/view-actions.ts";
 import type { Clock } from "../state/ports.ts";
-import type { Preferences, PreferenceValues } from "../state/preferences.ts";
+import type { Preferences } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import type { RenderView, Screens } from "./screen.ts";
 
-export interface PreviewOverride {
-  readonly mode: Mode;
-}
-
 export interface RenderLoopHooks {
   isSuspended(): boolean;
-  previewOverride(): PreviewOverride | null;
+  previewMode(): Mode | null;
   autoSlidePreview(): boolean;
   renderChrome(view: RenderView): void;
   updateTotals(view: RenderView): void;
@@ -38,20 +34,8 @@ export interface RenderLoopDeps {
 export interface RenderLoop {
   render(focus?: FocusTarget): void;
   refreshProgressDisplay(): void;
+  focusTarget(): HTMLElement | null;
   leave(mode: Mode): void;
-}
-
-const allModes: readonly Mode[] = ["practice", "parked", "history", "settings"];
-
-function readPreferences(preferences: Preferences): Readonly<PreferenceValues> {
-  return {
-    sidebarCollapsed: preferences.get("sidebarCollapsed"),
-    sourcesOpen: preferences.get("sourcesOpen"),
-    slidePreview: preferences.get("slidePreview"),
-    shortcuts: preferences.get("shortcuts"),
-    chartView: preferences.get("chartView"),
-    tourSeen: preferences.get("tourSeen")
-  };
 }
 
 function buildView(
@@ -64,18 +48,17 @@ function buildView(
     bank,
     study: target.study,
     sampling: deps.store.sampling(),
-    prefs: readPreferences(deps.preferences),
+    shortcuts: deps.preferences.get("shortcuts"),
     autoSlidePreview: deps.hooks.autoSlidePreview(),
     card: target.card,
-    preview: target.preview,
-    blocked: deps.store.isStale()
+    preview: target.preview
   };
 }
 
 function renderFrame(deps: RenderLoopDeps, view: RenderView, focus?: FocusTarget): void {
   const mode = view.study.mode;
   deps.hooks.renderChrome(view);
-  for (const other of allModes) {
+  for (const other of modes) {
     if (other !== mode) deps.screens[other].hide();
   }
   deps.screens[mode].render(view, focus);
@@ -86,11 +69,10 @@ function render(deps: RenderLoopDeps, focus?: FocusTarget): void {
   const bank = deps.store.bank();
   if (!study || !bank || deps.hooks.isSuspended()) return;
   changeDay(study, localDay(deps.clock.date()));
-  const override = deps.hooks.previewOverride();
-  const targetStudy: StudyState = override
-    ? { ...study, mode: override.mode, sessions: {}, drafts: { ...study.drafts } }
-    : study;
-  const preview = override !== null;
+  const previewMode = deps.hooks.previewMode();
+  const targetStudy: StudyState =
+    previewMode !== null ? { ...study, mode: previewMode, sessions: {}, drafts: { ...study.drafts } } : study;
+  const preview = previewMode !== null;
   const card = prepareStudy(targetStudy, bank, {
     sampling: deps.store.sampling(),
     env: deps.prepareEnv(),
@@ -104,7 +86,7 @@ function render(deps: RenderLoopDeps, focus?: FocusTarget): void {
 function refreshProgressDisplay(deps: RenderLoopDeps): void {
   const study = deps.store.study();
   if (!study || deps.hooks.isSuspended()) return;
-  const preview = deps.hooks.previewOverride() !== null;
+  const preview = deps.hooks.previewMode() !== null;
   if (!preview && parkedQuestionWasUnparked(study)) {
     clearParkedSession(study);
     deps.hooks.closeParked();
@@ -130,6 +112,10 @@ export function createRenderLoop(deps: RenderLoopDeps): RenderLoop {
     },
     refreshProgressDisplay: () => {
       refreshProgressDisplay(deps);
+    },
+    focusTarget: () => {
+      const study = deps.store.study();
+      return study ? (deps.screens[study.mode].focusTarget?.() ?? null) : null;
     },
     leave: mode => {
       deps.screens[mode].leave?.();

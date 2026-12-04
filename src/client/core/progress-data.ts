@@ -1,5 +1,3 @@
-// The synced progress of one profile and the single merge engine for every source: another tab's saved copy, the
-// pending copy of a reload, the progress service and an imported file all become `IncomingProgress` first.
 import {
   emptyDict,
   invalid,
@@ -22,8 +20,7 @@ import {
 } from "./records.ts";
 import type { ProgressRecord, ReviewSettings, SamplingPreferences } from "./types.ts";
 
-// The review schedule and the sampling choice travel as pseudo-records next to the questions so older clients preserve
-// them when uploading other records.
+// Pseudo-records travel beside question records so older clients preserve them on upload.
 const reviewSettingsSignature = "study-review-settings/v1";
 const scenarioRecordId = "@study/scenario-samples";
 const scenarioSignature = "study-scenario-samples/v1";
@@ -36,7 +33,6 @@ export interface ProgressData {
   readonly sampling: SamplingPreferences;
 }
 
-/** Progress from elsewhere, already reduced to the records of the current bank. */
 export interface IncomingProgress {
   readonly records: readonly (readonly [string, ProgressRecord])[];
   readonly reviewSettings: ReviewSettings | null;
@@ -46,18 +42,15 @@ export interface IncomingProgress {
 export interface MergeResult {
   readonly data: ProgressData;
   readonly changed: boolean;
-  /** How many question records of the input belong to the current bank. */
   readonly matched: number;
   readonly settingsChanged: boolean;
   readonly samplingChanged: boolean;
 }
 
-/** The progress document in localStorage, and the pending copy a reload keeps in sessionStorage. */
 export interface StoredProgress {
   readonly records: Readonly<Dict<Readonly<Dict<unknown>>>>;
   readonly reviewSettings: ReviewSettings | null;
   readonly questionSignatures: Readonly<Dict<string>>;
-  /** The revision of the bank that wrote it; null when it does not say. */
   readonly bankRevision: string | null;
 }
 
@@ -79,7 +72,6 @@ function mergeRecordSets(local: Records, incoming: IncomingProgress["records"]):
   return { value: changed ? merged : local, changed };
 }
 
-/** Merges without touching either input; unchanged parts keep their identity. */
 export function mergeProgressData(local: ProgressData, incoming: IncomingProgress): MergeResult {
   const records = mergeRecordSets(local.records, incoming.records);
   const reviewSettings = incoming.reviewSettings
@@ -106,8 +98,11 @@ function storedRecords(value: unknown): Result<Readonly<Dict<Readonly<Dict<unkno
 }
 
 function storedSignatures(value: unknown): Result<Readonly<Dict<string>>> {
-  if (isAbsent(value)) return ok({});
-  return isStringDict(value) ? ok(value) : invalid("Stored question signatures are not strings.", "questionSignatures");
+  if (isAbsent(value)) return ok(emptyDict());
+  if (!isStringDict(value)) return invalid("Stored question signatures are not strings.", "questionSignatures");
+  const out = emptyDict<string>();
+  for (const [id, signature] of Object.entries(value)) out[id] = signature;
+  return ok(out);
 }
 
 function storedRevision(value: unknown): Result<string | null> {
@@ -115,7 +110,6 @@ function storedRevision(value: unknown): Result<string | null> {
   return isString(value) ? ok(value) : invalid("The stored bank revision is not a string.", "bankRevision");
 }
 
-/** Rejects a document whose structure is broken; invalid values inside a record are dropped by normalizing. */
 export function decodeStoredProgress(value: unknown): Result<StoredProgress> {
   if (!isObject(value)) return invalid("Stored progress is not an object.");
   const records = storedRecords(value["records"]);
@@ -140,7 +134,6 @@ function recordsOf(records: Readonly<Dict<unknown>>): Readonly<Dict<Readonly<Dic
   return out;
 }
 
-/** The stored records of questions whose signature is still the one they were saved with. */
 export function storedToIncoming(stored: StoredProgress, bank: BankIndex): IncomingProgress {
   const records = Object.entries(stored.records).flatMap(([id, record]) =>
     bank.byId.has(id) && stored.questionSignatures[id] === bank.signatures[id]
@@ -150,7 +143,6 @@ export function storedToIncoming(stored: StoredProgress, bank: BankIndex): Incom
   return { records, reviewSettings: stored.reviewSettings, sampling: {} };
 }
 
-/** Entries `{ signature, record }` from the progress service or a file; unknown and stale entries are skipped. */
 export function snapshotToIncoming(entries: Readonly<Dict<unknown>>, bank: BankIndex): IncomingProgress {
   const records = Object.entries(entries).flatMap(([id, item]) =>
     bank.byId.has(id) && isObject(item) && item["signature"] === bank.signatures[id] && isObject(item["record"])
@@ -172,7 +164,6 @@ export function snapshotToIncoming(entries: Readonly<Dict<unknown>>, bank: BankI
   };
 }
 
-/** What this profile uploads and exports: the bank's records, then the schedule and sampling once a user set them. */
 export function progressSnapshot(data: ProgressData, bank: BankIndex): Dict<SnapshotEntry> {
   const snapshot = emptyDict<SnapshotEntry>();
   for (const [id, record] of Object.entries(data.records)) {
@@ -181,7 +172,6 @@ export function progressSnapshot(data: ProgressData, bank: BankIndex): Dict<Snap
       snapshot[id] = { signature, record: normalizeProgressRecord({ ...record }) };
   }
   if (data.reviewSettings.updatedAt) {
-    // Older clients ignore this entry and retain it when saving their other progress.
     snapshot[bank.reviewSettingsRecordId] = { signature: reviewSettingsSignature, record: data.reviewSettings };
   }
   const { sampling, examSamples } = data.sampling;
@@ -190,7 +180,7 @@ export function progressSnapshot(data: ProgressData, bank: BankIndex): Dict<Snap
   return snapshot;
 }
 
-/** The localStorage text; tabs compare it as text to skip re-reads, so the top-level key order must stay fixed. */
+// Tabs compare localStorage text directly to skip re-reads, so the top-level key order must stay fixed.
 export function storedProgressText(data: Pick<ProgressData, "records" | "reviewSettings">, bank: BankIndex): string {
   const { records, reviewSettings } = data;
   return JSON.stringify({ records, reviewSettings, questionSignatures: bank.signatures, bankRevision: bank.revision });
@@ -202,7 +192,6 @@ export interface ProgressFile {
   readonly records: Readonly<Dict<unknown>>;
 }
 
-/** A downloaded progress file of the given bank. */
 export function decodeProgressFile(value: unknown, bankId: string): Result<ProgressFile> {
   if (!isObject(value) || value["schemaVersion"] !== 1 || value["bank"] !== bankId || !isObject(value["records"]))
     return invalid("Choose a progress file for the current question bank.");

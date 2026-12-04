@@ -1,12 +1,13 @@
 import type { CourseMeta } from "../../shared/course.ts";
 import { isOneOf } from "../../shared/decode.ts";
 import { sampleQuestion, shuffleOptionOrder } from "../core/card.ts";
+import { examWordingLabel, sampleBadgeText } from "../core/card-view.ts";
+import { ignoredKey } from "../core/shortcuts.ts";
 import { slidePreviewAsset } from "../core/sources.ts";
-import type { Mode, Question, Random } from "../core/types.ts";
+import { modes, type Mode, type Question, type Random } from "../core/types.ts";
 import type { Preferences } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import { queryAll, type Dom } from "./dom.ts";
-import type { PreviewOverride } from "./render-loop.ts";
 import type { SlideUi } from "./study/slides.ts";
 
 export interface TourDeps {
@@ -17,12 +18,13 @@ export interface TourDeps {
   readonly slides: Pick<SlideUi, "openViewer">;
   readonly random: Random;
   readonly render: () => void;
+  readonly focusTarget: () => HTMLElement | null;
 }
 
 export interface TourUi {
   open(opener?: HTMLElement | null): void;
   wasOpened(): boolean;
-  previewOverride(): PreviewOverride | null;
+  previewMode(): Mode | null;
   bindEvents(): void;
 }
 
@@ -44,7 +46,6 @@ interface TourState {
   highlighted: HTMLElement | null;
 }
 
-const modes: readonly Mode[] = ["practice", "parked", "history", "settings"];
 const tourReviewHint = "Missed answers come back later in the session or the next day.";
 const tourDevicesHint =
   "Copy your private resume link here or at the top of the page and open it on another device. Settings also lets you adjust review timing and back up your progress.";
@@ -56,10 +57,10 @@ function renderTourSample(state: TourState): void {
   const sample = sampleQuestion(state.sampleQuestion, bank.variants, state.sampleNumber);
   const isExam = sample.kind === "original";
   const modified = isExam && state.sampleNumber > 1;
-  dom["tour-sample-status"].textContent = `${modified ? "Practice sample" : "Sample"} ${String(state.sampleNumber)}/3`;
+  dom["tour-sample-status"].textContent = sampleBadgeText(state.sampleNumber, modified) ?? "";
   const wording = dom["tour-exam-wording"];
   wording.hidden = !isExam;
-  wording.textContent = modified ? "Modified" : "Original wording";
+  wording.textContent = examWordingLabel(modified);
   wording.toggleAttribute("data-modified", modified);
   dom["tour-sample-stem"].textContent = sample.stem;
 }
@@ -144,15 +145,8 @@ function openQuickTour(state: TourState, opener: HTMLElement | null = null): voi
   showTourStep(state, 0);
 }
 
-function focusAfterTourClose(dom: Dom, opener: HTMLElement | null): void {
-  const fallback = !dom["question-view"].hidden
-    ? dom["question-title"]
-    : !dom["history-view"].hidden
-      ? dom["history-title"]
-      : !dom["parked-view"].hidden
-        ? dom["parked-title"]
-        : dom.quiz;
-  (opener ?? fallback).focus({ preventScroll: true });
+function focusAfterTourClose(deps: TourDeps, opener: HTMLElement | null): void {
+  (opener ?? deps.focusTarget() ?? deps.dom.quiz).focus({ preventScroll: true });
 }
 
 function closeQuickTour(state: TourState): void {
@@ -166,7 +160,7 @@ function closeQuickTour(state: TourState): void {
   dom["progress-tools"].open = state.devicePanelWasOpen;
   render();
   window.scrollTo({ top: state.scrollY, behavior: "instant" });
-  focusAfterTourClose(dom, state.opener);
+  focusAfterTourClose(state.deps, state.opener);
 }
 
 function answerTourQuestion(state: TourState, choice: number | null): void {
@@ -215,18 +209,6 @@ function expandTourSlide(deps: TourDeps): void {
 function advanceTourStep(state: TourState): void {
   if (state.step < state.sections.length - 1) showTourStep(state, state.step + 1);
   else closeQuickTour(state);
-}
-
-function ignoreTourKey(event: KeyboardEvent): boolean {
-  return (
-    event.defaultPrevented ||
-    event.repeat ||
-    event.isComposing ||
-    event.altKey ||
-    event.ctrlKey ||
-    event.metaKey ||
-    event.shiftKey
-  );
 }
 
 function resolveStepZeroKey(state: TourState, key: string): (() => void) | null {
@@ -319,7 +301,7 @@ function bindEvents(state: TourState): void {
     dom["tour-review-note"].textContent = "Sample parked. In Study, you can bring it back from the Parked tab.";
   });
   dialog.addEventListener("keydown", event => {
-    if (ignoreTourKey(event)) return;
+    if (ignoredKey(event)) return;
     const action = resolveTourKeyAction(state, event);
     if (!action) return;
     event.preventDefault();
@@ -327,10 +309,10 @@ function bindEvents(state: TourState): void {
   });
 }
 
-function previewOverride(state: TourState): PreviewOverride | null {
+function previewMode(state: TourState): Mode | null {
   if (!state.deps.dom["quick-tour"].open) return null;
   const mode = state.sections[state.step]?.dataset["tourMode"];
-  return isOneOf(modes, mode) ? { mode } : null;
+  return isOneOf(modes, mode) ? mode : null;
 }
 
 export function createTourUi(deps: TourDeps): TourUi {
@@ -363,7 +345,7 @@ export function createTourUi(deps: TourDeps): TourUi {
       openQuickTour(state, opener ?? null);
     },
     wasOpened: () => state.wasOpened,
-    previewOverride: () => previewOverride(state),
+    previewMode: () => previewMode(state),
     bindEvents: () => {
       bindEvents(state);
     }

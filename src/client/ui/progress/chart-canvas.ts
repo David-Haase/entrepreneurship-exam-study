@@ -132,7 +132,7 @@ function drawLineSeries(
   }
 }
 
-export function drawChart(canvas: HTMLCanvasElement, trend: RecallTrend, selectedKey: string): void {
+function drawChart(canvas: HTMLCanvasElement, trend: RecallTrend, selectedKey: string): void {
   const { width, height } = canvas.getBoundingClientRect();
   if (!width || !height) return;
   const density = Math.min(window.devicePixelRatio || 1, 2);

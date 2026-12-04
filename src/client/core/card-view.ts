@@ -5,10 +5,8 @@ import {
   contextSelected,
   isPeekOpen,
   selectControls,
-  selectEmptyView,
   selectSlidePreview,
   type CardControlsView,
-  type EmptyView,
   type SlidePreviewView
 } from "./card-controls.ts";
 import { calendarDate, shortDayFormatter } from "./dates.ts";
@@ -26,8 +24,6 @@ import type {
   QuestionFormat,
   StudyState
 } from "./types.ts";
-
-export { selectEmptyView, selectSlidePreview, type CardControlsView, type EmptyView, type SlidePreviewView };
 
 export interface ChoiceItemView {
   readonly index: number;
@@ -240,9 +236,13 @@ function selectDraftText(card: ActiveCard, study: DeepReadonly<Pick<StudyState, 
   return draft?.cleared ? "" : (draft?.text ?? card.context.session.response ?? "");
 }
 
-function sampleBadgeText(sampleNumber: number, adaptedExam: boolean): string | null {
+export function sampleBadgeText(sampleNumber: number, adaptedExam: boolean): string | null {
   if (!sampleNumber) return null;
   return `${adaptedExam ? "Practice sample" : "Sample"} ${String(sampleNumber)}/3`;
+}
+
+export function examWordingLabel(adaptedExam: boolean): string {
+  return adaptedExam ? "Modified" : "Original wording";
 }
 
 export function selectCardView(card: ActiveCard, options: CardViewOptions): CardView {
@@ -267,7 +267,7 @@ export function selectCardView(card: ActiveCard, options: CardViewOptions): Card
     parkedActionsVisible: context.kind === "session" && context.mode === "parked",
     examWording: {
       visible: question.kind === "original",
-      text: adaptedExam ? "Modified" : "Original wording",
+      text: examWordingLabel(adaptedExam),
       modified: adaptedExam
     },
     sampleBadge: sampleBadgeText(sampleNumber, adaptedExam),

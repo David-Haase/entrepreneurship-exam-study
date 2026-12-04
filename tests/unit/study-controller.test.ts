@@ -64,6 +64,12 @@ test("study controller dispatches study and view actions, coordinates sync/rende
   controller.dispatchView({ type: "set-mode", mode: "parked" });
   assert.deepEqual(events.slice(-2), ["leave:settings", "closeParked:none"]);
 
+  controller.dispatchView({ type: "set-mode", mode: "history" });
+  events.length = 0;
+  controller.dispatchView({ type: "open-settings" });
+  assert.deepEqual(events, ["render:none"]);
+  assert.equal(store.study()?.mode, "settings");
+
   const profileKey = keys.profile("dev-1", testBank.id).progress;
   local.write(profileKey, JSON.stringify({ records: {}, bankRevision: "other-revision", questionSignatures: {} }));
   events.length = 0;

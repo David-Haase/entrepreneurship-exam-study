@@ -310,7 +310,7 @@ test("reviewIntervalSummary and view actions update sorts, parked session, and h
   };
   const context = { bank, course, now: () => 500 };
 
-  assert.equal(applyViewAction(study, context, { type: "set-parked-sort", sort: "oldest" }).kind, "draft-saved");
+  assert.equal(applyViewAction(study, context, { type: "set-parked-sort", sort: "oldest" }).kind, "view-saved");
   assert.equal(study.parkedSort, "oldest");
   const opened = applyViewAction(study, context, {
     type: "open-parked",

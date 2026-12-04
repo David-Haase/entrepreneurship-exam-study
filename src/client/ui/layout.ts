@@ -9,7 +9,7 @@ import {
 } from "../core/labels.ts";
 import { origins } from "../core/view-state.ts";
 import { studyTotals } from "../core/scheduling.ts";
-import type { Mode, QuestionOrder } from "../core/types.ts";
+import { modes, questionOrders } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
 import type { LoadReport } from "../state/local-progress.ts";
 import type { Preferences } from "../state/preferences.ts";
@@ -45,9 +45,6 @@ interface LayoutState {
   readonly narrowScreen: MediaQueryList;
   readonly desktopSlideScreen: MediaQueryList;
 }
-
-const modes: readonly Mode[] = ["practice", "parked", "history", "settings"];
-const questionOrders: readonly QuestionOrder[] = ["slide", "shuffle"];
 
 function updateTotals(dom: Dom, view: RenderView): void {
   const { questions } = view.bank;

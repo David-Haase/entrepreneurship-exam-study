@@ -1,14 +1,10 @@
-// Coalesced saves of one key under its cross-tab lock.
 import type { ExclusiveRunner } from "./ports.ts";
 
 export interface SaveQueue {
   request(): void;
 }
 
-/**
- * A request while a save waits for the lock joins that save, which reads the latest state when it runs. A request
- * once the save has started (or while it settles) runs one more save afterwards, so no change is left unsaved.
- */
+// Coalesce requests waiting for the lock; queue one follow-up save if a request arrives mid-save.
 export function createSaveQueue(
   exclusive: ExclusiveRunner,
   name: string,

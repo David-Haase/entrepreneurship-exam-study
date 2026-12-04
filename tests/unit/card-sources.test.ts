@@ -113,6 +113,42 @@ test("studySampleNumber rotates 1-2-3-1 by recallCorrect, returns 0 when ineligi
   assert.deepEqual(sampleOneEntry.optionOrder, [1, 0, 2, 3]);
 });
 
+test("studySampleNumber keeps sampleNumber 0 when sampling turns off then back on", () => {
+  const q = question("Q1");
+  const variants: Variants = new Map([["Q1", variantPair]]);
+  const sampling = defaultSamplingPreferences();
+  const offSampling = { sampling: { enabled: false, updatedAt: 1 }, examSamples: { enabled: true, updatedAt: 0 } };
+  const entry: SessionItem = { id: "Q1", retry: false, optionOrder: [2, 1, 0, 3] };
+  const session: Session = { items: [entry], index: 0, selected: null, feedback: null };
+
+  assert.equal(
+    studySampleNumber(q, {
+      mode: "practice",
+      session,
+      entry,
+      record: { recallCorrect: 1 },
+      variants,
+      sampling: offSampling,
+      preview: false
+    }),
+    0
+  );
+  assert.equal(entry.sampleNumber, 0);
+  assert.equal(
+    studySampleNumber(q, {
+      mode: "practice",
+      session,
+      entry,
+      record: { recallCorrect: 1 },
+      variants,
+      sampling,
+      preview: false
+    }),
+    0
+  );
+  assert.deepEqual(entry.optionOrder, [2, 1, 0, 3]);
+});
+
 test("resolveCitations follows lecture -> prompt -> additional precedence, omits unsafe paths, and maps slide preview assets", () => {
   const bank: Pick<Bank, "lectureNames" | "sourceFiles"> = {
     sourceFiles: { slides: { "1": "slides/L1.pdf", "2": "../evil.pdf" }, papers: { S24: "papers/S24.pdf" } }

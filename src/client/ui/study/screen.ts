@@ -1,10 +1,5 @@
-import {
-  selectCardStats,
-  selectCardView,
-  selectEmptyView,
-  selectSlidePreview,
-  type CardView
-} from "../../core/card-view.ts";
+import { selectEmptyView, selectSlidePreview } from "../../core/card-controls.ts";
+import { selectCardStats, selectCardView, type CardView } from "../../core/card-view.ts";
 import type { CourseLabels } from "../../core/labels.ts";
 import { currentKey } from "../../core/queue.ts";
 import type { ActiveCard } from "../../core/session.ts";
@@ -50,7 +45,7 @@ function showCard(state: HostState, card: ActiveCard, view: RenderView): CardVie
     bank: view.bank,
     study: view.study,
     course: state.course,
-    shortcuts: view.prefs.shortcuts,
+    shortcuts: view.shortcuts,
     autoSlidePreview: view.autoSlidePreview
   });
   state.mounted = { card, view, cardView };
@@ -86,8 +81,9 @@ function refreshSlidePreview(state: HostState, autoSlidePreview: boolean): void 
     state.slides.hidePreview();
     return;
   }
-  const { card, cardView } = state.mounted;
+  const { card, view, cardView } = state.mounted;
   const preview = selectSlidePreview(card, cardView.citations, autoSlidePreview);
+  state.mounted.view = { ...view, autoSlidePreview };
   state.mounted.cardView = { ...cardView, slidePreview: preview };
   state.slides.renderPreview(preview);
 }
@@ -99,7 +95,7 @@ function refreshShortcuts(state: HostState, enabled: boolean): void {
     return;
   }
   const { card, view } = state.mounted;
-  const nextView: RenderView = { ...view, prefs: { ...view.prefs, shortcuts: enabled } };
+  const nextView: RenderView = { ...view, shortcuts: enabled };
   const cardView = selectCardView(card, {
     bank: nextView.bank,
     study: nextView.study,
@@ -149,6 +145,7 @@ export function createPracticeScreen(dom: Dom, host: StudyCardHost): Screen {
     hide() {
       dom["empty-view"].hidden = true;
     },
+    focusTarget: () => (host.currentCard() ? dom["question-title"] : null),
     update(view: RenderView) {
       return host.updateStats(view);
     }

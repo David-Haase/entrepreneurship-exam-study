@@ -28,7 +28,7 @@ export type StudyKeyCommand =
   | { readonly kind: "expand-slide" }
   | { readonly kind: "close-viewer" };
 
-function ignoredKey(input: KeyInput): boolean {
+export function ignoredKey(input: KeyInput): boolean {
   return (
     input.defaultPrevented ||
     input.repeat ||

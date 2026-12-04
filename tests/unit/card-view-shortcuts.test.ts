@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { selectCardView, selectEmptyView, type CardView } from "../../src/client/core/card-view.ts";
+import { selectEmptyView } from "../../src/client/core/card-controls.ts";
+import { selectCardView, type CardView } from "../../src/client/core/card-view.ts";
 import type { CourseLabels } from "../../src/client/core/labels.ts";
 import { defaultReviewSettings } from "../../src/client/core/records.ts";
 import { createHistoryCard, type ActiveCard } from "../../src/client/core/session.ts";

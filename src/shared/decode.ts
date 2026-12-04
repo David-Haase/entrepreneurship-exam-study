@@ -1,6 +1,3 @@
-// Zero-dependency decoding toolkit for untrusted input (storage, network, files, config).
-// Every decoder returns a `Result` and never throws.
-
 export type DecodeError =
   | { readonly kind: "syntax"; readonly message: string }
   | { readonly kind: "shape"; readonly path: string; readonly message: string };
@@ -15,7 +12,7 @@ export type Dict<T> = Record<string, T>;
 export const ok = <T>(value: T): Result<T, never> => ({ ok: true, value });
 export const err = <E>(error: E): Result<never, E> => ({ ok: false, error });
 
-export const shapeError = (path: string, message: string): Result<never> => err({ kind: "shape", path, message });
+const shapeError = (path: string, message: string): Result<never> => err({ kind: "shape", path, message });
 export const invalid = (message: string, path = ""): Result<never> => shapeError(path, message);
 
 export function formatDecodeError(error: DecodeError): string {
@@ -26,12 +23,11 @@ export function isObject(value: unknown): value is Readonly<Dict<unknown>> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** An object without a prototype, so keys such as `__proto__` stay ordinary data properties. */
+// Null-prototype dict so keys such as "__proto__" stay ordinary data properties.
 export function emptyDict<T>(): Dict<T> {
   return Object.create(null) as Dict<T>;
 }
 
-/** The single `JSON.parse` call for untrusted text; syntax errors return a typed `Result`. */
 export function parseJson(text: string): Result<unknown> {
   try {
     const value: unknown = JSON.parse(text);
@@ -47,7 +43,6 @@ export function decodeJson<T>(text: string, decoder: Decoder<T>): Result<T> {
   return parsed.ok ? decoder(parsed.value, "") : parsed;
 }
 
-/** Decodes a URI component, returning null on malformed percent-encoding. */
 export function decodeUriComponent(text: string): string | null {
   try {
     return decodeURIComponent(text);
@@ -60,7 +55,6 @@ export function decodeUriComponent(text: string): string | null {
 export const isString = (value: unknown): value is string => typeof value === "string";
 export const isBoolean = (value: unknown): value is boolean => typeof value === "boolean";
 export const isInteger = (value: unknown): value is number => Number.isInteger(value);
-/** A non-negative safe integer: counters and millisecond timestamps. */
 export const isCount = (value: unknown): value is number =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 
@@ -89,23 +83,6 @@ export const text: Decoder<string> = (input, path = "") =>
 
 export const integer: Decoder<number> = (input, path = "") =>
   Number.isInteger(input) ? ok(input as number) : shapeError(path, "expected an integer");
-
-export const boolean: Decoder<boolean> = (input, path = "") =>
-  typeof input === "boolean" ? ok(input) : shapeError(path, "expected a boolean");
-
-export function literal<const T extends string | number | boolean | null>(expected: T): Decoder<T> {
-  return (input, path = "") =>
-    input === expected ? ok(expected) : shapeError(path, `expected ${JSON.stringify(expected)}`);
-}
-
-export function oneOf<const T extends readonly (string | number | boolean | null)[]>(values: T): Decoder<T[number]> {
-  return (input, path = "") => {
-    const matched = values.find(item => item === input);
-    return matched !== undefined
-      ? ok(matched)
-      : shapeError(path, `expected one of ${values.map(item => JSON.stringify(item)).join(", ")}`);
-  };
-}
 
 const optionalTag = Symbol("optional");
 
@@ -166,24 +143,36 @@ function unexpectedKey(input: Readonly<Dict<unknown>>, shape: Record<string, Dec
   return Object.keys(input).find(key => !Object.hasOwn(shape, key));
 }
 
+function decodeObjectFields(
+  input: Readonly<Dict<unknown>>,
+  shape: Record<string, Decoder<unknown>>,
+  out: Dict<unknown>,
+  path: string
+): Result<Dict<unknown>> {
+  for (const [key, decoder] of Object.entries(shape)) {
+    const value = Object.hasOwn(input, key) ? input[key] : undefined;
+    if (value === undefined && isOptionalDecoder(decoder)) {
+      Reflect.deleteProperty(out, key);
+      continue;
+    }
+    const decoded = decoder(value, joinPath(path, key));
+    if (!decoded.ok) return decoded;
+    Object.defineProperty(out, key, { value: decoded.value, enumerable: true, writable: true, configurable: true });
+  }
+  return ok(out);
+}
+
 export function object<S extends Record<string, Decoder<unknown>>>(
   shape: S,
   options: { readonly extra?: "keep" | "reject" } = {}
 ): Decoder<ShapeResult<S>> {
-  const rejectExtra = options.extra === "reject";
+  const mode = options.extra ?? "keep";
   return (input, path = "") => {
     if (!isObject(input)) return shapeError(path, "expected an object");
-    const extra = rejectExtra ? unexpectedKey(input, shape) : undefined;
+    const extra = mode === "reject" ? unexpectedKey(input, shape) : undefined;
     if (extra !== undefined) return shapeError(joinPath(path, extra), `unexpected key "${extra}"`);
-    const out: Dict<unknown> = {};
-    for (const [key, decoder] of Object.entries(shape)) {
-      const value = input[key];
-      if (value === undefined && isOptionalDecoder(decoder)) continue;
-      const decoded = decoder(value, joinPath(path, key));
-      if (!decoded.ok) return decoded;
-      out[key] = decoded.value;
-    }
-    return ok(out as ShapeResult<S>);
+    const decoded = decodeObjectFields(input, shape, mode === "keep" ? { ...input } : {}, path);
+    return decoded.ok ? ok(decoded.value as ShapeResult<S>) : decoded;
   };
 }
 
@@ -195,15 +184,6 @@ export function refine<T>(decoder: Decoder<T>, predicate: (value: T) => boolean,
   };
 }
 
-/** Validates with `decoder` and returns the original input reference unchanged. */
-export function guard<T>(decoder: Decoder<T>): Decoder<T> {
-  return (input, path = "") => {
-    const decoded = decoder(input, path);
-    return decoded.ok ? ok(input as T) : decoded;
-  };
-}
-
-/** Validates with a predicate returning a message or null, returning the original input reference unchanged. */
 export function guardBy<T>(check: (value: unknown) => string | null): Decoder<T> {
   return (input, path = "") => {
     const problem = check(input);

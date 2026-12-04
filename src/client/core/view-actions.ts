@@ -27,12 +27,33 @@ export interface ViewActionContext {
 
 const changed: ActionOutcome = { kind: "changed", sync: false };
 const ignored: ActionOutcome = { kind: "ignored" };
-const savedView: ActionOutcome = { kind: "draft-saved" };
+const savedView: ActionOutcome = { kind: "view-saved" };
 
 const validChoice = (value: string, allowed: readonly string[]) => value === "all" || allowed.includes(value);
 
 export function clearParkedSession(study: StudyState): void {
   Reflect.deleteProperty(study.sessions, "parked");
+}
+
+function applySetLecture(study: StudyState, lectureValues: readonly string[], lecture: string): ActionOutcome {
+  if (!validChoice(lecture, lectureValues)) return ignored;
+  study.lecture = lecture;
+  return changed;
+}
+
+function applySetPaper(study: StudyState, paperValues: readonly string[], paper: string): ActionOutcome {
+  if (!validChoice(paper, paperValues)) return ignored;
+  study.paper = paper;
+  return changed;
+}
+
+function applySetMode(study: StudyState, mode: Mode): ActionOutcome {
+  study.mode = mode;
+  if (mode === "parked") {
+    clearParkedSession(study);
+    return { kind: "changed", sync: false, closeParked: { focusId: undefined } };
+  }
+  return mode === "settings" ? { kind: "changed", focus: "settings-title", sync: false } : changed;
 }
 
 function applyOpenParked(
@@ -70,72 +91,49 @@ function applyQueueHistory(study: StudyState, context: ViewActionContext, questi
     next.parked = false;
     next.syncParkedAt = nextStamp(now, existing.syncParkedAt || 0);
   }
-  Object.defineProperty(study.records, questionId, {
-    value: next,
-    enumerable: true,
-    writable: true,
-    configurable: true
-  });
+  study.records[questionId] = next;
   return { kind: "changed", announce: "Question added to Study.", sync: true };
 }
 
-type FilterViewAction = Extract<
-  ViewAction,
-  { readonly type: "set-lecture" | "set-origin" | "set-paper" | "set-question-order" }
->;
+type ViewHandler = (study: StudyState, context: ViewActionContext, action: ViewAction) => ActionOutcome;
 
-function isFilterViewAction(action: ViewAction): action is FilterViewAction {
-  return (
-    action.type === "set-lecture" ||
-    action.type === "set-origin" ||
-    action.type === "set-paper" ||
-    action.type === "set-question-order"
-  );
-}
-
-function applyFilterViewAction(
-  study: StudyState,
-  bank: Pick<BankIndex, "lectureValues" | "paperValues">,
-  action: FilterViewAction
-): ActionOutcome {
-  switch (action.type) {
-    case "set-lecture":
-      if (!validChoice(action.lecture, bank.lectureValues)) return ignored;
-      study.lecture = action.lecture;
-      return changed;
-    case "set-origin":
-      study.origin = action.origin;
-      return changed;
-    case "set-paper":
-      if (!validChoice(action.paper, bank.paperValues)) return ignored;
-      study.paper = action.paper;
-      return changed;
-    case "set-question-order":
-      study.questionOrder = action.order;
-      return changed;
-  }
-}
+const viewHandlers: Readonly<Record<ViewAction["type"], ViewHandler>> = {
+  "set-lecture": (study, context, action) =>
+    action.type === "set-lecture" ? applySetLecture(study, context.bank.lectureValues, action.lecture) : ignored,
+  "set-origin": (study, _context, action) => {
+    if (action.type !== "set-origin") return ignored;
+    study.origin = action.origin;
+    return changed;
+  },
+  "set-paper": (study, context, action) =>
+    action.type === "set-paper" ? applySetPaper(study, context.bank.paperValues, action.paper) : ignored,
+  "set-question-order": (study, _context, action) => {
+    if (action.type !== "set-question-order") return ignored;
+    study.questionOrder = action.order;
+    return changed;
+  },
+  "set-mode": (study, _context, action) => (action.type === "set-mode" ? applySetMode(study, action.mode) : ignored),
+  "open-settings": study => {
+    study.mode = "settings";
+    return changed;
+  },
+  "set-history-sort": (study, _context, action) => {
+    if (action.type !== "set-history-sort") return ignored;
+    study.historySort = action.sort;
+    return savedView;
+  },
+  "set-parked-sort": (study, _context, action) => {
+    if (action.type !== "set-parked-sort") return ignored;
+    study.parkedSort = action.sort;
+    return savedView;
+  },
+  "open-parked": (study, context, action) =>
+    action.type === "open-parked" ? applyOpenParked(study, context, action.questionId, action.filter) : ignored,
+  "close-parked": applyCloseParked,
+  "queue-history": (study, context, action) =>
+    action.type === "queue-history" ? applyQueueHistory(study, context, action.questionId) : ignored
+};
 
 export function applyViewAction(study: StudyState, context: ViewActionContext, action: ViewAction): ActionOutcome {
-  if (isFilterViewAction(action)) return applyFilterViewAction(study, context.bank, action);
-  switch (action.type) {
-    case "set-mode":
-      study.mode = action.mode;
-      return action.mode === "settings" ? { kind: "changed", focus: "settings-title", sync: false } : changed;
-    case "open-settings":
-      study.mode = "settings";
-      return changed;
-    case "set-history-sort":
-      study.historySort = action.sort;
-      return savedView;
-    case "set-parked-sort":
-      study.parkedSort = action.sort;
-      return savedView;
-    case "open-parked":
-      return applyOpenParked(study, context, action.questionId, action.filter);
-    case "close-parked":
-      return applyCloseParked(study);
-    case "queue-history":
-      return applyQueueHistory(study, context, action.questionId);
-  }
+  return viewHandlers[action.type](study, context, action);
 }

@@ -1,4 +1,5 @@
 import type { BankIndex } from "./bank.ts";
+import { shuffle } from "./card.ts";
 import { eligible, isDue, isUnseen, readyForStudy, reviewRequested } from "./scheduling.ts";
 import type {
   DeepReadonly,
@@ -68,20 +69,10 @@ export function compareLectures(a: Pick<Question, "lecture">, b: Pick<Question, 
 }
 
 export function orderNewQuestions(unseen: readonly Question[], order: QuestionOrder, random: Random): Question[] {
-  const ordered = [...unseen];
   if (order !== "shuffle") {
-    return ordered.sort((a, b) => compareLectures(a, b) || lecturePage(a) - lecturePage(b));
+    return [...unseen].sort((a, b) => compareLectures(a, b) || lecturePage(a) - lecturePage(b));
   }
-  for (let index = ordered.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(random() * (index + 1));
-    const current = ordered[index];
-    const picked = ordered[other];
-    if (current && picked) {
-      ordered[index] = picked;
-      ordered[other] = current;
-    }
-  }
-  return ordered.sort(compareLectures);
+  return shuffle(unseen, random).sort(compareLectures);
 }
 
 export function availableInSession(

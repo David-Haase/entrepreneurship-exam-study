@@ -1,5 +1,3 @@
-// Where the question bank comes from: an imported bank in localStorage, the served questions.json, or the copy
-// embedded in index.html. Every bank goes through the single decoding path below.
 import { err, invalid, ok, parseJson, type Result } from "../../shared/decode.ts";
 import { noVariants, type BankSource } from "../core/bank.ts";
 import { decodeBank, decodeVariants, withCompatibleEmbeddedFigures, type Variants } from "../core/bank-schema.ts";
@@ -7,7 +5,6 @@ import type { Bank } from "../core/types.ts";
 import type { Http, KeyValueStore } from "./ports.ts";
 import type { StorageKeys } from "./storage-keys.ts";
 
-/** Why the app fell back to another bank; the UI words it. */
 export type BankProblem =
   | { readonly kind: "saved-bank-invalid"; readonly message: string }
   | { readonly kind: "served-bank-unavailable" }
@@ -15,7 +12,6 @@ export type BankProblem =
 
 export interface InitialBank extends BankSource {
   readonly problem: BankProblem | null;
-  /** Why the scenario samples are missing, when they failed to load; the bank works without them. */
   readonly variantsProblem: string | null;
 }
 
@@ -29,15 +25,10 @@ export interface BankLoaderDeps {
 
 export interface BankLoader {
   loadInitial(): Promise<InitialBank>;
-  /** The course's bank and its scenario samples: served if that worked, else embedded. */
   defaults(): BankSource;
-  /** Whether the served bank has replaced the embedded copy. */
   servedDefault(): boolean;
-  /** An imported bank as text (a file, or another tab's stored copy). */
   decodeCustomBank(text: string): Result<Bank>;
-  /** The imported bank stored by any tab; null when there is none or it does not decode. */
   storedCustomBank(): Bank | null;
-  /** false when storage refused it; the bank stays in use in this tab. */
   saveCustomBank(bank: Bank): boolean;
   removeCustomBank(): void;
 }
@@ -76,7 +67,6 @@ async function loadServedBank(deps: BankLoaderDeps): Promise<Result<Bank, BankPr
   return bank.ok ? bank : err({ kind: "served-bank-failed", message: bank.error.message });
 }
 
-/** The samples apply only to the bank the app was built with. */
 async function loadVariants(
   patch: Promise<Result<unknown, FetchProblem>>,
   bank: Bank,
@@ -90,9 +80,7 @@ async function loadVariants(
   return variants.ok ? variants : err(variants.error.message);
 }
 
-/** The served bank and its samples, or the embedded bank when the served one is unavailable. */
 async function loadDefaults(deps: BankLoaderDeps, current: Defaults) {
-  // Both requests start at once.
   const patch = fetchJson(deps, "variants_patch.json");
   const served = await loadServedBank(deps);
   const bank = served.ok ? served.value : current.bank;
@@ -132,7 +120,6 @@ export function createBankLoader(deps: BankLoaderDeps): BankLoader {
     },
     saveCustomBank: bank => deps.local.write(deps.keys.customBank, JSON.stringify(bank)).ok,
     removeCustomBank() {
-      // Storage that refuses this cannot be read either, so the reload that follows shows the default bank.
       deps.local.remove(deps.keys.customBank);
     }
   };

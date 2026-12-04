@@ -1,4 +1,3 @@
-// The only client module that calls `fetch`; network, timeout and JSON errors return Results instead of rejecting.
 import { err, ok, type Result } from "../../shared/decode.ts";
 import type { Http, HttpFailure, HttpRequest, HttpResponse } from "./ports.ts";
 

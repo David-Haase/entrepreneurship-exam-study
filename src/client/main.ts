@@ -9,7 +9,7 @@ import "./styles/accessibility.css";
 import "./styles/settings.css";
 import "./styles/tour.css";
 import "./styles/responsive.css";
-import { parseJson } from "../shared/decode.ts";
+import { decodeJson } from "../shared/decode.ts";
 import { decodeBank } from "./core/bank-schema.ts";
 import type { Bank, FocusTarget } from "./core/types.ts";
 import type { ViewAction } from "./core/view-actions.ts";
@@ -39,8 +39,7 @@ import { createTourUi } from "./ui/tour.ts";
 import course from "virtual:course";
 
 function decodeEmbeddedBank(text: string): Bank {
-  const parsed = parseJson(text);
-  const bank = parsed.ok ? decodeBank(parsed.value) : parsed;
+  const bank = decodeJson(text, decodeBank);
   if (!bank.ok) throw new Error(`The question bank in index.html is invalid: ${bank.error.message}`);
   return bank.value;
 }
@@ -136,7 +135,16 @@ const parked = createParkedScreen({ dom, course, store, cardHost, render, dispat
 const progress = createProgressScreen({ dom, course, store, preferences, cardHost, render, dispatchView });
 const settings = createSettingsScreen({ dom, store, loader, sync, cardHost, render });
 const devices = createDevicesUi({ dom, device, store, sync, pageUrl, render, dispatchView });
-const tour = createTourUi({ dom, course, store, preferences, slides, random, render });
+const tour = createTourUi({
+  dom,
+  course,
+  store,
+  preferences,
+  slides,
+  random,
+  render,
+  focusTarget: () => renderLoop.focusTarget()
+});
 const renderLoop = createRenderLoop({
   store,
   preferences,
@@ -150,7 +158,7 @@ const renderLoop = createRenderLoop({
   },
   hooks: {
     isSuspended: () => devices.isResumePending(),
-    previewOverride: () => tour.previewOverride(),
+    previewMode: () => tour.previewMode(),
     autoSlidePreview: () => layout.autoSlidePreview(),
     renderChrome: view => {
       layout.renderChrome(view);

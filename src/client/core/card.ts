@@ -20,22 +20,27 @@ export interface SampleContext {
   readonly preview: boolean;
 }
 
+export function shuffle<T>(items: readonly T[], random: Random): T[] {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(random() * (index + 1));
+    const current = copy[index];
+    const picked = copy[other];
+    if (current !== undefined && picked !== undefined) {
+      copy[index] = picked;
+      copy[other] = current;
+    }
+  }
+  return copy;
+}
+
 export function shuffleOptionOrder(options: readonly string[], random: Random): number[] {
   const order: number[] = [];
   const pinned: number[] = [];
   for (const [index, option] of options.entries()) {
     (/^(All|None) of the above\b/i.test(option) ? pinned : order).push(index);
   }
-  for (let index = order.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(random() * (index + 1));
-    const current = order[index];
-    const picked = order[other];
-    if (current !== undefined && picked !== undefined) {
-      order[index] = picked;
-      order[other] = current;
-    }
-  }
-  return [...order, ...pinned];
+  return [...shuffle(order, random), ...pinned];
 }
 
 export function ensureOptionOrder(question: Question, entry: SessionItem, random: Random): readonly number[] {
@@ -52,8 +57,7 @@ export function samplingEnabledFor(question: Question, sampling: SamplingPrefere
 }
 
 function nextSampleForRecord(record: ProgressRecord | undefined): number {
-  const correct = record?.recallCorrect;
-  return typeof correct === "number" && Number.isSafeInteger(correct) && correct >= 0 ? (correct % 3) + 1 : 1;
+  return ((record?.recallCorrect ?? 0) % 3) + 1;
 }
 
 function resetOptionOrderIfSampleChanged(entry: SessionItem, previous: number, next: number): void {
@@ -97,16 +101,13 @@ export function explanationForDisplay(
   const position = (letter: string) => optionOrder.indexOf(letter.charCodeAt(0) - 65) + 1;
   const explanation = question.explanation.replace(
     /(\b[Oo]ptions? )([A-E])(?: (and|or) ([A-E]))?\b/g,
-    (text: string, ...groups: unknown[]) => {
-      const label = typeof groups[0] === "string" ? groups[0] : "";
-      const first = typeof groups[1] === "string" ? groups[1] : "";
-      const join = typeof groups[2] === "string" ? groups[2] : "";
-      const second = typeof groups[3] === "string" ? groups[3] : "";
+    (text: string, ...groups: [string, string, string | undefined, string | undefined, number, string]) => {
+      const [label, first, join, second] = groups;
       const firstPos = position(first);
       const secondPos = second ? position(second) : null;
       if (!firstPos || secondPos === 0) return text;
       return secondPos !== null
-        ? `${label}${String(firstPos)} ${join} ${String(secondPos)}`
+        ? `${label}${String(firstPos)} ${join ?? ""} ${String(secondPos)}`
         : `${label}${String(firstPos)}`;
     }
   );

@@ -1,4 +1,5 @@
-import type { CardControlsView, CardView, ChoiceItemView, EmptyView } from "../../core/card-view.ts";
+import { controlShortcuts, type CardControlsView, type EmptyView } from "../../core/card-controls.ts";
+import type { CardView, ChoiceItemView } from "../../core/card-view.ts";
 import { queryAll, type Dom } from "../dom.ts";
 import { buildChoiceRow, clearFeedback, renderFeedback } from "./feedback.ts";
 import type { SlideUi } from "./slides.ts";
@@ -88,16 +89,17 @@ export function renderChoiceShortcuts(dom: Dom, choices: readonly ChoiceItemView
 
 export function renderGlobalShortcuts(dom: Dom, enabled: boolean): void {
   dom["settings-shortcuts"].checked = enabled;
-  setShortcut(dom["tour-expand-slide"], enabled ? "F" : null, enabled ? "Expand slide (F)" : null);
+  const { key, title } = controlShortcuts.expand;
+  setShortcut(dom["tour-expand-slide"], enabled ? key : null, enabled ? title : null);
 }
 
 export function renderDefaultControlShortcuts(dom: Dom, enabled: boolean): void {
-  const key = (value: string) => (enabled ? value : null);
-  setShortcut(dom["unknown-choice"], key("5"));
+  const when = (value: string) => (enabled ? value : null);
+  setShortcut(dom["unknown-choice"], when("5"));
   setShortcut(dom["assisted-reveal"], null);
-  setShortcut(dom["expand-slide"], key("F"), key("Expand slide (F)"));
-  setShortcut(dom["review-again"], key("R"), key("Press R to review again"));
-  setShortcut(dom["next-question"], key("Enter Space"), key("Enter or Space"));
+  setShortcut(dom["expand-slide"], when(controlShortcuts.expand.key), when(controlShortcuts.expand.title));
+  setShortcut(dom["review-again"], when(controlShortcuts.reviewAgain.key), when(controlShortcuts.reviewAgain.title));
+  setShortcut(dom["next-question"], when(controlShortcuts.next.key), when(controlShortcuts.next.title));
   for (const button of queryAll(dom.choices, "button[data-answer]", HTMLButtonElement)) {
     const position = Number(button.dataset["position"]);
     const active = enabled && position >= 1 && position <= 5;

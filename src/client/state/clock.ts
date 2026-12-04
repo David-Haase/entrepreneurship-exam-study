@@ -1,4 +1,3 @@
-// The only client module that reads the system clock.
 import type { Clock } from "./ports.ts";
 
 export const systemClock: Clock = {

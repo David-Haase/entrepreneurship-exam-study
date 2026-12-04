@@ -18,7 +18,7 @@ export interface DevicesDeps {
 }
 
 export interface DevicesUi {
-  connect(): boolean;
+  connect(): void;
   isResumePending(): boolean;
   finishResume(): void;
   hasInvalidResumeLink(): boolean;
@@ -57,7 +57,7 @@ function renderSyncStatus(dom: Dom, status: SyncStatus): void {
   dom["sync-status"].textContent = syncStatusMessage(status);
 }
 
-function connect(state: DevicesState): boolean {
+function connect(state: DevicesState): void {
   const { dom, device, pageUrl } = state.deps;
   const connection = device.connect(pageUrl());
   if (connection.cleanUrl !== null) {
@@ -71,7 +71,6 @@ function connect(state: DevicesState): boolean {
   dom["online-progress"].hidden = false;
   renderSyncStatus(dom, { kind: "syncing" });
   state.resumePending = connection.link === "valid";
-  return state.resumePending;
 }
 
 function openDeviceSettings(deps: DevicesDeps): void {
@@ -180,7 +179,9 @@ function bindEvents(deps: DevicesDeps): void {
   bindResetEvents(deps);
   dom["export-progress"].addEventListener("click", () => {
     if (!store.study()) return;
-    downloadJson("study-progress.json", store.exportProgress());
+    const exported = store.exportProgress();
+    if (!exported) return;
+    downloadJson("study-progress.json", exported);
     dom["progress-status"].textContent = "Progress file downloaded.";
   });
   bindFileImport(dom["import-progress"], dom["progress-file"], result => {
@@ -191,7 +192,9 @@ function bindEvents(deps: DevicesDeps): void {
 export function createDevicesUi(deps: DevicesDeps): DevicesUi {
   const state: DevicesState = { deps, resumePending: false, invalidResumeLink: false };
   return {
-    connect: () => connect(state),
+    connect: () => {
+      connect(state);
+    },
     isResumePending: () => state.resumePending,
     finishResume: () => {
       state.resumePending = false;

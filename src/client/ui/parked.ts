@@ -14,7 +14,7 @@ export interface ParkedScreenDeps {
   readonly dom: Dom;
   readonly course: CourseLabels;
   readonly store: Pick<ProgressStore, "bank" | "study">;
-  readonly cardHost: Pick<StudyCardHost, "showCard" | "hideCard" | "updateStats">;
+  readonly cardHost: Pick<StudyCardHost, "showCard" | "hideCard" | "updateStats" | "currentCard">;
   readonly render: (focus?: FocusTarget) => void;
   readonly dispatchView: (action: ViewAction) => void;
 }
@@ -139,6 +139,7 @@ export function createParkedScreen(deps: ParkedScreenDeps): ParkedScreenUi {
         deps.dom["parked-view"].hidden = true;
         deps.dom["parked-actions"].hidden = true;
       },
+      focusTarget: () => (deps.cardHost.currentCard() ? deps.dom["question-title"] : deps.dom["parked-title"]),
       update: view => deps.cardHost.updateStats(view)
     },
     closeQuestion: focusId => {

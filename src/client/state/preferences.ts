@@ -1,26 +1,19 @@
-// The device preferences: one typed store over their localStorage values. A failed write keeps the choice for this
-// tab; another tab's change arrives through `receive`.
 import { isOneOf } from "../../shared/decode.ts";
 import { chartViews, type ChartView } from "../core/types.ts";
 import type { KeyValueStore } from "./ports.ts";
 import type { PreferenceName, StorageKeys } from "./storage-keys.ts";
 
-export { chartViews, type ChartView };
-
 export interface PreferenceValues {
   readonly sidebarCollapsed: boolean;
   readonly sourcesOpen: boolean;
-  /** null: follow the screen size. */
   readonly slidePreview: boolean | null;
   readonly shortcuts: boolean;
-  /** null: let the chart choose. */
   readonly chartView: ChartView | null;
   readonly tourSeen: boolean;
 }
 
 interface Codec<T> {
   decode(text: string | null): T;
-  /** null removes the key. */
   encode(value: T): string | null;
 }
 
@@ -40,11 +33,9 @@ const codecs: { readonly [K in PreferenceName]: Codec<PreferenceValues[K]> } = {
 export interface Preferences {
   get<K extends PreferenceName>(name: K): PreferenceValues[K];
   set<K extends PreferenceName>(name: K, value: PreferenceValues[K]): void;
-  /** Takes the text another tab stored (from a `storage` event). */
   receive(name: PreferenceName, text: string | null): void;
 }
 
-/** One preference: decoded on first use, then kept in memory, so a failed write still holds for this tab. */
 interface Cell<T> {
   get(): T;
   set(value: T): void;
@@ -55,7 +46,6 @@ function createCell<T>(local: KeyValueStore, key: string, codec: Codec<T>): Cell
   let known: { value: T } | null = null;
   return {
     get() {
-      // Unreadable storage reads as "not set", so the default applies.
       const stored = known ? null : local.read(key);
       known ??= { value: codec.decode(stored?.ok ? stored.value : null) };
       return known.value;
@@ -63,7 +53,6 @@ function createCell<T>(local: KeyValueStore, key: string, codec: Codec<T>): Cell
     set(value) {
       known = { value };
       const text = codec.encode(value);
-      // A failed write keeps the choice in this tab only.
       if (text === null) local.remove(key);
       else local.write(key, text);
     },

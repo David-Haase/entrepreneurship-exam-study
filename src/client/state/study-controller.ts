@@ -35,7 +35,6 @@ export interface StudyControllerDeps {
 export interface StudyController {
   dispatch(action: StudyAction): void;
   dispatchView(action: ViewAction): void;
-  refreshBeforeAction(): boolean;
   prepareEnv(): PrepareEnv;
 }
 
@@ -108,7 +107,7 @@ function reviewAgainDisplayedId(controller: Controller): string | null {
 function finishOutcome(controller: Controller, outcome: ActionOutcome): void {
   const { store, sync, hooks } = controller.deps;
   if (outcome.kind === "ignored") return;
-  if (outcome.kind === "draft-saved") {
+  if (outcome.kind === "view-saved") {
     store.save();
     return;
   }
@@ -184,14 +183,8 @@ function dispatchView(controller: Controller, action: ViewAction): void {
   const study = store.study();
   const bank = store.bank();
   if (!study || !bank) return;
-  const nextMode = action.type === "set-mode" ? action.mode : action.type === "open-settings" ? "settings" : null;
-  if (nextMode !== null && study.mode !== nextMode) hooks.leaveScreen(study.mode);
+  if (action.type === "set-mode" && study.mode !== action.mode) hooks.leaveScreen(study.mode);
   const outcome = applyViewAction(study, { bank, course, now: () => clock.now() }, action);
-  if (action.type === "set-mode" && action.mode === "parked") {
-    clearParkedSession(study);
-    hooks.closeParked();
-    return;
-  }
   finishOutcome(controller, outcome);
 }
 
@@ -209,7 +202,6 @@ export function createStudyController(deps: StudyControllerDeps): StudyControlle
     dispatchView: action => {
       dispatchView(controller, action);
     },
-    refreshBeforeAction: () => refreshBeforeAction(controller),
     prepareEnv: () => env
   };
 }

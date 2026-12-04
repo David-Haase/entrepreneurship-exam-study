@@ -260,6 +260,7 @@ export function createProgressScreen(deps: ProgressScreenDeps): ProgressScreenUi
         deps.dom["history-view"].hidden = true;
         deps.dom["history-actions"].hidden = true;
       },
+      focusTarget: () => (state.openQuestionId ? deps.dom["question-title"] : deps.dom["history-title"]),
       leave: () => {
         state.openQuestionId = null;
       }

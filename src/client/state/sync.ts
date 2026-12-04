@@ -1,5 +1,3 @@
-// Progress sync with /api/progress: read the profile's document, merge it, and upload the merged records with
-// optimistic concurrency (a 409 means another device saved first: read again, merge again, retry).
 import { err, ok, type Dict, type Result } from "../../shared/decode.ts";
 import {
   currentProgressVersion,
@@ -14,7 +12,7 @@ import type { ProgressStore } from "./progress-store.ts";
 
 const maxAttempts = 4;
 const requestTimeoutMs = 8000;
-/** Browsers drop keepalive requests with larger bodies. */
+// Browsers drop keepalive requests with bodies larger than 64 KiB.
 const keepaliveLimit = 64 * 1024;
 
 export type SyncFailure = "offline" | "unavailable" | "invalid-response" | "rejected" | "busy";
@@ -22,13 +20,11 @@ export type SyncFailure = "offline" | "unavailable" | "invalid-response" | "reje
 export type SyncStatus =
   | { readonly kind: "syncing" }
   | { readonly kind: "synced" }
-  /** The service no longer accepts this app version (410): the tab must reload. */
   | { readonly kind: "reload-required"; readonly request: "GET" | "PUT" }
   | { readonly kind: "failed"; readonly reason: SyncFailure };
 
 export interface SyncHooks {
   status(status: SyncStatus): void;
-  /** Remote or other-tab progress changed this tab's state. */
   progressMerged(): void;
 }
 
@@ -36,16 +32,13 @@ export interface SyncDeps {
   readonly http: Http;
   readonly device: { key(): string };
   readonly store: Pick<ProgressStore, "bank" | "reconcile" | "isStale" | "mergeRemote" | "snapshot">;
-  /** The embedded course bank revision reported as `bankRevision`. */
   readonly bankRevision: string;
   pageUrl(): string;
   readonly hooks: SyncHooks;
 }
 
 export interface SyncClient {
-  /** Syncs soon; repeated calls coalesce. */
   queue(): void;
-  /** Syncs now, or once more after the sync that is running. */
   run(): Promise<void>;
 }
 
@@ -56,7 +49,6 @@ interface Sync {
   queued: boolean;
 }
 
-/** What one sync works on; a sync whose identity changed meanwhile stops without a status. */
 interface Identity {
   readonly key: string;
   readonly bankId: string;
@@ -104,7 +96,6 @@ async function readRemote(deps: SyncDeps, identity: Identity): Promise<Result<Sy
   return remote.ok ? remote : err(failed("invalid-response"));
 }
 
-/** Uploads merged records; returns `"retry"` when a 409 indicates another device saved first. */
 async function upload(
   deps: SyncDeps,
   identity: Identity,
@@ -119,7 +110,6 @@ async function upload(
   return accepted ? synced : failed("rejected");
 }
 
-/** One GET, merge and PUT round; null when the tab changed bank or went stale meanwhile. */
 async function round(
   deps: SyncDeps,
   identity: Identity,
@@ -177,7 +167,6 @@ async function run(sync: Sync): Promise<void> {
   }
 }
 
-/** A sync requested while this one ran starts now. */
 function finish(sync: Sync): void {
   sync.running = false;
   if (sync.queued) queue(sync);

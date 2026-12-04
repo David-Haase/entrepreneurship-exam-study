@@ -143,9 +143,10 @@ function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
     });
   }
   dom["download-bank"].addEventListener("click", () => {
-    const bank = store.bank();
-    if (!store.study() || !bank) return;
+    if (!store.study()) return;
     store.reconcile();
+    const bank = store.bank();
+    if (!bank) return;
     downloadJson("questions.json", bank.bank);
   });
   bindFileImport(dom["import-bank"], dom["bank-file"], result => {

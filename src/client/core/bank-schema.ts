@@ -1,14 +1,15 @@
-// Decoders for the question bank and its scenario variants. Error messages are user-visible ("Bank not loaded: …"),
-// and `decodeBank` returns its input reference unchanged because the bank fingerprint hashes every field.
 import {
   decodeUriComponent,
   guardBy,
   invalid,
   isArrayOf,
+  isBoolean,
   isCalendarDate,
   isInteger,
   isObject,
+  isOneOf,
   isString,
+  isStringDict,
   ok,
   type Dict,
   type Result
@@ -16,7 +17,6 @@ import {
 import type { Bank, FigureFallback, Question, ScenarioSample } from "./types.ts";
 
 type Fields = Readonly<Dict<unknown>>;
-/** One rule: the message of the first problem, or null. */
 type Check<T> = (value: T) => string | null;
 
 export type Variants = ReadonlyMap<string, readonly ScenarioSample[]>;
@@ -35,7 +35,7 @@ const firstProblem = <T>(checks: readonly Check<T>[], value: T): string | null =
   }
   return null;
 };
-const nonEmpty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+const nonEmpty = (value: unknown): value is string => isString(value) && value.trim().length > 0;
 const positive = (value: unknown) => isInteger(value) && value >= 1;
 const positiveOrNull = (value: unknown) => value === undefined || value === null || positive(value);
 
@@ -59,7 +59,12 @@ const headerChecks: readonly Check<Fields>[] = [
   ({ sourceFiles }) => (sourceFiles === undefined || isObject(sourceFiles) ? null : "sourceFiles must be an object."),
   ({ sourceFiles }) => sourceGroupProblem(sourceFiles, "slides"),
   ({ sourceFiles }) => sourceGroupProblem(sourceFiles, "papers"),
-  ({ figureFallbacks }) => figureFallbacksProblem(figureFallbacks)
+  ({ figureFallbacks }) => figureFallbacksProblem(figureFallbacks),
+  ({ preservedProgressSignatures }) =>
+    preservedProgressSignatures === undefined || isStringDict(preservedProgressSignatures)
+      ? null
+      : "preservedProgressSignatures must map signatures to strings.",
+  ({ revision }) => (revision === undefined || isString(revision) ? null : "revision must be a string.")
 ];
 
 function sourceGroupProblem(sourceFiles: unknown, group: "slides" | "papers"): string | null {
@@ -96,17 +101,29 @@ const requiredFields = [
   "page",
   "slideTitle"
 ];
-const kinds = ["original", "generated", "lecture"];
+const kinds = ["original", "generated", "lecture"] as const;
 
-/** Checks on a question whose id is known to be a string; `options` is checked before the rules that read it. */
+const booleanFieldChecks: readonly Check<Fields>[] = ["selfAssess", "ungraded", "disputed"].map(
+  key => (q: Fields) => (q[key] === undefined || isBoolean(q[key]) ? null : `${key} must be a boolean.`)
+);
+
+const textFieldChecks: readonly Check<Fields>[] = [
+  "figureAlt",
+  "figureCaption",
+  "disputeNote",
+  "contextTitle",
+  "slideSourceTitle"
+].map(key => (q: Fields) => (q[key] === undefined || isString(q[key]) ? null : `${key} must be a string.`));
+
 const questionChecks: readonly Check<Fields>[] = [
   q => (isInteger(q["lecture"]) ? null : "lecture must be an integer."),
-  q => (kinds.includes(String(q["kind"])) ? null : "invalid kind."),
+  q => (isOneOf(kinds, q["kind"]) ? null : "invalid kind."),
   q =>
     ["stem", "explanation", "concept", "slideTitle"].every(key => isString(q[key]))
       ? null
       : "text fields must be strings.",
   q => (isArrayOf(q["options"], isString) ? null : "options must be an array of strings."),
+  q => firstProblem(booleanFieldChecks, q),
   optionCountProblem,
   freeResponseProblem,
   answerIndexProblem,
@@ -127,14 +144,6 @@ const questionChecks: readonly Check<Fields>[] = [
       ? null
       : "contextUrl must be a direct HTTPS link."
 ];
-
-const textFieldChecks: readonly Check<Fields>[] = [
-  "figureAlt",
-  "figureCaption",
-  "disputeNote",
-  "contextTitle",
-  "slideSourceTitle"
-].map(key => (q: Fields) => (q[key] === undefined || isString(q[key]) ? null : `${key} must be a string.`));
 
 const additionalSourcesMessage = "additionalSlideSources entries need lecture, page, and optional title.";
 
@@ -221,26 +230,27 @@ const bankGuard = guardBy<Bank>(value => {
   );
 });
 
-/** Validates a bank; on success the value is the input reference itself, typed. */
+// Returns the input reference unchanged because the bank fingerprint hashes every field.
 export function decodeBank(value: unknown): Result<Bank> {
   return bankGuard(value);
 }
 
-/**
- * Adds the embedded bank's inline figures for questions that still name the same file and revision, and always sets
- * `figureFallbacks` so the bank fingerprint stays stable across loads.
- */
+const canFillFallback = (fallbacks: Readonly<Dict<unknown>>, id: string) =>
+  !Object.hasOwn(fallbacks, id) || isFigureFallback(fallbacks[id]);
+
+// Always populates `figureFallbacks` when absent so the bank fingerprint stays stable across loads.
 export function withCompatibleEmbeddedFigures(value: unknown, embedded: Bank): unknown {
   if (!isObject(value)) return value;
-  const fallbacks: Dict<unknown> = { ...(isObject(value["figureFallbacks"]) ? value["figureFallbacks"] : {}) };
+  const existing = value["figureFallbacks"];
+  if (existing !== undefined && !isObject(existing)) return value;
+  const fallbacks: Dict<unknown> = { ...(existing ?? {}) };
   for (const question of Array.isArray(value["questions"]) ? value["questions"] : []) {
     const fallback = compatibleFallback(question, embedded.figureFallbacks ?? {});
-    if (fallback) fallbacks[fallback[0]] = fallback[1];
+    if (fallback && canFillFallback(fallbacks, fallback[0])) fallbacks[fallback[0]] = fallback[1];
   }
   return { ...value, figureFallbacks: fallbacks };
 }
 
-/** The embedded inline figure of a question that still names the same file and revision. */
 function compatibleFallback(
   question: unknown,
   defaults: Readonly<Dict<FigureFallback>>
@@ -251,8 +261,6 @@ function compatibleFallback(
     return null;
   return [question["id"], fallback];
 }
-
-const sampleText = (value: unknown): value is string => isString(value) && value.trim().length > 0;
 
 const hasSlide = (question: Question) =>
   Boolean(question.page || question.slideSourcePage || question.additionalSlideSources?.length);
@@ -270,7 +278,7 @@ function decodeSample(value: unknown, index: number): ScenarioSample | null {
   if (!isObject(value) || Object.keys(value).length !== 5) return null;
   const { id, stem, explanation, options, answer } = value;
   const expectedId = index === 0 ? "v2" : "v3";
-  const texts = sampleText(stem) && sampleText(explanation) && isArrayOf(options, sampleText) && options.length === 4;
+  const texts = nonEmpty(stem) && nonEmpty(explanation) && isArrayOf(options, nonEmpty) && options.length === 4;
   return id === expectedId && texts && isAnswerIndex(answer)
     ? { id: expectedId, stem, explanation, options, answer }
     : null;
@@ -283,7 +291,6 @@ function decodeSamples(id: string, value: unknown, question: Question | undefine
   return second && third ? ok([second, third]) : invalid(`${id} needs complete v2 and v3 samples.`, id);
 }
 
-/** The scenario samples (`variants_patch.json`) of eligible questions: exactly v2 and v3 each. */
 export function decodeVariants(value: unknown, bank: Bank): Result<Variants> {
   if (!isObject(value)) return invalid("Expected a patch keyed by question ID.");
   const byId = new Map(bank.questions.map(question => [question.id, question]));

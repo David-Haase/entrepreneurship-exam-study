@@ -1,7 +1,6 @@
-// The only client module that draws random values. `random()` reads `Math.random` per call so seeded test clocks and
-// RNGs stay in sync with the study queue and option shuffles.
 import type { Clock, RandomSource } from "./ports.ts";
 
+// Read Math.random per call so seeded test RNGs apply to queue and option shuffles.
 export function random(): number {
   return Math.random();
 }
