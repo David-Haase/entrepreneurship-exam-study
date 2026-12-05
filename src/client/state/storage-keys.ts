@@ -53,7 +53,6 @@ export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
       reviewsPaused: `${prefix}-reviews-paused-v1`,
       chartView: `${prefix}-chart-view-v1`,
       tourSeen: `${prefix}-quick-tour-v2`,
-      // index.html reads this key before the first paint; see `themeStorageKey` in the course plugin.
       theme: `${prefix}-theme-v1`
     },
     profile(deviceKey, bankId) {

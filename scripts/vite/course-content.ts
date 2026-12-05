@@ -15,16 +15,12 @@ const servedFiles = (course: Course) => ({
 const escapeHtml = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
-/** A value written inside a <script> string is raw text there, so HTML escaping would corrupt it; refuse anything unusual. */
+// HTML escaping does not escape JavaScript inside a script element.
 function scriptStringSafe(text: string): string {
   if (!/^[\w-]+$/.test(text)) throw new Error(`index.html: "${text}" is not safe to place inside a script string`);
   return text;
 }
 
-/**
- * The `{{course.*}}` texts in index.html: the header before the bank loads, and on the bank-load-error screen,
- * plus the storage key of the theme preference for the script that applies it before the first paint.
- */
 const htmlPlaceholders = (meta: CourseMeta) =>
   new Map([
     ["title", meta.title],

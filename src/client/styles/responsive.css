@@ -11,10 +11,12 @@
 }
 @media (max-width: 47rem) {
   .site-head {
+    position: relative;
     padding-block: 0.55rem 0.32rem;
     gap: 0.14rem 0.7rem;
   }
   .site-head h1 {
+    padding-right: 2.5rem;
     font-size: 1.26rem;
   }
   .site-head p {
@@ -29,12 +31,6 @@
     font-size: 0.78rem;
   }
   /* The row of header links is full on a phone, so the theme button sits in the title row instead. */
-  .site-head {
-    position: relative;
-  }
-  .site-head h1 {
-    padding-right: 2.5rem;
-  }
   .theme-toggle {
     position: absolute;
     top: 0.05rem;
@@ -247,7 +243,6 @@
   }
 }
 
-/* Where the header links share the title row, leave room for the theme button that sits at its right end. */
 @media (min-width: 35rem) and (max-width: 47rem) {
   .site-meta {
     margin-right: 2.5rem;

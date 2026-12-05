@@ -52,14 +52,13 @@ Locally, `npm run dev` and `npm run preview` serve the same content and mount th
 
 ## Where a change belongs
 
-| Change                                                  | Start here                                                                                                                                                                                                                                         |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Card layout, labels or controls                         | The view model in `src/client/core/card-view.ts` and the DOM code in `src/client/ui/study/`.                                                                                                                                                       |
-| Study behavior                                          | A command in `src/client/core/study-actions.ts` or `view-actions.ts`. Put scheduling and session rules in their existing core modules.                                                                                                             |
-| Progress settings in sync and backups                   | The settings definitions in `src/shared/progress.ts`. Review the release contract before changing saved data.                                                                                                                                      |
-| Browser preferences such as question order or shortcuts | The typed preferences in `src/client/state/preferences.ts`.                                                                                                                                                                                        |
-| Light or dark theme                                     | The rules in `src/client/core/theme.ts` (what is shown, and what the header button stores) and the colors in `src/client/styles/base.css`. The script at the top of `index.html` repeats the rule so the page never flashes; change both together. |
-| A slide reference                                       | `src/shared/reference-slide.ts` owns the selection order. The browser resolves links and the generator validates PDFs.                                                                                                                             |
+| Change                                                  | Start here                                                                                                                             |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Card layout, labels or controls                         | The view model in `src/client/core/card-view.ts` and the DOM code in `src/client/ui/study/`.                                           |
+| Study behavior                                          | A command in `src/client/core/study-actions.ts` or `view-actions.ts`. Put scheduling and session rules in their existing core modules. |
+| Progress settings in sync and backups                   | The settings definitions in `src/shared/progress.ts`. Review the release contract before changing saved data.                          |
+| Browser preferences such as question order or shortcuts | The typed preferences in `src/client/state/preferences.ts`.                                                                            |
+| A slide reference                                       | `src/shared/reference-slide.ts` owns the selection order. The browser resolves links and the generator validates PDFs.                 |
 
 ### Study state and progress
 

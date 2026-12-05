@@ -58,7 +58,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* The icon shows the theme on screen now: a sun in light, a moon in dark. */
 :root[data-theme="dark"] .theme-icon-sun,
 :root:not([data-theme="dark"]) .theme-icon-moon {
   display: none;

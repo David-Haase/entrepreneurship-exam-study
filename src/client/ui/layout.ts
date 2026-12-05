@@ -7,8 +7,8 @@ import {
   studyTotalsDetail,
   type CourseLabels
 } from "../core/labels.ts";
-import { studyTotals } from "../core/scheduling.ts";
 import { resolveTheme, themeChoices, toggledChoice } from "../core/theme.ts";
+import { studyTotals } from "../core/scheduling.ts";
 import { modes, questionOrders } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
 import { origins } from "../core/view-state.ts";

@@ -26,21 +26,13 @@ David chose one live release and stored format so every tab follows the same rul
 
 Stable keys, conditional writes and per-question signatures preserve progress across reloads. A format change uses a one-time migration with writers paused. The app reads the current bank format and offers the original file when an upload cannot be read. The offline converters still recover older uploads and progress exports. [Release and recovery steps](deployment.md) · [Lambda release checks](../tests/server/lambda-bundle.test.ts).
 
+Felix chose to store explicit theme choices under `tum-entrepreneurship-theme-v1` in browser storage so tabs share the preference while each device controls its appearance. The default follows the device and requires no stored value. The new key is additive and needs no progress migration.
+
 ## Study state ownership
 
 David chose one owner for each state change. The controller applies commands and prepares the frame. The progress store merges and saves records, including imports and sync updates. The renderer draws from prepared, read-only data. This lets layout work stay local to the screen and keeps saving independent of a redraw. [Controller tests](../tests/unit/study-controller.test.ts) · [Progress store tests](../tests/unit/progress-store.test.ts).
 
 David requested a reversible pause for scheduled reviews. It is a preference shared by tabs in the same browser, like new question order. Study holds due cards and restores the mix of reviews and new cards on resume. New retries count cards available when they are queued. Pausing can bring an already queued retry forward. Due dates and the due count still reflect the saved review schedule.
-
-## Dark mode
-
-Felix chose a Theme setting with three values: match the device (the default), light or dark. David has not reviewed this change. The choice is a browser preference like question order, stored under `tum-entrepreneurship-theme-v1`, so it is never synced and needs no progress migration. It is the first new key since v7, so it is part of the release contract. The key is additive: the match-the-device choice stores nothing, a build without the setting ignores the key, and Start fresh clears it with the other app keys. Rolling back needs no data step.
-
-Colors come from the variables in [`base.css`](../src/client/styles/base.css). `:root[data-theme="dark"]` overrides them, and the attribute is always `light` or `dark`. CSS cannot read the saved choice, so a script at the top of `index.html` sets the attribute before the first paint. The course plugin fills in its storage key from `storageKeys`, so the key has one definition. The script and `resolveTheme` in [`theme.ts`](../src/client/core/theme.ts) apply the same rule, an explicit choice before the device setting, and the end-to-end tests check both. The chart card on the Progress screen was already dark and keeps its colors.
-
-A sun or moon button in the header changes the theme in one click, so the Settings control stays the place for the explicit three-way choice. The button flips the theme shown now. When the opposite is what the device already gives, it returns to the device setting instead of storing that value, so it never pins the theme by accident. Only a click makes that decision. A device change never rewrites a saved choice, so someone whose device switches by time of day can still keep one theme. This follows the Chrome web guidance and Lea Verou's two-state design. The rule is `toggledChoice` in [`theme.ts`](../src/client/core/theme.ts).
-
-Slide previews and question figures keep their own colors, because inverting exam material would distort diagrams. The text and button colors in both themes meet 4.5:1 contrast, and an end-to-end test checks it on rendered elements. [Theme tests](../tests/unit/theme.test.ts) · [Theme end-to-end tests](../tests/e2e/theme.spec.ts).
 
 ## Production builds from main
 

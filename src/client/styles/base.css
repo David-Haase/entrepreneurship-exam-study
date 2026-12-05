@@ -24,7 +24,6 @@
   --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   font: 16px/1.5 var(--sans);
 }
-/* Set on <html> by the script in index.html and by the Theme setting; it is always "light" or "dark". */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --canvas: #0e1522;

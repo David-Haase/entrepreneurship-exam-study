@@ -34,7 +34,6 @@ const codecs: { readonly [K in PreferenceName]: Codec<PreferenceValues[K]> } = {
   reviewsPaused: flag,
   chartView: { decode: text => (isOneOf(chartViews, text) ? text : null), encode: value => value },
   tourSeen: { decode: text => text === "seen", encode: value => (value ? "seen" : null) },
-  // "system" is the default, so it is stored as the absence of a choice.
   theme: {
     decode: text => (isOneOf(themeChoices, text) ? text : "system"),
     encode: value => (value === "system" ? null : value)
