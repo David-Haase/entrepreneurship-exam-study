@@ -38,6 +38,8 @@ Felix chose a Theme setting with three values: match the device (the default), l
 
 Colors come from the variables in [`base.css`](../src/client/styles/base.css). `:root[data-theme="dark"]` overrides them, and the attribute is always `light` or `dark`. CSS cannot read the saved choice, so a script at the top of `index.html` sets the attribute before the first paint. The course plugin fills in its storage key from `storageKeys`, so the key has one definition. The script and `resolveTheme` in [`theme.ts`](../src/client/core/theme.ts) apply the same rule, an explicit choice before the device setting, and the end-to-end tests check both. The chart card on the Progress screen was already dark and keeps its colors.
 
+A sun or moon button in the header changes the theme in one click, so the Settings control stays the place for the explicit three-way choice. The button flips the theme shown now. When the opposite is what the device already gives, it returns to the device setting instead of storing that value, so it never pins the theme by accident. Only a click makes that decision. A device change never rewrites a saved choice, so someone whose device switches by time of day can still keep one theme. This follows the Chrome web guidance and Lea Verou's two-state design. The rule is `toggledChoice` in [`theme.ts`](../src/client/core/theme.ts).
+
 Slide previews and question figures keep their own colors, because inverting exam material would distort diagrams. The text and button colors in both themes meet 4.5:1 contrast, and an end-to-end test checks it on rendered elements. [Theme tests](../tests/unit/theme.test.ts) · [Theme end-to-end tests](../tests/e2e/theme.spec.ts).
 
 ## Production builds from main

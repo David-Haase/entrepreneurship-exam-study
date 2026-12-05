@@ -28,6 +28,24 @@
     padding-block: 0.2rem;
     font-size: 0.78rem;
   }
+  /* The row of header links is full on a phone, so the theme button sits in the title row instead. */
+  .site-head {
+    position: relative;
+  }
+  .site-head h1 {
+    padding-right: 2.5rem;
+  }
+  .theme-toggle {
+    position: absolute;
+    top: 0.05rem;
+    right: 0;
+    width: 2rem;
+    min-height: 2rem;
+  }
+  .theme-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
   .layout {
     gap: 0.6rem;
   }
@@ -226,5 +244,12 @@
     transition:
       grid-template-columns 160ms ease-out,
       column-gap 160ms ease-out;
+  }
+}
+
+/* Where the header links share the title row, leave room for the theme button that sits at its right end. */
+@media (min-width: 35rem) and (max-width: 47rem) {
+  .site-meta {
+    margin-right: 2.5rem;
   }
 }

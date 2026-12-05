@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resolveTheme, themeChoices } from "../../src/client/core/theme.ts";
+import { resolveTheme, themeChoices, toggledChoice } from "../../src/client/core/theme.ts";
 import { createPreferences } from "../../src/client/state/preferences.ts";
 import { classifyStorageChange, storageKeys } from "../../src/client/state/storage-keys.ts";
 import { memoryStorage, testBank } from "./fakes.ts";
@@ -38,4 +38,23 @@ test("an explicit theme is stored, choosing the device setting removes it, and o
   assert.equal(prefs.get("theme"), "dark");
   prefs.receive("theme", null);
   assert.equal(prefs.get("theme"), "system");
+});
+
+test("the header button flips the shown theme and returns to the device setting instead of pinning it", () => {
+  // Device light: system -> dark (stored) -> system (not stored as "light").
+  assert.equal(toggledChoice("system", false), "dark");
+  assert.equal(toggledChoice("dark", false), "system");
+  // Device dark mirrors it.
+  assert.equal(toggledChoice("system", true), "light");
+  assert.equal(toggledChoice("light", true), "system");
+  // A choice made in Settings that matches the device still flips to the other theme.
+  assert.equal(toggledChoice("light", false), "dark");
+  assert.equal(toggledChoice("dark", true), "light");
+});
+
+test("the button decides from the theme shown now, so a device change cannot undo a saved choice", () => {
+  // Saved "dark" while the device was light, then the device turns dark: the page stays dark and the next
+  // click goes to light, which differs from the device, so it is stored.
+  assert.equal(resolveTheme("dark", true), "dark");
+  assert.equal(toggledChoice("dark", true), "light");
 });

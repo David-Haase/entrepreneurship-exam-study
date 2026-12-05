@@ -10,3 +10,14 @@ export function resolveTheme(choice: ThemeChoice, systemPrefersDark: boolean): R
   if (choice === "system") return systemPrefersDark ? "dark" : "light";
   return choice;
 }
+
+/**
+ * What a click on the header button stores: the opposite of the theme shown now. When that opposite is
+ * what the device setting already gives, the button returns to "system" so it never pins the theme
+ * by accident. Only a click decides this; a device change never rewrites a saved choice.
+ */
+export function toggledChoice(choice: ThemeChoice, systemPrefersDark: boolean): ThemeChoice {
+  const shown = resolveTheme(choice, systemPrefersDark);
+  const target: ResolvedTheme = shown === "dark" ? "light" : "dark";
+  return target === resolveTheme("system", systemPrefersDark) ? "system" : target;
+}

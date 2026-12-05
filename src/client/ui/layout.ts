@@ -8,7 +8,7 @@ import {
   type CourseLabels
 } from "../core/labels.ts";
 import { studyTotals } from "../core/scheduling.ts";
-import { resolveTheme, themeChoices } from "../core/theme.ts";
+import { resolveTheme, themeChoices, toggledChoice } from "../core/theme.ts";
 import { modes, questionOrders } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
 import { origins } from "../core/view-state.ts";
@@ -165,8 +165,12 @@ function applyQuestionOrder(deps: LayoutDeps): void {
 function applyTheme(state: LayoutState): void {
   const { dom, preferences } = state.deps;
   const choice = preferences.get("theme");
+  const shown = resolveTheme(choice, state.darkScheme.matches);
   dom["settings-theme"].value = choice;
-  dom.quiz.ownerDocument.documentElement.dataset["theme"] = resolveTheme(choice, state.darkScheme.matches);
+  dom.quiz.ownerDocument.documentElement.dataset["theme"] = shown;
+  const action = shown === "dark" ? "Switch to light theme" : "Switch to dark theme";
+  dom["theme-toggle"].setAttribute("aria-label", action);
+  dom["theme-toggle"].title = action;
 }
 
 function applyExternalPreference(state: LayoutState, name: PreferenceName): void {
@@ -230,6 +234,10 @@ function bindPreferenceEvents(state: LayoutState): void {
     if (!isOneOf(questionOrders, value)) return;
     preferences.set("questionOrder", value);
     refreshStudy();
+  });
+  dom["theme-toggle"].addEventListener("click", () => {
+    preferences.set("theme", toggledChoice(preferences.get("theme"), state.darkScheme.matches));
+    applyTheme(state);
   });
   dom["settings-theme"].addEventListener("change", () => {
     const { value } = dom["settings-theme"];

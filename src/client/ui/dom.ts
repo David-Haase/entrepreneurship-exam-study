@@ -184,6 +184,7 @@ const elementSpec = {
   "storage-note": HTMLParagraphElement,
   "study-layout": HTMLDivElement,
   "sync-status": HTMLParagraphElement,
+  "theme-toggle": HTMLButtonElement,
   "tour-back": HTMLButtonElement,
   "tour-counter": HTMLSpanElement,
   "tour-devices": HTMLParagraphElement,
