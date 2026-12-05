@@ -56,8 +56,6 @@ export function createSessionItem(question: Question, options: SessionItemOption
   };
 }
 
-// Within one filter any selected value matches; across filters every filter must match.
-// An empty selection places no restriction.
 const matchesSelection = (selected: readonly string[], value: string | undefined): boolean =>
   selected.length === 0 || (value !== undefined && selected.includes(value));
 

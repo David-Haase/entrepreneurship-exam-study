@@ -5,8 +5,17 @@ import { selectParked, type ParkedFilter } from "./parked-view.ts";
 import { nextStamp } from "./records.ts";
 import { reviewRequested } from "./scheduling.ts";
 import type { ActionOutcome } from "./study-actions.ts";
-import type { FocusTarget, HistorySort, Mode, ParkedSort, ProgressRecord, Random, StudyState } from "./types.ts";
-import { orderedSelection, questionKinds } from "./view-state.ts";
+import {
+  questionKinds,
+  type FocusTarget,
+  type HistorySort,
+  type Mode,
+  type ParkedSort,
+  type ProgressRecord,
+  type Random,
+  type StudyState
+} from "./types.ts";
+import { orderedSelection } from "./view-state.ts";
 
 export type ViewAction =
   | { readonly type: "set-lectures"; readonly lectures: readonly string[] }

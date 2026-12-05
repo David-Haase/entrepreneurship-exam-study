@@ -32,12 +32,6 @@ David chose one owner for each state change. The controller applies commands and
 
 David requested a reversible pause for scheduled reviews. It is a preference shared by tabs in the same browser, like new question order. Study holds due cards and restores the mix of reviews and new cards on resume. New retries count cards available when they are queued. Pausing can bring an already queued retry forward. Due dates and the due count still reflect the saved review schedule.
 
-## Multi-select sidebar filters
-
-Felix chose multi-select for the Lecture, Question origin and Exam paper filters, shown as collapsed dropdown menus. David has not reviewed this change. A menu floats over the page and closes on Escape, an outside click or focus leaving it, so the sidebar keeps its height. Two long lists of checkboxes would push the study controls out of view.
-
-Within one filter a question matches any selected value. Across filters it must match every filter. An empty selection means no restriction. The selection is tab-local view state and is never synced, so no progress migration or release step applies. Session keys join selected values with `+` and keep the former form for zero or one value, so unfiltered and single-value sessions survive the update. A tab that still holds the former single-value filter fields falls back to no filter. The domain rules live in `scopedQuestions` and `currentKey` in [`queue.ts`](../src/client/core/queue.ts), and the menu behavior in [`filter-group.ts`](../src/client/ui/filter-group.ts). [Filter tests](../tests/unit/filter-selection.test.ts) · [Menu and selection tests](../tests/e2e/multi-select-filters.spec.ts).
-
 ## Production builds from main
 
 David chose PRs for collaboration and automatic Netlify publication from `main`. The Netlify site holds the approved Lambda fingerprint and invoke credential. A production build copies the credential into its own deploy store only after matching the AWS bundle. This keeps credential access in Netlify and preserves the deploy-specific runtime setup. Use this site only for builds from trusted `main`.

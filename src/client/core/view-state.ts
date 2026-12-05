@@ -14,13 +14,13 @@ import {
 } from "../../shared/decode.ts";
 import type { BankIndex } from "./bank.ts";
 import {
+  questionKinds,
   questionOrders,
   type Draft,
   type Feedback,
   type HistorySort,
   type Mode,
   type ParkedSort,
-  type QuestionKind,
   type QuestionOrder,
   type Session,
   type SessionItem,
@@ -37,8 +37,6 @@ export const historySorts: readonly HistorySort[] = [
 ];
 export const parkedSorts: readonly ParkedSort[] = ["recent", "oldest", "lecture", "attempts"];
 const restoredModes: readonly Mode[] = ["parked", "history", "settings"];
-export const questionKinds: readonly QuestionKind[] = ["original", "generated", "lecture"];
-/** Choices for the Parked screen origin filter, which keeps its own single-select "all". */
 export const parkedOriginChoices = ["all", ...questionKinds] as const;
 const viewFields = [
   "day",
@@ -169,11 +167,7 @@ function restorePeeks(value: unknown, signatureIfUnchanged: (id: string) => stri
   return peeks;
 }
 
-/**
- * Returns the values of `candidates` in the order of `allowed`, or null when a
- * candidate is not allowed. Callers get one canonical list per selection, so the
- * same choice always produces the same session key.
- */
+// Canonical order keeps session keys independent of selection order.
 export function orderedSelection<T extends string>(allowed: readonly T[], candidates: readonly string[]): T[] | null {
   if (!candidates.every(candidate => isOneOf(allowed, candidate))) return null;
   return allowed.filter(value => candidates.includes(value));

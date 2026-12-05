@@ -8,7 +8,7 @@ import {
   type CourseLabels
 } from "../core/labels.ts";
 import { studyTotals } from "../core/scheduling.ts";
-import { modes, questionOrders } from "../core/types.ts";
+import { modes, questionKinds, questionOrders } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
 import type { LoadReport } from "../state/local-progress.ts";
 import type { Preferences } from "../state/preferences.ts";
@@ -41,11 +41,12 @@ export interface LayoutUi {
   bindMediaEvents(): void;
 }
 
-const originOptions: readonly FilterOption[] = [
-  { value: "original", label: "Original exam questions" },
-  { value: "generated", label: "Generated questions" },
-  { value: "lecture", label: "Lecture questions" }
-];
+const originLabels = {
+  original: "Original exam questions",
+  generated: "Generated questions",
+  lecture: "Lecture questions"
+};
+const originOptions: readonly FilterOption[] = questionKinds.map(value => ({ value, label: originLabels[value] }));
 
 interface LayoutState {
   readonly deps: LayoutDeps;

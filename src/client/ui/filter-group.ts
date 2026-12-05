@@ -4,11 +4,8 @@ export interface FilterOption {
 }
 
 export interface FilterGroup {
-  /** Replaces the checkbox list. */
   showOptions(options: readonly FilterOption[]): void;
-  /** Checks exactly the selected values and updates the summary text. */
   showSelection(selected: readonly string[]): void;
-  /** Calls `handler` with the checked values whenever the user toggles a checkbox. */
   onSelectionChange(handler: (selected: string[]) => void): void;
 }
 
@@ -30,10 +27,6 @@ function optionRow(option: FilterOption): HTMLLabelElement {
   return label;
 }
 
-/**
- * Makes the filter groups behave like dropdown menus: opening one closes the others, and a click or
- * focus outside an open group, or Escape inside it, closes it.
- */
 export function bindDropdownBehavior(groups: readonly HTMLDetailsElement[]): void {
   const [first] = groups;
   if (!first) return;
@@ -57,7 +50,6 @@ export function bindDropdownBehavior(groups: readonly HTMLDetailsElement[]): voi
   }
 }
 
-/** One multi-select filter: a collapsible group of checkboxes with a summary of what is selected. */
 export function createFilterGroup(root: HTMLDetailsElement, allLabel: string): FilterGroup {
   const optionsBox = requiredPart(root, ".filter-options", HTMLElement);
   const valueText = requiredPart(root, ".filter-value", HTMLElement);

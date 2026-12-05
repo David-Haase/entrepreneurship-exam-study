@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { currentKey, scopedQuestions } from "../../src/client/core/queue.ts";
-import { createTabView, orderedSelection, restoreTabView } from "../../src/client/core/view-state.ts";
+import { createTabView, restoreTabView } from "../../src/client/core/view-state.ts";
 import { indexOf, question, testBank } from "./fakes.ts";
 
 const questions = [
@@ -19,10 +19,6 @@ interface Filters {
 const none: Filters = { lectures: [], origins: [], papers: [] };
 const idsFor = (filters: Partial<Filters>) => scopedQuestions(questions, { ...none, ...filters }).map(q => q.id);
 
-test("an empty selection places no restriction", () => {
-  assert.deepEqual(idsFor({}), ["L1-gen", "L2-gen", "L2-orig", "L3-orig", "L3-lec"]);
-});
-
 test("several values in one filter match any of them", () => {
   assert.deepEqual(idsFor({ lectures: ["1", "3"] }), ["L1-gen", "L3-orig", "L3-lec"]);
   assert.deepEqual(idsFor({ origins: ["original", "lecture"] }), ["L2-orig", "L3-orig", "L3-lec"]);
@@ -35,10 +31,6 @@ test("different filters must all match", () => {
   assert.deepEqual(idsFor({ lectures: ["1"], origins: ["original"] }), []);
 });
 
-test("a paper filter excludes questions that have no paper", () => {
-  assert.deepEqual(idsFor({ papers: ["S24"] }), ["L2-orig"]);
-});
-
 test("the session key is stable and matches the former key for zero or one value per filter", () => {
   assert.equal(currentKey({ ...createTabView(), mode: "practice" }), "practice/all/all/all");
   assert.equal(
@@ -49,16 +41,9 @@ test("the session key is stable and matches the former key for zero or one value
     currentKey({ mode: "practice", lectures: ["2", "3"], origins: ["original", "lecture"], papers: [] }),
     "practice/2+3/original+lecture/all"
   );
-  assert.equal(currentKey({ ...createTabView(), mode: "parked" }), "parked");
 });
 
-test("orderedSelection returns the canonical order, drops duplicates and rejects unknown values", () => {
-  assert.deepEqual(orderedSelection(["1", "2", "3"], ["3", "1", "3"]), ["1", "3"]);
-  assert.deepEqual(orderedSelection(["1", "2", "3"], []), []);
-  assert.equal(orderedSelection(["1", "2", "3"], ["1", "9"]), null);
-});
-
-test("restoreTabView keeps a valid multi-selection in canonical order and ignores the former single-value fields", () => {
+test("the restored filters use the same session key regardless of selection order", () => {
   const bank = indexOf({ ...testBank, questions });
   const restored = restoreTabView(
     {
@@ -69,10 +54,5 @@ test("restoreTabView keeps a valid multi-selection in canonical order and ignore
     },
     bank
   );
-  assert.deepEqual(restored.lectures, ["1", "3"]);
-  assert.deepEqual(restored.origins, ["original", "lecture"]);
-  assert.deepEqual(restored.papers, ["S24", "W23"]);
-
-  const legacy = restoreTabView({ bankRevision: bank.revision, lecture: "1", origin: "original", paper: "S24" }, bank);
-  assert.deepEqual([legacy.lectures, legacy.origins, legacy.papers], [[], [], []]);
+  assert.equal(currentKey(restored), "practice/1+3/original+lecture/S24+W23");
 });

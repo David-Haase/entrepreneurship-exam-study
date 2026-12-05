@@ -24,14 +24,12 @@ export async function setFilter(page: Page, filter: FilterName, value: string) {
   if (value !== "all") await group.locator(`input[value="${value}"]`).check();
 }
 
-/** Adds or removes one value from a filter group without touching the other selected values. */
 export async function toggleFilter(page: Page, filter: FilterName, value: string) {
   const group = await openFilterGroup(page, filter);
   const box = group.locator(`input[value="${value}"]`);
   await box.setChecked(!(await box.isChecked()));
 }
 
-/** Asserts that exactly `values` are checked in a filter group. */
 export async function expectFilterSelection(page: Page, filter: FilterName, values: readonly string[]) {
   const checked = page.locator(`#${filter}-filter input:checked`);
   await expect(checked).toHaveCount(values.length);

@@ -4,17 +4,18 @@ import {
   currentCard,
   expect,
   expectChoiceRowGeometry,
+  expectFilterSelection,
   expectNoHorizontalOverflow,
   isProgressCall,
   modeButton,
   openApp,
   reloadApp,
   requireValue,
-  expectFilterSelection,
   setFilter,
   studyData,
   switchMode,
   test,
+  toggleFilter,
   type Mode,
   type Page
 } from "./fixtures.ts";
@@ -64,10 +65,13 @@ async function expectFiltersNarrowAndPersist(page: Page) {
   await expect(page.locator("#empty-title")).toHaveText("No questions match");
   await expect(page.locator("#empty-message")).toHaveText("Choose another lecture, origin or exam paper.");
 
+  await toggleFilter(page, "origin", "original");
+  expect((await currentCard(page)).question).toMatchObject({ kind: "original", paper: "S24" });
+
   await switchMode(page, "history");
   await reloadApp(page);
   await expect(modeButton(page, "history")).toHaveAttribute("aria-pressed", "true");
-  await expectFilterSelection(page, "origin", ["generated"]);
+  await expectFilterSelection(page, "origin", ["original", "generated"]);
   await expectFilterSelection(page, "paper", ["S24"]);
 }
 
