@@ -14,6 +14,7 @@ import {
 } from "../../shared/decode.ts";
 import type { BankIndex } from "./bank.ts";
 import {
+  questionKinds,
   questionOrders,
   type Draft,
   type Feedback,
@@ -36,13 +37,13 @@ export const historySorts: readonly HistorySort[] = [
 ];
 export const parkedSorts: readonly ParkedSort[] = ["recent", "oldest", "lecture", "attempts"];
 const restoredModes: readonly Mode[] = ["parked", "history", "settings"];
-export const origins = ["all", "original", "generated", "lecture"] as const;
+export const parkedOriginChoices = ["all", ...questionKinds] as const;
 const viewFields = [
   "day",
   "mode",
-  "lecture",
-  "origin",
-  "paper",
+  "lectures",
+  "origins",
+  "papers",
   "historySort",
   "parkedSort",
   "sessions",
@@ -56,9 +57,9 @@ export function createTabView(): TabView {
   return {
     day: "",
     mode: "practice",
-    lecture: "all",
-    origin: "all",
-    paper: "all",
+    lectures: [],
+    origins: [],
+    papers: [],
     historySort: "recent",
     parkedSort: "recent",
     sessions: {},
@@ -166,15 +167,25 @@ function restorePeeks(value: unknown, signatureIfUnchanged: (id: string) => stri
   return peeks;
 }
 
-type Filters = Pick<TabView, "mode" | "lecture" | "origin" | "paper">;
+// Canonical order keeps session keys independent of selection order.
+export function orderedSelection<T extends string>(allowed: readonly T[], candidates: readonly string[]): T[] | null {
+  if (!candidates.every(candidate => isOneOf(allowed, candidate))) return null;
+  return allowed.filter(value => candidates.includes(value));
+}
+
+function restoreSelection<T extends string>(allowed: readonly T[], saved: unknown): T[] {
+  return (isArrayOf(saved, isString) ? orderedSelection(allowed, saved) : null) ?? [];
+}
+
+type Filters = Pick<TabView, "mode" | "lectures" | "origins" | "papers">;
 
 function restoreFilters(saved: Readonly<Dict<unknown>>, bank: ViewBank): Filters {
-  const { mode, lecture, origin, paper } = saved;
+  const { mode } = saved;
   return {
     mode: isOneOf(restoredModes, mode) ? mode : "practice",
-    lecture: isOneOf(["all", ...bank.lectureValues], lecture) ? lecture : "all",
-    origin: isOneOf(origins, origin) ? origin : "all",
-    paper: isOneOf(["all", ...bank.paperValues], paper) ? paper : "all"
+    lectures: restoreSelection(bank.lectureValues, saved["lectures"]),
+    origins: restoreSelection(questionKinds, saved["origins"]),
+    papers: restoreSelection(bank.paperValues, saved["papers"])
   };
 }
 

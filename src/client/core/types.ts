@@ -4,7 +4,8 @@ export type { ReviewSettings, SamplingPreference, SamplingPreferences };
 
 export type Random = () => number;
 
-export type QuestionKind = "original" | "generated" | "lecture";
+export const questionKinds = ["original", "generated", "lecture"] as const;
+export type QuestionKind = (typeof questionKinds)[number];
 export const modes = ["practice", "parked", "history", "settings"] as const;
 export type Mode = (typeof modes)[number];
 export const chartViews = ["today", "week", "activity"] as const;
@@ -165,9 +166,9 @@ export type CardContext =
 export interface TabView {
   day: string;
   mode: Mode;
-  lecture: string;
-  origin: "all" | QuestionKind;
-  paper: string;
+  lectures: string[];
+  origins: QuestionKind[];
+  papers: string[];
   historySort: HistorySort;
   parkedSort: ParkedSort;
   sessions: Record<string, Session>;

@@ -111,7 +111,7 @@ test("selectCardView computes choice labels, helpKey for 4 vs 5 options, history
   assert.equal(selectEmptyView(bank, study, false).actionLabel, "Review tomorrow’s card");
   assert.equal(selectEmptyView(bank, study, true).title, "No new cards or retries");
   assert.equal(selectEmptyView(bank, study, true).actionLabel, null);
-  assert.equal(selectEmptyView(bank, { ...study, lecture: "9" }, true).title, "No questions match");
+  assert.equal(selectEmptyView(bank, { ...study, lectures: ["9"] }, true).title, "No questions match");
   assert.equal(
     selectEmptyView(bank, { ...study, records: { Q1: { parked: true } } }, true).title,
     "All matching questions are parked"

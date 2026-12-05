@@ -13,7 +13,7 @@ import {
   type Result
 } from "../../shared/decode.ts";
 import { isProgressBankId, isProgressRecordId } from "../../shared/progress.ts";
-import type { Bank, Question, ScenarioSample } from "./types.ts";
+import { questionKinds, type Bank, type Question, type ScenarioSample } from "./types.ts";
 
 type Fields = Readonly<Dict<unknown>>;
 type Check<T> = (value: T) => string | null;
@@ -98,7 +98,6 @@ const requiredFields = [
   "page",
   "slideTitle"
 ];
-const kinds = ["original", "generated", "lecture"] as const;
 
 const booleanFieldChecks: readonly Check<Fields>[] = ["selfAssess", "ungraded"].map(
   key => (q: Fields) => (q[key] === undefined || isBoolean(q[key]) ? null : `${key} must be a boolean.`)
@@ -117,7 +116,7 @@ const questionChecks: readonly Check<Fields>[] = [
     return extra === undefined ? null : `unexpected field "${extra}".`;
   },
   q => (isInteger(q["lecture"]) ? null : "lecture must be an integer."),
-  q => (isOneOf(kinds, q["kind"]) ? null : "invalid kind."),
+  q => (isOneOf(questionKinds, q["kind"]) ? null : "invalid kind."),
   q =>
     ["stem", "explanation", "concept", "slideTitle"].every(key => isString(q[key]))
       ? null

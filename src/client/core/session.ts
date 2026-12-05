@@ -294,7 +294,7 @@ export function prepareStudy(study: StudyState, bank: BankIndex, options: Prepar
 }
 
 export function preparePreviewStudy(
-  study: DeepReadonly<Pick<StudyState, "day" | "lecture" | "origin" | "paper" | "records">>,
+  study: DeepReadonly<Pick<StudyState, "day" | "lectures" | "origins" | "papers" | "records">>,
   bank: BankIndex
 ): { readonly session: Session; readonly card: ActiveCard | null } {
   const ordered = orderNewQuestions(scopedQuestions(bank.questions, study), "slide", () => 0);
