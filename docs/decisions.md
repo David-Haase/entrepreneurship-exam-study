@@ -26,6 +26,8 @@ David chose one live release and stored format so every tab follows the same rul
 
 Stable keys, conditional writes and per-question signatures preserve progress across reloads. A format change uses a one-time migration with writers paused. The app reads the current bank format and offers the original file when an upload cannot be read. The offline converters still recover older uploads and progress exports. [Release and recovery steps](deployment.md) · [Lambda release checks](../tests/server/lambda-bundle.test.ts).
 
+Felix chose to store explicit theme choices under `tum-entrepreneurship-theme-v1` in browser storage so tabs share the preference while each device controls its appearance. The default follows the device and requires no stored value. The new key is additive and needs no progress migration.
+
 ## Study state ownership
 
 David chose one owner for each state change. The controller applies commands and prepares the frame. The progress store merges and saves records, including imports and sync updates. The renderer draws from prepared, read-only data. This lets layout work stay local to the screen and keeps saving independent of a redraw. [Controller tests](../tests/unit/study-controller.test.ts) · [Progress store tests](../tests/unit/progress-store.test.ts).

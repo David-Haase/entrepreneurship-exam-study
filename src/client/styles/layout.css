@@ -34,6 +34,34 @@
   font-weight: 620;
   text-decoration: none;
 }
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--secondary);
+}
+.theme-toggle:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.theme-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:root[data-theme="dark"] .theme-icon-sun,
+:root:not([data-theme="dark"]) .theme-icon-moon {
+  display: none;
+}
 #copy-resume {
   padding-inline: 0.65rem;
   border: 1px solid var(--line);
@@ -82,7 +110,7 @@
 .mode[aria-pressed="true"] {
   color: var(--action);
   background: var(--soft);
-  border-color: #d0ddfb;
+  border-color: var(--soft-line);
   font-weight: 690;
 }
 
