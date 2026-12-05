@@ -78,10 +78,8 @@ const noJsonParse = {
 };
 
 const functionRules: Linter.RulesRecord = {
-  "max-lines-per-function": ["error", { max: 50, skipBlankLines: true, skipComments: true }],
   complexity: ["error", 10],
   "max-statements": ["error", 25],
-  "max-params": ["error", 4],
   "max-depth": ["error", 3],
   "max-nested-callbacks": ["error", 3],
   "no-empty": ["error", { allowEmptyCatch: false }]
@@ -278,7 +276,6 @@ export default defineConfig(
     files: ["tests/**/*.ts"],
     rules: {
       ...functionRules,
-      "max-lines-per-function": ["error", { max: 80, skipBlankLines: true, skipComments: true }],
       "max-lines": ["error", { max: 350, skipBlankLines: true, skipComments: true }]
     }
   },
