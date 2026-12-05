@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Record what was chosen, why, and who agreed. The [architecture map](architecture.md) describes the current code. The [v7 pull request](https://github.com/Loligplayer33/entrepreneurship-exam-study/pull/1) holds the refactor and rollout history.
+The [architecture map](architecture.md) describes the current code. The [v7 pull request](https://github.com/Loligplayer33/entrepreneurship-exam-study/pull/1) holds the refactor and rollout history.
 
 ## Client and progress service
 
@@ -26,7 +26,7 @@ David chose one live release and stored format so every tab follows the same rul
 
 Stable keys, conditional writes and per-question signatures preserve progress across reloads. A format change uses a one-time migration with writers paused. The app reads the current bank format and offers the original file when an upload cannot be read. The offline converters still recover older uploads and progress exports. [Release and recovery steps](deployment.md) · [Lambda release checks](../tests/server/lambda-bundle.test.ts).
 
-Felix chose to store explicit theme choices under `tum-entrepreneurship-theme-v1` in browser storage so tabs share the preference while each device controls its appearance. The default follows the device and requires no stored value. The new key is additive and needs no progress migration.
+`tum-entrepreneurship-theme-v1` stores explicit theme overrides in localStorage.
 
 ## Study state ownership
 
