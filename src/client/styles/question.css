@@ -225,7 +225,7 @@ button.choice-row {
   background: transparent;
   color: var(--secondary);
   text-decoration: underline;
-  text-decoration-color: #8492a9;
+  text-decoration-color: var(--underline);
   text-underline-offset: 0.19em;
   font-size: 0.865rem;
 }

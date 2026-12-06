@@ -177,10 +177,11 @@ test("applyViewAction validates filter bounds, focuses every mode switch, and sh
     { records: { Q1: { parked: true, syncParkedAt: 100 } } }
   );
   const viewContext = { bank, course: context.course, now: context.env.now, random: context.env.random };
-  assert.equal(applyViewAction(study, viewContext, { type: "set-lecture", lecture: "99" }).kind, "ignored");
-  assert.equal(applyViewAction(study, viewContext, { type: "set-lecture", lecture: "2" }).kind, "changed");
-  assert.equal(study.lecture, "2");
-  assert.equal(applyViewAction(study, viewContext, { type: "set-paper", paper: "NOPE" }).kind, "ignored");
+  assert.equal(applyViewAction(study, viewContext, { type: "set-lectures", lectures: ["99"] }).kind, "ignored");
+  assert.equal(applyViewAction(study, viewContext, { type: "set-lectures", lectures: ["2"] }).kind, "changed");
+  assert.deepEqual(study.lectures, ["2"]);
+  assert.equal(applyViewAction(study, viewContext, { type: "set-papers", papers: ["NOPE"] }).kind, "ignored");
+  assert.equal(applyViewAction(study, viewContext, { type: "set-origins", origins: ["bogus"] }).kind, "ignored");
   assert.deepEqual(applyViewAction(study, viewContext, { type: "set-mode", mode: "settings" }), {
     kind: "changed",
     focus: "settings-title",

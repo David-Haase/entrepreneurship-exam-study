@@ -34,6 +34,34 @@
   font-weight: 620;
   text-decoration: none;
 }
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--secondary);
+}
+.theme-toggle:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.theme-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:root[data-theme="dark"] .theme-icon-sun,
+:root:not([data-theme="dark"]) .theme-icon-moon {
+  display: none;
+}
 #copy-resume {
   padding-inline: 0.65rem;
   border: 1px solid var(--line);
@@ -82,7 +110,7 @@
 .mode[aria-pressed="true"] {
   color: var(--action);
   background: var(--soft);
-  border-color: #d0ddfb;
+  border-color: var(--soft-line);
   font-weight: 690;
 }
 
@@ -100,7 +128,7 @@
 .mode-icon {
   display: none;
 }
-.filter-panel summary {
+.filter-panel > summary {
   display: none;
 }
 .filters {
@@ -127,6 +155,64 @@
   background: var(--paper);
   color: var(--ink);
   font-size: 0.875rem;
+}
+
+.filter-group {
+  position: relative;
+  min-width: 0;
+}
+.filter-group[open] summary {
+  border-color: var(--action);
+}
+.filter-group summary {
+  display: flex;
+  list-style: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 2.6rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--paper);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.filter-name {
+  flex: none;
+  color: var(--secondary);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.filter-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.filter-options {
+  position: absolute;
+  inset: calc(100% + 0.25rem) 0 auto;
+  z-index: 10;
+  display: grid;
+  gap: 0.1rem;
+  max-height: min(24rem, 60vh);
+  overflow-y: auto;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.16);
+}
+.filter-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.filter-option input {
+  margin-top: 0.15rem;
 }
 
 .storage-note {

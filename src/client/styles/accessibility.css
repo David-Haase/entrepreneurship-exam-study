@@ -45,7 +45,7 @@
     padding: 0.18rem;
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: #e9eef6;
+    background: var(--segmented);
   }
   .mode {
     justify-content: center;
@@ -59,7 +59,7 @@
   .filter-panel {
     margin-top: 0.35rem;
   }
-  .filter-panel summary {
+  .filter-panel > summary {
     display: list-item;
     padding: 0.3rem 0.2rem;
     color: var(--secondary);

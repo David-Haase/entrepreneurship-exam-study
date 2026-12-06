@@ -9,6 +9,7 @@ import {
   type Request
 } from "@playwright/test";
 import { baseUrl } from "./base-url.ts";
+export { expectFilterSelection, setFilter, toggleFilter } from "./filters.ts";
 import {
   KEYS,
   ORIGIN,
@@ -215,15 +216,6 @@ export async function switchMode(page: Page, mode: Mode) {
   const button = modeButton(page, mode);
   await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "true");
-}
-
-const filterLabels = { lecture: "Lecture", origin: "Question origin", paper: "Exam paper" } as const;
-
-export async function setFilter(page: Page, filter: keyof typeof filterLabels, value: string) {
-  if (!(await page.locator("#filter-panel").evaluate(panel => (panel as HTMLDetailsElement).open))) {
-    await page.locator("#filter-summary").click();
-  }
-  await page.getByLabel(filterLabels[filter], { exact: true }).selectOption(value);
 }
 
 export async function openDevices(page: Page) {

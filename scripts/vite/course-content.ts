@@ -1,5 +1,6 @@
 import type { Connect, Plugin, ViteDevServer } from "vite";
 import { calendarDate, dayFormatter } from "../../src/client/core/dates.ts";
+import { storageKeys } from "../../src/client/state/storage-keys.ts";
 import type { CourseMeta } from "../../src/shared/course.ts";
 import { courseProblems, coursePaths, defaultCourseId, loadCourse, type Course } from "../lib/course.ts";
 
@@ -14,10 +15,16 @@ const servedFiles = (course: Course) => ({
 const escapeHtml = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
-/** The `{{course.*}}` texts in index.html: the header before the bank loads, and on the bank-load-error screen. */
+// HTML escaping does not escape JavaScript inside a script element.
+function scriptStringSafe(text: string): string {
+  if (!/^[\w-]+$/.test(text)) throw new Error(`index.html: "${text}" is not safe to place inside a script string`);
+  return text;
+}
+
 const htmlPlaceholders = (meta: CourseMeta) =>
   new Map([
     ["title", meta.title],
+    ["themeStorageKey", scriptStringSafe(storageKeys(meta.id, "").preferences.theme)],
     // Layout writes the same caption once the bank is configured.
     [
       "examCaption",

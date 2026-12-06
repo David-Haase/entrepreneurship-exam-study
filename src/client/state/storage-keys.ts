@@ -11,7 +11,8 @@ export const preferenceNames = [
   "questionOrder",
   "reviewsPaused",
   "chartView",
-  "tourSeen"
+  "tourSeen",
+  "theme"
 ] as const;
 export type PreferenceName = (typeof preferenceNames)[number];
 const sharedPreferences: readonly PreferenceName[] = [
@@ -20,7 +21,8 @@ const sharedPreferences: readonly PreferenceName[] = [
   "sourcesOpen",
   "shortcuts",
   "questionOrder",
-  "reviewsPaused"
+  "reviewsPaused",
+  "theme"
 ];
 
 export interface ProfileKeys {
@@ -50,7 +52,8 @@ export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
       questionOrder: `${prefix}-question-order-v1`,
       reviewsPaused: `${prefix}-reviews-paused-v1`,
       chartView: `${prefix}-chart-view-v1`,
-      tourSeen: `${prefix}-quick-tour-v2`
+      tourSeen: `${prefix}-quick-tour-v2`,
+      theme: `${prefix}-theme-v1`
     },
     profile(deviceKey, bankId) {
       const progress = `${prefix}-study-profile-v2/${deviceKey}/${encodeStorageId(bankId)}`;

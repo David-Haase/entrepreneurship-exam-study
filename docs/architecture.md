@@ -79,7 +79,7 @@ The [ESLint configuration](../eslint.config.ts) sets size and complexity limits 
 
 ## Contract
 
-These are stable on purpose; changing one is a decision in `decisions.md` and a release step:
+Follow the [release runbook](deployment.md) when changing these contracts.
 
 - **Bank fingerprint.** The browser's bank identity uses FNV-1a over the stable-stringified bank. Question signatures hash `{ id, question }`. A changed question loses its progress unless the release migrates it. The network release revision is the first 16 hex digits of SHA-256 over compact bank JSON with the `revision` field omitted. The build compares it with the small metadata used by the browser and adapters.
 - **Storage names.** All `tum-entrepreneurship-*` keys in localStorage and sessionStorage, the S3 key layout and the key-derivation salt.

@@ -280,8 +280,9 @@ test("restoreTabView requires matching bankRevision even on the course bank and 
     {
       bankRevision: bank.revision,
       mode: "history",
-      lecture: "999",
-      origin: "bogus",
+      lectures: ["999"],
+      origins: ["bogus"],
+      papers: "S24",
       historySort: "bogus",
       parkedSort: "oldest",
       sessions: { "practice/all/all/all": session, "practice/1/all/all": { ...session, index: "0" }, other: session }
@@ -289,18 +290,19 @@ test("restoreTabView requires matching bankRevision even on the course bank and 
     bank
   );
   assert.equal(view.mode, "history");
-  assert.equal(view.lecture, "all");
-  assert.equal(view.origin, "all");
+  assert.deepEqual(view.lectures, []);
+  assert.deepEqual(view.origins, []);
+  assert.deepEqual(view.papers, []);
   assert.equal(view.historySort, "recent");
   assert.equal(view.parkedSort, "oldest");
   assert.deepEqual(Object.keys(view.sessions), ["practice/all/all/all"]);
 
   const stale = restoreTabView(
-    { bankRevision: "old", mode: "history", lecture: "1", sessions: { "practice/all/all/all": session } },
+    { bankRevision: "old", mode: "history", lectures: ["1"], sessions: { "practice/all/all/all": session } },
     bank
   );
   assert.equal(stale.mode, "practice");
-  assert.equal(stale.lecture, "all");
+  assert.deepEqual(stale.lectures, []);
   assert.deepEqual(stale.sessions, {});
 });
 

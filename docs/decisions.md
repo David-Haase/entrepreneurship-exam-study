@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Record what was chosen, why, and who agreed. The [architecture map](architecture.md) describes the current code. The [v7 pull request](https://github.com/Loligplayer33/entrepreneurship-exam-study/pull/1) holds the refactor and rollout history.
+The [architecture map](architecture.md) describes the current code. The [v7 pull request](https://github.com/Loligplayer33/entrepreneurship-exam-study/pull/1) holds the refactor and rollout history.
 
 ## Client and progress service
 
@@ -25,6 +25,8 @@ AWS runs one ESM Lambda bundle. The build prefers ESM SDK modules and supplies `
 David chose one live release and stored format so every tab follows the same rules. Writes require the current progress version and course release revision even for uploaded question sets. The proxy checks the browser's release and Lambda checks the invoking deployment's release before accessing storage. Stale writes return 410 and the app asks the learner to reload.
 
 Stable keys, conditional writes and per-question signatures preserve progress across reloads. A format change uses a one-time migration with writers paused. The app reads the current bank format and offers the original file when an upload cannot be read. The offline converters still recover older uploads and progress exports. [Release and recovery steps](deployment.md) · [Lambda release checks](../tests/server/lambda-bundle.test.ts).
+
+`tum-entrepreneurship-theme-v1` stores explicit theme overrides in localStorage.
 
 ## Study state ownership
 

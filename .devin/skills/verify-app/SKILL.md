@@ -70,6 +70,6 @@ agent-browser --session verify-app close   # when you opened it
 - `npm run verify:mutations` checks the browser suite. First the unmodified build must pass. Each mutation then runs the same test inventory against its own private build and port. The checker prints `caught` with the failed assertion from the designated test. It exits 1 for a miss, a runner error or a flaky result.
 - `scripts/verify/lib.ts`: shared pidfile, port and doctor code.
 
-Run the mutation check after changing the suite or code a mutation targets. An `error` line saying a search string was found 0 or 2 times means the code moved: point the mutation at the equivalent code, keeping the same break. A `MISSED` line is a gap in the suite; report it.
+Use the mutation check when you need to establish that the suite detects a specific regression. An `error` line saying a search string was found 0 or 2 times means the code moved: point the mutation at the equivalent code, keeping the same break. A `MISSED` line is a gap in the suite; report it.
 
 Keep the feature map honest with `/verify-app-maintain`.

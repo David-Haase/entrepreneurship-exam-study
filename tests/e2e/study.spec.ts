@@ -17,6 +17,7 @@ import {
   reloadApp,
   requireValue,
   savedProgress,
+  expectFilterSelection,
   setFilter,
   studyData,
   switchMode,
@@ -96,7 +97,7 @@ async function expectReloadPreservesQueueAndStorage(page: Page, firstId: string)
   await reloadApp(page);
   expect((await currentCard(page)).id).toBe(upcoming.id);
   expect(await displayedOrder(page)).toEqual(order);
-  await expect(page.getByLabel("Question origin", { exact: true })).toHaveValue("generated");
+  await expectFilterSelection(page, "origin", ["generated"]);
   await expect(page.locator("#parked-count")).toHaveText("1");
   const keys = await localStorageKeys(page);
   expect(keys.every(key => key.startsWith("tum-entrepreneurship-"))).toBe(true);
