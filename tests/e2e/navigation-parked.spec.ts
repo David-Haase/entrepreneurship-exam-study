@@ -201,7 +201,7 @@ test("mobile layout collapses filters, hides auto slide preview, supports touch 
   expect((await currentCard(page)).id).not.toBe(first.id);
 
   await switchMode(page, "settings");
-  await page.getByLabel("Slide preview after answering").selectOption("true");
+  await page.getByLabel("Source preview after answering").selectOption("true");
   await switchMode(page, "practice");
   await answer(page, "correct");
   await expect(page.locator("#slide-preview")).toBeVisible();

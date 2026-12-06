@@ -1,0 +1,3463 @@
+1
+00:00:29,190 --> 00:00:37,090
+welcome back everybody this time the nicer hall enjoy the sun while it's still there uh in a
+
+2
+00:00:37,090 --> 00:00:43,390
+couple of weeks from now actually uh it will be already pretty dark when we get started but today
+
+3
+00:00:43,390 --> 00:00:48,750
+still a wonderful day and each and every wonderful day is also a wonderful day to work on
+
+4
+00:00:48,750 --> 00:00:56,450
+entrepreneurship obviously and this is why i'm happy to have you back and we have a couple of
+
+5
+00:00:56,450 --> 00:01:03,020
+leftover slides from yesterday. I'll first go through these leftover slides and then we'll
+
+6
+00:01:03,020 --> 00:01:12,110
+eventually jump into today's topic, namely the person of the entrepreneur. Before I do so,
+
+7
+00:01:12,610 --> 00:01:20,670
+I know that I've thrown at you lots and lots of information yesterday about all the details and
+
+8
+00:01:20,670 --> 00:01:27,030
+administration, what we all hate, but what we have to talk about. I just want to quickly pause
+
+9
+00:01:27,030 --> 00:01:35,170
+and look around if there are any questions left, anything that you feel we should discuss in this
+
+10
+00:01:35,170 --> 00:01:48,600
+round, bringing it to everybody's collective attention. Everybody's still happy or at least
+
+11
+00:01:48,600 --> 00:01:55,070
+not annoyed. I'll go for not annoyed by now. Excellent. Then where did we leave yesterday?
+
+12
+00:01:55,070 --> 00:02:11,440
+Yesterday, we've spoken about entrepreneurship as something where you pursue opportunities, identify them, evaluate them, exploit them, work with resources.
+
+13
+00:02:12,040 --> 00:02:18,600
+Actually, the entire entrepreneurial process as a little idea of what is entrepreneurship, actually.
+
+14
+00:02:19,080 --> 00:02:22,740
+And then I told you, surprise, surprise, this is what we'll be doing in this lecture.
+
+15
+00:02:22,740 --> 00:02:30,810
+But I also wanted to give you some insights into why should we care for entrepreneurship?
+
+16
+00:02:31,390 --> 00:02:37,090
+And for this, I have a couple of slides that come more from economics or that help us more
+
+17
+00:02:37,090 --> 00:02:40,990
+understand or take an economic perspective on entrepreneurship.
+
+18
+00:02:41,330 --> 00:02:45,110
+I know that at least those of you who are in the master and management, you have your
+
+19
+00:02:45,110 --> 00:02:46,790
+own courses in econ.
+
+20
+00:02:47,070 --> 00:02:51,190
+So no worries, we're not going there in too much extent.
+
+21
+00:02:51,190 --> 00:02:57,210
+But I think for the big picture, it does make sense already to speak about those elements today.
+
+22
+00:02:57,710 --> 00:03:13,730
+And I ended yesterday's session by saying that entrepreneurship could look quite differently depending on the country, the region of the world, where you take a look at entrepreneurs, what do they do, how do their businesses look like.
+
+23
+00:03:13,730 --> 00:03:18,070
+And this is why I shared with you these data.
+
+24
+00:03:19,710 --> 00:03:22,090
+Sorry, I'm still struggling with the cold.
+
+25
+00:03:23,750 --> 00:03:27,190
+Those data are from the Global Entrepreneurship Monitor.
+
+26
+00:03:27,750 --> 00:03:33,410
+That's the most encompassing international data set on entrepreneurial activities.
+
+27
+00:03:34,060 --> 00:03:41,060
+And when we look at this, you might ask the very provocative question, you know, the rate
+
+28
+00:03:41,060 --> 00:03:46,460
+of entrepreneurial activity in Germany seems to be pretty low compared to a variety of
+
+29
+00:03:46,460 --> 00:03:54,390
+other countries, why should we even bother, right? Why are you having a class in entrepreneurship
+
+30
+00:03:54,390 --> 00:04:01,030
+in Germany? Well, already yesterday I suggested, well, entrepreneurship can mean many different
+
+31
+00:04:01,030 --> 00:04:07,290
+things and sometimes in context, in particular in countries in the global south, entrepreneurship
+
+32
+00:04:07,290 --> 00:04:11,270
+Rather means to sustain your life.
+
+33
+00:04:11,490 --> 00:04:18,770
+So these might be more little businesses, smaller shops, for example, that you are running
+
+34
+00:04:18,770 --> 00:04:25,250
+because it's not necessarily the case that there is a primary labor market where people
+
+35
+00:04:25,250 --> 00:04:32,130
+could go and work for bigger companies, which still is the case in most of the countries
+
+36
+00:04:32,130 --> 00:04:33,530
+of the global north.
+
+37
+00:04:33,920 --> 00:04:36,020
+And this is one of the patterns that you see.
+
+38
+00:04:36,020 --> 00:04:58,370
+But we won't stop here asking provocative questions. Here I have a graph for you. And this graph plots this TRA that I mentioned yesterday. And this is the rate of adults in a specific country acting or working as entrepreneurs.
+
+39
+00:04:58,370 --> 00:05:05,800
+And then it plots on the x-axis the GDP, so the cross-domestic product per capita.
+
+40
+00:05:06,290 --> 00:05:09,650
+And then all those points, as you can see here, are countries.
+
+41
+00:05:10,400 --> 00:05:17,550
+And when we look at this, then the relationship doesn't really sound or doesn't really look fantastic, right?
+
+42
+00:05:17,930 --> 00:05:25,310
+We don't see that those countries where there is lots of entrepreneurial activity would score incredibly high in their GDP.
+
+43
+00:05:25,310 --> 00:05:30,320
+be. And again, it could be this provocative question, well, but what does entrepreneurship
+
+44
+00:05:30,320 --> 00:05:37,190
+even do for us? If we look at this, why should we study entrepreneurship? And again, the answer
+
+45
+00:05:37,190 --> 00:05:43,130
+that I've already given you on the prior slide, and also when you look at those countries, and
+
+46
+00:05:43,130 --> 00:05:49,140
+this is not true for all the countries that are here on the plot, but for many countries, you'll
+
+47
+00:05:49,140 --> 00:05:54,480
+see that entrepreneurship is something else in the global south compared to the global north.
+
+48
+00:05:54,480 --> 00:06:03,170
+And so these data might not actually tell us what entrepreneurship really does for us.
+
+49
+00:06:03,610 --> 00:06:09,490
+But there is a gentleman and he has told us what entrepreneurship means for us.
+
+50
+00:06:10,090 --> 00:06:13,450
+This person here, it's Josef Schumpeter.
+
+51
+00:06:14,110 --> 00:06:25,650
+Josef Schumpeter is Austrian and he always said that he has three important ambitions in his life.
+
+52
+00:06:25,650 --> 00:06:38,570
+One was to be the greatest economist of his time, the second was to be the best horseman in Austria, and the third one was to be the best lover of Vienna.
+
+53
+00:06:38,570 --> 00:06:55,830
+If you have the chance to learn more about Josef Schumpeter's life, you'll learn that he had a very exciting life, very outgoing person, married multiple times.
+
+54
+00:06:56,310 --> 00:07:02,630
+But still, I'm not entirely sure what the ambitions are that he managed to achieve.
+
+55
+00:07:02,630 --> 00:07:09,250
+but for one thing I'm sure, I'm really sure that we can call him at least one of the greatest
+
+56
+00:07:09,250 --> 00:07:15,170
+economists of his time. And why? Why is he so great? What did he tell us? And what has this
+
+57
+00:07:15,170 --> 00:07:22,610
+to do with entrepreneurship? So he says that for all capitalistic societies, we need an impulse.
+
+58
+00:07:22,830 --> 00:07:28,870
+And this impulse is basically entrepreneurship. Because what we want all to benefit from is new
+
+59
+00:07:28,870 --> 00:07:36,260
+goods, methods of production, of transportation, new markets, and also different forms of industrial
+
+60
+00:07:36,260 --> 00:07:46,600
+organization. And he developed models to suggest how entrepreneurs actually destroy existing
+
+61
+00:07:46,600 --> 00:07:54,690
+patterns and then create something new instead. And this is why we are having a certain wealth
+
+62
+00:07:54,690 --> 00:08:02,670
+in our societies where we are benefiting from new technologies and new developments. And if I had to
+
+63
+00:08:02,670 --> 00:08:10,630
+put this into a pop song, I would probably say video killed the radio star. So it's this idea
+
+64
+00:08:10,630 --> 00:08:17,300
+that there are better products that will destroy older products. And if we stay in music, right?
+
+65
+00:08:17,300 --> 00:08:28,220
+I mean, I guess I'm the only person in this room who's old enough to have ever had an LP record in her hands.
+
+66
+00:08:28,960 --> 00:08:29,950
+Someone? Anyone?
+
+67
+00:08:31,570 --> 00:08:32,630
+Thank you so much.
+
+68
+00:08:32,750 --> 00:08:34,230
+But you are obviously much younger.
+
+69
+00:08:34,410 --> 00:08:36,190
+But still, you know what an LP record is.
+
+70
+00:08:36,290 --> 00:08:37,950
+Okay, so we had LP records.
+
+71
+00:08:38,270 --> 00:08:39,930
+You don't need to worry about them.
+
+72
+00:08:40,190 --> 00:08:41,970
+Then we had music cassettes.
+
+73
+00:08:42,310 --> 00:08:46,650
+Also, nobody in this room needs to worry about music cassettes.
+
+74
+00:08:46,650 --> 00:08:57,180
+then we had cds hopefully some of and now we actually don't go and yeah thank you so much
+
+75
+00:08:57,180 --> 00:09:05,130
+you really made my day um now we don't go anymore or hardly ever we buy cds right nowadays you'll
+
+76
+00:09:05,130 --> 00:09:12,050
+probably just use spotify or what else but you see how we've seen cycles and you know when
+
+77
+00:09:12,050 --> 00:09:19,140
+each and every technology was more towards its end. There were still people who were very much
+
+78
+00:09:19,140 --> 00:09:26,500
+insisting on that the sound of an LP record is just not comparable to anything else. Not sure
+
+79
+00:09:26,500 --> 00:09:33,700
+if those people still are as stubborn as they used to be, but this is the basic idea of Schumpeter.
+
+80
+00:09:33,700 --> 00:09:40,560
+And now you might say, oh my god, why do I even have to be in a lecture where I have to look at a
+
+81
+00:09:40,560 --> 00:09:48,480
+guy who was born like two centuries ago, why do I even have to hear something like LP record?"
+
+82
+00:09:48,480 --> 00:09:56,120
+And then I just thought to show you that his ideas are still very much alive, I included
+
+83
+00:09:56,120 --> 00:10:03,900
+the announcement of last year's Nobel Prize in Economic Sciences and in particular I want
+
+84
+00:10:03,900 --> 00:10:08,070
+to point out Philippe Aguillon and Peter Howard, who actually
+
+85
+00:10:08,070 --> 00:10:12,770
+worked on this idea of growth through creative destruction.
+
+86
+00:10:12,770 --> 00:10:15,390
+And no worries, these are very formal economic models.
+
+87
+00:10:15,390 --> 00:10:16,670
+We are not going there.
+
+88
+00:10:16,670 --> 00:10:19,470
+But if you were interested, I just thought that.
+
+89
+00:10:19,470 --> 00:10:23,390
+And this was one of the papers that also the Nobel Prize
+
+90
+00:10:23,390 --> 00:10:27,590
+comedy focused on when they argued
+
+91
+00:10:27,590 --> 00:10:30,210
+why this is so important, because they basically
+
+92
+00:10:30,210 --> 00:10:36,830
+took Sean Peter's ideas and his model and transformed it into an econ model and then
+
+93
+00:10:36,830 --> 00:10:44,210
+came up with a basically with a proof that perhaps not the best horseman of Austria perhaps not the
+
+94
+00:10:44,210 --> 00:10:53,590
+best lover of Vienna but definitely one of the best economists of his time now we've already
+
+95
+00:10:53,590 --> 00:10:58,730
+started to look a little bit into what does entrepreneurship mean in a variety of different
+
+96
+00:10:58,730 --> 00:11:06,420
+contacts across countries. And then I thought I would further dive into this Global Entrepreneurship
+
+97
+00:11:06,420 --> 00:11:12,260
+Monitor just to give you some insights into why do people actually start businesses.
+
+98
+00:11:13,240 --> 00:11:18,360
+There are different motivations listed. I thought it would be interesting to share this idea of
+
+99
+00:11:18,360 --> 00:11:26,290
+building great wealth, high income, or to earn a living because jobs are scarce. And now,
+
+100
+00:11:26,290 --> 00:11:34,290
+if you wanted to, you could go back in your slide deck and compare countries, how there are the
+
+101
+00:11:34,290 --> 00:11:40,950
+different balances of those two different motivations. And I'll just throw in two terms
+
+102
+00:11:40,950 --> 00:11:46,190
+that would help you to make sense of this. And one would be necessity-based entrepreneurship.
+
+103
+00:11:46,690 --> 00:11:53,710
+This is much more the second motivation to earn a living because jobs are scarce. So you need to
+
+104
+00:11:53,710 --> 00:12:00,520
+become an entrepreneur or opportunity entrepreneurship which is more this to build great
+
+105
+00:12:00,520 --> 00:12:09,430
+wealth or in high income and then you see how across countries patterns differ here for Germany
+
+106
+00:12:09,430 --> 00:12:16,140
+we are in the fortunate situation that more people become entrepreneurs because they want to and not
+
+107
+00:12:16,140 --> 00:12:24,320
+necessarily because they which I think is always great now uh final question from the gem that I
+
+108
+00:12:24,320 --> 00:12:33,400
+want to show to you is starting a business easy it's um 32 it's roughly one third of germans who
+
+109
+00:12:33,400 --> 00:12:40,480
+agree um with that question i think um that's already promising news i think this also has
+
+110
+00:12:40,480 --> 00:12:45,580
+been driven i mean this one has been one of the highest values over the last decades that they do
+
+111
+00:12:45,580 --> 00:12:53,720
+the gem um but i still hope that this course can be like a tiny piece of a jigsaw puzzle
+
+112
+00:12:53,720 --> 00:12:59,900
+to even further increase this rate and to really start our conversation on entrepreneurship.
+
+113
+00:13:00,770 --> 00:13:06,290
+So having shown this to you, all the data of the Global Entrepreneurship Monitor is
+
+114
+00:13:06,290 --> 00:13:06,950
+freely available.
+
+115
+00:13:07,480 --> 00:13:13,620
+So if you are curious, if you want to compare, for example, your country of origin to other
+
+116
+00:13:13,620 --> 00:13:19,100
+countries, then just feel free to download the report and dive further into this.
+
+117
+00:13:19,100 --> 00:13:26,780
+It's several hundreds of pages, but it gives you a very good understanding of how entrepreneurship looks like across countries.
+
+118
+00:13:27,260 --> 00:13:30,800
+And now we all move on to the to the next slide deck.
+
+119
+00:13:31,920 --> 00:13:43,020
+I just quickly have to change the screen that I'm sharing and we are going to today's session.
+
+120
+00:13:43,420 --> 00:13:48,230
+And again, let me just move the window to the side.
+
+121
+00:13:48,490 --> 00:13:52,450
+And now what we'll be doing is we are building up a routine.
+
+122
+00:13:52,450 --> 00:14:05,340
+And this routine that we're building up today, we'll stick to this each and every session that you'll be having with me, not for our guests that will be joining, but for all the sessions that you will be having with me.
+
+123
+00:14:05,780 --> 00:14:10,360
+It's first we do like a mini recap of what we've learned in the last session.
+
+124
+00:14:10,850 --> 00:14:18,950
+Then you'll see a quiz question that is very much consistent with the format of the exam questions.
+
+125
+00:14:18,950 --> 00:14:35,790
+I promised yesterday that I want that all of you are familiar with this format, because I know that some of you have already had quite numerous multiple choice exams and others not so much, so that we already over the course of the semester build up familiarity.
+
+126
+00:14:36,690 --> 00:14:39,370
+So what is the recap of last session?
+
+127
+00:14:39,370 --> 00:14:44,030
+Luckily, nothing on admin, but our definition of entrepreneurship.
+
+128
+00:14:44,670 --> 00:14:49,250
+I already mentioned this at the beginning, that it's an activity that's about the discovery,
+
+129
+00:14:49,450 --> 00:14:51,430
+evaluation, exploitation of opportunities.
+
+130
+00:14:51,770 --> 00:14:59,160
+It's mobilizing resources, but it's not necessarily, at least, starting a new venture.
+
+131
+00:14:59,160 --> 00:15:04,510
+And you might remember yesterday, I also asked you to raise your hands if you were interested
+
+132
+00:15:04,510 --> 00:15:05,810
+in starting a business.
+
+133
+00:15:06,210 --> 00:15:13,700
+So even if you were among those who didn't raise their hands yesterday, there is a lot
+
+134
+00:15:13,700 --> 00:15:19,460
+in entrepreneurial thinking and all those activities that also happen in a variety of
+
+135
+00:15:19,460 --> 00:15:26,990
+different contexts. And so this lecture obviously also is a great opportunity for you to take this
+
+136
+00:15:26,990 --> 00:15:33,080
+home with you, even if you never ever want to get in touch with the startup world. Okay, so the
+
+137
+00:15:33,080 --> 00:15:39,760
+definition. Now, that's an example for a multiple choice question. I know it's now a little bit
+
+138
+00:15:39,760 --> 00:15:45,520
+silly because we've just looked at this graph, but still bear with me. I'll walk you through
+
+139
+00:15:45,520 --> 00:15:52,320
+just to give you an idea of how questions could look like. And I think like a couple of years ago,
+
+140
+00:15:52,320 --> 00:16:01,020
+we even used this as an exam question. So this figure plots cross-domestic product
+
+141
+00:16:01,020 --> 00:16:06,820
+and this MTR rate, so the total early stage entrepreneurial activity of adults
+
+142
+00:16:06,820 --> 00:16:14,300
+from the GEM data. And now the question is, which statement is not applicable? Not, this is always
+
+143
+00:16:14,300 --> 00:16:19,560
+a little bit tricky because then you have to find out what is the wrong among all the right answers.
+
+144
+00:16:19,560 --> 00:16:28,890
+So now we have items. A, in some countries, more than 25% of all adults are entrepreneurially
+
+145
+00:16:28,890 --> 00:16:37,600
+active. B, the relationship between the tier rate and national prosperity is complex. C, GDP per
+
+146
+00:16:37,600 --> 00:16:43,730
+capita is not distributed equally over the countries in the graph, and D, only rich countries
+
+147
+00:16:43,730 --> 00:16:51,490
+can afford to engage in entrepreneurial activities. Again, let's just do a quick poll. Who says that
+
+148
+00:16:51,490 --> 00:17:01,270
+they would have gone for answer A? So this is the statement that is not correct. Okay, who would
+
+149
+00:17:01,270 --> 00:17:13,380
+have said B? Some people. Who would have said C? Some. Who would have said D? That's the vast
+
+150
+00:17:13,380 --> 00:17:20,310
+majority, that's also the right answer. And first of all, everyone who's raised their hand, you've
+
+151
+00:17:20,310 --> 00:17:26,880
+done something right. Even if you're not sure, always give an answer in the exam. Now, let's just
+
+152
+00:17:26,880 --> 00:17:32,160
+take a quick look. I mean, we can just check the graph. Are there some countries where there are
+
+153
+00:17:32,160 --> 00:17:40,220
+more than 25% of the adults that are entrepreneurially active? The TR rate, it's 25%. We have a couple of
+
+154
+00:17:40,220 --> 00:17:46,440
+countries appear. So this is a right statement, so it's not a wrong statement. The relationship
+
+155
+00:17:46,440 --> 00:17:54,600
+between the TR rate and national prosperity is complex. I think you can say so. So there is a
+
+156
+00:17:54,600 --> 00:18:01,910
+chunk here. There are a couple of outliers. Yes, there is a linear line suggesting a linear
+
+157
+00:18:01,910 --> 00:18:08,580
+regression, but this also is not an actual linear trend that you can see in the data. So yes, this
+
+158
+00:18:08,580 --> 00:18:14,190
+is complex um okay and now the next one this is a tricky one because it's not applicable and it's
+
+159
+00:18:14,190 --> 00:18:21,320
+not in the item but it's not distributed equally well it's obviously not distributed equally
+
+160
+00:18:21,320 --> 00:18:29,760
+think of this and dream about moving to luxembourg right um okay that's for the question
+
+161
+00:18:29,760 --> 00:18:38,040
+that's now the wrap-up of um yesterday's session and now let's move on to the person of the
+
+162
+00:18:38,040 --> 00:18:49,370
+entrepreneur. Now, here I have a couple of, at least I'd say, famous entrepreneurs. Let's see
+
+163
+00:18:49,370 --> 00:19:03,260
+how famous they really are. Who can you recognize on this slide? Yes, please. Exactly. Jack Ma.
+
+164
+00:19:04,240 --> 00:19:17,170
+Yes, please. Richard Branson, founder of Virgin. Anybody else? Yes, please. Yeah. BioNTech,
+
+165
+00:19:17,170 --> 00:19:26,390
+Uwe Schein and Aslan Terici here, who we all still very well know from the pandemic. Yes, please.
+
+166
+00:19:29,880 --> 00:19:31,740
+Coco Chanel, yeah, fashion.
+
+167
+00:19:33,610 --> 00:19:34,030
+Yes, please.
+
+168
+00:19:38,600 --> 00:19:38,760
+Here?
+
+169
+00:19:39,790 --> 00:19:40,910
+Absolutely, yeah.
+
+170
+00:19:41,110 --> 00:19:45,090
+And I'm totally happy that you recognize her.
+
+171
+00:19:45,660 --> 00:19:47,870
+Not entirely like my generation,
+
+172
+00:19:48,110 --> 00:19:51,210
+but I do have often discussions on,
+
+173
+00:19:51,730 --> 00:19:54,740
+are influencers actually entrepreneurs?
+
+174
+00:19:54,740 --> 00:19:58,140
+And my clients always say, yes, sure.
+
+175
+00:19:58,300 --> 00:20:00,940
+I mean, look at the definition, look at what they do.
+
+176
+00:20:01,320 --> 00:20:04,560
+And I think it's pretty obvious that they are business people
+
+177
+00:20:04,560 --> 00:20:12,530
+having perhaps a different approach to running a business by more making their personal life
+
+178
+00:20:12,530 --> 00:20:19,720
+as the opportunity, the product that they market. But I would also fully agree that she's an
+
+179
+00:20:19,720 --> 00:20:29,370
+entrepreneur and I think a youngest self-made billionaire ever. People are missing. Anybody?
+
+180
+00:20:29,370 --> 00:20:38,920
+Yes, please. Oprah Winfrey. Absolutely. Thank you so much. Others are a little bit more difficult.
+
+181
+00:20:43,780 --> 00:20:52,500
+The founders of Google? Absolutely. Larry Page, Sergey Brin, and the others. It's probably very
+
+182
+00:20:52,500 --> 00:21:05,160
+hard for the others to know the faces, but I'm 100% sure that you've heard of them. Exactly.
+
+183
+00:21:07,510 --> 00:21:14,450
+Melanie Perkins, founder of Canva, and I'm pretty sure that many of you use Canva to edit photos,
+
+184
+00:21:14,590 --> 00:21:22,420
+right, or videos, and you recognized her. Okay, so then it's just the old guy. Why is he here?
+
+185
+00:21:22,420 --> 00:21:29,220
+it's Marco Polo. And I've included Marco Polo to the slide deck, first of all, because I think it's
+
+186
+00:21:29,220 --> 00:21:38,760
+a very international story to be told as somebody who was a very active trades person. But also,
+
+187
+00:21:39,370 --> 00:21:45,400
+I wanted to give you a picture of entrepreneurship is not something that is happening just now,
+
+188
+00:21:45,580 --> 00:21:52,560
+right? Because if you use at least the lower line and then a couple of those, you might say,
+
+189
+00:21:52,560 --> 00:21:58,120
+well, entrepreneurship, it's a very recent trend and it's just something that human beings are
+
+190
+00:21:58,120 --> 00:22:05,480
+engaging in right now. No, that's not the case. Actually, if you looked at your entire line of
+
+191
+00:22:05,480 --> 00:22:11,430
+ancestors, probably you will find more entrepreneurs. And even from historic or perhaps
+
+192
+00:22:11,430 --> 00:22:18,740
+even prehistoric times, people who we would nowadays consider entrepreneurs who create
+
+193
+00:22:18,740 --> 00:22:28,200
+something and then engage in some sort of marketplace activity with others. So entrepreneurship,
+
+194
+00:22:28,520 --> 00:22:36,110
+I really think it's omnipresent, although perhaps not all of you might have seen it already in your
+
+195
+00:22:36,110 --> 00:22:43,270
+life, but sooner or later you will. Now, what I'm asking you is when you think about those people,
+
+196
+00:22:43,270 --> 00:22:49,870
+but also yesterday, quite a lot of you, you raised your hands when I asked who knows entrepreneurs.
+
+197
+00:22:50,710 --> 00:22:59,540
+Just take a moment and think about characteristics that you think are very special of those
+
+198
+00:22:59,540 --> 00:23:06,720
+entrepreneurs. So what makes them special? What are characteristics, why for you they stand out?
+
+199
+00:23:06,820 --> 00:23:13,600
+And during that time, while you get to think, I'm walking around the desk getting some chalk
+
+200
+00:23:13,600 --> 00:23:17,440
+so that I can now make notes of all your ideas
+
+201
+00:23:17,440 --> 00:23:21,660
+of typical characteristics, outstanding characteristics
+
+202
+00:23:21,660 --> 00:23:23,420
+that you associate with entrepreneurs.
+
+203
+00:23:24,580 --> 00:23:25,720
+Who wants to start?
+
+204
+00:23:26,030 --> 00:23:27,480
+What is something that you've noticed?
+
+205
+00:23:31,580 --> 00:23:33,220
+Curiosity, absolutely.
+
+206
+00:23:37,540 --> 00:23:39,620
+Yes, please.
+
+207
+00:23:42,090 --> 00:23:42,450
+They are, pardon?
+
+208
+00:23:43,200 --> 00:23:52,580
+Risk-taking and the, yes, please.
+
+209
+00:23:55,010 --> 00:23:56,850
+Customer insights.
+
+210
+00:24:03,420 --> 00:24:08,750
+I'm not sure who was next.
+
+211
+00:24:08,870 --> 00:24:09,930
+I'll just walk through the room,
+
+212
+00:24:09,970 --> 00:24:10,730
+but I won't forget you.
+
+213
+00:24:10,790 --> 00:24:11,170
+Yes, please.
+
+214
+00:24:12,280 --> 00:24:13,200
+Problem solvers.
+
+215
+00:24:19,170 --> 00:24:21,970
+Yes, please.
+
+216
+00:24:22,810 --> 00:24:23,480
+Yes, you.
+
+217
+00:24:32,330 --> 00:24:35,590
+So you're saying on the one hand, they are perhaps visionary, right?
+
+218
+00:24:35,650 --> 00:24:37,790
+But there's ideas and then they're fearless.
+
+219
+00:24:38,110 --> 00:24:40,100
+That's fearless, visionary.
+
+220
+00:24:40,520 --> 00:24:42,190
+And oh, they do have fears.
+
+221
+00:24:43,700 --> 00:24:46,820
+No, it's always the last one, right?
+
+222
+00:24:47,620 --> 00:24:57,240
+Yes, please.
+
+223
+00:24:59,960 --> 00:25:00,440
+Opportunistic.
+
+224
+00:25:00,680 --> 00:25:00,920
+Yeah.
+
+225
+00:25:00,980 --> 00:25:05,960
+I mean, we've already spoken about opportunities and obviously they have to be opportunistic.
+
+226
+00:25:08,690 --> 00:25:11,680
+Yes, please.
+
+227
+00:25:15,180 --> 00:25:15,900
+Can you say it again, please?
+
+228
+00:25:18,400 --> 00:25:20,160
+The capacity to understand their time.
+
+229
+00:25:20,300 --> 00:25:20,780
+Absolutely.
+
+230
+00:25:21,120 --> 00:25:23,340
+They have to manage their time really well.
+
+231
+00:25:29,440 --> 00:25:32,210
+Please.
+
+232
+00:25:36,930 --> 00:25:38,950
+Great communication skills.
+
+233
+00:25:38,950 --> 00:25:40,070
+Great communicators.
+
+234
+00:25:40,320 --> 00:25:54,400
+I'm moving over to this side because I feel I've reconnected you a little bit.
+
+235
+00:25:54,760 --> 00:25:55,300
+Yes, please.
+
+236
+00:25:57,130 --> 00:25:57,610
+Confidence.
+
+237
+00:25:57,890 --> 00:25:58,330
+Yes.
+
+238
+00:26:00,710 --> 00:26:09,790
+Yes, please.
+
+239
+00:26:13,370 --> 00:26:13,850
+Yes.
+
+240
+00:26:14,270 --> 00:26:16,810
+We'll speak about stress management later today.
+
+241
+00:26:17,130 --> 00:26:19,600
+That's also another great one.
+
+242
+00:26:19,600 --> 00:26:29,290
+Or perhaps it's a certain resilience what you're talking about, just to make my life easier so that I don't have to write down that much.
+
+243
+00:26:30,420 --> 00:26:31,200
+Yes, please.
+
+244
+00:26:37,150 --> 00:26:37,790
+Proactivity.
+
+245
+00:26:38,670 --> 00:26:39,310
+Absolutely.
+
+246
+00:26:39,530 --> 00:26:53,130
+think this is what many people associate with entrepreneurs or activity hands-on mentality
+
+247
+00:26:53,130 --> 00:27:10,250
+yes please yeah and indeed often when you talk to entrepreneurs why they are worried about failure
+
+248
+00:27:10,250 --> 00:27:16,770
+this is what you get as an answer it's not so much necessarily themselves but it's this
+
+249
+00:27:16,770 --> 00:27:30,030
+responsibility that they have and that many of them at least don't shy away from. I think there
+
+250
+00:27:30,030 --> 00:27:40,990
+was one more hand. Yes, please. Greed. Absolutely. Good one. I actually, I did a study on greed. I'm
+
+251
+00:27:40,990 --> 00:27:46,470
+not going into the details. I also don't always want you just to confront. I don't want you to
+
+252
+00:27:46,470 --> 00:27:51,010
+be confront with my work, but I've done one on greed because I thought that was so interesting.
+
+253
+00:27:51,450 --> 00:27:58,520
+If you're interested in more of the dark side, I typically, not in this term, but I typically
+
+254
+00:27:58,520 --> 00:28:05,400
+do a seminar on the dark side of entrepreneurship as a little advertisement block here in the
+
+255
+00:28:05,400 --> 00:28:05,720
+lecture.
+
+256
+00:28:07,060 --> 00:28:08,520
+I'll first, I've seen you.
+
+257
+00:28:08,520 --> 00:28:12,300
+I first checked with this block because I've neglected you so far.
+
+258
+00:28:13,230 --> 00:28:14,610
+Anyone, any associations?
+
+259
+00:28:15,240 --> 00:28:15,800
+Yes, please.
+
+260
+00:28:17,400 --> 00:28:17,960
+Optimism.
+
+261
+00:28:18,160 --> 00:28:18,620
+Good one.
+
+262
+00:28:25,800 --> 00:28:27,600
+Perhaps a final one.
+
+263
+00:28:38,960 --> 00:28:40,120
+I love that you bring this up.
+
+264
+00:28:40,470 --> 00:28:44,900
+So your colleague said that for him, another characteristic is luck.
+
+265
+00:28:45,870 --> 00:28:51,130
+I'm wondering a little bit to what extent is luck a characteristic, but I like that
+
+266
+00:28:51,130 --> 00:28:58,250
+you help us think what is the entrepreneurial personality and what is the environment
+
+267
+00:28:58,250 --> 00:29:05,660
+surrounding entrepreneurs. And I want to suggest to you like one podcast that I personally really
+
+268
+00:29:05,660 --> 00:29:12,040
+enjoy. And that's how I built this. It's by National Public Radio. The host is Guy Raz.
+
+269
+00:29:12,580 --> 00:29:16,820
+And one of the questions, I mean, he typically just has a regular conversation with many famous
+
+270
+00:29:16,820 --> 00:29:21,140
+entrepreneurs. And towards the end of the episode, he always asked the same question.
+
+271
+00:29:21,600 --> 00:29:27,860
+And the question is, you know, to what extent do you think that all your success comes from
+
+272
+00:29:27,860 --> 00:29:35,720
+your hard work, your skills, or has it also been luck? And I think the answer to this question is
+
+273
+00:29:35,720 --> 00:29:41,680
+incredibly interesting. And most entrepreneurs actually consistent with what you've just said,
+
+274
+00:29:41,680 --> 00:29:48,250
+said well there are many others who work really hard who try really hard but I was lucky because
+
+275
+00:29:48,250 --> 00:29:56,270
+I was at the right time at the right place I met this and this person I had this opportunity
+
+276
+00:29:56,270 --> 00:30:02,900
+so I would like to put luck more on the side because I think it's a super important contingency
+
+277
+00:30:02,900 --> 00:30:11,090
+I'm not sure if you can say you know a person as a characteristic is lucky but I totally like that
+
+278
+00:30:11,090 --> 00:30:15,750
+you are making us aware of this because i think that's an important thought that we also need to
+
+279
+00:30:15,750 --> 00:30:47,110
+entertain okay and then here is another hand that's a very good one still sometimes i think
+
+280
+00:30:47,110 --> 00:30:52,290
+that and you well we will we'll get there we'll get to the results on this in a moment i'm not
+
+281
+00:30:52,290 --> 00:31:04,190
+spoilering my own results um yeah i mean just to put on more context on this what you said well
+
+282
+00:31:04,190 --> 00:31:10,320
+they have them to be the ones who take action it's also not that just being lucky is enough
+
+283
+00:31:10,320 --> 00:31:16,280
+right? But there are others who might have worked equally hard, might have had similar
+
+284
+00:31:16,280 --> 00:31:22,680
+characteristics and who were at a different condition. But luck always has to meet somebody
+
+285
+00:31:22,680 --> 00:31:28,680
+who's prepared to make the best out of the luck. So I think that's perhaps putting both ideas into
+
+286
+00:31:28,680 --> 00:31:40,070
+perspective. Okay. So I think that probably all of us in this room have an idea what entrepreneurs
+
+287
+00:31:40,070 --> 00:31:50,030
+are like. This is one of the oldest branches of research in entrepreneurship. And I have for you
+
+288
+00:31:50,030 --> 00:31:56,850
+empirical insights of what is true, what is perhaps more a myth than a truth. And we'll look
+
+289
+00:31:56,850 --> 00:32:06,500
+into this in a minute when we look into the results of those studies. First, I want to call
+
+290
+00:32:06,500 --> 00:32:13,440
+for looking into people because now you might say with the debate that your colleague and I just had
+
+291
+00:32:13,440 --> 00:32:20,680
+well if it's all luck why should we even care about the people who do it or you might say well
+
+292
+00:32:20,680 --> 00:32:26,830
+why should I care about people I'm here to learn about businesses but in particular in entrepreneurship
+
+293
+00:32:26,830 --> 00:32:34,050
+I'd say that the business and the people building and running the business are so closely intertwined
+
+294
+00:32:34,050 --> 00:32:37,370
+that we just cannot look at the one without the other.
+
+295
+00:32:38,310 --> 00:32:40,430
+And this is like, I told you,
+
+296
+00:32:40,490 --> 00:32:42,780
+this is like one of the early branches
+
+297
+00:32:42,780 --> 00:32:43,920
+of entrepreneurship research.
+
+298
+00:32:44,040 --> 00:32:48,580
+And so we have a site that is already like from 1944
+
+299
+00:32:48,580 --> 00:32:50,660
+that says, well, at Firm Foundation,
+
+300
+00:32:50,760 --> 00:32:51,680
+the entrepreneur is the firm
+
+301
+00:32:51,680 --> 00:32:53,280
+and the firm is the entrepreneur.
+
+302
+00:32:53,280 --> 00:32:56,240
+So we really have to understand more
+
+303
+00:32:56,240 --> 00:33:00,380
+and the people who are laying the foundations
+
+304
+00:33:00,380 --> 00:33:01,820
+of these companies.
+
+305
+00:33:02,600 --> 00:33:07,440
+So central questions are, why is it that some people, but not others, choose to become an entrepreneur?
+
+306
+00:33:07,840 --> 00:33:13,360
+If you never are an entrepreneur, you cannot be a successful one, right?
+
+307
+00:33:13,420 --> 00:33:17,940
+So at one point in time, you need to make the decision, need to make the plunge.
+
+308
+00:33:18,820 --> 00:33:24,260
+Why are some people better equipped to recognize opportunities than others?
+
+309
+00:33:24,260 --> 00:33:30,240
+And we'll speak about, we have a dedicated session on opportunity recognition also next Tuesday morning,
+
+310
+00:33:30,460 --> 00:33:37,160
+Where actually all of you, and I promise all of you, will come up with ideas for opportunities.
+
+311
+00:33:37,780 --> 00:33:41,540
+And then eventually why there are some that are more successful than others.
+
+312
+00:33:42,040 --> 00:33:45,560
+And yeah, there are contextual factors, there are contingencies.
+
+313
+00:33:45,920 --> 00:33:50,060
+But today we want to look at the people making stuff happen.
+
+314
+00:33:50,060 --> 00:33:58,450
+And this economic perspective, again, one of the great thinkers in entrepreneurship research says,
+
+315
+00:33:58,830 --> 00:34:09,270
+If we just purely take this economic perspective that we've had a glimpse on at the beginning of today's session, we're just missing out on important elements.
+
+316
+00:34:10,810 --> 00:34:22,310
+Just as an idea, because I said, well, when we look into entrepreneurs' trades, then this is the oldest or one of the oldest branches of entrepreneurship research.
+
+317
+00:34:22,310 --> 00:34:40,670
+So this goes back in the middle of last century and then we moved much more into questions of strategy and people who were actually doing it were completely neglected in the 1980s, 1990s.
+
+318
+00:34:40,670 --> 00:34:56,570
+And modern entrepreneurship research that tries to better understand the complexities of people in an uncertain environment who have to translate ideas that they have in their head into something more tangible.
+
+319
+00:34:56,850 --> 00:35:05,430
+As one of you said, well, this idea of being visionary, opportunistic, seizing opportunities, that's something that only emerged.
+
+320
+00:35:05,430 --> 00:35:13,380
+And so what you can see here from this timeline is that modern entrepreneurship, as we teach
+
+321
+00:35:13,380 --> 00:35:19,780
+it, as we do it, and today is quite a recent phenomenon, right?
+
+322
+00:35:19,840 --> 00:35:24,620
+I mean, I know I made the case with Marco Polo and Coco Chanel, entrepreneurship has
+
+323
+00:35:24,620 --> 00:35:30,480
+existed for quite a long time, but how we look at it, this has changed a lot.
+
+324
+00:35:30,480 --> 00:35:41,730
+And nowadays, we just try to take into account much more for the individual idiosyncrasies arising in the process.
+
+325
+00:35:43,140 --> 00:35:47,780
+And then in the more modern times, it's much more also going away.
+
+326
+00:35:47,880 --> 00:35:54,660
+And we'll also today touch upon ideas of what actually do emotions do in the process.
+
+327
+00:35:54,880 --> 00:36:01,200
+I was a little bit surprised that not more emotion-related points came up.
+
+328
+00:36:01,200 --> 00:36:06,600
+often people tell me, well, we think that entrepreneurs are emotional, very passionate,
+
+329
+00:36:07,480 --> 00:36:17,480
+very energetic. But let's see what is behind those. Well, is it a cliche? Is it a fact? We'll
+
+330
+00:36:17,480 --> 00:36:26,510
+see at the end of today's session. Now, what is a framework that will help us to orient ourselves,
+
+331
+00:36:26,510 --> 00:36:33,660
+not just for today but actually already for the sessions to come and so when you think of this
+
+332
+00:36:33,660 --> 00:36:41,360
+as a process then first you have people that have specific characteristics those are the
+
+333
+00:36:41,360 --> 00:36:49,070
+characteristics that we'll discuss in a moment and then they have specific ways how to think
+
+334
+00:36:49,070 --> 00:36:55,370
+they know specific people have different connections this is also what we'll include
+
+335
+00:36:55,370 --> 00:37:03,470
+next week in the session, how thinking patterns, your networks can help you to give rise to
+
+336
+00:37:03,470 --> 00:37:11,040
+opportunities because they shape specific antecedents then of behaviors, such as that
+
+337
+00:37:11,040 --> 00:37:17,590
+you have specific knowledge and expertise. Sometimes it can also be heuristics. Heuristics
+
+338
+00:37:17,590 --> 00:37:24,090
+is a very fancy term for what we often refer to as our gut feeling, like mental shortcuts,
+
+339
+00:37:24,090 --> 00:37:28,350
+how we digest information to come to outcomes in an efficient way.
+
+340
+00:37:28,590 --> 00:37:30,670
+We'll speak about entrepreneurial self-efficacy.
+
+341
+00:37:30,850 --> 00:37:35,700
+We'll speak about passion, emotional intelligence, and we'll speak about affect today.
+
+342
+00:37:36,120 --> 00:37:43,240
+And this then gives rise to different behaviors that we all study over the course of the next couple of weeks, right?
+
+343
+00:37:43,380 --> 00:37:53,500
+Like opportunity identification next Tuesday, opportunity development next Wednesday, resource acquisition a little bit down the line, and then survival and growth.
+
+344
+00:37:53,500 --> 00:37:59,250
+And this all is, of course, contingent on the environment in which we're acting.
+
+345
+00:37:59,370 --> 00:38:02,630
+And we'll speak about the environment, in particular uncertainty.
+
+346
+00:38:03,390 --> 00:38:06,530
+Next Wednesday, we'll speak about resource scarcity.
+
+347
+00:38:06,810 --> 00:38:08,950
+We'll speak about resource mobilization.
+
+348
+00:38:09,590 --> 00:38:15,630
+So I thought that this was a nice idea to get an overview how all the different snippets
+
+349
+00:38:15,630 --> 00:38:21,180
+that we'll discuss over the course of the semester work together so that eventually
+
+350
+00:38:21,180 --> 00:38:22,920
+we see entrepreneurial out.
+
+351
+00:38:22,920 --> 00:38:30,690
+And the main focus of today's session is here with respect to personality, preconditions, antecedents.
+
+352
+00:38:31,450 --> 00:38:43,980
+Now, I'll show you in one moment data on our traits that we've discussed and we'll do a check.
+
+353
+00:38:44,210 --> 00:38:46,200
+What does research tell us about this?
+
+354
+00:38:46,200 --> 00:38:58,050
+For this, I did not put together lists of individual primary studies, but I included several meta-analyses.
+
+355
+00:38:58,890 --> 00:39:14,110
+I know some of you are now like, yeah, sure, of course, she's included meta-analyses, but there might be others in the room who just didn't have the chance right now to learn so much about empirical research, in particular in the social sciences.
+
+356
+00:39:14,110 --> 00:39:19,350
+so I thought that I would just quickly explain you why I'm really confident that the data that
+
+357
+00:39:19,350 --> 00:39:26,230
+I'm presenting to you is like the best quality level of data that you can get. And this is why
+
+358
+00:39:26,230 --> 00:39:33,790
+I quickly want to do this short excursion into what is a meta-analysis. So the idea of a meta-analysis
+
+359
+00:39:33,790 --> 00:39:41,230
+is that we combine, so statistically combine, the results of multiple primary studies. So there are
+
+360
+00:39:41,230 --> 00:39:47,550
+lots of primary studies. People go out there, hand out surveys, call up entrepreneurs, ask them for
+
+361
+00:39:47,550 --> 00:39:53,740
+the personality traits. And then the meta-analysis is there to consolidate all those studies. And
+
+362
+00:39:53,740 --> 00:40:01,620
+each and every primary study then becomes a data point in the meta-analysis. So you do an analysis
+
+363
+00:40:01,620 --> 00:40:09,440
+on other analyses. This is where the word comes from. And then now I simplified it a little bit.
+
+364
+00:40:10,260 --> 00:40:14,580
+You also assign different weights to the study.
+
+365
+00:40:14,740 --> 00:40:22,240
+So when you've called 10 entrepreneurs and asked them about their personality, this is not as great as if you've asked 1,000, right?
+
+366
+00:40:23,300 --> 00:40:29,500
+So there are different – and, well, with 10, it's probably not included as a primary study anyways.
+
+367
+00:40:29,980 --> 00:40:32,980
+I'm just trying to give you the big picture.
+
+368
+00:40:32,980 --> 00:40:45,090
+And the good thing is that often, and this is now something that you'll all know from any sort of theory that you've ever done on measurement, error should be random, right?
+
+369
+00:40:45,230 --> 00:40:46,390
+Error should not be systematic.
+
+370
+00:40:47,170 --> 00:40:59,520
+So when you do multiple studies, then you should actually get at outcomes that are not as much biased by measurement error.
+
+371
+00:40:59,520 --> 00:41:07,190
+Or, you know, my granddad was a carpenter. He always said, measure twice, cut once, right?
+
+372
+00:41:08,010 --> 00:41:17,300
+So that's the idea. When you're more from health sciences, medicine, that you probably will know
+
+373
+00:41:17,300 --> 00:41:23,260
+meta-analysis, perhaps with a different label, like reviews, Cochrane reviews, that's very,
+
+374
+00:41:23,400 --> 00:41:28,940
+very common in medicine, right? You can read up all those studies now in the season, should you
+
+375
+00:41:28,940 --> 00:41:34,460
+take vitamin c or not you don't need to do a study on this there are tons of studies and then people
+
+376
+00:41:34,460 --> 00:41:43,730
+have done meta-analysis and even meta-analysis of meta-analysis um just for you takeaway message is
+
+377
+00:41:43,730 --> 00:41:50,700
+it's not just like one primary study later over the course of the semester sometimes i need to
+
+378
+00:41:50,700 --> 00:41:56,860
+throw at you individual study but this is the most consolidated knowledge that we have in
+
+379
+00:41:56,860 --> 00:42:05,860
+entrepreneurship okay another disclaimer personality traits um what is a personality
+
+380
+00:42:05,860 --> 00:42:14,090
+trait it's about dispositions to behave in a certain way over time and now we'll just try it
+
+381
+00:42:14,090 --> 00:42:22,620
+out what this means super simple i just want all of you to fold your arms in front of you just fold
+
+382
+00:42:22,620 --> 00:42:28,330
+you've already done this that's convenient right so all of us we folded our arms you can also do
+
+383
+00:42:28,330 --> 00:42:35,170
+this at home while you're watching this. And now look down and you'll see that there is one arm
+
+384
+00:42:35,170 --> 00:42:45,480
+on top of the other arm. Now change this. Okay. And for some of you, this seems to be a really
+
+385
+00:42:45,480 --> 00:42:51,840
+simple thing. You just change the order. Others I've seen, you found it a little bit more confusing.
+
+386
+00:42:52,000 --> 00:42:58,300
+And perhaps if you do it the other way around, it just doesn't feel right, at least for some of us.
+
+387
+00:42:58,300 --> 00:43:03,260
+And this is basically the idea of how traits work.
+
+388
+00:43:04,130 --> 00:43:09,710
+For us, there is a certain tendency to fold our arms in a specific way.
+
+389
+00:43:10,030 --> 00:43:14,190
+And probably, you know, if I asked you over and over again, and no matter if I ask you
+
+390
+00:43:14,190 --> 00:43:19,800
+here in the lecture or at a party, no worries, I'm not joining your parties, or when I met
+
+391
+00:43:19,800 --> 00:43:25,100
+you somewhere else, you would always have a certain tendency to fold your arms.
+
+392
+00:43:25,850 --> 00:43:27,090
+This is our disposition.
+
+393
+00:43:27,090 --> 00:43:33,830
+And still, all of you, although some look more confused than others, you have the chance to also do it the other way around.
+
+394
+00:43:34,400 --> 00:43:41,780
+So these dispositions, these traits, give us an idea how people would normally react.
+
+395
+00:43:42,190 --> 00:43:46,870
+But it's not that this is the only reaction that people could ever show.
+
+396
+00:43:47,330 --> 00:43:51,530
+That's important to know to interpret the results that we see in a moment.
+
+397
+00:43:53,120 --> 00:43:57,960
+Traits are typically really stable, in particular after adolescence.
+
+398
+00:43:57,960 --> 00:44:08,480
+One perhaps interesting fun fact that I'm just throwing in from personality psychology, and I think this is particularly interesting for everyone who's joining us as an exchange student.
+
+399
+00:44:09,130 --> 00:44:25,190
+While personality traits are typically very stable, one thing that has a significant impact on your personality is actually going abroad and spending some time at a different university as an exchange student.
+
+400
+00:44:25,190 --> 00:44:29,040
+Fun fact, not necessarily related to the slide.
+
+401
+00:44:29,400 --> 00:44:31,340
+And how does personality develop?
+
+402
+00:44:32,210 --> 00:44:33,190
+It's a mixture.
+
+403
+00:44:33,550 --> 00:44:34,350
+It's genetics.
+
+404
+00:44:34,910 --> 00:44:38,070
+It's also environment that has shaped us.
+
+405
+00:44:38,450 --> 00:44:42,830
+It's often influences that we've also learned in childhood, right?
+
+406
+00:44:42,970 --> 00:44:48,390
+So when you were always encouraged to speak up, then you're probably a very outgoing person.
+
+407
+00:44:48,610 --> 00:44:54,670
+When your parents told you all the time, oh my God, you're so embarrassing, then you're
+
+408
+00:44:54,670 --> 00:44:59,410
+probably a little bit more and hopefully none of your parents have done this and you should still
+
+409
+00:44:59,410 --> 00:45:04,590
+speak up in particular in my class but then you know you'll become a more shy more reserved person
+
+410
+00:45:04,590 --> 00:45:13,930
+many different more specific ideas are hiding behind the concept of personality and we all
+
+411
+00:45:13,930 --> 00:45:19,970
+cover personality factors speak in one moment about what this means specifically we'll speak
+
+412
+00:45:19,970 --> 00:45:26,850
+about temperament, motives, attitudes, and beliefs. And just like with folding your arms,
+
+413
+00:45:28,050 --> 00:45:34,800
+I mean, not that there is a specific use how you can fold your arms, right? But when you think
+
+414
+00:45:34,800 --> 00:45:40,640
+of specific tendencies that you have to act in a certain way, then some of those traits
+
+415
+00:45:40,640 --> 00:45:46,910
+might make it easier for you to engage in entrepreneurial activity than others. So,
+
+416
+00:45:46,910 --> 00:45:52,770
+for example, curiosity, our first trait here. When you are a curious person, then you are a person
+
+417
+00:45:52,770 --> 00:46:01,930
+who tends to ask why, who tends to try to find out how things work, how things can be improved.
+
+418
+00:46:02,450 --> 00:46:08,940
+And if this is your natural tendency, then you just might be better equipped to discover new
+
+419
+00:46:08,940 --> 00:46:15,060
+opportunities compared to somebody who's not curious at all. However, although you might be
+
+420
+00:46:15,060 --> 00:46:21,830
+a very curious person, perhaps you never direct your curiosity towards entrepreneurship and
+
+421
+00:46:21,830 --> 00:46:27,770
+recognizing opportunities, or you might be a person who's not curious at all, and still you
+
+422
+00:46:27,770 --> 00:46:34,750
+might stumble across an opportunity. I'm not saying this is random. I just want you to be aware of
+
+423
+00:46:34,750 --> 00:46:41,280
+differences in what we'll be describing. We're not speaking about deterministic relationships.
+
+424
+00:46:41,280 --> 00:46:48,690
+if you are a curious person you'll definitely become an entrepreneur this is not a statement
+
+425
+00:46:48,690 --> 00:46:54,870
+that you'll get here in this classroom because we cannot make these statements right attribute this
+
+426
+00:46:54,870 --> 00:47:02,300
+to our free will we are much more in a world where we say if you are curious you're more likely to
+
+427
+00:47:02,300 --> 00:47:09,800
+discover opportunities for example just one more metaphor because i think that it fits very nicely
+
+428
+00:47:09,800 --> 00:47:16,260
+our season, and I've already mentioned that over the course of the semester, it will be darker and
+
+429
+00:47:16,260 --> 00:47:25,240
+darker in this very lecture hall. In fall, we can make two statements and talk to any elderly person
+
+430
+00:47:25,240 --> 00:47:34,330
+these days, you'll hear them. One statement is, oh, the days are getting much shorter. The second
+
+431
+00:47:34,330 --> 00:47:46,530
+statement is, oh, the days are getting much cooler, right? Yeah, right? Okay. But there's a big
+
+432
+00:47:46,530 --> 00:47:52,990
+difference between these two statements. Days are getting shorter. Well, you can just check the
+
+433
+00:47:52,990 --> 00:48:03,330
+times of sunrise, sunset. That's definite, right? Tomorrow will be a little bit shorter. The day
+
+434
+00:48:03,330 --> 00:48:09,320
+after tomorrow will be even shorter. It's like a physical law. There's just nothing that will
+
+435
+00:48:09,320 --> 00:48:18,440
+change. However, days are getting cooler. That's quite different. We cannot say for sure that
+
+436
+00:48:18,440 --> 00:48:26,530
+tomorrow will be cooler than today has been, right? So we are much more speaking about likelihoods.
+
+437
+00:48:27,010 --> 00:48:32,750
+And now those of you who might have said, why is she talking about this if she cannot make a
+
+438
+00:48:32,750 --> 00:48:37,710
+statement like, if you have this trade, you'll certainly become an entrepreneur. I mean, still,
+
+439
+00:48:37,710 --> 00:48:43,470
+if you have a car you might now consider changing your tires if you have plants on your balcony you
+
+440
+00:48:43,470 --> 00:48:50,510
+might now consider moving them indoors well or letting them die um but at least you know this
+
+441
+00:48:50,510 --> 00:48:58,560
+idea of days are getting cooler has implications for us has important implications for us although
+
+442
+00:48:58,560 --> 00:49:05,750
+we cannot make a specific prediction if tomorrow is cooler than today has been that's the big
+
+443
+00:49:05,750 --> 00:49:12,510
+difference. And I know many of you, you come from engineering and also quite a lot come from
+
+444
+00:49:12,510 --> 00:49:22,270
+natural sciences. And I think that most of the studies that you've looked into have more been
+
+445
+00:49:22,270 --> 00:49:30,240
+in the world of days are getting shorter. And now I'm inviting you to discover with me the world of
+
+446
+00:49:30,240 --> 00:49:38,570
+days are getting cooler. Okay. These are lots of disclaimers before we eventually start into,
+
+447
+00:49:39,350 --> 00:49:44,690
+start looking into contents. And I told you that first we'll look into the notion of personality
+
+448
+00:49:44,690 --> 00:49:50,810
+factors. Personality factors, the name comes from a method that's called factor analysis. This is
+
+449
+00:49:50,810 --> 00:49:58,590
+why they're called like this. And this is meant, this is a statistical process that is meant to
+
+450
+00:49:58,590 --> 00:50:08,100
+describe our whole personality, all the dispositions that we have just based on five
+
+451
+00:50:08,100 --> 00:50:16,310
+dimensions, the so-called big five. Now, what do these big five tell us? So there's conscientiousness
+
+452
+00:50:16,310 --> 00:50:23,330
+and undirectedness as the opposite. So people can be disorganized, sloppy, unambitious,
+
+453
+00:50:23,330 --> 00:50:29,610
+or very organized, trustworthy, dependable. People can score high neuroticism or high in
+
+454
+00:50:29,610 --> 00:50:35,490
+emotional stability. They can be emotionally unstable, having little confidence, find it
+
+455
+00:50:35,490 --> 00:50:42,020
+difficult to adapt to new situations, or they might be more even-tempered, self-satisfied.
+
+456
+00:50:42,740 --> 00:50:48,200
+Closeness versus openness to experience. You can be more conventional, down-to-earth,
+
+457
+00:50:48,740 --> 00:50:56,370
+or you can be more the curious, creative type of person. Antagonism versus agreeableness,
+
+458
+00:50:56,370 --> 00:51:03,510
+more self-centered, skeptical, unsympathetic versus friendly and compassionate. Eventually,
+
+459
+00:51:03,980 --> 00:51:10,190
+introversion, extroversion, people who are more reserved, quiet, then also more task-oriented,
+
+460
+00:51:10,350 --> 00:51:15,410
+they are more introverted. And then outgoing, talkative, energetic people are more extroverted.
+
+461
+00:51:16,030 --> 00:51:23,810
+These are always ends of a continuum. I mean, all of us, we have a score on those dimensions,
+
+462
+00:51:23,810 --> 00:51:41,270
+But normally those scores are normally distributed. So the vast majority here in this room will be somewhere in the middle. But then, you know, there might be people who are very outgoing, the people who constantly raise their hands and contribute.
+
+463
+00:51:41,270 --> 00:51:49,630
+And then there might be people who are a little bit more reserved, who perhaps would rather prefer not to speak up in class.
+
+464
+00:51:50,030 --> 00:51:55,470
+And you know what? Everything is completely OK. It's part of our human nature to vary.
+
+465
+00:51:55,650 --> 00:52:03,530
+It's probably from an evolutionary perspective, even a really good sign that our societies are diverse in all those dimensions.
+
+466
+00:52:03,530 --> 00:52:18,640
+But we'll look in one moment now into those meta-analyses that have looked into those factors and then have tried to associate this with, do people rather start an entrepreneurial career or not?
+
+467
+00:52:19,260 --> 00:52:20,830
+That's what it is.
+
+468
+00:52:22,480 --> 00:52:25,080
+Meta-analytic findings of the big fives.
+
+469
+00:52:25,560 --> 00:52:33,750
+Just to have a little bit of a surprise here, you don't have those results in your slides, but I'll reveal them now step by step.
+
+470
+00:52:33,750 --> 00:52:35,940
+First, conscientiousness.
+
+471
+00:52:36,280 --> 00:52:41,520
+I mean, we had somebody here making the case that they feel entrepreneurs should be really
+
+472
+00:52:41,520 --> 00:52:42,120
+reliable.
+
+473
+00:52:43,050 --> 00:52:43,710
+What do you think?
+
+474
+00:52:43,950 --> 00:52:46,180
+Is this related to business creation?
+
+475
+00:52:46,670 --> 00:52:51,580
+And then the next step, is it related to being successful as an entrepreneur?
+
+476
+00:52:52,120 --> 00:52:53,000
+What do you think?
+
+477
+00:52:53,220 --> 00:52:54,520
+In fact, some business creation?
+
+478
+00:52:55,830 --> 00:52:57,920
+Yeah, I got the thumbs up.
+
+479
+00:52:58,300 --> 00:52:59,420
+What for business performance?
+
+480
+00:53:01,130 --> 00:53:05,180
+Again, I'll now just trust your judgment and we'll move on.
+
+481
+00:53:05,400 --> 00:53:13,390
+So, yes, people who score higher in conscientiousness are more likely to be entrepreneurs, or vice
+
+482
+00:53:13,390 --> 00:53:18,810
+versa, entrepreneurs are more likely to score high in conscientiousness than managers, and
+
+483
+00:53:18,810 --> 00:53:21,450
+the same is true for business performance.
+
+484
+00:53:22,160 --> 00:53:27,740
+Neuroticism, or perhaps emotional stability as the counterpart, but the analysis is done
+
+485
+00:53:27,740 --> 00:53:28,500
+with neuroticism.
+
+486
+00:53:29,260 --> 00:53:32,260
+Do you think that's something typical of entrepreneurs?
+
+487
+00:53:34,750 --> 00:53:37,650
+I'm again now looking at you because nobody else seems to communicate with me.
+
+488
+00:53:37,650 --> 00:53:44,810
+Okay, no, we'll do a hands up. Who thinks that entrepreneurs score high in neuroticism?
+
+489
+00:53:46,190 --> 00:53:53,160
+Couple of people. Who thinks that they score low in neuroticism? Oh, that's very mixed.
+
+490
+00:53:54,010 --> 00:54:00,690
+Who says neuroticism is connected to entrepreneurial success? Even fewer. Who says
+
+491
+00:54:00,690 --> 00:54:07,140
+low levels of neuroticism are connected to entrepreneurial success? Okay, most of you
+
+492
+00:54:07,140 --> 00:54:12,740
+have checked out. I see that. So let me give you the results. So entrepreneurs indeed are
+
+493
+00:54:13,130 --> 00:54:20,870
+Less neurotic than managers and also neuroticism correlates negatively with success.
+
+494
+00:54:21,150 --> 00:54:27,650
+So the more neurotic an entrepreneur has been, the less likely their venture is to succeed.
+
+495
+00:54:27,650 --> 00:54:36,670
+What you are now already seeing and probably those of you who've worked a lot with correlations before in your original disciplines,
+
+496
+00:54:36,990 --> 00:54:45,840
+You'll probably already say, yes, sure, but that's not really a large effect.
+
+497
+00:54:46,020 --> 00:54:46,900
+And yes, you're right.
+
+498
+00:54:47,010 --> 00:54:53,110
+Just for your orientation in the social sciences, this might, again, a little bit be different
+
+499
+00:54:53,110 --> 00:54:56,920
+from what you're used to in your original disciplines.
+
+500
+00:54:57,380 --> 00:55:03,930
+But we typically say that 0.1 is a small effect, 0.3 a medium effect, and 0.5 a large effect.
+
+501
+00:55:04,270 --> 00:55:07,400
+So these are small to medium effects.
+
+502
+00:55:08,470 --> 00:55:10,110
+Now, openness to experience.
+
+503
+00:55:10,250 --> 00:55:10,570
+Come on.
+
+504
+00:55:10,730 --> 00:55:13,230
+Who says this is connected to creation of business?
+
+505
+00:55:13,510 --> 00:55:14,930
+I can see quite a lot of you.
+
+506
+00:55:15,010 --> 00:55:16,730
+That's something where you feel more confident.
+
+507
+00:55:16,730 --> 00:55:19,810
+And who would say this is connected to success?
+
+508
+00:55:21,210 --> 00:55:22,750
+That's also quite a lot of you.
+
+509
+00:55:23,270 --> 00:55:29,600
+And what you see, yeah, that's, again, mid-sized, small to mid-sized effect.
+
+510
+00:55:30,010 --> 00:55:31,640
+But here we find an effect.
+
+511
+00:55:32,590 --> 00:55:33,150
+Agreeableness.
+
+512
+00:55:33,590 --> 00:55:35,510
+A little bit more tricky, right?
+
+513
+00:55:35,850 --> 00:55:40,150
+Who would say that entrepreneurs are more agreeable compared to managers?
+
+514
+00:55:42,470 --> 00:55:50,790
+handful of people who say it's the opposite. Many more who say agreeableness would be related to
+
+515
+00:55:50,790 --> 00:55:57,890
+business performance. Handful of people who say that agreeableness is bad for business performance.
+
+516
+00:55:59,730 --> 00:56:05,210
+Again, very, very mixed. And I guess lots of people undecided. And guess what? I mean,
+
+517
+00:56:05,210 --> 00:56:13,100
+this is a really small effect. So entrepreneurs tend on average to score lower on agreeableness,
+
+518
+00:56:13,260 --> 00:56:18,810
+and there's no significant relationship. So this time, not for the exam questions, but this time,
+
+519
+00:56:19,030 --> 00:56:23,050
+Those of you who didn't dare to raise your hands, there was something to this, right?
+
+520
+00:56:23,130 --> 00:56:27,930
+Agreeableness is actually, it's also a difficult one, right?
+
+521
+00:56:27,930 --> 00:56:33,090
+When I talk to, in particular, students who speak about their motivations to become an
+
+522
+00:56:33,090 --> 00:56:36,790
+entrepreneur, often they tell me, you know what?
+
+523
+00:56:37,090 --> 00:56:38,590
+I don't want to have a boss.
+
+524
+00:56:39,210 --> 00:56:44,690
+I don't necessarily want to work with everyone, but I want to handpick my co-founders, my
+
+525
+00:56:44,690 --> 00:56:45,990
+colleagues, my team members.
+
+526
+00:56:46,370 --> 00:56:48,160
+And that's a nice thought.
+
+527
+00:56:49,540 --> 00:56:53,320
+It's just not necessarily always the case.
+
+528
+00:56:53,420 --> 00:56:59,560
+I do think that as an entrepreneur, you, of course, also have to work with others and
+
+529
+00:56:59,560 --> 00:57:00,760
+have to find your way.
+
+530
+00:57:00,760 --> 00:57:07,900
+And this is why this idea of getting along with people is perhaps much more complex than
+
+531
+00:57:07,900 --> 00:57:11,070
+we would initially say it.
+
+532
+00:57:11,110 --> 00:57:15,350
+Although, of course, your mixed reaction already was an indicator for this complex relationship.
+
+533
+00:57:15,990 --> 00:57:18,150
+And eventually, we have extroversion.
+
+534
+00:57:18,620 --> 00:57:22,880
+Who'd say that entrepreneurs are extroverted, outgoing?
+
+535
+00:57:24,470 --> 00:57:25,630
+That's clear.
+
+536
+00:57:25,870 --> 00:57:27,230
+I don't even ask for the opposite.
+
+537
+00:57:27,230 --> 00:57:31,520
+Who says that extroversion helps a business to perform better?
+
+538
+00:57:32,620 --> 00:57:34,360
+And also quite a lot of hands up.
+
+539
+00:57:34,900 --> 00:57:41,700
+And again, now you see, no, extroversion is not related to business creation.
+
+540
+00:57:41,960 --> 00:57:47,480
+Although if we probably went through many of the aspects here, right?
+
+541
+00:57:47,650 --> 00:57:54,070
+the confidence, the productivity, the hands-on approach, then many of those are indeed related
+
+542
+00:57:54,070 --> 00:58:00,670
+to extroversion. But, and now I probably already have to speak a little bit about
+
+543
+00:58:00,670 --> 00:58:11,850
+limitations of media analyses. It's not always clear which type of business people start and
+
+544
+00:58:11,850 --> 00:58:19,490
+which type of roles they step in. And now when you think about a CEO who's out there on the
+
+545
+00:58:19,490 --> 00:58:28,140
+stage, constantly pitching the venture, then yeah, extroversion might help. But then in businesses,
+
+546
+00:58:28,360 --> 00:58:35,380
+people have many different roles. There might be businesses where there's absolutely no need to have
+
+547
+00:58:35,380 --> 00:58:45,290
+this type of behavior. And perhaps there are the rather quiet, more reliable people. Well,
+
+548
+00:58:45,290 --> 00:58:53,350
+I'm not saying that the outgoing people are not reliable, but we're a signal of being more quiet, more task oriented.
+
+549
+00:58:53,670 --> 00:58:57,710
+We'll give somebody a signal that this is a person that they want to work with.
+
+550
+00:58:58,070 --> 00:59:01,970
+So that's what you also have to keep in mind. And now you had your hand up for a bit.
+
+551
+00:59:42,530 --> 00:59:53,900
+OK, so your colleague, first of all, I think you backed me up in a way of saying this is really complex.
+
+552
+00:59:53,900 --> 00:59:58,660
+And it's not that there is one personality trait who makes a person an entrepreneur.
+
+553
+00:59:59,080 --> 01:00:23,660
+And yeah, that's true. And now your colleague listed a couple of different tasks. And for one of the tasks, this is great. For another task, that is great. And now you're mentioning something. And just allow me to throw in the more academic term for this. What your colleague brought up without knowing it, let's see in one second, you brought up the jack of all trades hypothesis. Never heard of this.
+
+554
+01:00:23,660 --> 01:00:28,830
+Okay. What is a jack of all trades? And sometimes people say jack of all trades, master of none,
+
+555
+01:00:28,930 --> 01:00:33,730
+but for entrepreneurship, it's just the jack of all trades hypothesis. The idea behind this
+
+556
+01:00:33,730 --> 01:00:40,830
+hypothesis of this idea is that as an entrepreneur compared to employees, independent employment,
+
+557
+01:00:41,310 --> 01:00:49,600
+there is less division of labor. So an entrepreneur basically has to do most of the tasks for their
+
+558
+01:00:49,600 --> 01:00:55,050
+venture on their own, right? So they have to know a little bit about strategy, a little bit of
+
+559
+01:00:55,050 --> 01:01:01,470
+finance, a little bit of marketing, a little bit about sales, and so on. And so entrepreneurs,
+
+560
+01:01:02,010 --> 01:01:08,800
+compared to employees in larger organizations, cannot specialize that much. And there are
+
+561
+01:01:08,800 --> 01:01:16,210
+many, many economic models. The name who first was associated with this check of all trade
+
+562
+01:01:16,210 --> 01:01:26,410
+hypotheses. It's Jack Lazier, a British economist. And this is an idea that we still debate.
+
+563
+01:01:26,410 --> 01:01:34,830
+The problem is also that it's hard to test this. Why? Because sometimes it's true that
+
+564
+01:01:34,830 --> 01:01:41,000
+there is one entrepreneur, one jackal. Sometimes it can also be obviously a Jane of all trades
+
+565
+01:01:41,000 --> 01:01:48,600
+working for their venture. But the more complex the venture gets, high-tech ventures look around
+
+566
+01:01:48,600 --> 01:01:54,830
+what we have at TUM, the more often you actually see a founding team and not one entrepreneur.
+
+567
+01:01:55,450 --> 01:02:01,330
+And then you do see at least some division of labor. And then, and I'm not talking about
+
+568
+01:02:01,330 --> 01:02:05,850
+founding teams today, but this is kind of like my most favorite topic. So I'll just throw this
+
+569
+01:02:05,850 --> 01:02:13,790
+in today. I had an interview with co-founders of a founding team, highly skilled, amazing education,
+
+570
+01:02:13,790 --> 01:02:19,050
+and did everything that they could with respect to diversity when it came to disciplines.
+
+571
+01:02:19,530 --> 01:02:21,470
+And you know what they told me what annoyed them?
+
+572
+01:02:21,550 --> 01:02:26,920
+They said, yeah, and still somebody has to clean the bathroom, right?
+
+573
+01:02:27,200 --> 01:02:33,460
+And again, this is this idea of, as an entrepreneur responsible for your own business,
+
+574
+01:02:33,800 --> 01:02:36,510
+you are kind of the jack of the chain of all trades.
+
+575
+01:02:36,770 --> 01:02:40,430
+And now your colleague made the statement, and this is perhaps what we don't see,
+
+576
+01:02:40,430 --> 01:02:49,830
+that many great entrepreneurs could be. I would still say that most of the famous entrepreneurs
+
+577
+01:02:49,830 --> 01:02:58,320
+nowadays in tech-based companies, it's perhaps like the CEO, who's the very shining, flamboyant
+
+578
+01:02:58,320 --> 01:03:04,190
+figure who we recognize in public, but very often they are, of course, carried by the team.
+
+579
+01:03:04,840 --> 01:03:08,030
+And now if you worry, what about me?
+
+580
+01:03:08,150 --> 01:03:09,150
+How do I score?
+
+581
+01:03:09,610 --> 01:03:14,830
+Well, there are tons of tests out there that you could take.
+
+582
+01:03:15,050 --> 01:03:17,030
+I've just thrown out like one link.
+
+583
+01:03:17,150 --> 01:03:18,430
+Take any link that you want.
+
+584
+01:03:18,750 --> 01:03:20,470
+This site is not at all connected to me.
+
+585
+01:03:20,690 --> 01:03:21,730
+You could do the test.
+
+586
+01:03:21,730 --> 01:03:26,910
+And then you could think about how does my profile match those results?
+
+587
+01:03:27,480 --> 01:03:35,190
+And perhaps when you're more the shy person, you might want to find someone who helps you
+
+588
+01:03:35,190 --> 01:03:41,010
+eventually, you know, to cover extroversion. And although the results are really small,
+
+589
+01:03:41,630 --> 01:03:48,420
+not necessarily the job that you have to do. And this perhaps also explains the non-findings or
+
+590
+01:03:48,420 --> 01:03:56,470
+the very small effect. I just want to point out conscientiousness. I mean, that's a little bit
+
+591
+01:03:56,470 --> 01:04:02,450
+larger. So when you're super disorganized, very sloppy person, then, you know, it might be harder.
+
+592
+01:04:02,690 --> 01:04:06,670
+And then you just don't get to fold your hands like this.
+
+593
+01:04:06,880 --> 01:04:10,070
+But you always have to focus on folding your hands like that, right?
+
+594
+01:04:11,050 --> 01:04:14,030
+So that's the idea about the big five.
+
+595
+01:04:14,730 --> 01:04:15,750
+Now, motives.
+
+596
+01:04:16,290 --> 01:04:17,070
+What are motives?
+
+597
+01:04:17,560 --> 01:04:19,720
+Motives are different from motivation.
+
+598
+01:04:19,960 --> 01:04:22,000
+And motivation is very situational.
+
+599
+01:04:22,000 --> 01:04:27,120
+So today, well, all of you, you have been motivated to come to class.
+
+600
+01:04:27,630 --> 01:04:31,210
+All of you watching at home, you're obviously motivated to turn on the video.
+
+601
+01:04:31,770 --> 01:04:34,750
+And then there are probably others who have not been motivated.
+
+602
+01:04:35,340 --> 01:04:37,120
+A motive is something different.
+
+603
+01:04:37,120 --> 01:04:55,780
+A motive is, again, a disposition to feel attracted by certain conditions, certain situations, and actively searching specific situations that are aligned with our motives.
+
+604
+01:04:56,020 --> 01:04:58,080
+There are quite a lot of different motives.
+
+605
+01:04:58,080 --> 01:05:05,020
+But for now, for the sake of entrepreneurship research, we are looking into need for achievement, need for autonomy.
+
+606
+01:05:05,480 --> 01:05:08,340
+Need for achievement is a preference for high standards.
+
+607
+01:05:08,840 --> 01:05:18,220
+This wish to success, a certain hunger that I think, although some of you now might feel offended,
+
+608
+01:05:18,640 --> 01:05:25,920
+but just the fact that all of you, you're here in this lecture hall at TUM, attending a class.
+
+609
+01:05:25,920 --> 01:05:33,190
+lovely afternoon i guess all of you scores quite high on the need for achievement um need for
+
+610
+01:05:33,190 --> 01:05:38,890
+autonomy that's a preference for making decisions on your own this is also what i said earlier around
+
+611
+01:05:38,890 --> 01:05:45,670
+agreeableness they are somewhat connected and there are people who really prefer to work on
+
+612
+01:05:45,670 --> 01:05:52,700
+their own set their own goals be in control and not to depend on others now what do you think
+
+613
+01:05:52,700 --> 01:05:57,610
+achievement motivation how does this look like for business creation and business performance
+
+614
+01:05:57,610 --> 01:06:05,600
+achievement motivation and creating a business what do you think i get thumbs up and what do
+
+615
+01:06:05,600 --> 01:06:12,400
+you think for performance some more thumbs up what do you think for autonomy and business creation
+
+616
+01:06:12,400 --> 01:06:20,500
+mixed but a couple of thumbs up and what do you think for performance couple of hands up let's
+
+617
+01:06:20,500 --> 01:06:27,250
+look into this so achievement motivation here i've combined different studies um we see i mean
+
+618
+01:06:27,250 --> 01:06:34,920
+it's similar from the effect size to conscientiousness from the big five. Business performance
+
+619
+01:06:34,920 --> 01:06:45,500
+even higher. Let me just add here, a meta-analysis is a correlation and not a causation. Those people,
+
+620
+01:06:45,500 --> 01:06:53,680
+you know, who have this preference for success, who search or who want to work on very ambitious
+
+621
+01:06:53,680 --> 01:07:02,130
+goals, those also might be the people who choose ideas in the first place that give you more chance
+
+622
+01:07:02,130 --> 01:07:10,510
+of being financially successful. So it's not that, you know, in a media analysis, it's not an
+
+623
+01:07:10,510 --> 01:07:17,250
+experiment, right? We cannot control for the quality of the idea, but this is intertwined,
+
+624
+01:07:17,250 --> 01:07:25,600
+obviously. Autonomy. I think I mentioned this when I spoke about agreeableness. Yes,
+
+625
+01:07:25,700 --> 01:07:30,440
+this is often what people say. I'll become an entrepreneur. I don't want to deal with colleagues
+
+626
+01:07:30,440 --> 01:07:37,680
+for business performance much harder. And this again goes back to your colleague who's raised
+
+627
+01:07:37,680 --> 01:07:45,960
+the jack of all trades hypothesis. You are in connection to many other people in entrepreneurship
+
+628
+01:07:45,960 --> 01:07:47,840
+and you have to work with them.
+
+629
+01:07:47,940 --> 01:07:51,590
+And interdependence is much higher than you would assume.
+
+630
+01:07:52,930 --> 01:07:54,530
+Okay, this is four motives.
+
+631
+01:07:54,770 --> 01:07:56,170
+Now, risk-taking propensity.
+
+632
+01:07:56,630 --> 01:07:59,430
+Risk-taking was the second term that came up
+
+633
+01:07:59,430 --> 01:08:02,310
+when I asked you for characteristics.
+
+634
+01:08:03,560 --> 01:08:07,580
+Very typical discussion that you have around entrepreneurship.
+
+635
+01:08:08,940 --> 01:08:10,740
+What is risk-taking propensity?
+
+636
+01:08:11,060 --> 01:08:14,940
+It's a willingness to pursue decisions, courses of action
+
+637
+01:08:14,940 --> 01:08:19,330
+that involve risk so that you can achieve high rewards.
+
+638
+01:08:20,090 --> 01:08:22,690
+And now we'll just quickly try this out.
+
+639
+01:08:23,440 --> 01:08:29,630
+You have to make a decision for one out of those three lotteries.
+
+640
+01:08:29,760 --> 01:08:33,230
+In these three lotteries, you can invest five euros.
+
+641
+01:08:33,570 --> 01:08:37,900
+And I'll just ask you who wants to invest in which type of lottery.
+
+642
+01:08:38,120 --> 01:08:39,880
+And I just ask you to raise your hands.
+
+643
+01:08:40,280 --> 01:08:44,190
+Nobody in this room will get five euros, at least not out of my own pocket.
+
+644
+01:08:44,880 --> 01:08:50,780
+Would you invest €5 in a lottery when you have a 50% probability of winning €10?
+
+645
+01:08:51,360 --> 01:08:55,140
+Who would choose this lottery above the other two?
+
+646
+01:08:56,170 --> 01:08:58,640
+A couple of people in the room.
+
+647
+01:08:59,570 --> 01:09:01,850
+Who would choose this one?
+
+648
+01:09:01,930 --> 01:09:07,630
+20% probability of winning €25, mid-choice.
+
+649
+01:09:08,310 --> 01:09:13,020
+And the final one, 5% probability of winning €100.
+
+650
+01:09:13,780 --> 01:09:16,170
+That's our literalist takers.
+
+651
+01:09:16,270 --> 01:09:17,250
+That's our entrepreneurs.
+
+652
+01:09:17,570 --> 01:09:42,650
+And now we could play this and this is done in experimental economics round after round after round. You can make the stakes higher and higher. I think that all of you, I hope, I hope now again, I'm not offending anyone, but I think for all of you, five euros is not a sum that is absolutely crucial for your budget.
+
+653
+01:09:42,650 --> 01:09:47,890
+And then I guess there are some people here in the room who are like, yeah, well, but 10 euros, that's nice.
+
+654
+01:09:48,650 --> 01:09:55,810
+I go to the cafe next door, get myself a really fancy cake, hot chocolate, perfect for a fall afternoon.
+
+655
+01:09:56,230 --> 01:10:00,890
+And then this is a nice chance just to make your life a little bit better. Right.
+
+656
+01:10:01,240 --> 01:10:05,610
+And then there are the others who say, well, five euros doesn't matter.
+
+657
+01:10:06,010 --> 01:10:10,480
+Ten euros also won't change my life too much. But 100 euros do.
+
+658
+01:10:10,480 --> 01:10:21,660
+And now if you scale this up, right, and if you're not speaking about five, but 5,000 euros or 500,000 euros, then suddenly those patterns change.
+
+659
+01:10:22,140 --> 01:10:26,260
+And this is all about your own willingness to take risks.
+
+660
+01:10:26,840 --> 01:10:32,040
+And it's not just about what you can gain, but it's also about what you're willing to lose.
+
+661
+01:10:32,040 --> 01:10:59,950
+But now when you compare this to entrepreneurs or what we find, the findings are much more mixed also, because what I've just said, well, for you, it might be a difference if I ask you, is it five euros that you'll be losing or is it 5,000 or 500,000, then for all of you, this might have made a difference.
+
+662
+01:10:59,950 --> 01:11:10,280
+And so we see that the relationship between risk-taking and both business creation and business performance is indeed rather small.
+
+663
+01:11:11,000 --> 01:11:22,260
+However, then in a meta-analysis, you can also slice your data points according to which type of ventures you have included in this.
+
+664
+01:11:22,260 --> 01:11:34,170
+And then when you look at those growth-oriented ventures, then you suddenly see that risk-taking becomes more relevant, but you also see it's only three studies in more that we're talking about.
+
+665
+01:11:34,900 --> 01:11:41,490
+So risk-taking is one of the things that most people associate with entrepreneurship.
+
+666
+01:11:42,370 --> 01:11:50,760
+If you ask entrepreneurs, and do that, we'll have many in the classroom, ask them if they think of themselves as risk-takers.
+
+667
+01:11:51,020 --> 01:11:57,290
+Most will probably tell you, no, no, we're not necessarily taking these big risks.
+
+668
+01:11:57,780 --> 01:12:03,910
+And there are ways, there are techniques how entrepreneurs actually manage their own risks, how they deal with this.
+
+669
+01:12:04,800 --> 01:12:10,110
+A principle that I'll introduce, then we have guests.
+
+670
+01:12:10,270 --> 01:12:16,430
+Well, I'll introduce it in the session when we'll speak about opportunity development is the affordable loss principle.
+
+671
+01:12:16,990 --> 01:12:22,790
+How do you deal with uncertainty, the potential likelihood that everything is gone?
+
+672
+01:12:22,790 --> 01:12:30,150
+most entrepreneurs wouldn't consider themselves as risk risk takers and results also only suggest
+
+673
+01:12:30,150 --> 01:12:36,610
+a small relationship but still very happy that we have so many people in the room who go for the 100
+
+674
+01:12:36,610 --> 01:12:45,350
+euros and i think that most of those ideas i've already presented them to you um i just want to
+
+675
+01:12:45,350 --> 01:12:51,580
+point out it's about average scores um going back also to the discussion that we just had
+
+676
+01:12:51,580 --> 01:13:00,050
+it's not any deterministic relationship. It's a likelihood. It's patterns for large group of
+
+677
+01:13:00,050 --> 01:13:07,560
+entrepreneurs. All our data does not necessarily make suggestions for one individual. Also, this
+
+678
+01:13:07,560 --> 01:13:15,890
+can be contingent on your role in a firm. It can be contingent on your industry. It can be
+
+679
+01:13:15,890 --> 01:13:22,970
+contingent on a specific task that you'll be facing. So no deterministic relationship. And
+
+680
+01:13:22,970 --> 01:13:29,100
+still, I think it's really important to know about this. First of all, to become perhaps a
+
+681
+01:13:29,100 --> 01:13:35,430
+little bit more careful when we think about our myth, oh, this is a typical entrepreneur and this
+
+682
+01:13:35,430 --> 01:13:41,530
+is not. And second, you know, if you went into this role so that you know that there are certain
+
+683
+01:13:41,530 --> 01:13:47,310
+behaviors that might be easier for you and other behaviors that might be a little bit harder. But
+
+684
+01:13:47,310 --> 01:14:00,070
+you know, remember our arms, you can still do it. Now we are slowly moving from rational behaviors
+
+685
+01:14:00,070 --> 01:14:08,180
+more into the emotional side of entrepreneurship. I'm still surprised that you've hardly brought
+
+686
+01:14:08,180 --> 01:14:15,940
+this up. I mean, some people spoke about fears, but often both observers, but also entrepreneurs
+
+687
+01:14:15,940 --> 01:14:22,860
+call the entrepreneurial journey an emotional roller coaster, right? You have these rides going
+
+688
+01:14:22,860 --> 01:14:33,790
+up, but you also sometimes experience the idea of going down. And I thought that I would present
+
+689
+01:14:33,790 --> 01:14:40,770
+to you another meta-analysis that asked the question, to what extent is it about the brain
+
+690
+01:14:40,770 --> 01:14:48,110
+or the heart in auto-promotion? So this meta-analysis by Ellen and co-workers wanted
+
+691
+01:14:48,110 --> 01:14:54,670
+to compare capabilities with respect to cognitive capabilities. And when we say cognitive
+
+692
+01:14:54,670 --> 01:15:00,780
+capabilities, we speak about that, that in a more colloquial terms, people would call
+
+693
+01:15:00,780 --> 01:15:08,460
+intelligence, right? It's about your capacity to process information. And they contrasted this with
+
+694
+01:15:08,460 --> 01:15:15,560
+emotional intelligence, which is more about monitoring your own effects and the feelings
+
+695
+01:15:15,560 --> 01:15:23,190
+of others, how you can regulate your own effect, and how you can eventually then manage social
+
+696
+01:15:23,190 --> 01:15:30,840
+relationships. And they, again, included a variety of different studies. And when you look at this
+
+697
+01:15:30,840 --> 01:15:37,510
+for many contexts in management, like for managers, for employees in dependent employment,
+
+698
+01:15:37,910 --> 01:15:45,130
+then you'll always find that general mental ability is one of the most important predictors
+
+699
+01:15:45,130 --> 01:15:53,350
+of success, right? And I think, I hope I can say that in a university, again, without offending
+
+700
+01:15:53,350 --> 01:16:01,290
+anyone. I think it's not completely implausible. But now, let's look at the results for
+
+701
+01:16:01,290 --> 01:16:06,860
+entrepreneurship and entrepreneurial success and what you see here in the table it's again the
+
+702
+01:16:06,860 --> 01:16:13,330
+number of studies that's always what k means in media analysis and now when you compare the effects
+
+703
+01:16:13,330 --> 01:16:20,560
+they've they've calculated this a little bit different so it's not r it's rho i'm not talking
+
+704
+01:16:20,560 --> 01:16:28,020
+about the estimation don't worry but this is what we've seen before hidden uh or wearing a creek hat
+
+705
+01:16:28,020 --> 01:16:35,110
+basically what we've seen as R. So it's also correlation coefficient. And then you can see
+
+706
+01:16:35,110 --> 01:16:43,470
+that indeed for entrepreneurship, it seems to be that emotional intelligence matters more than
+
+707
+01:16:43,470 --> 01:16:49,380
+general mental abilities. And again, now you can make up different explanations. First of all,
+
+708
+01:16:49,480 --> 01:16:56,370
+I do think that this notion of the emotional rollercoaster plays a role. What also, I mean,
+
+709
+01:16:56,370 --> 01:17:00,710
+I always want to give you the limitations as well. We are a university. You're not just
+
+710
+01:17:00,710 --> 01:17:07,530
+digesting numbers, but you should understand the background of this. On average, it could be that
+
+711
+01:17:07,530 --> 01:17:15,030
+in those studies, the entrepreneurs included in the studies already scored higher in general
+
+712
+01:17:15,030 --> 01:17:22,670
+mental abilities. This means that the variance in general mental abilities might have been more
+
+713
+01:17:22,670 --> 01:17:29,130
+restricted. And when you have more restriction in variance in one variable, then typically when you
+
+714
+01:17:29,130 --> 01:17:36,250
+run correlations, when you run regression, you just see, you know, you see a smaller part of
+
+715
+01:17:36,250 --> 01:17:41,950
+the graph. You don't see the full range. So this might be it, that there is also more variance,
+
+716
+01:17:41,950 --> 01:17:49,530
+but this cannot explain the full difference, right? So yes, being smart matters, but being
+
+717
+01:17:49,530 --> 01:17:56,070
+smart with your emotions matters as well in entrepreneurship and perhaps matters even more.
+
+718
+01:17:57,440 --> 01:18:03,880
+And this is, I think, a fantastic reason why we should look into the role of emotions in
+
+719
+01:18:03,880 --> 01:18:12,020
+entrepreneurship or more correctly labeling this affect. Again, I know colloquially we often say
+
+720
+01:18:12,020 --> 01:18:18,820
+emotions. Emotions for us in research are something really specific. So I feel one emotion right now
+
+721
+01:18:18,820 --> 01:18:25,960
+in this situation um for me it's actually excitement for you it's hopefully as well
+
+722
+01:18:25,960 --> 01:18:31,540
+hopefully you know i i perform in a way that you've got perhaps interest and but some of you
+
+723
+01:18:31,540 --> 01:18:37,200
+will feel annoyance some of you will already feel fear because you're thinking of the exam
+
+724
+01:18:37,200 --> 01:18:44,060
+and that's an emotion in a specific situation a specific trigger when we want to speak in general
+
+725
+01:18:44,060 --> 01:18:51,240
+about dispositions, how we tend to feel when we want to speak about emotions and when we want to
+
+726
+01:18:51,240 --> 01:18:59,180
+speak about moods. Moods are more general feelings that we develop across an entire day, right? So
+
+727
+01:18:59,180 --> 01:19:06,240
+sometimes we wake up in a good mood or in a bad mood, and this typically carries on for the day.
+
+728
+01:19:06,460 --> 01:19:11,880
+Then we speak about affect. So that's just the umbrella term, including all of this. And because
+
+729
+01:19:11,880 --> 01:19:17,570
+we want to be precise with our language this is why i'm speaking about affect and affect both
+
+730
+01:19:17,570 --> 01:19:25,150
+dispositional or event generated shapes much of what we do with our mind so typically affect is
+
+731
+01:19:25,150 --> 01:19:34,930
+fast thinking is a little bit slower and now think of this our ancestors you know minding their own
+
+732
+01:19:34,930 --> 01:19:41,570
+business walking through the i don't know jungle savannah wherever they came from and then they
+
+733
+01:19:41,570 --> 01:19:48,820
+hear a sound, right? And then they jump, they run away, they call for help, they take a stone
+
+734
+01:19:48,820 --> 01:19:59,220
+to be protected. Then only they start thinking about what does this sound mean? Is it like a
+
+735
+01:19:59,220 --> 01:20:08,620
+saber-toothed tiger who will attack me? Is it a friend who will invite me over for a barbecue or
+
+736
+01:20:08,620 --> 01:20:17,260
+whatever they had. Is it a bird that I could hound? So is this prey or am I prey, right?
+
+737
+01:20:17,780 --> 01:20:25,730
+So this is only the second step. First, you typically have an emotional reaction, and that
+
+738
+01:20:25,730 --> 01:20:32,750
+typically first is fear, right? Fear is one of the fastest reactions that we have. So disorder,
+
+739
+01:20:32,750 --> 01:20:42,300
+affect than thinking. That's very typical of us as human beings. Now, what are thinking patterns
+
+740
+01:20:42,300 --> 01:20:47,100
+that matter in entrepreneurship? Obviously, information processing in general, memory,
+
+741
+01:20:47,100 --> 01:20:53,900
+to some extent. And then we have this as one of the traits. We'll also quickly speak about
+
+742
+01:20:53,900 --> 01:21:00,210
+coping strategies with stress. Our first reaction when we are confronted with stress is panic.
+
+743
+01:21:01,060 --> 01:21:03,020
+Oh my God, I won't survive.
+
+744
+01:21:03,360 --> 01:21:05,560
+And then we start thinking about this
+
+745
+01:21:05,560 --> 01:21:07,800
+and start regulating our stress.
+
+746
+01:21:08,150 --> 01:21:09,540
+Hopefully, hopefully, right?
+
+747
+01:21:09,690 --> 01:21:13,690
+And then how does this shape the entrepreneurial process?
+
+748
+01:21:13,690 --> 01:21:16,190
+We'll quickly speak about opportunity recognition,
+
+749
+01:21:16,810 --> 01:21:18,050
+working with stakeholders,
+
+750
+01:21:18,290 --> 01:21:21,050
+and then also how can you cope with this
+
+751
+01:21:21,050 --> 01:21:23,330
+and very fast paced environment
+
+752
+01:21:23,330 --> 01:21:25,530
+that entrepreneurs typically are confronted with.
+
+753
+01:21:26,850 --> 01:21:29,060
+So first of all,
+
+754
+01:21:29,160 --> 01:21:32,060
+what does AFFECT do with our information processing?
+
+755
+01:21:33,180 --> 01:21:37,090
+We have tons of studies out there.
+
+756
+01:21:37,090 --> 01:21:42,360
+And I still thought that perhaps I would bring you one way
+
+757
+01:21:42,360 --> 01:21:44,360
+how this could have been addressed.
+
+758
+01:21:44,360 --> 01:21:47,730
+But this also works really very well with a metaphor
+
+759
+01:21:47,730 --> 01:21:49,150
+that you might have heard about.
+
+760
+01:21:49,150 --> 01:21:52,610
+It's this metaphor of seeing the forest or seeing the trees.
+
+761
+01:21:52,610 --> 01:21:54,300
+Have you heard this?
+
+762
+01:21:54,300 --> 01:21:56,830
+OK, and the same is true here.
+
+763
+01:21:56,830 --> 01:22:00,580
+You give this to subjects, and you would ask them,
+
+764
+01:22:00,580 --> 01:22:04,060
+do they rather see triangles or do they see squares?
+
+765
+01:22:04,290 --> 01:22:11,910
+people who see squares here have a more local focus in their perception, in their information
+
+766
+01:22:11,910 --> 01:22:18,930
+processing. Those who see triangles more see the big picture. And both is helpful. Both is great.
+
+767
+01:22:19,710 --> 01:22:27,300
+This typically is really very much shaped by our affect. Normally, when we're feeling negative
+
+768
+01:22:27,300 --> 01:22:35,620
+emotions, when we're in a negative mood, we would rather see the squares here. And think of this
+
+769
+01:22:35,620 --> 01:22:43,350
+perhaps introspectively, when you're angry, when you're experiencing fear, you really perhaps want
+
+770
+01:22:43,350 --> 01:22:49,520
+to focus on what is really going on. Often a more positive mood, right? We're happy, we're elated,
+
+771
+01:22:49,720 --> 01:22:56,390
+then we rather see the big picture. I have one story that I want to share you just to put this
+
+772
+01:22:56,390 --> 01:23:02,210
+into an entrepreneurship context. I guess all of you know Instagram, so I don't have to introduce
+
+773
+01:23:02,210 --> 01:23:08,710
+the app. But before Instagram, the founders actually worked on another app that was called
+
+774
+01:23:08,710 --> 01:23:15,610
+Bourbon. And that was an online check-in app. So, you know, you can use it for letting your
+
+775
+01:23:15,610 --> 01:23:22,150
+friends know, hey, today I'm at Tom. This is what you could have done with Bourbon. But I'm saying
+
+776
+01:23:22,150 --> 01:23:31,010
+could have done. Bourbon was a failure. The founders had to close it down, felt obviously
+
+777
+01:23:31,010 --> 01:23:37,730
+very negatively about this, right? And closing down your own business is incredibly stressful,
+
+778
+01:23:38,030 --> 01:23:46,430
+incredibly painful, nothing that, you know, you would envy anyone about. And then one of the
+
+779
+01:23:46,430 --> 01:23:55,030
+co-founders had the chance of going on a vacation with his fiancee, thinking about the venture,
+
+780
+01:23:55,030 --> 01:24:01,940
+speaking about this and rather trying to pick up what have been the things that in all the
+
+781
+01:24:01,940 --> 01:24:08,740
+misery and with all the experiences of failure that have worked out. And then he realized that,
+
+782
+01:24:08,960 --> 01:24:13,640
+well, while people are not interested, if you tell them that you're here or somewhere else,
+
+783
+01:24:13,960 --> 01:24:18,800
+people are actually interested in seeing a photo of the place where you've checked in.
+
+784
+01:24:18,800 --> 01:24:39,350
+And so how they've changed the perspective on what they're doing was triggered by a change in affect. Right. So initially they were focusing on all the things that went wrong and they tried to analyze and improve and being able to step back, changing your mood, trying to see the big picture.
+
+785
+01:24:39,350 --> 01:24:45,710
+well, but to what extent did we create value? Then you can discover, you know, eventually
+
+786
+01:24:45,710 --> 01:24:53,120
+those triangles and then have a different perspective. So what does this mean? Actually,
+
+787
+01:24:53,260 --> 01:24:59,880
+it could help to look at your ideas from a variety of different emotional perspectives, right?
+
+788
+01:25:00,260 --> 01:25:06,670
+Perhaps with wearing the hat of somebody who's more anxious and more worried, looking into the
+
+789
+01:25:06,670 --> 01:25:12,770
+details, but then also with somebody who's really elated and excited and understanding the big
+
+790
+01:25:12,770 --> 01:25:25,040
+picture. Next one is about memory. Our memory is strongly connected to our emotional experiences
+
+791
+01:25:25,040 --> 01:25:32,800
+at the time. Typically, when we learn something, the information that we don't explicitly want to
+
+792
+01:25:32,800 --> 01:25:40,440
+learn, but that we still encode is how we feel about this. Actually, if you apply this to a
+
+793
+01:25:40,440 --> 01:25:47,930
+student setting and this has been done in studies on on memory and learning and it does help um when
+
+794
+01:25:47,930 --> 01:25:53,810
+you when you study for an exam when you also try to anticipate the nervousness that you might
+
+795
+01:25:53,810 --> 01:25:59,840
+experience in the exam and being too laid back too relaxed too bored well not for my subject
+
+796
+01:25:59,840 --> 01:26:07,720
+obviously but for others too bored while you're studying um might be then a self-handicap because
+
+797
+01:26:07,720 --> 01:26:16,840
+you don't have this mood consistent recall from your memory than in the exam when you might not
+
+798
+01:26:16,840 --> 01:26:24,820
+feel bored, annoyed, or what you sometimes feel. So what does this mean for entrepreneurs? Well,
+
+799
+01:26:24,880 --> 01:26:31,060
+also entrepreneurs might encode information in different ways depending on the social situation
+
+800
+01:26:31,060 --> 01:26:37,140
+in which they are, right? And so they might remember in a different way feedback in a
+
+801
+01:26:37,140 --> 01:26:42,810
+situation in which they were incredibly stressed, for example, right after a pitch, right, for those
+
+802
+01:26:42,810 --> 01:26:49,370
+pitching competitions, typically you get great feedback because there is an amazing panel
+
+803
+01:26:49,370 --> 01:26:56,610
+evaluating you, but often this is just not the right time to store this information in your brain.
+
+804
+01:26:56,610 --> 01:27:01,930
+What is like the very practical advice, ask a friend to join the event and not just to cheer
+
+805
+01:27:01,930 --> 01:27:07,950
+for you, but also perhaps to take notes on the feedback to make sure that you don't suffer
+
+806
+01:27:07,950 --> 01:27:13,050
+from these inconsistencies of mood and encoding of inflammation.
+
+807
+01:27:13,710 --> 01:27:19,530
+And eventually, affect is one of the big shapers of how we deal with stress.
+
+808
+01:27:19,530 --> 01:27:26,810
+We know that when we're in a more positive mood, this helps us for our immune system.
+
+809
+01:27:27,350 --> 01:27:30,850
+And also, it makes it easier for us to reach out to others.
+
+810
+01:27:31,230 --> 01:27:37,350
+And when we're embedded in a more supportive network, then again, this helps us more to
+
+811
+01:27:37,350 --> 01:27:38,550
+cope with stress.
+
+812
+01:27:39,910 --> 01:27:44,210
+And eventually, and this will be like the last block of today, passion, passion and
+
+813
+01:27:44,210 --> 01:27:44,790
+entrepreneurship.
+
+814
+01:27:45,220 --> 01:27:50,370
+Many entrepreneurs who've spoken about passion, I'm really surprised that it didn't come up
+
+815
+01:27:50,370 --> 01:27:56,410
+as one of the cliches, but perhaps also because the idea behind passion is more complex.
+
+816
+01:27:56,410 --> 01:27:59,270
+So many people speak about passion.
+
+817
+01:27:59,410 --> 01:28:04,190
+This is Michael Dell who says this is the fire that drives your work.
+
+818
+01:28:04,710 --> 01:28:09,550
+Mark Zuckerberg says, well, you have to be passionate, then things will work out.
+
+819
+01:28:09,550 --> 01:28:18,450
+And eventually Sam Walton, founder of Walmart, even suggests that passion is contagious for people around you.
+
+820
+01:28:19,190 --> 01:28:27,520
+And now I just quickly want to talk to you about what passion is, what it can do, and why perhaps the relationship is more complex.
+
+821
+01:28:28,480 --> 01:28:35,020
+So passion are those positive effects, feelings that we experience while we engage in entrepreneurial activities.
+
+822
+01:28:35,800 --> 01:28:37,140
+There are effects for the entrepreneur.
+
+823
+01:28:37,920 --> 01:28:46,340
+Often you feel those positive feelings when you do something that has a meaning for you, so that it is connected to your identity.
+
+824
+01:28:46,340 --> 01:28:53,040
+So if your identity is somebody who is a tinkerer, then you might feel passion for developing your product.
+
+825
+01:28:53,180 --> 01:28:59,090
+When you're passionate about convincing others, you might feel the passion in particular when you're pitching.
+
+826
+01:29:00,370 --> 01:29:04,380
+But for passion, there are two different types of passion.
+
+827
+01:29:04,740 --> 01:29:08,220
+And this now matters again a lot for our well-being.
+
+828
+01:29:08,700 --> 01:29:10,280
+There's harmonious passion.
+
+829
+01:29:10,280 --> 01:29:20,950
+And if I want to put it really simple, then I would say harmonious passion is about feeling really good when you're engaging in a task.
+
+830
+01:29:21,740 --> 01:29:23,810
+And then there is obsessive passion.
+
+831
+01:29:24,330 --> 01:29:31,210
+And obsessive passion would mean feeling really bad when you're not engaging in a task, right?
+
+832
+01:29:31,310 --> 01:29:36,380
+I mean, initially, this came more from addictive behaviors, right?
+
+833
+01:29:36,400 --> 01:29:41,460
+When you think of gambling, smoking, to some extent, even sports.
+
+834
+01:29:41,600 --> 01:29:44,590
+But this also was found to matter for entrepreneurs.
+
+835
+01:29:44,590 --> 01:29:50,090
+So there are entrepreneurs who genuinely enjoy working on their task.
+
+836
+01:29:50,410 --> 01:29:54,390
+And then there are entrepreneurs who dread not working on the task.
+
+837
+01:29:54,490 --> 01:29:56,950
+And this, the latter, would be obsessive passion.
+
+838
+01:29:56,950 --> 01:30:14,080
+And eventually, passion, you know, this idea by what we've just seen on the last slide, Walmart founder, yes, passion can help to attract stakeholders.
+
+839
+01:30:14,400 --> 01:30:20,580
+However, and we'll speak about persuasion in a dedicated session on resource mobilization.
+
+840
+01:30:20,580 --> 01:30:26,100
+For investors, passion is only a second level criteria.
+
+841
+01:30:26,320 --> 01:30:29,240
+It's typically competence that is more relevant.
+
+842
+01:30:30,370 --> 01:30:34,970
+For employees, it depends on whether you share what you're passionate for.
+
+843
+01:30:35,370 --> 01:30:41,250
+For example, if you constantly tell employees that you're passionate about starting a business,
+
+844
+01:30:41,550 --> 01:30:45,350
+they just might not feel able to relate to this.
+
+845
+01:30:45,710 --> 01:30:48,150
+Whereas, you know, passion for developing a product,
+
+846
+01:30:48,150 --> 01:30:51,850
+passion for building up a company, that's often easier to bond.
+
+847
+01:30:51,960 --> 01:30:58,110
+Eventually, passion limits feedback, quick thought experiment, and then we'll be done for today.
+
+848
+01:30:58,330 --> 01:31:05,200
+I want you to imagine that you are asked to evaluate a piece of art, modern piece of art.
+
+849
+01:31:05,690 --> 01:31:14,800
+And I'll tell you, this piece of art is by a young artist, really very talented, really passionate about her work.
+
+850
+01:31:15,150 --> 01:31:20,550
+Would you mind writing her a couple of lines, giving her feedback on this piece of art?
+
+851
+01:31:20,550 --> 01:31:25,930
+And for you, I'll also ask you to give feedback to this artist.
+
+852
+01:31:26,090 --> 01:31:30,720
+I'll also tell you, young artist, I'll also tell you, talented.
+
+853
+01:31:31,130 --> 01:31:36,400
+I'm just not mentioning that this artist is passionate for their work.
+
+854
+01:31:36,780 --> 01:31:41,950
+And now when you compare what you've written down and what you've written down,
+
+855
+01:31:42,480 --> 01:31:48,880
+then actually the group that got this word, this person is passionate about their work,
+
+856
+01:31:48,880 --> 01:31:57,150
+They get very high level superficial feedback, great job, fantastic, I like it.
+
+857
+01:31:57,530 --> 01:32:12,010
+And in this group, when you are not primed to think that the artist is passionate, then this will be much more substantial, going much deeper down to how the painting is composed and matters of style.
+
+858
+01:32:12,010 --> 01:32:17,400
+So yes, it can help to say that you're pretty passionate about something if you want to
+
+859
+01:32:17,400 --> 01:32:19,080
+superficially convince people.
+
+860
+01:32:19,320 --> 01:32:23,510
+If you want to get at this deep feedback, it's much more problem.
+
+861
+01:32:23,900 --> 01:32:27,070
+And now I hope that I've convinced you that it's about people.
+
+862
+01:32:27,250 --> 01:32:28,490
+It's about what people think.
+
+863
+01:32:28,750 --> 01:32:33,570
+It's about what people feel to really understand the entrepreneurial process.
+
+864
+01:32:34,070 --> 01:32:36,790
+And next week, we'll put that thinking to action.
+
+865
+01:32:37,010 --> 01:32:39,610
+And all of you, you'll discover opportunities.
+
+866
+01:32:39,990 --> 01:32:41,490
+Thank you so much for joining today.

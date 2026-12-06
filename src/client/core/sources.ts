@@ -1,4 +1,5 @@
 import { selectReferenceSlide } from "../../shared/reference-slide.ts";
+import type { TranscriptReference } from "../../shared/transcript.ts";
 import { sourcePath } from "./bank.ts";
 import { adaptedOriginText, lectureDisplayName, originText, paperDisplayName, type CourseLabels } from "./labels.ts";
 import type { Question } from "./types.ts";
@@ -20,6 +21,7 @@ export interface Citations {
   readonly examPage: SourceLink | null;
   readonly keyPage: SourceLink | null;
   readonly context: SourceLink | null;
+  readonly transcript?: TranscriptReference;
 }
 
 export interface SlidePreviewAsset {
@@ -86,8 +88,14 @@ function resolveContext(question: Question): SourceLink | null {
   return { label, href: question.contextUrl };
 }
 
+function resolveTranscript(question: Question, course: CourseSources): TranscriptReference | null {
+  const file = course.sourceFiles.transcripts?.[String(question.lecture)];
+  return question.transcript && file ? { file, ...question.transcript } : null;
+}
+
 export function resolveCitations(question: Question, course: CourseSources, adaptedExam: boolean): Citations {
   const paper = question.kind === "original" ? question.paper : undefined;
+  const transcript = resolveTranscript(question, course);
   return {
     origin: adaptedExam ? adaptedOriginText(question, course) : originText(question, course),
     lecture: resolveLectureSource(question, course),
@@ -96,7 +104,8 @@ export function resolveCitations(question: Question, course: CourseSources, adap
     examLabel: adaptedExam ? "Original exam page" : "Exam page",
     examPage: paper && question.examPage ? paperLink(course, paper, question.examPage) : null,
     keyPage: paper && question.keyPage && !adaptedExam ? paperLink(course, paper, question.keyPage) : null,
-    context: resolveContext(question)
+    context: resolveContext(question),
+    ...(transcript && { transcript })
   };
 }
 
@@ -106,6 +115,10 @@ export function primarySlide(citations: Citations): SourceLink | null {
     prompt: citations.promptSlide,
     additional: citations.additionalSlides
   });
+}
+
+export function hasPreviewSource(citations: Citations): boolean {
+  return citations.transcript !== undefined || primarySlide(citations) !== null;
 }
 
 export function slidePreviewAsset(href: string | null | undefined): SlidePreviewAsset | null {

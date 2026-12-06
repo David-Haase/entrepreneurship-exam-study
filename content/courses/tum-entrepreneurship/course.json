@@ -50,6 +50,21 @@
       "S24": "papers/S24.pdf",
       "W24": "papers/W24.pdf",
       "S25": "papers/S25.pdf"
+    },
+    "transcripts": {
+      "1": "transcripts/session-01.srt",
+      "2": "transcripts/session-02.srt",
+      "3": "transcripts/session-03.srt",
+      "4": "transcripts/session-04.srt",
+      "5": "transcripts/session-05.srt",
+      "6": "transcripts/session-06.srt",
+      "7": "transcripts/session-07.srt",
+      "8": "transcripts/session-08.srt",
+      "10": "transcripts/session-10.srt",
+      "11": "transcripts/session-11.srt",
+      "12": "transcripts/session-12.srt",
+      "13": "transcripts/session-13.srt",
+      "14": "transcripts/session-14.srt"
     }
   },
   "explanationOverrides": {

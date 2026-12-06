@@ -13,6 +13,7 @@ import {
   type Result
 } from "../../shared/decode.ts";
 import { isProgressBankId, isProgressRecordId } from "../../shared/progress.ts";
+import { isTranscriptRange } from "../../shared/transcript.ts";
 import { questionKinds, type Bank, type Question, type ScenarioSample } from "./types.ts";
 
 type Fields = Readonly<Dict<unknown>>;
@@ -67,6 +68,7 @@ const questionKeys = new Set([
   "figureCaption",
   "contextUrl",
   "contextTitle",
+  "transcript",
   "selfAssess",
   "ungraded",
   "relatedOriginals"
@@ -117,6 +119,7 @@ const questionChecks: readonly Check<Fields>[] = [
   },
   q => (isInteger(q["lecture"]) ? null : "lecture must be an integer."),
   q => (isOneOf(questionKinds, q["kind"]) ? null : "invalid kind."),
+  transcriptProblem,
   q =>
     ["stem", "explanation", "concept", "slideTitle"].every(key => isString(q[key]))
       ? null
@@ -155,9 +158,16 @@ const optionCount = (q: Fields) => (Array.isArray(q["options"]) ? q["options"].l
 function optionCountProblem(q: Fields): string | null {
   const count = optionCount(q);
   if (q["kind"] === "generated" && count !== 4) return "generated questions require four options.";
+  if (q["kind"] === "recording" && count !== 4) return "recording questions require four options.";
   if (q["kind"] === "original" && (count < 2 || count > 4)) return "originals require two to four options.";
   if (q["kind"] === "lecture" && count === 1) return "lecture questions need zero or at least two options.";
   return null;
+}
+
+function transcriptProblem({ kind, transcript }: Fields): string | null {
+  if (kind === "recording")
+    return isTranscriptRange(transcript) ? null : "recording questions need a transcript time range.";
+  return transcript === undefined ? null : "transcript is only supported for recording questions.";
 }
 
 function freeResponseProblem(q: Fields): string | null {

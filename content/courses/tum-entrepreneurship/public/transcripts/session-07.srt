@@ -1,0 +1,2927 @@
+1
+00:00:10,240 --> 00:00:18,630
+good morning everyone and welcome back to um another regular session now i think you're
+
+2
+00:00:18,630 --> 00:00:26,880
+perhaps a little bit spoiled by hearing all those exciting stories um but if the two presentations
+
+3
+00:00:26,880 --> 00:00:34,640
+last week have made you curious and you feel that you would want to learn more about entrepreneurship
+
+4
+00:00:34,640 --> 00:00:41,640
+at Tome, about the entire ecosystem. If you want to meet more of our startups and all the players
+
+5
+00:00:41,640 --> 00:00:49,140
+of the ecosystem, there is one event that I would like to point out. That's the Tome Idea Award.
+
+6
+00:00:49,140 --> 00:00:57,150
+This will take place towards the end of this month. Typically, it's a very nice event. There
+
+7
+00:00:57,150 --> 00:01:03,670
+are startup pitches. There's a whole fair where you can speak to our entrepreneurial talents,
+
+8
+00:01:04,130 --> 00:01:11,310
+listen to their ideas, perhaps also get an idea on how they have followed their opportunities
+
+9
+00:01:11,310 --> 00:01:18,030
+within the ecosystem. You'll find players from the ecosystem, including Unternehmertum,
+
+10
+00:01:18,450 --> 00:01:24,310
+the investment funds. Well, you have also a representative of one of the investment funds
+
+11
+00:01:24,310 --> 00:01:30,250
+tomorrow in the classroom, but then you have even more people from there. You will have
+
+12
+00:01:30,250 --> 00:01:37,680
+um representatives of tomo entrepreneurship will help you with the more formal aspects
+
+13
+00:01:37,680 --> 00:01:44,340
+um of starting a business and it's also really lots of fun because there's lots of cool energy
+
+14
+00:01:44,340 --> 00:01:50,770
+it's great to see all those passionate entrepreneurs so if you're into this if you
+
+15
+00:01:50,770 --> 00:02:01,500
+want to learn more this is uh the um absolute recommendation um that uh i i have for you um
+
+16
+00:02:01,500 --> 00:02:08,880
+so now having spoken about lots of highlights we have to go back to work and back to work um today
+
+17
+00:02:08,880 --> 00:02:17,120
+means we still do have a couple of leftover slides from the last session that we had together so this
+
+18
+00:02:17,120 --> 00:02:23,140
+was Wednesday, but not last week, but from the previous week. We still have, I think, like five
+
+19
+00:02:23,140 --> 00:02:31,240
+slides from Wednesday to cover before we jump into today's session on structuring all those great
+
+20
+00:02:31,240 --> 00:02:38,180
+opportunities that you've recognized that you have perhaps developed based on the tools that
+
+21
+00:02:38,180 --> 00:02:46,180
+you'll be learning today and that we've looked into two weeks ago. And just one reminder I want
+
+22
+00:02:46,180 --> 00:02:54,320
+to make right from the start next tuesday there is the general student assembly and all of you
+
+23
+00:02:54,320 --> 00:03:00,680
+are cordially invited to join i know sometimes as a student you feel that perhaps your voice
+
+24
+00:03:00,680 --> 00:03:07,080
+is not heard to an extent that you want it to be heard so this is why these type of assemblies
+
+25
+00:03:07,080 --> 00:03:15,650
+are important why we are asked not to do any classes during this time so next tuesday please
+
+26
+00:03:15,650 --> 00:03:22,460
+take the opportunity and consider joining the student assembly and if you don't then enjoy the
+
+27
+00:03:22,460 --> 00:03:29,100
+morning but we are not meeting in the classroom okay so lots and lots of housekeeping now back to
+
+28
+00:03:29,100 --> 00:03:36,120
+work um you might remember where i've left you um two weeks ago was we've spoken about opportunity
+
+29
+00:03:36,120 --> 00:03:42,780
+development we've spoken about planning goal setting we've also spoken about a different way
+
+30
+00:03:42,780 --> 00:03:50,060
+how you can approach opportunities in particular when there is lots of uncertainty and i introduced
+
+31
+00:03:50,060 --> 00:03:58,700
+to you this concept of effectuation strange name still very important very established concept
+
+32
+00:03:58,700 --> 00:04:06,140
+i told you there are different principles um that show how entrepreneurs who follow this framework
+
+33
+00:04:06,140 --> 00:04:15,280
+or follow this logic of effectuation can engage in and we've done two principles starting with
+
+34
+00:04:15,280 --> 00:04:21,200
+your means and affordable loss principle and now we have to catch up with the last two principles
+
+35
+00:04:21,200 --> 00:04:29,660
+the third principle is about forming partnership forming partnerships and again as I've done it
+
+36
+00:04:29,660 --> 00:04:36,380
+and for the other two principles I want to contrast the world of causation so this is the
+
+37
+00:04:36,380 --> 00:04:46,100
+world of prediction the world of planning of specific goals that you're setting with this
+
+38
+00:04:46,100 --> 00:04:53,060
+world of effectuation and in a causal world you often think of your world as a marketplace
+
+39
+00:04:53,060 --> 00:05:00,100
+right and this is I guess what all of you have experienced in one way or another that you think
+
+40
+00:05:00,100 --> 00:05:08,370
+off relationships in a transactional way right so tit-for-tat relationships um as as an entrepreneur
+
+41
+00:05:08,370 --> 00:05:14,850
+you would you know buy resources from a supplier and you have to invest money and then there are
+
+42
+00:05:14,850 --> 00:05:19,970
+customers who buy your products and they give you money so very much this is also you know the
+
+43
+00:05:19,970 --> 00:05:28,570
+picture that you see here this transactions that you would need in marketplaces and in general
+
+44
+00:05:28,570 --> 00:05:35,750
+there's nothing wrong with transactions right and functioning marketplaces are one of the basic
+
+45
+00:05:35,750 --> 00:05:42,710
+principles of our economy right so this is something where um also like policy makers
+
+46
+00:05:42,710 --> 00:05:49,710
+governments of course have a high interest to protect marketplaces still sometimes a marketplace
+
+47
+00:05:49,710 --> 00:05:56,270
+is not enough and rather you can think about long-term relationships that you have with
+
+48
+00:05:56,270 --> 00:06:04,770
+numerous stakeholders to build up something that is bigger than just this one exchange that you
+
+49
+00:06:04,770 --> 00:06:11,610
+have with one of your stakeholders. So you're more thinking about your future that you can build up
+
+50
+00:06:11,610 --> 00:06:18,600
+together. And I know when I just speak about the principle, often students are like, huh, isn't
+
+51
+00:06:18,600 --> 00:06:26,510
+this a little bit naive? Where is this really connected to the business world? And I'll give
+
+52
+00:06:26,510 --> 00:06:33,400
+two examples in a moment but what i already wanna um highlight now is that i do think that this
+
+53
+00:06:33,400 --> 00:06:40,600
+partnership principle is one of the most important principles in entrepreneurship that we've seen
+
+54
+00:06:40,600 --> 00:06:46,920
+over the last decades and where we see more and more platforms exactly working with this
+
+55
+00:06:46,920 --> 00:06:53,400
+partnership principle and jointly building something that one entrepreneur one company
+
+56
+00:06:53,400 --> 00:07:02,410
+has not been able to build on their own but before we look into the presence i also wanna
+
+57
+00:07:02,410 --> 00:07:09,520
+travel back in time and i want to look into the past just to show you the whole variety
+
+58
+00:07:10,140 --> 00:07:18,190
+of ideas business opportunities that can be realized if you follow this principle
+
+59
+00:07:18,190 --> 00:07:24,270
+and i told you we are traveling back in time we are also traveling to a different location
+
+60
+00:07:24,270 --> 00:07:30,700
+we'll be traveling to the 1940s and we'll be traveling to the U.S. west coast.
+
+61
+00:07:32,610 --> 00:07:36,670
+It's the end of the Second World War. We have young Leonard Schoen.
+
+62
+00:07:37,630 --> 00:07:44,310
+He served in the Navy. Him and his young wife, they were stationed in Los Angeles.
+
+63
+00:07:45,440 --> 00:07:51,960
+And then after the war, they were starting to think about what they should do with their future.
+
+64
+00:07:51,960 --> 00:08:01,510
+originally both of them were from oregon and so they felt that they wanted to move closer to home
+
+65
+00:08:01,510 --> 00:08:08,960
+leave los angeles california behind and going up to oregon again and and then they thought about
+
+66
+00:08:08,960 --> 00:08:15,990
+how to move their household there and they were a young couple didn't really have the money to
+
+67
+00:08:15,990 --> 00:08:23,130
+afford a professional moving company and then they thought about how they would get all their
+
+68
+00:08:23,130 --> 00:08:31,780
+belongings up to Oregon. And they thought about this and they were a little bit frustrated because
+
+69
+00:08:31,780 --> 00:08:38,660
+back in their hometown, it was actually Leonard's father-in-law, so Mary's dad, who has a big truck.
+
+70
+00:08:39,230 --> 00:08:46,410
+And there are lots of neighbors, friends approaching Mary's dad and asking for this truck
+
+71
+00:08:46,410 --> 00:08:52,480
+if they wanted to make a move that they could borrow this. But, you know, quite a distance.
+
+72
+00:08:52,480 --> 00:08:57,770
+the truck unfortunately is not in Los Angeles, but they couldn't really come up with a cheaper
+
+73
+00:08:57,770 --> 00:09:05,810
+solution. And so they decided to go from Los Angeles to Oregon, get the truck, take the truck
+
+74
+00:09:05,810 --> 00:09:12,890
+back to Los Angeles, and then drive up again. Completely inefficient, right? What a waste of
+
+75
+00:09:12,890 --> 00:09:19,610
+time. And this is what Leonard thought about during the entire move. Must have been fun
+
+76
+00:09:19,610 --> 00:09:28,640
+to be around him. And he said, this is just not how this should be done, right? It would be ideal
+
+77
+00:09:28,640 --> 00:09:36,630
+if we had a network spanning like the entire country and taking a truck from one place,
+
+78
+00:09:36,630 --> 00:09:41,420
+bringing it to the other place. So what you're already seeing here, and you're probably even
+
+79
+00:09:41,420 --> 00:09:47,980
+wondering about this, Leonard had the idea about one-way rentals at a time where one-way rentals
+
+80
+00:09:47,980 --> 00:09:54,930
+didn't even exist and why didn't they exist because it's really hard to set this up right
+
+81
+00:09:54,930 --> 00:10:02,020
+just imagine that you have a gigantic country like the u.s or other like really big countries
+
+82
+00:10:02,020 --> 00:10:08,620
+you need stations even in germany this would be probably really tough having stations at all the
+
+83
+00:10:08,620 --> 00:10:15,580
+different cities having agents working at those stations buying the fleet so that you have the
+
+84
+00:10:15,580 --> 00:10:22,830
+capacity to have trucks being moved around throughout the country. So what did Leonard do?
+
+85
+00:10:23,590 --> 00:10:32,030
+Well, on those trips back and forth between Oregon and Los Angeles, there was one thing that he
+
+86
+00:10:32,030 --> 00:10:39,240
+realized. There were lots of little gas stations along the highways, and those gas stations
+
+87
+00:10:39,240 --> 00:10:45,170
+typically have land sitting around the gas station, and there's nothing you can do with this land.
+
+88
+00:10:45,170 --> 00:10:54,310
+You know, you cannot use it for housing, you cannot use it for farming, because all of the obvious risks of being close to a gas station.
+
+89
+00:10:54,900 --> 00:11:08,030
+So he wondered if perhaps this land could be used to park some of the trucks, and if perhaps the gas station owners could be the agents for his overall idea.
+
+90
+00:11:08,030 --> 00:11:13,450
+So what he actually did is, he spoke to numerous gas station owners.
+
+91
+00:11:14,550 --> 00:11:33,790
+Back in the days, you also have to take into account that gas stations were more organized by local owner-managers and not necessarily by four big companies that would own or that would franchise a license out all those gas stations.
+
+92
+00:11:33,790 --> 00:11:38,930
+So he spoke to those local owner-managers, and all of them were excited.
+
+93
+00:11:39,430 --> 00:11:43,050
+They were excited because they said, well, there's nothing that we can do with the land.
+
+94
+00:11:43,330 --> 00:11:51,320
+it could also you know attract some additional customers they had one request and this was that
+
+95
+00:11:51,320 --> 00:12:01,050
+the trucks should be very salient this is why you might have noticed that those u-haul trucks
+
+96
+00:12:01,910 --> 00:12:07,590
+that we'll be talking about in a second on pride orange and the gas station owners were absolutely
+
+97
+00:12:07,590 --> 00:12:15,620
+willing to accommodate for those trucks to become the agents and not even that they additionally
+
+98
+00:12:15,620 --> 00:12:24,560
+also were willing to invest in one or two trucks for them that was a sum that was kind of manageable
+
+99
+00:12:24,560 --> 00:12:30,630
+remember the um principle that we covered two weeks ago this affordable loss principle
+
+100
+00:12:30,630 --> 00:12:38,030
+buying one or two trucks i mean still for all of us huge investment but for them this was manageable
+
+101
+00:12:38,030 --> 00:12:42,510
+instead of buying, you know, a fleet of hundreds or perhaps even thousands of trucks.
+
+102
+00:12:42,510 --> 00:12:49,030
+And this is how, step by step, by convincing gas station owners to become partners,
+
+103
+00:12:49,630 --> 00:12:53,390
+Leonard set up a business that, if you really think about it,
+
+104
+00:12:53,750 --> 00:12:58,440
+would have been completely implausible to engage in,
+
+105
+00:12:58,860 --> 00:13:02,380
+not feasible at all to build up this network.
+
+106
+00:13:02,640 --> 00:13:05,460
+But by partnering up with the gas station owners,
+
+107
+00:13:05,980 --> 00:13:18,460
+Leonard managed to actually have U-Haul as the entire company spanning the U.S. already a couple of years later and then taking it from there to other countries.
+
+108
+00:13:18,460 --> 00:13:31,770
+And now when you watch movies and people move to college or move from college to other places, you might still notice those orange trucks that are somewhere.
+
+109
+00:13:32,230 --> 00:13:38,430
+And, you know, it's often the dads who take their kids to college or bring them to other places.
+
+110
+00:13:38,430 --> 00:13:48,650
+And it's those orange trucks and it's still Leonard's story that we see in all those movies as a reminiscence.
+
+111
+00:13:49,800 --> 00:13:55,800
+And now you might say, well, no matter what I said earlier, that's an old story.
+
+112
+00:13:56,280 --> 00:13:58,640
+This is where our world looked different.
+
+113
+00:13:59,040 --> 00:14:04,290
+And yeah, but I want to point out a couple of other businesses.
+
+114
+00:14:04,550 --> 00:14:11,930
+And the one that I've picked is Mr. Spex, because I told you earlier that it's working
+
+115
+00:14:11,930 --> 00:14:18,450
+together with all your potential stakeholders, but sometimes this can also involve your competitors.
+
+116
+00:14:18,450 --> 00:14:27,590
+And I think Mr. Spex is a very nice example of this, building something that indeed does
+
+117
+00:14:27,590 --> 00:14:35,530
+involve competitors and that eventually means that you are building a larger pie although your
+
+118
+00:14:35,530 --> 00:14:42,830
+eventual slice might be smaller but still because the pie is much bigger you get to eat more cake
+
+119
+00:14:42,830 --> 00:14:50,560
+so what is the story um behind mr specks mr specks emerged at a time where everybody was
+
+120
+00:14:50,560 --> 00:14:59,620
+very enthusiastic about doing businesses online where we had those um you know amazons those
+
+121
+00:14:59,620 --> 00:15:11,400
+stories of um we all not have shops anymore but we all just shop online um and one industry where
+
+122
+00:15:11,400 --> 00:15:21,410
+um many industry experts said this will never ever happen is um classes and and contact lenses
+
+123
+00:15:21,410 --> 00:15:32,190
+and you know um when you look into um early interviews with um the back in the day ceos
+
+124
+00:15:32,190 --> 00:15:41,440
+of um those big chains in germany that would be like fielman apollo and they all said oh we are
+
+125
+00:15:41,440 --> 00:15:50,210
+safe. So the internet is addressing, challenging all the different shops, but not us. Why? Because
+
+126
+00:15:50,210 --> 00:15:57,790
+buying classes is something very individual. Customers have to come to us. We need to take
+
+127
+00:15:57,790 --> 00:16:06,430
+specific measurement. There's absolutely no way of how this can be done in a digital environment.
+
+128
+00:16:06,430 --> 00:16:11,910
+Well, the founders of Mr. Spex thought of a different path.
+
+129
+00:16:12,680 --> 00:16:17,570
+And what they realized was that back in the days, the market looked like this.
+
+130
+00:16:17,670 --> 00:16:23,590
+There were customers who were really price conscious, and those were the ones who went
+
+131
+00:16:23,590 --> 00:16:28,420
+to those big, almost like supermarkets for classes, right?
+
+132
+00:16:28,500 --> 00:16:30,080
+Apollo, Fehlmann, and the like.
+
+133
+00:16:30,310 --> 00:16:35,930
+And then there were many small shops, and they still are around, right?
+
+134
+00:16:35,930 --> 00:16:46,500
+that are run by one local optician who's the owner manager of their shop and this is where
+
+135
+00:16:46,500 --> 00:16:54,740
+perhaps more the customers go who want more individual service it's perhaps also more the
+
+136
+00:16:54,740 --> 00:17:03,720
+elderly who would go to those smaller opticians and so they felt that the customers who would
+
+137
+00:17:03,720 --> 00:17:10,810
+buy their classes online are not necessarily the customers that those local opticians address right
+
+138
+00:17:10,810 --> 00:17:19,140
+and so similar to the story we heard about leonard they started reaching out to those local shop
+
+139
+00:17:19,140 --> 00:17:26,390
+owners and said well you know there might be a chance that you get more people coming to your
+
+140
+00:17:26,390 --> 00:17:33,230
+shops and we want you to provide us with the precise measurement then we take those numbers
+
+141
+00:17:33,230 --> 00:17:40,540
+we manufacture the classes in china of course much more affordable than you would typically see
+
+142
+00:17:41,340 --> 00:17:48,420
+but for you first of all you'll get a little fee and second they might then still while they're
+
+143
+00:17:48,420 --> 00:17:54,260
+already around shop for accessories you already have the machines you have the equipment so we
+
+144
+00:17:54,260 --> 00:18:03,170
+can allow you to get people into your shops that normally wouldn't come and this is how it worked
+
+145
+00:18:03,170 --> 00:18:11,240
+out right so the local opticians agreed to this and they set up a network of all those partner
+
+146
+00:18:11,240 --> 00:18:21,920
+opticians and this is how they started nowadays just also to already speak about what we'll do
+
+147
+00:18:21,920 --> 00:18:29,040
+later customer relationships and then even in a session three weeks from now when we speak about
+
+148
+00:18:29,040 --> 00:18:37,920
+growth today mr specs actually also has their own shops um very different from those like cozy
+
+149
+00:18:37,920 --> 00:18:44,860
+little opticians much more modern much more appealing to a younger target group um but
+
+150
+00:18:44,860 --> 00:18:51,160
+without the partnership principle their idea would never ever have worked and now look at the market
+
+151
+00:18:51,160 --> 00:19:00,730
+we still have local opticians, we still have the big chains, but we also now have ways of
+
+152
+00:19:00,730 --> 00:19:08,300
+shopping for classes online, although this was considered being unfeasible. And then when you
+
+153
+00:19:08,300 --> 00:19:13,480
+now think of this, and I told you that I do think that this is a principle that we see more and more
+
+154
+00:19:13,480 --> 00:19:16,080
+in our modern business environment, right?
+
+155
+00:19:16,220 --> 00:19:19,460
+When you think of Airbnb, right?
+
+156
+00:19:19,800 --> 00:19:24,420
+Bringing together hosts across the globe
+
+157
+00:19:24,420 --> 00:19:26,750
+through the platform
+
+158
+00:19:26,750 --> 00:19:31,170
+and each and every one offers perhaps just one room
+
+159
+00:19:31,170 --> 00:19:34,790
+and still then you are the largest provider
+
+160
+00:19:34,790 --> 00:19:39,070
+of accommodation at an international scale.
+
+161
+00:19:39,070 --> 00:19:42,240
+When you think of Uber,
+
+162
+00:19:42,640 --> 00:19:47,770
+bringing together individual drivers and yes in different countries and we'll speak about
+
+163
+00:19:49,530 --> 00:19:56,330
+legal elements in one moment and but bringing together drivers and their cars with customers
+
+164
+00:19:56,890 --> 00:20:02,840
+thinking about you know flixbus and we'll speak about them next week when we speak about their
+
+165
+00:20:02,840 --> 00:20:10,290
+business model you already see how those platforms actually do work with this partnership principle
+
+166
+00:20:10,290 --> 00:20:17,800
+The one point still I want to mention that initially the idea of this partnership principle
+
+167
+00:20:17,800 --> 00:20:25,620
+is that it's a non-hierarchical relationship, that there is not a massive imbalance of power.
+
+168
+00:20:25,620 --> 00:20:34,570
+And I do think when you are interested more in the ethical side of business, then you
+
+169
+00:20:34,570 --> 00:20:39,830
+might notice several discussions around those platforms and do those platforms sometimes
+
+170
+00:20:39,830 --> 00:20:48,530
+perhaps also abuse the power that they have. And this is not what this partnership principle
+
+171
+00:20:48,530 --> 00:20:59,820
+initially wanted to propose. But I do think that all principles in a way can be abused. And still
+
+172
+00:20:59,820 --> 00:21:05,940
+we see how this principle can give rise to many businesses. And then eventually, of course,
+
+173
+00:21:06,360 --> 00:21:16,920
+It's the role of the entrepreneur as well as of policymakers and legislators to regulate what we allow and what we don't allow as a society.
+
+174
+00:21:17,160 --> 00:21:20,900
+And we'll speak about this also in a moment when we bring everything together.
+
+175
+00:21:20,900 --> 00:21:27,610
+So that's the third principle. I'll just pause for one second, looking around the room.
+
+176
+00:21:28,410 --> 00:21:32,080
+Actually, I do see quite a lot of happy faces. That's great.
+
+177
+00:21:32,440 --> 00:21:41,880
+Then I feel that I can move on to the final principle and this is about leveraging surprises.
+
+178
+00:21:41,880 --> 00:21:47,090
+In a causal world where you plan, where you can predict, surprises are bad, right?
+
+179
+00:21:47,090 --> 00:21:53,130
+Because you have your plan, you want to follow the steps that you need to take to achieve
+
+180
+00:21:53,130 --> 00:21:58,270
+your goals, so a surprise might just prevent you from reaching your goal, so a surprise
+
+181
+00:21:58,270 --> 00:22:00,640
+is not a good thing.
+
+182
+00:22:00,640 --> 00:22:07,430
+the factual world you would rather try to accommodate for new learnings that you make in
+
+183
+00:22:07,430 --> 00:22:15,840
+the process and even if you're experiencing failure which can be the case in entrepreneurship
+
+184
+00:22:15,840 --> 00:22:23,480
+and because you're working on something highly uncertain often very novel you would try to see
+
+185
+00:22:23,480 --> 00:22:30,680
+a nugget in what you've done and if there isn't a valuable learning that can give rise to other
+
+186
+00:22:30,680 --> 00:22:38,970
+opportunities. And now again, I know this sounds very optimistic, very naive, but let's look into
+
+187
+00:22:38,970 --> 00:22:44,270
+the actual examples. And the first example, you should already know this because I've spoken about
+
+188
+00:22:44,270 --> 00:22:50,070
+this example already when we've spoken about emotions and to what extent emotions allow you
+
+189
+00:22:50,070 --> 00:22:56,170
+to change your focus on a problem. Is it more narrow perspective when you're in a bad mood,
+
+190
+00:22:56,170 --> 00:23:02,030
+a broader perspective in a more positive mood and there I mentioned that the founders of Instagram
+
+191
+00:23:02,030 --> 00:23:11,730
+actually already worked on a venture before bourbon this check-in app and that this was a failure but
+
+192
+00:23:11,730 --> 00:23:18,430
+when they found the time to detach from the idea looking at it from a broader perspective they
+
+193
+00:23:18,430 --> 00:23:23,150
+realized well perhaps people are not interested or your friends are not interested in the location
+
+194
+00:23:23,150 --> 00:23:29,800
+where you are but if you post photos of the location if you post photos of yourself then
+
+195
+00:23:29,800 --> 00:23:36,390
+this is something that does attract attention and so we see that while there is a failure
+
+196
+00:23:36,390 --> 00:23:44,800
+effectual entrepreneurs manage to see the um the valuable nugget in the failure and then take it
+
+197
+00:23:44,800 --> 00:23:54,560
+from there. The other example, Slack. Not sure if many of you know Slack. It's basically a
+
+198
+00:23:54,560 --> 00:24:02,830
+communication tool for teams. I see many of you nodding. And in Slack, you can organize your
+
+199
+00:24:02,830 --> 00:24:08,790
+communication in your team or your entire department according to different topics and
+
+200
+00:24:08,790 --> 00:24:15,270
+different channels. I mean, we at our institute, we use Slack quite a lot. But Slack didn't start
+
+201
+00:24:15,270 --> 00:24:24,470
+is Slack. Not at all. Actually, it started as what I think is the fun project. So Stuart Butterfield,
+
+202
+00:24:24,690 --> 00:24:33,300
+the founder of Slack, started with something that he said and still claims the best computer game
+
+203
+00:24:33,300 --> 00:24:42,500
+ever invented. It was like one of those multiplayer online games where you can collaborate with your
+
+204
+00:24:42,500 --> 00:24:49,480
+friends or even strangers, tackle several missions. There was apparently lots of complexity. I mean,
+
+205
+00:24:49,790 --> 00:24:55,800
+I never played, but there was apparently lots of complexity and those who played really appreciated
+
+206
+00:24:55,800 --> 00:25:02,090
+it. However, as it's often the case when you're working on something that is perhaps a little bit
+
+207
+00:25:02,090 --> 00:25:08,780
+more complex, the game never really gained the traction that it needed to get. And so Stuart
+
+208
+00:25:08,780 --> 00:25:16,070
+eventually had to make the decision to just discontinue working on this game.
+
+209
+00:25:16,070 --> 00:25:21,730
+But when he took a moment to reflect about what happened, there was something that he
+
+210
+00:25:21,730 --> 00:25:27,950
+noticed and this was that they really had a great team and not just a great team, but
+
+211
+00:25:27,950 --> 00:25:37,880
+that the team of developers really worked together in an almost frictionless way.
+
+212
+00:25:37,880 --> 00:25:45,760
+the collaboration just worked exceptionally well and then he wanted to find out why and he learned
+
+213
+00:25:45,760 --> 00:25:53,830
+that his developer has as like a side project program the tool that helped them to structure
+
+214
+00:25:53,830 --> 00:26:00,870
+their communication to update themselves on tasks to have channels where newcomers could just read
+
+215
+00:26:00,870 --> 00:26:08,720
+up the entire conversation on what has happened so far and now this must sound really familiar
+
+216
+00:26:08,720 --> 00:26:16,930
+compared to the description that i just given you on slack so as a side project the developers
+
+217
+00:26:16,930 --> 00:26:24,510
+started slack which then eventually turned out as the much more promising opportunity
+
+218
+00:26:24,510 --> 00:26:29,010
+compared to a computer game that perhaps you know some of us might have enjoyed
+
+219
+00:26:29,850 --> 00:26:37,090
+but that just didn't have the same commercial value compared to to something that you know
+
+220
+00:26:37,090 --> 00:26:45,970
+you can sell to businesses now you might say yeah that's a great story i sometimes also got from
+
+221
+00:26:45,970 --> 00:26:52,850
+some people um of you all questions on and and how does this look like in more established
+
+222
+00:26:52,850 --> 00:26:59,490
+organizations and this is why i thought i would bring two examples that are not from the startup
+
+223
+00:26:59,490 --> 00:27:08,760
+world but rather from big established corporations just to give you an idea that this narrow-mindedness
+
+224
+00:27:08,760 --> 00:27:15,160
+we need to avoid any sort of surprise is not necessarily the case and that we also do see
+
+225
+00:27:15,160 --> 00:27:23,290
+established companies that do discover this valuable nugget the first story is a story
+
+226
+00:27:23,290 --> 00:27:31,580
+i think that many of you know i'll just do a little recap so that we're all on the same page
+
+227
+00:27:31,580 --> 00:27:42,090
+again it's a story of a failure it's the story of an chemist working for 3m and he failed to
+
+228
+00:27:42,090 --> 00:27:52,240
+discover a super strong clue so this was his task they asked him can you come up with a super strong
+
+229
+00:27:52,240 --> 00:28:03,970
+glue lots of potential applications for sticking stuff together unfortunately all the um different
+
+230
+00:28:04,210 --> 00:28:12,660
+chemicals that he came up with almost showed like the opposite it was glue that would hardly stick
+
+231
+00:28:12,660 --> 00:28:21,600
+then this chemist dr silver was moved to a different project and as a very diligent chemist
+
+232
+00:28:21,600 --> 00:28:30,840
+he of course wrote detailed reports for the lab journal put it away and worked on something else
+
+233
+00:28:30,840 --> 00:28:35,350
+But then there was another gentleman working for 3M, Artie Fry.
+
+234
+00:28:35,960 --> 00:28:46,580
+And Artie Fry worked for 3M, but, well, as all of us, we are complex human beings with also activities outside of work.
+
+235
+00:28:46,760 --> 00:28:48,940
+And he was very passionate about singing.
+
+236
+00:28:49,440 --> 00:28:52,260
+And he was a member of his church's choir.
+
+237
+00:28:52,260 --> 00:28:58,880
+and when they had performances he took his songbook put pieces of paper in the songbook to
+
+238
+00:28:58,880 --> 00:29:07,590
+help him to quickly find the next song that they were about to perform but sometimes perhaps also
+
+239
+00:29:07,590 --> 00:29:13,510
+a little bit clumsy he dropped the songbook all the pieces of paper were gone and he wondered
+
+240
+00:29:13,510 --> 00:29:20,770
+if there wasn't a chance to attach those pieces of paper to the songbook in a way that it wouldn't
+
+241
+00:29:20,770 --> 00:29:30,490
+damage the songbook and so he came up with the idea of digging into 3m's archives found this
+
+242
+00:29:30,490 --> 00:29:38,450
+clue that would hardly stick put it on pieces of paper and voila this was the first post-it note
+
+243
+00:29:38,450 --> 00:29:46,680
+which by now for 3m is i guess one of their most successful products where they are really
+
+244
+00:29:46,680 --> 00:29:57,410
+known for um and starting point of failure and just this way of storing away insights
+
+245
+00:29:57,410 --> 00:30:04,940
+thinking about perhaps later there is another use to this made them able um to to work with this
+
+246
+00:30:04,940 --> 00:30:16,990
+and the final story um from a world where all new products just take an incredible amount of time
+
+247
+00:30:16,990 --> 00:30:22,300
+effort to make it to the market or in the pharmaceutical industry. And I guess for all
+
+248
+00:30:22,300 --> 00:30:28,900
+of us, this is good news, right? It's good news. I see some of you laughing. It's good news,
+
+249
+00:30:28,900 --> 00:30:36,240
+that there are no new trucks that companies can just ship and sell to us.
+
+250
+00:30:37,570 --> 00:30:44,430
+So there are numerous stages of truck tests. And in the US, this is done by the FDA,
+
+251
+00:30:44,610 --> 00:30:52,160
+food and truck administration and there are very specific protocols how you have to test new trucks
+
+252
+00:30:52,160 --> 00:30:59,930
+and we're now looking again into a very big very established player we're looking into pfizer
+
+253
+00:30:59,930 --> 00:31:07,570
+and they had developed the truck where they hoped that it would help prevent heart diseases
+
+254
+00:31:07,570 --> 00:31:14,160
+and they were already in an advanced advanced stage of human subject testing
+
+255
+00:31:15,530 --> 00:31:17,890
+all registered with the FDA.
+
+256
+00:31:17,890 --> 00:31:20,150
+Then you have a treatment group,
+
+257
+00:31:20,150 --> 00:31:21,910
+you have a control group,
+
+258
+00:31:21,910 --> 00:31:26,080
+and you observe what is happening in those groups.
+
+259
+00:31:26,080 --> 00:31:32,510
+Unfortunately, the treatment group didn't do much better
+
+260
+00:31:32,730 --> 00:31:35,780
+when it came to heart diseases.
+
+261
+00:31:35,780 --> 00:31:41,510
+However, the team of scientists that worked on this trial
+
+262
+00:31:42,030 --> 00:31:44,290
+were, again, really diligent,
+
+263
+00:31:44,290 --> 00:31:50,020
+And they also made sure to take notes of everything that the patients reported.
+
+264
+00:31:50,930 --> 00:31:59,450
+And in the treatment group, in particular, like the male patients, reported on a very interesting side effect.
+
+265
+00:32:00,230 --> 00:32:11,070
+And Pfizer then realized that perhaps they cannot really prevent people from dying, so they cannot really save lives.
+
+266
+00:32:11,070 --> 00:32:17,310
+but they might have an opportunity of bringing a drug to the market that could help in the
+
+267
+00:32:17,310 --> 00:32:24,590
+generation of new lives. And this is how Viagra came into existence. Nowadays, I just for
+
+268
+00:32:24,590 --> 00:32:31,190
+completeness want to say that there are also off-label uses, again, like in the original
+
+269
+00:32:31,190 --> 00:32:38,330
+intention against cardiac arrests, heart diseases. So it's not that it's like a complete and total
+
+270
+00:32:38,330 --> 00:32:43,890
+failure, then they've done something else that has nothing to do with what they initially did.
+
+271
+00:32:44,190 --> 00:32:50,320
+So apparently there are some mechanisms that are very similar in different body parts. But
+
+272
+00:32:50,320 --> 00:33:00,720
+again, you see how being able to look beyond like one failure and searching for a nugget
+
+273
+00:33:00,720 --> 00:33:08,510
+can give rise to new opportunities. And this is also what an entrepreneurial mindset is all about.
+
+274
+00:33:08,510 --> 00:33:22,230
+And now we've spoken about those principles in separation, but I quickly want to finalize our perspective on effectuation by showing how this works together.
+
+275
+00:33:22,590 --> 00:33:25,250
+And I also want to combine this with a story.
+
+276
+00:33:25,650 --> 00:33:32,910
+And I'm very curious when you're first sure that you know what opportunity I'm talking about.
+
+277
+00:33:33,090 --> 00:33:35,800
+But first, let's look at those principles.
+
+278
+00:33:35,800 --> 00:33:41,090
+so the first principle was starting with your means so this is again your
+
+279
+00:33:41,090 --> 00:33:45,490
+starting point for the whole idea of effectuation I even told you that the
+
+280
+00:33:45,490 --> 00:33:50,650
+idea or the main effectuation comes from the effects that I can generate based on
+
+281
+00:33:50,650 --> 00:33:56,250
+my means based on your means you identify multiple goals so it's not that
+
+282
+00:33:56,250 --> 00:34:01,640
+effectuation is working without any goals but it's multiple goals and based
+
+283
+00:34:01,640 --> 00:34:06,330
+on those goals you reach out to potential stakeholders and either they
+
+284
+00:34:06,330 --> 00:34:13,940
+not interested then you put the opportunity on hold um or you get new means think of the gas
+
+285
+00:34:13,940 --> 00:34:21,570
+stations gas station owners that we had with u-haul or they provide you with new goals right
+
+286
+00:34:21,570 --> 00:34:29,650
+think about the need for a clue that would hardly stick in the case of the post-its so in this
+
+287
+00:34:29,650 --> 00:34:37,330
+interactions with stakeholders there is this cycle of you might get more means make new learnings
+
+288
+00:34:37,330 --> 00:34:44,140
+and also your goals might change and eventually you're not in a vacuum but you are in an
+
+289
+00:34:44,140 --> 00:34:52,660
+environment that either adds new means or perhaps constrains goals what you can do remember we've
+
+290
+00:34:52,660 --> 00:34:59,740
+spoken two weeks ago about those past conditions so what are things that are happening in the
+
+291
+00:34:59,740 --> 00:35:05,230
+environment that can shape opportunity identification and of course the
+
+292
+00:35:05,230 --> 00:35:13,110
+environment can also shape this block of opportunity development so you know
+
+293
+00:35:13,110 --> 00:35:18,720
+there might be new programs there might be new technologies that allow you to
+
+294
+00:35:18,720 --> 00:35:23,920
+realize different type of activities there might be constraints in the
+
+295
+00:35:23,920 --> 00:35:31,780
+environment. I've given you the example of Uber and in many countries they just bring together
+
+296
+00:35:31,780 --> 00:35:39,240
+private drivers and their cars and potential passengers. In Germany again it's not that easy.
+
+297
+00:35:39,680 --> 00:35:45,600
+Uber like massively complained when they entered the German market. Again I want to throw out one
+
+298
+00:35:45,600 --> 00:35:54,860
+of those shockingly German words like Personenbeförderungsschein. Yeah so in Germany you
+
+299
+00:35:54,860 --> 00:36:00,460
+need a license when you're taking others with your car and you know what as a german i'm a little bit
+
+300
+00:36:00,460 --> 00:36:05,820
+like i have the same feeling as some of you might have earlier around trucks right i'm always happy
+
+301
+00:36:05,820 --> 00:36:16,490
+when i'm with a person where i'm sure that i'm safe in the car um but yeah um uber was um now
+
+302
+00:36:16,490 --> 00:36:22,960
+trying to find a diplomatic word annoyed when they entered the german market because of our
+
+303
+00:36:22,960 --> 00:36:29,200
+regulation around this taxi industry of course also got crazy said well they cannot have other
+
+304
+00:36:29,200 --> 00:36:36,480
+rules than we have so of course there can also be constraints on what can you do and what can't you
+
+305
+00:36:36,480 --> 00:36:43,580
+do eventually and in this cycle we see new forms but also new products within established firms
+
+306
+00:36:43,580 --> 00:36:51,320
+and sometimes even new entire markets and i promise to you like one last story and in general
+
+307
+00:36:51,320 --> 00:36:59,480
+if you like stories. I personally, I really do enjoy listening to podcasts. And some of those
+
+308
+00:36:59,480 --> 00:37:09,460
+stories I'm taking from a podcast, which is called How I Built This. It's by NPR, so National Public
+
+309
+00:37:09,460 --> 00:37:16,680
+Radio. The host is Guy Raz. If you're interested in some of those stories and want to hear them
+
+310
+00:37:16,680 --> 00:37:22,780
+in more detail and the original voices and not just me telling you about some of them listen to
+
+311
+00:37:22,780 --> 00:37:28,320
+those podcasts I mean I'm not taking all of my stories there but this story this now comes from
+
+312
+00:37:28,320 --> 00:37:37,840
+how I built this and it's a story about a German guy a German guy who did a trainee program as
+
+313
+00:37:37,840 --> 00:37:48,230
+a programmer and then he did what often young people do he fell in love he didn't just fall
+
+314
+00:37:48,230 --> 00:37:56,210
+in love in Germany, but he actually went to a skiing trip. He was very passionate about skiing
+
+315
+00:37:56,210 --> 00:38:03,590
+and then even more importantly for the later story, snowboarding. He fell in love in Canada
+
+316
+00:38:03,590 --> 00:38:13,840
+with a Canadian woman. So his Canadian, well, now wife, back then girlfriend, moved with him to
+
+317
+00:38:13,840 --> 00:38:21,380
+Germany for a while but then they decided to move back to Canada and so he was in Canada living with
+
+318
+00:38:21,380 --> 00:38:30,120
+his parents-in-law and thinking about his career. He could do some freelancing, applied for then
+
+319
+00:38:30,120 --> 00:38:38,580
+a Canadian startup but realized that he just didn't have the work permit to work for this
+
+320
+00:38:38,580 --> 00:38:47,110
+startup. So what his lawyer told him, the only thing he can actually do is either continue to
+
+321
+00:38:47,110 --> 00:38:55,950
+freelance for German companies or start his own business. And then he thought about what he could
+
+322
+00:38:55,950 --> 00:39:04,550
+do. And he was really passionate about snowboarding. And so he started an online shop for
+
+323
+00:39:04,550 --> 00:39:14,330
+snowboards. Went okay, but you might already see how this is a very seasonal business, right?
+
+324
+00:39:14,330 --> 00:39:23,510
+You're not shopping for snowboards all year round. And now what happened to Toby was that
+
+325
+00:39:23,510 --> 00:39:30,340
+people reached out to him, but not just because of the snowboards, but because they really liked
+
+326
+00:39:30,340 --> 00:39:37,910
+the way how he had set up his web page to sell snowboards. And they really liked this online
+
+327
+00:39:37,910 --> 00:39:44,960
+shop. And they actually asked him, is there a chance of using the infrastructure that you've
+
+328
+00:39:44,960 --> 00:39:54,720
+created to sell the products that they wanted to sell? And now Toby realized that snowboarding is
+
+329
+00:39:54,720 --> 00:40:02,750
+cool and it's fun but that there is the actual business opportunity behind the platform and
+
+330
+00:40:02,750 --> 00:40:10,050
+offering the platform as a white label solution and nowadays it's even Tesla that works with them
+
+331
+00:40:10,050 --> 00:40:15,010
+and I'm sure that some of you now already have connected the dots and you already know
+
+332
+00:40:15,010 --> 00:40:21,260
+who and what I'm talking about obviously I'm speaking about Shopify right and Shopify didn't
+
+333
+00:40:21,260 --> 00:40:27,810
+start with the idea, I'll provide a platform where people can sell their stuff. But it started with
+
+334
+00:40:27,810 --> 00:40:34,620
+the actual online shop. And now you might wonder, well, where are the changes in the environment?
+
+335
+00:40:34,900 --> 00:40:42,540
+The changes in the environment actually started with the pandemic. And first, Toby was a little
+
+336
+00:40:42,540 --> 00:40:49,960
+bit worried that the pandemic might take its toll also on Shopify. But what he didn't realize is
+
+337
+00:40:49,960 --> 00:40:56,160
+there were many people who were made redundant and who then started their own little businesses
+
+338
+00:40:56,160 --> 00:41:04,750
+their own little shops and all of them then started to become uh interested in using shopify
+
+339
+00:41:04,750 --> 00:41:13,430
+so um definitely um more means more customers more goals how can i um accommodate for very
+
+340
+00:41:13,430 --> 00:41:21,380
+different types of industry and i really do like the interview um on on how i built this because
+
+341
+00:41:21,380 --> 00:41:29,550
+i think toby is also a very humble character um and i think it's a great story who tells us how
+
+342
+00:41:29,550 --> 00:41:35,390
+those different principles really work together and for those of you who are still doubting
+
+343
+00:41:35,390 --> 00:41:41,520
+whether you should go in a big company or rather start your own startup or work for a startup toby
+
+344
+00:41:41,520 --> 00:41:46,500
+also has a very interesting opinion on that. But if you want to hear that, then perhaps listen to
+
+345
+00:41:46,500 --> 00:41:52,180
+his own voice. So now this is the wrap up of opportunity development. And I know that I've
+
+346
+00:41:52,180 --> 00:41:59,340
+taken quite a lot of time for this. I just really want to make the point that effectuation is a very
+
+347
+00:41:59,340 --> 00:42:05,100
+important framework. Those tools, I think, are really important for working on our entrepreneurial
+
+348
+00:42:05,100 --> 00:42:12,200
+thinking. I let you just digest for a second. I'll look around if you have any questions and if not
+
+349
+00:42:12,200 --> 00:42:26,270
+then I'll pull up the slide deck for structuring opportunities. Everybody is fine? Then just we'll
+
+350
+00:42:26,270 --> 00:42:39,210
+take one more moment because I've realized that it's always a bit tricky to get everything in
+
+351
+00:42:39,210 --> 00:42:47,060
+parallel on the screen here and for everybody who's joining us from home. Okay so structuring
+
+352
+00:42:47,060 --> 00:42:56,880
+business opportunities and I still have to make sure that the clicker works. This is the summary
+
+353
+00:42:56,880 --> 00:43:03,160
+I'll be really brief because I've already given you the recap right last time and the beginning
+
+354
+00:43:03,160 --> 00:43:08,220
+of today we've spoken about opportunity development we've distinguished between goal setting and
+
+355
+00:43:08,220 --> 00:43:15,720
+planning and effectuation. Effectuation in a nutshell, if I had to put it into a meme, I would
+
+356
+00:43:15,720 --> 00:43:20,700
+say it's not about starting with a desired outcome, but really looking into your resources.
+
+357
+00:43:22,040 --> 00:43:29,980
+This is what I've just walked you through. So, but I'll just make sure that this bar is not
+
+358
+00:43:29,980 --> 00:43:38,810
+obstructing on you. Now, I want all of us to engage in a little thought experiment and we'll put
+
+359
+00:43:39,790 --> 00:43:47,470
+causation and effectuation to practice and I want you to imagine that and for some of you this is
+
+360
+00:43:47,470 --> 00:43:54,380
+more hypothetical than for others obviously that you are very passionate about pasta and you're
+
+361
+00:43:54,380 --> 00:44:04,470
+thinking about starting your own restaurant serving pasta to your customers and we'll first
+
+362
+00:44:04,470 --> 00:44:10,820
+start with causation and my question for you is what would you do how would you go about it
+
+363
+00:44:10,820 --> 00:44:29,420
+if you wanted to start a pasta restaurant what would you do what could be starting point
+
+364
+00:44:29,420 --> 00:44:39,070
+absolutely so you first wanted to find perhaps like um many different things right location
+
+365
+00:44:39,070 --> 00:44:48,370
+recipes um ingredients so all of those things that you can find and identify anything else
+
+366
+00:44:48,370 --> 00:45:03,890
+too trivial or too tired okay we'll look into causation and then i'll throw lots and lots of
+
+367
+00:45:03,890 --> 00:45:17,310
+questions at you and we'll go over to the effect why is this not working so you could do some
+
+368
+00:45:17,310 --> 00:45:23,330
+market research right if you went for this restaurant right this is what we've just said
+
+369
+00:45:23,330 --> 00:45:29,010
+about you need to find a location you need to find customers you want to find perhaps different
+
+370
+00:45:29,010 --> 00:45:35,090
+market segments right restaurant looks very different if it caters to the need of students
+
+371
+00:45:35,090 --> 00:45:45,430
+families perhaps elegant dining out options you develop some sort of a strategy you need to find
+
+372
+00:45:45,430 --> 00:45:52,240
+investors and a location okay now let me just throw at you all those questions that you might
+
+373
+00:45:52,240 --> 00:45:58,830
+be confronted with as an entrepreneur it might happen that you cannot find an affordable location
+
+374
+00:45:58,830 --> 00:46:04,670
+it could be that your customers don't really want to go to a fancy restaurant or any restaurant but
+
+375
+00:46:04,670 --> 00:46:12,290
+rather want to have quick lunches. You might talk to a restaurant owner who tells you well
+
+376
+00:46:12,290 --> 00:46:21,140
+we're only open during nights so in the morning nobody uses your kitchen you can use it for free
+
+377
+00:46:21,140 --> 00:46:27,860
+or at a very low cost. You might discover that you have many potential customers who tell you
+
+378
+00:46:27,860 --> 00:46:35,940
+they cannot really enjoy the pasta because they have problems with gluten. You might realize that
+
+379
+00:46:35,940 --> 00:46:42,900
+some of your customers tell you i need to lower the blackboard need to tell you that they are
+
+380
+00:46:42,900 --> 00:46:53,180
+really curious about the pasta itself how you make it they are interested in the recipes now do those
+
+381
+00:46:53,180 --> 00:47:00,790
+encounters so say those experience that you might make do they trigger some entrepreneurial ideas
+
+382
+00:47:00,790 --> 00:47:07,820
+in you what could you do what could be additional ways of including this in your passion for
+
+383
+00:47:07,820 --> 00:47:22,920
+pasta as a starting point any ideas with any of those examples you know just pick one you don't
+
+384
+00:47:22,920 --> 00:47:35,940
+have to combine all of them yes please you could start at home yeah absolutely great idea right if
+
+385
+00:47:35,940 --> 00:47:43,130
+you cannot find a location you could prepare the food at home and do delivery catering absolutely
+
+386
+00:47:43,130 --> 00:48:01,290
+other ideas yes please so now your colleague brings up the notion well there is gluten-free
+
+387
+00:48:01,290 --> 00:48:07,230
+pasta everywhere but well often not in a restaurant so perhaps you know you can make sure that in your
+
+388
+00:48:07,230 --> 00:48:15,340
+restaurant you have a specific section for people who are allergic for people who have specific type
+
+389
+00:48:15,340 --> 00:48:36,960
+of needs another option and you could bring this into your restaurant yes please absolutely and now
+
+390
+00:48:36,960 --> 00:48:44,080
+you see how your colleague offers a completely new idea which also would change your role because he
+
+391
+00:48:44,080 --> 00:48:50,240
+said, well, perhaps you're not cooking for people, but you're rather showing people how to cook and
+
+392
+00:48:50,240 --> 00:48:56,020
+you could use the restaurant and invite people there and show them how you make your favorite
+
+393
+00:48:56,020 --> 00:49:01,820
+dishes. And now you already see, and if you weren't so tired and if you had given this some more
+
+394
+00:49:01,820 --> 00:49:09,160
+thought, you would probably come up with many other ideas of what you can do based on some of
+
+395
+00:49:09,160 --> 00:49:14,240
+the constraints that you're facing, some of the additional resources that you're getting, right?
+
+396
+00:49:14,380 --> 00:49:18,870
+So you can start a food truck, lunch delivery, that's what you said earlier.
+
+397
+00:49:19,290 --> 00:49:21,550
+You can produce pasta for other restaurants.
+
+398
+00:49:21,550 --> 00:49:28,050
+You can develop a specific type of yummy gluten-free pasta, make workshops.
+
+399
+00:49:28,270 --> 00:49:30,890
+You could even start writing a blog or a cookbook.
+
+400
+00:49:31,370 --> 00:49:34,100
+So you have the same starting point.
+
+401
+00:49:34,570 --> 00:49:42,050
+And here you have a very structured approach that always will lead you to one specific outcome.
+
+402
+00:49:42,050 --> 00:49:49,650
+And you just try to overcome all the challenges by raising additional money, making it fit.
+
+403
+00:49:50,190 --> 00:50:02,860
+Whereas as an effectual entrepreneur, you rather try to include all those learnings, some of the constraints, some of the new opportunities that you get and think about where could I potentially go?
+
+404
+00:50:03,060 --> 00:50:09,330
+And then, you know, again, you select outcomes and you walk into this direct direction.
+
+405
+00:50:09,330 --> 00:50:24,170
+So this is from an example that is as simple as wanting to start a restaurant to, you know, perhaps offering courses or writing a blog about pasta.
+
+406
+00:50:24,530 --> 00:50:32,410
+You know, this is the breadth of activities that you can go into if you take this principle seriously.
+
+407
+00:50:33,420 --> 00:50:35,080
+OK, excellent.
+
+408
+00:50:35,670 --> 00:50:38,040
+Now, we have lots of ideas.
+
+409
+00:50:38,080 --> 00:50:39,500
+We have lots of options.
+
+410
+00:50:39,500 --> 00:50:47,280
+but oh and we have still a question that we need to cover um so considering the effectuation
+
+411
+00:50:47,280 --> 00:50:53,280
+framework and according to the explanations in the lecture the recent trend of upcycling is
+
+412
+00:50:53,280 --> 00:51:01,470
+consistent with the a start with your resources principle b affordable loss principle c form
+
+413
+00:51:01,470 --> 00:51:10,050
+partnerships principle d leverage surprise principle um quickly do this who says it's a
+
+414
+00:51:10,050 --> 00:51:24,610
+you hands up who says it's b a couple of more hands who says it's c who says it's d leveraging
+
+415
+00:51:24,610 --> 00:51:33,590
+surprises okay now i see there is um lots of lots of variation why the affordable loss principle
+
+416
+00:51:33,590 --> 00:51:41,830
+and not the others um the affordable loss principle the idea is that you can take resources
+
+417
+00:51:41,830 --> 00:51:49,670
+that are available for a very low cost or even for free and included in your business and when
+
+418
+00:51:49,670 --> 00:51:56,470
+you're working with materials that are to be recycled then just by definition this is somebody
+
+419
+00:51:56,470 --> 00:52:04,540
+else's trash and that you recycle and so this is a resource that should be available at a very low
+
+420
+00:52:04,540 --> 00:52:13,870
+cost or even for free why is it not the starting with your resources principle this is if i mean
+
+421
+00:52:13,870 --> 00:52:20,730
+I can see why this is confusing if you were a company and if you had products and if you then
+
+422
+00:52:20,730 --> 00:52:30,400
+thought about putting products to a new use that are already your own resources then any sort of
+
+423
+00:52:30,400 --> 00:52:37,000
+recycling activity can also be consistent with the starting with your resource principle but
+
+424
+00:52:37,000 --> 00:52:43,540
+when you're just in general engaging in recycling it's not necessarily your resources but it is
+
+425
+00:52:43,540 --> 00:52:52,370
+rather somebody else's resources that you turn into a business idea. Partnership principle I mean
+
+426
+00:52:52,370 --> 00:52:58,750
+yeah I see where you're coming from that perhaps you get the resources from others but it's
+
+427
+00:52:58,750 --> 00:53:06,240
+typically not that you jointly build the business when you're recycling somebody else's resources.
+
+428
+00:53:06,420 --> 00:53:14,150
+I mean think about the example where we watched the video two weeks ago where there was Felix
+
+429
+00:53:14,150 --> 00:53:28,230
+The guy who had those panels made out of chopsticks, yes, he collected the trash from other restaurants, but it's not that they really build a partnership, the restaurants and job value.
+
+430
+00:53:29,090 --> 00:53:39,500
+And eventually, the leverage surprise principle, I mean, there is not really a surprise here, right, that could be leveraged.
+
+431
+00:53:39,500 --> 00:53:56,540
+It's rather that you take something and put it to a different use, but it's not necessarily something where you realize while you're engaged in the process that you're learning something new, and this then results in a pivot or a change of your idea.
+
+432
+00:53:56,540 --> 00:54:01,930
+So the best principle here indeed would be the affordable loss principle, you know.
+
+433
+00:54:02,190 --> 00:54:06,670
+And when you still remember the example of Felix, I think there it becomes quite obvious.
+
+434
+00:54:07,090 --> 00:54:09,550
+And there are many other examples.
+
+435
+00:54:09,690 --> 00:54:11,510
+And I'm just quickly looking around.
+
+436
+00:54:12,010 --> 00:54:18,280
+Sometimes I have students in the classroom who have specific bags by a Swiss company.
+
+437
+00:54:19,110 --> 00:54:21,950
+I don't see any of those bags right now.
+
+438
+00:54:22,030 --> 00:54:25,590
+I'm still quickly mentioning this as another example.
+
+439
+00:54:25,590 --> 00:54:31,260
+the company is called Freitag and they have those bags I can see some of you nodding so
+
+440
+00:54:31,260 --> 00:54:37,490
+some of you must have heard of them and they're making those bags in particular for
+
+441
+00:54:37,490 --> 00:54:49,920
+bicycle for bicycles or cyclists and because those bags are super robust and all of them are unique
+
+442
+00:54:49,920 --> 00:54:56,220
+all of them have different patterns and why is that because what the company actually does is
+
+443
+00:54:56,220 --> 00:55:05,450
+they do recycle or actually upcycle truck top lens. So, you know, the truck top covering the
+
+444
+00:55:05,450 --> 00:55:12,670
+trucks has to be super robust, right? Those trucks are out there on our highways. They have to be
+
+445
+00:55:12,670 --> 00:55:20,290
+waterproof, tear resistant, very, very strong material. The problem with this material though
+
+446
+00:55:20,290 --> 00:55:28,670
+is even if it has like a limited a small damage you cannot use it anymore for the entire truck
+
+447
+00:55:28,670 --> 00:55:35,220
+so you would typically put it in a landfill and because it is made to be so robust it would sit
+
+448
+00:55:35,220 --> 00:55:42,200
+there forever and now the founders of fry talk had the idea well this is a perfect material for
+
+449
+00:55:42,200 --> 00:55:48,920
+a bag that needs to be waterproof tear resistant and this is why they use this material and they
+
+450
+00:55:48,920 --> 00:55:56,820
+upcycle it into those design bags and well some say it's it's an ugly bag others say it's
+
+451
+00:55:56,820 --> 00:56:02,550
+very very convenient um but i so there's nobody in the room at least who has brought one of those
+
+452
+00:56:02,550 --> 00:56:09,820
+bags and to the classroom today but you know watch out for this it's a very specific type of bag
+
+453
+00:56:09,820 --> 00:56:16,190
+um and you might notice it notice it um when you start walking walking around with your eyes open
+
+454
+00:56:16,190 --> 00:56:26,950
+okay so far for this question and now finally we want we will jump into structuring opportunities
+
+455
+00:56:26,950 --> 00:56:37,290
+just another reminder next tuesday general student assembly no class um okay um what we'll do today
+
+456
+00:56:37,290 --> 00:56:46,330
+is we'll again look into a tool into a framework that you can use to think about any opportunity
+
+457
+00:56:46,330 --> 00:56:55,430
+any business not existing and to be started up to established company with numerous different
+
+458
+00:56:55,430 --> 00:57:00,930
+departments and put it into a structure this session sometimes is a little bit challenging
+
+459
+00:57:01,640 --> 00:57:07,710
+for me as an instructor because there will be people in the room who've heard about this
+
+460
+00:57:08,350 --> 00:57:15,220
+and who think that it's boring to again listening to these explanations as i said in the very first
+
+461
+00:57:15,220 --> 00:57:21,430
+session this is an introductory lecture in entrepreneurship this is a start of a conversation
+
+462
+00:57:21,430 --> 00:57:30,100
+and for everyone who is very and familiar with the tool I invite you to use this session also
+
+463
+00:57:30,100 --> 00:57:37,890
+to think about how the different building blocks of such a business model that we'll look into one
+
+464
+00:57:37,890 --> 00:57:45,210
+moment are connected. And of course, also always feel free to share your examples, your insights
+
+465
+00:57:45,210 --> 00:57:51,230
+from working with this tool. For everybody who has never heard about business modeling before,
+
+466
+00:57:51,230 --> 00:58:01,900
+I think this is a unique tool to think about business in a more structured way. So lots of
+
+467
+00:58:01,900 --> 00:58:10,170
+different elements in this session, depending on your prior experience. Now, what will we do? So
+
+468
+00:58:10,170 --> 00:58:17,220
+we have already spoken about ideas and opportunities, but we now want to tackle this
+
+469
+00:58:17,220 --> 00:58:24,160
+in a more systematic way by thinking about specific customers. How would they benefit
+
+470
+00:58:24,160 --> 00:58:29,420
+from what we have thought about, what we have created,
+
+471
+00:58:29,730 --> 00:58:34,980
+how can we monetize this, and what are steps how we can make this work.
+
+472
+00:58:34,980 --> 00:58:40,060
+So what do we need to do to offer something to our potential customers?
+
+473
+00:58:40,690 --> 00:58:47,510
+And so we'll think about the economic logic of our idea, of our opportunity,
+
+474
+00:58:47,890 --> 00:58:54,460
+and how can we bring this logic to our customers and, well, ideally,
+
+475
+00:58:54,600 --> 00:58:59,720
+actually not just ideally but how can we make money out of this because this is of course also
+
+476
+00:58:59,720 --> 00:59:04,440
+what entrepreneurs have to think about how they can build a business that feeds them their
+
+477
+00:59:04,440 --> 00:59:12,920
+families their employees and so on so that's our starting point and we'll look into um business
+
+478
+00:59:12,920 --> 00:59:20,630
+model and and we'll now build a lot on the business model generator which was initially
+
+479
+00:59:21,990 --> 00:59:32,600
+designed by Osterwalder and we'll take step by step now into account different building blocks.
+
+480
+00:59:32,600 --> 00:59:38,070
+This is where we'll end. I just thought that before we start you should see where we will be going
+
+481
+00:59:38,070 --> 00:59:42,550
+with the different elements because eventually I want to point out that those elements are
+
+482
+00:59:42,550 --> 00:59:51,130
+interconnected. We'll walk through those different building blocks and to do so I want to help you to
+
+483
+00:59:51,130 --> 00:59:59,060
+understand the structure of what you see on this slide so in the middle like the center of the
+
+484
+00:59:59,060 --> 01:00:07,980
+business model canvas is the value proposition now i told you this can be applied any sort of
+
+485
+01:00:07,980 --> 01:00:14,130
+business and um we'll now just pick a business that i personally like a lot and i also think
+
+486
+01:00:14,130 --> 01:00:23,330
+that it shows you how versatile this tool is we all speak about bakeries and here in the middle
+
+487
+01:00:23,330 --> 01:00:30,920
+that's when you enter a bakery and you see um the class case and you see all those fantastic case
+
+488
+01:00:30,920 --> 01:00:38,380
+cakes that's the bakeries well your proposition and this is why all of us come into the bakery
+
+489
+01:00:38,380 --> 01:00:44,820
+right well some of you might also buy bread but you know it's me it's my lecture and then we have
+
+490
+01:00:44,820 --> 01:00:51,390
+the front end this is where the customers come into the bakery and we have the back end where
+
+491
+01:00:51,390 --> 01:01:00,110
+the baking takes place so this is the basic idea and each and every approach to doing business can
+
+492
+01:01:00,110 --> 01:01:07,070
+be broken down in the value proposition a front end facing to the customer and the back end facing
+
+493
+01:01:07,070 --> 01:01:15,020
+to suppliers and production okay this is the the first principle and now we'll take it from there
+
+494
+01:01:15,020 --> 01:01:22,160
+and walk through the entire business model step by step and we'll start with the value proposition
+
+495
+01:01:22,400 --> 01:01:32,160
+and the value proposition um often is something that founders think it's intuitive it's already
+
+496
+01:01:32,160 --> 01:01:38,960
+quite clear when they pitch their product but often it does help to think about some of those
+
+497
+01:01:38,960 --> 01:01:46,440
+questions to make it quite clear what is so special about your offering and i think i said
+
+498
+01:01:46,440 --> 01:01:51,920
+this at the beginning of the lecture it's obviously a product or a service when we speak about
+
+499
+01:01:51,920 --> 01:01:58,000
+offering sometimes i might just speak about a product but i mean it in a more abstract sense
+
+500
+01:01:58,000 --> 01:02:05,750
+also to include and services how are we different from our competitors what is unique about our
+
+501
+01:02:05,750 --> 01:02:14,110
+product and i'm not entirely sure if all of you are familiar like with the modern startup slang
+
+502
+01:02:15,610 --> 01:02:23,340
+Do you still remember last week when we had this discussion with Arctis AI?
+
+503
+01:02:23,340 --> 01:02:32,060
+And I think someone of you actually asked what the moat of Arctis AI was.
+
+504
+01:02:32,180 --> 01:02:33,100
+Do you remember this?
+
+505
+01:02:33,380 --> 01:02:35,700
+Do all of you know what this word means?
+
+506
+01:02:36,190 --> 01:02:38,210
+Okay, I can see some people shaking their heads.
+
+507
+01:02:38,370 --> 01:02:39,210
+And you know what?
+
+508
+01:02:39,310 --> 01:02:44,750
+Until a couple of years ago, this was not a word that was very common in the startup scene.
+
+509
+01:02:45,370 --> 01:02:53,600
+I personally I like to travel I like to visit castles and this is why the word mode for me was
+
+510
+01:02:53,600 --> 01:03:01,740
+very clear but in a very different context right so when you when you visit castles right you might
+
+511
+01:03:01,740 --> 01:03:11,120
+see the trenches of water around the castle and then a drawbridge right that's the mode of a
+
+512
+01:03:11,120 --> 01:03:17,520
+castle. What is the mode of a startup? It's not an academic term. The academic term that we would
+
+513
+01:03:17,520 --> 01:03:25,140
+use is probably more competitive advantage. But nowadays, young people apparently find it very
+
+514
+01:03:25,140 --> 01:03:32,420
+cool to speak about the term demote and in the sense of, you know, the mode of a castle. How can
+
+515
+01:03:32,420 --> 01:03:39,740
+I protect myself against others? And I think in particular in the AI startup world where there
+
+516
+01:03:39,740 --> 01:03:46,540
+is lots of dynamism and many things change this expression has become so important and this is i
+
+517
+01:03:46,540 --> 01:03:54,480
+think why this also came up here um in the classroom um i'm just mentioning this also to
+
+518
+01:03:54,480 --> 01:04:02,700
+give you the vocabulary um but of course your moat um if you if you want to call it like this
+
+519
+01:04:02,700 --> 01:04:09,020
+your your um competitive advantage helps you to define your value proposition so this is the idea
+
+520
+01:04:09,020 --> 01:04:17,620
+Is there something specific that we can offer to the customers that nobody else can offer to them?
+
+521
+01:04:17,960 --> 01:04:26,640
+And now you'll find here on this slide many different examples from, is this something that is incredibly novel?
+
+522
+01:04:27,000 --> 01:04:31,440
+Does this perform better than anything that they potentially have?
+
+523
+01:04:31,900 --> 01:04:33,970
+Is it customization, right?
+
+524
+01:04:33,970 --> 01:04:46,900
+So often people are willing to pay something that is specifically designed to them compared to a seemingly mass-oriented product.
+
+525
+01:04:47,060 --> 01:04:54,460
+Is it just efficiency? Something just gets the job done. Is it about the design? Is it about the brand and the status?
+
+526
+01:04:55,460 --> 01:05:13,600
+This is perhaps more relevant for consumer goods compared to consumables or if you are more in a business to business logic, the price around the price.
+
+527
+01:05:13,760 --> 01:05:22,950
+There is one thing I just quickly want to bring up because often people say, is this really something that we should consider here?
+
+528
+01:05:22,950 --> 01:05:26,590
+Does this play a role in an entrepreneurship lecture?
+
+529
+01:05:26,890 --> 01:05:31,230
+Is this not just for markets that we wouldn't want to tackle?
+
+530
+01:05:32,220 --> 01:05:37,370
+I'm not sure if all of you go there.
+
+531
+01:05:37,790 --> 01:05:40,150
+I guess most of you have heard about this.
+
+532
+01:05:40,870 --> 01:05:44,990
+Lab Coffee, L-A-P Coffee, I see many of you nodding.
+
+533
+01:05:45,450 --> 01:05:50,220
+They started coming into the German market quite recently.
+
+534
+01:05:50,440 --> 01:05:52,460
+I think it's like two or three years ago.
+
+535
+01:05:52,920 --> 01:06:00,600
+and they want to revolutionize the way how we consume coffee i mean now i'm telling you way
+
+536
+01:06:00,600 --> 01:06:06,600
+too many details but you know i more like bakeries i like cakes i like those cozy smaller shops lab
+
+537
+01:06:06,600 --> 01:06:13,120
+coffee has a very different approach right it's very affordable it's very efficient it's not cozy
+
+538
+01:06:13,120 --> 01:06:22,720
+at all oftentimes it's really just a bar where you can go you order um a coffee a cafe coffee
+
+539
+01:06:22,720 --> 01:06:32,590
+with a high tech but not so high quality allow me to say that coffee machine and they have an
+
+540
+01:06:32,590 --> 01:06:43,130
+app where you can pre-order so they brought a completely new um dynamic to our daily experience
+
+541
+01:06:43,130 --> 01:06:48,890
+of enjoying coffee and this is very much in contrast to a small bakery you know where you're
+
+542
+01:06:48,890 --> 01:06:55,610
+perhaps on first names with the owner and you talk to them you sit down you ask them if they have new
+
+543
+01:06:55,610 --> 01:07:00,730
+cakes and what they can recommend to you today because you're in a very bad mood because you had
+
+544
+01:07:00,730 --> 01:07:10,120
+to get up early or whatever right so this idea around price seems to be something that's almost
+
+545
+01:07:10,120 --> 01:07:16,740
+is trivial at least this is a feedback that i often get from students isn't this too easy too
+
+546
+01:07:16,740 --> 01:07:22,220
+simple to put this in the value proposition but when you think of everything that is connected
+
+547
+01:07:22,220 --> 01:07:28,460
+to the price right which is about of course also catering more perhaps to the need of the masses
+
+548
+01:07:28,460 --> 01:07:36,660
+thinking about efficiencies then already now we are anticipating how this shapes all the other
+
+549
+01:07:36,660 --> 01:07:44,720
+blocks of the business model when you're focusing on price or not right i mean when i was a student
+
+550
+01:07:44,720 --> 01:07:51,090
+i would have reacted very differently to this for me it's okay if i have to pay more than two euros
+
+551
+01:07:51,090 --> 01:07:56,570
+for a cup of coffee if it's like a nice place if i can have a cake on the side i know it's different
+
+552
+01:07:56,570 --> 01:08:03,170
+you know but this will come later or perhaps you know some of you are foodies um but when you're
+
+553
+01:08:03,170 --> 01:08:09,090
+thinking about this you know you want to have an espresso for a euro cappuccino for two euros then
+
+554
+01:08:09,090 --> 01:08:15,090
+you really have to think about all the logics behind it in the front end so how do you reach
+
+555
+01:08:15,090 --> 01:08:22,290
+out to your customers but also in the back end how do um your supplies look like how does the
+
+556
+01:08:22,290 --> 01:08:29,340
+management look like of the entire thing then i mean you can offer cost reduction risk reduction
+
+557
+01:08:29,340 --> 01:08:37,640
+accessibility convenience usability i think that's something that when i'm in the us that's often a
+
+558
+01:08:37,640 --> 01:08:43,720
+point that entrepreneurs really stress right that their product should be convenient to use
+
+559
+01:08:43,720 --> 01:08:52,760
+to make their customers lives easier sometimes in germany my impression is that there's more
+
+560
+01:08:52,760 --> 01:09:02,840
+a focus on technological sophistication instead of convenience might have changed um in in your
+
+561
+01:09:02,840 --> 01:09:11,610
+generation if you feel that this is um not appropriate anymore but often we do have perhaps
+
+562
+01:09:11,610 --> 01:09:19,050
+more focus on sophistication but often this is not necessarily what customers want and so convenience
+
+563
+01:09:19,050 --> 01:09:27,400
+can indeed also be an important value proposition so in the center what can i offer to my customers
+
+564
+01:09:27,400 --> 01:09:36,710
+and why should they buy this offering and not anything else now whatever decision i make on
+
+565
+01:09:36,710 --> 01:09:46,740
+those examples on those questions has an impact on how do i reach out to my customers um and who
+
+566
+01:09:46,740 --> 01:09:55,050
+are my customers right so who are the people i am creating value for um is it like one group or are
+
+567
+01:09:55,050 --> 01:10:01,980
+there different groups who are like the most important customers who are others um i've already
+
+568
+01:10:01,980 --> 01:10:08,990
+by um explaining elements of the value proposition spoken about mass markets right often when you're
+
+569
+01:10:08,990 --> 01:10:16,230
+thinking about lower prices and you have to um address a mass market i quickly want to shed light
+
+570
+01:10:16,230 --> 01:10:24,510
+on this idea of a niche market, often what we see here, it is that startups rather tackle a niche
+
+571
+01:10:24,510 --> 01:10:32,150
+market. Remember last week when we had Alexei in the classroom of Pudic Fall, and he spoke about
+
+572
+01:10:32,150 --> 01:10:38,740
+those beach hats? This is, in a way, I think, a more, it's a nicer word for a niche market.
+
+573
+01:10:39,700 --> 01:10:52,240
+I can still remember, now this has been quite a while ago, I did my PhD in Jena, which is a town that in Germany, in Eastern Germany, many of you won't know it.
+
+574
+01:10:52,420 --> 01:10:56,830
+But everybody who has a background in physics, you will probably know it.
+
+575
+01:10:56,830 --> 01:11:10,840
+Jena is very famous for the optical industry and many types of lenses and classes have like historically, like for centuries, been produced in Jena.
+
+576
+01:11:11,440 --> 01:11:16,200
+And this is now important just to give you an idea which type of startup I was talking to.
+
+577
+01:11:16,200 --> 01:11:26,950
+and they manufactured specific type of lenses for microscopes and I was young didn't have like
+
+578
+01:11:26,950 --> 01:11:35,780
+too many specialized startups in in my samples so I talked to them and I asked a question which is
+
+579
+01:11:35,780 --> 01:11:43,660
+but which was for me back then very normal I asked them and how many customers do you think
+
+580
+01:11:43,660 --> 01:11:54,740
+you'll have in Germany? And then they said, five. I was like, five? Five? Are you kidding me?
+
+581
+01:11:55,410 --> 01:12:01,360
+And then they explained, first of all, of course, that they were thinking about taking this then
+
+582
+01:12:01,360 --> 01:12:07,700
+also at a global level. And they then spoke about relationships that they would build up with those
+
+583
+01:12:07,700 --> 01:12:15,760
+five institutes and how the lens that they developed was incredibly specific. And the only
+
+584
+01:12:15,760 --> 01:12:22,820
+lens that were out there that those institutes can really do the research that they wanted to do
+
+585
+01:12:22,820 --> 01:12:31,680
+and eventually they made it and then of course they had to think about different products
+
+586
+01:12:31,680 --> 01:12:37,840
+diversify a little bit and now they they actually do produce a variety of different lenses but they
+
+587
+01:12:37,840 --> 01:12:45,420
+did go into the market with five customers but then it was also not just you know like for lab
+
+588
+01:12:45,420 --> 01:12:53,100
+coffee you go in you order the lens you go out um but it was always a bigger project so they came to
+
+589
+01:12:53,100 --> 01:12:58,620
+the institute they installed everything they set it up they made sure that all the measurements
+
+590
+01:12:58,620 --> 01:13:05,740
+were going um in in the right direction but you know a niche market sometimes sounds like
+
+591
+01:13:05,740 --> 01:13:12,020
+something really risky because you know think about five customers one perhaps cannot pay
+
+592
+01:13:12,020 --> 01:13:18,740
+because they have a budget card, two others have a change in PIs in their lab and they do other
+
+593
+01:13:18,740 --> 01:13:23,740
+research, right? And then suddenly you're down to two customers. So yeah, there are some risks, but
+
+594
+01:13:23,740 --> 01:13:31,140
+often with limited resources, with a very specialized offering that you might want to make,
+
+595
+01:13:31,430 --> 01:13:39,390
+this can be the perfect foot in the door and then entering a market slowly but steadily.
+
+596
+01:13:41,080 --> 01:13:43,950
+You'll need to think about, you know, market segments.
+
+597
+01:13:44,130 --> 01:13:47,070
+I already said when I said, well, who are your most important customers?
+
+598
+01:13:47,650 --> 01:13:50,990
+You might have different customer groups, right?
+
+599
+01:13:51,070 --> 01:13:57,330
+This could be because you have a technology that is applicable to a variety of different use cases, right?
+
+600
+01:13:57,330 --> 01:14:10,450
+So I once worked with a startup and they have developed an algorithm that can train people leading negotiations, discussions, conversations.
+
+601
+01:14:10,930 --> 01:14:20,950
+And this can be used for HR, this can be used for sales trainings, this can be used for coaching.
+
+602
+01:14:20,950 --> 01:14:30,990
+And, you know, all of those different customer groups or segments might have different needs and might need to be reached out to in a different way.
+
+603
+01:14:31,070 --> 01:14:41,280
+this can be then even diversified so even very different demands and needs to be reached out to
+
+604
+01:14:41,280 --> 01:14:48,910
+from the customers multi-sided platform i've put it here but i have entire slide on the multi-sided
+
+605
+01:14:48,910 --> 01:14:55,370
+platform later so for now you just have to accept that this word is on the slide and we'll speak
+
+606
+01:14:55,370 --> 01:15:05,600
+about this um later um now we have our customers but the question is how do customers and our
+
+607
+01:15:05,600 --> 01:15:13,830
+offerings meet in the very simple example of the bakery um it sounds at least very trivial right
+
+608
+01:15:13,830 --> 01:15:20,780
+it's me i'm going to the bakery i'm a walk-in customer but you could already hear make it more
+
+609
+01:15:20,780 --> 01:15:27,230
+complex right i've spoken about lab coffee they have this app you can do pre-ordering actually i
+
+610
+01:15:27,230 --> 01:15:34,140
+think I could even call the guy who runs the bakery because I'm a frequent customer and ask
+
+611
+01:15:34,140 --> 01:15:40,500
+him to set aside my cake right so there are many different ways how you can do this now let's look
+
+612
+01:15:40,500 --> 01:15:49,470
+at this a little bit more systematically and then also think about how will you want your customers
+
+613
+01:15:49,470 --> 01:15:56,070
+to perceive your offerings because this makes a big difference and again this then goes back to
+
+614
+01:15:56,070 --> 01:16:03,700
+value proposition in the center what expectations are so um you can have your own sales force
+
+615
+01:16:03,700 --> 01:16:11,490
+right when you have a very complex product let's go back to the lens um i've spoken about
+
+616
+01:16:11,490 --> 01:16:18,860
+of course they just didn't ship the lens to those institutes but rather they went there
+
+617
+01:16:18,860 --> 01:16:24,700
+and installed it and you have this in particular you know when it's large tickets when it's a
+
+618
+01:16:24,700 --> 01:16:32,940
+complex product where you need some explanations that you'll have sales reps going to the customers
+
+619
+01:16:32,940 --> 01:16:39,450
+you can have web sales you can have your own stores what i do think is really interesting
+
+620
+01:16:39,450 --> 01:16:50,680
+i've spoken about this a minute ago and when i've given you the example of um oh my god uh
+
+621
+01:16:50,680 --> 01:16:56,860
+When I've given you the example of Mr. Spex, that they are now opening up some stores.
+
+622
+01:16:57,140 --> 01:17:06,950
+Amazon, they do have kiosks, they do have their own little pop-up brick and mortar stores to be closer to the customer.
+
+623
+01:17:07,860 --> 01:17:10,840
+I'm not sure, did you have your hand up or was this just stretching?
+
+624
+01:17:10,840 --> 01:17:29,860
+I love the question because I have a perfect answer for this.
+
+625
+01:17:30,300 --> 01:17:34,500
+This is just how do customers and products meet.
+
+626
+01:17:35,000 --> 01:17:39,460
+your colleague asked the question, but what about marketing? What about reaching out to the
+
+627
+01:17:39,460 --> 01:17:46,320
+customers? This is the second error that we don't see now, but which I will reveal on the next
+
+628
+01:17:46,320 --> 01:17:56,820
+slide. So why is this? Why does Amazon now open up their own stores? Obviously, it's about control.
+
+629
+01:17:57,570 --> 01:18:02,890
+And now I'll give you an example. And I know for some of you, this might be a little bit
+
+630
+01:18:02,890 --> 01:18:12,460
+provocative but bear with me for a second imagine you're an alien you come to earth you've not seen
+
+631
+01:18:12,460 --> 01:18:22,780
+anything else and for no specific reason you are dropped at an apple store you walk through the
+
+632
+01:18:22,780 --> 01:18:31,630
+apple store what do you think would be your idea you know in general about cultures what would you
+
+633
+01:18:31,630 --> 01:18:45,210
+think as an alien at an apple store okay has any one of you already been to an apple store okay
+
+634
+01:18:45,210 --> 01:18:54,740
+okay okay if you're not saying this let this just i'm offering this to you don't be offended i'm
+
+635
+01:18:54,740 --> 01:19:00,300
+just seeing it as a parallel i'm not hurting or i'm not i don't want to hurt anybody's feeling
+
+636
+01:19:00,300 --> 01:19:07,550
+i do think if i were an alien and if i was dropped at an apple store i would think this
+
+637
+01:19:07,550 --> 01:19:15,760
+is a place of worship right i mean it's those bright lights it's always those symbols i mean
+
+638
+01:19:15,760 --> 01:19:20,520
+I would probably wonder why do they worship an apple, but well, whatever floats their boat.
+
+639
+01:19:21,160 --> 01:19:30,270
+I do think that this is intentional. And I think that we see this in many high-end stores where
+
+640
+01:19:30,270 --> 01:19:41,440
+we take up symbols that are somewhat meaningful to mankind, and we try to use this to create a
+
+641
+01:19:41,440 --> 01:19:47,220
+specific relationship. And, you know, perhaps, you know, you have very different places of worship,
+
+642
+01:19:47,220 --> 01:20:02,040
+But when you think about it, how those symbols work and are made salient to us, then I do think that there is this need of controlling how your customers perceive your brand.
+
+643
+01:20:02,040 --> 01:20:18,650
+And I think that's an extreme example. And this is also what we do see, that those classic online businesses such as Amazon, such as Mr. Spex, that they are now also entering the market with their own stores.
+
+644
+01:20:18,650 --> 01:20:25,020
+because it's very different from the feeling you know now remember back when you think of the apple
+
+645
+01:20:25,020 --> 01:20:34,620
+store and if you buy your um digital device um in in a regular department store right i mean you'll
+
+646
+01:20:34,620 --> 01:20:41,870
+find perhaps a shelf and there's also like this omnipresent symbol of the glowing apple but it's
+
+647
+01:20:41,870 --> 01:20:49,340
+still a very different experience to walking through those shops um and then of course there's
+
+648
+01:20:49,340 --> 01:20:59,340
+the more down-to-earth retail wholesale idea of getting your products out and this is of course
+
+649
+01:20:59,340 --> 01:21:06,020
+particularly relevant when you have a physical product and when you have to ship it to many
+
+650
+01:21:06,020 --> 01:21:12,040
+different people and when you cannot afford your own shops and when you then rather negotiate with
+
+651
+01:21:12,040 --> 01:21:18,640
+a supermarket chain or a department store how should the shelf look like what are like the
+
+652
+01:21:18,640 --> 01:21:24,880
+meters in the shelf that you'll get where do you want your products to be placed right all of those
+
+653
+01:21:24,880 --> 01:21:32,980
+elements typically are negotiated when you're entering and retail and wholesale but now we're
+
+654
+01:21:32,980 --> 01:21:39,540
+coming to the point that you are curious about it's not just about um bringing together customers
+
+655
+01:21:39,540 --> 01:21:47,450
+and products but it's also how can i really build up customer relationships um and here again quite
+
+656
+01:21:47,450 --> 01:21:53,150
+a lot of questions and that you can ask yourselves and this is about the type of
+
+657
+01:21:53,150 --> 01:21:57,790
+relationship that you want to build are those part of the business model or
+
+658
+01:21:57,790 --> 01:22:01,790
+could you eventually actually work without them right so do you need
+
+659
+01:22:01,790 --> 01:22:11,280
+personal assistance for example so when you if you bought a car then yes you can
+
+660
+01:22:11,280 --> 01:22:15,900
+click through all those configurations typically on the web pages but eventually
+
+661
+01:22:15,900 --> 01:22:22,060
+you'll still make an appointment at a car dealership and talk to a personal assistant
+
+662
+01:22:22,060 --> 01:22:28,100
+who will take you through this. Is it more self-service nowadays, you know, bakeries? It's
+
+663
+01:22:28,100 --> 01:22:35,500
+not just somebody offering you the cake, but there are also stores where you have baskets of bread
+
+664
+01:22:35,500 --> 01:22:41,880
+rolls and you just pack them yourself, right? And for physical products, perhaps self-service
+
+665
+01:22:41,880 --> 01:22:46,090
+is not as common as for virtual products,
+
+666
+01:22:46,190 --> 01:22:49,030
+but their self-service, it's just the default, right?
+
+667
+01:22:49,230 --> 01:22:54,750
+You click through all these specific details
+
+668
+01:22:54,750 --> 01:22:58,760
+and there's nobody offering you assistance.
+
+669
+01:22:59,240 --> 01:23:00,480
+Automated services.
+
+670
+01:23:01,060 --> 01:23:03,340
+I think all of us, we are always annoyed
+
+671
+01:23:03,340 --> 01:23:06,080
+when we have those bots,
+
+672
+01:23:06,080 --> 01:23:10,040
+when we have to check in at an airport
+
+673
+01:23:10,040 --> 01:23:17,870
+and based on a computer and they always get stuff right or wrong but for the business that's the
+
+674
+01:23:17,870 --> 01:23:23,790
+right thing to do because of course it saves lots of costs and again think about the experience you
+
+675
+01:23:23,790 --> 01:23:29,350
+want to create is it something that you want to be perceived as valuable then perhaps personal
+
+676
+01:23:29,350 --> 01:23:38,300
+assistance then perhaps you know a genius bar and or do you want to be more efficient focus more on
+
+677
+01:23:38,300 --> 01:23:45,020
+the price then it's more self-service automated services communities and co-creation that's
+
+678
+01:23:45,020 --> 01:23:54,450
+something that often adds another personal layer to any sort of business model we just feel more
+
+679
+01:23:54,450 --> 01:24:02,510
+connected to something that we've created and if it's just the color of our shoelaces when we have
+
+680
+01:24:02,510 --> 01:24:11,370
+the choice and on average we tend to feel closer we tend to feel have warmer feelings for a shoe
+
+681
+01:24:11,370 --> 01:24:17,610
+where we could choose the color of the laces compared to a regular shoe that we ordered online
+
+682
+01:24:17,610 --> 01:24:24,990
+so the notion of co-creation is not just something where you sometimes get input and help from your
+
+683
+01:24:24,990 --> 01:24:30,410
+customers but it's also something that can help you to build a customer relationship and communities
+
+684
+01:24:30,410 --> 01:24:36,950
+I do think that this is also something where companies are just starting to invest in this.
+
+685
+01:24:37,310 --> 01:24:44,450
+You know, there are communities around specific car brands, and then they even have meetings at different locations.
+
+686
+01:24:44,890 --> 01:24:49,410
+You have communities, of course, also around different platforms.
+
+687
+01:24:49,410 --> 01:24:55,970
+platforms. So this idea of bringing customers together and giving them the feeling that they
+
+688
+01:24:55,970 --> 01:25:04,360
+are the chosen ones, that they are special, exclusive, it's something that makes them
+
+689
+01:25:04,360 --> 01:25:11,770
+outstanding, is a part of a customer relationship that you might want to build up. And by the way,
+
+690
+01:25:11,770 --> 01:25:22,290
+Lab Coffee, although they speak so much about efficiency and rather more affordable prices,
+
+691
+01:25:22,530 --> 01:25:28,030
+they still also speak a lot about communities and bringing people together. Not necessarily
+
+692
+01:25:28,030 --> 01:25:33,660
+in their cafes, but still there is this idea of we are bringing people together.
+
+693
+01:25:33,660 --> 01:25:43,390
+Now, let's quickly look into the back end. You know, in the bakery, where would our materials
+
+694
+01:25:43,390 --> 01:25:50,170
+come in that's the key resources what resources do we need what resources does the product need
+
+695
+01:25:50,170 --> 01:25:55,430
+what resources does the distribution channel and the customer relationship means and about the
+
+696
+01:25:55,430 --> 01:26:02,590
+revenue streams we'll speak later and this can be actual physical resources raw materials it can be
+
+697
+01:26:02,590 --> 01:26:09,240
+intellectual around patterns there's a comma missing so it's like the brand it's patterns
+
+698
+01:26:09,240 --> 01:26:14,760
+it's copyrights that you have, it can be data, which becomes particularly relevant when we'll
+
+699
+01:26:14,760 --> 01:26:20,920
+speak about the multi-sided platform, and obviously then human and financial resources.
+
+700
+01:26:21,180 --> 01:26:30,180
+So, of course, you typically have a workforce, and if you want to give your customers a very
+
+701
+01:26:30,180 --> 01:26:37,040
+high-level customer experience, then you also need to have service-oriented employees,
+
+702
+01:26:37,040 --> 01:26:45,120
+these personal assistants who have to be then very accommodating and welcoming, for example.
+
+703
+01:26:45,800 --> 01:26:49,270
+And obviously, you need money to make this all work.
+
+704
+01:26:49,730 --> 01:26:52,030
+Key activities, what do you really do?
+
+705
+01:26:52,290 --> 01:26:56,870
+Again, this is relevant for your value proposition, your distribution channels,
+
+706
+01:26:56,870 --> 01:27:02,210
+the customer relationship, but also how to get the money in.
+
+707
+01:27:03,210 --> 01:27:14,500
+When you think about activities, often the question is this make or buy question, which some of you might have already heard about in your strategy course.
+
+708
+01:27:14,500 --> 01:27:19,680
+So what is still within the scope of our own activities? What can I buy?
+
+709
+01:27:20,180 --> 01:27:32,280
+So a couple of years ago, I once had a I had a guest here and they provided battery packages for electric planes.
+
+710
+01:27:33,520 --> 01:27:39,730
+aviation industry very difficult um don't exist anymore but they first started out developing
+
+711
+01:27:39,730 --> 01:27:45,810
+their own battery cells and then they realized no we're actually buying battery cells and putting
+
+712
+01:27:45,810 --> 01:27:54,380
+them together into a package so the question is what will i do and what do others do and do i
+
+713
+01:27:54,380 --> 01:27:59,740
+produce do i buy what are then additionally problems that need to be tackled that need to
+
+714
+01:27:59,740 --> 01:28:07,630
+to be solved. And very often, you need to think about platforms, networks that you need to manage
+
+715
+01:28:07,630 --> 01:28:17,400
+in your business. And now, finally, in the back end, it's about partners. Who are your partners?
+
+716
+01:28:17,400 --> 01:28:27,770
+How do you work with them? Can you optimize what you do? Economies of scales is something that
+
+717
+01:28:27,770 --> 01:28:33,330
+we'll also speak about when we're speaking about growth. This is closely tied to this question of
+
+718
+01:28:33,330 --> 01:28:42,790
+making or buying. So which activities do I want to focus on that I can really become an expert
+
+719
+01:28:42,790 --> 01:28:50,330
+in these activities and I'm specialized, whereas others are perhaps then not easily scalable and I
+
+720
+01:28:50,330 --> 01:28:56,890
+just work with partners who can provide this. You can reduce risk and uncertainty if you don't do
+
+721
+01:28:56,890 --> 01:29:02,650
+anything from scratch but when you work from partners and then sometimes you also of course
+
+722
+01:29:02,650 --> 01:29:09,490
+need partners because there might be resources you don't have access to or activities that would be
+
+723
+01:29:09,490 --> 01:29:15,010
+really hard for you to manage but there are partners who have lots of experiences just going
+
+724
+01:29:15,010 --> 01:29:22,890
+back to the example from earlier today when you are somebody who's producing hand-knitted teddy
+
+725
+01:29:22,890 --> 01:29:27,690
+bears you're really good in producing the teddy bears but you're perhaps not really good in
+
+726
+01:29:27,690 --> 01:29:33,290
+setting up an online shop and then you work together with shopify shopify becomes your
+
+727
+01:29:33,290 --> 01:29:40,130
+partner and this is how you can sell your teddy bears we've now not spoken about spoken about the
+
+728
+01:29:40,130 --> 01:29:46,820
+financials this is what we'll do next time i'll also speak about the multi-sided business model
+
+729
+01:29:46,820 --> 01:29:50,570
+just what does next time mean tomorrow we'll have philip around
+
+730
+01:29:51,610 --> 01:29:58,170
+from one of the investment funds of unternehmertum next tuesday no class so next time that's
+
+731
+01:29:58,170 --> 01:30:03,370
+next wednesday but then we'll dig deeper into the financial details of the business
+
+732
+01:30:03,370 --> 01:30:07,370
+model thank you so much for your patience looking forward to seeing you tomorrow

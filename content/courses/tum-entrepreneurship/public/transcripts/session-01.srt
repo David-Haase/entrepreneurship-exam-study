@@ -1,0 +1,3411 @@
+1
+00:00:32,550 --> 00:00:38,760
+Good morning, everybody, and a very warm welcome to our lecture in entrepreneurship.
+
+2
+00:00:39,370 --> 00:00:43,870
+For those of you who have just joined TUM, a very warm welcome to TUM.
+
+3
+00:00:44,210 --> 00:00:50,300
+For those of you who've come from other places and have just moved to Munich, welcome to
+
+4
+00:00:50,300 --> 00:00:50,520
+Munich.
+
+5
+00:00:50,760 --> 00:00:56,180
+And for those of you who even are joining us from other countries, a very warm welcome
+
+6
+00:00:56,180 --> 00:00:56,980
+to Germany.
+
+7
+00:00:57,250 --> 00:01:00,860
+It's my pleasure to have you all around.
+
+8
+00:01:00,860 --> 00:01:09,040
+I hope that we all have an exciting semester ahead of us although with me you only have an
+
+9
+00:01:09,040 --> 00:01:15,720
+exciting half of a semester ahead of you and I'll explain in one moment how this will be looking
+
+10
+00:01:15,720 --> 00:01:21,980
+like but I think the more important part here is that hopefully this will be exciting hopefully
+
+11
+00:01:21,980 --> 00:01:29,620
+this will be a reason for you to enjoy coming to class I hope that I can convince you that the
+
+12
+00:01:29,620 --> 00:01:36,220
+lecture is not just a lecture but really a start of a conversation a start of a conversation of
+
+13
+00:01:36,220 --> 00:01:43,720
+entrepreneurship entrepreneurial thinking how it can help you in your own lives and careers and
+
+14
+00:01:43,720 --> 00:01:50,000
+maybe but not exclusively perhaps also when you want to embark on an entrepreneurial journey
+
+15
+00:01:50,000 --> 00:01:55,920
+and start your own business so many different opportunities ahead of you i hope that also over
+
+16
+00:01:55,920 --> 00:02:02,040
+the course of um the seven weeks that we'll be working together i can give you some directions
+
+17
+00:02:02,040 --> 00:02:08,760
+on where to look next uh when you're not like completely annoyed with the subject i also hope
+
+18
+00:02:08,760 --> 00:02:14,520
+even if um some of you perhaps are less interested in the subject i have plenty of interesting
+
+19
+00:02:14,520 --> 00:02:20,200
+examples and highlights for you that those seven weeks will be pretty short and when we are here
+
+20
+00:02:20,200 --> 00:02:25,160
+again like end of november you're like oh my god where has the time gone so that's my ambition
+
+21
+00:02:25,160 --> 00:02:32,840
+And now I realize that I am not sharing the slides on the screen, but just on Teams.
+
+22
+00:02:33,300 --> 00:02:38,200
+Let me give me just one more second why this is not happening.
+
+23
+00:02:42,760 --> 00:02:46,170
+No, let me just check.
+
+24
+00:02:46,550 --> 00:02:54,010
+And this is always what's happening in the first sessions of the semester.
+
+25
+00:02:56,090 --> 00:03:00,820
+The things that are supposed to work don't.
+
+26
+00:03:00,820 --> 00:03:06,380
+And what you're already noticing, I'm also catering to two different needs here, right?
+
+27
+00:03:06,680 --> 00:03:13,080
+So I'm catering to your needs who are with me in the lecture hall, but I'm also at the
+
+28
+00:03:13,080 --> 00:03:20,120
+same time catering to everyone who's joining us from their computers at home.
+
+29
+00:03:20,440 --> 00:03:23,160
+Hi, great to have you around.
+
+30
+00:03:23,420 --> 00:03:24,620
+So this lecture is recorded.
+
+31
+00:03:24,900 --> 00:03:30,620
+For those of you who think that quarter to 10 is too early for you to make it to the
+
+32
+00:03:30,620 --> 00:03:38,090
+lecture hall you know this will be recorded um i hope that the technology works um and if you
+
+33
+00:03:38,090 --> 00:03:43,590
+notice that you know something is not on the screen and i don't see because i just get carried
+
+34
+00:03:43,590 --> 00:03:51,730
+away with my passion for the lecture or um the microphone has suddenly died let me know right i
+
+35
+00:03:51,730 --> 00:03:58,830
+think we are still um a number of uh students a group size where this still can be interactive
+
+36
+00:03:58,830 --> 00:04:06,110
+Okay, so I should probably introduce myself. Now you can see my name on the slide. My name is
+
+37
+00:04:06,110 --> 00:04:14,090
+Nicola, Nicola Breit. You are probably curious who I am, why am I here, why am I so passionate
+
+38
+00:04:14,090 --> 00:04:18,570
+about entrepreneurship. And so I just thought I would tell you a little bit more about the
+
+39
+00:04:18,570 --> 00:04:25,490
+different roles that I have at our university, because you'll mainly see me in the role as a
+
+40
+00:04:25,490 --> 00:04:32,150
+teacher. But perhaps sometimes my role as a researcher will also shine through because
+
+41
+00:04:32,150 --> 00:04:39,130
+I'll give you hopefully like up-to-date insights into how have we learned about entrepreneurship?
+
+42
+00:04:39,670 --> 00:04:45,850
+What are the most recent puzzles that we've solved in entrepreneurship research, or at least tackled?
+
+43
+00:04:46,510 --> 00:04:51,660
+So what is my background as a researcher? So my original background is in psychology.
+
+44
+00:04:51,660 --> 00:05:02,720
+You'll also see that we will speak about entrepreneurial thinking and all those hard, soft skills that you need on the entrepreneurial journey.
+
+45
+00:05:03,720 --> 00:05:12,770
+I have, from my studies in psychology then, I've moved on to a PhD in entrepreneurship, so I'm fully trained in entrepreneurship as well.
+
+46
+00:05:12,770 --> 00:05:33,530
+I've worked on different continents. I had the privilege to work in, well, obviously Europe and not just in Munich, but also in Essen and Jena, so the East and the West, with very, very different experiences when it comes to entrepreneurship and addressing structural challenges of the specific regions.
+
+47
+00:05:33,530 --> 00:05:49,850
+I also had the opportunity to work in North America, in the US, in Indiana, and in Canada, in London, Ontario, not as nice as London, UK though, and in Singapore at National University of Singapore.
+
+48
+00:05:50,670 --> 00:05:57,730
+I try to bring in different perspectives of what I've seen in different entrepreneurship ecosystems.
+
+49
+00:05:58,070 --> 00:06:23,810
+However, when I look around the course, I'm very well aware that I'm probably not even covering like a small part of the experiences that we have here in this room with different entrepreneurship ecosystems, different cultures, different in general approaches to innovation, to policy, to economics.
+
+50
+00:06:23,810 --> 00:06:42,530
+So, you know, if you feel that there is information from your home country or your country where you've lived that is perhaps complementing or perhaps even contradicting what I'm saying, I always invite you to share this with all of us.
+
+51
+00:06:42,530 --> 00:06:57,820
+Because, you know, when you look around yourself, then obviously, I mean, you're all master's students, there's lots of knowledge residing in yourself, but you will benefit most from this class if you also get the insights from others in the classroom.
+
+52
+00:06:57,820 --> 00:07:07,480
+And so generally, if I had to describe myself, I would say I'm just incredibly curious about how and why actors develop opportunities.
+
+53
+00:07:08,300 --> 00:07:14,440
+And this is something that hopefully I can also get across this curiosity.
+
+54
+00:07:14,440 --> 00:07:16,600
+And I hope that this is a little bit contagious.
+
+55
+00:07:17,460 --> 00:07:24,660
+As a teacher, this is the most obvious role in which you'll see me in this lecture, but perhaps also in later courses.
+
+56
+00:07:25,320 --> 00:07:31,140
+When you're a little bit more advanced in your studies, I contribute to all programs of my own school.
+
+57
+00:07:31,140 --> 00:07:42,160
+I also do quite a lot of workshops for our scientists, for our doctoral students from a variety of different schools, which always is really cool because they work on technologies.
+
+58
+00:07:42,720 --> 00:07:46,600
+Sometimes for me, it's almost hard to understand what they are doing.
+
+59
+00:07:46,920 --> 00:07:52,680
+But then we are trying to see commercial exploitation of those ideas.
+
+60
+00:07:52,900 --> 00:07:53,920
+And this is great fun.
+
+61
+00:07:53,920 --> 00:08:00,710
+And eventually, I also contribute to the development of entrepreneurship faculty across the globe.
+
+62
+00:08:00,790 --> 00:08:04,560
+And again, these are insights I hope that I can share with you.
+
+63
+00:08:04,960 --> 00:08:10,700
+But of course, this never captures your idiosyncratic experiences, and you're always welcome to share.
+
+64
+00:08:11,180 --> 00:08:20,790
+And eventually, I also have the great privilege, and I'll talk in one second about, I'm actually not talking about my office,
+
+65
+00:08:20,790 --> 00:08:42,720
+But I'll talk about, and it's also not tight enough for you to see, I'll talk about the building where we work and you'll see how great the setup is because we have a great chance to interact with many entrepreneurial talents when it comes to, you know, teamwork, dealing with stress.
+
+66
+00:08:42,900 --> 00:08:45,860
+How can you convince, work with stakeholders?
+
+67
+00:08:46,220 --> 00:08:50,260
+And I realized that I probably should put the Teams bar more to the side.
+
+68
+00:08:50,260 --> 00:08:56,610
+again you're seeing how catering to different needs sometimes can be difficult but but we are
+
+69
+00:08:56,610 --> 00:09:02,130
+getting there i'm not neglecting you but i'm also not neglecting everybody who's watching us from
+
+70
+00:09:02,130 --> 00:09:10,660
+home um and now the typical thing you've done something on the screen and the click click
+
+71
+00:09:10,660 --> 00:09:17,350
+does not work um right now i've just spoken about my um self but obviously i'm probably
+
+72
+00:09:17,350 --> 00:09:21,960
+not the most important person in the room the most important person in the room is here
+
+73
+00:09:21,960 --> 00:09:29,570
+Because Sarah will help you with all the annoying things that I might have more problems with,
+
+74
+00:09:29,570 --> 00:09:39,180
+like administrative details on how can I download the slides or all those questions that hopefully
+
+75
+00:09:39,180 --> 00:09:46,370
+are not that prevalent anymore with master's students. But Sarah, I'm really happy to have
+
+76
+00:09:46,370 --> 00:09:52,490
+her here as additional support. But I also think, and we'll speak about this in one second,
+
+77
+00:09:52,810 --> 00:09:58,760
+that it's not just human beings that will support you but what some of you might appreciate even
+
+78
+00:09:58,760 --> 00:10:05,160
+more you'll also have an ai tutor and supporting you throughout the course but i'll show this
+
+79
+00:10:05,160 --> 00:10:12,600
+um to you in one second um first of all now we've spoken a lot about us i told you i'll speak more
+
+80
+00:10:12,600 --> 00:10:18,970
+about the ecosystem in one moment but now i'm of course really curious at the start of the semester
+
+81
+00:10:18,970 --> 00:10:27,750
+who's here in the room with us and i have a couple of questions for you and i would just appreciate
+
+82
+00:10:27,750 --> 00:10:34,390
+you know if you could raise your hands accordingly i'll read them out step by step and of course if
+
+83
+00:10:34,390 --> 00:10:40,550
+you're really curious to know who has which type of background feel free to look around and perhaps
+
+84
+00:10:40,550 --> 00:10:45,910
+also have conversations with your classmates believe it or not this is something you'll
+
+85
+00:10:45,910 --> 00:10:51,010
+incredibly benefit from your entire career at university and we also have
+
+86
+00:10:51,010 --> 00:10:57,730
+lots of space in the middle just ask somebody to get up and allow you to go
+
+87
+00:10:57,730 --> 00:11:06,130
+in into the roles okay we'll start with the poll so how many of you have an
+
+88
+00:11:06,130 --> 00:11:10,030
+initial degree and this can be a bachelor degree but I know some of you
+
+89
+00:11:10,030 --> 00:11:14,770
+even have master's degrees how many of you have a degree in the natural
+
+90
+00:11:14,770 --> 00:11:27,700
+sciences. That's quite a portion. How many of you in engineering? That's way more. And now there
+
+91
+00:11:27,700 --> 00:11:33,940
+might be people who feel that they are somewhere in between. I often get this feedback from people
+
+92
+00:11:33,940 --> 00:11:40,400
+more from the computer sciences who feel that they are in between. Somebody who now feels they
+
+93
+00:11:40,400 --> 00:11:52,290
+sitting between natural sciences and engineering? A handful. Probably still, or at least I hope that
+
+94
+00:11:52,290 --> 00:11:58,310
+you'll still feel welcome. And now, do we have management students who have an initial training
+
+95
+00:11:58,310 --> 00:12:02,850
+in management? I mean, the lecture is targeted towards master management, but we have a couple
+
+96
+00:12:02,850 --> 00:12:09,290
+of management students as well. Fantastic. I hope that I also have something for you as more the
+
+97
+00:12:09,290 --> 00:12:17,600
+experts and again feel free to share all insights that you've had so far how many of you have just
+
+98
+00:12:17,600 --> 00:12:26,980
+joined tom wow fantastic i know i already welcomed you but this is amazing news thank you so much
+
+99
+00:12:26,980 --> 00:12:34,050
+for choosing tom now for you the next question will be super important because you want to know
+
+100
+00:12:34,050 --> 00:12:40,290
+who are the people who already know tom who know all about tom online who all know about
+
+101
+00:12:40,290 --> 00:12:47,380
+moodle and perhaps you know like the best places to hang out in munich who has been at tom for more
+
+102
+00:12:47,380 --> 00:12:55,500
+than this semester before okay now remember those faces those will be the faces that can tell you
+
+103
+00:12:55,500 --> 00:13:01,860
+where you get the best coffee where there is the best party and that's always great to have also
+
+104
+00:13:01,860 --> 00:13:08,850
+people um who decided to continue their studies with us how many of you here in this room know
+
+105
+00:13:08,850 --> 00:13:18,870
+entrepreneurs personally okay quite a lot again um i'm telling you also a lot of stories about
+
+106
+00:13:18,870 --> 00:13:24,970
+entrepreneurs we'll have entrepreneurs here in the classroom but always feel free to share
+
+107
+00:13:24,970 --> 00:13:30,770
+observations that you've made and in particular tomorrow we'll do that you'll actually step in
+
+108
+00:13:30,770 --> 00:13:40,200
+the role of observers of entrepreneurs and how many of you have been active yourselves as
+
+109
+00:13:40,200 --> 00:13:48,520
+entrepreneurs. Just a few hands, but very warm welcome. Fantastic that you're around and that
+
+110
+00:13:48,520 --> 00:13:55,780
+perhaps I might have the chance to contextualize your experiences a little bit by taking you with
+
+111
+00:13:55,780 --> 00:14:01,710
+everybody else along the entrepreneurial journey. For you, it's another invitation. Please feel free
+
+112
+00:14:01,710 --> 00:14:08,690
+to share your insights and your experiences with us. And how many of you now, when we look into
+
+113
+00:14:08,690 --> 00:14:17,940
+the future are interested in starting their own company a much larger share thank you so much for
+
+114
+00:14:17,940 --> 00:14:24,720
+raising your hands and i hope that everybody who's interested you might have a chance to talk with
+
+115
+00:14:24,720 --> 00:14:30,030
+your fellow students who've raised their hands sometimes you know you might meet somebody
+
+116
+00:14:30,030 --> 00:14:38,930
+relevant to your ideas right in the classroom okay now um we've spoken about those of you who
+
+117
+00:14:38,930 --> 00:14:48,030
+know entrepreneurs personally, but I want to make the case now that all of you have been in their
+
+118
+00:14:48,030 --> 00:14:56,760
+lives touched by entrepreneurs coming out of Tom. Entrepreneurs from Tom indeed have changed the
+
+119
+00:14:56,760 --> 00:15:06,240
+world. I assume all of us regularly go to the supermarket, right? In the supermarket, you might
+
+120
+00:15:06,240 --> 00:15:17,870
+see a shelf like this. There are perishable goods, fridges, from milk products to whatnot.
+
+121
+00:15:18,410 --> 00:15:22,650
+Is there something that is unclear and that we need to discuss, that I need to bring to
+
+122
+00:15:22,650 --> 00:15:29,230
+the collective attention? No, not yet? Okay, excellent. So there might be these perishable
+
+123
+00:15:29,230 --> 00:15:37,330
+goods for those you need to keep cool. And then often there are fruits from many different
+
+124
+00:15:37,330 --> 00:15:44,290
+parts of the world and now the question is how is this even possible in a supermarket well and this
+
+125
+00:15:44,290 --> 00:15:52,900
+is thanks to different Tom entrepreneurs right so the refrigerator um that's Carl von Linde um some
+
+126
+00:15:52,900 --> 00:15:59,360
+of you also might be in one of our lecture halls the Carl von Linde lecture hall um he's been a
+
+127
+00:15:59,360 --> 00:16:08,830
+professor at Tom. Then he left Tom to start his company around the technology of keeping stuff
+
+128
+00:16:08,830 --> 00:16:14,690
+cool and actually not just keeping stuff cool. But being here in Munich, this is really a very
+
+129
+00:16:14,690 --> 00:16:23,190
+local story. He was actually approached by local breweries who had issues keeping their beer cool.
+
+130
+00:16:23,190 --> 00:16:32,880
+And what they used to do is they went to the Alps, get those big chunks of ice, put them in their cellars, had their beer sit there.
+
+131
+00:16:33,240 --> 00:16:41,040
+But, you know, when it's a hot summer, then this is not perhaps like the most efficient approach of keeping beer cool.
+
+132
+00:16:41,260 --> 00:16:47,750
+So they reached out to Professor von Linde and he came up with the cooling machine.
+
+133
+00:16:47,750 --> 00:16:59,170
+And he went on, started his own company, left Tom, and then he also realized that the best job in the world that you can have is being a professor at Tom.
+
+134
+00:16:59,430 --> 00:17:16,030
+So he then came back, despite having started the Linde, but first again now as ESO, one of the companies that I think is still very active for many of you,
+
+135
+00:17:16,030 --> 00:17:21,390
+in particular everybody who's more at the intersection also to chemistry, has heard about
+
+136
+00:17:21,390 --> 00:17:30,350
+them and really laying probably the groundwork for TUM as a very entrepreneurial university.
+
+137
+00:17:31,190 --> 00:17:38,970
+And then one of his students is Rudolf Diesel. And the name probably already tells you
+
+138
+00:17:39,610 --> 00:17:44,130
+What Rudolf invented, the diesel engine.
+
+139
+00:17:44,690 --> 00:17:50,290
+And the diesel engine is the thing that keeps those big ships running
+
+140
+00:17:50,290 --> 00:17:54,010
+that then help us to have all those fruits
+
+141
+00:17:54,010 --> 00:17:57,810
+that normally don't necessarily grow in our regions
+
+142
+00:17:57,810 --> 00:18:00,050
+to get them to our supermarkets.
+
+143
+00:18:00,690 --> 00:18:08,350
+And now I know, of course, it's probably a pretty strange attitude, right,
+
+144
+00:18:08,350 --> 00:18:13,790
+advocate in these times for diesel engines, so I thought that I would just
+
+145
+00:18:13,790 --> 00:18:20,710
+give you other examples of how TUM nowadays is working on transportation and
+
+146
+00:18:20,710 --> 00:18:25,750
+the future of transportation. These are examples of some of our students and
+
+147
+00:18:25,750 --> 00:18:32,670
+student initiatives on transportation where you might have, also if you are
+
+148
+00:18:32,670 --> 00:18:37,690
+interested, chances to participate, to become a part of. This is the Too Fast
+
+149
+00:18:37,690 --> 00:18:44,310
+racing team and they are building their own. Oh, it's hard to see actually, but they are building
+
+150
+00:18:44,310 --> 00:18:51,350
+their own racing cars. And from my office, I actually can sometimes even see them putting
+
+151
+00:18:51,350 --> 00:18:59,610
+the car out of the garage back in again. Many very dedicated students, real tinkerers who try
+
+152
+00:18:59,610 --> 00:19:04,570
+to build like the fastest car for those student car races.
+
+153
+00:19:05,860 --> 00:19:10,340
+And then the other, I think, fantastic initiative
+
+154
+00:19:10,340 --> 00:19:12,820
+that I want to mention around transportation,
+
+155
+00:19:12,980 --> 00:19:16,820
+I think that's really one of those big long-term visions.
+
+156
+00:19:17,340 --> 00:19:18,420
+It's the Hyperloop.
+
+157
+00:19:18,730 --> 00:19:22,230
+Not sure if all of you have heard about this project before.
+
+158
+00:19:22,230 --> 00:19:28,730
+The idea originally came from a competition that Elon Musk started.
+
+159
+00:19:29,150 --> 00:19:38,150
+And the idea of the Hyperloop is to have a pod that travels by magnetic levitation in
+
+160
+00:19:38,150 --> 00:19:44,310
+a tube, in a vacuum tube, and then can be incredibly super fast.
+
+161
+00:19:44,310 --> 00:19:46,590
+Our students totally rock this.
+
+162
+00:19:46,590 --> 00:19:52,830
+They've won like multiple competitions that have been taking place in the US.
+
+163
+00:19:52,830 --> 00:19:58,170
+And now they even have like a test track on one of our campuses, on our aerospace campus
+
+164
+00:19:58,170 --> 00:20:04,750
+in Ottobrunn. Perhaps not many of you have been there yet. I had the great privilege that I was
+
+165
+00:20:04,750 --> 00:20:10,640
+invited to Ottobrunn and I even could go on the Hyperloop on the test track, not at the speed that
+
+166
+00:20:10,640 --> 00:20:17,220
+you would want to go, right? It's right now still very slow, but it gives you a feeling of how
+
+167
+00:20:17,220 --> 00:20:23,830
+transportation in the future could look like. So entrepreneurs from TUM have obviously shaped
+
+168
+00:20:23,830 --> 00:20:30,390
+the past and our present but I'm also really convinced that Tomo entrepreneurs will also
+
+169
+00:20:30,390 --> 00:20:39,330
+shape the future and perhaps this also can be some of you here from the classroom at least there is
+
+170
+00:20:39,330 --> 00:20:47,840
+lots of history and then also of course forward going lots of support to this so what does this
+
+171
+00:20:47,840 --> 00:20:53,720
+mean I thought I would just quickly share with you some insights on our trajectory of
+
+172
+00:20:53,720 --> 00:21:01,470
+entrepreneurial success and some of you might have heard on some of those ventures at least
+
+173
+00:21:01,470 --> 00:21:10,290
+i think telonis is one that is pretty well known so they do this data mining uh one of our most
+
+174
+00:21:10,290 --> 00:21:16,030
+successful startups at least when you count like financial success coming out of tom in the last
+
+175
+00:21:16,030 --> 00:21:23,550
+decade um konox will mention them pewdiepie they'll come to the venture personio also um a
+
+176
+00:21:23,550 --> 00:21:29,650
+company that i think um many of you have heard about in particular like when it comes to more
+
+177
+00:21:29,650 --> 00:21:37,900
+hr related processes some of you might even already use it and if not you know the fall is
+
+178
+00:21:37,900 --> 00:21:45,910
+amazing for hiking in this region so this could be a way so we have fantastic startups coming out
+
+179
+00:21:45,910 --> 00:21:53,350
+of Tom, it's often also deep tech startups. And this is also something that Tom really has been
+
+180
+00:21:53,350 --> 00:22:01,630
+working on in particular, like the last years to become even better in helping the deep technologies
+
+181
+00:22:01,630 --> 00:22:09,550
+that many of our engineers and scientists are working on to get it out and to make it usable
+
+182
+00:22:09,550 --> 00:22:13,390
+for us as customers and for our entire society.
+
+183
+00:22:15,230 --> 00:22:20,890
+So we have more than 100 companies started each and every year
+
+184
+00:22:20,890 --> 00:22:22,190
+with different venture labs.
+
+185
+00:22:22,290 --> 00:22:23,570
+I'll speak about them later.
+
+186
+00:22:24,070 --> 00:22:26,650
+And then we also have those unicorns.
+
+187
+00:22:26,710 --> 00:22:29,450
+And we'll speak about unicorns also when we speak about
+
+188
+00:22:29,450 --> 00:22:33,150
+different types of ventures and trajectories to growth.
+
+189
+00:22:33,410 --> 00:22:35,390
+I just want to quickly mention this,
+
+190
+00:22:35,470 --> 00:22:38,950
+that a unicorn, for those of you who have not heard about them
+
+191
+00:22:38,950 --> 00:22:45,270
+or just heard about them in fairy tales unicorns are ventures that are well viewed at more than
+
+192
+00:22:45,270 --> 00:22:53,620
+1 billion us dollars and very consistent with the fairy tale story of unicorns they are quite rare
+
+193
+00:22:53,620 --> 00:23:02,910
+right rare and shiny and this is where the name comes from um so um the question obviously is how
+
+194
+00:23:02,910 --> 00:23:09,530
+can you also now get involved in this i said this lecture is just the start of a conversation right
+
+195
+00:23:09,530 --> 00:23:18,610
+So after this lecture, you are probably not leaving the classroom with your next Unicorum already, like, completely set out.
+
+196
+00:23:18,790 --> 00:23:26,190
+But I want to suggest to you numerous entry points, and we'll also present different initiatives here in the classroom.
+
+197
+00:23:26,630 --> 00:23:34,850
+You'll also, on our Moodle page, find an overview of different clubs that are out there that, as an entrepreneurially interested person, you could join.
+
+198
+00:23:34,850 --> 00:23:40,350
+and with many different programs initiatives I just want to call out CDTM we'll have them in
+
+199
+00:23:40,350 --> 00:23:48,210
+the classroom later in the semester we've spoken about the Hyperloop and TUMFAST and there's
+
+200
+00:23:48,210 --> 00:23:54,870
+managing more Enactus that's more if you care for sustainable entrepreneurship so if you're
+
+201
+00:23:54,870 --> 00:24:03,370
+thinking about how can entrepreneurs shape the world to be a better place and I deeply care for
+
+202
+00:24:03,370 --> 00:24:09,250
+enacted because also I'm a board member for the Munich team. So that's also something that I
+
+203
+00:24:09,250 --> 00:24:15,330
+think is really worth pursuing. And then there is a broader infrastructure. We'll have representatives
+
+204
+00:24:15,330 --> 00:24:22,350
+from the Unternehmertum joining us in the classroom. So the Unternehmertum is an affiliate
+
+205
+00:24:22,350 --> 00:24:28,770
+institute that do all the cool stuff that we perhaps as a public university then cannot do
+
+206
+00:24:28,770 --> 00:24:35,010
+anymore with a makeup space i'll speak about this in a second different incubation acceleration
+
+207
+00:24:35,010 --> 00:24:41,450
+programs different funding schemes we'll have philip from the academy for innovators joining us
+
+208
+00:24:41,450 --> 00:24:48,530
+we all have leo from circular republic which is an initiative in which they bring together
+
+209
+00:24:48,530 --> 00:24:55,620
+different players around this idea of creating an economy that works according to different terms
+
+210
+00:24:55,620 --> 00:25:12,590
+Namely, this notion of circularity, that you don't just think about the product as something that has a specific lifetime, but that you think of materials from how you gain them and how you use them across perhaps multiple products.
+
+211
+00:25:13,450 --> 00:25:16,040
+And Leo will speak more about this.
+
+212
+00:25:16,360 --> 00:25:18,300
+So many, many different initiatives.
+
+213
+00:25:18,560 --> 00:25:22,800
+We couldn't even put all of them just on this one slide.
+
+214
+00:25:23,460 --> 00:25:28,100
+So lots of different options for you to get involved, to learn more.
+
+215
+00:25:28,300 --> 00:25:34,980
+And this is, of course, relevant for those of you who've raised their hands that they are curious to start their own business.
+
+216
+00:25:35,220 --> 00:25:40,580
+But this is also relevant for people who really care for a specific cause, right?
+
+217
+00:25:40,900 --> 00:25:51,940
+Care for something in the area of like sustainability, social initiatives, or who just really enjoy doing something and seeing how they can be effective.
+
+218
+00:25:51,940 --> 00:25:59,200
+Now, I promise I'll tell you a little bit more what it's like, a central part of the ecosystem.
+
+219
+00:25:59,520 --> 00:26:04,990
+And I have the great privilege that I can work at the Tomo Entrepreneurship Center.
+
+220
+00:26:05,350 --> 00:26:09,990
+But obviously, all of you are also invited to come visit.
+
+221
+00:26:10,210 --> 00:26:11,450
+And it's really worth it.
+
+222
+00:26:11,570 --> 00:26:11,890
+Why?
+
+223
+00:26:12,130 --> 00:26:16,130
+Because we have numerous offerings going on on our home.
+
+224
+00:26:16,430 --> 00:26:18,670
+So the most boring part is where I work.
+
+225
+00:26:19,190 --> 00:26:20,930
+That's our research institute.
+
+226
+00:26:20,930 --> 00:26:27,970
+but still for me it's it's a great place then one floor below we have our incubator the
+
+227
+00:26:27,970 --> 00:26:34,750
+entrepreneurship incubator works like this when you have an idea and you feel that you need some
+
+228
+00:26:34,750 --> 00:26:41,260
+office space for you and your team you can apply to our startup coaches our startup consultants
+
+229
+00:26:41,260 --> 00:26:46,660
+and you can apply for some space in the incubator
+
+230
+00:26:46,660 --> 00:26:52,730
+with like an open space for rather early ideas.
+
+231
+00:26:52,910 --> 00:26:58,480
+And then we also have offices for more advanced ventures
+
+232
+00:26:58,480 --> 00:27:00,220
+who are perhaps already in the process
+
+233
+00:27:00,220 --> 00:27:03,240
+of applying to some funding sources.
+
+234
+00:27:04,240 --> 00:27:06,860
+And again, here you'll get lots of support
+
+235
+00:27:06,860 --> 00:27:08,700
+in particular by our starting coaches
+
+236
+00:27:08,700 --> 00:27:10,460
+who have a fantastic overview
+
+237
+00:27:10,460 --> 00:27:13,360
+on all those funding programs that are out there
+
+238
+00:27:13,360 --> 00:27:14,920
+because believe it or not,
+
+239
+00:27:15,080 --> 00:27:19,360
+there's just an incredible amount of different programs
+
+240
+00:27:19,360 --> 00:27:23,300
+that are there to make your life easier
+
+241
+00:27:23,300 --> 00:27:26,830
+when you go on this journey of starting your company.
+
+242
+00:27:27,460 --> 00:27:30,220
+We have community spaces and lecture halls
+
+243
+00:27:30,220 --> 00:27:34,980
+that perhaps some of you will see later in your studies
+
+244
+00:27:34,980 --> 00:27:38,960
+for seminars, for hackathons, for make-athons,
+
+245
+00:27:39,120 --> 00:27:43,120
+for all sorts of different events that we're hosting,
+
+246
+00:27:43,120 --> 00:27:47,200
+bringing together our students, but also our startups.
+
+247
+00:27:47,780 --> 00:27:51,000
+And then the other part of the building, that's home to Unternehmertum,
+
+248
+00:27:51,120 --> 00:27:53,220
+so this affiliated institute.
+
+249
+00:27:54,380 --> 00:27:59,230
+There is the startup consulting.
+
+250
+00:27:59,910 --> 00:28:02,870
+There is the parts of the Wenscher Labs.
+
+251
+00:28:02,990 --> 00:28:08,670
+So the Wenscher Labs is a technology and industry-structured program
+
+252
+00:28:08,670 --> 00:28:13,160
+for startups with respect to, for example,
+
+253
+00:28:13,720 --> 00:28:18,860
+AI, quantum, agriculture and food, medtech.
+
+254
+00:28:18,860 --> 00:28:22,280
+So they have their specific facilities
+
+255
+00:28:22,280 --> 00:28:24,620
+based on specific industries,
+
+256
+00:28:24,780 --> 00:28:26,280
+based on specific technologies
+
+257
+00:28:26,280 --> 00:28:31,260
+to really have very specialized support systems.
+
+258
+00:28:31,800 --> 00:28:35,620
+And for us, it's AI and robotics,
+
+259
+00:28:35,840 --> 00:28:37,340
+which is with us in the building.
+
+260
+00:28:38,260 --> 00:28:46,410
+Those who need wet labs are not with us, but they are at our campus in Freising, so our life science campus there.
+
+261
+00:28:47,370 --> 00:29:05,840
+We have the Makerspace. The Makerspace is a 1500 square meter workshop, basically, where you can work on all different sorts of materials you could potentially imagine, from wood to metal to textile.
+
+262
+00:29:05,840 --> 00:29:13,720
+we have numerous different 3d printing equipment we have cutters so no matter what you want to do
+
+263
+00:29:13,720 --> 00:29:19,860
+if you want to build like an actual prototype the makerspace is for you and as a student you can
+
+264
+00:29:19,860 --> 00:29:27,010
+apply for a scholarship and so that you can use it for free but it's also open to everybody
+
+265
+00:29:27,010 --> 00:29:33,450
+basically and it works just just like a gym membership right so we also have people from
+
+266
+00:29:33,450 --> 00:29:42,690
+like the surroundings who go there and just, you know, work on the weekend on some of the things
+
+267
+00:29:42,690 --> 00:29:47,630
+that they are building and they are creating. Very popular before the holidays because people
+
+268
+00:29:47,630 --> 00:29:55,310
+really like to do little presents and gifts at the Makerspace. And then, I mean, there's also
+
+269
+00:29:55,310 --> 00:30:01,710
+like an investment fund for more later-staged ventures,
+
+270
+00:30:01,910 --> 00:30:04,450
+but we'll get to this in a dedicated session
+
+271
+00:30:04,450 --> 00:30:08,250
+where I just thought I would invite somebody representing them,
+
+272
+00:30:08,670 --> 00:30:13,370
+talking more about the perspective of the investor
+
+273
+00:30:13,370 --> 00:30:15,090
+and perhaps less of the startup.
+
+274
+00:30:15,670 --> 00:30:20,130
+So lots of things to explore, lots of different offers,
+
+275
+00:30:20,630 --> 00:30:24,310
+and perhaps even after the lecture, you'll see me, I'll see you,
+
+276
+00:30:24,310 --> 00:30:28,450
+And when you come to our center in Garten.
+
+277
+00:30:29,810 --> 00:30:33,710
+About the incubator, I think that I've already mentioned all of this.
+
+278
+00:30:34,090 --> 00:30:39,130
+I just want to point out that this is, I think, a great part of our infrastructure.
+
+279
+00:30:39,390 --> 00:30:50,350
+If you are in a stage of working on an idea, if you need office space, if you already perhaps have a team you need to meet, but not just for the office space per se.
+
+280
+00:30:50,350 --> 00:30:56,090
+But also, you will be supported by the startup coaches on many different topics.
+
+281
+00:30:56,210 --> 00:31:03,910
+I think what is probably most relevant for most of our entrepreneurial talents is the topic of getting access to funding.
+
+282
+00:31:04,290 --> 00:31:06,970
+Here, the startup coaches are really great.
+
+283
+00:31:07,350 --> 00:31:15,830
+But of course, it's also all the other steps and this big network of, on the one hand, the technology experts coming from the university.
+
+284
+00:31:15,830 --> 00:31:22,130
+And on the other hand, also companies that are affiliated with our center.
+
+285
+00:31:23,710 --> 00:31:31,860
+Now, I've spoken a lot about what there is in your potential future, what Tom has to offer.
+
+286
+00:31:32,380 --> 00:31:36,040
+But also a part of your future is this class.
+
+287
+00:31:36,500 --> 00:31:44,320
+And hopefully there is something that prepares you for a journey ahead because this is really what we'll be doing in this lecture.
+
+288
+00:31:44,320 --> 00:31:49,720
+we will follow the journey that entrepreneurs typically take.
+
+289
+00:31:51,300 --> 00:31:52,940
+So today, yeah, that's the introduction.
+
+290
+00:31:53,060 --> 00:31:53,840
+That's pretty obvious.
+
+291
+00:31:54,240 --> 00:31:56,700
+Tomorrow, we'll speak about who is the entrepreneur,
+
+292
+00:31:57,080 --> 00:32:00,860
+and I'll invite you to step in the shoes of observers,
+
+293
+00:32:01,080 --> 00:32:03,820
+and we'll speak about typical traits,
+
+294
+00:32:03,980 --> 00:32:06,640
+typical behaviors that entrepreneurs show.
+
+295
+00:32:06,940 --> 00:32:09,340
+We'll speak then about opportunity recognition,
+
+296
+00:32:09,800 --> 00:32:11,820
+and I'll show you techniques,
+
+297
+00:32:11,820 --> 00:32:19,980
+how you can come up with ideas for opportunities that are really tailored to your different strength
+
+298
+00:32:19,980 --> 00:32:25,640
+and things that you already have available at your fingertips.
+
+299
+00:32:26,160 --> 00:32:31,420
+We'll speak about opportunity development, and then you've worked already quite a lot,
+
+300
+00:32:31,660 --> 00:32:42,060
+then you've deserved two guest speakers, one from Arctis AI and two from Pudicfall that I've mentioned just earlier.
+
+301
+00:32:42,360 --> 00:32:47,110
+Then we'll speak more about structuring business opportunities.
+
+302
+00:32:47,610 --> 00:32:53,810
+So if you took your idea that you came up with and that you've developed, if you took
+
+303
+00:32:53,810 --> 00:32:56,350
+it to the next level, how would you go about it?
+
+304
+00:32:56,410 --> 00:32:57,570
+How would you think about it?
+
+305
+00:32:57,770 --> 00:33:00,690
+How would you break it down in specific chunks?
+
+306
+00:33:00,690 --> 00:33:11,330
+Then we have another guest, which is Philip, and he is from one of the investment funds
+
+307
+00:33:11,330 --> 00:33:13,170
+that are run by Unternehmertum.
+
+308
+00:33:13,550 --> 00:33:15,950
+He'll tell you more about his perspective.
+
+309
+00:33:16,730 --> 00:33:21,170
+So what do investors particularly appreciate in entrepreneurs?
+
+310
+00:33:21,650 --> 00:33:25,470
+What should you watch out for when you're approaching investors
+
+311
+00:33:25,470 --> 00:33:28,610
+so that you also get the perspective of the other side?
+
+312
+00:33:28,750 --> 00:33:32,650
+And by the way, Philip is also an alum from our own school.
+
+313
+00:33:33,070 --> 00:33:35,170
+So perhaps also interesting for those of you
+
+314
+00:33:35,170 --> 00:33:37,110
+who are interested in a career in finance,
+
+315
+00:33:37,110 --> 00:33:42,920
+he can tell you more about how he has prepared himself for this route.
+
+316
+00:33:43,680 --> 00:33:46,580
+Then on November 10, this is important.
+
+317
+00:33:47,220 --> 00:33:52,740
+You'll already see it in like the regular calendar in TUM Online.
+
+318
+00:33:53,040 --> 00:33:55,780
+We don't have a session in class.
+
+319
+00:33:56,100 --> 00:34:01,080
+So November 10, we're not meeting here because there will be the big student assembly.
+
+320
+00:34:01,860 --> 00:34:05,540
+And while I know that probably not all of you attend,
+
+321
+00:34:05,860 --> 00:34:13,480
+Toma explicitly asks us to create the room that you could attend the student assembly.
+
+322
+00:34:13,660 --> 00:34:21,000
+And obviously, this is important so that students also have their voice at the university.
+
+323
+00:34:21,240 --> 00:34:26,080
+And you might know that the university is organized in tons of different committees.
+
+324
+00:34:26,580 --> 00:34:31,680
+And the most important one really steering Toma is the Senate.
+
+325
+00:34:32,160 --> 00:34:34,520
+Students do have a seat in the Senate.
+
+326
+00:34:34,520 --> 00:34:46,760
+So, you know, if there is something that you feel should be changed, this would be one of the channels that you can reach out to achieve those big changes.
+
+327
+00:34:47,220 --> 00:34:55,690
+And this is why meetings like those, they sound pretty trivial while a general student assembly, but they could matter a lot.
+
+328
+00:34:55,910 --> 00:35:02,430
+So this is why you really should have the time to attend the student assembly.
+
+329
+00:35:02,430 --> 00:35:33,410
+OK, and then back to our entrepreneurial journey. And then the question is, how can you get access to resources? We also speak about negotiations. We'll speak about tricks, but perhaps not just you being the person performing any tricks, but can you make sure that in a negotiation with people who have had many more negotiations in their lives than you had?
+
+330
+00:35:33,410 --> 00:35:38,600
+How can you make sure that you're well prepared for those conversations?
+
+331
+00:35:39,140 --> 00:35:42,550
+We'll speak about managing your teams.
+
+332
+00:35:43,230 --> 00:35:48,650
+Often, it's not individuals who start companies, in particular when they are technology-based,
+
+333
+00:35:48,970 --> 00:35:52,850
+but it's a team of co-founders.
+
+334
+00:35:53,670 --> 00:35:57,530
+And compared to many other teams, there's no supervisor.
+
+335
+00:35:57,890 --> 00:36:00,170
+There are no organizational roles.
+
+336
+00:36:00,390 --> 00:36:05,310
+So actually, there are quite a lot of things that you need to keep in mind to manage the team.
+
+337
+00:36:05,550 --> 00:36:06,910
+We'll speak about this.
+
+338
+00:36:07,270 --> 00:36:11,350
+Then we have Leo here representing Circular Republic.
+
+339
+00:36:11,350 --> 00:36:27,110
+So this is this initiative on not just sustainability, but this idea of creating conditions in our economy that function according to a different logic.
+
+340
+00:36:27,790 --> 00:36:36,570
+And being profitable while still thinking about our, well, limited resources in a more sustainable way.
+
+341
+00:36:36,570 --> 00:36:43,020
+And then we'll speak about how entrepreneurs enter the markets, how do they grow their ventures.
+
+342
+00:36:43,660 --> 00:36:49,860
+This is then also where this lecture, and for some of you this will be applicable, for others perhaps not,
+
+343
+00:36:50,260 --> 00:36:53,980
+where this lecture tends to merge with some of the insights
+
+344
+00:36:53,980 --> 00:36:59,540
+that you'll get in the strategic and international management lecture.
+
+345
+00:36:59,980 --> 00:37:02,420
+Some of you, at least those who are in the master in management,
+
+346
+00:37:02,940 --> 00:37:06,540
+you will be, and I see some of you nodding, so great.
+
+347
+00:37:08,000 --> 00:37:12,340
+So you'll be also attending a lecture by my colleague, Thomas Hutschenreuther,
+
+348
+00:37:12,340 --> 00:37:14,720
+where you speak more about established companies
+
+349
+00:37:14,720 --> 00:37:17,880
+and strategizing in the established companies.
+
+350
+00:37:18,240 --> 00:37:30,080
+But we'll already start to explore what does this mean when it's not a big established company, when there's not, you know, lots of history and structures, but when you're thinking about this as a startup.
+
+351
+00:37:30,080 --> 00:37:47,530
+And eventually there is a Q&A session where I'm happy to address all of your questions, but this doesn't mean that I'm not happy to address your questions in all the individual sessions.
+
+352
+00:37:47,830 --> 00:37:52,470
+I've just introduced this session because, and this is not advisable,
+
+353
+00:37:52,470 --> 00:37:58,420
+but because I've noticed that many students do come to class, yes,
+
+354
+00:37:58,800 --> 00:38:05,220
+but they often only find the time to look at the materials when it's closer to the exam.
+
+355
+00:38:05,640 --> 00:38:08,960
+And this is often when there's like an explosion of questions.
+
+356
+00:38:09,360 --> 00:38:12,320
+And this is why this session is dedicated for those questions.
+
+357
+00:38:12,640 --> 00:38:15,720
+And we'll also speak a little bit about, you know, how, I mean,
+
+358
+00:38:15,800 --> 00:38:20,040
+how will the exam look like this shouldn't be a surprise by then because you'll also get access
+
+359
+00:38:20,040 --> 00:38:26,500
+to all the exams that previous generations of students have done but we'll speak more about
+
+360
+00:38:26,500 --> 00:38:32,610
+the administrative details of what to bring and what to do and what not to bring and what not to
+
+361
+00:38:32,610 --> 00:38:39,510
+do in in the exam and then the exam i have additional slides on the exam i know that this
+
+362
+00:38:39,510 --> 00:38:44,810
+needs explanation i know that this is like the point where i'll make like everybody unhappy
+
+363
+00:38:44,810 --> 00:38:49,780
+everybody in this room everybody in my team i know this this is something where i have limited
+
+364
+00:38:49,780 --> 00:38:57,140
+discretion and i'll explain all the information um in in one moment on an extra slide in in detail
+
+365
+00:38:57,140 --> 00:39:04,680
+so that's the course overview so we'll we'll let that sit um and now the question is is this the
+
+366
+00:39:04,680 --> 00:39:12,170
+right course for me um for some of you the question is pretty obvious for everyone in the
+
+367
+00:39:12,170 --> 00:39:20,180
+master and management i'm sorry to say that this is mandatory so you know i mean i'll try to make
+
+368
+00:39:20,180 --> 00:39:30,160
+it fun although it's mandatory but it is mandatory um so what is this lecture all about so for it is
+
+369
+00:39:30,160 --> 00:39:37,240
+targeted towards students who have very limited prior insights into management and into
+
+370
+00:39:37,240 --> 00:39:42,680
+entrepreneurship because our master and management program yes it's a master's program but it is a
+
+371
+00:39:42,680 --> 00:39:48,780
+program where people come from a variety of different disciplines and then start from scratch
+
+372
+00:39:48,780 --> 00:39:56,990
+in management. So this means that most of the stories that I'll be telling you are more at an
+
+373
+00:39:56,990 --> 00:40:02,890
+entrance level to entrepreneurship. As I've said, this is more the start of a conversation
+
+374
+00:40:02,890 --> 00:40:10,380
+and this is not a class on venture creation. We do have quite a lot of those classes. Probably
+
+375
+00:40:10,380 --> 00:40:17,950
+have more classes on venture creation than introductory lectures. But I just want those
+
+376
+00:40:17,950 --> 00:40:24,480
+of you who are here with more experience just to be aware of what this lecture is about. Still,
+
+377
+00:40:24,480 --> 00:40:29,690
+I think there are a couple of highlights for those of you who've already started their own
+
+378
+00:40:29,690 --> 00:40:35,290
+business, who've already perhaps studied management for a couple of semesters. And first, of course,
+
+379
+00:40:35,430 --> 00:40:42,450
+It's the full perspective on the entrepreneurial process, which might help you to contextualize some of your own experiences.
+
+380
+00:40:42,450 --> 00:40:45,770
+But then we also have quite a lot of real life examples.
+
+381
+00:40:45,990 --> 00:40:56,370
+I always make sure to, you know, yes, introduce some frameworks, but also then to give you real examples where you can observe this in real life.
+
+382
+00:40:57,430 --> 00:41:16,820
+And we'll also have those guest speakers, and I think in particular, like the investor that we have come to class, at least in the last cohort, this was something where even people with more insights already into entrepreneurship, they said that they found this an actual highlight.
+
+383
+00:41:16,820 --> 00:41:24,460
+And you can then also ask all the questions that normally you might not ask to an investor, you can ask them.
+
+384
+00:41:25,520 --> 00:41:28,210
+And I hope I made this clear.
+
+385
+00:41:28,450 --> 00:41:30,610
+Your experiences do matter.
+
+386
+00:41:30,890 --> 00:41:33,650
+I hope that this is true in all the different courses.
+
+387
+00:41:33,650 --> 00:41:40,300
+But I would personally consider myself as a quite approachable person.
+
+388
+00:41:41,390 --> 00:41:45,920
+The invitation that I said right at the beginning to share your experiences,
+
+389
+00:41:46,200 --> 00:41:47,980
+this really came deep from my heart.
+
+390
+00:41:48,810 --> 00:41:50,870
+Feel free to speak up.
+
+391
+00:41:51,010 --> 00:41:56,590
+And I know sometimes it feels a little bit intimidating to speak up.
+
+392
+00:41:56,630 --> 00:42:03,840
+in in such a big crowd but you know this should be a safe space where you can ask all the questions
+
+393
+00:42:03,840 --> 00:42:09,200
+that you want to ask where you can share experiences and even if those experiences
+
+394
+00:42:09,200 --> 00:42:17,380
+might involve you know setbacks um this should be a room where um we listen to those stories
+
+395
+00:42:17,380 --> 00:42:23,690
+and learn from them collectively and so this climate in which we learn from each other that's
+
+396
+00:42:23,690 --> 00:42:31,430
+something that for me is really important and I couldn't imagine to do any class without this
+
+397
+00:42:31,430 --> 00:42:41,130
+mutual and general understanding okay now beyond your quarterly welcome and I think I have something
+
+398
+00:42:41,130 --> 00:42:46,310
+for each and every one of you let's break it down a little bit more because you know we're a
+
+399
+00:42:46,310 --> 00:42:54,160
+university with lots of red tape and lots of regulations so first of all master in management
+
+400
+00:42:54,160 --> 00:43:00,380
+I want to add in Munich, I'm adding this in particular for those of you who are watching
+
+401
+00:43:00,380 --> 00:43:08,890
+us online. Yep, you. The course is only for master management students in Munich. We do
+
+402
+00:43:08,890 --> 00:43:15,870
+have similar offerings at our campus in Heilbronn, but you cannot participate in this class and in
+
+403
+00:43:15,870 --> 00:43:21,790
+our lecture. And you also need to make sure that you are connected to the right module number.
+
+404
+00:43:21,790 --> 00:43:25,200
+And for the master management, how does this look like?
+
+405
+00:43:25,460 --> 00:43:30,280
+You have an overall module, which is called Entrepreneurial, Strategic and International Management.
+
+406
+00:43:30,680 --> 00:43:33,780
+And this module consists of two different lectures.
+
+407
+00:43:34,220 --> 00:43:40,250
+One is my lecture, entrepreneurship, and the other one is the lecture in strategic and international management.
+
+408
+00:43:41,420 --> 00:43:45,440
+It's from the chair of my colleague, Thomas Hotchenreuter.
+
+409
+00:43:45,820 --> 00:43:51,470
+I don't think that he does the lecture this year, but you'll find this out.
+
+410
+00:43:51,470 --> 00:43:58,240
+you'll find this out when you are there um but there is definitely a second part um to the module
+
+411
+00:43:58,240 --> 00:44:09,150
+um and you will have a 120 minutes so two hour exam for both lectures together how does this
+
+412
+00:44:09,150 --> 00:44:16,470
+work well you're in one room you're getting two exams and then you can spend one hour on the one
+
+413
+00:44:16,470 --> 00:44:25,110
+exam one hour on the other exam you can spend 119 minutes on my exam well you won't need that time
+
+414
+00:44:25,110 --> 00:44:32,330
+and one minute on thomas exam or vice versa right so it's completely uh your discretion how you work
+
+415
+00:44:32,330 --> 00:44:39,770
+on this then there are other students and often these are students who have some sort of engineering
+
+416
+00:44:39,770 --> 00:44:47,110
+programs because i think that my lecture is an elective and for most engineering programs you
+
+417
+00:44:47,110 --> 00:44:54,070
+can also be a participant of this lecture, but most likely just of this lecture and not in
+
+418
+00:44:54,070 --> 00:44:59,030
+combination with strategic and international management. This might also apply for some of
+
+419
+00:44:59,030 --> 00:45:06,330
+our exchange students. This might also apply for students from other master programs. I just
+
+420
+00:45:06,330 --> 00:45:12,710
+always have a hard time understanding in which program this is an elective and not. Your school
+
+421
+00:45:12,710 --> 00:45:19,580
+can tell you more, or the study tree in TUM online, then you have my lecture as a standalone
+
+422
+00:45:19,580 --> 00:45:27,000
+lecture. And this then means that you have an exam only for my lecture, and you have a different
+
+423
+00:45:27,000 --> 00:45:34,110
+module number. The content of the class is the same. So you have the chance, you know, to meet
+
+424
+00:45:34,110 --> 00:45:42,910
+people who are in the master management program, who will do more in management, or not, however
+
+425
+00:45:42,910 --> 00:45:50,980
+you prefer. But there are two options to get credits for my course, just my lecture as a
+
+426
+00:45:50,980 --> 00:45:58,680
+standalone or the combined module. And then there might be also other regulations and forms.
+
+427
+00:46:00,270 --> 00:46:10,260
+Unfortunately, both Sarah and I just are very unknowledgeable, where you might need to reach
+
+428
+00:46:10,260 --> 00:46:17,200
+out to your school be it your school at Tom what is like the right course for your program or be
+
+429
+00:46:17,200 --> 00:46:23,790
+at your home university for exchange students but there are two possibilities how you can be here
+
+430
+00:46:23,790 --> 00:46:31,560
+part of this course standalone entrepreneurship or combined module with strategic and international
+
+431
+00:46:31,560 --> 00:46:40,380
+management I don't think there are other options now I think I already told you unfortunately for
+
+432
+00:46:40,380 --> 00:46:48,350
+very specific individual requests we cannot tell you if this is like the perfect course
+
+433
+00:46:48,350 --> 00:46:54,750
+i'm personally always happy when you join i welcome everyone and but i'm not the person
+
+434
+00:46:54,750 --> 00:47:01,950
+eventually who makes decisions on these formal requirements master management you should know
+
+435
+00:47:01,950 --> 00:47:07,470
+that you can find out more about your program exchange students you might want to come up with
+
+436
+00:47:07,470 --> 00:47:12,670
+learning agreements with your home universities i also had exchange students who did the full
+
+437
+00:47:12,670 --> 00:47:17,070
+module like entrepreneurial strategic and international management but you'll find this
+
+438
+00:47:17,070 --> 00:47:23,550
+out with your home universities i know some of you have not been able to enroll in the course
+
+439
+00:47:23,550 --> 00:47:30,900
+right now because there's just some paperwork that takes much longer than any one of us wants it to
+
+440
+00:47:30,900 --> 00:47:37,510
+take then we can always manually add you to the course and you can send an email to sarah and this
+
+441
+00:47:37,510 --> 00:47:43,070
+This is where I said she can do some magic and enroll you to our...
+
+442
+00:47:43,070 --> 00:47:45,410
+Actually, I don't think we can enroll you to TomOnline.
+
+443
+00:47:45,550 --> 00:47:49,250
+I think it's the Moodle course, but the Moodle course is also the relevant part for you
+
+444
+00:47:49,250 --> 00:47:52,110
+because this is where you get access to all the materials.
+
+445
+00:47:52,960 --> 00:47:53,160
+Okay.
+
+446
+00:47:54,220 --> 00:47:57,740
+Access to all the course materials, as if I had called for that.
+
+447
+00:47:59,020 --> 00:48:00,890
+We'll record lectures.
+
+448
+00:48:01,010 --> 00:48:02,530
+You've already seen this.
+
+449
+00:48:02,530 --> 00:48:07,790
+I'm constantly catering to different needs, but we are making the best out of this.
+
+450
+00:48:08,190 --> 00:48:12,170
+And only when you're in the classroom, of course, you have the chance to share your
+
+451
+00:48:12,170 --> 00:48:17,890
+stories, to ask questions and to participate in some of the smaller exercises and games
+
+452
+00:48:17,890 --> 00:48:20,090
+that we'll do in the classroom.
+
+453
+00:48:21,530 --> 00:48:25,380
+But there might be reasons why you cannot attend.
+
+454
+00:48:25,520 --> 00:48:26,120
+You might be sick.
+
+455
+00:48:26,180 --> 00:48:26,980
+You might need to work.
+
+456
+00:48:26,980 --> 00:48:31,100
+You might have, I don't know, kids with colliding schedules of child care.
+
+457
+00:48:31,660 --> 00:48:34,600
+And then you still have the chance of following this.
+
+458
+00:48:36,400 --> 00:48:40,180
+Some parts of the technology, unfortunately, are outside of our control.
+
+459
+00:48:40,300 --> 00:48:44,460
+It's also that you might now say, well, she's at Tom now for 14 years.
+
+460
+00:48:44,860 --> 00:48:49,300
+How on earth is this possible that this is just not functioning?
+
+461
+00:48:49,300 --> 00:48:55,920
+Well, we get new software, new changes in the technology literally each and every year.
+
+462
+00:48:56,320 --> 00:48:58,640
+So sometimes please be a little bit patient.
+
+463
+00:48:58,820 --> 00:49:07,990
+We do our best, but this is not, you know, professional equipment where there will be like a movie director taking different shots.
+
+464
+00:49:08,530 --> 00:49:11,090
+how I perform in the classroom.
+
+465
+00:49:12,530 --> 00:49:16,470
+We'll also provide all the materials, all the slides.
+
+466
+00:49:17,350 --> 00:49:19,270
+When you're registered on TUM Online,
+
+467
+00:49:19,410 --> 00:49:21,830
+you should automatically be part of the Moodle course.
+
+468
+00:49:22,210 --> 00:49:23,450
+If this does not work out,
+
+469
+00:49:23,950 --> 00:49:27,110
+kindly reach out to Sarah and she'll do her magic.
+
+470
+00:49:28,360 --> 00:49:32,020
+On the next slide, how can you access the Moodle course?
+
+471
+00:49:32,120 --> 00:49:33,740
+Well, obviously on the Moodle platform,
+
+472
+00:49:34,140 --> 00:49:35,880
+but if this is not possible,
+
+473
+00:49:35,880 --> 00:49:38,400
+then through TUM Online and there.
+
+474
+00:49:38,680 --> 00:49:42,880
+doesn't say Moodle I don't know why it says e-learning course and you click on
+
+475
+00:49:42,880 --> 00:49:49,680
+this and then you will be directly taken to Moodle or on Moodle you log in with
+
+476
+00:49:49,680 --> 00:49:54,560
+your TUM ID sorry that's the wrong semester but you'll find your way I'm
+
+477
+00:49:54,560 --> 00:50:00,700
+very confident that and you can access and the materials as soon as you have
+
+478
+00:50:00,700 --> 00:50:09,190
+the course on your Moodle dashboard and now how does this look like and we set
+
+479
+00:50:09,190 --> 00:50:15,820
+this up perhaps i'll first speak about the schedule so here in the schedule you have the specific
+
+480
+00:50:15,820 --> 00:50:23,850
+dates of all our lectures you'll find the slides um you will find if available some additional
+
+481
+00:50:23,850 --> 00:50:28,970
+materials the quizzes actually are not on moodle anymore i'll show you in one moment they are
+
+482
+00:50:28,970 --> 00:50:34,730
+directly integrated into our ai tutor but i'll speak about this in one second so bear with me
+
+483
+00:50:34,730 --> 00:50:43,490
+um and you'll also immediately find the recording this is a little bit hidden here the jigsaw puzzle
+
+484
+00:50:43,490 --> 00:50:53,240
+piece this is where the recording will be and then we have on top of this two different forums
+
+485
+00:50:53,240 --> 00:51:01,340
+one on course content one on course organization you can always ask us but sometimes it's perhaps
+
+486
+00:51:01,340 --> 00:51:09,920
+a question that is relevant for the entire class or you cannot make it to class or you think that
+
+487
+00:51:09,920 --> 00:51:16,050
+i'm such an intimidating person that you don't dare to talk to me or you just don't want to talk
+
+488
+00:51:16,050 --> 00:51:22,350
+to me and that's totally fine and then you can post your questions on moodle and then we'll also
+
+489
+00:51:22,350 --> 00:51:30,290
+make sure to answer it so that everybody can see the answers that um your colleagues have received
+
+490
+00:51:30,290 --> 00:51:36,920
+sometimes there are like little glitches in moodle so bear with us right it can take a couple of days
+
+491
+00:51:36,920 --> 00:51:44,730
+until we get back to you um because sometimes we don't get notification i don't know why okay um
+
+492
+00:51:44,730 --> 00:51:52,220
+now additional support um tom is the place where we have many amazing startups and perhaps not
+
+493
+00:51:52,220 --> 00:51:58,090
+surprisingly for a university some of those startups are also in in edtech so educational
+
+494
+00:51:58,090 --> 00:52:05,860
+technologies and one of the startups and that's Tom Tudor just for us they serve as Tom Tudor at
+
+495
+00:52:05,860 --> 00:52:11,300
+many other places I mean they also sell to other universities they are known as one tutor but I'll
+
+496
+00:52:11,300 --> 00:52:19,000
+refer to them as Tom Tudor and Tom Tudor I set this up and I'll give you a live demo in one second
+
+497
+00:52:19,000 --> 00:52:26,310
+and Tom Tudor is something that I think can be really helpful because it is a chat bot
+
+498
+00:52:26,310 --> 00:52:33,510
+um that you can reach out to and ask different questions on the lecture this can be applicable
+
+499
+00:52:33,510 --> 00:52:40,860
+for administrative details so we've we are making all materials accessible to tom tudor
+
+500
+00:52:40,860 --> 00:52:48,500
+not just the slides although the document with the faqs um so you can ask these type of questions
+
+501
+00:52:48,500 --> 00:52:55,910
+but you can also ask questions on the content if perhaps you think that i didn't explain
+
+502
+00:52:55,910 --> 00:53:02,270
+something sufficiently well, and you don't want to ask in the lecture hall, fine. Now you could
+
+503
+00:53:02,270 --> 00:53:10,640
+ask Tom Tudor as well to give you additional ideas. And then Tom Tudor also generates multiple
+
+504
+00:53:10,640 --> 00:53:16,940
+choice questions. We'll review them and make them accessible for you. And so you can also use it to
+
+505
+00:53:16,940 --> 00:53:23,340
+train your own knowledge. Those questions are great. It's a fantastic tool. I mean, I've discussed
+
+506
+00:53:23,340 --> 00:53:31,430
+There's also a lot with the founders. Those are not the questions that we'll be using for the exam.
+
+507
+00:53:31,610 --> 00:53:38,410
+So for the exam, you'll get little quizzes at the beginning of each session that are then human generated.
+
+508
+00:53:38,410 --> 00:53:48,890
+And you'll also get access to the old exams so that you get a feeling of how exams that, you know, my mind.
+
+509
+00:53:49,690 --> 00:53:55,470
+So natural intelligence, hopefully, comes up with compared to a bot.
+
+510
+00:53:55,470 --> 00:54:09,130
+But still, I think that those quizzes that Tom Tudor provides can help you to think about the content and perhaps reflect, did I really get everything that was covered in the lecture?
+
+511
+00:54:09,470 --> 00:54:10,770
+So this is how it works.
+
+512
+00:54:11,310 --> 00:54:16,100
+And I'll just quickly, and now again, you know, we're catering to multiple needs.
+
+513
+00:54:16,100 --> 00:54:23,250
+i just want to share this with you and i also want to share this with everybody watching us
+
+514
+00:54:23,250 --> 00:54:41,340
+from home so i just quickly have to switch uh the so when you log in on tomtutor um you will be able
+
+515
+00:54:41,340 --> 00:54:48,880
+to register for our class and also the link on moodle should directly take you to this okay now
+
+516
+00:54:48,880 --> 00:54:54,060
+i'm locked i'm locked in with mine you'll only get the learner view not the course management
+
+517
+00:54:54,060 --> 00:55:10,880
+and then you can just ask some tutor any question should we ask when is the exam now takes a little
+
+518
+00:55:10,880 --> 00:55:20,890
+while at home this is faster okay um now it says the exam so this is the exam like for the entire
+
+519
+00:55:20,890 --> 00:55:31,170
+module is on friday december 17th and then you could ask what about the entrepreneurship only
+
+520
+00:55:31,170 --> 00:55:44,210
+exam it's slower here i think it's the wi-fi connection also because i'm currently also um
+
+521
+00:55:44,210 --> 00:55:56,710
+recording on teams and then it says okay now this is um december 11th any other question i mean right
+
+522
+00:55:56,710 --> 00:56:02,930
+now it's a little bit silly because you can just ask me but you know try it out play around you can
+
+523
+00:56:02,930 --> 00:56:12,440
+ask um what is the summary of what we've learned can you explain this framework in other terms i
+
+524
+00:56:12,440 --> 00:56:21,320
+mean it works like any other ai-based tool i just want to show this to you that you can really use
+
+525
+00:56:21,320 --> 00:56:28,790
+this um and we'll also take a look at the quizzes not today obviously because there is nothing i can
+
+526
+00:56:28,790 --> 00:56:34,690
+give you a quiz on and if there are questions where I see that the majority has been off then
+
+527
+00:56:34,690 --> 00:56:41,010
+I'll also bring the question to the classroom to provide additional explanation but you could
+
+528
+00:56:41,010 --> 00:56:48,020
+actually also ask Tim Tudor okay I see people nodding I mean you don't have to use this as I've
+
+529
+00:56:48,020 --> 00:56:53,900
+said if you prefer humans I think I'm an okay human I think I'm approachable you can ask me
+
+530
+00:56:53,900 --> 00:56:59,880
+but if you prefer to talk to your computer you can also talk to your computer okay now remember
+
+531
+00:56:59,880 --> 00:57:09,830
+i'm catering to multiple needs so let me just go back to the slide deck click in the slide deck
+
+532
+00:57:09,830 --> 00:57:27,430
+remove the bar to the side and there we are again now um now the exam um this is the slide that i
+
+533
+00:57:27,430 --> 00:57:33,350
+know that everybody will be unhappy with i know this this is like the most controversial slide
+
+534
+00:57:33,350 --> 00:57:40,270
+that I'm showing. So in general, I really love my job. Why? Because I have lots of autonomy,
+
+535
+00:57:40,910 --> 00:57:49,120
+lots of discretion. There is one point where I have hardly any autonomy, and this is exam dates.
+
+536
+00:57:49,570 --> 00:57:53,860
+I'm really sorry for the way, and I'll explain you everything in one moment,
+
+537
+00:57:53,860 --> 00:57:58,740
+but before you start complaining, before you're crafting emails to the president
+
+538
+00:57:58,740 --> 00:58:03,320
+that my exam times are outrageous.
+
+539
+00:58:03,910 --> 00:58:06,390
+I want to explain you a little bit of the background.
+
+540
+00:58:06,730 --> 00:58:08,230
+But first, let me tell you the misery
+
+541
+00:58:08,230 --> 00:58:10,690
+and then I'll explain you the reasons behind this.
+
+542
+00:58:11,470 --> 00:58:13,430
+So there are two different types of exams
+
+543
+00:58:13,430 --> 00:58:14,990
+for those of you who do
+
+544
+00:58:14,990 --> 00:58:17,910
+the Entrepreneurial Strategic International Management exam
+
+545
+00:58:17,910 --> 00:58:20,350
+and those of you who just do the Entrepreneurship exam.
+
+546
+00:58:20,350 --> 00:58:23,510
+One is 120 minutes, one is 60 minutes.
+
+547
+00:58:23,980 --> 00:58:27,190
+The 120 minutes for the big module,
+
+548
+00:58:27,530 --> 00:58:29,630
+and this will be happening on Thursday,
+
+549
+00:58:30,010 --> 00:58:39,970
+december 17th and i know late at night and unsigned why is this we have quite a lot of
+
+550
+00:58:39,970 --> 00:58:47,730
+students in this module yes it's not just you who is here but we're expecting many more students
+
+551
+00:58:47,730 --> 00:58:55,040
+participating in the exam this is still regular semester time all of our bigger rooms are blocked
+
+552
+00:58:55,040 --> 00:59:03,180
+with other lecturers. So this is the only chance that we can do this. I know it's not the best
+
+553
+00:59:03,180 --> 00:59:09,350
+time. I know some of you will think this is way too late for an exam. But you know, there are
+
+554
+00:59:09,350 --> 00:59:15,910
+others who might be really owls and not those early birds. And perhaps for them, it's then
+
+555
+00:59:15,910 --> 00:59:21,820
+more convenient. But there's literally nothing I can do about this. And then there is another
+
+556
+00:59:21,820 --> 00:59:28,800
+exam a 60 minute exam just for the lecture entrepreneurship and this is already earlier
+
+557
+00:59:28,800 --> 00:59:36,620
+because we typically have quite a lot of exchange students in this they typically need to go or want
+
+558
+00:59:36,620 --> 00:59:43,080
+to go back home towards the end of the year and so we try to make it earlier then it even had to
+
+559
+00:59:43,080 --> 00:59:48,120
+be on a friday and i know that friday nights should be reserved for something else in your
+
+560
+00:59:48,120 --> 00:59:57,820
+student life again no discretion on my end even later from seven to eight at night also on site
+
+561
+00:59:57,820 --> 01:00:09,340
+i apologize honestly it is what it is um we all get some rooms we all distribute you across rooms
+
+562
+01:00:09,340 --> 01:00:16,480
+we don't know yet because um it always depends on how many students are in which type of
+
+563
+01:00:16,480 --> 01:00:25,520
+lecture room and where can we cut the alphabet best. We'll send out emails probably like one
+
+564
+01:00:25,520 --> 01:00:33,060
+week ahead of the exam. These emails will go out through like the regular class roaster on TUM
+
+565
+01:00:33,060 --> 01:00:39,920
+online and we'll also announce this on Moodle where your exam will take place depending on
+
+566
+01:00:39,920 --> 01:00:47,190
+your family name basically. Next point, this is particularly important for everyone who's
+
+567
+01:00:47,190 --> 01:00:54,180
+new to TUM. Those who have been at TUM for a while, you might know this. Being registered
+
+568
+01:00:54,180 --> 01:01:01,990
+for class is not enough for taking the exam. You need, on top of that, to register for the exam.
+
+569
+01:01:02,250 --> 01:01:09,550
+If you have to do the exam anyway, you can already register now, but you have to register
+
+570
+01:01:09,550 --> 01:01:19,870
+by december 1st um if you are not registered then it's highly likely that your exam just won't count
+
+571
+01:01:19,870 --> 01:01:26,310
+if you decide to register uh like a couple of minutes before the deadline and there is a
+
+572
+01:01:26,310 --> 01:01:33,790
+technological issue then please you know make a screenshot and um then there are others who decide
+
+573
+01:01:33,790 --> 01:01:39,510
+on this again you know i have lots of freedom lots of autonomy but not with respect to exams
+
+574
+01:01:39,510 --> 01:01:46,430
+and then there is our our internal examination board that will look into this but you know the
+
+575
+01:01:46,430 --> 01:01:52,740
+easiest thing is just to register for the bloody exam because you know it's not that we all come
+
+576
+01:01:52,740 --> 01:01:59,580
+to your apartment knock on the doors and force you to come to the lecture hall for the exam
+
+577
+01:01:59,580 --> 01:02:07,070
+if you don't show up well you don't show up right but not having registers is like the
+
+578
+01:02:07,070 --> 01:02:11,810
+error of commission which which would be of mission which would be which would be worse here
+
+579
+01:02:11,810 --> 01:02:21,140
+okay now i've been the bearer of bad news i'll just pause for a second let you digest this
+
+580
+01:02:21,140 --> 01:02:30,980
+and i very timidly look around and i'm asking if there are any questions right now on this
+
+581
+01:02:30,980 --> 01:02:42,220
+you're still in shock in horror nobody protested so far you seem to be a cohort that has been
+
+582
+01:02:42,220 --> 01:03:02,270
+through a lot and okay yes and you have to shout so that i can hear you no no but for those who
+
+583
+01:03:02,270 --> 01:03:09,140
+are enrolled in the master and management they have to take it so for them it's mandatory for
+
+584
+01:03:09,140 --> 01:03:14,400
+you it would depend on your specific degree whether you just need credits for entrepreneurship
+
+585
+01:03:14,400 --> 01:03:19,690
+three ECTS or if you want the credits for entrepreneurial strategic international
+
+586
+01:03:19,690 --> 01:03:28,670
+management that's six ECTS but that's a great question for clarification thank you okay then
+
+587
+01:03:28,670 --> 01:03:38,860
+I'll just go on and information about the exam we will have a Q&A session in the very last session
+
+588
+01:03:38,860 --> 01:03:43,360
+but there are a couple of things where I think it could already be helpful now and by the way all
+
+589
+01:03:43,360 --> 01:03:48,720
+the slides are up on Moodle I mean feel free to take as many photos as you want to as long as
+
+590
+01:03:48,720 --> 01:03:53,620
+there are no other students on your photo, but there should be no need to take a photo.
+
+591
+01:03:54,560 --> 01:04:04,270
+So we often speak about multiple choice exams. Legally, technically, you'll have single choice
+
+592
+01:04:04,270 --> 01:04:10,780
+questions. So this means, and I have an example on the next slide, you'll get one question with
+
+593
+01:04:10,780 --> 01:04:19,470
+multiple answers and you have to pick the best or the right answer out of those. It's a closed
+
+594
+01:04:19,470 --> 01:04:25,150
+book exams so there are no additional materials that you can bring and what is relevant well
+
+595
+01:04:25,150 --> 01:04:34,210
+obviously the lecture the slides my explanations the guest lecturers but i'm not asking you
+
+596
+01:04:34,210 --> 01:04:41,580
+precise statistics so i'm not asking you what is the percentage of germans that think that
+
+597
+01:04:41,580 --> 01:04:50,840
+entrepreneurship is feasible is it 6.2 is it 18.3 i'm not asking you these details but when i'm
+
+598
+01:04:50,840 --> 01:04:56,760
+presenting statistics when i'm presenting graphs then you should try to get like the overall idea
+
+599
+01:04:56,760 --> 01:05:02,080
+of what those graphs depict i think i mean i see some of you nodding you're in your master's
+
+600
+01:05:02,080 --> 01:05:08,220
+program i guess that this is something that you're used to and then also you might want to look in
+
+601
+01:05:08,220 --> 01:05:14,300
+the old exams they are not up yet by the way we typically only post them a couple of years a
+
+602
+01:05:14,300 --> 01:05:20,460
+couple of weeks after the master has started so that you do them as a real training and not
+
+603
+01:05:20,460 --> 01:05:26,650
+anticipating and before we've covered the class okay last session i've spoken about this and then
+
+604
+01:05:26,650 --> 01:05:33,210
+and this is really important for me because i want to create an inclusive climate there might be
+
+605
+01:05:33,210 --> 01:05:42,540
+people in the room there might be people joining us from home who have certain conditions and that
+
+606
+01:05:42,540 --> 01:05:49,660
+would give them the right to have specific conditions in the exam to have more time
+
+607
+01:05:49,660 --> 01:05:56,680
+this could be anything that would count as a disability but it could also be something else
+
+608
+01:05:56,680 --> 01:06:03,870
+you're in a master's program so you already might have had this in the past if this is the case I
+
+609
+01:06:04,040 --> 01:06:07,320
+I'm totally happy to accommodate for this.
+
+610
+01:06:07,530 --> 01:06:10,430
+But again, it's not me who makes the decision.
+
+611
+01:06:10,670 --> 01:06:14,130
+Remember, lots of autonomy, but not for exams.
+
+612
+01:06:14,130 --> 01:06:19,630
+So if this is the case, if you need more time or something else,
+
+613
+01:06:19,930 --> 01:06:23,530
+in German this has the fancy word of Nachteilsausgleich.
+
+614
+01:06:23,710 --> 01:06:26,750
+If you think that, you know, you need some sort of accommodation,
+
+615
+01:06:27,350 --> 01:06:32,330
+then please reach out to, well, our school or your school.
+
+616
+01:06:32,750 --> 01:06:34,510
+Ask them to process the paperwork.
+
+617
+01:06:34,910 --> 01:06:41,070
+then make us aware of this as soon as you send us the paperwork we'll make sure that you'll have the
+
+618
+01:06:41,070 --> 01:06:51,360
+best possible conditions but we need this paperwork okay now um how would the format look like um
+
+619
+01:06:52,230 --> 01:06:59,980
+so i said i'll sometimes just say multiple choice exam it's a single choice exam um and this is just
+
+620
+01:06:59,980 --> 01:07:06,710
+a screenshot from one of our old exams what can be a first mover advantage and then you'll see four
+
+621
+01:07:06,710 --> 01:07:13,590
+different answers a entrepreneurs can be certain about the technology b the size of the market is
+
+622
+01:07:13,590 --> 01:07:21,650
+predictable c entrepreneurs can secure important supplier and distributor channels d entrepreneurs
+
+623
+01:07:21,650 --> 01:07:28,480
+can form joint ventures with firms offering similar products shall we do a quick test
+
+624
+01:07:28,480 --> 01:07:32,960
+who would say and i know we haven't spoken about this we haven't spoken about any content
+
+625
+01:07:32,960 --> 01:07:43,060
+yet but we'll we'll get there who says it's a no one who says it's b no one who says it's c
+
+626
+01:07:43,060 --> 01:07:53,860
+quite a lot of hands coming up who says it's d so you're right it's c and everybody who has voted
+
+627
+01:07:54,480 --> 01:08:02,070
+has done and and before you ask me this is not the typical level of difficulty i i wanted to have
+
+628
+01:08:02,070 --> 01:08:10,560
+a success chance early on but all of you who've raised their hands you've done something right
+
+629
+01:08:10,560 --> 01:08:19,440
+because what you already might anticipate the worst thing you can do is not to do anything
+
+630
+01:08:19,440 --> 01:08:26,820
+why because we don't deduct points so if you had said oh this is a and and you're certain about
+
+631
+01:08:26,820 --> 01:08:33,390
+this i mean then go for bloody a although you might not be like 100 sure the worst thing you
+
+632
+01:08:33,390 --> 01:08:39,470
+can do is to leave a question blank so no points deducted you'll only get points for the right
+
+633
+01:08:39,470 --> 01:08:45,440
+answer oh and what also would be stupid if you if you check two answers right because then you also
+
+634
+01:08:45,440 --> 01:08:51,440
+don't get any points but we'll do a little quiz questions um at the beginning of each and every
+
+635
+01:08:51,440 --> 01:08:58,480
+lecture i know some of you have probably lots of experiences with these types of exams others might
+
+636
+01:08:58,480 --> 01:09:06,760
+rather have those long written exams um without the exposure to multiple choice questions and i
+
+637
+01:09:06,760 --> 01:09:11,940
+want you all to be at the same level when it's time for the exam but i think the most important
+
+638
+01:09:11,940 --> 01:09:22,680
+strategy is always go for an answer okay um so format on tium tutor will be the same but we are
+
+639
+01:09:22,680 --> 01:09:30,390
+not working with ai generated questions previous exams will put them up one super common question
+
+640
+01:09:30,390 --> 01:09:40,000
+that i do get is but in the old exam from four years ago there was this guest lecture by i don't
+
+641
+01:09:40,000 --> 01:09:50,020
+know person xyz and we didn't even have this guest lecture yeah it's not and i know again professors
+
+642
+01:09:50,020 --> 01:09:59,200
+might handle this differently i do like to update my classes so it's not the case that you have to
+
+643
+01:09:59,200 --> 01:10:04,600
+know all the questions from all the previous years, because sometimes, you know, when a topic
+
+644
+01:10:04,600 --> 01:10:09,500
+really doesn't fly, I skip it. I introduce something new. I have different guest lecturers.
+
+645
+01:10:09,740 --> 01:10:16,640
+I'll add new examples because something has happened. So those exams are more to help you
+
+646
+01:10:16,640 --> 01:10:25,670
+to train for the format, but they are not meant to be a recap of the session. This then is more
+
+647
+01:10:25,670 --> 01:10:28,420
+on TumTutor, right?
+
+648
+01:10:28,480 --> 01:10:30,600
+So it's not like, you know, at least in Germany,
+
+649
+01:10:30,720 --> 01:10:33,980
+like your exam for the Trivus license
+
+650
+01:10:33,980 --> 01:10:35,220
+where there's like a catalog.
+
+651
+01:10:35,640 --> 01:10:37,200
+The old exams are not a catalog.
+
+652
+01:10:37,440 --> 01:10:38,140
+They are examples.
+
+653
+01:10:39,010 --> 01:10:39,210
+Okay?
+
+654
+01:10:41,840 --> 01:10:42,670
+Okay.
+
+655
+01:10:43,670 --> 01:10:45,600
+I think we're approachable.
+
+656
+01:10:45,740 --> 01:10:48,240
+TumTutor has to be approachable because it's an AI tool.
+
+657
+01:10:48,240 --> 01:10:52,740
+But we've also put out there documents with,
+
+658
+01:10:52,740 --> 01:10:54,500
+a document with FAQs.
+
+659
+01:10:54,740 --> 01:10:57,380
+You might find some of your questions addressed already.
+
+660
+01:10:57,800 --> 01:11:03,080
+And also, I really do invite you to talk to each other in the lecture hall.
+
+661
+01:11:05,770 --> 01:11:06,630
+Additional literature.
+
+662
+01:11:08,110 --> 01:11:13,230
+For the exam, it really matters what happens in the classroom.
+
+663
+01:11:13,720 --> 01:11:15,030
+It doesn't have to stay in the classroom.
+
+664
+01:11:15,250 --> 01:11:16,050
+We're not the fight club.
+
+665
+01:11:16,310 --> 01:11:18,210
+You can speak to others about this.
+
+666
+01:11:18,210 --> 01:11:24,490
+But it's not that you have to consult additional materials outside of the classroom.
+
+667
+01:11:24,830 --> 01:11:27,480
+Still, some of you might want to do that.
+
+668
+01:11:27,840 --> 01:11:34,240
+And this is why I thought I would just recommend to you two books that I think might be helpful.
+
+669
+01:11:34,640 --> 01:11:38,560
+One is like a standard classic textbook on entrepreneurship.
+
+670
+01:11:38,960 --> 01:11:43,820
+I've been also to some extent inspired by this to take you through the entire process.
+
+671
+01:11:44,380 --> 01:11:46,500
+It's already the 12th edition.
+
+672
+01:11:46,500 --> 01:11:52,320
+So this tells you a lot about the book for a subject that is as young as entrepreneurship is.
+
+673
+01:11:53,080 --> 01:11:56,680
+The next book, well, I'm one of the co-authors.
+
+674
+01:11:56,900 --> 01:11:59,660
+It's a very different format compared to other textbooks.
+
+675
+01:12:00,300 --> 01:12:06,020
+Jointly with co-authors, we've tried to condense our insights
+
+676
+01:12:06,020 --> 01:12:08,580
+into really very simple rules,
+
+677
+01:12:09,140 --> 01:12:13,040
+very simple explanations of different phenomena.
+
+678
+01:12:13,040 --> 01:12:16,080
+And it's also free to download.
+
+679
+01:12:16,880 --> 01:12:19,770
+And I think you'll find the link on Moodle as well, right?
+
+680
+01:12:21,340 --> 01:12:25,120
+But you can read it, quarterly invite it.
+
+681
+01:12:25,360 --> 01:12:26,740
+No need to do it, though.
+
+682
+01:12:27,920 --> 01:12:31,330
+Okay, additionally, questions, Tom Tudor, forums.
+
+683
+01:12:32,170 --> 01:12:37,180
+If it's about legal details, I just have to ask you to talk to the school.
+
+684
+01:12:37,550 --> 01:12:44,450
+Again, remember what I said, lots of autonomy, discretion in most of the things related to my job, not so much for the exam.
+
+685
+01:12:46,650 --> 01:12:53,970
+I'll pause for another time and just give you the chance to digest and ask questions.
+
+686
+01:12:55,640 --> 01:12:58,260
+Yes, please.
+
+687
+01:12:58,260 --> 01:13:11,250
+This is a great question. Thank you for giving me the chance to clarify.
+
+688
+01:13:11,830 --> 01:13:22,250
+So if you want to take the exam, entrepreneurial, strategic and international management, the question was, is it 60 minute break, 60 minute?
+
+689
+01:13:22,250 --> 01:13:34,120
+No, you have a total 120 minutes and you get the two exams at the beginning and then you work your way through the exam and you can do one question here, one question there.
+
+690
+01:13:34,600 --> 01:13:40,020
+Not sure if this is the smartest way, but, you know, you figure it out or you work through one and then the other one.
+
+691
+01:13:40,800 --> 01:13:45,560
+I think you can start with mine, actually, but no, no, it's your choice.
+
+692
+01:13:46,240 --> 01:13:54,850
+And also, and just building on your question for passing the exam or for getting the grades,
+
+693
+01:13:55,730 --> 01:13:58,700
+we all actually combine all the points.
+
+694
+01:13:59,160 --> 01:14:02,600
+So in my exam, you'll have 35 questions.
+
+695
+01:14:02,600 --> 01:14:08,310
+And Thomas or whoever is doing the lecture this year, I think it's an adjunct, you also
+
+696
+01:14:08,310 --> 01:14:09,810
+have 35 questions.
+
+697
+01:14:10,130 --> 01:14:10,800
+Check with them.
+
+698
+01:14:11,270 --> 01:14:13,170
+I'm just guessing from the last semesters.
+
+699
+01:14:13,630 --> 01:14:15,710
+So in total, you have 70 questions.
+
+700
+01:14:16,450 --> 01:14:23,670
+And when we do the math, and this is all, again, regulated by the TUM exam regulations,
+
+701
+01:14:24,110 --> 01:14:30,050
+then we assume that this has been an exam with in total 70 points.
+
+702
+01:14:31,490 --> 01:14:32,320
+Okay?
+
+703
+01:14:32,620 --> 01:14:33,960
+But this is an important question.
+
+704
+01:14:34,080 --> 01:14:35,100
+Thank you for raising it.
+
+705
+01:14:36,460 --> 01:14:37,100
+Yes, please.
+
+706
+01:14:37,100 --> 01:14:51,580
+So, okay.
+
+707
+01:14:51,950 --> 01:14:56,730
+Now, this is a layer of complexity that I might not have addressed yet.
+
+708
+01:14:57,150 --> 01:14:59,670
+So you can take just my exam.
+
+709
+01:14:59,670 --> 01:15:07,530
+You can take the two exams for getting an overall grade in entrepreneurial, strategic, and international management.
+
+710
+01:15:08,310 --> 01:15:14,290
+And then I only have limited information on this because this year this is an adjunct.
+
+711
+01:15:14,930 --> 01:15:21,170
+You could also take, and this might be relevant for some in particular exchange students,
+
+712
+01:15:21,790 --> 01:15:25,690
+my entrepreneurship exam, getting one grade in entrepreneurship.
+
+713
+01:15:25,690 --> 01:15:32,380
+and then you need a separate grade on strategic and international management and then you need
+
+714
+01:15:32,380 --> 01:15:41,450
+to sign up for both exams separately honestly this is a handful of students each and every year who
+
+715
+01:15:41,450 --> 01:15:49,230
+we have to have this set up and I think these are exclusively exchange students this might apply to
+
+716
+01:15:49,230 --> 01:15:57,190
+you but it happens rarely did that answer the question excellent then I think I've seen another
+
+717
+01:15:57,190 --> 01:16:08,290
+Yes, please. No, I think I can say that at no public university in Germany, we're allowed to
+
+718
+01:16:08,290 --> 01:16:16,910
+grade along a curve. I've had this when I taught abroad, but never in Germany. We have, you know,
+
+719
+01:16:16,910 --> 01:16:26,680
+lots of autonomy, not for exams. We have actually quite specific rules with how many percentages
+
+720
+01:16:26,680 --> 01:16:34,560
+of right answers you get which type of grade and then on top of that there is an indexation clause
+
+721
+01:16:34,560 --> 01:16:40,300
+if you're not doing that well but but i hope that this won't apply to this room but if you're not
+
+722
+01:16:40,300 --> 01:16:47,260
+doing that well then we again adjust the percentages and the grades again according to
+
+723
+01:16:47,260 --> 01:16:56,440
+exam regulations. So you're cordially invited to read this up in our regulations. We also always
+
+724
+01:16:56,440 --> 01:17:03,260
+publish the key, how we grade it for the exam and for the exam review. But there's definitely
+
+725
+01:17:03,260 --> 01:17:08,540
+no grading on the curve. And to my understanding, this would even be illegal at public German
+
+726
+01:17:08,540 --> 01:17:29,540
+universities. Yes, please. This is something I don't know. I mean, you want to get the I mean,
+
+727
+01:17:29,540 --> 01:17:35,980
+for everyone the question is what do i recommend to exchange students i think this is a discussion
+
+728
+01:17:35,980 --> 01:17:41,720
+you need to have with your home university if they want you to present separate grades for
+
+729
+01:17:41,720 --> 01:17:47,600
+entrepreneurship and strategic management or if they say they want to have a combined grade and
+
+730
+01:17:47,600 --> 01:17:59,480
+i've had both cases in the past so it depends on your university yes please go ahead then you
+
+731
+01:17:59,480 --> 01:18:07,870
+probably better call them yeah i'm sorry i mean you know i i hardly know the rules for my own
+
+732
+01:18:07,870 --> 01:18:14,560
+university let alone I'm really sorry but this is then something and this applies for everyone
+
+733
+01:18:14,560 --> 01:18:29,780
+who might be more of a special case always check back with your home institutions okay yeah thank
+
+734
+01:18:29,780 --> 01:18:36,670
+you for for raising this awareness for the courses you have to enroll for both courses if you want to
+
+735
+01:18:36,670 --> 01:18:43,680
+get the materials right so our Moodle course is our Moodle course I would assume there is a Moodle
+
+736
+01:18:43,680 --> 01:18:50,310
+course also for strategic and international okay i can see you're not because i don't know it's it's
+
+737
+01:18:50,310 --> 01:18:54,950
+the person who's doing it this year it's the first time that they are doing this so i typically
+
+738
+01:18:54,950 --> 01:18:59,690
+always have um checks with thomas but i don't know this person so there are two separate modal
+
+739
+01:18:59,690 --> 01:19:06,610
+courses two separate sets of materials that's fine but for the exam you always need to check
+
+740
+01:19:06,610 --> 01:19:38,090
+with your home institution yes please so you're uh you're your fellow student probably from the
+
+741
+01:19:38,090 --> 01:19:48,170
+management asked how is the grading done and um i i think i i mentioned this so we'll just do the
+
+742
+01:19:48,170 --> 01:19:58,280
+grading as if it had been an exam with 70 questions and out of those 70 questions 35 come from me 35
+
+743
+01:19:58,280 --> 01:20:03,180
+come from strategic management through international management and then they're
+
+744
+01:20:03,180 --> 01:20:09,630
+pool together and we all say, oh, you have 60 points, 60 questions, right? Well, you personally,
+
+745
+01:20:09,750 --> 01:20:20,320
+probably 70. And then we calculate the grade based on TUM regulations. I think I've seen one
+
+746
+01:20:20,320 --> 01:20:34,330
+more hand. Yes, please. So your student, your fellow student has probably made traumatizing
+
+747
+01:20:34,330 --> 01:20:43,330
+experiences in other multiple choice exams, but we only give you positive points, credits. However,
+
+748
+01:20:44,460 --> 01:20:50,760
+Okay, so one thing I should mention about those TUM regulations, and please don't ask me in details about the indexation clause.
+
+749
+01:20:50,760 --> 01:21:09,500
+So if all goes well and you're all performing fantastically, then the amount of questions you need to get right is then 60% and not 50% because we account for this chance that you just guess, right?
+
+750
+01:21:09,500 --> 01:21:19,100
+And then if people score not so well, then there's this indexation clause and this goes down.
+
+751
+01:21:19,180 --> 01:21:21,400
+But, you know, this shouldn't be your ambition, right?
+
+752
+01:21:22,110 --> 01:21:29,890
+But, I mean, no, there is no negative points, but it's also not the 50% threshold that then you might know from your more traumatizing exams.
+
+753
+01:21:31,510 --> 01:21:31,750
+Okay.
+
+754
+01:21:32,650 --> 01:21:37,380
+Now, we've spoken a lot about different topics.
+
+755
+01:21:37,380 --> 01:21:44,310
+I just quickly thought that I also want us to get going more thinking about entrepreneurship.
+
+756
+01:21:45,010 --> 01:21:51,830
+And what I have here for you is the cover of the textbook that I recommended to you earlier,
+
+757
+01:21:52,050 --> 01:21:59,120
+the Hissrich cover. But this is the cover from a previous edition. And I think this is a great
+
+758
+01:21:59,120 --> 01:22:07,580
+cover. Why? Because I think when we look at this picture, at this photo, and think about what does
+
+759
+01:22:07,580 --> 01:22:14,020
+entrepreneurship mean, then I do think that this opens up a metaphor around entrepreneurship that
+
+760
+01:22:14,020 --> 01:22:22,700
+can be highly insightful. And now my question for you is, when you look at this, what do you see?
+
+761
+01:22:22,900 --> 01:22:30,760
+Where do you see connections to entrepreneurship? It's about getting to the top. That's obviously
+
+762
+01:22:30,760 --> 01:22:36,060
+something I guess most of us would connect to entrepreneurship. Is there anything else?
+
+763
+01:22:36,610 --> 01:22:37,190
+Yes, please.
+
+764
+01:22:38,290 --> 01:22:40,390
+It's about teamwork, yeah.
+
+765
+01:22:40,590 --> 01:22:44,410
+I mean, you see those climbers working together,
+
+766
+01:22:44,410 --> 01:22:50,930
+although now you seem to be a very positive, socially oriented person.
+
+767
+01:22:51,230 --> 01:22:55,630
+I also had people in this very class that said,
+
+768
+01:22:55,890 --> 01:22:58,250
+oh, no, no, this is not about teamwork.
+
+769
+01:22:58,490 --> 01:22:59,450
+This is competition.
+
+770
+01:22:59,810 --> 01:23:03,990
+And this person wants to prevent the other person from climbing the mountain.
+
+771
+01:23:04,090 --> 01:23:06,670
+I think, indeed, and probably you are also a mountain climber.
+
+772
+01:23:06,890 --> 01:23:07,730
+I agree.
+
+773
+01:23:07,830 --> 01:23:14,370
+I also think it's teamwork, but interpretations can differ, and I do think there is a notion
+
+774
+01:23:14,370 --> 01:23:16,230
+of competition in entrepreneurship as well.
+
+775
+01:23:20,470 --> 01:23:26,280
+Now, what your colleague said, not many people make it to the top, and you spoke about getting
+
+776
+01:23:26,280 --> 01:23:27,060
+to the top.
+
+777
+01:23:27,060 --> 01:23:33,920
+I mean, you're all, like, young and sporty, but still, this is challenging, right?
+
+778
+01:23:34,000 --> 01:23:39,880
+It's not just something where, you know, we go on a walk Sunday after lunch, right?
+
+779
+01:23:40,140 --> 01:23:41,160
+This is challenging.
+
+780
+01:23:41,600 --> 01:23:45,820
+This probably takes lots of preparation, lots of dedication.
+
+781
+01:23:46,520 --> 01:23:48,460
+Not everybody will make it to the top.
+
+782
+01:23:48,660 --> 01:23:52,300
+And, you know, you might realize you need to turn around.
+
+783
+01:23:52,480 --> 01:23:56,480
+And then, and I don't want to go too much into like the sad side of the metaphor,
+
+784
+01:23:56,480 --> 01:24:02,600
+but we sometimes do read about people having accidents in the mountains, right?
+
+785
+01:24:02,780 --> 01:24:05,170
+So it is risky.
+
+786
+01:24:06,380 --> 01:24:07,870
+Anything else that you see?
+
+787
+01:24:09,000 --> 01:24:09,640
+Yes, please.
+
+788
+01:24:24,680 --> 01:24:25,500
+Oh, absolutely.
+
+789
+01:24:25,600 --> 01:24:26,900
+It's like an iceberg, right?
+
+790
+01:24:27,040 --> 01:24:34,400
+you just see the tip so you see the success but you don't necessarily see what did it take them
+
+791
+01:24:34,400 --> 01:24:40,000
+how long did they have to work on this to be able to make the journey thank you so much for sharing
+
+792
+01:24:40,000 --> 01:25:05,920
+this yes please so your colleague mentions that um the actual climber here is completely in black so
+
+793
+01:25:05,920 --> 01:25:12,400
+it basically could be everybody right and this also means everybody of you who goes on this
+
+794
+01:25:12,400 --> 01:25:18,820
+journey and it's not necessarily about the person per se but it's more about the journey that this
+
+795
+01:25:18,820 --> 01:25:24,900
+person has made and you know perhaps this is like a pioneer who is uh the first person ever on this
+
+796
+01:25:24,900 --> 01:25:45,530
+specific peak yes please in the far back so this is a very thoughtful comment from your colleague
+
+797
+01:25:45,530 --> 01:25:50,800
+that um climbing this mountain as well as entrepreneurship could be about responsibility
+
+798
+01:25:50,800 --> 01:25:58,040
+so you really have to think about what you're doing and it's beyond just you climbing this
+
+799
+01:25:58,040 --> 01:26:03,990
+mountain but it's also involving others and there might be consequences for others anything else
+
+800
+01:26:03,990 --> 01:26:13,190
+yes please yeah the view is fantastic at the top that's probably in both cases why we do this
+
+801
+01:26:13,190 --> 01:26:27,160
+yes please your colleague mentions a super important point and this will come up over and
+
+802
+01:26:27,160 --> 01:26:35,670
+over again across the lecture the path might not be entirely clear there might be some ways to
+
+803
+01:26:35,670 --> 01:26:42,090
+climb that look easier there are others that might be steeper often this is really shrouded
+
+804
+01:26:42,090 --> 01:26:47,810
+in uncertainty and when you are a pioneer and when you're the first person climbing a mountain
+
+805
+01:26:47,810 --> 01:26:53,890
+you just cannot really know what is the best approach and what is the best route that you
+
+806
+01:26:53,890 --> 01:27:00,490
+could take and this also is true for entrepreneurship at least when you're in a domain where there is no
+
+807
+01:27:00,490 --> 01:27:07,150
+precedent where you have to think about the route that eventually you'll be taking and this notion
+
+808
+01:27:07,150 --> 01:27:13,910
+of uncertainty and that the whole journey often is covered in uncertainty I also do think that
+
+809
+01:27:13,910 --> 01:27:21,490
+the clouds could be a symbol for this right that often when you're at the foot of a hill or a
+
+810
+01:27:21,490 --> 01:27:30,160
+mountain you don't necessarily see the top and vice versa so you might not always be able to have
+
+811
+01:27:30,160 --> 01:27:37,370
+the full projection of what is going on and uncertainty is one of the core characteristics
+
+812
+01:27:37,370 --> 01:27:43,230
+of the entrepreneurial journey and we'll actually look into this across the sessions and how
+
+813
+01:27:43,230 --> 01:27:51,840
+entrepreneurs deal with that. Now I thought you know we're a lecture at a university and so there
+
+814
+01:27:51,840 --> 01:27:57,160
+should be a definition and this is why i want to offer one definition of entrepreneurship but what
+
+815
+01:27:57,160 --> 01:28:03,700
+you'll also notice when we'll now go through this definition that perhaps the definition has more of
+
+816
+01:28:03,700 --> 01:28:09,220
+those elements that we've just discussed about climbing a mountain and it has less of the elements
+
+817
+01:28:09,220 --> 01:28:17,460
+of actually founding a startup this is one of the probably best known definitions in entrepreneurship
+
+818
+01:28:17,460 --> 01:28:32,680
+Shane and Wencott are the founding fathers of modern entrepreneurship research, and they suggest that entrepreneurship should be the activity that involves the discovery, evaluation, and exploitation of opportunities, and it's about creating something new.
+
+819
+01:28:32,970 --> 01:28:43,300
+But then the new things that you could create are multiple, and they suggest that entrepreneurs do that by mobilizing resources.
+
+820
+01:28:43,300 --> 01:28:46,640
+So it's not necessarily about starting a startup.
+
+821
+01:28:47,040 --> 01:28:52,460
+You can be an entrepreneur when you're launching a new product within your established company.
+
+822
+01:28:52,780 --> 01:29:01,780
+You can be an entrepreneur when you're working on a campaign, stepping up, taking responsibility for your community, for your university.
+
+823
+01:29:02,420 --> 01:29:06,120
+Entrepreneurship can really include a variety of different things.
+
+824
+01:29:06,120 --> 01:29:13,800
+But what it always includes is discovering opportunities, evaluating them, exploiting them and working with resources.
+
+825
+01:29:14,420 --> 01:29:28,860
+And now, if you had a chance to remember what I said about the entrepreneurial journey that we'll cover in this lecture, then you'll realize that all of these elements will actually also come up in our journey across the term.
+
+826
+01:29:28,860 --> 01:29:37,740
+Um, I just thought that I would want to give you some insights into how is entrepreneurship
+
+827
+01:29:37,740 --> 01:29:39,340
+happening across the globe.
+
+828
+01:29:39,580 --> 01:29:40,180
+No worries.
+
+829
+01:29:40,340 --> 01:29:45,460
+I'm not going through all the different countries, reading out all the different scores.
+
+830
+01:29:45,660 --> 01:29:53,580
+I just wanted to give you a feeling that entrepreneurship and entrepreneurial activities can look vastly
+
+831
+01:29:53,580 --> 01:29:55,060
+different across the globe.
+
+832
+01:29:55,060 --> 01:29:59,960
+And this is also why at the beginning of the lecture, I invited every one of you to share
+
+833
+01:29:59,960 --> 01:30:04,340
+their perspectives, in particular when you're perhaps from a different country or you've lived
+
+834
+01:30:04,340 --> 01:30:09,780
+in a different country, because entrepreneurship can mean different things. Now, what do we see
+
+835
+01:30:09,780 --> 01:30:16,200
+here? We see here two different numbers that we typically, at least when we have economists
+
+836
+01:30:16,200 --> 01:30:22,020
+monitoring entrepreneurship, take into account. It's the TRA. That's the total early stage
+
+837
+01:30:22,020 --> 01:30:31,860
+entrepreneurial activity. This is about people or adults in a country that are working on starting
+
+838
+01:30:31,860 --> 01:30:37,880
+a new business. And then we have established business ownership. So these are people who have
+
+839
+01:30:37,880 --> 01:30:44,460
+businesses for more than a decade, sometimes even much longer. And you see, you know, there are
+
+840
+01:30:44,460 --> 01:30:51,900
+countries that are really piking in entrepreneurship. And then I think for Germany, I've given you the
+
+841
+01:30:51,900 --> 01:30:59,520
+numbers here both the TR and the and the established business ownership rates are not that big
+
+842
+01:30:59,520 --> 01:31:06,900
+and why is that often you have to distinguish between the economic situation of a country
+
+843
+01:31:06,900 --> 01:31:14,550
+in Germany typically lots of like innovative activities also happen in established companies
+
+844
+01:31:14,550 --> 01:31:21,670
+entrepreneurship can be something that you do based on an amazing opportunity in many countries
+
+845
+01:31:21,670 --> 01:31:26,710
+it's actually not. In many countries, entrepreneurship is about starting a little
+
+846
+01:31:26,710 --> 01:31:34,690
+business, doing something to make a living. I think eventually, entrepreneurship can provide
+
+847
+01:31:34,690 --> 01:31:40,330
+everything, right? It can provide you with the basis for making a living. It can provide you
+
+848
+01:31:40,330 --> 01:31:47,590
+with an opportunity of seeing something bigger and making it happen. It can help you to express
+
+849
+01:31:47,590 --> 01:31:55,540
+you who you are and while at the same time helping us as an economy which i think is also in current
+
+850
+01:31:55,540 --> 01:32:03,510
+times something that we really have to look for and we'll speak about um the economic role of
+
+851
+01:32:03,510 --> 01:32:09,330
+entrepreneurship then tomorrow now we have a couple of leftover slides today this might happen
+
+852
+01:32:09,330 --> 01:32:15,950
+in a couple of sessions what i promise to do i'll never run over time so for today let's call it a
+
+853
+01:32:15,950 --> 01:32:21,750
+day. Thank you so much for joining the lecture. I'm really looking forward to the sessions with you.

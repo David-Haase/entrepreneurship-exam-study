@@ -16,7 +16,7 @@ import { recordedPractices } from "./records.ts";
 import { isUnseen, reviewRequested } from "./scheduling.ts";
 import type { ActiveCard } from "./session.ts";
 import { choiceShortcutKey } from "./shortcuts.ts";
-import { primarySlide, resolveCitations, type Citations } from "./sources.ts";
+import { hasPreviewSource, resolveCitations, type Citations } from "./sources.ts";
 import type {
   CardContext,
   DeepReadonly,
@@ -221,6 +221,7 @@ function selectFigure(question: Question) {
 
 function selectLectureLabel(question: Question, course: Pick<CourseLabels, "lectureNames">): string {
   if (question.lecture <= 0) return lectureDisplayName(course, question.lecture);
+  if (question.kind === "recording") return `Session ${String(question.lecture)}`;
   const page = lecturePage(question);
   return `Lecture ${String(question.lecture)}${page < Number.MAX_SAFE_INTEGER ? ` · Slide ${String(page)}` : ""}`;
 }
@@ -255,7 +256,7 @@ export function selectCardView(card: ActiveCard, options: CardViewOptions): Card
       { answered, selected: contextSelected(context), shortcuts: options.shortcuts }
     )
   );
-  const canPeek = !answered && primarySlide(citations) !== null;
+  const canPeek = !answered && hasPreviewSource(citations);
   const assisted = context.kind === "session" && options.study.pendingPeeks[question.id] === true;
   return {
     questionId: question.id,

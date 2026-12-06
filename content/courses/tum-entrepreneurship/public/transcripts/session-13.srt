@@ -1,0 +1,2619 @@
+1
+00:00:06,430 --> 00:00:15,350
+morning everyone and welcome to what you won't believe is our last tuesday morning session
+
+2
+00:00:15,350 --> 00:00:22,960
+um today we still have a couple of leftovers from the last session on entrepreneurial teams
+
+3
+00:00:22,960 --> 00:00:27,200
+a couple of things i really want to point out because i think that the collaboration in those
+
+4
+00:00:27,200 --> 00:00:34,070
+teams is really very special and might be something that hopefully many of you can take out
+
+5
+00:00:34,950 --> 00:00:41,810
+of the lecture if ever you come in a situation to start your business in a team and and then we have
+
+6
+00:00:42,450 --> 00:00:49,570
+a couple of slides on growth i know that those of you who are in this mixed module you also hear a
+
+7
+00:00:49,570 --> 00:00:55,970
+lot about growth from the strategy perspective but i want to complement this by giving you the
+
+8
+00:00:55,970 --> 00:01:04,890
+entrepreneurship perspective to growth so um where we've left off last time when we met was um we
+
+9
+00:01:04,890 --> 00:01:07,330
+We spoke about entrepreneurial teams.
+
+10
+00:01:07,330 --> 00:01:13,510
+We spoke about different compositions based on strong and weak ties.
+
+11
+00:01:13,510 --> 00:01:21,170
+We said that no matter how your team looks like, it always depends on what you do to
+
+12
+00:01:21,170 --> 00:01:23,930
+achieve great outcomes.
+
+13
+00:01:23,930 --> 00:01:29,510
+And I hopefully made the point that it does make sense to reflect about your team collaboration,
+
+14
+00:01:29,510 --> 00:01:30,510
+your team cooperation.
+
+15
+00:01:30,510 --> 00:01:34,070
+We've introduced this notion of a team charter.
+
+16
+00:01:34,070 --> 00:01:46,350
+But when you think about entrepreneurial teams, in contrast to any other team, there is another layer of contracting that you should actually think about.
+
+17
+00:01:46,350 --> 00:02:01,750
+And this is the layer of equity distribution, because in an entrepreneurial team, you really have, on the one hand, the freedom, on the other hand, also the obligation and sometimes even the challenge to think about ownership, right?
+
+18
+00:02:01,790 --> 00:02:08,470
+Because it's about your venture and how you allocate ownership to the different team members.
+
+19
+00:02:08,850 --> 00:02:11,650
+So this is what we are jumping right now.
+
+20
+00:02:12,780 --> 00:02:23,650
+This equity distribution has been described as something that is really essential for entrepreneurial teams, even like the first deal that founders ever make.
+
+21
+00:02:24,720 --> 00:02:29,490
+Often teams just say, well, we'll do an equal split.
+
+22
+00:02:29,650 --> 00:02:33,450
+They don't take the time to reflect and to discuss this.
+
+23
+00:02:34,350 --> 00:02:40,660
+But if teams engage in negotiation, then often they are emotional.
+
+24
+00:02:40,980 --> 00:02:43,020
+They are sometimes even stressful.
+
+25
+00:02:43,020 --> 00:02:53,040
+And I have a couple of examples for you on the following slides where I hope that we jointly can step in the shoes of founders in different situations.
+
+26
+00:02:53,780 --> 00:03:05,330
+So that perhaps, although this is on paper, it's not about reality, it's not about talking about your baby, but I would hope that this helps you to anticipate some of the struggles.
+
+27
+00:03:06,870 --> 00:03:08,200
+And why is this important?
+
+28
+00:03:08,200 --> 00:03:26,980
+Well, I mean, on the one hand, it is, of course, about the money that if ever there is an exit, then the stake that you have is, of course, equivalent of the part that you might get based on the company's value.
+
+29
+00:03:27,140 --> 00:03:29,920
+But of course, it is also about power and control.
+
+30
+00:03:29,920 --> 00:03:38,930
+So it's something that is really very deep, very important to, I guess, all founders, right?
+
+31
+00:03:39,030 --> 00:03:41,730
+This is a highly sensitive topic.
+
+32
+00:03:42,650 --> 00:03:49,000
+So I have a couple of very, very simplistic scenarios.
+
+33
+00:03:49,480 --> 00:03:55,540
+And, you know, you can just assume for each and every scenario that I'll walk you through that everything else is equal.
+
+34
+00:03:55,540 --> 00:04:00,820
+and i just want you to think about is there one founder who should be the majority owner or is
+
+35
+00:04:00,820 --> 00:04:05,860
+there an equal split and of course in reality this is much more complex because it's not just
+
+36
+00:04:05,860 --> 00:04:14,100
+majority owner minority owner but it's different uh gaps between co-founders there can be different
+
+37
+00:04:14,100 --> 00:04:20,300
+voting rights there can be many other aspects but we just first want to get a feeling how this looks
+
+38
+00:04:20,300 --> 00:04:27,730
+like in real life. So we have two founders, A and B, and they have jointly developed their business
+
+39
+00:04:27,730 --> 00:04:35,590
+idea and are about to register their company. Who says A should be the majority owner? No one. Who
+
+40
+00:04:35,590 --> 00:04:42,710
+says B, there should be an equal split? Quite a lot of hands go up. Who says B should be the majority
+
+41
+00:04:42,710 --> 00:04:48,770
+owner? Again, no one. And I think that's a very classic situation where we would say from the
+
+42
+00:04:48,770 --> 00:04:55,810
+description we cannot really see a difference and if this is how founders in general perceive
+
+43
+00:04:55,810 --> 00:05:02,010
+the situation then an equal split could can be fine right I didn't want to say on the last slide
+
+44
+00:05:02,010 --> 00:05:08,290
+just because it's the typical approach it's wrong but then you should probably agree that it's you
+
+45
+00:05:08,290 --> 00:05:15,110
+know a joint development of the idea and you're now about to get started the two of you second
+
+46
+00:05:15,110 --> 00:05:20,730
+situation. Entrepreneur C is a first-time entrepreneur and D is a serial entrepreneur
+
+47
+00:05:20,730 --> 00:05:27,340
+who quits their previous venture to work for the startup. Who says C should be the majority owner?
+
+48
+00:05:28,730 --> 00:05:36,750
+No one. Who says it should be an equal split? Couple of hands go up. Who says D should be the
+
+49
+00:05:36,750 --> 00:05:44,530
+majority owner? And now some hands go up and like one hand very, very decisively. Now you already
+
+50
+00:05:44,530 --> 00:05:52,410
+see another layer to this and this is should you appreciate these experience right should you pay
+
+51
+00:05:52,410 --> 00:05:59,080
+him or her for this and should you factor in opportunity costs right if somebody quits their
+
+52
+00:05:59,080 --> 00:06:07,600
+job is this something that um should be should be somehow appreciated when it comes to equity
+
+53
+00:06:07,600 --> 00:06:17,370
+Now we have scenario three where we have entrepreneur E, they have developed an idea and F joins the firm to realize it.
+
+54
+00:06:18,000 --> 00:06:19,820
+Who says E should be the majority owner?
+
+55
+00:06:21,460 --> 00:06:22,160
+Some hands.
+
+56
+00:06:22,560 --> 00:06:24,380
+Who says it should be an equal split?
+
+57
+00:06:25,770 --> 00:06:26,910
+Again, some more hands.
+
+58
+00:06:27,400 --> 00:06:29,560
+And who says F should be the majority owner?
+
+59
+00:06:30,620 --> 00:06:31,170
+No one.
+
+60
+00:06:31,560 --> 00:06:37,140
+So now what you've actually voted, at least some of you in the room, voted for an idea premium.
+
+61
+00:06:37,630 --> 00:06:40,730
+This is what often entrepreneurs want to get, right?
+
+62
+00:06:40,730 --> 00:06:47,630
+the person who first had the idea feels perhaps a strong tie a strong connection to the idea and
+
+63
+00:06:47,630 --> 00:06:55,180
+feels that they should be the majority owner however also i think it was like mixed half half
+
+64
+00:06:55,180 --> 00:07:02,400
+um some of you said this should be an equal split because often it is not about having the idea
+
+65
+00:07:02,400 --> 00:07:09,200
+it's rather about executing the idea in a way that the venture can be successful and so there
+
+66
+00:07:09,200 --> 00:07:14,760
+are people who say well contributions in the past don't really matter for the present and the future
+
+67
+00:07:14,760 --> 00:07:22,740
+and it's rather about can we then do it and not just think about it in terms of the idea and then
+
+68
+00:07:22,740 --> 00:07:29,000
+sometimes I've seen this and then of course the scenario is way more complex than I can put in
+
+69
+00:07:29,000 --> 00:07:38,030
+one slide in one line on a slide that even there could be a person like F joining the startup and
+
+70
+00:07:38,030 --> 00:07:44,130
+they say well yeah you had the idea but without me you would be completely lost without me there's
+
+71
+00:07:44,130 --> 00:07:50,930
+just no chance of bringing this business to life so eventually I should be the majority owner
+
+72
+00:07:50,930 --> 00:07:56,690
+because I don't know I assume more responsibility I'm the more experienced person I'm the person
+
+73
+00:07:56,690 --> 00:08:03,330
+who you really need to make this happen and I've seen this as an argument as well context much
+
+74
+00:08:03,330 --> 00:08:10,550
+richer than here i just want you to appreciate already the difficulty of those discussions
+
+75
+00:08:10,550 --> 00:08:19,600
+and eventually i guess the question is do you want to have a larger slice of the pie or in general do
+
+76
+00:08:19,600 --> 00:08:26,850
+you want to build a pie that is so much larger that even with a smaller slice of the pie you get
+
+77
+00:08:26,850 --> 00:08:35,810
+more pie. That's often and you know how much I like cakes and pies and that's a metaphor that
+
+78
+00:08:35,810 --> 00:08:42,410
+really resonates with me. And finally our last scenario we have entrepreneur G and they want to
+
+79
+00:08:42,410 --> 00:08:50,600
+invest more time in their family while H wants to work full-time. Again quick check who says G
+
+80
+00:08:50,600 --> 00:08:58,690
+should be the majority owner? No one. Who says it should be an equal split? Some people here in the
+
+81
+00:08:58,690 --> 00:09:05,420
+and who says age should be the majority owner and that's now the majority and so again you see
+
+82
+00:09:05,420 --> 00:09:14,470
+we now had all those different scenarios all of them of course very simplified but how many
+
+83
+00:09:14,470 --> 00:09:23,470
+elements there could be at the table it could be who had the idea who brings in more experience
+
+84
+00:09:23,470 --> 00:09:30,250
+who has opportunity costs who right now works full-time and all of those elements need to be
+
+85
+00:09:30,250 --> 00:09:36,670
+seen and appreciated and if eventually you say still it's an equal balance that's fine
+
+86
+00:09:36,670 --> 00:09:44,070
+but just to assume that it's equal without having had the discussion is often really a big issue
+
+87
+00:09:44,070 --> 00:09:50,790
+and just believe me like one thing I've seen numerous teams I've had numerous conversations
+
+88
+00:09:50,790 --> 00:09:58,790
+on equity splits if at the beginning you have the impression this isn't right this isn't ideal
+
+89
+00:09:58,790 --> 00:10:07,100
+honestly this won't get better this is something it's really really hard to make peace with
+
+90
+00:10:07,100 --> 00:10:15,980
+so rather sort it out early compared to doing it later those of you um who just um want to get some
+
+91
+00:10:15,980 --> 00:10:25,460
+more vocabulary around what can be part of the of the equity split i just tried to give you
+
+92
+00:10:25,460 --> 00:10:35,180
+different philosophies that i've seen how people have considered leading this discussion this can
+
+93
+00:10:35,180 --> 00:10:41,580
+be a backward or a forward orientation backward orientation means what everybody has contributed
+
+94
+00:10:41,580 --> 00:10:50,740
+so far and there obviously is more certainty around things that have happened but then many
+
+95
+00:10:50,740 --> 00:10:55,420
+people say well it's about a forward orientation because when we look back and we're just in the
+
+96
+00:10:55,420 --> 00:11:01,580
+process of incorporating then all the work basically still is ahead of us so you can think
+
+97
+00:11:01,580 --> 00:11:07,340
+of course about who contributed the idea who contributed how much money who had those
+
+98
+00:11:07,340 --> 00:11:13,360
+opportunity costs that we've just seen in the scenario on the previous slide but um it could
+
+99
+00:11:13,360 --> 00:11:19,040
+also be about you know looking into the future different experiences might be really helpful
+
+100
+00:11:19,550 --> 00:11:26,350
+levels of commitment this is i think well we had like the clearest vote here in the room
+
+101
+00:11:26,350 --> 00:11:32,430
+that you know somebody who says well i'm going all in working full-time should perhaps get more than
+
+102
+00:11:32,430 --> 00:11:39,270
+somebody who does not different titles should there be a premium for example for a ceo often
+
+103
+00:11:39,270 --> 00:11:46,870
+this is not just about giving the ceo a bigger equity stake but sometimes this is also about
+
+104
+00:11:47,910 --> 00:11:55,200
+giving the ceo more power so that in a conversation that you have with and potential stakeholders the
+
+105
+00:11:55,200 --> 00:12:01,220
+ceo can make a decision and without first consulting with the rest of the team so that's
+
+106
+00:12:01,220 --> 00:12:09,910
+like one different approach to equity splits then there's different ideas of how you should when you
+
+107
+00:12:09,910 --> 00:12:15,910
+should actually split your equity so the timing can be relevant should you split early um to
+
+108
+00:12:15,910 --> 00:12:21,910
+attract team members early on when you already have like previous experience working with
+
+109
+00:12:21,910 --> 00:12:29,600
+somebody else and also often in early stages there's more time to have a conversation about
+
+110
+00:12:29,600 --> 00:12:37,680
+contributions expected contributions anticipated contributions however at the beginning you know
+
+111
+00:12:37,680 --> 00:12:43,520
+we've just said there's so much work still to do in the future so it might not be really clear at
+
+112
+00:12:43,520 --> 00:12:49,680
+the beginning what the contributions could be in particular for example when you do a massive pivot
+
+113
+00:12:49,680 --> 00:12:56,640
+industry experience might not be that relevant anymore after all you want to want to you want
+
+114
+00:12:56,640 --> 00:13:04,530
+to think about future incentive business model your roles will just form over time and also when
+
+115
+00:13:04,530 --> 00:13:13,560
+you wait a little longer then you probably don't need to negotiate renegotiate immediately so now
+
+116
+00:13:13,560 --> 00:13:21,110
+what can you conclude from this is that perhaps no point in time is ideal and that perhaps any
+
+117
+00:13:21,110 --> 00:13:28,640
+sort of static split just doesn't capture the dynamism, the uncertainty that we often have in
+
+118
+00:13:28,640 --> 00:13:35,080
+an entrepreneurial context. And so, you know, if there's like one word I really want you to take
+
+119
+00:13:35,080 --> 00:13:45,520
+out of this whole block on equity splits then it would be the word wasting so the idea is that
+
+120
+00:13:45,520 --> 00:13:54,930
+you don't statically distribute equity to the team members but there there is some dynamism
+
+121
+00:13:54,930 --> 00:14:01,130
+involved and this dynamism dynamism can be either represented on time or on milestones
+
+122
+00:14:01,130 --> 00:14:07,260
+so that all co-founders have to earn their equity stake.
+
+123
+00:14:07,670 --> 00:14:09,110
+And either this is time-based,
+
+124
+00:14:09,190 --> 00:14:12,390
+I have like the most simplified example on the next slide,
+
+125
+00:14:12,590 --> 00:14:14,110
+or it's milestone-based.
+
+126
+00:14:14,310 --> 00:14:16,500
+So time-based basically really means
+
+127
+00:14:16,500 --> 00:14:19,500
+the longer you are in the startup,
+
+128
+00:14:19,500 --> 00:14:23,900
+the more equity finally gets transferred to you.
+
+129
+00:14:24,400 --> 00:14:25,460
+Milestone-based.
+
+130
+00:14:25,740 --> 00:14:27,660
+Often when I have a first conversation
+
+131
+00:14:27,660 --> 00:14:28,960
+with founders on vesting,
+
+132
+00:14:29,100 --> 00:14:31,920
+they say they feel that milestone-based
+
+133
+00:14:31,920 --> 00:14:39,840
+is fairer right so they get a specific proportion of equity when they have created a running
+
+134
+00:14:39,840 --> 00:14:45,920
+prototype when they have closed a deal with the first customer when they had a successful
+
+135
+00:14:45,920 --> 00:14:55,740
+first discussion with an investor they often say that problem with those milestones is that you
+
+136
+00:14:55,740 --> 00:15:02,180
+then always need to think are there any like margins for errors because sometimes you know
+
+137
+00:15:02,180 --> 00:15:09,970
+you're really lucky and you manage to close a deal and sometimes you invest lots and lots of
+
+138
+00:15:09,970 --> 00:15:14,890
+effort but there's something fundamentally problematic about the prototype and you just
+
+139
+00:15:14,890 --> 00:15:24,990
+cannot make it work so while it sounds very objective often over the time it is seen as
+
+140
+00:15:24,990 --> 00:15:29,880
+much more problematic at least this is my experience i'm not sure if there's too much
+
+141
+00:15:29,880 --> 00:15:35,840
+research on this also not too many teams do the milestone-based vesting but in general thinking
+
+142
+00:15:35,840 --> 00:15:44,330
+about mechanisms how you can protect your venture yourself and your co-founders is is really
+
+143
+00:15:44,330 --> 00:15:51,070
+essential um and in particular like we often have team members who leave the team quite early you
+
+144
+00:15:51,070 --> 00:16:00,280
+know at the beginning they're all really excited but then um after some time uh on the roller coaster
+
+145
+00:16:00,280 --> 00:16:06,210
+of the entrepreneurial journey they realize that they rather want to have a different job
+
+146
+00:16:06,210 --> 00:16:15,060
+start a different company then often you can um reallocate the equity to the to the rest of the
+
+147
+00:16:15,060 --> 00:16:21,690
+team and this is super simplified just to give you an idea of the time-based vesting so often
+
+148
+00:16:21,690 --> 00:16:27,670
+there is something which is called like a financial cliff so in the first year for example that's
+
+149
+00:16:27,670 --> 00:16:34,700
+kind of typical, I think, if you leave the venture within the first year, you actually
+
+150
+00:16:34,700 --> 00:16:40,410
+wouldn't get any equity at all, so that your co-founders then have more flexibility, in
+
+151
+00:16:40,410 --> 00:16:44,990
+particular when it comes to reaching out to investors, and then, you know, over time,
+
+152
+00:16:44,990 --> 00:16:51,910
+and often this is not aligned, but rather these would be steps and increments that you
+
+153
+00:16:51,910 --> 00:17:00,090
+get more and more equity until like the equity is is with it and this is overly simplistic right
+
+154
+00:17:00,090 --> 00:17:06,730
+it's just two co-founders they plan to go to arrive at a 50 50 split i just wanted to give
+
+155
+00:17:06,730 --> 00:17:11,890
+you an idea of in particular like the financial cliff and by the way the financial cliff is
+
+156
+00:17:11,890 --> 00:17:19,490
+something that you don't only see in co-founders contracts but also in contracts with investors
+
+157
+00:17:19,490 --> 00:17:25,310
+And also investors do this to protect the venture and their own investment.
+
+158
+00:17:27,020 --> 00:17:29,080
+Many more things to consider.
+
+159
+00:17:30,370 --> 00:17:37,800
+There are tools online where you can answer lots of different questions around different contributions.
+
+160
+00:17:38,660 --> 00:17:48,600
+I think those tools are fantastic to kick off a discussion, but those tools are a nightmare if you take them for objective reality.
+
+161
+00:17:48,600 --> 00:17:56,670
+because what also kind of is a problem that often we just simply don't agree on the overall
+
+162
+00:17:56,670 --> 00:18:03,680
+contributions that we've made and something as simple as who had the idea can develop into a
+
+163
+00:18:03,680 --> 00:18:10,720
+massive spite because somebody might say having the idea is coming up let's say with a sensor
+
+164
+00:18:10,720 --> 00:18:18,790
+that can measure stuff and somebody else might say no no the sensor is just the technology
+
+165
+00:18:18,790 --> 00:18:24,600
+The idea is in which industry do we apply the sensor?
+
+166
+00:18:24,740 --> 00:18:26,820
+And only this is our market opportunity.
+
+167
+00:18:27,380 --> 00:18:35,180
+And then you might have two adults both being present over the journey and they would fight
+
+168
+00:18:35,180 --> 00:18:39,020
+who originally had the idea, right?
+
+169
+00:18:39,120 --> 00:18:47,340
+So this is something that sounds weird when I say it, but it really happens and much more
+
+170
+00:18:47,340 --> 00:18:49,940
+often than you probably right now would assume.
+
+171
+00:18:49,940 --> 00:18:59,510
+And so, yes, those tools can be helpful, but again, they're simplification, they exclude
+
+172
+00:18:59,510 --> 00:19:08,300
+emotional aspects, and again, my impression is that equity splits often have, while they
+
+173
+00:19:08,300 --> 00:19:15,480
+do relate to money, while they do relate to control, while they do relate to power, eventually
+
+174
+00:19:15,480 --> 00:19:22,180
+they relate to emotions, and ignoring those emotions is not a very smart strategy.
+
+175
+00:19:22,180 --> 00:19:29,250
+If you want to try it out, we just unfortunately don't have the time to do it in class.
+
+176
+00:19:29,410 --> 00:19:33,490
+And this is also a very early test version.
+
+177
+00:19:33,910 --> 00:19:39,130
+I actually, jointly with the startup, I want to make this more sophisticated.
+
+178
+00:19:39,550 --> 00:19:41,190
+This is a role play that I've developed.
+
+179
+00:19:41,590 --> 00:19:51,110
+You could step in the shoes of an entrepreneur negotiating the equity with somebody who comes on board, who potentially might come on board.
+
+180
+00:19:51,670 --> 00:20:02,530
+So you can try it out if you want to learn more about your own reactions to a potential co-founder's claims that they might make.
+
+181
+00:20:03,200 --> 00:20:05,590
+Now, we've spoken about the equity splits.
+
+182
+00:20:05,730 --> 00:20:12,510
+I'll just pause here for a second because I said that I do think that this topic is very special for the context.
+
+183
+00:20:12,930 --> 00:20:21,410
+I'm just checking the room if there is a comment, a question on this before we then move on to the communication within the team.
+
+184
+00:20:21,410 --> 00:20:29,340
+Oh, you look somewhat happy, somewhat.
+
+185
+00:20:29,850 --> 00:20:31,310
+Oh, yeah, you look happy.
+
+186
+00:20:31,430 --> 00:20:31,770
+Thank you.
+
+187
+00:20:32,750 --> 00:20:38,860
+Okay, now we all speak about the communication within the entrepreneurial team.
+
+188
+00:20:39,820 --> 00:20:47,150
+And first, I want you to be aware of one of the, from my perspective, really big myth
+
+189
+00:20:47,150 --> 00:20:55,600
+in entrepreneurship that is, well, when you have a team of co-founders, they are united
+
+190
+00:20:55,600 --> 00:21:03,260
+by a common vision. They discuss the vision and then they work towards this vision. Because
+
+191
+00:21:03,260 --> 00:21:11,790
+in reality, often this is not the case. And so this is a study that we've done at our institute
+
+192
+00:21:11,790 --> 00:21:17,030
+because we really wanted to understand, actually we wanted to understand the motivating power of
+
+193
+00:21:17,030 --> 00:21:24,430
+vision, right? And we didn't really anticipate that we would also debunk this myth that you can
+
+194
+00:21:24,430 --> 00:21:32,410
+find wherever you go to read about startup teams but we had conversations with co-founders
+
+195
+00:21:32,410 --> 00:21:41,250
+separately and we asked the super simple question what is your vision for your startup really simple
+
+196
+00:21:41,250 --> 00:21:47,860
+and we thought that everyone from one team would tell us exactly the same thing right because that's
+
+197
+00:21:47,860 --> 00:21:53,670
+what would be like the regular assumption however what we found that well for two-thirds of the team
+
+198
+00:21:53,670 --> 00:21:59,260
+there was congruence in the vision. For one third, this was incongruence. And now you probably also
+
+199
+00:21:59,260 --> 00:22:06,000
+wonder, why am I describing this with a word that is so strange, like congruence, and not like a
+
+200
+00:22:06,000 --> 00:22:13,040
+shared vision or a common vision? Well, because even more surprisingly, the team members hardly
+
+201
+00:22:13,040 --> 00:22:21,260
+ever spoke about the vision. They spoke so much about what would be happening today and tomorrow,
+
+202
+00:22:21,260 --> 00:22:29,120
+maximum next week, but they rather hardly developed an idea or an ideal image of how
+
+203
+00:22:29,120 --> 00:22:35,980
+should the company look like in five years? What will be my ideal relationship with the company
+
+204
+00:22:35,980 --> 00:22:44,590
+in that time? And so we noticed that sometimes visions tended to overlap, but it was very rarely
+
+205
+00:22:44,590 --> 00:22:52,110
+the case that founders even spoke about this. And then we realized that like one third of the
+
+206
+00:22:52,110 --> 00:22:59,050
+startups that we talked to, the visions were completely incompatible. And when I'm saying
+
+207
+00:22:59,050 --> 00:23:04,770
+like incongruent, incompatible, I'm not meaning, you know, that some people say the logo should be
+
+208
+00:23:04,770 --> 00:23:10,630
+blue and others say it should be green. But it's that some members in the team say, well, we should
+
+209
+00:23:10,630 --> 00:23:15,850
+take on board investors and then we should grow um and then you know when you take on board
+
+210
+00:23:15,850 --> 00:23:22,310
+investors sooner or later there's always like the question of the exit um and then somebody else in
+
+211
+00:23:22,310 --> 00:23:29,370
+the very same venture told us no no no this venture is my baby i don't think that we should take on
+
+212
+00:23:29,370 --> 00:23:36,850
+board investors rather you know we should bootstrap and i want to stay with a venture um until ideally
+
+213
+00:23:36,850 --> 00:23:44,700
+the end of my career. In other ventures, we had situations like right now, we are starting in this
+
+214
+00:23:44,700 --> 00:23:54,080
+niche, but we anticipate growth. We'll leave this niche and become market leader with respect to a
+
+215
+00:23:54,080 --> 00:24:01,000
+specific product. And then their co-founder would say, oh, we are really exclusive. We're very
+
+216
+00:24:01,000 --> 00:24:07,740
+specialized. We're in this niche. We know our customers well. And this is our major advantage.
+
+217
+00:24:07,740 --> 00:24:16,400
+and this is how we want the company to develop and being really specialized with respect to this to this niche and now we were
+
+218
+00:24:16,400 --> 00:24:23,560
+Of course curious and we came back and we came back and we came back how those companies would develop and first those
+
+219
+00:24:24,060 --> 00:24:28,420
+For vision conference. They often had a very focused
+
+220
+00:24:29,120 --> 00:24:35,220
+Opportunity development so they decided on what would be like the next steps they reached out to people
+
+221
+00:24:36,080 --> 00:24:42,080
+for turning this opportunity into reality and continued working on this.
+
+222
+00:24:42,080 --> 00:24:48,040
+Whereas in the teams with a vision in Congress, it was wilder.
+
+223
+00:24:48,040 --> 00:24:57,010
+They had different ideas, followed different markets, had conversations with people in different industries.
+
+224
+00:24:57,010 --> 00:25:03,010
+And it was almost as if they were developing multiple opportunities within one venture.
+
+225
+00:25:03,010 --> 00:25:15,900
+Both could be successful. Both approaches seemed to be working out for opportunity development in the first stages.
+
+226
+00:25:16,700 --> 00:25:20,790
+But then many of them experienced challenges.
+
+227
+00:25:21,730 --> 00:25:30,510
+And in the focused opportunity development, what we saw is that then often the venture tended to implode.
+
+228
+00:25:30,890 --> 00:25:33,770
+So something just didn't work out anymore.
+
+229
+00:25:33,770 --> 00:25:46,750
+For example, they had like one lead customer, they focused everything on this lead customer, developed their product so that it would ideally fit to the environment of this specific customer.
+
+230
+00:25:46,750 --> 00:25:58,330
+And then this customer cancelled the contract or they were working with a bigger company and the person they were in touch with was transferred to a different position.
+
+231
+00:25:59,140 --> 00:26:06,060
+And suddenly all the effort that they had invested ended up in a dead end.
+
+232
+00:26:06,600 --> 00:26:11,270
+And the venture eventually just imploded and there was hardly anything left.
+
+233
+00:26:11,270 --> 00:26:22,520
+They could only overcome those challenges if they showed high levels of proactivity, taking very unusual approaches, right?
+
+234
+00:26:23,420 --> 00:26:34,780
+Some of the things that I've learned, that I've taken out of this, was that some of the startups then started to join forces with other startups in the ecosystem,
+
+235
+00:26:34,780 --> 00:26:41,820
+tried to come up with solutions that would be clearly beyond what they had originally anticipated.
+
+236
+00:26:42,180 --> 00:26:49,520
+to avoid this dead end of venture implosion now you might probably say well in the broad
+
+237
+00:26:49,520 --> 00:26:55,970
+opportunity development the risk of implosion is pretty low because it's not just that you have
+
+238
+00:26:55,970 --> 00:27:02,130
+all your eggs in one basket and you know if this basket falls down then all your eggs are gone
+
+239
+00:27:02,130 --> 00:27:08,840
+but you rather have you know multiple opportunities but here what we often saw was more like a crazy
+
+240
+00:27:08,840 --> 00:27:15,990
+rollercoaster ride and startups of course do have limited resources they cannot go in all sorts of
+
+241
+00:27:15,990 --> 00:27:22,670
+different directions we'll also speak about patterns of growth um in one moment um and
+
+242
+00:27:22,670 --> 00:27:31,230
+it just cannot easily tackle multiple different markets at a time um because you cannot you know
+
+243
+00:27:31,230 --> 00:27:38,590
+have you can only have as many conversations as many prototypes as many pilot projects and so
+
+244
+00:27:38,590 --> 00:27:45,230
+their biggest risk was then the explosion of the winter the winter just falling apart into many
+
+245
+00:27:45,230 --> 00:27:52,380
+different conversations different directions it could potentially take and here it was a very
+
+246
+00:27:52,380 --> 00:27:59,260
+different um equality of the team that helped them to overcome the challenge and this was the
+
+247
+00:27:59,260 --> 00:28:06,860
+professionalization of the company and these are things where I guess many of you who have
+
+248
+00:28:06,860 --> 00:28:14,220
+experience in corporates you know might smile now and think this is super obvious but things like
+
+249
+00:28:14,220 --> 00:28:22,930
+preparing meetings properly having an agenda doing follow-ups making very structured decisions
+
+250
+00:28:22,930 --> 00:28:33,270
+This was something that is sometimes a little bit harder for startups compared to corporates with a more fixed boundary.
+
+251
+00:28:33,990 --> 00:28:40,240
+But only when they did this, they ended up successfully commercializing the opportunity.
+
+252
+00:28:40,820 --> 00:28:50,420
+Now, why I'm talking about this on the one hand, because I really want to debunk this myth of there is this shared vision and then everything is organized around the vision.
+
+253
+00:28:50,420 --> 00:28:57,350
+but I also want to make another, perhaps higher level point. And this is, we've already spoken
+
+254
+00:28:57,350 --> 00:29:03,380
+about, there are different starting points and then there are different outcomes, but it's not
+
+255
+00:29:03,380 --> 00:29:10,560
+an automatic process that one starting point always leads to one outcome, but it's really
+
+256
+00:29:10,560 --> 00:29:19,750
+depending on what teams do. Teams have lots and lots of agency to turn great conditions into great
+
+257
+00:29:19,750 --> 00:29:26,450
+outcomes, to turn not so ideal conditions still into great outcomes. But when they don't rise to
+
+258
+00:29:26,450 --> 00:29:34,240
+this challenge, then they just might not be able to make it. And here you can see that based on
+
+259
+00:29:34,240 --> 00:29:39,640
+different starting points, vision congruence and vision incongruence, it's different activities
+
+260
+00:29:39,640 --> 00:29:48,940
+that help the team to, well, survive and eventually also to thrive. And that when you are in one or
+
+261
+00:29:48,940 --> 00:29:55,260
+the other condition it is always helpful to check what do you really need what should you really do
+
+262
+00:29:55,260 --> 00:30:02,100
+as a team to make the best out of your condition and sometimes it can be being more proactive
+
+263
+00:30:02,100 --> 00:30:09,330
+sometimes it can be the introduction of structures but you're never lost in the situation in which
+
+264
+00:30:09,330 --> 00:30:15,870
+you are you really do have the agency to turn things around or at least to get the ideal the
+
+265
+00:30:15,870 --> 00:30:24,680
+best possible outcome based on your individual starting points. So, so far for managing the team
+
+266
+00:30:24,680 --> 00:30:31,170
+and thinking about your agency, we're not just talking about visions and everything being
+
+267
+00:30:31,170 --> 00:30:40,530
+perfect. I also want to talk about conflict to you. And when we speak about conflict, often
+
+268
+00:30:40,530 --> 00:30:47,970
+the initial assumption is that conflict is bad. But I'm also pretty sure that all of you here in
+
+269
+00:30:47,970 --> 00:30:55,810
+this room, you have been in situations where conflict eventually could be productive and
+
+270
+00:30:55,810 --> 00:31:01,860
+where conflict eventually helped you to move on, to perhaps get a different perspective.
+
+271
+00:31:02,560 --> 00:31:11,870
+And so when we speak about conflict, I also want to introduce a distinction that I think we have
+
+272
+00:31:11,870 --> 00:31:18,280
+to make to better understand what conflict is about to then understand and what are the outcomes
+
+273
+00:31:18,280 --> 00:31:24,400
+of conflict and so the different terms that i would like to introduce to you is the difference
+
+274
+00:31:24,400 --> 00:31:32,000
+between task conflict and relationship conflict and task conflict is often defined as a disagreement
+
+275
+00:31:32,000 --> 00:31:39,470
+about the content of team tasks so here you have differences in new points you have differences
+
+276
+00:31:39,470 --> 00:31:47,000
+in ideas. You also have differences in opinion. For example, how the venture should develop. And
+
+277
+00:31:47,000 --> 00:31:53,640
+you know, if you remember the example on the last slide, if you have different ideas on how should
+
+278
+00:31:53,640 --> 00:32:02,090
+my venture look like in five years, and you bring it up in a team, most probably this will develop
+
+279
+00:32:02,090 --> 00:32:09,320
+into task conflict. On the other hand, you see relationship conflict, which is much more about
+
+280
+00:32:09,320 --> 00:32:17,200
+interpersonal incompatibilities, difficult word. It's about tangents, it's about animosity,
+
+281
+00:32:17,740 --> 00:32:22,420
+it's about annoyances. And when I said earlier, I'm sure that all of you have experienced
+
+282
+00:32:22,420 --> 00:32:29,840
+situations in which conflict has helped you. You might also all still remember situations in which
+
+283
+00:32:29,840 --> 00:32:36,940
+you had this type of relationship conflict. And now when you think of this, how you felt,
+
+284
+00:32:37,040 --> 00:32:45,870
+the outcome was then in your own activities but also in your own outcomes you might realize what
+
+285
+00:32:45,870 --> 00:32:52,590
+we found in many different forms of teams but in particular also in founding teams where you can
+
+286
+00:32:52,590 --> 00:33:00,970
+you know just ask co-founders to bring up things where there are disagreements in the team things
+
+287
+00:33:00,970 --> 00:33:06,950
+where they feel that there is still need to discuss and then you can videotape them and
+
+288
+00:33:06,950 --> 00:33:13,130
+just code what is happening and then when we see when teams focus on this task conflict then often
+
+289
+00:33:13,130 --> 00:33:21,950
+we see that there's more exchange of ideas because when you think of yourself in a situation where
+
+290
+00:33:21,950 --> 00:33:29,060
+somebody would contradict you you just might bring up more arguments you might better argue for your
+
+291
+00:33:29,060 --> 00:33:35,240
+own perspective and this will then help the other person to see the situation more holistically
+
+292
+00:33:35,240 --> 00:33:42,080
+and on the and then this enhances decision quality and we also have studies that this
+
+293
+00:33:42,080 --> 00:33:47,100
+helps you venture to perform even better whereas for relationship conflict we find
+
+294
+00:33:47,100 --> 00:33:53,300
+many more negative outcomes in particular this trust erodes in the team I've mentioned the
+
+295
+00:33:53,300 --> 00:34:01,390
+concept of psychological safety in the last session and this is something that then makes
+
+296
+00:34:01,390 --> 00:34:08,100
+it really difficult to speak about problems, errors, challenges. When you worry that your
+
+297
+00:34:08,100 --> 00:34:17,010
+venture might have hit a dead end, then the reduced trust will just prevent you from speaking
+
+298
+00:34:17,010 --> 00:34:24,020
+up. And this is why venture performance then is decreased. And now you might say, oh, the slide
+
+299
+00:34:24,020 --> 00:34:31,620
+is super. Simple, easy take, home message, half-task conflicts, a void relationship conflict.
+
+300
+00:34:31,620 --> 00:34:44,870
+But this is not the whole reality. Indeed, what we sometimes do see is that although task conflicts can be productive, there's the risk that they spill over into relationship conflicts.
+
+301
+00:34:45,390 --> 00:34:54,400
+And again, follow me, you know, introspectively, you probably have already thought about productive conflicts that you had, right?
+
+302
+00:34:54,400 --> 00:35:01,840
+and people disagreed with your perspective and your opinions but now when you think of a situation
+
+303
+00:35:01,840 --> 00:35:11,800
+where time pressure is really really high and then there might be um this conflict and there's a team
+
+304
+00:35:11,800 --> 00:35:17,520
+member that challenges who challenges you who asks you are you really sure shouldn't we do this
+
+305
+00:35:17,520 --> 00:35:23,060
+shouldn't we do that but you just want to finish the discussion you want to go back to work you
+
+306
+00:35:23,060 --> 00:35:30,570
+want to come to some sort of an outcome of the team discussion right and then slowly you might
+
+307
+00:35:30,570 --> 00:35:37,400
+feel annoyed and then it comes up over and over again and you cannot come to conclusions and then
+
+308
+00:35:37,400 --> 00:35:44,580
+potential of the conflict might turn in this annoyance and it might make it really hard to
+
+309
+00:35:44,580 --> 00:35:53,020
+have a productive conflict in the team so yes productive conflicts do exist and but we should
+
+310
+00:35:53,020 --> 00:35:59,510
+learn to have them to avoid those relationship conflicts and this is why I want to introduce to
+
+311
+00:35:59,510 --> 00:36:07,970
+you another perspective of conflict with some guiding questions that hopefully help you to
+
+312
+00:36:07,970 --> 00:36:15,620
+stay at a productive level when you have conflict and there are three principles that actually
+
+313
+00:36:15,620 --> 00:36:23,010
+should guide productive conflicts. And this is relevant, a future focus, and a noble purpose.
+
+314
+00:36:23,090 --> 00:36:31,470
+And I know noble purpose sounds very esoteric, but hang on, I'll explain what I mean by those
+
+315
+00:36:31,470 --> 00:36:40,490
+different principles. So for relevant, the question is, does this issue really matter
+
+316
+00:36:40,490 --> 00:36:47,450
+for our future success and all of you you might have had discussions with colleagues but perhaps
+
+317
+00:36:47,450 --> 00:36:54,090
+also in your private life where it's not about moving on but it's rather about discussing
+
+318
+00:36:54,090 --> 00:37:02,250
+problems of the past and yes sometimes problems of the past and you did this and you said that can
+
+319
+00:37:02,250 --> 00:37:10,330
+have future um relevant irrelevant outcomes but often they don't right and it's just about
+
+320
+00:37:11,310 --> 00:37:17,390
+speaking about feelings that have been heard and while this in private relationships sometimes
+
+321
+00:37:17,390 --> 00:37:24,670
+might make sense in a business relationship this idea of relevance um is is much more relevant
+
+322
+00:37:24,670 --> 00:37:32,780
+and this is then also how should you fight can you have a future focus in your discussion so
+
+323
+00:37:32,780 --> 00:37:40,420
+more looking into what should we do and not what should we have done should we have done is
+
+324
+00:37:40,420 --> 00:37:47,990
+anyways very often bad advice um to look into and eventually the noble purpose is this idea that
+
+325
+00:37:49,030 --> 00:37:57,220
+you shouldn't try you should try not to fight about egos about you know your personal
+
+326
+00:37:57,220 --> 00:38:03,280
+status and opinion being heard but rather um something that really is in the interest of
+
+327
+00:38:03,280 --> 00:38:09,610
+the venture and now let's just quickly make this a little bit more specific and i've picked an
+
+328
+00:38:09,610 --> 00:38:18,310
+example the conflict comes from actual teams but i have of course with respect to the industry and
+
+329
+00:38:18,310 --> 00:38:25,450
+the name i have made it as anonymous as possible so we have the situation that there is tim
+
+330
+00:38:25,450 --> 00:38:32,450
+kim and taylor and they build a platform that helps small creative agencies to manage their
+
+331
+00:38:32,450 --> 00:38:39,740
+products and after a year they have like steady traction they have 200 agencies but growth is
+
+332
+00:38:39,740 --> 00:38:47,940
+actually slowing and margins are really thin. And now Kim wants to pivot towards larger enterprise
+
+333
+00:38:47,940 --> 00:38:55,350
+clients. And Kim says, if we move up market, we can finally play in the big leagues, we can reach
+
+334
+00:38:55,350 --> 00:39:00,650
+larger clients, make a bigger impact and get investors interested. And on the other hand,
+
+335
+00:39:00,650 --> 00:39:07,170
+there's Taylor saying, well, perhaps we still should be focused on this creative agency niche.
+
+336
+00:39:07,730 --> 00:39:11,070
+These creative agencies made us who we are.
+
+337
+00:39:11,070 --> 00:39:14,540
+Why risk everything by changing direction now?
+
+338
+00:39:14,540 --> 00:39:18,420
+Now, just given the principles and the guiding questions
+
+339
+00:39:18,420 --> 00:39:20,360
+that I've just presented to you,
+
+340
+00:39:20,360 --> 00:39:22,420
+what do you think about the conflict?
+
+341
+00:39:22,420 --> 00:39:25,160
+Is it relevant for the future?
+
+342
+00:39:25,160 --> 00:39:26,060
+Yes or no?
+
+343
+00:39:26,060 --> 00:39:28,280
+Many people, you're nodding.
+
+344
+00:39:28,280 --> 00:39:29,760
+Yeah, I fully agree, right?
+
+345
+00:39:29,760 --> 00:39:34,130
+It has an impact on the trajectory of the company.
+
+346
+00:39:34,130 --> 00:39:36,450
+But does the conflict really focus
+
+347
+00:39:36,450 --> 00:39:38,050
+on the future of the company?
+
+348
+00:39:38,050 --> 00:39:39,030
+What would you say?
+
+349
+00:39:39,030 --> 00:39:40,490
+I see some thumbs up.
+
+350
+00:39:41,870 --> 00:39:44,790
+Anybody says, or how would you?
+
+351
+00:39:44,950 --> 00:39:46,550
+So I see lots of people nodding.
+
+352
+00:39:46,670 --> 00:39:48,570
+Anything that you notice,
+
+353
+00:39:48,730 --> 00:39:51,510
+how could you perhaps make it like more future oriented?
+
+354
+00:39:54,090 --> 00:39:57,130
+When you look into what Taylor says
+
+355
+00:39:57,130 --> 00:39:59,230
+about what used to work.
+
+356
+00:39:59,700 --> 00:40:03,040
+I mean, sometimes this will,
+
+357
+00:40:03,100 --> 00:40:06,830
+but this has worked for like the last years
+
+358
+00:40:06,830 --> 00:40:09,420
+is a bad starter into a discussion, right?
+
+359
+00:40:09,420 --> 00:40:12,870
+And Taylor rather could be convinced
+
+360
+00:40:12,870 --> 00:40:21,630
+to look into the future, perhaps with a clearer focus to speak about how should the company
+
+361
+00:40:21,630 --> 00:40:24,250
+develop and not necessarily what has worked in the past.
+
+362
+00:40:25,080 --> 00:40:26,720
+And eventually, noble purpose.
+
+363
+00:40:27,150 --> 00:40:29,550
+Does this serve something larger than ego?
+
+364
+00:40:30,000 --> 00:40:31,670
+I see most of you nodding.
+
+365
+00:40:32,690 --> 00:40:40,280
+Yeah, I see there is really the company, but you could also try to understand what does
+
+366
+00:40:40,280 --> 00:40:41,160
+Kim really want.
+
+367
+00:40:41,160 --> 00:40:57,820
+Perhaps, you know, Kim really has this interest of the company in the back of their head, but it might also be that Kim has this idea of, well, working with the bigger clients is something that's great for their ego.
+
+368
+00:40:57,920 --> 00:41:25,410
+So again, you see that a conflict can be broken down into different questions, and it depends on how you frame the conflict, which type of questions you ask, what are elements that you take into account can help you to make the conflict more productive, stay focused on this task conflict, and avoid those annoyances that are connected to a relationship conflict.
+
+369
+00:41:25,410 --> 00:41:33,350
+excellent now we've caught up with the team session and i just quickly need to change
+
+370
+00:41:33,350 --> 00:41:45,010
+the slide deck so that we eventually can go on to the actual session of the day i'm just
+
+371
+00:41:45,010 --> 00:41:57,640
+sharing again for everybody who's watching us online and panel to the side and number 14 here
+
+372
+00:41:57,640 --> 00:42:24,070
+go um so was this a question yeah sure okay that's that's a fantastic question because it helps me to
+
+373
+00:42:24,070 --> 00:42:30,750
+clarify um what what i what i just um tried to elaborate on so your colleague asked well but
+
+374
+00:42:30,750 --> 00:42:38,110
+what if a colleague brings up a discussion where they say well this has been in the past and i want
+
+375
+00:42:38,110 --> 00:42:44,230
+to try it again in the future um and is this like a future focus or a past focus i think it depends
+
+376
+00:42:44,230 --> 00:42:51,550
+on how you have the conversation. It certainly is more productive for the other people in the team
+
+377
+00:42:51,550 --> 00:42:57,460
+when you make the case why you want to try it in the future and not just bring up the arguments
+
+378
+00:42:57,460 --> 00:43:03,460
+from the past. It has both elements, obviously, and this is I guess why you asked the question,
+
+379
+00:43:03,460 --> 00:43:10,690
+but the point is not that you cannot argue with insights that you got from the past,
+
+380
+00:43:10,690 --> 00:43:17,460
+but that you lead the conflict in a way that it's future oriented, not, oh, we've done this in the
+
+381
+00:43:17,460 --> 00:43:23,560
+past, we should have continued doing this, but rather, we've done it in the past, yes, we've
+
+382
+00:43:23,560 --> 00:43:30,440
+learned this, now the learning might be relevant for the next step. So I didn't want to say that
+
+383
+00:43:30,440 --> 00:43:36,060
+you must avoid talking about the past, where probably data and insights come from. I just
+
+384
+00:43:36,060 --> 00:43:43,140
+wanted you to be aware of the fact that taking a perspective into the future and avoiding this
+
+385
+00:43:43,140 --> 00:43:49,860
+counterfactual thinking we should have done xyz that this often makes a conflict more productive
+
+386
+00:43:49,860 --> 00:43:55,670
+but i didn't want to say cut out the past and forget it that's that's so you are nodding um
+
+387
+00:43:56,130 --> 00:44:03,240
+clear for everyone i normally i'd pause i was just i was just told that there is one thing i
+
+388
+00:44:03,240 --> 00:44:11,300
+definitely need to bring up um in this session and this is exam registration right now um from the
+
+389
+00:44:11,300 --> 00:44:15,140
+number of people who've signed up for the course and who are on the moodle course compared to the
+
+390
+00:44:15,140 --> 00:44:20,720
+people who signed up for the exam there is a massive gap that's completely fine you know you
+
+391
+00:44:20,720 --> 00:44:27,280
+can check out my course you can hate it do better things totally fine but if you want to do the exam
+
+392
+00:44:27,280 --> 00:44:32,720
+i just want to remind you you have to be registered for the exam and i know that for people
+
+393
+00:44:32,720 --> 00:44:40,630
+who are new to TUM and new to the German system this is not like the most obvious
+
+394
+00:44:42,070 --> 00:44:47,960
+logic approach but for us given that we have lectures where there is no
+
+395
+00:44:49,820 --> 00:44:57,590
+mandatory attendance it's a two-step process so if you want to do the exam you have to sign up for
+
+396
+00:44:57,590 --> 00:45:05,560
+this um and you see a screenshot i'm sure you'll find a way to do this you can also ask your more
+
+397
+00:45:05,560 --> 00:45:15,410
+experienced colleagues at tom but please don't forget exam registration um okay and then we look
+
+398
+00:45:15,410 --> 00:45:22,580
+into um well a summary of last week's sessions but given that we covered some of the team aspects
+
+399
+00:45:22,580 --> 00:45:29,400
+still today. This won't be too long. We've spoken about developments in entrepreneurial team
+
+400
+00:45:29,400 --> 00:45:37,040
+research. I told you that this input mediator outcome model can be really helpful to make sense
+
+401
+00:45:37,040 --> 00:45:46,060
+of incompatible findings in the past. And then this is now the next call that I just made a
+
+402
+00:45:46,060 --> 00:45:54,180
+minute ago when we've spoken about visions, that often it's not easy to connect inputs to outcomes
+
+403
+00:45:54,180 --> 00:46:00,480
+when we ignore what is happening within the team. We've spoken about different type of
+
+404
+00:46:00,480 --> 00:46:07,580
+mediators. So what do teams do? This is the agency the teams have that I referred to earlier.
+
+405
+00:46:07,580 --> 00:46:13,320
+We've spoken about team processes. We've also spoken a little bit about how team members feel
+
+406
+00:46:13,320 --> 00:46:20,990
+and think about the team which has been labeled as emergent states um and now we've spoken about
+
+407
+00:46:20,990 --> 00:46:30,930
+the equity split uh a bit longer um today and so i brought you another question again to familiarize
+
+408
+00:46:30,930 --> 00:46:37,170
+you with the format if this hasn't happened yet um so the question is three entrepreneurs have
+
+409
+00:46:37,170 --> 00:46:42,830
+just formed an entrepreneurial team although they barely know each other based on the insights of
+
+410
+00:46:42,830 --> 00:46:48,510
+of the lecture, what would be your advice regarding the equity split of the new business
+
+411
+00:46:48,510 --> 00:46:55,330
+in order to secure a harmonious business development protected against any eventualities?
+
+412
+00:46:56,210 --> 00:47:03,630
+A, they should decide on the equity shares as soon as possible. B, they should split the equity to
+
+413
+00:47:03,630 --> 00:47:10,450
+equal parts. C, they should let an investor decide on their shares. D, they should decide on a dynamic
+
+414
+00:47:10,450 --> 00:47:16,210
+equity split and e they should not work together and this is from a previous format where we had
+
+415
+00:47:16,210 --> 00:47:25,170
+more than four um answers but still the question still works out perfectly well one um best answer
+
+416
+00:47:25,170 --> 00:47:31,370
+depending on what we've just discussed who says it's a they should decide on their shares as soon
+
+417
+00:47:31,370 --> 00:47:40,160
+as possible some people raising their hands b they should split the equity to equal parts so some
+
+418
+00:47:40,160 --> 00:47:45,950
+people okay they should let an investor decide on the shares no one yeah we don't want that right
+
+419
+00:47:47,070 --> 00:47:53,700
+d they should decide on a dynamic equity split that's the majority and e they should not work
+
+420
+00:47:53,700 --> 00:48:03,590
+together well a joke okay i've seen this so from what we've just discussed um for me the clear
+
+421
+00:48:03,590 --> 00:48:11,650
+answer would be d if if i had um to um talk to them so they barely know each other they rarely
+
+422
+00:48:11,650 --> 00:48:19,080
+rarely have made any experiences of how they will work together and then a very early split just
+
+423
+00:48:19,080 --> 00:48:24,360
+doesn't make too much sense because they just don't know how will they react under pressure
+
+424
+00:48:24,360 --> 00:48:33,430
+will they get along really well the equity on equal parts i mean we don't really have
+
+425
+00:48:33,430 --> 00:48:39,990
+any information that would say is this justified is this not justified that's probably what might
+
+426
+00:48:39,990 --> 00:48:45,510
+happen but perhaps this is just not adequate in the situation we don't want to have an investor
+
+427
+00:48:45,510 --> 00:48:52,310
+decide that's where we all agree on um but the dynamic equity split is really particularly
+
+428
+00:48:52,310 --> 00:48:59,780
+helpful for a situation where you don't really know your teammates very well and so this is
+
+429
+00:48:59,780 --> 00:49:06,260
+something um that you really should keep in mind and actually even if you know people very well you
+
+430
+00:49:06,260 --> 00:49:12,860
+m startup venture with often you still don't know how they will behave in the startup team so the
+
+431
+00:49:12,860 --> 00:49:19,740
+dynamic split in particular in this case can be valuable but it can also be valuable in many other
+
+432
+00:49:19,740 --> 00:49:25,830
+um setups but here i think that's that's actually i think it's clearly the best answer that i would
+
+433
+00:49:25,830 --> 00:49:32,670
+give and to teens and that if you go back to the materials and you probably also would come up with
+
+434
+00:49:32,670 --> 00:49:43,020
+okay now let's jump into market entry and growth um we'll speak about a couple of different aspects
+
+435
+00:49:43,500 --> 00:49:50,850
+um the preconditions then the actual market entry the changes that entrepreneurs will experience
+
+436
+00:49:50,850 --> 00:49:56,820
+we'll speak about one model of how firms can grow and eventually i want to introduce the
+
+437
+00:49:56,820 --> 00:50:02,980
+notion of growing versus scaling because i think that nowadays when we speak about
+
+438
+00:50:02,980 --> 00:50:09,540
+high growth firms when we speak about unicorns this is a topic that comes up that sometimes
+
+439
+00:50:09,540 --> 00:50:16,990
+is seen as a synonym but actually it's not and you'll see in a moment why um so first of all
+
+440
+00:50:17,550 --> 00:50:26,310
+speed of firm and industry growth i just thought that i would put together different um uh ideas
+
+441
+00:50:26,310 --> 00:50:32,230
+how growth could look like and why these are important preconditions of growth so what we see
+
+442
+00:50:32,230 --> 00:50:43,390
+on this statista graph is how long did it take for certain innovation to get at 50 million users
+
+443
+00:50:43,390 --> 00:50:57,480
+and we see that for airlines this was 64 years whereas and some of you might still remember this
+
+444
+00:50:57,480 --> 00:51:04,970
+perhaps as a kid you played for a pokemon go it was 19 days and then we have all different
+
+445
+00:51:05,690 --> 00:51:12,990
+and types of innovation taking longer taking shorter when you look at this what do you think
+
+446
+00:51:12,990 --> 00:51:20,620
+what could be reasons for this why are some innovations out there and really spreading in
+
+447
+00:51:20,620 --> 00:51:27,550
+a super fast way and why does it take much longer for others what are what are first thoughts here
+
+448
+00:51:27,550 --> 00:51:37,510
+Pardon? Can you, can you say it again? So your colleague is now already speaking about something
+
+449
+00:51:37,510 --> 00:51:45,580
+that is, I guess, really important. It's about digitalization, right? So Facebook, WeChat,
+
+450
+00:51:45,760 --> 00:51:53,190
+Pokemon Go, it's one download. And just because you download the app, it's not gone. Whereas
+
+451
+00:51:53,190 --> 00:52:01,630
+for planes, you know, there's like one plane with a limited capacity. So obviously this is already
+
+452
+00:52:01,630 --> 00:52:08,090
+a big difference how you well which type of product you have and how you can diffuse them
+
+453
+00:52:08,090 --> 00:52:14,970
+and you might have noticed you know I'm very generous in sharing um the podcast that I enjoy
+
+454
+00:52:14,970 --> 00:52:20,150
+listening to on entrepreneurship how I built that with you because all of you can listen to this
+
+455
+00:52:20,150 --> 00:52:26,780
+and it doesn't impact me and my ability to download the podcast at all I haven't shared
+
+456
+00:52:26,780 --> 00:52:32,020
+with you my favorite bakery because I'm super concerned that all of you will go there and if
+
+457
+00:52:32,020 --> 00:52:40,280
+all of you are there in the line ahead of me and all my cake will be gone right so digital versus
+
+458
+00:52:40,280 --> 00:52:46,460
+non-digital product obviously big difference anything else that you notice yes please
+
+459
+00:52:46,460 --> 00:53:04,230
+costs right this is what your colleague brought up how expensive is which type of technology to
+
+460
+00:53:04,230 --> 00:53:10,350
+develop what do you have to invest and i think it's not just costs but it's also what other
+
+461
+00:53:10,350 --> 00:53:17,250
+technology do you need um before this technology and can be realized right so for pokemon go
+
+462
+00:53:17,250 --> 00:53:24,650
+already the internet and mobile phones needed to be invented so this is building on the other
+
+463
+00:53:24,650 --> 00:53:34,000
+technologies then shortening developing times for apps compared to you know airlines where you have
+
+464
+00:53:34,000 --> 00:53:45,560
+to basically create everything from scratch anything else that you're noticing no it's the
+
+465
+00:53:45,560 --> 00:54:11,940
+costs but yes please yeah thank you for bringing this up and i think this has an important
+
+466
+00:54:11,940 --> 00:54:18,040
+connotation but i'll first repeat it so your colleague now said it's also the question of
+
+467
+00:54:18,040 --> 00:54:24,910
+to what extent is this something completely new the world hasn't seen or for pokemon go i mean
+
+468
+00:54:24,910 --> 00:54:32,920
+they're already building on a brand that is kind of known i guess pokemon and they are doing an app
+
+469
+00:54:32,920 --> 00:54:39,730
+we already knew how app works and i just want to take your comment one step further just think of
+
+470
+00:54:39,730 --> 00:54:50,150
+this you've never boarded a plane before and you've never downloaded an app before what would
+
+471
+00:54:50,150 --> 00:54:57,470
+you think is like more risky where would you feel safer right i mean i can see many of you laughing
+
+472
+00:54:57,470 --> 00:55:04,730
+downloading an app is obviously for for the users not a big risk but when you think of flying being
+
+473
+00:55:04,730 --> 00:55:11,340
+pretty new you perhaps have not really seen planes yet you've never been on one none of your friends
+
+474
+00:55:11,340 --> 00:55:18,540
+has been on a plane then you know jumping on a plane driving in a car might be seen as much more
+
+475
+00:55:18,540 --> 00:55:28,590
+risky compared to, you know, like one fingerprint to install an app. So growth can follow depending
+
+476
+00:55:28,590 --> 00:55:35,450
+on different industries, very different trajectories. And this is for me a super important
+
+477
+00:55:35,450 --> 00:55:43,510
+point to make because I want everyone who looks at startups to appreciate this. Why? Because it's
+
+478
+00:55:43,510 --> 00:55:51,050
+very different when you develop an app. You do have a very different, much faster life cycle
+
+479
+00:55:51,050 --> 00:55:59,510
+compared being in biotech, in the pharmaceutical industry, where obviously there are also those
+
+480
+00:55:59,510 --> 00:56:07,070
+risks involved and people might just feel much safer to download an app compared to taking some
+
+481
+00:56:07,070 --> 00:56:13,430
+drugs, some medication that are only in the process of emerging. So we have very different
+
+482
+00:56:13,430 --> 00:56:19,930
+development cycles we have very different diffusion cycles and so what is really important
+
+483
+00:56:19,930 --> 00:56:27,110
+to me that we need to see growth in a relative way apps grow in a different pattern compared to
+
+484
+00:56:27,110 --> 00:56:36,290
+hardware also because you know remember podcast generously sharing it my bakery my cake and so
+
+485
+00:56:36,290 --> 00:56:43,650
+this is what we need to to keep in mind and when we think about growth and now the big question
+
+486
+00:56:43,650 --> 00:56:50,330
+when we think about the first steps how do you find a market how do you find you know this first
+
+487
+00:56:50,330 --> 00:56:57,860
+entry point to then develop your company is um what is actually helpful should you be really
+
+488
+00:56:57,860 --> 00:57:04,340
+first or should you be a late mover strategy and you even said um here in the room well pokemon go
+
+489
+00:57:04,340 --> 00:57:10,680
+was not the first right so they could build on many other things and not just that they could
+
+490
+00:57:10,680 --> 00:57:17,910
+build on the Pokemon brand, but there are, even by the very same company, Niantic, there have been
+
+491
+00:57:17,910 --> 00:57:25,170
+other apps that follow the same Augmatic reality logic. Some people in the room not, so perhaps
+
+492
+00:57:25,170 --> 00:57:31,690
+you've seen the similar apps, but there is a distinction between this idea of being a first
+
+493
+00:57:31,690 --> 00:57:38,510
+mover versus being a late mover. When we first look into the first mover strategy, obviously,
+
+494
+00:57:38,510 --> 00:57:44,490
+there are many positive things about this and often also startups tell me we want to be fast
+
+495
+00:57:44,490 --> 00:57:50,330
+we want to be the first ones entering this market and because why why do they say this because there
+
+496
+00:57:50,330 --> 00:57:57,370
+is less uh competition they might already secure some channels when it comes to suppliers
+
+497
+00:57:57,370 --> 00:58:04,030
+distributors um they might be just the first one who shaped the customer experiences
+
+498
+00:58:04,030 --> 00:58:08,060
+And then they also learn through participating in the market.
+
+499
+00:58:08,060 --> 00:58:13,220
+However, you have all this technological uncertainty, right?
+
+500
+00:58:13,220 --> 00:58:19,220
+Think about some of those innovations that were listed on the last slide.
+
+501
+00:58:19,220 --> 00:58:25,180
+And for some of them, you just have absolutely no idea if they'll really work out, right?
+
+502
+00:58:25,180 --> 00:58:29,420
+We don't really know if there is a market.
+
+503
+00:58:29,420 --> 00:58:40,380
+And at the beginning, honestly, and probably you all know this quote, I mean, we saw cars, we saw automotives on the slide.
+
+504
+00:58:40,980 --> 00:58:48,970
+And Henry Ford said, if I had asked my customers what they wanted, they might have said faster horses, right?
+
+505
+00:58:49,270 --> 00:58:59,210
+So at the beginning, when you're doing something for the very first time, you just cannot know if there is a market and how you can also create value for your customers.
+
+506
+00:58:59,210 --> 00:59:08,400
+i mean port seems to have gotten something right this wish for mobilization um but you you still
+
+507
+00:59:08,400 --> 00:59:14,330
+don't really know now how does this look like for the late mover strategy is everything simpler now
+
+508
+00:59:14,850 --> 00:59:22,110
+so often it is easier to refine than to completely invent you know and we see this in so many
+
+509
+00:59:22,670 --> 00:59:30,910
+different markets from pharmaceuticals to even things like digital product products such as
+
+510
+00:59:30,910 --> 00:59:36,910
+search engines i mean you have google up here i remember you know my first years on the internet
+
+511
+00:59:36,910 --> 00:59:43,730
+were all without google right i mean we used yahoo like us and then google came and just refined
+
+512
+00:59:43,730 --> 00:59:51,300
+um the strategy you have limited r d costs again think of the pharmaceutical industry and it's
+
+513
+00:59:52,140 --> 01:00:00,930
+much easier when you're not the research-based company that develops new trucks but rather
+
+514
+01:00:00,930 --> 01:00:09,710
+when you're offering um copies of whatever then it's not aspirin right but it's um the the truck
+
+515
+01:00:09,710 --> 01:00:17,670
+itself um also it's about the question or um organizational legitimacy so is this type of
+
+516
+01:00:17,670 --> 01:00:25,900
+business already known and if you listen to different pitches that founders make in particular
+
+517
+01:00:25,900 --> 01:00:33,080
+when they do something where they feel that people cannot immediately understand it that they create
+
+518
+01:00:33,080 --> 01:00:43,370
+this legitimacy by referring to other similar business models so for example we are the tinder
+
+519
+01:00:43,370 --> 01:00:51,760
+for dog sitters, right? And immediately you have an association what this app would do by building
+
+520
+01:00:51,760 --> 01:00:57,500
+on something else. So if there are already some principles out there, then, you know, just by
+
+521
+01:00:57,500 --> 01:01:04,120
+saying this, you know, it's an app. It probably is referring to some matchmaking. It's probably
+
+522
+01:01:04,120 --> 01:01:12,470
+also based on some sort of swiping, right? So when you can make those connections, then your
+
+523
+01:01:12,470 --> 01:01:18,590
+legitimacy automatically can be higher whereas you know when you're the first one ever to offer
+
+524
+01:01:18,590 --> 01:01:27,430
+flights to people it's much harder to explain um and of course this eventually means that there's
+
+525
+01:01:27,430 --> 01:01:32,610
+lower levels of uncertainty and this is also something that you brought up immediately when
+
+526
+01:01:32,610 --> 01:01:42,090
+i gave you those numbers of how fast um growth is um but then what might happen um that you have
+
+527
+01:01:42,090 --> 01:01:50,810
+customers who are loyal to the first mover. I mean, I think iPhones is a pretty good example
+
+528
+01:01:50,810 --> 01:01:56,690
+where we have people who's always had an iPhone and just wouldn't want to change. And yeah, sure,
+
+529
+01:01:56,810 --> 01:02:02,710
+there are also costs for changing, but then there are also people who really follow the brand and
+
+530
+01:02:02,710 --> 01:02:10,610
+they wouldn't even want to imagine working with or using alternative products that just came to
+
+531
+01:02:10,610 --> 01:02:17,340
+market later your access to resources might be more expensive remember because as a first mover
+
+532
+01:02:17,340 --> 01:02:23,630
+you might already secure supplier and distributor channels and you of course also need to catch up
+
+533
+01:02:23,630 --> 01:02:31,270
+with the first movers and need to learn by participating in the market so um this is a
+
+534
+01:02:31,270 --> 01:02:37,830
+first idea of how would you enter the market that then shapes potential growth trajectories
+
+535
+01:02:37,830 --> 01:02:44,850
+To what extent do you need to educate your customers or to what extent need you rather
+
+536
+01:02:44,850 --> 01:02:55,180
+to tackle, to attack, if you want to be a little bit more brutal, your competitors to
+
+537
+01:02:55,180 --> 01:02:56,620
+take away their market share, right?
+
+538
+01:02:56,620 --> 01:03:03,460
+So that is already the first super important strategic decision that you'll be making.
+
+539
+01:03:03,580 --> 01:03:07,800
+Sometimes it's not a strategic decision that you can make because sometimes there are just
+
+540
+01:03:07,800 --> 01:03:15,340
+others and you will have to follow suit and sometimes you are the pioneer who's going out
+
+541
+01:03:15,340 --> 01:03:24,340
+there first but for in particular digital products we often see um stage timing of market entry now
+
+542
+01:03:24,340 --> 01:03:31,730
+um we've already um now discussed market entry but now and when we look into growth let's look
+
+543
+01:03:31,730 --> 01:03:38,530
+more internally into what is happening into the venture before we then speak about different
+
+544
+01:03:38,530 --> 01:03:47,280
+forms and facets of growth. So when you grow and some entrepreneurs love this and some hate this
+
+545
+01:03:47,280 --> 01:03:55,300
+but it's unavoidable when you're setting out for growth your role as an entrepreneur will change.
+
+546
+01:03:55,300 --> 01:04:23,670
+So in the startup phase, entrepreneurs often have been referred to as a spider in their web, whereas in the growth stage, the typical metaphor is that entrepreneurs are rather conductors that try to rather bring together different players to an overall piece of music.
+
+547
+01:04:23,670 --> 01:04:43,600
+Now, what does this mean? The spider versus the conductor. So in a startup, it's often that you have these broad, overlapping roles as an entrepreneur. You focus on more internal activities. You try to require resources. Remember, we've spoken about resource mobilization.
+
+548
+01:04:44,320 --> 01:04:49,600
+You spend a lot of time communicating inside, outside of the venture.
+
+549
+01:04:50,860 --> 01:05:01,740
+You or somebody in the co-founder's team starts developing the product, gets first equipment, and does also lots of analytical and conceptual work.
+
+550
+01:05:02,540 --> 01:05:10,550
+And then outside of the venture, it's these first customers that you just have to see.
+
+551
+01:05:10,550 --> 01:05:17,870
+If they're out there and ideally then convincing them to become customers of your startup.
+
+552
+01:05:18,510 --> 01:05:25,150
+The conductor then rather has a supervisory role that is a little bit more specialized.
+
+553
+01:05:25,870 --> 01:05:37,470
+So you recruit people for many of the activities that entrepreneurs would have done in the startup phase by themselves to then be handed over to the employees.
+
+554
+01:05:37,470 --> 01:05:52,150
+There the question always is, what does it cost if you as an entrepreneur invest the time in a specific task compared to the costs that an employee would take?
+
+555
+01:05:52,150 --> 01:06:14,530
+And this sounds, I know, quite trivial, but when you look at this in all the complexity and when you think about how valuable your time is for activities that only you can do versus activities that could be done by somebody else, then you add much more meat to the equation.
+
+556
+01:06:14,710 --> 01:06:32,760
+And then eventually in this conductor growth stage, the focus of an entrepreneur is much more on the strategic side of the venture, from the strategic management, thinking about networks and alliances, relationships to perhaps suppliers.
+
+557
+01:06:33,610 --> 01:06:44,010
+Then it's often not a direct leadership approach, but rather leadership through creation of culture and vision and the organization of the business.
+
+558
+01:06:44,010 --> 01:07:06,980
+So, we'll probably just quickly speak about this, but we'll not go through the case at all. So, here, what I wanted to show to you, it's a case, again, very anonymized, but based on the challenge that one of the founders I've been working with had to go through.
+
+559
+01:07:07,880 --> 01:07:20,020
+What happens then when you grow and first, you know, Jesse, the entrepreneur in our case, has done everything and actual like the engineering tasks.
+
+560
+01:07:20,640 --> 01:07:30,340
+But then sooner or later, when you look at the issues, then Jesse becomes the bottleneck, both on the development of the technology, but also on the strategy.
+
+561
+01:07:30,340 --> 01:07:42,220
+And what you can think about if you can follow Jesse's situation, then the decision is what will happen to Jesse, right?
+
+562
+01:07:42,320 --> 01:07:48,850
+And to what extent does their identity depend on product development?
+
+563
+01:07:49,570 --> 01:07:57,470
+And to what extent do they think that they can free up resources to actually engage in the more strategic tasks?
+
+564
+01:07:57,470 --> 01:08:11,700
+And just to take this away as an outcome of the case and, you know, come up with your own decisions because this is highly idiosyncratic to how you will perceive yourself and your role.
+
+565
+01:08:11,700 --> 01:08:32,830
+But sometimes this can also be the stage where a founder says, either I'm leaving and I'm starting a new business, or I'm getting somebody else on board who might take on the role of a CEO, but it's not me any longer because I am an engineer and I want to continue doing this.
+
+566
+01:08:32,830 --> 01:08:57,270
+Or, and this is what we often assume, but it's absolutely not an automatic process that the person decides that they'll change their roles and do something else, namely becoming more of a leader and engaged in strategic tasks and not so much in the actual tasks that they enjoy and why they built the venture for.
+
+567
+01:08:57,270 --> 01:09:04,500
+so this is just an insight that I sometimes think founders at the beginning with all the
+
+568
+01:09:04,500 --> 01:09:12,380
+enthusiasm might not necessarily anticipate investors do though now we'll just quickly
+
+569
+01:09:12,380 --> 01:09:18,900
+speak about growth I know that this is a slide that all of you who are in the strategic management
+
+570
+01:09:18,900 --> 01:09:26,080
+lecture should have already seen and still I just think that I cannot speak about growth
+
+571
+01:09:26,080 --> 01:09:31,720
+without quickly introducing this to you and in the next session as a recap of this session
+
+572
+01:09:31,720 --> 01:09:37,300
+we'll also fill this a little bit more with life by looking into one specific case.
+
+573
+01:09:38,180 --> 01:09:47,010
+So when you're already working in a specific market with a specific product then there are
+
+574
+01:09:47,010 --> 01:09:54,150
+different ways of how you can think about growing your venture. One would be that you do you take
+
+575
+01:09:54,150 --> 01:10:01,130
+your existing product and you take your existing market and you just try to sell more of the same
+
+576
+01:10:01,130 --> 01:10:08,480
+product to the same market. But then you can also start including new elements. So you can include
+
+577
+01:10:08,480 --> 01:10:16,550
+new products that you sell to your existing market, or you can come up with new markets
+
+578
+01:10:16,550 --> 01:10:23,790
+for your existing products, or you can introduce new products to new markets. Let's make this a
+
+579
+01:10:23,790 --> 01:10:30,250
+little bit more specific and by first looking into penetration strategies so penetration strategies
+
+580
+01:10:30,250 --> 01:10:38,490
+this is this idea of existing market existing products and what would you do you would of
+
+581
+01:10:38,490 --> 01:10:47,470
+course increase your marketing budget you would convince your customers to buy more of the same
+
+582
+01:10:47,470 --> 01:10:57,870
+stuff so for example you might say that it is important to get a new toothbrush not every
+
+583
+01:10:57,870 --> 01:11:03,630
+three months but actually there is research that shows that all your teeth will die if you don't
+
+584
+01:11:03,630 --> 01:11:10,030
+do this every second month right you could convince your customers that products need
+
+585
+01:11:10,030 --> 01:11:19,370
+updates that they need to have the most novel equipment um and this doesn't involve anything
+
+586
+01:11:19,370 --> 01:11:26,730
+new from the firm so you either you know increase demand or perhaps you also take away share of your
+
+587
+01:11:26,730 --> 01:11:32,190
+competitors so for the toothbrush you could say well you'll die or your teeth will die if you
+
+588
+01:11:32,190 --> 01:11:37,070
+don't buy or if you don't replace it and every second month but you could also say and it's only
+
+589
+01:11:37,070 --> 01:11:46,080
+my own toothbrush that helps you. And all the competitors have products that are not as ideal
+
+590
+01:11:46,080 --> 01:11:52,480
+as mine, right? So it's really about aggressive marketing for those penetration strategies.
+
+591
+01:11:52,480 --> 01:11:59,390
+The next, it's about market development strategies. So these can take different
+
+592
+01:11:59,390 --> 01:12:07,460
+forms. It could be first new geographic markets. This is something our startups often discuss and
+
+593
+01:12:07,460 --> 01:12:14,260
+debate so when they start let's say here in germany what are like the next markets some of
+
+594
+01:12:14,260 --> 01:12:19,220
+them already think big this is much easier with a digital product as you've already anticipated
+
+595
+01:12:19,220 --> 01:12:27,040
+earlier it could also be we first um move on to like the german speaking world then we move on
+
+596
+01:12:27,040 --> 01:12:33,380
+to our neighbors take next steps and next steps but this is like one avenue and one typical avenue
+
+597
+01:12:33,380 --> 01:12:40,500
+for growth it could be new demographic markets i've even shown you an example the example of
+
+598
+01:12:40,500 --> 01:12:48,610
+diapers that perhaps are not just needed by babies but also by a customer group of very old customers
+
+599
+01:12:48,610 --> 01:12:57,050
+could be new product use selling an existing product but this might have a new use right so
+
+600
+01:12:57,050 --> 01:13:05,210
+Sometimes we see this in the area of the pharmaceutical industry, like off-label use, but also in startups.
+
+601
+01:13:05,210 --> 01:13:16,040
+So most startups I work with, they would fall into the new product use category because they have a specific technology, let's say a sensor.
+
+602
+01:13:16,420 --> 01:13:21,700
+And they first enter one specific industry where they think that the sensor is most beneficial.
+
+603
+01:13:22,240 --> 01:13:28,320
+but then they realized that the sensor could also be used for other type of materials perhaps in a
+
+604
+01:13:28,320 --> 01:13:36,060
+very different industry and then this might be a next appropriate step to engage in growth
+
+605
+01:13:36,060 --> 01:13:43,970
+to tackle more than one market and to see if this market is also attractive for the startup
+
+606
+01:13:43,970 --> 01:13:51,460
+now we have the opposite logic where you have a new product in an existing market
+
+607
+01:13:52,980 --> 01:14:00,820
+and then you can for example build on existing distribution systems you might also work with
+
+608
+01:14:00,820 --> 01:14:08,210
+the reputation that you have um all of you know examples of this from from just consumer goods
+
+609
+01:14:08,210 --> 01:14:18,530
+right um watch a movie and then um a couple of days later there will be merch uh everywhere
+
+610
+01:14:18,530 --> 01:14:26,670
+that you see right so just because you've watched um a movie with some of your superheroes perhaps
+
+611
+01:14:26,670 --> 01:14:37,310
+next day you want to buy a t-shirt featuring them um or uh you have um other sort of um
+
+612
+01:14:37,310 --> 01:14:45,940
+companies let's say car manufacturer and then you can still um buy equipment around the cars
+
+613
+01:14:45,940 --> 01:14:53,400
+using the same car dealership for example right and then you get additionally i don't know stuff
+
+614
+01:14:53,400 --> 01:15:00,170
+for cleaning uh your your windshield and now perhaps the most exciting part because it really
+
+615
+01:15:00,170 --> 01:15:06,610
+involves new products and new markets is diversification and there are different ways
+
+616
+01:15:06,610 --> 01:15:15,890
+to think about diversification it's a backward um integration where you go back um a step back
+
+617
+01:15:15,890 --> 01:15:23,840
+in the value chain so basically more back to the raw material let's say at the beginning you
+
+618
+01:15:24,400 --> 01:15:32,000
+manufacture a product and you get materials from a supplier and then you decide that
+
+619
+01:15:32,000 --> 01:15:39,520
+you're also working on this material that then goes into your product so let's say you're
+
+620
+01:15:40,880 --> 01:15:49,600
+creating electric drones and you have a battery package from a supplier and then you decide that
+
+621
+01:15:49,600 --> 01:15:55,680
+you move more towards the raw materials and that you also produce the battery package the battery
+
+622
+01:15:55,680 --> 01:16:03,250
+package forward integration is the other way so you go one step more towards the customer and
+
+623
+01:16:03,250 --> 01:16:10,730
+again this is something you might see right so amazon for example has decided to move closer
+
+624
+01:16:10,730 --> 01:16:17,450
+to the customer we see that and by by opening up like pop-up shops you see that there are some
+
+625
+01:16:17,450 --> 01:16:28,020
+companies that first work more as a b2b to c company so they sell to retail and they open
+
+626
+01:16:28,020 --> 01:16:36,340
+up their own shops to have more control how to reach out to customers there might be you know
+
+627
+01:16:36,340 --> 01:16:45,290
+from computers to sports equipments then own shops so that they are not depending on on retailers and
+
+628
+01:16:45,290 --> 01:16:55,120
+eventually horizontal integration is perhaps most complex because it does involve the same level of
+
+629
+01:16:55,760 --> 01:17:06,140
+the value chain but complementary activities right so for example if you offer specific software then
+
+630
+01:17:06,140 --> 01:17:13,820
+you could next to the software start offering some consulting around the software it's still
+
+631
+01:17:13,820 --> 01:17:20,340
+based on what you're doing but it's still a completely new activity and it might be most
+
+632
+01:17:20,340 --> 01:17:26,660
+likely it's also new customers because it's a market where people cannot work on the software
+
+633
+01:17:26,660 --> 01:17:37,130
+on their own but rather they get your help in dealing with the software so um when we speak
+
+634
+01:17:37,130 --> 01:17:43,410
+about growing we need to make a distinction between growing and scaling my suggestion is
+
+635
+01:17:43,410 --> 01:17:50,170
+that i'll speak about this tomorrow when we anyways do the recap because i was asked by our
+
+636
+01:17:50,170 --> 01:17:59,240
+school also to ask you to provide feedback in the form of the evaluation you should have received an
+
+637
+01:17:59,240 --> 01:18:06,990
+email yesterday morning i see some of you nodding so some of you have received this so um the
+
+638
+01:18:06,990 --> 01:18:09,430
+The school thinks that, and rightly so,
+
+639
+01:18:09,430 --> 01:18:11,490
+this is one of the ways how students
+
+640
+01:18:11,490 --> 01:18:13,150
+can share their opinion.
+
+641
+01:18:13,150 --> 01:18:16,810
+So I wanna pause now and give you the chance
+
+642
+01:18:16,810 --> 01:18:19,530
+to work on the link that you hopefully
+
+643
+01:18:19,530 --> 01:18:20,670
+will find in your email.
+
+644
+01:18:20,670 --> 01:18:23,350
+This is something that everybody who watches us online
+
+645
+01:18:23,350 --> 01:18:26,610
+can also do as well so that we have still some time
+
+646
+01:18:26,610 --> 01:18:28,140
+for the evaluation.
+
+647
+01:18:28,140 --> 01:18:33,380
+And tomorrow we'll start with the case study around growth
+
+648
+01:18:33,380 --> 01:18:35,280
+and then we'll speak about the difference
+
+649
+01:18:35,280 --> 01:18:36,830
+between growth and scaling.
+
+650
+01:18:36,830 --> 01:22:53,400
+i'll shut up allowing you to work on on the link so that's our last activity of the day i see some
+
+651
+01:22:53,400 --> 01:23:00,440
+of you are wrapping up um thank you so much for your attention tomorrow will be our q a session
+
+652
+01:23:00,440 --> 01:23:06,300
+make sure perhaps to flip through the slides before the session so that you can ask questions
+
+653
+01:23:06,300 --> 01:23:13,810
+um during the q a session it's your time and i hope that i can provide value by addressing as
+
+654
+01:23:13,810 --> 01:23:16,500
+as many questions as you might have.
+
+655
+01:23:16,500 --> 01:23:18,210
+Thank you so much and see you tomorrow.

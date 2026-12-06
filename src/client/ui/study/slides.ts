@@ -1,6 +1,7 @@
 import type { SlidePreviewView } from "../../core/card-controls.ts";
-import type { SlidePreviewAsset, SourceLink } from "../../core/sources.ts";
+import type { SlidePreviewAsset } from "../../core/sources.ts";
 import type { Dom } from "../dom.ts";
+import { createTranscriptPreview } from "./transcript.ts";
 
 export interface SlideViewerRequest {
   readonly href: string;
@@ -22,8 +23,10 @@ export interface SlideUi {
 
 interface SlideState {
   readonly dom: Dom;
-  source: SourceLink | null;
-  asset: SlidePreviewAsset | null;
+  readonly renderTranscript: ReturnType<typeof createTranscriptPreview>;
+  readonly onTranscriptPeekShown: (questionId: string) => void;
+  preview: SlidePreviewView;
+  manualTranscriptOpen: boolean;
   pressOnBackdrop: boolean;
 }
 
@@ -57,6 +60,7 @@ function updatePreviewImage(dom: Dom, preview: SlidePreviewView): void {
   if (!preview.source) {
     image.removeAttribute("src");
     expand.hidden = true;
+    dom["slide-preview-unavailable"].hidden = true;
     return;
   }
   const label = dom["slide-preview-label"];
@@ -76,13 +80,37 @@ function updatePreviewImage(dom: Dom, preview: SlidePreviewView): void {
   dom["slide-preview-unavailable"].hidden = !image.hidden;
 }
 
-function renderPreview(state: SlideState, preview: SlidePreviewView): void {
-  const { dom } = state;
-  state.source = preview.source;
-  state.asset = preview.asset;
+function renderTranscriptControls(state: SlideState, visible: boolean): void {
+  const { dom, preview, manualTranscriptOpen } = state;
+  const transcript = visible ? preview.transcript : undefined;
+  dom["toggle-transcript"].hidden = preview.transcript === undefined || preview.visible;
+  dom["toggle-transcript"].textContent = manualTranscriptOpen ? "Hide transcript" : "Show transcript";
+  dom["toggle-transcript"].setAttribute("aria-expanded", String(manualTranscriptOpen));
+  dom["hide-slide"].textContent = transcript ? "Hide transcript" : "Hide slide";
+  dom["slide-preview-link"].hidden = transcript !== undefined;
+  dom["slide-preview-media"].hidden = transcript !== undefined;
+  if (transcript) {
+    dom["slide-preview-label"].textContent = "Recording transcript";
+    dom["slide-preview-label"].removeAttribute("title");
+  }
+  const note = dom["slide-peek-note"];
+  state.renderTranscript(
+    transcript,
+    preview.peekOpen
+      ? questionId => {
+          note.hidden = false;
+          state.onTranscriptPeekShown(questionId);
+        }
+      : undefined
+  );
+  note.hidden = transcript !== undefined && dom["transcript-preview"].hidden;
+}
+
+function renderPreview(state: SlideState): void {
+  const { dom, preview, manualTranscriptOpen } = state;
   const figure = dom["slide-preview"];
   const viewer = dom["slide-viewer"];
-  figure.hidden = !preview.visible;
+  figure.hidden = !(preview.visible || manualTranscriptOpen);
   if (
     viewer.open &&
     !dom["quick-tour"].open &&
@@ -90,15 +118,19 @@ function renderPreview(state: SlideState, preview: SlidePreviewView): void {
   ) {
     viewer.close();
   }
-  dom["question-form"].classList.toggle("with-slide-preview", preview.withSlidePreviewClass);
+  dom["question-form"].classList.toggle("with-slide-preview", preview.withSlidePreviewClass || manualTranscriptOpen);
   dom["question-form"].classList.toggle("slide-peek-open", preview.peekOpen);
   dom["slide-peek-tools"].hidden = !preview.peekOpen;
   if (preview.peekNote) dom["slide-peek-note"].textContent = preview.peekNote;
   updatePreviewImage(dom, preview);
+  renderTranscriptControls(state, !figure.hidden);
 }
 
 function expandCurrent(state: SlideState): void {
-  const { dom, source, asset } = state;
+  const {
+    dom,
+    preview: { source, asset }
+  } = state;
   if (dom["expand-slide"].hidden || !source || !asset) return;
   const image = dom["slide-preview-image"];
   const ratio = image.naturalHeight ? image.naturalWidth / image.naturalHeight : undefined;
@@ -124,6 +156,10 @@ function bindEvents(state: SlideState): void {
   dom["expand-slide"].addEventListener("click", () => {
     expandCurrent(state);
   });
+  dom["toggle-transcript"].addEventListener("click", () => {
+    state.manualTranscriptOpen = !state.manualTranscriptOpen;
+    renderPreview(state);
+  });
   viewerImage.addEventListener("load", () => {
     if (viewerImage.naturalHeight) {
       viewer.style.setProperty("--slide-ratio", String(viewerImage.naturalWidth / viewerImage.naturalHeight));
@@ -144,14 +180,26 @@ function bindEvents(state: SlideState): void {
   });
 }
 
-export function createSlideUi(dom: Dom): SlideUi {
-  const state: SlideState = { dom, source: null, asset: null, pressOnBackdrop: false };
+export function createSlideUi(dom: Dom, onTranscriptPeekShown: (questionId: string) => void): SlideUi {
+  const state: SlideState = {
+    dom,
+    renderTranscript: createTranscriptPreview(dom),
+    onTranscriptPeekShown,
+    preview: hiddenPreview,
+    manualTranscriptOpen: false,
+    pressOnBackdrop: false
+  };
   return {
     renderPreview: preview => {
-      renderPreview(state, preview);
+      state.manualTranscriptOpen &&=
+        !preview.visible && preview.transcript?.questionId === state.preview.transcript?.questionId;
+      state.preview = preview;
+      renderPreview(state);
     },
     hidePreview: () => {
-      renderPreview(state, hiddenPreview);
+      state.preview = hiddenPreview;
+      state.manualTranscriptOpen = false;
+      renderPreview(state);
     },
     openViewer: slide => {
       openViewer(dom, slide);

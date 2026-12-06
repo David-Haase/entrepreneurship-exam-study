@@ -8,6 +8,7 @@ import type {
   DeepReadonly,
   ProgressRecord,
   Question,
+  QuestionKind,
   ReviewResult,
   ReviewSettings
 } from "./types.ts";
@@ -89,6 +90,7 @@ export function originText(question: Question, course: Pick<CourseLabels, "paper
     return `Original exam question · ${paper}${number}`;
   }
   if (question.kind === "lecture") return "Lecture question";
+  if (question.kind === "recording") return "Recording question";
   return "Generated practice question";
 }
 
@@ -97,7 +99,11 @@ export function adaptedOriginText(question: Question, course: Pick<CourseLabels,
   return `Adapted from ${paper} · Q${String(question.number ?? "")}`;
 }
 
-export function historyResultLabel(record: DeepReadonly<Pick<ProgressRecord, "lastResult">>): string {
+export function historyResultLabel(
+  record: DeepReadonly<Pick<ProgressRecord, "lastResult">>,
+  kind: QuestionKind
+): string {
+  if (kind === "recording" && record.lastResult === "assisted") return "Practiced with transcript";
   return record.lastResult ? resultLabels[record.lastResult] : "Seen";
 }
 

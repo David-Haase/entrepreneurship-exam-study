@@ -23,7 +23,7 @@ import {
 
 async function choosePreview(page: Page, value: "auto" | "true" | "false") {
   await switchMode(page, "settings");
-  await page.getByLabel("Slide preview after answering").selectOption(value);
+  await page.getByLabel("Source preview after answering").selectOption(value);
   await switchMode(page, "practice");
 }
 

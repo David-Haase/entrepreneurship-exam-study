@@ -1,0 +1,3815 @@
+1
+00:00:41,730 --> 00:00:49,400
+oh hey everyone and welcome to another highlight session i'm always pretty excited when we have
+
+2
+00:00:49,400 --> 00:00:55,720
+guests because it's not just that you learn from our guests but actually it's also me who always
+
+3
+00:00:55,720 --> 00:01:04,960
+gets new insights and um leo was already with us um last year um and has shared with us an
+
+4
+00:01:04,960 --> 00:01:11,930
+alternative approach how you actually could and from my perspective even should think about our
+
+5
+00:01:11,930 --> 00:01:19,810
+economy and in our case in entrepreneurship how to come up with new ideas in a different way in a
+
+6
+00:01:19,810 --> 00:01:27,430
+more sustainable way but also I think a really important keyword in our current times in a more
+
+7
+00:01:27,430 --> 00:01:35,490
+resilient way. And Leo is not here on his own, but I want to highlight like the special feature.
+
+8
+00:01:36,270 --> 00:01:43,960
+So we have your colleagues here in the classroom. And just one year ago, you were in the audience,
+
+9
+00:01:44,420 --> 00:01:51,660
+learned about the topic, decided to join Circular Republic for a project study. And today you're
+
+10
+00:01:51,660 --> 00:01:56,400
+back, you're giving back, sharing some of the insights that you made during your project studies.
+
+11
+00:01:56,400 --> 00:02:06,540
+And I think that deserves an extra round of applause, a very warm welcome for Leo and team to this lecture.
+
+12
+00:02:06,720 --> 00:02:23,380
+Thank you so much. One second. Can you hear me? Yes.
+
+13
+00:02:24,670 --> 00:02:33,450
+How is everybody doing? First of all, I think I think it's great to do some expectation management.
+
+14
+00:02:33,590 --> 00:02:36,730
+I'm going to tell you what you can expect from the next one and a half hours.
+
+15
+00:02:36,830 --> 00:02:43,410
+That's right. Right. 90 minutes. And so the basic theme of today is going to be circular economy.
+
+16
+00:02:43,410 --> 00:02:46,870
+And we're going to talk about what that is in a second.
+
+17
+00:02:47,290 --> 00:02:51,720
+I'm trying to sort of give you an overview, talk about development and trends, and then
+
+18
+00:02:51,720 --> 00:02:58,490
+talk about developments in the startup world and how that connects to the broader industry
+
+19
+00:02:58,490 --> 00:02:58,970
+in Europe.
+
+20
+00:02:59,760 --> 00:03:07,630
+So there's basically two to three things that we want to reach and achieve this session.
+
+21
+00:03:08,290 --> 00:03:12,590
+And that's going to be, number one, talk about the why of circular economy.
+
+22
+00:03:12,890 --> 00:03:14,190
+Why is it relevant in any way?
+
+23
+00:03:15,210 --> 00:03:21,050
+What is it and why do industry leaders talk about it?
+
+24
+00:03:21,470 --> 00:03:22,680
+Then talk about foundations.
+
+25
+00:03:23,060 --> 00:03:24,260
+So what is circular economy?
+
+26
+00:03:24,600 --> 00:03:26,240
+What are the core principles of it?
+
+27
+00:03:26,740 --> 00:03:32,430
+And then talk about the trends, talk about innovation, talk about entrepreneurship in the circular economy.
+
+28
+00:03:33,170 --> 00:03:42,880
+And eventually even come up with sort of the key gaps that we see right now in the innovation landscape so that you could come up with sort of solutions in that particular space.
+
+29
+00:03:44,460 --> 00:03:46,140
+So let's start with the key question.
+
+30
+00:03:46,140 --> 00:03:53,170
+want to know what your sort of status quo is at this point can you all quickly think about what
+
+31
+00:03:53,170 --> 00:03:58,430
+you understand when you hear the term circular economy and then just raise your hands and sort
+
+32
+00:03:58,430 --> 00:04:10,350
+of give a guess it doesn't have to be book yes there's that's greater can you can be very good
+
+33
+00:04:10,350 --> 00:04:25,880
+so keeping stuff in loops yeah you had your hand up as well amazing you had your hand up reusing
+
+34
+00:04:25,880 --> 00:04:37,580
+resources any other definitions over there but that's i think it's more than last year so there
+
+35
+00:04:37,580 --> 00:04:40,760
+There is a learning curve over the generations and cohorts.
+
+36
+00:04:41,040 --> 00:04:41,720
+That's good to see.
+
+37
+00:04:43,680 --> 00:04:47,280
+What kind of resources?
+
+38
+00:04:47,380 --> 00:04:48,220
+You had your hand up.
+
+39
+00:04:48,540 --> 00:04:53,980
+What is the very first circular economy product or use case that you think about?
+
+40
+00:04:56,230 --> 00:04:58,250
+Structure material?
+
+41
+00:04:58,930 --> 00:04:59,130
+Yes.
+
+42
+00:05:00,250 --> 00:05:00,650
+Plastic?
+
+43
+00:05:01,290 --> 00:05:01,730
+Packaging?
+
+44
+00:05:05,960 --> 00:05:06,460
+Apple iPhone?
+
+45
+00:05:06,600 --> 00:05:06,740
+Yeah.
+
+46
+00:05:06,940 --> 00:05:07,740
+So you give it back.
+
+47
+00:05:08,350 --> 00:05:09,250
+You get a refurbished iPhone.
+
+48
+00:05:09,690 --> 00:05:11,150
+What are you referring to?
+
+49
+00:05:12,270 --> 00:05:13,430
+What are you referring to?
+
+50
+00:05:13,530 --> 00:05:15,470
+That you sort of can trade back the iPhone?
+
+51
+00:05:18,040 --> 00:05:20,300
+Yep, true.
+
+52
+00:05:20,300 --> 00:05:35,250
+over there this half of the room i brought a video of what the circular economy can be i i sort of
+
+53
+00:05:35,250 --> 00:05:42,770
+have want to start this lecture with an example of what startups can do and what sort of pivotal
+
+54
+00:05:42,770 --> 00:05:48,390
+role startups can play in an industry and also changing how we perceive end-of-life products
+
+55
+00:05:48,390 --> 00:05:55,470
+right now we look at them as waste if you look at them in the right way you can perceive them as a
+
+56
+00:05:55,470 --> 00:06:02,360
+like gold mine or in this case silver mine and from this point we sort of deconstruct the rest
+
+57
+00:06:02,360 --> 00:06:07,100
+of the circularity but i think it's it really gives you gives you a glimpse of what is possible
+
+58
+00:06:07,100 --> 00:06:15,840
+and how little it has to do with funds and sort of the consumer facing products and how much it
+
+59
+00:06:15,840 --> 00:06:22,390
+has to do with deep tech industry and and big money basically um so let's see if the if the
+
+60
+00:06:22,390 --> 00:06:28,910
+if the sound is working um so this is the first uh sort of use case i'm going to show you it's
+
+61
+00:06:28,910 --> 00:06:35,580
+a company called solar materials a startup that is not older than four years five years i think
+
+62
+00:06:35,580 --> 00:06:40,250
+um and see for yourselves we can sort of discuss impressions after that and from that we're going
+
+63
+00:06:40,250 --> 00:08:28,850
+to sort of step step by step forward so um it's not a recap it's not a plastic substitute it's not
+
+64
+00:08:28,850 --> 00:08:36,710
+a takeaway cup made of out of paper or something it's and that's not not a not a not a joke it's
+
+65
+00:08:36,710 --> 00:08:43,290
+the second largest silver mine in europe just not by digging a hole in the ground but by recovering
+
+66
+00:08:43,290 --> 00:08:48,260
+value that is already in products that we developed at some point it's so stupid that this is not
+
+67
+00:08:48,260 --> 00:08:51,820
+happening what happens usually is that we export it from europe someone else can sort of deal with
+
+68
+00:08:51,820 --> 00:08:57,710
+the waste if you look at it the right way it's it's it's not waste it becomes a really valuable
+
+69
+00:08:57,710 --> 00:09:04,450
+resource and the other thing that i think is really remarkable in this video is that you see
+
+70
+00:09:04,450 --> 00:09:11,830
+how much that is an industrialized process right um ai is one of the key uh key levers here right
+
+71
+00:09:11,830 --> 00:09:17,670
+otherwise you could not detect the the panel type and sort of do the uh the dissembling in an
+
+72
+00:09:17,670 --> 00:09:23,390
+automated manner and so you see a couple of things coming together that are unique for europe unique
+
+73
+00:09:23,390 --> 00:09:31,920
+for Germany that's a high integration skill in the industrial like world and sort of the drive
+
+74
+00:09:31,920 --> 00:09:40,070
+to understand how to create value from something that appears useless to others I have a couple
+
+75
+00:09:40,070 --> 00:09:57,090
+of other videos with me I think we can oops we need to figure out how to how to move on
+
+76
+00:09:57,090 --> 00:10:05,100
+with the presentation do you have a tip for me let me check let's wonders of technology yes
+
+77
+00:10:05,100 --> 00:10:08,760
+and then, how to skip that
+
+78
+00:10:08,760 --> 00:10:10,750
+again, let's not, I think
+
+79
+00:10:10,750 --> 00:10:12,620
+we had enough video time
+
+80
+00:10:12,620 --> 00:10:14,920
+go back to work, yes
+
+81
+00:10:14,920 --> 00:10:18,270
+he said that, not me, I said that
+
+82
+00:10:18,270 --> 00:10:20,140
+right, yes perfect, okay
+
+83
+00:10:20,140 --> 00:10:22,420
+so, okay again, so what is circular
+
+84
+00:10:22,420 --> 00:10:24,640
+economy, if you saw that video
+
+85
+00:10:24,640 --> 00:10:26,180
+is that sort of, did that change your
+
+86
+00:10:26,180 --> 00:10:28,660
+perspective on what circular economy
+
+87
+00:10:28,660 --> 00:10:30,860
+is, maybe hands up, who had a different picture
+
+88
+00:10:30,860 --> 00:10:32,520
+of circularity before he saw that picture
+
+89
+00:10:32,520 --> 00:10:35,320
+the video, you, can you explain
+
+90
+00:10:35,320 --> 00:10:52,750
+why, yeah, very good
+
+91
+00:10:52,750 --> 00:11:01,050
+someone else still want to sort of engage this side of the room as well uh okay we'll get to
+
+92
+00:11:01,050 --> 00:11:06,740
+that later um so what is circular economy maybe to have a short definition for the rest of the
+
+93
+00:11:06,740 --> 00:11:13,380
+session circular economy its simplest definition is the art or the way of doing business by keeping
+
+94
+00:11:13,380 --> 00:11:21,180
+materials in closed loops that are economically productive in three ways by narrowing material
+
+95
+00:11:21,180 --> 00:11:30,130
+usage so using less by using stuff longer by repairing it by reusing it and then by closing
+
+96
+00:11:30,130 --> 00:11:35,150
+material loops that is basically recycling it so that's the very basic definition of what a
+
+97
+00:11:35,150 --> 00:11:42,070
+circular economy is um and now i would love to switch to the the why of circular economy can
+
+98
+00:11:42,070 --> 00:11:50,030
+some of you give me sort of an argument why we should think about circular economy very good
+
+99
+00:11:50,030 --> 00:12:11,460
+this side is sort of starting to wake up resources are limited very nice limited resources a very
+
+100
+00:12:11,460 --> 00:12:23,540
+good argument yes very nice yeah tensions can you name an example yes what kind of magnets
+
+101
+00:12:23,540 --> 00:12:30,940
+neodymium iron borne magnets yes very good uh what what's what's the story about these magnets
+
+102
+00:12:30,940 --> 00:12:57,040
+yes yeah yeah so we sort of have these geopolitical dependencies we have monopolies when it comes to
+
+103
+00:12:57,040 --> 00:13:02,350
+raw materials and magnets are really important right everywhere you where you want to turn
+
+104
+00:13:02,350 --> 00:13:08,370
+energy into movement or movement into energy you need these magnets right for wind turbines for
+
+105
+00:13:08,370 --> 00:13:13,180
+electric motors so on and so forth any other arguments why should we think about sector
+
+106
+00:13:13,180 --> 00:13:23,240
+economy please sustainability that's another really good argument it's interesting if i would
+
+107
+00:13:23,240 --> 00:13:28,530
+have asked this question five years ago everybody would have started with a sustainability argument
+
+108
+00:13:28,530 --> 00:13:35,460
+now resilience geopolitics uh comes comes first but that's how we started this discussion as well
+
+109
+00:13:35,460 --> 00:13:41,120
+right four years ago when we showed uh c-level decision makers this presentation to convince
+
+110
+00:13:41,120 --> 00:13:45,830
+to go circular we were showing them this slide so what's the problem the problem is that our
+
+111
+00:13:45,830 --> 00:13:51,810
+current economy is a linear economy and it works this way right we dig something out of the ground
+
+112
+00:13:51,810 --> 00:13:58,970
+and then we put time and money into it sort of to create something of value that is then used
+
+113
+00:13:58,970 --> 00:14:05,850
+for a relatively short amount of time and then it produces these pictures so it's just becoming waste
+
+114
+00:14:05,850 --> 00:14:13,210
+um and that's why we and the team sort of started to think about secular economy basically as a
+
+115
+00:14:13,210 --> 00:14:19,480
+sustainability concept right a way to sort of get rid of that very harmful and environmental
+
+116
+00:14:19,480 --> 00:14:24,590
+environmentally problematic way of doing business because there's a couple of interesting numbers
+
+117
+00:14:24,590 --> 00:14:31,050
+associated to it when you look at it from the ecological perspective and that is 55
+
+118
+00:14:31,050 --> 00:14:36,570
+of the greenhouse gas emissions are not produced while burning fuel in a car they're produced while
+
+119
+00:14:36,570 --> 00:14:42,530
+refining materials while digging materials out of the ground during the production and extraction
+
+120
+00:14:42,530 --> 00:14:47,080
+process of materials so that's one part and the other part that is really interesting and sometimes
+
+121
+00:14:47,080 --> 00:14:53,590
+forgotten is that 90 of biodiversity loss is actually sort of associated to the way we treat
+
+122
+00:14:53,590 --> 00:14:57,910
+materials through the extraction process also to the agricultural processes that we have at this
+
+123
+00:14:57,910 --> 00:15:03,060
+point um and that all is very beautifully summarized in this graphic who knows this
+
+124
+00:15:03,060 --> 00:15:13,040
+graphic. So I think it's good to see that once, if you talk about the sustainable and ecological
+
+125
+00:15:13,040 --> 00:15:19,960
+aspects of doing business, these are the so-called nine planetary boundaries. And these planetary
+
+126
+00:15:19,960 --> 00:15:28,550
+boundaries are the nine life support systems that we need in order to have a livable and meaningful
+
+127
+00:15:28,550 --> 00:15:36,750
+life on this planet, right? This is the foundation that life can happen on. And that's basically like
+
+128
+00:15:36,750 --> 00:15:44,260
+a like a pulse measuring device you see that a couple of these things are red that doesn't mean
+
+129
+00:15:44,260 --> 00:15:48,760
+the world is going to end tomorrow but it means that there's something really wrong with the sort
+
+130
+00:15:48,760 --> 00:15:56,850
+of uh with the with the system of the planet and i show these because they do two two things right
+
+131
+00:15:56,850 --> 00:16:01,190
+number one is that they give you a very holistic perspective what sustainability means it's not
+
+132
+00:16:01,190 --> 00:16:05,420
+only climate climate is just a really small fraction of what we should think about biodiversity
+
+133
+00:16:05,420 --> 00:16:06,420
+Diversity is another point.
+
+134
+00:16:07,640 --> 00:16:09,760
+Acidification of the oceans is another point, right?
+
+135
+00:16:09,760 --> 00:16:20,070
+The hyper-focus on climate and CO2 is actually sort of letting us forget a couple of other really important natural systems.
+
+136
+00:16:20,510 --> 00:16:25,110
+And the other point that is really important is these systems are really dynamic.
+
+137
+00:16:26,060 --> 00:16:32,960
+Who of you can remember the ozone depletion problem in the 90s or who has heard about that, right?
+
+138
+00:16:33,280 --> 00:16:35,120
+So there was a huge issue with ozone.
+
+139
+00:16:35,120 --> 00:16:38,060
+A couple of chemicals were depleting the ozone layer.
+
+140
+00:16:39,290 --> 00:16:41,080
+Governments around the world understood it.
+
+141
+00:16:41,240 --> 00:16:44,920
+They banned the respective chemical and the ozone layer could regenerate.
+
+142
+00:16:45,380 --> 00:16:47,780
+So that means we can actually do something about that.
+
+143
+00:16:47,840 --> 00:16:51,000
+And that's the great news about this or the great message behind that.
+
+144
+00:16:52,320 --> 00:16:55,260
+It's pretty shit right now as things look.
+
+145
+00:16:55,880 --> 00:17:05,240
+But if you want, we have the capabilities and the possibility to change that if we do the respective or take the respective actions.
+
+146
+00:17:05,380 --> 00:17:34,180
+OK, and that's the last time I'm going to talk about sustainability for now, because with time and with more and more difficult geopolitical situations, with wars around the world, with other conflicts, with problematic regimes, with the Americans sort of developing into a less reliable partner, another argument sort of rose for circular economy.
+
+147
+00:17:34,710 --> 00:17:37,420
+Who knows what this image is showing?
+
+148
+00:17:38,770 --> 00:17:39,640
+Yes, please.
+
+149
+00:17:45,390 --> 00:17:48,960
+Yeah, what happened there?
+
+150
+00:17:58,150 --> 00:18:02,940
+And this little ship blocked the whole channel for three weeks.
+
+151
+00:18:03,320 --> 00:18:05,260
+I don't know if anyone remembers how long that actually was.
+
+152
+00:18:05,360 --> 00:18:07,080
+I think it's around three weeks.
+
+153
+00:18:07,540 --> 00:18:09,800
+And this little ship on the other side of the planet,
+
+154
+00:18:10,320 --> 00:18:12,320
+blocking a little water street somewhere,
+
+155
+00:18:12,620 --> 00:18:15,380
+and nobody has ever heard about that street,
+
+156
+00:18:16,220 --> 00:18:21,820
+that caused major companies in Germany and Europe to stop production.
+
+157
+00:18:23,280 --> 00:18:27,820
+And what we saw at this point is that an economy that relies on the intake
+
+158
+00:18:27,820 --> 00:18:39,620
+of materials every day, materials that are not expected in Europe, is super fragile at
+
+159
+00:18:39,620 --> 00:18:40,940
+some point, right?
+
+160
+00:18:40,940 --> 00:18:46,870
+Because if that intake, if that inflow stops rapidly, everything else associated with the
+
+161
+00:18:46,870 --> 00:18:49,120
+economic process stops as well.
+
+162
+00:18:49,120 --> 00:18:54,990
+So that means a linear economy where you are dependent on resources from the outside of
+
+163
+00:18:54,990 --> 00:19:06,510
+Europe or general from resources that are not available at this point is prone to disruptions.
+
+164
+00:19:06,510 --> 00:19:10,480
+And that's not something that is entirely new, right?
+
+165
+00:19:10,480 --> 00:19:13,340
+We saw that over and over again throughout history.
+
+166
+00:19:13,340 --> 00:19:20,030
+But what happens is that crisis that severely impacts the economic process or the economy
+
+167
+00:19:20,030 --> 00:19:25,010
+in Europe, the frequency of this crisis is increasing, right?
+
+168
+00:19:25,010 --> 00:19:30,720
+And what you see here are only crises that over the course of 10 days increased raw material
+
+169
+00:19:30,720 --> 00:19:33,420
+prices at least by 10%.
+
+170
+00:19:33,420 --> 00:19:37,120
+And what we did here, I mean we did that in May and probably could have added a couple
+
+171
+00:19:37,120 --> 00:19:39,710
+of other green dots here.
+
+172
+00:19:39,710 --> 00:19:47,030
+We see that in the current situation, crises that have these economic impacts are just
+
+173
+00:19:47,030 --> 00:19:49,080
+getting more and more frequent.
+
+174
+00:19:49,080 --> 00:19:53,970
+And if you look at the resource situation in Europe, the picture becomes even worse
+
+175
+00:19:53,970 --> 00:19:57,870
+because Europe is a really resource-scarce continent,
+
+176
+00:19:58,760 --> 00:20:00,940
+depending on a couple of other players,
+
+177
+00:20:01,100 --> 00:20:04,600
+America, South America, Africa, Asia,
+
+178
+00:20:04,760 --> 00:20:06,180
+particularly China in this case.
+
+179
+00:20:06,840 --> 00:20:08,960
+But we do not have the capabilities
+
+180
+00:20:08,960 --> 00:20:12,520
+and the resources to extract and refine materials here.
+
+181
+00:20:13,140 --> 00:20:15,380
+Not necessarily because they're super rare,
+
+182
+00:20:16,540 --> 00:20:19,230
+but because we just do not want to do it.
+
+183
+00:20:19,490 --> 00:20:21,910
+It was always convenient to do it somewhere else,
+
+184
+00:20:21,910 --> 00:20:25,080
+and now that sort of convenience has become a threat for us.
+
+185
+00:20:25,120 --> 00:20:29,680
+And that's exactly the example your colleague was mentioning.
+
+186
+00:20:29,680 --> 00:20:36,750
+You see the neodymium price here developing, and you see how sensitive that price is to geopolitical tensions.
+
+187
+00:20:38,220 --> 00:20:44,760
+Whenever China and America sort of had some sort of disagreement, it doesn't even have to be a real trade war.
+
+188
+00:20:45,140 --> 00:20:51,840
+It just has to be two superpowers disagreeing about something, and the prices suddenly are spiking.
+
+189
+00:20:53,520 --> 00:20:55,980
+And that's sort of the dependency I'm talking about.
+
+190
+00:20:55,980 --> 00:21:02,730
+But it's not only availability, it's also prices that are sort of super dependent on the geopolitical situation.
+
+191
+00:21:03,550 --> 00:21:12,490
+And that we do not control because we literally do not have access for light rare earths, it's 85% dependency.
+
+192
+00:21:12,710 --> 00:21:15,830
+For heavy rare earths, it's even 100% dependency.
+
+193
+00:21:15,830 --> 00:21:21,190
+So if we sit at the sort of discussion table, we have no chance to stand up.
+
+194
+00:21:21,290 --> 00:21:27,880
+We need to sit down and sort of accept the conditions that somebody is sort of offering us.
+
+195
+00:21:28,700 --> 00:21:34,280
+And that has severe and actual monetary implications, right?
+
+196
+00:21:35,640 --> 00:21:47,760
+With a German car manufacturer, we had a look at the risk price of these crises.
+
+197
+00:21:48,180 --> 00:21:59,100
+And what we did is we looked at critical components that included a couple of materials that we're really dependent on and looked at the price changes and increases during these crisis times.
+
+198
+00:21:59,200 --> 00:22:14,840
+And what happens is that per car, so per unit, this car manufacturer has a sort of price risk of 1,300 to 1,600 euros per car.
+
+199
+00:22:14,840 --> 00:22:19,030
+And if you think about how little the margins are, like you sell a car for 25,000 euros,
+
+200
+00:22:19,370 --> 00:22:22,170
+the margins are maybe, how much are the margins on a car?
+
+201
+00:22:22,680 --> 00:22:24,670
+Maybe 5,000 euros tops.
+
+202
+00:22:25,370 --> 00:22:30,490
+And then this is going to be eaten away by the price risk that you're paying just because
+
+203
+00:22:30,490 --> 00:22:34,470
+China and the US had a dispute about something.
+
+204
+00:22:36,030 --> 00:22:39,050
+This is the economic implication of the dependency, right?
+
+205
+00:22:40,100 --> 00:22:45,000
+And I'm telling you the story because circular economy, so keeping materials in local loops,
+
+206
+00:22:45,000 --> 00:22:52,070
+getting the silver out of the panels reduces the need to get stuff from somewhere else in the world
+
+207
+00:22:52,070 --> 00:22:59,020
+um and the important thing is and that's that's super important to mention circular economy is
+
+208
+00:22:59,020 --> 00:23:06,440
+not an isolation and sort of an anti-globalist perspective of worldview right we're not talking
+
+209
+00:23:06,440 --> 00:23:12,810
+about isolation we're not talking about 100 dependency and self-sufficiency in fact i think
+
+210
+00:23:12,810 --> 00:23:20,320
+for a global economy to work, interdependencies are super important, but single-sided dependencies
+
+211
+00:23:20,320 --> 00:23:25,270
+and monopolies destroy the balance. And I think what needs to happen, and that's also what the
+
+212
+00:23:25,270 --> 00:23:30,350
+EU is suggesting, is that we do not go to zero percent dependencies. That's never going to
+
+213
+00:23:30,350 --> 00:23:36,120
+happen. That's not going to work. Thermodynamics is a problem, right? You will need new input from
+
+214
+00:23:36,120 --> 00:23:42,340
+time to time. The EU suggests that we can reduce the dependencies by 25 percent by applying
+
+215
+00:23:42,340 --> 00:23:48,150
+circular economy and that's enough to say if you're sitting at this sort of discussion table
+
+216
+00:23:48,150 --> 00:23:54,600
+to stand up if the options do not suit us because we sort of at least for a while can make it alone
+
+217
+00:23:54,600 --> 00:24:04,900
+it gives a little bit of sort of bargaining power in these situations and and what that does is
+
+218
+00:24:04,900 --> 00:24:14,240
+it makes circular economy a tool to sort of increase and improve global economy,
+
+219
+00:24:14,660 --> 00:24:19,980
+economic relations, instead of just cut them. I think that was never the goal with circular
+
+220
+00:24:19,980 --> 00:24:32,180
+economy. The good thing is that regulatory bodies in Europe understood that theme, right? They
+
+221
+00:24:32,180 --> 00:24:41,220
+understood that circular economy is no longer merely that that sustainability topic it really
+
+222
+00:24:41,220 --> 00:24:50,110
+became that sort of resilience theme it became that foundation of the narrative that we can
+
+223
+00:24:50,110 --> 00:24:55,270
+actually sort of regain some of our sovereignty economic sovereignty in in europe and what you
+
+224
+00:24:55,270 --> 00:25:00,210
+see here is over the years how the narrative just how people in the european union talked about the
+
+225
+00:25:00,210 --> 00:25:07,280
+topic has changed right you see that in the very early 2000s people merely they talked only about
+
+226
+00:25:07,280 --> 00:25:14,330
+circular economy and sustainability terms right um with 2019 and 20 with corona and sort of the
+
+227
+00:25:14,330 --> 00:25:20,540
+the following crisis people more and more were talking about um resilience and by now everything
+
+228
+00:25:20,540 --> 00:25:25,340
+the commission has sort of packaged as a sustainability package with the green deal
+
+229
+00:25:25,340 --> 00:25:32,310
+now is repackaged as a resilience deal um the great message behind that is that the commission
+
+230
+00:25:32,310 --> 00:25:38,380
+at least sticks to what they say they just change the story around that um and is very consistent
+
+231
+00:25:38,380 --> 00:25:50,200
+with the actions that lie behind that um any questions regarding sort of the the the story
+
+232
+00:25:50,200 --> 00:25:56,850
+around circular economy is that answering why people should think about circular economy at
+
+233
+00:25:56,850 --> 00:26:00,730
+least at least for for decision makers and companies that is very convincing right because
+
+234
+00:26:00,730 --> 00:26:08,520
+suddenly circular economy is not that tree hugger thing anymore to like to to to be to be nasty but
+
+235
+00:26:08,520 --> 00:26:15,910
+it suddenly becomes a risk mitigation measure and with that narrative shift we managed to still
+
+236
+00:26:15,910 --> 00:26:21,690
+practice circular economy still convince people of circular economy practices and still create
+
+237
+00:26:21,690 --> 00:26:28,570
+value with circular economy um without without sort of relying on the moral argument of
+
+238
+00:26:28,570 --> 00:26:39,380
+sustainability what is it in any way um i think to understand what circular economy is in its
+
+239
+00:26:39,380 --> 00:26:43,680
+essence and we're going to get a little bit philosophical before we go to the economic parts
+
+240
+00:26:43,680 --> 00:26:49,920
+um the problem that we have right now is that we believe that we get more and more efficient while
+
+241
+00:26:49,920 --> 00:26:54,940
+we actually do not right what you see here is the extraction rate of the resource extraction rate
+
+242
+00:26:54,940 --> 00:26:59,900
+that's the green curve and on the other hand you see the material productivity um that's the
+
+243
+00:26:59,900 --> 00:27:10,450
+amount of material that we input per um gdp and in fact um since the early 2010s
+
+244
+00:27:10,450 --> 00:27:17,100
+uh the the material productivity is heavily declining right while the extraction rate is
+
+245
+00:27:17,100 --> 00:27:23,780
+still skyrocketing um and that means that there is something fundamentally thought in how we do
+
+246
+00:27:23,780 --> 00:27:28,340
+business and that the sort of assumption that we get more and more effective actually is not true
+
+247
+00:27:28,340 --> 00:27:37,490
+um the overall goal in a circular economy is hence to decouple the creation of value from
+
+248
+00:27:37,490 --> 00:27:42,340
+the depletion of resources that's the philosophical part i was talking about right
+
+249
+00:27:42,340 --> 00:27:50,240
+so the ultimate goal of a circular economy is to create value without destroying a resource
+
+250
+00:27:50,240 --> 00:27:56,420
+and that because if you look at it right now right now there is a very strict correlation right
+
+251
+00:27:56,420 --> 00:28:01,990
+for every unit you're selling you need more material input and that means you need more
+
+252
+00:28:01,990 --> 00:28:09,230
+material extraction at some point. The goal that we have by reusing, by repairing, by applying a
+
+253
+00:28:09,230 --> 00:28:14,610
+couple of other interesting measures is to sort of decouple this relation until a point where we
+
+254
+00:28:14,610 --> 00:28:21,720
+can actually regenerate to some degree and can stop the extraction. So what I think is really
+
+255
+00:28:21,720 --> 00:28:27,170
+possible is sort of this relative decoupling. That's something that is very reasonable. I think
+
+256
+00:28:27,170 --> 00:28:32,960
+absolute decoupling is a very, is a beautiful goal, but it's going to be really hard to achieve.
+
+257
+00:28:33,400 --> 00:28:36,710
+Nonetheless, relative decoupling is going to be a win.
+
+258
+00:28:37,130 --> 00:28:42,050
+So we talked about these major three levers to reach a circular economy,
+
+259
+00:28:42,390 --> 00:28:46,850
+using less, using things longer, and using things again.
+
+260
+00:28:46,930 --> 00:28:49,870
+And I think the most interesting things, or business model,
+
+261
+00:28:50,600 --> 00:28:57,020
+business models actually lie in the slowing of the resource loops, right?
+
+262
+00:28:58,190 --> 00:29:02,510
+Because then you not only have stuff like, you can think about repair,
+
+263
+00:29:02,510 --> 00:29:08,990
+you can think about remanufacturing and the reuse of products. But you also can think about
+
+264
+00:29:08,990 --> 00:29:13,950
+product service systems, right? And that's basically a very new way of creating value
+
+265
+00:29:15,070 --> 00:29:23,810
+because you actually address the underlying needs that people have. Who of you has not bought a CD
+
+266
+00:29:23,810 --> 00:29:34,100
+this year? Who has not bought a CD? Who has not bought a CD? Okay. Can anybody explain why he or
+
+267
+00:29:34,100 --> 00:29:48,460
+she has not bought a cd yes because you never you never wanted to disc with a hole inside right
+
+268
+00:29:48,460 --> 00:29:54,400
+and probably young people also don't want to buy a metal box with a hole to put their clothes in
+
+269
+00:29:54,400 --> 00:30:01,520
+they just want clean clothes and you just want to listen to music and what the circular economy does
+
+270
+00:30:01,520 --> 00:30:06,660
+it understands that people do not want the resource people do not want the material people
+
+271
+00:30:06,660 --> 00:30:12,070
+actually want the result of something people do not necessarily need a car people need to get from
+
+272
+00:30:12,070 --> 00:30:19,280
+A to B. So what people really need is mobility. And then people do not need sort of the material
+
+273
+00:30:19,280 --> 00:30:25,130
+that is associated with the consumption of the respective product. A really good example how
+
+274
+00:30:25,130 --> 00:30:38,310
+stupidly we use resources is a car. So if you look at a car, 59, what is 95% of the time,
+
+275
+00:30:39,180 --> 00:30:47,380
+a car is basically not moving. It's just standing still in the parking lot, 59% of the time.
+
+276
+00:30:47,380 --> 00:30:51,810
+and 95 percent of the time and then you have five percent of the time where the car is actually
+
+277
+00:30:51,810 --> 00:30:57,650
+moving and of that five percent 50 percent again is just traffic jams and looking for a parking lot
+
+278
+00:30:57,650 --> 00:31:04,180
+and then 2.5 percent of the total lifetime of this vehicle is productive transportation of passengers
+
+279
+00:31:04,180 --> 00:31:12,560
+and in average that's only 1.5 percent so there's a ton of material there's a there's literally tons
+
+280
+00:31:12,560 --> 00:31:19,800
+of hundreds of different complex materials, rare earth materials built into that car,
+
+281
+00:31:20,100 --> 00:31:22,350
+and then it's heavily underutilized.
+
+282
+00:31:23,230 --> 00:31:28,670
+And by offering sharing services, by optimizing the utilization of the product, you can increase
+
+283
+00:31:28,670 --> 00:31:35,030
+the, and we had that here, you can increase the material productivity of that extracted
+
+284
+00:31:35,030 --> 00:31:35,910
+material heavily.
+
+285
+00:31:36,720 --> 00:31:38,640
+And you don't even have to get it to 100%.
+
+286
+00:31:38,640 --> 00:31:41,940
+If you just double that, that would be a huge increase.
+
+287
+00:31:41,940 --> 00:31:49,900
+So go from 5% to 10% usage, go from 10% to 20% usage, that would be a major increase.
+
+288
+00:31:50,770 --> 00:32:00,400
+So we have these three levers and they translate to a couple of actionable strategies that companies can apply to create value, right?
+
+289
+00:32:00,670 --> 00:32:04,990
+Number one is to refuse the consumption of material at all.
+
+290
+00:32:05,940 --> 00:32:10,650
+That's more a defense mechanism than it is an active strategy.
+
+291
+00:32:10,650 --> 00:32:22,890
+for example was leading in digital cameras sony sony could have thought what is happening if sort
+
+292
+00:32:22,890 --> 00:32:27,970
+of digital cameras become a part of mobile phones that's actually a threat to our business model
+
+293
+00:32:27,970 --> 00:32:34,690
+and what that does it refuses the material that is needed to actually produce digital cameras
+
+294
+00:32:34,690 --> 00:32:39,540
+because all of that has been shrunken down to a mobile phone and there's a couple of devices you
+
+295
+00:32:39,540 --> 00:32:44,620
+don't need anymore you don't need a you don't need a calculator you don't need a camera that's all
+
+296
+00:32:44,620 --> 00:32:49,690
+sort of packed into that little amount of material that is in your mobile phone today then you have
+
+297
+00:32:49,690 --> 00:32:53,930
+the the whole topic of rethink that's all these new business models that's as a service and sharing
+
+298
+00:32:53,930 --> 00:33:00,160
+models that sort of rethink how you use products and utilize products and gain value from products
+
+299
+00:33:00,160 --> 00:33:07,730
+so the value proposition changes from a product to a service and the value capture also changes
+
+300
+00:33:07,730 --> 00:33:11,460
+from a single-time sales to a lifetime sales, right?
+
+301
+00:33:11,790 --> 00:33:12,990
+Over the course of a lifetime,
+
+302
+00:33:13,410 --> 00:33:18,130
+you can probably sell a song that is sold on Spotify.
+
+303
+00:33:19,480 --> 00:33:22,580
+You can sell it for infinite times,
+
+304
+00:33:22,990 --> 00:33:24,760
+but you can sell a CD only one time, right?
+
+305
+00:33:25,020 --> 00:33:26,960
+The same thing happens with a car, right?
+
+306
+00:33:27,000 --> 00:33:29,020
+You have either the, or like with these scooters,
+
+307
+00:33:29,040 --> 00:33:30,080
+you can either sell the scooter
+
+308
+00:33:30,080 --> 00:33:32,320
+or you can just sell the kilometers
+
+309
+00:33:32,320 --> 00:33:34,020
+that the scooter has been driving.
+
+310
+00:33:34,660 --> 00:33:37,160
+And that gives you a chance to create value
+
+311
+00:33:37,160 --> 00:33:39,580
+over the entire life cycle of the product
+
+312
+00:33:39,580 --> 00:33:42,410
+instead of just one single shot.
+
+313
+00:33:44,240 --> 00:33:45,760
+Then we have reuse.
+
+314
+00:33:45,920 --> 00:33:47,060
+That's basically what eBay does.
+
+315
+00:33:47,400 --> 00:33:48,920
+If products are perfectly fine,
+
+316
+00:33:48,960 --> 00:33:52,200
+you can reuse them and create value from them again
+
+317
+00:33:52,200 --> 00:33:53,620
+instead of just throwing them away.
+
+318
+00:33:53,980 --> 00:33:55,040
+We have lifetime extension.
+
+319
+00:33:55,360 --> 00:33:57,940
+That's repair, refurbishment, remanufacturing.
+
+320
+00:33:57,940 --> 00:34:01,800
+If you look at refurb, you see how big that market is, right?
+
+321
+00:34:02,130 --> 00:34:05,240
+These are billion-euro companies at this point
+
+322
+00:34:05,240 --> 00:34:12,750
+and earning money with refurbished and sort of remanufactured products.
+
+323
+00:34:13,190 --> 00:34:14,770
+And then we have repurposed.
+
+324
+00:34:15,050 --> 00:34:20,370
+So if you have a product that cannot be used with its original intention anymore,
+
+325
+00:34:20,870 --> 00:34:23,630
+for example, car batteries, you can still use them for local storage.
+
+326
+00:34:23,830 --> 00:34:24,950
+Tesla is doing that, for example.
+
+327
+00:34:25,450 --> 00:34:27,410
+A couple of startups in Munich are doing that.
+
+328
+00:34:27,410 --> 00:34:31,390
+And then as sort of the ultima ratio, you have recycling.
+
+329
+00:34:32,160 --> 00:34:35,400
+And I'll show you why that is sort of the last thing you want to do in most cases.
+
+330
+00:34:36,440 --> 00:34:40,720
+Which is recovering at least the elements that are part of the product
+
+331
+00:34:40,720 --> 00:34:42,360
+to reuse them in the production process.
+
+332
+00:34:42,780 --> 00:34:44,340
+And the thing you never want to do is recovery.
+
+333
+00:34:44,700 --> 00:34:48,920
+That's basically just burning stuff to get thermal energy back for heating.
+
+334
+00:34:50,920 --> 00:34:55,330
+Okay, a couple of last slides before we sort of go into
+
+335
+00:34:55,330 --> 00:34:58,120
+the more entrepreneurial part of the session.
+
+336
+00:34:58,300 --> 00:35:01,260
+I need to see what time, yeah, we're perfectly fine with time.
+
+337
+00:35:02,540 --> 00:35:08,890
+There is a really strict hierarchy when it comes to these strategies.
+
+338
+00:35:09,110 --> 00:35:15,320
+right we talked a lot about recycling and that's also that will also you mostly your cases yet you
+
+339
+00:35:15,320 --> 00:35:21,620
+talked a lot about recovery of materials we talked a lot about critical raw materials the problem
+
+340
+00:35:21,620 --> 00:35:27,790
+with recycling is that you destroy the entire value time and energy that has been put into the
+
+341
+00:35:27,790 --> 00:35:34,690
+product to create the product right the smaller the loop the higher is the value retention right
+
+342
+00:35:34,690 --> 00:35:39,750
+if you reuse a product that is still perfectly fine you keep most of the value that is part of
+
+343
+00:35:39,750 --> 00:35:47,090
+the product right you can just resell the handy the mobile phone on on uh on ebay if you refurbish
+
+344
+00:35:47,090 --> 00:35:52,630
+it you still keep most of the value that is that is that has been put into there and then you go
+
+345
+00:35:52,630 --> 00:35:59,600
+step by step and strategy by strategy until you reach recycling where you basically break down
+
+346
+00:35:59,600 --> 00:36:06,010
+a perfectly fine product into its elements again and destroy the time uh the energy and all the
+
+347
+00:36:06,010 --> 00:36:11,930
+other effort that has been put into the product to like basically zero level again base level again
+
+348
+00:36:11,930 --> 00:36:15,970
+and then you have to invest all of the time and energy again to sort of create something of value
+
+349
+00:36:15,970 --> 00:36:20,180
+that you can sell them so that's the last thing you want to do nonetheless a couple of times
+
+350
+00:36:20,180 --> 00:36:30,260
+it is not possible to do something else the most relevant and powerful lever is the design phase
+
+351
+00:36:30,260 --> 00:36:38,050
+of a product you can change most of the sort of future of the product if you think about
+
+352
+00:36:38,050 --> 00:36:43,490
+the design of the components and the assembly process, right?
+
+353
+00:36:43,510 --> 00:36:48,870
+You can either create a monolith that is glued and soldered together,
+
+354
+00:36:48,870 --> 00:36:56,920
+or you can create a flexible product that has multiple components
+
+355
+00:36:56,920 --> 00:36:58,820
+that you can disassemble, put together again,
+
+356
+00:36:59,340 --> 00:37:01,920
+that is basically modular in its design.
+
+357
+00:37:02,590 --> 00:37:04,310
+And from there on, you will have most impact.
+
+358
+00:37:04,350 --> 00:37:06,110
+If you change that during the design phase,
+
+359
+00:37:06,550 --> 00:37:07,850
+repairing is going to be easier.
+
+360
+00:37:08,090 --> 00:37:13,950
+Refurbishment is going to be way easier, remanufacturing, so taking and harvesting parts out of the product is going to be easier.
+
+361
+00:37:14,300 --> 00:37:16,980
+But that only works if the product has been designed for that purpose.
+
+362
+00:37:16,980 --> 00:37:29,370
+And I think the most important thing, because when we talk about that in such a theoretical level, it appears to be a very nice theoretical sort of concept.
+
+363
+00:37:29,570 --> 00:37:31,550
+It appears to be very sustainable.
+
+364
+00:37:31,950 --> 00:37:33,490
+It sort of has that risk component.
+
+365
+00:37:33,960 --> 00:37:38,110
+The thing is that all over the world, companies are actually working on that.
+
+366
+00:37:38,170 --> 00:37:39,830
+They saw solar materials doing recycling.
+
+367
+00:37:40,530 --> 00:37:43,370
+What is really interesting is that Rolls-Royce, since the 50s,
+
+368
+00:37:43,430 --> 00:37:50,550
+that's the turbine and engine part of Rolls-Royce, selling jet engines,
+
+369
+00:37:51,280 --> 00:37:53,000
+they're not selling these engines anymore.
+
+370
+00:37:53,390 --> 00:37:54,900
+They're selling power by the hour.
+
+371
+00:37:55,000 --> 00:37:59,410
+That means they're selling every kilometer the airplane has been flying
+
+372
+00:37:59,410 --> 00:38:00,950
+and not the engine.
+
+373
+00:38:00,950 --> 00:38:09,260
+And what that does is that Rolls-Royce builds engines that have high longevity,
+
+374
+00:38:09,620 --> 00:38:11,080
+that are really easy to maintain,
+
+375
+00:38:11,550 --> 00:38:14,960
+that have incredibly detailed and precise sensors
+
+376
+00:38:14,960 --> 00:38:17,780
+to understand when something is not running smoothly
+
+377
+00:38:17,780 --> 00:38:19,680
+so you can predictively maintain it.
+
+378
+00:38:20,220 --> 00:38:21,920
+And what that does is that the material
+
+379
+00:38:21,920 --> 00:38:23,340
+that is invested into that engine
+
+380
+00:38:23,340 --> 00:38:25,540
+is used to the maximum extent
+
+381
+00:38:25,540 --> 00:38:28,200
+because they're only going to earn money
+
+382
+00:38:28,200 --> 00:38:29,220
+if there's uptime.
+
+383
+00:38:29,520 --> 00:38:31,270
+If the motor breaks down,
+
+384
+00:38:31,370 --> 00:38:33,430
+if the jet engine is not working,
+
+385
+00:38:33,810 --> 00:38:34,810
+they're not making money.
+
+386
+00:38:34,810 --> 00:38:37,320
+And that incentivizes them to create a product
+
+387
+00:38:37,320 --> 00:38:39,940
+that sort of lasts basically forever, ideally,
+
+388
+00:38:40,620 --> 00:38:41,840
+and has no downtime.
+
+389
+00:38:42,140 --> 00:38:45,880
+So the material productivity is heavily rising
+
+390
+00:38:45,880 --> 00:38:50,080
+by these as-a-service models.
+
+391
+00:38:50,500 --> 00:38:51,560
+You have other companies, right?
+
+392
+00:38:51,600 --> 00:38:55,860
+You have eBay in the product lifetime extension space.
+
+393
+00:38:56,000 --> 00:38:59,760
+You have BMW taking a lot of sort of reusable
+
+394
+00:38:59,760 --> 00:39:03,980
+and regenerative inputs for their cars
+
+395
+00:39:03,980 --> 00:39:06,380
+using natural materials instead of plastics,
+
+396
+00:39:06,380 --> 00:39:07,300
+so on and so forth.
+
+397
+00:39:08,730 --> 00:39:17,480
+And a couple of other really interesting and renowned companies that have developed a very valid business case on that.
+
+398
+00:39:18,780 --> 00:39:22,430
+And that's one thing that I mentioned with the CDs, right?
+
+399
+00:39:22,430 --> 00:39:40,000
+I think one of the crucial sort of paradigm shifts in the circular economy compared to the linear economy and how we do business right now is that we go from a very product-centered perspective to an outcome and service-centered perspective, right?
+
+400
+00:39:40,190 --> 00:39:43,100
+Is it really the CD you want or is it just the music?
+
+401
+00:39:43,280 --> 00:39:47,760
+Is it really the car you want or is it just mobility?
+
+402
+00:39:48,430 --> 00:39:52,130
+Is it really cool or like cooling is another really great example, right?
+
+403
+00:39:52,820 --> 00:39:58,340
+Do you really want an air conditioner or do you just want to have cool air in your apartment
+
+404
+00:39:58,340 --> 00:40:02,080
+or in your process, in your company, if you want to cool the process, right?
+
+405
+00:40:02,840 --> 00:40:08,990
+The thing is, most of these companies do not, right?
+
+406
+00:40:09,050 --> 00:40:14,310
+most of these companies do not want to invest a couple of hundred thousand euros for these large
+
+407
+00:40:14,310 --> 00:40:21,370
+cooling machines for example data centers because that means capital expensive up front right it's
+
+408
+00:40:21,370 --> 00:40:29,830
+much smarter to pay per kilowatt hour for the cooled air and use that as operational expenses
+
+409
+00:40:29,830 --> 00:40:37,350
+instead of investing in a machine that you do not actually want for your core process right you just
+
+410
+00:40:37,350 --> 00:40:42,070
+you just need the cool air, you just need it to work, you want somebody to take care of the
+
+411
+00:40:42,070 --> 00:40:48,170
+function of the machine, it's not even your deal, right? You want to produce something,
+
+412
+00:40:48,170 --> 00:40:52,010
+I don't know, a specific machine, you don't want to take care of the cooling of your processes,
+
+413
+00:40:52,010 --> 00:40:56,330
+it's great if somebody else can do that. And so the result that you want is the cool air,
+
+414
+00:40:56,330 --> 00:41:01,310
+it's not the cooling machine on the roof. And that's the paradigm shift, right? And there's a
+
+415
+00:41:01,310 --> 00:41:07,930
+gradual manner to sort of shift from from one extreme to the other you can offer you can offer
+
+416
+00:41:07,930 --> 00:41:14,420
+guarantees and sort of service contracts and so on and so forth up until the point where you get paid
+
+417
+00:41:14,420 --> 00:41:21,340
+per kilometer or kilowatt hour of cooling that's sort of the shift that is happening um and i think
+
+418
+00:41:21,340 --> 00:41:28,250
+in terms of value creation that's a super interesting way to think about um products and
+
+419
+00:41:28,250 --> 00:41:33,920
+and value creation in the central economy and and that's super important it is about economy it's
+
+420
+00:41:33,920 --> 00:41:40,560
+it's not about yes of course it's it's making the world a better place to some extent it's also
+
+421
+00:41:40,560 --> 00:41:47,230
+reducing resilience for uh for for countries that are highly dependent on outside material
+
+422
+00:41:47,230 --> 00:41:53,420
+but after all it is an it's it's an economic game right it's it's it's making sense from an
+
+423
+00:41:53,420 --> 00:42:00,380
+economic perspective it's tapping into new value streams and new possibilities of value creation
+
+424
+00:42:00,380 --> 00:42:07,990
+it's opening new markets, it's opening new customer segments, and so it is always about
+
+425
+00:42:07,990 --> 00:42:14,300
+the economy at its core. And I think this sort of graphic does that. The beauty of it, right,
+
+426
+00:42:14,300 --> 00:42:18,640
+the elegance of the concept is that it does so many things at once, right? It gives you that
+
+427
+00:42:18,640 --> 00:42:24,800
+sort of resilience and sovereignty perspective, hatching material risks that we all have in a
+
+428
+00:42:24,800 --> 00:42:30,850
+linear economy. It gives you these business opportunities, right, value creation and so
+
+429
+00:42:30,850 --> 00:42:39,250
+and so forth and it is the more sustainable thing to do in a world like ours so that's the beauty
+
+430
+00:42:39,250 --> 00:42:44,930
+of the concept basically and that's proven by by the partners we have at circular public going to
+
+431
+00:42:44,930 --> 00:42:51,460
+talk about circular public in a second but we see so many large companies like bmw sap we talked
+
+432
+00:42:51,460 --> 00:42:58,430
+about tengelman um uh it's they all understand the business value of it they all understand that
+
+433
+00:42:58,430 --> 00:43:08,850
+The beauty of it, that it's also answering a couple of other questions, social questions that we're facing, and they understand that it's contributing to a more resilient economy in Europe.
+
+434
+00:43:10,520 --> 00:43:15,920
+The thing is, we understand all of that, and still the transition is brutally stuck at this point.
+
+435
+00:43:16,220 --> 00:43:18,590
+Talking about the magnets, right?
+
+436
+00:43:19,150 --> 00:43:24,810
+We imported 16,000 tons of these neodymium magnets in 21.
+
+437
+00:43:25,550 --> 00:43:27,710
+16,000 tons.
+
+438
+00:43:27,970 --> 00:43:31,530
+And we're recycling less than 1%.
+
+439
+00:43:31,530 --> 00:43:34,230
+It's really close to 0% of these magnets in Europe.
+
+440
+00:43:34,670 --> 00:43:35,670
+We're not even reusing them.
+
+441
+00:43:35,730 --> 00:43:38,680
+What we do instead, we package them into little containers
+
+442
+00:43:38,680 --> 00:43:41,180
+and then export them to India in this case.
+
+443
+00:43:41,530 --> 00:43:43,980
+Because we don't want to take care of the waste.
+
+444
+00:43:44,140 --> 00:43:45,460
+We just think it's trash.
+
+445
+00:43:45,860 --> 00:43:48,330
+We're still not treating the stuff in Europe.
+
+446
+00:43:48,840 --> 00:43:51,300
+And if you look at the sort of broader relation here,
+
+447
+00:43:52,090 --> 00:43:53,750
+we see a really dangerous correlation.
+
+448
+00:43:53,950 --> 00:43:56,790
+The more we are dependent in Europe on one or two,
+
+449
+00:43:57,070 --> 00:44:00,550
+on a specific import country,
+
+450
+00:44:01,870 --> 00:44:06,050
+The lower is the recycling rate for that particular material.
+
+451
+00:44:08,160 --> 00:44:12,030
+And that's, again, that's an innovation gap that we have, right?
+
+452
+00:44:12,050 --> 00:44:13,090
+We don't have the infrastructure.
+
+453
+00:44:13,430 --> 00:44:17,090
+We don't have the capacities for refinement and recycling.
+
+454
+00:44:17,310 --> 00:44:24,000
+And this is where young companies, young innovators come in to actually close the gaps.
+
+455
+00:44:24,780 --> 00:44:28,500
+Startups, and that's sort of slowly where we're getting towards the more entrepreneurial part,
+
+456
+00:44:28,930 --> 00:44:32,870
+are the crucial motor for industrial transformation in that sense.
+
+457
+00:44:33,270 --> 00:44:35,290
+What you see here is a project that we did with BMW.
+
+458
+00:44:36,330 --> 00:44:42,650
+And what they tried is basically to get the lithium out of the batteries of their EVs.
+
+459
+00:44:43,150 --> 00:44:46,580
+So how to get the lithium out of the electric vehicles.
+
+460
+00:44:47,540 --> 00:44:53,230
+And so we mapped out the ideal process, had a great idea of who should do what.
+
+461
+00:44:53,370 --> 00:44:59,630
+And suddenly we saw that there's a couple of really big issues that could sort of destroy the entire project.
+
+462
+00:44:59,810 --> 00:45:01,010
+One is reverse logistics.
+
+463
+00:45:01,270 --> 00:45:04,870
+It's super difficult to transport these batteries because it's a hazardous good.
+
+464
+00:45:05,270 --> 00:45:07,050
+You're not allowed to sort of go across borders.
+
+465
+00:45:07,550 --> 00:45:08,350
+Very painful.
+
+466
+00:45:09,680 --> 00:45:11,590
+It's basically going to kill the business case.
+
+467
+00:45:11,750 --> 00:45:13,150
+Next thing is reuse.
+
+468
+00:45:13,530 --> 00:45:16,470
+Basically, if these batteries reach 80% of the capacity,
+
+469
+00:45:17,090 --> 00:45:18,530
+they cannot be used in Vs anymore.
+
+470
+00:45:18,670 --> 00:45:20,770
+And that mostly means that they're going to be trashed,
+
+471
+00:45:20,850 --> 00:45:22,090
+shredded, and then burned.
+
+472
+00:45:23,230 --> 00:45:25,470
+Nobody is thinking about second-use applications.
+
+473
+00:45:25,790 --> 00:45:27,210
+Nobody is thinking about repurposing them.
+
+474
+00:45:28,500 --> 00:45:30,220
+The next thing, dismantling.
+
+475
+00:45:31,400 --> 00:45:33,380
+What do you think how that looks, the process, right?
+
+476
+00:45:33,560 --> 00:45:35,300
+There are these EV batteries.
+
+477
+00:45:35,560 --> 00:45:36,460
+They're huge, they're chunky.
+
+478
+00:45:36,620 --> 00:45:42,000
+And somebody thought it's a really good idea to put as much glue in there as possible so that no water would get inside.
+
+479
+00:45:42,800 --> 00:45:53,160
+But that means if you're dismantling them, that you need two highly trained high voltage technicians with saws basically just cutting the thing manually open.
+
+480
+00:45:54,730 --> 00:45:58,330
+The labor costs related to that is just killing the business case again.
+
+481
+00:45:58,330 --> 00:46:10,680
+If you need these two trained people per battery and both people need half an hour to dismantle the battery, the business case is just going to evaporate.
+
+482
+00:46:11,380 --> 00:46:14,100
+And the next thing is the recycling process.
+
+483
+00:46:15,010 --> 00:46:18,530
+The batteries are usually shredded and then they're burned in a furnace.
+
+484
+00:46:19,500 --> 00:46:23,500
+And the sludge that comes out is used basically just in street construction.
+
+485
+00:46:23,500 --> 00:46:34,700
+So the lithium that we mined in Chile, that was refined in China, and that we have built into these high-tech batteries is ending up in our streets as sort of a substitute material in street construction.
+
+486
+00:46:35,700 --> 00:46:50,220
+The great thing is, and here where the startup's coming in, there's a company producing stackable, non-flammable boxes that is allowing logistic companies, instead of just transporting one battery, to transport 10 batteries.
+
+487
+00:46:50,220 --> 00:46:57,020
+Very simple solution, has a TIF approval, and now it sort of increases the capacity by tenfold that we can use in logistics.
+
+488
+00:46:58,040 --> 00:47:03,560
+We use, there is a company called Stable that sort of takes these batteries that are on a 80% capacity,
+
+489
+00:47:04,280 --> 00:47:09,160
+puts them into a row, and then uses them for local storage, for solar energy in industry applications.
+
+490
+00:47:10,040 --> 00:47:12,450
+Amazing company that we can also have a look at the video.
+
+491
+00:47:12,530 --> 00:47:14,750
+I'm going to send it to you in the slides.
+
+492
+00:47:15,750 --> 00:47:18,670
+R3 Robotics is doing automated disassembly, right?
+
+493
+00:47:18,670 --> 00:47:20,710
+basically two of these orange cooker robots
+
+494
+00:47:20,710 --> 00:47:23,330
+with screwdrivers on it,
+
+495
+00:47:23,800 --> 00:47:25,760
+basically just doing what these two people do
+
+496
+00:47:25,760 --> 00:47:27,320
+in an industrial process, right?
+
+497
+00:47:27,360 --> 00:47:29,200
+They just took away the labor costs
+
+498
+00:47:29,200 --> 00:47:30,720
+and sort of automized the process.
+
+499
+00:47:31,160 --> 00:47:32,680
+And then there's another company, Tuzira,
+
+500
+00:47:32,680 --> 00:47:33,720
+also a Munich startup,
+
+501
+00:47:34,430 --> 00:47:36,870
+that invented a hydrometallurgical process
+
+502
+00:47:37,490 --> 00:47:38,990
+that is basically a chemical process
+
+503
+00:47:38,990 --> 00:47:40,570
+where the stuff does not need to get burned,
+
+504
+00:47:41,090 --> 00:47:43,090
+but it can, at 90 degrees,
+
+505
+00:47:43,230 --> 00:47:44,870
+wash out the relevant materials
+
+506
+00:47:44,870 --> 00:47:46,790
+and recover up to 95% of lithium.
+
+507
+00:47:47,400 --> 00:47:49,410
+And what that shows is that
+
+508
+00:47:49,410 --> 00:47:54,450
+The industry in itself will not have the capacity and the capability to change.
+
+509
+00:47:54,630 --> 00:47:59,710
+You need these little motors of transformation, of innovation to push the entire system.
+
+510
+00:47:59,810 --> 00:48:01,250
+And that's the role that startups play.
+
+511
+00:48:02,310 --> 00:48:04,650
+By themselves, they probably won't be able to scale.
+
+512
+00:48:04,890 --> 00:48:11,540
+It's really difficult for them to get the money, to get the pilot projects all on their own.
+
+513
+00:48:11,540 --> 00:48:24,390
+But if they collaborate, if they sort of work together, then the big ones sort of can accelerate the transformation and the small ones can accelerate how they scale up.
+
+514
+00:48:25,520 --> 00:48:29,120
+And it's also a structural thing, right?
+
+515
+00:48:29,200 --> 00:48:34,000
+The large companies are just not designed for leap innovations, right?
+
+516
+00:48:34,060 --> 00:48:37,060
+They're designed for very incremental improvements of their products.
+
+517
+00:48:37,160 --> 00:48:39,920
+They're not designed to think about the next disruptions.
+
+518
+00:48:40,000 --> 00:48:41,460
+That's not how they work, right?
+
+519
+00:48:42,280 --> 00:48:46,150
+On the other hand, you have small companies, startups,
+
+520
+00:48:46,540 --> 00:48:52,000
+that solve one very specific, hyper-specific problem
+
+521
+00:48:52,000 --> 00:48:54,220
+and they already got tons of money to do so.
+
+522
+00:48:54,400 --> 00:48:56,460
+Not all of them, but if you have a little company
+
+523
+00:48:56,460 --> 00:48:59,530
+that has 10 million euros to solve one problem
+
+524
+00:48:59,530 --> 00:49:03,970
+and you sort of partner with them in a pilot project,
+
+525
+00:49:03,970 --> 00:49:07,540
+then you can leverage these 10 million from other people
+
+526
+00:49:07,540 --> 00:49:11,790
+to solve your problem by just doing a pilot for 25,000 together with them.
+
+527
+00:49:12,390 --> 00:49:14,710
+So what you do if you collaborate with startups
+
+528
+00:49:14,710 --> 00:49:21,190
+is to leverage external capital that is not your own as a corporate, if I'm making myself clear.
+
+529
+00:49:21,190 --> 00:49:28,960
+But that's another really valid reason to collaborate. And that's basically what we do,
+
+530
+00:49:28,960 --> 00:49:33,440
+right? So at Circular Republic, we are part of Unternehmertum, this innovation ecosystem. Who
+
+531
+00:49:33,440 --> 00:49:49,880
+knows Unternehmertum? A couple of you. Philip Gerbert. Ah, the other Philip. So we're part of
+
+532
+00:49:49,880 --> 00:49:56,160
+this innovation ecosystem. A couple of years ago, we sort of got the mandate to establish Circular
+
+533
+00:49:56,160 --> 00:50:03,230
+republic as a platform to transform the munich the german and the european industry towards
+
+534
+00:50:03,230 --> 00:50:08,460
+towards circularity we basically leverage the access to the startups we actually leverage the
+
+535
+00:50:08,460 --> 00:50:15,990
+access to institutions like teo munchen and to corporates like bmw to drive the transformation
+
+536
+00:50:16,960 --> 00:50:26,340
+forward um and because startups are such an important part of that and entrepreneurship
+
+537
+00:50:26,340 --> 00:50:28,740
+and people who drive innovation on the ground,
+
+538
+00:50:28,840 --> 00:50:29,860
+think about new solutions.
+
+539
+00:50:31,200 --> 00:50:34,100
+And because we need access to that innovation
+
+540
+00:50:34,100 --> 00:50:35,480
+for our projects, right?
+
+541
+00:50:35,500 --> 00:50:37,770
+If we have done the project with BMW
+
+542
+00:50:37,770 --> 00:50:39,110
+without knowing the startups,
+
+543
+00:50:39,210 --> 00:50:40,470
+the project would have failed, right?
+
+544
+00:50:41,760 --> 00:50:44,130
+So what we started doing at some point
+
+545
+00:50:44,130 --> 00:50:45,910
+is mapping out what is happening
+
+546
+00:50:45,910 --> 00:50:47,910
+in the innovation landscape and circular economy.
+
+547
+00:50:48,190 --> 00:50:49,470
+What are the drivers of innovation?
+
+548
+00:50:49,650 --> 00:50:51,070
+Where are gaps in the innovation space?
+
+549
+00:50:52,320 --> 00:50:54,780
+And that's where the circular economy
+
+550
+00:50:54,780 --> 00:50:55,840
+startup landscape was born.
+
+551
+00:50:56,270 --> 00:51:23,220
+So this map and underlying is a database with over 2,800 startups where we, along the value chain, right, from circular inputs over sharing services as a service models, lifetime extension schemes, circular enablers, which are basically the sort of the brain, the operating system of the circular economy up to resource recovery startups, mapped out what is happening in Europe.
+
+552
+00:51:23,220 --> 00:51:29,780
+what is happening how much money are they getting in order to be able to identify where gaps where
+
+553
+00:51:29,780 --> 00:51:35,900
+is happening too much what's going on and also to match them to our corporate partners right if bmw
+
+554
+00:51:35,900 --> 00:51:41,010
+is calling and saying hey we need these we need someone who's able to recover neodymium magnets
+
+555
+00:51:41,010 --> 00:51:46,540
+we can just have a look in our database and sort of match them to sort of accelerate the
+
+556
+00:51:46,540 --> 00:51:55,220
+collaboration there this is exactly why kanita nika with us because i would not be able to do
+
+557
+00:51:55,220 --> 00:52:01,310
+that on my own right last year or this year it's not even a year ago we had the chance to sort of
+
+558
+00:52:01,310 --> 00:52:08,020
+collaborate on that project and on writing the report for the startup landscape and you did most
+
+559
+00:52:08,020 --> 00:52:13,900
+of the work to be honest you too and I'm super happy that you're here to to present what you've
+
+560
+00:52:13,900 --> 00:52:35,430
+achieved during your project study and over thank you so much for the applause okay I hope everybody
+
+561
+00:52:35,430 --> 00:52:43,230
+can hear me um and thank you leo and just right now you guys got a very good uh overview of what
+
+562
+00:52:43,230 --> 00:52:48,900
+circular economy is how it's been evolving but since all of us are management students here
+
+563
+00:52:48,900 --> 00:52:54,840
+i would like to know how the money is evolving what's what's it got to do with money and how
+
+564
+00:52:54,840 --> 00:52:59,580
+if at all there is an opportunity for you guys because i can feel it here there's like future
+
+565
+00:52:59,580 --> 00:53:04,250
+founders here and it's an entrepreneurship course right now so i think most of us want to do
+
+566
+00:53:04,250 --> 00:53:09,180
+something, want to have our own startups. It will be amazing to see right now how the startup
+
+567
+00:53:09,180 --> 00:53:19,450
+landscape has been evolving over the years. And for that, we will be talking about how the startup
+
+568
+00:53:19,450 --> 00:53:24,070
+landscape in Europe has been evolving, where the money has been flowing, what the hubs are,
+
+569
+00:53:24,470 --> 00:53:30,860
+where startups in circular economy are actually coming up, and where we saw potential for future
+
+570
+00:53:30,860 --> 00:53:35,570
+potential for future startups to come up and what are the technologies which are being used by these
+
+571
+00:53:35,570 --> 00:53:44,300
+startups. In this graph, when we see at the gray line, this is an overview of the overall funding,
+
+572
+00:53:44,740 --> 00:53:49,880
+which has been taking place in Europe. And it's including all the startups. It's not just circular
+
+573
+00:53:49,880 --> 00:53:55,350
+economy startups. That's been displayed by the green line here. And we saw an interesting pattern
+
+574
+00:53:55,350 --> 00:54:01,860
+till 2021. They were mostly synonymous with each other. But as Leo explained, there's like a lot
+
+575
+00:54:01,860 --> 00:54:07,560
+of poly crisis situations which are happening, lots of geopolitical instability. And as we keep
+
+576
+00:54:07,560 --> 00:54:12,420
+on moving to see the overview of how and the trend of how the funding has been evolving over the years
+
+577
+00:54:12,420 --> 00:54:18,820
+we see an amazing trend here although the funding in europe has been going down the number of deals
+
+578
+00:54:18,820 --> 00:54:23,520
+for funding has been going down in europe there has been an increasing amount of increase in
+
+579
+00:54:23,520 --> 00:54:29,720
+circular economy startups and what this tells us is that it's not just a trend anymore but a
+
+580
+00:54:29,720 --> 00:54:35,260
+structural change which is happening as also seen by the uh by the legislation through circular
+
+581
+00:54:35,260 --> 00:54:41,490
+economy act the green act and that circular economy startups have been receiving the most
+
+582
+00:54:41,490 --> 00:54:47,260
+amount of funding among eleanor startups and it's at an all-time high and this is a comparison of
+
+583
+00:54:47,260 --> 00:54:52,840
+how the europe funding infrastructure looks like at the moment but when we look at how the circular
+
+584
+00:54:52,840 --> 00:54:59,460
+economy startups have been moving in comparison to the world we see an another amazing insight here
+
+585
+00:54:59,460 --> 00:55:05,630
+the the green line above is an overview of all the global circular economy startups and the one below
+
+586
+00:55:05,630 --> 00:55:10,750
+is the funding levels of European circular economy startups.
+
+587
+00:55:10,750 --> 00:55:15,450
+And what we see here, Europe has been leading the charge when it comes to circularity.
+
+588
+00:55:15,450 --> 00:55:24,000
+55% of the global funding in 2024 was through European, was into European circular economy
+
+589
+00:55:24,000 --> 00:55:29,820
+startups. And this was just an overview of how the funding infrastructure has been evolving,
+
+590
+00:55:29,820 --> 00:55:35,900
+the ecosystem has been evolving. And now we're going to be talking about where the hubs actually
+
+591
+00:55:35,900 --> 00:55:40,090
+are which countries are actually promoting circular economy at the moment and before we do
+
+592
+00:55:40,090 --> 00:55:45,080
+that i would like to hear from you which countries do you think has the maximum number of startups at
+
+593
+00:55:45,080 --> 00:55:56,850
+the moment or where is the maximum funding coming to in europe any guesses anyone sure switzerland
+
+594
+00:55:56,850 --> 00:56:10,580
+okay germany also a good one so when we look at the infrastructure you are right germany is in one
+
+595
+00:56:10,580 --> 00:56:16,830
+of the top twos there and we see that uk has the maximum number of startups followed by germany
+
+596
+00:56:16,830 --> 00:56:23,580
+france italy spain and the major big players in general and but another important insight which
+
+597
+00:56:23,580 --> 00:56:30,320
+we see in this this view is although uk has the maximum number of startups the maximum number of
+
+598
+00:56:30,320 --> 00:56:35,290
+funding still lies in germany what that does does mean for us is that the rounds in germany are
+
+599
+00:56:35,290 --> 00:56:41,250
+bigger the in the vcs the the grant givers and the equity investments and the depth investments have
+
+600
+00:56:41,250 --> 00:56:49,270
+been more in germany in comparison to other uh countries here and that's also visible here uh
+
+601
+00:56:49,950 --> 00:56:54,860
+one flaw which we notice is as i like like i just said right now there are some rounds which
+
+602
+00:56:54,860 --> 00:57:00,830
+completely skew the distribution of funding for us so we decided okay we want to stick to a limit
+
+603
+00:57:00,830 --> 00:57:06,940
+as to how much funding uh is okay for it to still be called a startup and which is the kind of data
+
+604
+00:57:06,940 --> 00:57:12,130
+which we also want to improve include in our database and once we removed all startups which
+
+605
+00:57:12,130 --> 00:57:19,940
+received funding over 31 million euros we still come up up to about the same same sort of visual
+
+606
+00:57:19,940 --> 00:57:25,980
+it's uk france germany have the maximum number of startups maximum number of funding but there's a
+
+607
+00:57:25,980 --> 00:57:32,640
+caveat here these countries have in relative relatively to the small other countries in europe
+
+608
+00:57:32,640 --> 00:57:40,020
+a smaller population so if we interpolate the data would be more logical to think okay more number of
+
+609
+00:57:40,020 --> 00:57:44,260
+people more number of startups would come up there more number of uh interests would be going in that
+
+610
+00:57:44,260 --> 00:57:50,970
+area so we decided to normalize the data to see okay uh if we compare uh the the data and the
+
+611
+00:57:50,970 --> 00:57:56,230
+funding data per capita what kind of results are we seeing are the hubs the same is it still germany
+
+612
+00:57:56,230 --> 00:58:01,080
+france uh and uk who are getting the maximum amount of funding and maximum number of innovation
+
+613
+00:58:01,080 --> 00:58:05,920
+is coming out of these countries or there are some hidden champions here and what do you think
+
+614
+00:58:05,920 --> 00:58:10,920
+happens when we reduce the funding data to per capita numbers which countries do you think will
+
+615
+00:58:10,920 --> 00:58:28,450
+come up okay yeah that's a good insight anyone else switzerland okay yeah luxembourg okay
+
+616
+00:58:28,450 --> 00:58:42,940
+netherlands yeah another good one to surprise you you're almost right with your nordic countries
+
+617
+00:58:42,940 --> 00:58:48,270
+the northern countries like norway finland denmark have been leading the charge but a surprising
+
+618
+00:58:48,270 --> 00:58:52,590
+aspect here has been estonia like we were completely astonished to see why what is
+
+619
+00:58:52,590 --> 00:58:56,890
+happening in estonia right now that they are leading the charge almost for every inhabitant
+
+620
+00:58:56,890 --> 00:59:02,420
+And for every per million inhabitants, there's like 12 startups, 13 startups coming out of Estonia.
+
+621
+00:59:02,700 --> 00:59:05,730
+And they are also receiving the maximum amount of per capita funding.
+
+622
+00:59:06,430 --> 00:59:09,620
+So we dive a little deep into it, what's happening in Estonia.
+
+623
+00:59:09,620 --> 00:59:15,360
+And we found out that Estonia has a lot of regulations in place and a lot of infrastructure.
+
+624
+00:59:16,150 --> 00:59:24,680
+And startup culture is promoted in those countries, which is similar to the Nordic countries where they care more about sustainability and resource efficiency.
+
+625
+00:59:25,330 --> 00:59:27,630
+And that was an interesting finding for us to see
+
+626
+00:59:27,630 --> 00:59:29,310
+that there's also a lot of powerhouses
+
+627
+00:59:29,310 --> 00:59:30,940
+in these small countries
+
+628
+00:59:30,940 --> 00:59:35,260
+where the innovation is being carried out.
+
+629
+00:59:35,260 --> 00:59:38,670
+So that was an overview of how
+
+630
+00:59:38,670 --> 00:59:40,430
+and where the startups are coming up,
+
+631
+00:59:40,430 --> 00:59:41,930
+where the hubs actually are.
+
+632
+00:59:41,930 --> 00:59:45,200
+And also, which is not present here,
+
+633
+00:59:45,200 --> 00:59:47,610
+Munich is also one of the big hubs.
+
+634
+00:59:47,610 --> 00:59:50,490
+Approximately 15% of the circular economy startups
+
+635
+00:59:50,490 --> 00:59:52,470
+from Germany are coming from Munich.
+
+636
+00:59:52,470 --> 00:59:54,470
+And they're also sometimes in collaboration
+
+637
+00:59:54,470 --> 00:59:56,110
+with Unternehmertum, Circular Republics,
+
+638
+00:59:56,110 --> 00:59:58,250
+also leading the charge on that end.
+
+639
+00:59:58,250 --> 01:00:00,790
+But this was an overview of the hubs.
+
+640
+01:00:01,160 --> 01:00:04,420
+Now we want to see which industries are actually interesting
+
+641
+01:00:04,420 --> 01:00:07,620
+and which industries are actually the carriers of circular economy.
+
+642
+01:00:08,880 --> 01:00:13,850
+And when we look at this chart here, on the top left side, it's the competitive area.
+
+643
+01:00:13,990 --> 01:00:17,350
+Lots of startups, less funding, extremely competitive environment.
+
+644
+01:00:18,540 --> 01:00:22,140
+Industries like fashion and textiles, where everybody wants to open a textile business,
+
+645
+01:00:22,340 --> 01:00:23,160
+packaging, plastics.
+
+646
+01:00:23,730 --> 01:00:25,720
+These are mostly in the competitive area.
+
+647
+01:00:26,060 --> 01:00:28,790
+Less number of startups, but also less amount of funding.
+
+648
+01:00:28,790 --> 01:00:33,890
+Then at the same time, when we look at the bottom left half, those are the untapped horizons.
+
+649
+01:00:35,250 --> 01:00:40,250
+Industries where there's less number of startups, but at the same time, there's also less funding.
+
+650
+01:00:41,480 --> 01:00:48,190
+And here we see that it's not that there's not the real know-how, it's that these industries
+
+651
+01:00:48,190 --> 01:00:52,730
+are currently untapped when it comes to the real improvement of the technologies.
+
+652
+01:00:53,680 --> 01:00:56,360
+What's more interesting for us might be the right side here.
+
+653
+01:00:56,880 --> 01:00:58,710
+On the top right are the hotspots.
+
+654
+01:00:58,710 --> 01:01:04,080
+at the moment they have a lot of startups lots of vcs are interested and they're putting money in
+
+655
+01:01:04,080 --> 01:01:10,440
+those industries and that can obviously be seen in terms with also the resilience challenge of
+
+656
+01:01:10,440 --> 01:01:16,470
+the geopolitical conditions energy wind energy solar energy these are the next buzzwords for us
+
+657
+01:01:16,470 --> 01:01:23,910
+but at the same time what i also want to point out to you guys is the blue ocean area less number of
+
+658
+01:01:23,910 --> 01:01:28,920
+startups but equally a lot amount of funding here so and that's where the potential actually lies
+
+659
+01:01:28,920 --> 01:01:36,580
+industries like electronics battery technology icts and also at the same time we have waste
+
+660
+01:01:36,580 --> 01:01:40,940
+management and recycling companies who are trying to make stuff out of nothing and like which is a
+
+661
+01:01:40,940 --> 01:01:44,880
+core principle of circular economy as well to reuse material and that we learned that throughout
+
+662
+01:01:44,880 --> 01:01:50,640
+the last lecture today as well that there's important critical elements lithium neodymium
+
+663
+01:01:50,640 --> 01:01:57,270
+and also cobalt nickel which are being used for rare earth elements as well and this is where
+
+664
+01:01:57,270 --> 01:02:01,480
+the future lies right now and to tell us more about this i'm going to hand it over to kanita
+
+665
+01:02:01,480 --> 01:02:06,060
+who's going to talk about the next technical improvements and challenges which await us
+
+666
+01:02:06,060 --> 01:02:34,130
+yes as you nick already mentioned the industries that are mostly affected by um for circular
+
+667
+01:02:34,130 --> 01:02:43,080
+economy um we have two game changes that we want to look more into it and that is on one hand
+
+668
+01:02:43,080 --> 01:02:49,750
+critical raw material recovery. As Leo already mentioned, there are critical raw materials that
+
+669
+01:02:49,750 --> 01:02:59,070
+are heavily used for batteries or vehicles. And it's important to find innovation in the
+
+670
+01:02:59,070 --> 01:03:07,200
+technologies to actually recover those raw materials. Because looking at the status right
+
+671
+01:03:07,200 --> 01:03:15,150
+now we have technologies that mostly used to down cycling that means in the end it's just scrap that
+
+672
+01:03:15,150 --> 01:03:24,340
+gets sold on the metal market and current technologies are mostly focused on okay can we
+
+673
+01:03:24,340 --> 01:03:32,580
+actually deploy anything out of those materials it's important to know that one of the main issues
+
+674
+01:03:32,580 --> 01:03:37,250
+is that the percentage of raw materials in most products
+
+675
+01:03:37,250 --> 01:03:41,590
+that are at the end of life is pretty small.
+
+676
+01:03:41,770 --> 01:03:44,390
+So it's very difficult to actually get to those materials.
+
+677
+01:03:45,200 --> 01:03:49,710
+And that is where these startups come in.
+
+678
+01:03:49,710 --> 01:03:54,380
+For example, Zulip, they founded a startup
+
+679
+01:03:54,380 --> 01:03:58,260
+that uses water-based technology to get lithium,
+
+680
+01:03:58,480 --> 01:04:00,220
+especially out of batteries,
+
+681
+01:04:00,540 --> 01:04:04,200
+and that can be used again in new batteries.
+
+682
+01:04:04,910 --> 01:04:08,620
+their rate of recycling goes up to 99%.
+
+683
+01:04:08,620 --> 01:04:18,240
+But to actually get to the part of recycling and refining those materials,
+
+684
+01:04:18,620 --> 01:04:21,090
+we need to disassemble them before.
+
+685
+01:04:21,090 --> 01:04:28,640
+And looking at this graph, we can see that the assembly of products
+
+686
+01:04:28,640 --> 01:04:33,620
+has been evolving in the last 250 years.
+
+687
+01:04:34,760 --> 01:04:38,860
+So since industrialization started, where everything was done by hand,
+
+688
+01:04:39,610 --> 01:04:45,730
+We started to find new approaches on how to make everything faster and more efficient.
+
+689
+01:04:45,730 --> 01:04:56,820
+It started with the assembly line, went up to computerization, then came robotics, and right now the hot topic, AI.
+
+690
+01:04:57,750 --> 01:05:02,810
+But at the same time, we can see that disassembly has never really been looked at.
+
+691
+01:05:03,880 --> 01:05:06,690
+Nobody was interested in using the products again.
+
+692
+01:05:07,390 --> 01:05:12,300
+And without AI, it was just very difficult to actually do anything.
+
+693
+01:05:12,300 --> 01:05:20,800
+Because if you think about the scrap and a number of batteries that are at the end of life, no material looks actually the same.
+
+694
+01:05:21,390 --> 01:05:28,720
+So, for example, some have some screws that are unlocked, some are damaged by an accident or anything.
+
+695
+01:05:29,120 --> 01:05:38,330
+That means that the technology that has to detect, okay, what's wrong, what is where, has to be specific for every product that gets on the line.
+
+696
+01:05:38,720 --> 01:05:40,680
+And that's the most difficult part.
+
+697
+01:05:40,680 --> 01:06:08,680
+Looking at the number of companies that actually work on closing materials, we've had roughly about 2,700 startups in the circular economy base, which are actually working on closing material loops.
+
+698
+01:06:09,580 --> 01:06:17,720
+And out of that, it's only a third that actually focus on the recovery of critical raw materials.
+
+699
+01:06:17,720 --> 01:06:33,090
+As we can see here, we actually looked again at the per capita development and the funding numbers.
+
+700
+01:06:33,430 --> 01:06:44,180
+And as you can see, it just goes like about $1.30 per capita on cryptocurrency recovery and automated disassembly.
+
+701
+01:06:44,880 --> 01:06:51,530
+Just to put those numbers into perspective, we've looked into examples on how low that number actually is.
+
+702
+01:06:51,530 --> 01:07:01,460
+and the pet tech startups so for example some gadgets for insurance or stuff they get for
+
+703
+01:07:01,460 --> 01:07:08,960
+example 2.60 per capita in europe so the number is actually very low and that is one of the main
+
+704
+01:07:08,960 --> 01:07:16,410
+points that we want to make even though these are critical materials and they are very important
+
+705
+01:07:16,410 --> 01:07:27,680
+for the economy in europe the money is still not really going there looking at the absolute numbers
+
+706
+01:07:27,680 --> 01:07:37,160
+of funding and the absolute numbers of companies working in these two categories we can see that
+
+707
+01:07:37,160 --> 01:07:47,180
+recycling takes up almost one billion of all funding it's the most known category and easiest
+
+708
+01:07:47,180 --> 01:08:02,740
+for vcs and also investors to fund in so as we've heard till now circular economy is very hardware
+
+709
+01:08:02,740 --> 01:08:12,220
+base. And looking at the numbers, we have roughly 1,800 startups that are focused on hardware,
+
+710
+01:08:12,620 --> 01:08:20,510
+which is very expensive, hard to scale. You need the support of industry partners, as Leo mentioned.
+
+711
+01:08:21,600 --> 01:08:32,690
+And next to it are about 645 software startups in the area. Looking at the numbers of all the
+
+712
+01:08:32,690 --> 01:08:40,610
+startups around we have about seven percent that actually use ai in their approach which is
+
+713
+01:08:40,610 --> 01:08:53,380
+actually still very low looking at the approach that we kind of want to shift in so circular
+
+714
+01:08:53,380 --> 01:09:00,800
+economy is a hardware game but how can i actually help on that um on one hand it helps when we're
+
+715
+01:09:00,800 --> 01:09:08,940
+looking at diagnostics the camera what is in front of us ai can detect okay this is that it can
+
+716
+01:09:08,940 --> 01:09:16,140
+increase the operational efficiency it can help with maintenance or supply chain optimization
+
+717
+01:09:16,140 --> 01:09:24,870
+as well as customer insights and with waste management and to be honest we are not the only
+
+718
+01:09:24,870 --> 01:09:32,170
+ones that can see these issues okay so this is going to be a bit more advertisement part of the
+
+719
+01:09:32,170 --> 01:09:38,620
+project study last year like we discussed in the beginning both of us were sitting here and we're
+
+720
+01:09:38,620 --> 01:09:44,050
+thinking huh that seems like a really cool topic uh it's getting all the hype it's getting all the
+
+721
+01:09:44,050 --> 01:09:49,810
+attention and it seems like a very good topic sustainability as well to get involved with and
+
+722
+01:09:49,810 --> 01:09:55,270
+we saw a lot of opportunities and then we just got in connection with leo decided okay we is there
+
+723
+01:09:55,270 --> 01:10:00,190
+any opportunity we might be able to work together and uh is there a chance that we might be able to
+
+724
+01:10:00,190 --> 01:10:04,600
+do a project with you because we're really interested about the topic and want to learn
+
+725
+01:10:04,600 --> 01:10:10,480
+more about it but as we started having more and more discussions reached out on linkedin and then
+
+726
+01:10:10,480 --> 01:10:14,580
+eventually and eventually when we started working on the topic we decided on the landscape
+
+727
+01:10:14,580 --> 01:10:19,790
+is giving us a lot of information right right now and never did we thought that it was going to gain
+
+728
+01:10:19,790 --> 01:10:25,690
+so much traction the the federal minister of environment also has a forward uh in the upcoming
+
+729
+01:10:25,690 --> 01:10:30,350
+landscape report we're going to come to that hansblatt is covering it so there's a lot of
+
+730
+01:10:30,350 --> 01:10:34,330
+traction happening around the ecosystem and not just around the landscape report in general
+
+731
+01:10:34,330 --> 01:10:40,810
+we were i remember like a couple of months ago we were at efat one of the fairs where there's
+
+732
+01:10:40,810 --> 01:10:48,430
+all the important startups around environment and leo was able to present there the short and
+
+733
+01:10:48,430 --> 01:10:54,040
+crispy overview of the landscape report let's put it that way and yeah like i said it's an
+
+734
+01:10:54,040 --> 01:11:02,640
+really interesting opportunity and an upcoming field so and we were like able to get a project
+
+735
+01:11:02,640 --> 01:11:06,900
+study on the topic and were able to get involved in the topic and the interest is still there from
+
+736
+01:11:06,900 --> 01:11:12,770
+our side and we're working on around these areas still and like kanita also just mentioned there's
+
+737
+01:11:12,770 --> 01:11:18,270
+a lot of opportunities if you're an upcoming founder and want to contribute to an upcoming
+
+738
+01:11:18,270 --> 01:11:23,760
+field where there's a lot of potential you have to hit up leo if you want to do a project study
+
+739
+01:11:23,760 --> 01:11:29,440
+or get in touch with us if you want to know and you can always reach out to us on linkedin and
+
+740
+01:11:29,440 --> 01:11:36,100
+as a small sneak sneak up um sneak up you might also get to work with a cool team like this
+
+741
+01:11:36,100 --> 01:11:37,640
+of really talented individuals
+
+742
+01:11:37,640 --> 01:11:40,980
+who are driving the circular economy,
+
+743
+01:11:41,730 --> 01:11:43,770
+the argument for circular economy forward.
+
+744
+01:11:45,340 --> 01:11:48,580
+And a small call to action for everyone here.
+
+745
+01:11:48,940 --> 01:11:50,960
+The report for the startup landscape
+
+746
+01:11:50,960 --> 01:11:51,740
+from Circular Republic
+
+747
+01:11:51,740 --> 01:11:53,120
+is also going to be published soon.
+
+748
+01:11:53,620 --> 01:11:54,360
+And if you want to get,
+
+749
+01:11:54,560 --> 01:11:55,800
+these were just a few insights
+
+750
+01:11:55,800 --> 01:11:57,500
+which we just presented around the report,
+
+751
+01:11:57,800 --> 01:11:59,780
+but there's going to be a lot more in the report,
+
+752
+01:12:00,160 --> 01:12:01,460
+which will be published soon.
+
+753
+01:12:01,860 --> 01:12:02,540
+So if you want to get it,
+
+754
+01:12:02,560 --> 01:12:03,880
+you can always scan the QR code.
+
+755
+01:12:04,400 --> 01:12:05,400
+And that being said,
+
+756
+01:12:05,520 --> 01:12:07,240
+I'm going to hand it over to Leo right now.
+
+757
+01:12:07,440 --> 01:12:12,440
+if there's a closing word which you wanted to give thank you so much i think there's
+
+758
+01:12:13,080 --> 01:12:21,160
+brown of course just to make that clear these two have sort of co-authored the report and now
+
+759
+01:12:21,160 --> 01:12:28,950
+uh co-authors of the report that we got the uh the preface from the the urban minister from so
+
+760
+01:12:29,910 --> 01:12:34,310
+the project study gives you the chance for exposure and sort of visibility in the political
+
+761
+01:12:34,310 --> 01:12:39,510
+field and a couple of really interesting companies thank you so much for for the amazing collaboration
+
+762
+01:12:39,510 --> 01:12:43,360
+And I think with that, I would love to hand over to you or the audience.
+
+763
+01:12:44,680 --> 01:12:45,130
+Exactly.
+
+764
+01:12:45,270 --> 01:12:47,110
+We use the rest of the time for questions.
+
+765
+01:12:47,270 --> 01:12:48,010
+Maybe you have some questions.
+
+766
+01:12:48,130 --> 01:12:49,090
+Maybe you have some questions.
+
+767
+01:12:50,050 --> 01:12:51,270
+Really looking forward to that.
+
+768
+01:12:55,370 --> 01:13:01,560
+Any questions with regard to circular economy, the startups, the gaps, what startup you would
+
+769
+01:13:01,560 --> 01:13:01,820
+find?
+
+770
+01:13:02,040 --> 01:13:03,240
+Any ideas for a startup here?
+
+771
+01:13:04,260 --> 01:13:08,010
+No ideas.
+
+772
+01:13:08,450 --> 01:13:11,870
+I think I would found a critical raw material startup.
+
+773
+01:13:11,870 --> 01:13:17,580
+It would make sense to recover something that we do not have in Europe.
+
+774
+01:13:18,000 --> 01:13:20,860
+I think physical AI is a huge lever there.
+
+775
+01:13:21,150 --> 01:13:23,170
+So if you can automize the process
+
+776
+01:13:23,170 --> 01:13:25,150
+that everybody else is doing by hand right now,
+
+777
+01:13:25,250 --> 01:13:26,150
+that makes sense.
+
+778
+01:13:27,730 --> 01:13:32,920
+So probably automated assembly startup
+
+779
+01:13:32,920 --> 01:13:36,430
+for some sort of product would make sense.
+
+780
+01:13:36,570 --> 01:13:37,430
+That combines deep tech.
+
+781
+01:13:38,090 --> 01:13:41,170
+It's a bit harder to get money for hardware startups
+
+782
+01:13:41,170 --> 01:13:44,490
+than it is for software startups,
+
+783
+01:13:44,570 --> 01:13:45,790
+but I think that still would be worth it.
+
+784
+01:13:48,910 --> 01:13:51,630
+Yes, there's a question.
+
+785
+01:13:51,730 --> 01:13:51,910
+Please.
+
+786
+01:14:04,880 --> 01:14:05,600
+You mean with corporates?
+
+787
+01:14:06,960 --> 01:14:21,280
+Yeah.
+
+788
+01:14:22,120 --> 01:14:26,240
+it's probably a lot of trial and error right you can see that with Patagonia for example
+
+789
+01:14:26,240 --> 01:14:34,110
+Patagonia the the brand they I think a couple of years seven years ago they launched this
+
+790
+01:14:34,110 --> 01:14:42,220
+repaired and used sort of brand line of their clothing and they launched it entirely separated
+
+791
+01:14:42,220 --> 01:14:47,100
+from the from the core brand it was a different website it was a different look and feel it was
+
+792
+01:14:47,100 --> 01:14:51,880
+very clear that you can buy used and repaired stuff on that website and then you can buy the
+
+793
+01:14:51,880 --> 01:14:55,800
+new stuff on the other website and they were just looking how many people are buying it are people
+
+794
+01:14:55,800 --> 01:15:01,540
+buying it who's buying it and you basically sort of sort of start like very carefully tapping into
+
+795
+01:15:01,540 --> 01:15:07,350
+that space and what they saw at this point is that they're not um cannibalizing their own business
+
+796
+01:15:07,350 --> 01:15:13,470
+right different people were buying the new stuff and other people were buying the um were buying
+
+797
+01:15:13,470 --> 01:15:20,230
+the used stuff um and sort of there was not a large overlap in these groups and what they did
+
+798
+01:15:20,230 --> 01:15:21,290
+at the point where they understood
+
+799
+01:15:21,290 --> 01:15:22,810
+that they just increased
+
+800
+01:15:22,810 --> 01:15:25,430
+or enlarged their customer group.
+
+801
+01:15:25,610 --> 01:15:26,890
+They just put it all together.
+
+802
+01:15:26,950 --> 01:15:29,050
+And if you go now to the Patagonia store
+
+803
+01:15:29,050 --> 01:15:29,890
+and web page,
+
+804
+01:15:30,290 --> 01:15:32,520
+you can just select on the core web page
+
+805
+01:15:32,520 --> 01:15:37,240
+if you want the used or the new product.
+
+806
+01:15:37,960 --> 01:15:39,280
+So I think it's a lot of trial and error.
+
+807
+01:15:39,480 --> 01:15:41,300
+It's experimenting with the user groups
+
+808
+01:15:41,300 --> 01:15:42,640
+and just trying out.
+
+809
+01:15:42,760 --> 01:15:44,080
+It's launching a new product.
+
+810
+01:15:44,320 --> 01:15:45,500
+It's just that they launched
+
+811
+01:15:45,500 --> 01:15:46,860
+a refurbished product in this case.
+
+812
+01:15:47,420 --> 01:15:49,260
+Also for the cooling example,
+
+813
+01:15:49,640 --> 01:15:51,060
+with a cool air as a service,
+
+814
+01:15:51,420 --> 01:15:53,880
+the company is still selling cooling machines
+
+815
+01:15:53,880 --> 01:15:54,900
+and they will do that
+
+816
+01:15:54,900 --> 01:15:57,750
+for the next couple of decades, most likely.
+
+817
+01:15:58,050 --> 01:16:01,030
+But they're also trying to sell air
+
+818
+01:16:01,030 --> 01:16:03,220
+to some customers that really demand that.
+
+819
+01:16:03,420 --> 01:16:04,360
+And if that's successful,
+
+820
+01:16:04,460 --> 01:16:05,620
+they can keep growing their business.
+
+821
+01:16:05,740 --> 01:16:09,730
+So it's a very incremental approach in most cases.
+
+822
+01:16:10,090 --> 01:16:11,100
+Is that answering the question?
+
+823
+01:16:11,100 --> 01:16:14,520
+Or what was the question directed to something else?
+
+824
+01:16:29,080 --> 01:16:31,450
+Yeah, yeah.
+
+825
+01:16:35,830 --> 01:16:57,690
+yeah in terms of sexual economy you have to like it's it's just opening the space the option space
+
+826
+01:16:57,690 --> 01:17:01,450
+that you have right now but if you if you're in a linear economy you have i don't know you're
+
+827
+01:17:01,450 --> 01:17:08,460
+selling a product um and you the only customer segment is that that is willing to pay a specific
+
+828
+01:17:08,460 --> 01:17:12,900
+amount of money for a new product that's and then you have all the standard approaches how to like
+
+829
+01:17:12,900 --> 01:17:17,200
+marketing how you can reach them right cold outreaches whatever the product is right if it's
+
+830
+01:17:17,200 --> 01:17:23,870
+b2b b2c what the circular economy does it just doubles that space right because suddenly you
+
+831
+01:17:23,870 --> 01:17:29,320
+don't only have to sell stuff to people that are willing and capable of buying new stuff but you
+
+832
+01:17:29,320 --> 01:17:37,360
+suddenly also have a segment of customers where you can sort of get that used product um and and
+
+833
+01:17:37,360 --> 01:17:41,460
+sort of put it on a lower price point in the market and what that also does is sort of it
+
+834
+01:17:41,460 --> 01:17:45,620
+does a couple of things right increases brand loyalty because somehow you need to get the stuff
+
+835
+01:17:45,620 --> 01:17:51,080
+back um and get it repaired what what patagonia did in the beginning with the repair services
+
+836
+01:17:51,080 --> 01:17:56,320
+that they offer in their shops is not that they earned money with the repair service
+
+837
+01:17:56,320 --> 01:18:00,610
+they actually earned money because people were coming to the shops so if you want to increase
+
+838
+01:18:00,610 --> 01:18:06,080
+sales uh opening up repair services in your in your stores is actually a great thing because
+
+839
+01:18:06,080 --> 01:18:10,720
+people go in they get something for free and they buy three items before they leave so that
+
+840
+01:18:10,720 --> 01:18:18,160
+circular economy suddenly becomes a sales strategy same for uh same for a diy market in the uk
+
+841
+01:18:18,160 --> 01:18:24,620
+right they understood if they if they're selling uh refurbished drilling machines they're not gonna
+
+842
+01:18:24,620 --> 01:18:29,520
+make one single cent of profit with these drilling machines what they're really going to make money
+
+843
+01:18:29,520 --> 01:18:33,760
+with is are the guarantees that they're selling with the drilling machines so suddenly they were
+
+844
+01:18:33,760 --> 01:18:38,420
+not in the drilling machine business anymore but the guarantee and warranty business and that's
+
+845
+01:18:38,420 --> 01:18:46,020
+how the value pools shift and sales is not what you want anymore but customer retention uh annual
+
+846
+01:18:46,020 --> 01:18:51,140
+reoccurring revenues um you want warranty contracts that's where you get the money really
+
+847
+01:18:51,140 --> 01:18:56,100
+then sales is just a one-time shot and if you if you if you're unlucky the customers will never
+
+848
+01:18:56,100 --> 01:19:02,860
+come back a contract that lasts for 10 15 years is what sort of guarantees recurring revenues over
+
+849
+01:19:02,860 --> 01:19:10,450
+time so the the it's a paradigm shift from sales to recurring revenues from one sell and forget to
+
+850
+01:19:10,450 --> 01:19:16,480
+retention and loyalty um very complicated answer to a seemingly straightforward answer but i hope
+
+851
+01:19:16,480 --> 01:19:57,740
+sort of helps right perfect summary exactly and i think um for like in germany we have this whole
+
+852
+01:19:57,740 --> 01:20:04,680
+thing of made in germany suddenly that is not worth a lot anymore because there's products with
+
+853
+01:20:04,680 --> 01:20:09,980
+the exact same value and quality from somewhere else in the world and suddenly made in germany
+
+854
+01:20:09,980 --> 01:20:16,780
+is just it's becoming less and less valuable right um i think what what a company can do
+
+855
+01:20:16,780 --> 01:20:25,330
+is if they is not selling the are not selling the product just once but capitalizing on the value
+
+856
+01:20:25,330 --> 01:20:31,270
+that they created of the product that they created over 10 years that can actually make quality pay
+
+857
+01:20:31,270 --> 01:20:37,070
+off again right because then if you have a really valuable product um and you can capitalize on that
+
+858
+01:20:37,070 --> 01:20:42,290
+over 10 years it will beat the product that is a bit cheaper and less quality so quality but
+
+859
+01:20:42,290 --> 01:20:49,150
+second economy also does it sort of it makes uh it makes quality something of value again for the
+
+860
+01:20:49,150 --> 01:20:56,480
+one that is producing the product and not only for the customer any other questions yes please
+
+861
+01:20:56,480 --> 01:21:25,580
+there's there's two categories i would say there's the the pull policies and the push policies um
+
+862
+01:21:25,580 --> 01:21:39,730
+I think a very good example of the pool policy is the End-of-Life Vehicles Act that is going to be enforced in 31, in most parts, the newest edition.
+
+863
+01:21:40,330 --> 01:21:47,650
+And that just gives you recycling quotas for lithium, for example, for rare earths that you build into the car.
+
+864
+01:21:48,200 --> 01:21:55,530
+And what that is, it just sort of gives it a nudge and people quickly understand this is a valuable material.
+
+865
+01:21:55,530 --> 01:22:00,770
+okay if you need to do it in any way but it's also it's also paying off because there is a
+
+866
+01:22:00,770 --> 01:22:06,450
+business behind all of that because the material value is high enough to actually create a running
+
+867
+01:22:06,450 --> 01:22:11,850
+business you have a bigger problem with low value materials like plastics it's super difficult to
+
+868
+01:22:11,850 --> 01:22:19,120
+sell plastic recycled plastic because there is just so little value in it for copper you sell
+
+869
+01:22:19,120 --> 01:22:23,760
+recycled copper at the same price as you sell virgin copper so that's that's exactly the same
+
+870
+01:22:23,760 --> 01:22:25,580
+So it really is a profitable business.
+
+871
+01:22:26,460 --> 01:22:29,500
+For plastics, it's not competitive.
+
+872
+01:22:29,500 --> 01:22:32,960
+And there you need regulation like EPRs,
+
+873
+01:22:33,040 --> 01:22:35,180
+Extended Producer Responsibility Schemes,
+
+874
+01:22:35,280 --> 01:22:39,730
+that really push producers towards a fee system
+
+875
+01:22:39,730 --> 01:22:42,730
+where they pay a bit more for the packaging
+
+876
+01:22:42,730 --> 01:22:44,610
+so that someone else can recycle it.
+
+877
+01:22:45,000 --> 01:22:48,590
+But that most likely or in the near future
+
+878
+01:22:48,590 --> 01:22:51,150
+is not going to be a profitable business without regulation.
+
+879
+01:22:52,090 --> 01:22:54,690
+So that's the push regulation.
+
+880
+01:22:55,430 --> 01:22:57,370
+And both is in place, right?
+
+881
+01:22:57,490 --> 01:22:59,790
+EPR and the battery regulation.
+
+882
+01:23:01,360 --> 01:23:02,810
+Is that answering the question?
+
+883
+01:23:11,670 --> 01:23:11,830
+Yeah.
+
+884
+01:23:22,670 --> 01:23:25,510
+Yeah.
+
+885
+01:23:26,970 --> 01:23:30,620
+But I think a super important remark,
+
+886
+01:23:30,740 --> 01:23:33,590
+talking about from the entrepreneurial perspective,
+
+887
+01:23:33,590 --> 01:23:37,370
+I would never, never, never, ever recommend someone
+
+888
+01:23:37,370 --> 01:23:39,990
+to found a startup based on regulation.
+
+889
+01:23:41,280 --> 01:23:43,700
+So I think that's one of the sort of scariest,
+
+890
+01:23:43,940 --> 01:23:45,160
+sketchiest things you can do.
+
+891
+01:23:45,220 --> 01:23:46,900
+We saw with Omnibus,
+
+892
+01:23:47,400 --> 01:23:49,780
+this consolidation of sustainability regulation
+
+893
+01:23:49,780 --> 01:23:53,100
+that so many hundreds and thousands
+
+894
+01:23:53,100 --> 01:23:56,420
+of little consultancies doing ESG consulting
+
+895
+01:23:56,420 --> 01:23:57,980
+were just wiped out overnight
+
+896
+01:23:57,980 --> 01:23:59,300
+because regulation has changed.
+
+897
+01:23:59,780 --> 01:24:01,640
+So if you want to start a business,
+
+898
+01:24:01,640 --> 01:24:05,160
+you have to do something better, faster or cheaper,
+
+899
+01:24:06,020 --> 01:24:07,000
+but you cannot rely,
+
+900
+01:24:07,440 --> 01:24:10,560
+sort of have a market advantage that pays for itself,
+
+901
+01:24:11,020 --> 01:24:12,540
+a USP that people are willing for.
+
+902
+01:24:12,880 --> 01:24:15,020
+Nobody is going to pay green premium
+
+903
+01:24:15,020 --> 01:24:17,370
+just because it's the better product
+
+904
+01:24:17,370 --> 01:24:20,050
+or the morally better product.
+
+905
+01:24:20,860 --> 01:24:24,660
+And you can get screwed over by changing regulation.
+
+906
+01:24:25,420 --> 01:24:28,400
+So find your market advantage and find your USP.
+
+907
+01:24:28,980 --> 01:24:31,700
+And regulation can help to boost you, right?
+
+908
+01:24:31,860 --> 01:24:33,560
+But it should never be the foundation of your business.
+
+909
+01:24:37,540 --> 01:24:40,250
+Any questions to the two?
+
+910
+01:24:40,490 --> 01:24:41,350
+The startup landscape.
+
+911
+01:24:42,240 --> 01:24:43,320
+Gaps in the startup landscape.
+
+912
+01:24:47,270 --> 01:24:49,160
+Amazing.
+
+913
+01:24:50,930 --> 01:24:51,190
+Yes.
+
+914
+01:24:53,650 --> 01:25:03,800
+The idea of circularity.
+
+915
+01:25:04,380 --> 01:25:06,250
+How do we start?
+
+916
+01:25:06,350 --> 01:25:11,330
+You can explain to us how businesses can check the process of circularity.
+
+917
+01:25:11,330 --> 01:25:16,870
+But now, if we want to go out and start with the idea for a startup, where would we look?
+
+918
+01:25:17,530 --> 01:25:18,630
+Specifically industries?
+
+919
+01:25:19,800 --> 01:25:24,140
+In specific companies, existing companies?
+
+920
+01:25:24,480 --> 01:25:25,940
+What would be a good first step?
+
+921
+01:25:25,940 --> 01:25:27,200
+That's a really good question for us.
+
+922
+01:25:27,880 --> 01:25:32,600
+I think it goes back to one of our slides as well, back here.
+
+923
+01:25:34,400 --> 01:25:35,180
+One sec.
+
+924
+01:25:41,410 --> 01:25:44,840
+Yes, exactly.
+
+925
+01:25:45,400 --> 01:25:48,240
+So I also shortly pointed it out before.
+
+926
+01:25:48,240 --> 01:25:52,930
+there's a certain amount of industries where there's a lot of high value material which is
+
+927
+01:25:52,930 --> 01:25:58,680
+being generated rather it be lithium the rare earth elements for which europe is currently
+
+928
+01:25:58,680 --> 01:26:04,870
+focusing a lot on external partners external countries and a lot of startups actually are
+
+929
+01:26:04,870 --> 01:26:09,650
+coming out out of europe and which i also said that there's europe is currently pushing the
+
+930
+01:26:09,650 --> 01:26:13,570
+charge and is leading the charge like it also did for electromobility back in the day where
+
+931
+01:26:13,570 --> 01:26:18,520
+it developed the technology but it was other partners or other countries who took it to a
+
+932
+01:26:18,520 --> 01:26:24,420
+commercialization level so that europe can do really good right now be it automated disassembly
+
+933
+01:26:24,420 --> 01:26:29,520
+like we discussed that these elements are critical to our economy and will be needed for example data
+
+934
+01:26:29,520 --> 01:26:35,100
+centers they need a lot of silicon these chips need a lot of silicon germanium and other elements
+
+935
+01:26:35,100 --> 01:26:40,750
+and for that there's a lot of startups which are working on these technologies so the good point
+
+936
+01:26:40,750 --> 01:26:47,710
+in this sense would be to reach out to these startups and if like circular republic has a huge
+
+937
+01:26:47,710 --> 01:26:52,970
+huge database of all these startups and they actually work on connecting these startups with
+
+938
+01:26:52,970 --> 01:26:57,630
+the corporates and they have a huge know-how in that sense so that would also be a go good go to
+
+939
+01:26:57,630 --> 01:27:01,750
+action for you guys to reach out to them find out which startups are actually currently involved in
+
+940
+01:27:01,750 --> 01:27:08,120
+the ecosystem and not just that Unternehmertum is also currently proposing a lot of and is focusing
+
+941
+01:27:08,120 --> 01:27:12,870
+on connecting university students with these startups and they're also having these incubator
+
+942
+01:27:12,870 --> 01:27:19,520
+programs so that all these uh grass-rooted initiatives are a good start to reach out
+
+943
+01:27:19,520 --> 01:27:24,960
+to initially when you want to start found your own startups and kanita if you want to add anything
+
+944
+01:27:24,960 --> 01:27:32,600
+and i think it's quite overwhelming because hardware is just super difficult to go into
+
+945
+01:27:32,600 --> 01:27:40,230
+and especially how do you come up with just a new recovery technology or how do i build a robot that
+
+946
+01:27:40,230 --> 01:27:47,230
+actually can do everything automated but depending on your study I think you're all kind of mixed
+
+947
+01:27:47,230 --> 01:27:53,550
+it's what something that we also wanted to promote is the physical AI part I mean we kind of missed
+
+948
+01:27:53,550 --> 01:28:00,400
+the AI we missed machine learning quite a lot in Europe so having our industry standards with a lot
+
+949
+01:28:00,400 --> 01:28:06,890
+of robots in action that's like kind of an aspect that you can go into and also like looking back
+
+950
+01:28:06,890 --> 01:28:12,830
+to the beginning um for example the designing of batteries the easier you design something the
+
+951
+01:28:12,830 --> 01:28:18,090
+easier it is in the end to also disassemble and get to the real materials that you can
+
+952
+01:28:18,090 --> 01:28:53,280
+and want so yeah these are like some areas you can look into please join me in
+
+953
+01:28:53,280 --> 01:29:16,830
+video and maybe four times a minute on pro and you have the q a session don't forget perhaps to flip
+
+954
+01:29:16,830 --> 01:29:30,430
+through the slide so that you have the maximum out of the q a section next week two sessions

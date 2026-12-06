@@ -319,7 +319,7 @@ export function preparePreviewStudy(
 }
 
 export function createHistoryCard(question: Question, record: DeepReadonly<ProgressRecord>, day: string): ActiveCard {
-  const title = historyResultLabel(record);
+  const title = historyResultLabel(record, question.kind);
   const schedule =
     !record.parked && record.due
       ? isDue(record, day)

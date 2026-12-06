@@ -7,6 +7,7 @@ import type { Bank } from "../../src/client/core/types.ts";
 import { decodeCourseMeta, type CourseMeta } from "../../src/shared/course.ts";
 import { formatDecodeError } from "../../src/shared/decode.ts";
 import { currentBank } from "../../src/shared/progress.ts";
+import { transcriptPath } from "../../src/shared/transcript.ts";
 import { readJson } from "./json.ts";
 
 export const defaultCourseId = "tum-entrepreneurship";
@@ -114,6 +115,15 @@ function figureLinks(bank: Bank): Link[] {
   );
 }
 
+function transcriptLinks(meta: CourseMeta): Link[] {
+  return Object.values(meta.sourceFiles.transcripts ?? {}).map(file => ({
+    file,
+    pattern: transcriptPath,
+    invalid: `Invalid transcript path ${file}`,
+    missing: `Missing transcript ${file}`
+  }));
+}
+
 function linkProblems({ file, pattern, invalid, missing }: Link, isFile: (file: string) => boolean): string[] {
   if (!pattern.test(file)) return [invalid];
   return isFile(file) ? [] : [missing];
@@ -130,7 +140,7 @@ function unexpectedFiles(publicDir: string, linked: ReadonlySet<string>): string
 export function courseProblems(course: Course, id = defaultCourseId): string[] {
   const { publicDir } = coursePaths(id);
   const isFile = (file: string) => statSync(path.join(publicDir, file), { throwIfNoEntry: false })?.isFile() === true;
-  const links = [...pdfLinks(course.meta), ...figureLinks(course.bank)];
+  const links = [...pdfLinks(course.meta), ...figureLinks(course.bank), ...transcriptLinks(course.meta)];
   return [
     ...metaProblems(course, id, isFile),
     ...links.flatMap(link => linkProblems(link, isFile)),
@@ -160,6 +170,15 @@ function paperProblems({ bank, meta }: Course): string[] {
     .map(paper => `course.json names no paper ${paper}`);
 }
 
+function transcriptProblems({ bank, meta }: Course): string[] {
+  const sessions = new Set(
+    bank.questions.filter(question => question.transcript).map(question => String(question.lecture))
+  );
+  return [...sessions]
+    .filter(session => !Object.hasOwn(meta.sourceFiles.transcripts ?? {}, session))
+    .map(session => `course.json lists no transcript for session ${session}`);
+}
+
 function overrideProblems({ bank, meta }: Course): string[] {
   const signatures = questionSignatures(bank.questions);
   return Object.entries(meta.explanationOverrides ?? {}).flatMap(([questionId, override]) => {
@@ -186,6 +205,7 @@ function metaProblems(course: Course, id: string, isFile: (file: string) => bool
     ...identityProblems(course, id),
     ...lectureProblems(course),
     ...paperProblems(course),
+    ...transcriptProblems(course),
     ...overrideProblems(course),
     ...tourProblems(course, isFile)
   ];

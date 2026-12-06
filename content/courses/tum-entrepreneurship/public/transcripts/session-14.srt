@@ -1,0 +1,3059 @@
+1
+00:00:50,560 --> 00:01:00,310
+welcome back everyone this is it this is our last session um we all keep some parts uh i'll also
+
+2
+00:01:00,310 --> 00:01:07,830
+throw in a couple of administrative details and then the biggest block of this session will be
+
+3
+00:01:07,830 --> 00:01:15,990
+all your questions but we'll stick still to our routines we'll first do uh yesterday's recap
+
+4
+00:01:15,990 --> 00:01:21,900
+there are right now no leftover slides because those slides that would have been leftover slides
+
+5
+00:01:21,900 --> 00:01:28,120
+from yesterday are anyways the slides of the recap so we'll jump into them and still quickly
+
+6
+00:01:28,120 --> 00:01:34,380
+speak about growth I'll quickly speak about scaling then I'll give you an overview of what
+
+7
+00:01:34,380 --> 00:01:41,220
+is to come if you already regret being in this class or in general in entrepreneurship classes
+
+8
+00:01:41,220 --> 00:01:46,030
+and then we'll speak about some of the administrative details that I want all of
+
+9
+00:01:46,030 --> 00:01:55,110
+you to be aware of. Okay, first of all, I need to make sure that the clicker works. And then,
+
+10
+00:01:55,430 --> 00:02:04,250
+what have we spoken about yesterday? We've spoken about market entry. We've also spoken about growth.
+
+11
+00:02:04,250 --> 00:02:12,490
+We've spoken about how entrepreneurial roles change when entrepreneurs experience the growth
+
+12
+00:02:12,490 --> 00:02:20,630
+process. But we've also more taken a firm perspective, trying to understand how can
+
+13
+00:02:20,630 --> 00:02:28,200
+entrepreneurs achieve growth after all. And I've introduced to you this matrix,
+
+14
+00:02:28,770 --> 00:02:39,100
+very, very famous matrix by Ansoff. And this matrix shows you different ways of how growth
+
+15
+00:02:39,100 --> 00:02:45,920
+is possible. And this, by the way, is not just applicable to startups that want to think about
+
+16
+00:02:45,920 --> 00:02:52,540
+the next steps in their growth process, but this is also applicable to established companies. And
+
+17
+00:02:52,540 --> 00:02:58,840
+this is why some of you who are also in the lecture on strategic management might have heard
+
+18
+00:02:58,840 --> 00:03:03,360
+about this. And this is fantastic because on the next slide, we do a mini case. And so everybody
+
+19
+00:03:03,360 --> 00:03:09,220
+who's already familiar with the matrix then can excel in the mini case so what does the matrix
+
+20
+00:03:09,220 --> 00:03:16,260
+say how can firms actually grow well you can grow by um thinking about your market is there something
+
+21
+00:03:16,260 --> 00:03:23,620
+that you um can do as as novel markets that you might want to reach out to or are there any novel
+
+22
+00:03:23,620 --> 00:03:29,280
+products or will you rely on your existing products or your existing market and then based
+
+23
+00:03:29,280 --> 00:03:39,120
+on this simple dichotomy for markets and for products, we get those four fields. The perhaps
+
+24
+00:03:39,120 --> 00:03:45,640
+easiest approach, well, not easiest, but the one where you don't have to include any novel
+
+25
+00:03:45,640 --> 00:03:52,910
+activities are penetration strategies. This is, of course, completely normal when you're a new
+
+26
+00:03:52,910 --> 00:04:00,650
+startup that is just entering a market, then first, of course, you try to get more of the market share
+
+27
+00:04:00,650 --> 00:04:09,590
+with your existing product. Then you could also think about going into new markets with
+
+28
+00:04:09,590 --> 00:04:17,990
+existing products. This can be the question of internationalization. This can be putting
+
+29
+00:04:17,990 --> 00:04:29,360
+one product out there for different customer groups. So target groups that you haven't
+
+30
+00:04:29,360 --> 00:04:38,460
+addressed so far. With respect to the product, you can also think of new products going into
+
+31
+00:04:38,460 --> 00:04:46,100
+existing markets. So you already have a very loyal customer base, for example,
+
+32
+00:04:46,100 --> 00:04:51,780
+And then you develop new products that you could sell to this loyal customer base.
+
+33
+00:04:52,520 --> 00:04:58,760
+I think yesterday I already made this example of merch, which I think is quite obvious, right?
+
+34
+00:04:58,840 --> 00:05:07,800
+So if somebody likes a specific movie or a specific brand, then they might also like products related to this specific brand.
+
+35
+00:05:08,030 --> 00:05:14,000
+And eventually, maybe most challenging is the idea of diversification.
+
+36
+00:05:14,000 --> 00:05:19,340
+So you will do something new, also tackling new markets.
+
+37
+00:05:19,660 --> 00:05:24,000
+And we've spoken about different ways how firms can diversify.
+
+38
+00:05:24,400 --> 00:05:30,270
+If you remember this, I told you, well, somewhere there's your activities as a company.
+
+39
+00:05:30,530 --> 00:05:31,930
+There are raw materials.
+
+40
+00:05:32,310 --> 00:05:33,270
+There are customers.
+
+41
+00:05:33,630 --> 00:05:39,230
+And when you want to diversify, you can either do it along the value chain, more moving to
+
+42
+00:05:39,230 --> 00:05:46,030
+the raw materials and already producing something that you will then need for your final product,
+
+43
+00:05:46,030 --> 00:05:54,600
+or you can move more closely to the customer and interact with them by, for example, providing
+
+44
+00:05:54,600 --> 00:06:02,860
+additional services for them. And then you can also diversify in an even wilder way,
+
+45
+00:06:03,300 --> 00:06:08,810
+doing something that is perhaps unrelated to what you're doing,
+
+46
+00:06:08,970 --> 00:06:13,750
+but you can still build on some of the competencies that you have,
+
+47
+00:06:13,890 --> 00:06:17,790
+or perhaps even some of the experiences in distribution channels.
+
+48
+00:06:18,420 --> 00:06:20,610
+So that's the principal idea.
+
+49
+00:06:20,750 --> 00:06:21,750
+This shouldn't be new.
+
+50
+00:06:21,970 --> 00:06:25,420
+This is a recap, but now we'll apply it.
+
+51
+00:06:25,420 --> 00:06:29,720
+And I thought now that it's really cold outside, right?
+
+52
+00:06:29,840 --> 00:06:30,360
+Did you notice?
+
+53
+00:06:30,940 --> 00:06:41,150
+I thought that we would go at least like hypothetically, we'll go skiing and we'll look into the example of the head ski company.
+
+54
+00:06:42,300 --> 00:06:45,220
+And we look into the early days.
+
+55
+00:06:45,380 --> 00:06:51,760
+They had entered the market as a skiing company and serving the U.S. market.
+
+56
+00:06:52,360 --> 00:06:56,120
+And now they're thinking about what to do to grow.
+
+57
+00:06:56,280 --> 00:06:59,460
+And let us just step by step walk through the fields.
+
+58
+00:06:59,620 --> 00:07:05,720
+And I'm curious what ideas you have, what suggestions you would make to HET if they
+
+59
+00:07:05,720 --> 00:07:08,810
+wanted to follow penetration strategy.
+
+60
+00:07:09,350 --> 00:07:12,190
+So more of the same in the same market.
+
+61
+00:07:12,330 --> 00:07:19,300
+What could they do, please?
+
+62
+00:07:20,670 --> 00:07:20,970
+Marketing.
+
+63
+00:07:21,270 --> 00:07:21,650
+Exactly.
+
+64
+00:07:21,850 --> 00:07:27,910
+So they could convince their customers that their skis are, or their potential customers,
+
+65
+00:07:27,910 --> 00:07:31,870
+that their skis are the best, that they obviously should buy new skis.
+
+66
+00:07:32,170 --> 00:07:42,800
+They might also target customers and tell them, well, you should replace your skis because there are different fashions, right?
+
+67
+00:07:42,880 --> 00:07:46,000
+Sometimes they are shorter, longer, have different shapes.
+
+68
+00:07:46,660 --> 00:07:51,180
+So absolutely, they just want to sell more skis.
+
+69
+00:07:51,180 --> 00:07:58,600
+And when I say to the same market, it's not necessarily the same customer, but the same group of customers.
+
+70
+00:07:59,180 --> 00:08:02,340
+So increasing the marketing budget, exactly what you said.
+
+71
+00:08:03,460 --> 00:08:06,280
+Next point, market development strategy.
+
+72
+00:08:06,280 --> 00:08:08,530
+What could they do?
+
+73
+00:08:08,530 --> 00:08:21,160
+How could they explore new markets, please?
+
+74
+00:08:27,740 --> 00:08:31,160
+They could look at other brands in other markets
+
+75
+00:08:31,160 --> 00:08:33,970
+and then try to tackle any markets
+
+76
+00:08:33,970 --> 00:08:36,030
+you've been thinking of in particular.
+
+77
+00:08:52,720 --> 00:08:54,160
+You're absolutely right.
+
+78
+00:08:54,160 --> 00:08:56,140
+And this is also what they've done, right?
+
+79
+00:08:56,140 --> 00:08:58,740
+So while they started as a US company,
+
+80
+00:08:58,740 --> 00:09:01,800
+they then reached out because there are many places,
+
+81
+00:09:01,800 --> 00:09:03,940
+as you said, where you can go skiing
+
+82
+00:09:03,940 --> 00:09:06,690
+and this is what they've done.
+
+83
+00:09:06,690 --> 00:09:10,310
+product development strategies.
+
+84
+00:09:10,310 --> 00:09:14,340
+Perhaps more tricky than the previous two?
+
+85
+00:09:14,340 --> 00:09:19,110
+Yes, please.
+
+86
+00:09:19,110 --> 00:09:19,950
+Exactly.
+
+87
+00:09:19,950 --> 00:09:20,790
+Yeah.
+
+88
+00:09:20,790 --> 00:09:23,110
+Very similar, but still a new product.
+
+89
+00:09:23,110 --> 00:09:27,150
+And they could also think about other skiing-related
+
+90
+00:09:27,150 --> 00:09:30,990
+products like hats and gloves and boots.
+
+91
+00:09:30,990 --> 00:09:32,340
+Absolutely right.
+
+92
+00:09:32,340 --> 00:09:34,860
+And now finally, diversification.
+
+93
+00:09:34,860 --> 00:09:39,980
+Perhaps the most challenging part of managing growth.
+
+94
+00:09:39,980 --> 00:09:41,020
+Can be creative.
+
+95
+00:09:41,020 --> 00:09:43,210
+You can just throw in any ideas.
+
+96
+00:09:43,210 --> 00:09:55,990
+yes just go ahead you have paid close attention to the guest who we had here last week right
+
+97
+00:09:55,990 --> 00:10:02,630
+so leo who spoke about circularity so one of your ideas is well why not make it a more circular
+
+98
+00:10:02,630 --> 00:10:10,450
+business uh out of out of their sailing a sales company and work on old skis refurbish them
+
+99
+00:10:10,450 --> 00:10:26,160
+perhaps put them even to a different use absolutely like the idea a lot anything else perhaps you want
+
+100
+00:10:26,160 --> 00:10:32,100
+to think along the value chain right that's what we said what is perhaps a little bit easier to
+
+101
+00:10:32,100 --> 00:10:39,760
+think about diversification instead of being as creative as your colleague has been yes please
+
+102
+00:10:39,760 --> 00:10:46,820
+absolutely so you're you're now making the suggestion wellhead could be closer to the
+
+103
+00:10:46,820 --> 00:10:53,100
+customer by not just giving them the skis but also the place where they could ski and opening up ski
+
+104
+00:10:53,100 --> 00:11:05,900
+resorts any further ideas not in the skiing mood yet yes please you are yeah yeah that would be
+
+105
+00:11:05,900 --> 00:11:12,020
+another way of reaching out to your customers offering perhaps in the skiing resorts that
+
+106
+00:11:12,020 --> 00:11:18,520
+your colleague wants to buy also having places so that people who ski in the head ski resort
+
+107
+00:11:18,520 --> 00:11:26,620
+also can rent out um the head ski so um that could be like an overall experience but of course they
+
+108
+00:11:26,620 --> 00:11:35,250
+could also think more about um the manufacturing materials right so going more back in the direction
+
+109
+00:11:35,250 --> 00:11:45,500
+of the raw materials um retail ski shops um ski mountains and then what they actually did is and
+
+110
+00:11:45,500 --> 00:11:50,780
+because of the carbon material that they use and some of you are nodding so i'm assuming that some
+
+111
+00:11:50,780 --> 00:11:59,020
+of you might have seen the head logo on tennis rackets so that's what they did and this is then
+
+112
+00:11:59,020 --> 00:12:06,960
+how I guess you see how diversification really means you move or can move a big step away from
+
+113
+00:12:06,960 --> 00:12:14,880
+what you originally did and I think nowadays it's I mean it's something that you do see right those
+
+114
+00:12:14,880 --> 00:12:26,430
+those records by head. So definitely diversification that was successful. I'll pause for a moment just
+
+115
+00:12:26,430 --> 00:12:33,140
+to check if there are any questions. I'm also assuming that perhaps you're still digesting
+
+116
+00:12:33,140 --> 00:12:42,430
+the metrics, but you're all fine. Okay, then there is one distinction that I still want to
+
+117
+00:12:42,430 --> 00:12:50,660
+introduce, and this is this distinction between growing and scaling. All scaling companies do grow
+
+118
+00:12:50,660 --> 00:12:56,630
+at some point, but growth does not always mean scaling. I think that's an important distinction
+
+119
+00:12:56,630 --> 00:13:04,410
+that I want to carve out. We are not speaking in too much detail about scaling. Why? Because my
+
+120
+00:13:04,410 --> 00:13:10,770
+amazing colleague, Professor Truba, she has an entire seminar on scaling. So when you're more
+
+121
+00:13:10,770 --> 00:13:13,850
+interested in the mechanisms behind scaling,
+
+122
+00:13:13,850 --> 00:13:15,930
+then her seminar would be the best.
+
+123
+00:13:15,930 --> 00:13:19,650
+But if first you want to know what is scaling after all,
+
+124
+00:13:19,650 --> 00:13:22,650
+should I even take Professor Truba's seminar,
+
+125
+00:13:22,650 --> 00:13:24,190
+then this is your slide.
+
+126
+00:13:24,190 --> 00:13:29,840
+So you see two growth trajectories on this slide.
+
+127
+00:13:29,840 --> 00:13:33,440
+This is a comparison of two different firms.
+
+128
+00:13:33,440 --> 00:13:38,750
+And for this firm here, we can already say it's growing.
+
+129
+00:13:38,750 --> 00:13:42,490
+So we have a trend that over time, revenues go up.
+
+130
+00:13:42,790 --> 00:13:48,970
+And I mean, you can also define growth according to other metrics, but for this and also for
+
+131
+00:13:48,970 --> 00:13:55,050
+the comparison that we will be making, revenue is the important one on the y-axis.
+
+132
+00:13:55,050 --> 00:13:58,530
+And then you can also see a different growth trajectory.
+
+133
+00:13:59,380 --> 00:14:03,160
+And often, and again, you know, we're starting into the winter season.
+
+134
+00:14:03,440 --> 00:14:07,340
+So I think the hockey stick analogy makes particular sense.
+
+135
+00:14:07,660 --> 00:14:10,140
+We all come out from outside where it's really cold.
+
+136
+00:14:10,640 --> 00:14:15,640
+And so this hockey stick profile, where the growth does not follow like a linear pattern,
+
+137
+00:14:15,960 --> 00:14:20,760
+but really, while at the beginning, it's more steady, then the firm takes off.
+
+138
+00:14:20,760 --> 00:14:27,700
+And often this is associated with the notion of scaling, that it's not just growth, but
+
+139
+00:14:27,700 --> 00:14:30,140
+it is a certain pattern.
+
+140
+00:14:30,360 --> 00:14:31,480
+So this hockey stick growth.
+
+141
+00:14:31,810 --> 00:14:33,490
+And now the question is, why is that?
+
+142
+00:14:33,550 --> 00:14:35,630
+What is happening within the company?
+
+143
+00:14:36,150 --> 00:14:38,950
+And this is now we are looking at a second graphic.
+
+144
+00:14:39,270 --> 00:14:46,040
+And this second graphic now doesn't compare two firms, but it gives you two lines within
+
+145
+00:14:46,040 --> 00:14:48,480
+one firm that is about to scale.
+
+146
+00:14:48,480 --> 00:14:56,450
+So now we have two different plots, one for the costs, that's the line, and one for the
+
+147
+00:14:56,450 --> 00:14:56,810
+revenues.
+
+148
+00:14:57,200 --> 00:15:03,850
+And now when you look at this, you see that, yeah, the costs also go up, but the revenues
+
+149
+00:15:03,850 --> 00:15:07,350
+go up to a much more extreme extent, right?
+
+150
+00:15:07,630 --> 00:15:18,710
+And the idea behind scaling is that for the unit that you produce or for the customer that you gain, and in some cases this is equivalent, in some cases it's not.
+
+151
+00:15:18,710 --> 00:15:30,130
+But the idea is that whatever you provide, the more you provide of it, costs just grow in a linear way, various revenues go up.
+
+152
+00:15:30,390 --> 00:15:40,910
+Because, and this is these economies of scaling, you manage to serve individual customers at a
+
+153
+00:15:40,910 --> 00:15:47,510
+lower cost, the more customers there are, right? That's the basic logic behind this graph.
+
+154
+00:15:48,360 --> 00:15:54,720
+This is even the definition of scale-up. So it's a high growth strategy where you try to attain
+
+155
+00:15:54,720 --> 00:15:59,900
+those economies of scale. Let's just quickly connect the dots with what we've discussed
+
+156
+00:15:59,900 --> 00:16:07,010
+yesterday. Remember that we've spoken about digital products and one of you said, one of you
+
+157
+00:16:07,010 --> 00:16:15,390
+anyway, said that Pokemon Go was perhaps so fast in attracting customers because it's a digital
+
+158
+00:16:15,390 --> 00:16:22,030
+product. And then I made this comparison of I'm totally willing to recommend to you a podcast
+
+159
+00:16:22,030 --> 00:16:28,650
+because, you know, you can all download those episodes and this won't hurt me. However, I'm not
+
+160
+00:16:28,650 --> 00:16:35,600
+recommending my bakery because if all of you show up at the bakery, my cake is gone. And so you see
+
+161
+00:16:35,600 --> 00:16:43,860
+for the bakery, I mean, even then costs go down the more customers you have. But often when we
+
+162
+00:16:43,860 --> 00:16:49,240
+speak about scaling, when we look into products that scale really well, it's digital products,
+
+163
+00:16:49,240 --> 00:16:55,380
+it's non-physical products, because here, you know, you serve your customers basically based
+
+164
+00:16:55,380 --> 00:17:02,660
+on their fingerprint um but you don't have to manufacture more there's not material there's not
+
+165
+00:17:02,660 --> 00:17:10,500
+a specific output a specific good that you're producing in a physical way okay so this is why
+
+166
+00:17:10,500 --> 00:17:20,520
+nowadays where the digital economy is um i guess a cornerstone of modern entrepreneurship we speak
+
+167
+00:17:20,520 --> 00:17:28,450
+so much about scaling compared to probably 30 years ago, where we were much more focusing on
+
+168
+00:17:28,450 --> 00:17:35,440
+physical products, in particular, like in the high tech space. And this then is already the
+
+169
+00:17:35,440 --> 00:17:44,550
+bridge to Professor Truba's seminar on scaling. When you anticipate that you want to follow this
+
+170
+00:17:44,550 --> 00:17:51,640
+pattern, then this has quite a lot of implications for your internal organization. Because when you
+
+171
+00:17:51,640 --> 00:17:57,000
+set up a company, often at the beginning, you're really pragmatic, right? And you might do things
+
+172
+00:17:57,000 --> 00:18:04,400
+manually that perhaps also could be done in an automatic way. And there are many positive things
+
+173
+00:18:04,400 --> 00:18:10,320
+about this because you learn much more, you get insights and experiences of what it really takes
+
+174
+00:18:10,320 --> 00:18:17,720
+to bring your business idea to life. However, when you already think about such a trajectory,
+
+175
+00:18:17,720 --> 00:18:36,330
+You also need to think about most manual activities being moved to an automated process so that you can actually, well, reduce the costs of each and every individual, well, unit produced or customer being served.
+
+176
+00:18:37,270 --> 00:18:46,530
+There are many things to consider, and if you're curious about this, then Professor Truber's seminar would be an amazing opportunity for you.
+
+177
+00:18:46,530 --> 00:18:53,700
+Okay, growing wealth and scaling. Now, like the final routine that we've built up over the last
+
+178
+00:18:53,700 --> 00:18:59,740
+couple of weeks is looking into a potential multiple choice question. Let me read out the
+
+179
+00:18:59,740 --> 00:19:07,370
+question for you. Entrepreneurs in the startup phase typically enact roles that A, are overlapping
+
+180
+00:19:07,370 --> 00:19:14,620
+and focus on external activities. B, are overlapping and focus on internal activities. C, are specialized
+
+181
+00:19:14,620 --> 00:19:16,380
+and focus on internal activities.
+
+182
+00:19:16,920 --> 00:19:20,280
+D, are specialized and focus on external activities.
+
+183
+00:19:20,940 --> 00:19:23,220
+Remember, spider versus conductor.
+
+184
+00:19:24,240 --> 00:19:25,720
+Who says it's A?
+
+185
+00:19:29,350 --> 00:19:31,610
+Who says it's B?
+
+186
+00:19:32,150 --> 00:19:34,690
+Quite a lot of hands going up.
+
+187
+00:19:35,090 --> 00:19:36,350
+Who says it's C?
+
+188
+00:19:36,910 --> 00:19:38,790
+Couple of hands.
+
+189
+00:19:39,120 --> 00:19:40,290
+Who says it's D?
+
+190
+00:19:41,400 --> 00:19:42,220
+And some more hands.
+
+191
+00:19:42,590 --> 00:19:44,710
+So the right answer,
+
+192
+00:19:44,890 --> 00:19:47,470
+and this was anticipated by many of you, is B.
+
+193
+00:19:47,470 --> 00:19:53,120
+I hope that I made the point with the spider and its web
+
+194
+00:19:53,120 --> 00:19:59,430
+that can go into all directions, that it's not specialized roles, right? So it's, they have to
+
+195
+00:19:59,430 --> 00:20:04,230
+move into all different directions, do a little bit of this, a little bit of that. You might even
+
+196
+00:20:04,230 --> 00:20:12,460
+remember this jack of all trades hypothesis by Lazier that I've mentioned earlier in the lecture,
+
+197
+00:20:12,800 --> 00:20:20,490
+where the idea is that entrepreneurs really have to do many different tasks within their venture,
+
+198
+00:20:20,490 --> 00:20:26,610
+because there is just not the headcount that you can specialize and delegate tasks to others.
+
+199
+00:20:27,360 --> 00:20:29,660
+Nobody said external activities.
+
+200
+00:20:29,880 --> 00:20:34,400
+Well, at the beginning, and I think that's something that all of you kind of anticipated,
+
+201
+00:20:34,780 --> 00:20:40,160
+you do focus on setting up the business, getting the product right,
+
+202
+00:20:40,600 --> 00:20:43,740
+getting your planning, your projections right.
+
+203
+00:20:44,060 --> 00:20:45,820
+So this is why this is the best answer.
+
+204
+00:20:45,820 --> 00:20:50,850
+Everybody who raised their hand, you've automatically done something right.
+
+205
+00:20:51,050 --> 00:20:58,810
+i'll speak in one moment about admin details tips around the exam i'm just saying it over and over
+
+206
+00:20:58,810 --> 00:21:06,220
+again if you don't know an answer yes right i'm not coming to your apartment and ask you why you've
+
+207
+00:21:06,220 --> 00:21:14,500
+given this and that answer um but you won't get any negative points with the wrong answer so only
+
+208
+00:21:14,500 --> 00:21:22,950
+things to win, nothing to lose by answering the questions. Okay. Now, today, Q&A session.
+
+209
+00:21:23,890 --> 00:21:29,650
+One of the most frequent questions that I also get when I have like private conversations with you
+
+210
+00:21:29,650 --> 00:21:36,430
+around the lecture is, what are the next steps? And I think that I said in our very first lecture,
+
+211
+00:21:36,530 --> 00:21:42,430
+and let's make it a full circle moment, I also will say it in our very last lecture,
+
+212
+00:21:42,430 --> 00:21:49,250
+this lecture is the start of a conversation and there are many many activities at Tom there are
+
+213
+00:21:49,250 --> 00:21:56,370
+many further courses chances for you to dive into the ecosystem and if you don't feel invited yet
+
+214
+00:21:56,370 --> 00:22:02,470
+then please accept this as a very cordial invitation I mean I can really tell you we get
+
+215
+00:22:02,470 --> 00:22:09,550
+delegations from all over the world we get students from so many different other universities
+
+216
+00:22:09,550 --> 00:22:13,230
+that come to Munich to explore the entrepreneurial ecosystem.
+
+217
+00:22:13,650 --> 00:22:14,710
+Now you are here.
+
+218
+00:22:15,160 --> 00:22:16,960
+Why not taking advantage of this?
+
+219
+00:22:17,730 --> 00:22:21,170
+You see how entrepreneurship is something
+
+220
+00:22:21,170 --> 00:22:23,650
+that is really ingrained in our DNA.
+
+221
+00:22:24,030 --> 00:22:26,010
+I already, I hope, convinced you
+
+222
+00:22:26,010 --> 00:22:29,810
+when I've spoken about Carl von Linde, Rudolf Diesel,
+
+223
+00:22:30,270 --> 00:22:32,050
+in our very first session,
+
+224
+00:22:32,410 --> 00:22:35,590
+TUM really means to be an entrepreneurial university.
+
+225
+00:22:36,420 --> 00:22:39,570
+So it's not just me who's trying to be an evangelist,
+
+226
+00:22:39,690 --> 00:22:47,720
+But even our president tries to be very active in this space and actively supports the ecosystem.
+
+227
+00:22:48,580 --> 00:22:51,360
+There are many different career starts.
+
+228
+00:22:51,360 --> 00:23:00,510
+And yes, I know, I mean, given the purpose of the lecture, we've often spoken about creating a startup, working in a startup.
+
+229
+00:23:00,750 --> 00:23:17,080
+But there are many more career trajectories where entrepreneurial thinking, being creative, being resourceful, mobilizing resources, thinking about next steps, but also not being trapped by the next steps can be helpful.
+
+230
+00:23:17,080 --> 00:23:26,460
+These are just some ideas, and we hope that for all of those career paths in entrepreneurship education, we have something for you.
+
+231
+00:23:27,110 --> 00:23:34,310
+and i'll convince you um on the next couple of slides there are many different events initiatives
+
+232
+00:23:34,310 --> 00:23:40,020
+so my dear work tomorrow night if you haven't registered yet um tom entrepreneurship day in
+
+233
+00:23:40,020 --> 00:23:46,860
+summer always like a big big entrepreneurship festival lots of awards and competitions there
+
+234
+00:23:46,860 --> 00:23:53,420
+are many many different networking events where you can go for inspiration and learning but also
+
+235
+00:23:53,420 --> 00:24:00,860
+getting to know like-minded people um and yeah and then there is us um offering research teaching
+
+236
+00:24:00,860 --> 00:24:06,560
+insights and of course i also would be delighted if we stayed in touch and if i saw the one or the
+
+237
+00:24:06,560 --> 00:24:14,520
+other in in some of my seminars in the future um the seminars no worries i'm not reading out this
+
+238
+00:24:14,520 --> 00:24:19,980
+slide i'm not asking anything about this slide in the exam and i know the slide is totally
+
+239
+00:24:19,980 --> 00:24:24,750
+overwhelming and like from a detective point of view it's a nightmare to show this slide i want
+
+240
+00:24:24,750 --> 00:24:30,350
+this slide to be overwhelming and actually not just me but also my colleague um professor truba
+
+241
+00:24:30,350 --> 00:24:38,320
+who initially came up with this slide um you'll find it on moodle and these are all the current
+
+242
+00:24:38,320 --> 00:24:45,020
+offerings that are going on in this academic year for students at tomb you probably cannot
+
+243
+00:24:45,020 --> 00:24:52,920
+participate in all of them. You might use this more as a guideline of where you are, where you
+
+244
+00:24:52,920 --> 00:24:58,850
+want to go into. I mean, here are the basics. Check. You're already done with that. But this
+
+245
+00:24:58,850 --> 00:25:03,810
+could help you to discover and give you a little bit of a structure what is out there and what
+
+246
+00:25:03,810 --> 00:25:11,050
+might be useful for you. And I'm not speaking more about this slide. I just really want to point out
+
+247
+00:25:11,050 --> 00:25:18,470
+how many things there are if you're curious to learn more and to engage more deeply with the
+
+248
+00:25:18,470 --> 00:25:27,050
+ecosystem. Many different resources where you can get more updates. Again, I'm not going through
+
+249
+00:25:27,050 --> 00:25:33,390
+this. We're not clicking on all those links. You have those slides and feel free to check it out.
+
+250
+00:25:33,630 --> 00:25:51,450
+Yes, please. Slide eight. Yeah. Excellent question. I'll just repeat it for the recording. The
+
+251
+00:25:51,450 --> 00:25:57,030
+question was, do you think that politicians are entrepreneurs? And I would say absolutely yes,
+
+252
+00:25:57,230 --> 00:26:03,030
+because I think what politicians need to do is campaigning. They need to convince others to
+
+253
+00:26:03,030 --> 00:26:08,690
+support them to eventually get elected. And, you know, when we think about resource mobilization,
+
+254
+00:26:08,690 --> 00:26:14,150
+I think there even was a question, probably not by you, but then by somebody else in the room,
+
+255
+00:26:14,510 --> 00:26:18,330
+if those tactics that we've discussed and those principles of negotiation,
+
+256
+00:26:18,330 --> 00:26:25,520
+if they wouldn't even also have a room in politics and I'm saying absolutely yes and also nowadays
+
+257
+00:26:25,520 --> 00:26:32,730
+in times of tight budgets ways of being resourceful and perhaps also trying to achieve a compromise
+
+258
+00:26:32,730 --> 00:26:41,690
+for me again this would make politicians entrepreneurs and also in many ways activists
+
+259
+00:26:41,690 --> 00:26:51,030
+people who try to change our society by definition they would be social entrepreneurs okay
+
+260
+00:26:51,030 --> 00:26:58,700
+um so we're not going through this but if you're curious about any of those initiatives you will
+
+261
+00:26:58,700 --> 00:27:04,460
+find so much information that we could probably discuss this until tomorrow but we're not doing
+
+262
+00:27:04,460 --> 00:27:13,040
+this now we'll speak about the not sure if i can say the equally enjoyable part probably not
+
+263
+00:27:13,040 --> 00:27:20,600
+but um you know it's it's an achievement that you'll have made uh in a couple of weeks so i'm
+
+264
+00:27:20,600 --> 00:27:25,380
+now giving you a couple of like organizational remarks about the exam and then as promised
+
+265
+00:27:25,380 --> 00:27:32,580
+I'll open it up to all of your questions be either organizational but of course also content-wise so
+
+266
+00:27:32,580 --> 00:27:38,000
+I have all the slides on my laptop and I'm always happy to go back to some of the slides and provide
+
+267
+00:27:38,000 --> 00:27:46,680
+additional explanations. So you should know by now that we have two different types of exam
+
+268
+00:27:46,680 --> 00:27:53,280
+and the content is the same the questions won't be it's like a regular
+
+269
+00:27:53,280 --> 00:27:57,960
+and a retake exam right so we'll include different type of questions but it's
+
+270
+00:27:57,960 --> 00:28:03,580
+still all the content of the lecture that we have jointly for some of you
+
+271
+00:28:03,580 --> 00:28:07,180
+it's 120 minutes in particular when you're in the master management because
+
+272
+00:28:07,180 --> 00:28:10,980
+you do it jointly with a strategic and international management lecture then
+
+273
+00:28:10,980 --> 00:28:19,620
+Then that's December 17. And then there will be students who just do my lecture in entrepreneurship.
+
+274
+00:28:19,620 --> 00:28:26,600
+Then you have 60 minutes. But for all of you, it will be 35 questions for the entrepreneurship part.
+
+275
+00:28:27,090 --> 00:28:34,310
+And as far as I know, unless they've changed the rule this year, it's also 35 questions in the strategy part.
+
+276
+00:28:34,610 --> 00:28:39,440
+If I'm wrong, then there will be somebody in the room who contradicts me. Not happening.
+
+277
+00:28:39,780 --> 00:28:49,140
+Okay. So right now, we don't know how many of you will sign up for the exam. You can still do this.
+
+278
+00:28:49,200 --> 00:28:55,980
+I have another slide on this. So right now, we unfortunately cannot tell you when you register
+
+279
+00:28:55,980 --> 00:29:03,280
+for the exam in which room you are. All the rooms on downtown campus, and you will get an email
+
+280
+00:29:03,280 --> 00:29:11,200
+with a specific room. Typically, we allocate you depending on your family name and just to have
+
+281
+00:29:11,200 --> 00:29:16,340
+different chunks. You get an email and the email tells you this is the room where you have to go.
+
+282
+00:29:16,420 --> 00:29:22,640
+And the email typically comes in a week before the exam. So this is the email that is connected
+
+283
+00:29:22,640 --> 00:29:31,170
+to your online account. Please do check it. And sometimes perhaps it hides in your spam folder.
+
+284
+00:29:31,170 --> 00:29:42,160
+so please check this as well okay that's for the rooms um so what happens to this like big module
+
+285
+00:29:42,160 --> 00:29:51,990
+um we'll take the points from both parts combine them and then follow all those rules um in tom's
+
+286
+00:29:51,990 --> 00:30:01,170
+um examination uh rules to calculate your grade eventually this is then hopefully this is right
+
+287
+00:30:01,170 --> 00:30:07,870
+nobody contradicted, based on 70 questions. And out of those 70 questions, there are 35
+
+288
+00:30:07,870 --> 00:30:14,750
+in entrepreneurship. And for my lecture, you'll just get a grade for my lecture based on those
+
+289
+00:30:14,750 --> 00:30:20,110
+35 questions. I'm not talking about global entrepreneurship. I don't think we'll still
+
+290
+00:30:20,110 --> 00:30:25,450
+have somebody from this module. Registration of the exam. I know I said it yesterday.
+
+291
+00:30:25,980 --> 00:30:32,520
+It's just that based on the number of students that are enrolled in TUM online for the course
+
+292
+00:30:32,520 --> 00:30:39,750
+and on Moodle. And those that have enrolled for the exam, probably not everyone has enrolled for
+
+293
+00:30:39,750 --> 00:30:47,060
+the exam. This is an extra step at TUM. You need to do this. Deadline is December 1st, but why not
+
+294
+00:30:47,060 --> 00:30:55,660
+do it today? Then you won't forget it. Different type of exams. You need to make sure that you're
+
+295
+00:30:55,660 --> 00:31:04,450
+always, but you also know my day or our dates. There are the same names for exams at our campus
+
+296
+00:31:04,450 --> 00:31:11,410
+in Heilbronn, you cannot take the exams in Heilbronn. So you can only take those in Munich.
+
+297
+00:31:11,750 --> 00:31:24,040
+Yes, please. So there is no correction for guesses, nothing. However, and I have zero discretion on
+
+298
+00:31:24,040 --> 00:31:33,140
+this. So the TUM exam rules, the APSO, says that the regular threshold, and Sarah, now you're
+
+299
+00:31:33,140 --> 00:31:39,120
+correcting me if I'm wrong, is that for pure multiple choice exam, the threshold to pass
+
+300
+00:31:39,120 --> 00:31:46,130
+is 60% of the points. And I see people nodding, so I'm right. However, then there is, and now,
+
+301
+00:31:46,690 --> 00:31:54,090
+I mean, German bureaucracy at its best, there is an indexation clause. If you happen to be
+
+302
+00:31:54,090 --> 00:32:00,040
+abysmal in the exam, and I really, really hope that you're not, then there is a correction.
+
+303
+00:32:00,040 --> 00:32:05,860
+and then there is a more lenient way how to allocate points but this is why there is no
+
+304
+00:32:05,860 --> 00:32:12,810
+correction with respect to the specific question because if you're doing great and I'm really
+
+305
+00:32:12,810 --> 00:32:18,870
+hoping that you're doing great then the threshold for passing is not 50 percent what you probably
+
+306
+00:32:18,870 --> 00:32:24,680
+know from your other well not a tomb because a tomb it's always like this but from other
+
+307
+00:32:24,680 --> 00:32:32,390
+universities, but then the threshold is 60%. Okay. And I mean, you can complain about this,
+
+308
+00:32:32,510 --> 00:32:40,970
+but I'm not making those rules, right? So I'm just, I'm a messenger here. Okay. Just watch out.
+
+309
+00:32:41,290 --> 00:32:47,590
+Heilbronn, Straubing. Yes, I know they are perhaps for some of you at a much better date in February.
+
+310
+00:32:48,390 --> 00:32:56,400
+You cannot take those exams as an equivalent to our exams. Now, what is relevant? This has
+
+311
+00:32:56,400 --> 00:33:01,220
+not changed. I've said this already in the very first lecture, but sometimes I think some
+
+312
+00:33:01,220 --> 00:33:07,320
+redundancy does help. So the lecture is everything that I've said. We discussed the slides, the
+
+313
+00:33:07,320 --> 00:33:14,320
+examples, the explanations, but I'm not asking you about very precise and specific numbers or
+
+314
+00:33:14,320 --> 00:33:20,240
+detailed statistics. It's rather when you see those statistics on the graph that it's about
+
+315
+00:33:20,240 --> 00:33:28,760
+getting like the overall idea right I'm not asking you how many teams are founded by four co-founders
+
+316
+00:33:28,760 --> 00:33:35,080
+but you should know that in general those teams are small and that you know larger teams are less
+
+317
+00:33:35,080 --> 00:33:44,200
+frequent than smaller teams okay I know that I do indicate quite a lot of references and readings
+
+318
+00:33:44,200 --> 00:33:50,530
+because I'm always hoping for people being interested in getting more to the details and
+
+319
+00:33:50,530 --> 00:33:52,930
+you're absolutely invited, and I always
+
+320
+00:33:52,930 --> 00:33:55,040
+make sure to give
+
+321
+00:33:55,040 --> 00:33:57,160
+you references that I consider
+
+322
+00:33:57,160 --> 00:33:59,530
+being interesting. They are
+
+323
+00:33:59,530 --> 00:34:01,700
+interesting, but they are not at
+
+324
+00:34:01,700 --> 00:34:03,640
+all mandatory for the exam.
+
+325
+00:34:03,860 --> 00:34:05,760
+For the exam, for the content of the
+
+326
+00:34:05,760 --> 00:34:07,680
+exam, it's the lecture, and
+
+327
+00:34:07,680 --> 00:34:08,660
+it's the lecture only.
+
+328
+00:34:11,870 --> 00:34:14,160
+Then, what do
+
+329
+00:34:14,160 --> 00:34:16,400
+you need to bring? I think I already mentioned
+
+330
+00:34:16,400 --> 00:34:18,400
+the emails with the room allocation,
+
+331
+00:34:18,700 --> 00:34:20,160
+so please do check your
+
+332
+00:34:20,160 --> 00:34:22,570
+email address. Please be on
+
+333
+00:34:22,570 --> 00:34:24,090
+time, and I know, and
+
+334
+00:34:24,270 --> 00:34:28,980
+I know it's completely embarrassing how our public transportation system works.
+
+335
+00:34:29,720 --> 00:34:30,320
+It's winter.
+
+336
+00:34:31,010 --> 00:34:33,230
+This always is a big surprise for them.
+
+337
+00:34:34,530 --> 00:34:36,150
+Just really make sure.
+
+338
+00:34:36,150 --> 00:34:42,330
+So no matter what happens to the S-Bahn, unfortunately, we cannot give you extra time.
+
+339
+00:34:43,440 --> 00:34:49,680
+It's bad, but perhaps, you know, you really include like a big buffer.
+
+340
+00:34:50,540 --> 00:34:58,830
+If you're unsure about the rooms, there is this website, Navi Gatom.
+
+341
+00:34:59,390 --> 00:35:03,220
+It used to be the room finder. Check out where the room is.
+
+342
+00:35:03,480 --> 00:35:07,440
+Again, we cannot give you extra time just because you didn't find the room.
+
+343
+00:35:07,520 --> 00:35:14,820
+And perhaps, you know, you just try to be there a little bit early for your own sake and nervousness.
+
+344
+00:35:15,200 --> 00:35:19,600
+You need a proof of identification, including a picture.
+
+345
+00:35:19,600 --> 00:35:28,410
+This can be a student ID, passport, anything, but it needs to have your name and your picture.
+
+346
+00:35:30,300 --> 00:35:33,960
+So I know now this is super confusing.
+
+347
+00:35:34,510 --> 00:35:39,490
+You definitely absolutely not need a calculator for my part of the exam.
+
+348
+00:35:39,810 --> 00:35:40,570
+Absolutely not.
+
+349
+00:35:40,910 --> 00:35:48,340
+But at least when Thomas still did the strategic management lecture, he always said that you should bring one.
+
+350
+00:35:48,440 --> 00:35:51,450
+I'm not sure what the actual most recent.
+
+351
+00:35:51,450 --> 00:36:02,030
+OK, so because those of you who can do the joint exam bring a calculator, if you feel strongly about your calculator, you can bring it.
+
+352
+00:36:02,400 --> 00:36:09,320
+But 100 percent, you won't need it. But I just want the conditions to be equal across all those exams.
+
+353
+00:36:09,400 --> 00:36:15,990
+And if you feel nervous leaving the house without a calculator, then bring it. But, you know, for my exam, no need.
+
+354
+00:36:17,440 --> 00:36:23,000
+You're not allowed to bring any additional material, so no notes.
+
+355
+00:36:23,000 --> 00:36:25,700
+You're also not allowed to bring dictionaries.
+
+356
+00:36:27,510 --> 00:36:31,430
+I mean, you can have something to drink, but that's about it.
+
+357
+00:36:33,210 --> 00:36:35,870
+Importantly, mobile devices.
+
+358
+00:36:36,310 --> 00:36:40,760
+Really please make sure that your mobile devices are stowed away.
+
+359
+00:36:41,740 --> 00:36:44,230
+Everything that is on this slide has a reason.
+
+360
+00:36:44,630 --> 00:36:48,390
+I once had a student, and he forgot to take out his mobile phone.
+
+361
+00:36:48,510 --> 00:36:49,450
+It was in his pocket.
+
+362
+00:36:49,690 --> 00:36:54,290
+And then just because it was such a routine, he had to take it out to check or he wanted
+
+363
+00:36:54,290 --> 00:36:55,890
+to take it out to check the time.
+
+364
+00:36:56,250 --> 00:36:58,670
+And then, I mean, that's cheating.
+
+365
+00:36:58,670 --> 00:37:04,990
+We just have no chance of seeing whether you've cheated or not when you take out your
+
+366
+00:37:04,990 --> 00:37:08,370
+mobile phone because it's like the routine move we do all the time.
+
+367
+00:37:08,790 --> 00:37:10,090
+Then that's not allowed.
+
+368
+00:37:10,190 --> 00:37:15,110
+And also when you have a smartwatch, just put them in your bag, put the bag at the sides
+
+369
+00:37:15,110 --> 00:37:18,650
+of the room, or we'll always have like one row in between.
+
+370
+00:37:18,810 --> 00:37:23,930
+I mean, please don't block them, because this is where we'll walk through to check your IDs.
+
+371
+00:37:24,930 --> 00:37:29,330
+But you can also put them, like, at the side so that people can still pass.
+
+372
+00:37:31,130 --> 00:37:36,680
+And sometimes people have alarms for the strangest of all times.
+
+373
+00:37:37,350 --> 00:37:41,860
+Make sure that your alarm is deactivated, that it's on silent mode.
+
+374
+00:37:41,860 --> 00:37:48,870
+You know, perhaps your mom wants to call, but this is not a good time, so please put it on silent, right?
+
+375
+00:37:48,990 --> 00:37:59,260
+And everything where you feel that it could create this impression of you're doing something that you should not be doing, just put it in your bag, put your bag to the side.
+
+376
+00:37:59,360 --> 00:37:59,760
+Yes, please.
+
+377
+00:38:02,640 --> 00:38:06,320
+It has a photo, yeah.
+
+378
+00:38:12,060 --> 00:38:20,050
+Yeah, and I'll speak about the form and how you fill out the sheet two slides later, I think.
+
+379
+00:38:21,970 --> 00:38:27,400
+And this, I think I said, oh, you can only have drinks at your seat, but obviously you can also have pens, right?
+
+380
+00:38:28,580 --> 00:38:29,840
+So you'll need them.
+
+381
+00:38:29,920 --> 00:38:38,640
+And for some people, it's super hard to remember their metric number if you are not bringing your student ID because you don't have it or whatever.
+
+382
+00:38:39,020 --> 00:38:48,350
+You can also, and this is like the only note you may have at your seat, would be your metric number and your metric number only on a piece of paper.
+
+383
+00:38:48,350 --> 00:38:55,490
+Sometimes I know, and then in the stress, this is like, you know, you have to enter the PIN code at the ATM and you're just forgetting it.
+
+384
+00:38:55,670 --> 00:39:01,390
+So I know how stress can look like, although I do hope that you're not overly stressed for my exam.
+
+385
+00:39:02,750 --> 00:39:08,540
+I think I'm done with this slide. And if not, you can always ask me.
+
+386
+00:39:09,570 --> 00:39:19,070
+So during the exam, our supervisors, they will go through the rows and they'll give you a little sticker on your sheet.
+
+387
+00:39:19,070 --> 00:39:26,580
+This is also why I said you must not block like the entire rows of seats before or behind you.
+
+388
+00:39:27,140 --> 00:39:31,980
+And you'll be asked to sign the attendance list.
+
+389
+00:39:33,120 --> 00:39:37,500
+It takes a couple of seconds.
+
+390
+00:39:37,720 --> 00:39:41,660
+And honestly, you really have more than sufficient time.
+
+391
+00:39:41,660 --> 00:39:49,280
+I never, ever had a student who complained that the exam was not manageable in 60 minutes, right?
+
+392
+00:39:49,360 --> 00:39:50,440
+So nothing to worry about.
+
+393
+00:39:51,260 --> 00:40:04,830
+If you have been missed for whatever reasons, then, you know, just wave or give a sign to our invigilators so that they can still give you the sticker.
+
+394
+00:40:04,990 --> 00:40:07,830
+So the sticker is necessary for us to scan the exam.
+
+395
+00:40:08,710 --> 00:40:10,620
+I've already said this.
+
+396
+00:40:10,790 --> 00:40:12,550
+Please just don't cheat.
+
+397
+00:40:12,550 --> 00:40:17,430
+Honestly, I really don't think that there's anything you need to cheat on in this exam.
+
+398
+00:40:17,770 --> 00:40:24,430
+But also sometimes I know and you're focused and, you know, your eyes might wander through the room.
+
+399
+00:40:24,430 --> 00:40:30,890
+But really try to be as focused as you can on your sheet and not your neighbor's sheet.
+
+400
+00:40:32,140 --> 00:40:35,700
+Also, you're not allowed to talk while you have your exam at your seat.
+
+401
+00:40:35,820 --> 00:40:38,200
+This shouldn't be surprising. I think this is always the case.
+
+402
+00:40:38,320 --> 00:40:47,200
+If you need something and we always have enough supervisors in the room, just let them know and they will help you if they can.
+
+403
+00:40:47,340 --> 00:40:50,660
+But they won't answer any questions about the content of the exam.
+
+404
+00:40:50,660 --> 00:40:58,190
+Also, sometimes, you know, it's your pens and your bottle and everything just drops and goes down all the stairs.
+
+405
+00:40:58,470 --> 00:41:01,930
+There will be somebody helping you. Right. No need to panic at all.
+
+406
+00:41:02,900 --> 00:41:09,030
+And during the collection of the exams, also, please, you know, help us a little bit.
+
+407
+00:41:09,330 --> 00:41:16,970
+Make sure that the invigilators do have a copy of of your exam and also like the complete exam.
+
+408
+00:41:16,970 --> 00:41:22,650
+I think I'll say it on the next slide. You will immediately answer the questions on the exam.
+
+409
+00:41:22,770 --> 00:41:29,010
+I know you have different exams and you might have some exams where there is a separate answer sheet.
+
+410
+00:41:29,660 --> 00:41:36,990
+Not for us. Not anymore. We are working with TUM exams that some of you should know from other programs that you're enrolled in.
+
+411
+00:41:37,070 --> 00:41:39,830
+I can see some people nodding. I already feel confirmed. That's great.
+
+412
+00:41:40,890 --> 00:41:46,490
+So 35 multiple choice questions. I've already said that for each answer of one point.
+
+413
+00:41:46,910 --> 00:41:53,910
+it's always like one question statement, several answers. There's one that is correct, the best
+
+414
+00:41:53,910 --> 00:41:59,560
+out of the possible answers. There might be questions with the options of none of the above,
+
+415
+00:41:59,700 --> 00:42:06,090
+all of the above. They can be correct. They don't have to be correct. I said this so often,
+
+416
+00:42:06,590 --> 00:42:13,450
+please just choose one answer, more than one, always zero points. Even if, you know, you pick
+
+417
+00:42:13,450 --> 00:42:20,910
+two and one of them is right still zero points um what you've asked earlier no points deducted for
+
+418
+00:42:20,910 --> 00:42:34,280
+wrong answers so really just guess if you don't know yes please i don't know that i unfortunately
+
+419
+00:42:34,280 --> 00:42:39,450
+this year because i think it's an adjunct and it's not thomas himself who's teaching
+
+420
+00:42:39,450 --> 00:42:46,400
+unfortunately i don't know but perhaps you can still ask him or thomas secretary i i don't but
+
+421
+00:42:46,400 --> 00:42:51,680
+perhaps is there somebody in the room who knows if for strategic management it's single choice as
+
+422
+00:42:51,680 --> 00:43:06,460
+well okay i'm sorry um it used to be um so now how does this now look like i told you there is no
+
+423
+00:43:06,460 --> 00:43:11,720
+separate answering sheet again i don't know how they do it in strategic management i think they
+
+424
+00:43:11,720 --> 00:43:21,160
+have a different software than we have um so normally we ask you to make a cross and typically
+
+425
+00:43:21,160 --> 00:43:26,630
+I think it's rather straightforward. You make a cross and that's it. But sometimes you might
+
+426
+00:43:26,630 --> 00:43:34,600
+want to correct your answer, then undo it by filling out like the entire box, add another
+
+427
+00:43:34,600 --> 00:43:41,610
+marking. And at this point in time, already our scanner will tell us that it cannot
+
+428
+00:43:41,610 --> 00:43:49,210
+check the individual question. There will be a human. So even if, you know, you've changed your
+
+429
+00:43:49,210 --> 00:43:56,370
+answer like 20 times, if eventually you make us a note and say, what I really mean is answer B,
+
+430
+00:43:56,640 --> 00:44:02,710
+then we'll take this into account, right? So, and also, by the way, just perhaps for an additional
+
+431
+00:44:02,710 --> 00:44:10,960
+level of comfort, we always pick a random sample out of the exams and check them if the scanner
+
+432
+00:44:10,960 --> 00:44:17,200
+has gotten it right. So, and then there's still like the review of the exam and all that. But
+
+433
+00:44:17,200 --> 00:44:24,270
+Eventually, if you feel that it's absolutely unclear, then give us the answer in words.
+
+434
+00:44:24,430 --> 00:44:25,410
+We'll find this.
+
+435
+00:44:27,350 --> 00:44:30,470
+Please use a regular pen, not a pencil.
+
+436
+00:44:31,170 --> 00:44:36,050
+And then the scanner has a big problem with green or red, so ideally use blue or black.
+
+437
+00:44:37,250 --> 00:44:42,720
+Just to be safe, we'll also ask you to write down your name and your metric number.
+
+438
+00:44:42,840 --> 00:44:45,160
+This is why you said you might bring the metric number.
+
+439
+00:44:45,680 --> 00:44:51,590
+And this is just a screenshot from how the first page would look like.
+
+440
+00:44:52,790 --> 00:44:54,490
+That's it.
+
+441
+00:44:54,550 --> 00:45:00,410
+Now, I'll pause for a moment just to see if there are any questions first on organizational
+
+442
+00:45:00,410 --> 00:45:04,970
+details on the exam, and then we'll jump into content-related questions.
+
+443
+00:45:05,110 --> 00:45:09,630
+And I'll take a sip of water while you...
+
+444
+00:45:09,630 --> 00:45:12,450
+And can you either shout or I try to move up?
+
+445
+00:45:21,000 --> 00:45:28,300
+The questions are completely shuffled, and it's also the order for people will be different.
+
+446
+00:45:28,300 --> 00:45:33,470
+so this is why we have to shuffle it so it's not like your question number one is probably not your
+
+447
+00:45:33,470 --> 00:45:48,380
+question number one but could be but not necessarily oh yeah okay there is a chance i mean also i mean
+
+448
+00:45:48,380 --> 00:45:54,500
+i'm not i mean i'm putting out the old exams to familiarize you with this but also when you compare
+
+449
+00:45:54,500 --> 00:46:02,520
+across old exams there might be questions that come up so studying the old exam also makes sense
+
+450
+00:46:02,520 --> 00:46:14,020
+from my perspective anything right now for organizational details i mean we can also come
+
+451
+00:46:14,020 --> 00:46:20,570
+back to this later, but just I'm now looking around. If you now imagined you had to go into
+
+452
+00:46:20,570 --> 00:46:26,470
+the exam, do you feel like sufficiently prepared at the organizational level? Do you know what is
+
+453
+00:46:26,470 --> 00:46:33,700
+expected, how the exam would look like? You've probably seen the old exams from previous semesters
+
+454
+00:46:33,700 --> 00:46:43,030
+online. The format though, we've only changed to TOMI exam last year. So the format, not of the
+
+455
+00:46:43,030 --> 00:46:48,830
+questions themselves and like the content of the question but the format how the exam is um set out
+
+456
+00:46:48,830 --> 00:46:56,270
+this is different uh it's just it's different type of software that that would use yes please
+
+457
+00:46:56,270 --> 00:47:06,750
+yeah you'll get both exams for um strategy and uh for entrepreneurship at the beginning and then
+
+458
+00:47:06,750 --> 00:47:14,540
+you can allocate the time according to your preferences or where you feel you need more time
+
+459
+00:47:14,540 --> 00:47:20,390
+where, I mean, I would start with my exam because I think that's the cooler topic. But, you know,
+
+460
+00:47:20,410 --> 00:47:25,670
+it's up to you. You could also first do the strategy exam and then, you know, quickly go
+
+461
+00:47:25,670 --> 00:47:35,930
+whatever you want. But you have both of the exams for the entire 120 minutes. Should we then move
+
+462
+00:47:35,930 --> 00:47:40,590
+on to content-related questions? And if there is like an organizational question, you can still
+
+463
+00:47:40,590 --> 00:47:48,200
+ask it, right? I'm just trying to give you a little bit of a structure. Nobody protests?
+
+464
+00:47:48,520 --> 00:47:55,830
+excellent then um content related questions and if you have a question that's like specifically
+
+465
+00:47:55,830 --> 00:48:03,360
+um related to for example a slide it would be fantastic if you told me like the session and
+
+466
+00:48:03,360 --> 00:48:08,780
+the slide because then i can pull it up and everybody is like literally on the same page
+
+467
+00:48:08,780 --> 00:48:24,570
+yes please yeah sure to grade the exam yeah well that now depends so for my exam we're typically a
+
+468
+00:48:24,570 --> 00:48:31,210
+bit faster. But I don't want to promise to you that we'll get the grades out before the holiday
+
+469
+00:48:31,210 --> 00:48:37,470
+break. It's also because our admin is heavily involved in that and she will travel with her
+
+470
+00:48:37,470 --> 00:48:43,650
+family. But typically, we try to be fast. But then, you know, in a combined exam, and I have
+
+471
+00:48:43,650 --> 00:48:50,180
+hardly any experience with the adjunct teaching the strategy lecture. So unfortunately, I don't
+
+472
+00:48:50,180 --> 00:49:02,450
+know I wish I mean we so this part is the fast part right so we first scan everything and then
+
+473
+00:49:02,450 --> 00:49:08,670
+we're done like in a day but the problem then is that there are and this is all you're right right
+
+474
+00:49:08,670 --> 00:49:14,630
+I'm not telling that you shouldn't like change any of your questions but then we typically have
+
+475
+00:49:14,630 --> 00:49:22,370
+to manually check individual questions then we have to check exams then also like the calculation
+
+476
+00:49:22,370 --> 00:49:28,470
+of the different type of grades and the grading scheme based on this upsell by Tom also takes
+
+477
+00:49:28,470 --> 00:49:37,230
+then some time. So it's not as automated as we would want it to be, but we try to be fast.
+
+478
+00:49:37,230 --> 00:49:44,920
+Okay. Now everybody else had time to think about additional questions that they might have
+
+479
+00:49:44,920 --> 00:50:10,710
+on the exam organization or on content. Yes, please. Okay. So you wanted to learn more about
+
+480
+00:50:10,710 --> 00:50:17,630
+the pest conditions that we studied in the session on opportunity recognition and your specific
+
+481
+00:50:17,630 --> 00:50:33,380
+question unfortunately I couldn't hear it can you repeat it please oh yeah okay now I totally got
+
+482
+00:50:33,380 --> 00:50:37,950
+the question but it's probably not me pulling up the slide because it's a more general question
+
+483
+00:50:37,950 --> 00:50:44,750
+so you might all remember that when we discussed opportunity identification we spoke about those
+
+484
+00:50:44,750 --> 00:50:51,070
+past conditions so political economic so societal and technological condition and your colleague
+
+485
+00:50:51,070 --> 00:50:57,710
+asked the perfect question how do you even keep track on all those factors given that everything
+
+486
+00:50:57,710 --> 00:51:03,180
+is overwhelming and there are so many things happening i guess you can't right you cannot
+
+487
+00:51:03,180 --> 00:51:09,860
+just keep track of everything however walking through the world with a certain alertness
+
+488
+00:51:09,860 --> 00:51:15,220
+and trying to you know when you read a newspaper article for example or when you see a post on
+
+489
+00:51:15,220 --> 00:51:20,180
+social media. If you think about this, well, what could be the implications? What could be the
+
+490
+00:51:20,180 --> 00:51:25,660
+implications for me? What could be the implications of how our society looks like? What are perhaps
+
+491
+00:51:25,660 --> 00:51:32,240
+needs arising from this? I think that's a very good way. And then personally, I think I already
+
+492
+00:51:32,240 --> 00:51:36,800
+said that I like listening to podcasts, in particular, like in the area of technology.
+
+493
+00:51:36,800 --> 00:51:42,980
+I really appreciate this to get some then additional explanations on a technology that
+
+494
+00:51:42,980 --> 00:51:49,780
+perhaps you know when you read it in the news then it's just there is this technology but you're not
+
+495
+00:51:49,780 --> 00:52:06,300
+getting additional explanations on this so I do this as well I spoke about what sorry how I built
+
+496
+00:52:06,300 --> 00:52:14,090
+this yeah um that's I think a great podcast there are many other um entrepreneurship podcasts that
+
+497
+00:52:14,090 --> 00:52:18,910
+are out there I should probably mention although it's in German but we are working with them and
+
+498
+00:52:18,910 --> 00:52:26,930
+got lots of data from them um the um omr podcast with philip westermeyer i think that's also great
+
+499
+00:52:26,930 --> 00:52:32,470
+he often has when you're more interested like in entrepreneurship life in germany then this is an
+
+500
+00:52:32,470 --> 00:52:40,870
+amazing podcast because he asks very detailed questions also about like the financial data
+
+501
+00:52:40,870 --> 00:52:48,870
+of um startups or scale-ups and i think that's very valuable um and then i think they've
+
+502
+00:52:48,870 --> 00:52:55,090
+discontinued the podcast one podcast that is just like super funny so if you want to be entertained
+
+503
+00:52:55,090 --> 00:53:02,340
+while learning about entrepreneurial ideas then one of my favorite ones is the best idea yet and
+
+504
+00:53:02,340 --> 00:53:11,460
+they tell you about amazing ideas products that have really changed entire industries that have
+
+505
+00:53:11,460 --> 00:53:22,110
+changed how we lived, right? And it's from Red Bull to Patagonia. It's many different cool
+
+506
+00:53:22,110 --> 00:53:30,300
+stories, very well researched. So I think you'll definitely find many of them that make you further
+
+507
+00:53:30,300 --> 00:53:39,170
+curious. You're very welcome. Yes, please. And again, can you try to shout, but I'll also
+
+508
+00:53:39,170 --> 00:53:41,570
+walk up a couple of steps.
+
+509
+00:54:16,620 --> 00:54:20,330
+I'll just quickly pull up the slides
+
+510
+00:54:20,330 --> 00:54:22,950
+so that we are all on board.
+
+511
+00:54:23,490 --> 00:54:25,030
+So while I'm doing this,
+
+512
+00:54:25,070 --> 00:54:26,850
+I'm already introducing the question
+
+513
+00:54:26,850 --> 00:54:27,770
+that your colleague has.
+
+514
+00:54:27,810 --> 00:54:29,290
+And this is an excellent question
+
+515
+00:54:29,290 --> 00:54:30,450
+because this is a question
+
+516
+00:54:30,450 --> 00:54:32,630
+where we also discuss a lot
+
+517
+00:54:32,630 --> 00:54:34,790
+about both in entrepreneurship practice
+
+518
+00:54:34,790 --> 00:54:35,710
+and in research.
+
+519
+00:54:36,190 --> 00:54:37,970
+So the question was on
+
+520
+00:54:37,970 --> 00:54:41,490
+effectuation versus causation.
+
+521
+00:54:41,930 --> 00:54:50,550
+And now your colleague wondered, to what extent can you really say there is effectuation versus
+
+522
+00:54:50,550 --> 00:54:51,210
+causation?
+
+523
+00:54:51,470 --> 00:54:53,210
+Oh, no, I didn't share it.
+
+524
+00:54:53,350 --> 00:54:53,610
+Sorry.
+
+525
+00:54:53,790 --> 00:54:54,390
+One second.
+
+526
+00:54:58,540 --> 00:55:00,950
+There we go.
+
+527
+00:55:05,500 --> 00:55:13,530
+So your colleague said that for most businesses, he would say it's more a combination of
+
+528
+00:55:13,530 --> 00:55:14,810
+effectuation and causation.
+
+529
+00:55:14,810 --> 00:55:17,200
+And to some extent, actually, I agree.
+
+530
+00:55:17,730 --> 00:55:30,210
+To some extent, I agree, and I've presented it for pedagogical reasons, but also to build up a little bit of tangents in a more black and white way as it is.
+
+531
+00:55:30,300 --> 00:55:47,330
+However, I'm still really sure, and I'm not just sure because I am sure, but we have lots of research on this, that there are different tendencies, how you would think, how you would make decisions as an entrepreneur who follows rather an effectual approach versus a causal approach.
+
+532
+00:55:47,330 --> 00:56:00,050
+And this mainly means that when you also look at those principles, that your starting point, for example, is not a specific goal that you specify, but rather you try to find out what can I do.
+
+533
+00:56:00,050 --> 00:56:17,920
+And this is where I fully agree with you. Then a goal emerges and you go out, you participate in the market, you learn more. But then as an effectual thinker, it's much easier for you then again to change your goal because you are aware of the fact that goals are not set in stone.
+
+534
+00:56:17,920 --> 00:56:31,820
+So, yes, there is this notion of causation. Absolutely not denying this, but still people would try to use their means and update their means as they work on the opportunity.
+
+535
+00:56:31,820 --> 00:56:43,500
+Same is true for the affordable loss principle. And this was this idea that you already anticipate failure and that you only invest what you can afford to lose.
+
+536
+00:56:43,500 --> 00:57:07,970
+And sure, also in regular companies, also in the world of causation, you wouldn't like recklessly spend budgets, right? But the idea is in efactuation that you really deliberately think about other ways of replacing resources by something that would be for free or cheaper.
+
+537
+00:57:07,970 --> 00:57:15,000
+so you might even build your ideas around this affordability. And now, again, connecting the
+
+538
+00:57:15,000 --> 00:57:22,120
+dots across session, I think this also became particularly true in Leo's presentation on the
+
+539
+00:57:22,120 --> 00:57:29,240
+circular economy. And forming partnerships. Yes, forming partnerships. Again, I 100% agree,
+
+540
+00:57:29,620 --> 00:57:34,200
+this is relevant for everyone, right? Build up your network. This is what everybody's told,
+
+541
+00:57:34,200 --> 00:57:39,590
+but the way how you work with your network is really different. Typically, it's a transaction.
+
+542
+00:57:39,870 --> 00:57:45,950
+It's a marketplace. I'll give you this and you give me that. In effectuation, you would rather
+
+543
+00:57:45,950 --> 00:57:52,500
+be willing to invest in a relationship beyond reciprocity. You would perhaps even think of
+
+544
+00:57:52,500 --> 00:57:59,270
+your competitors as somebody who could help you to create a market, to build something bigger,
+
+545
+00:57:59,270 --> 00:58:05,270
+even if they took away from you some market share because then the logic is well I might then
+
+546
+00:58:05,270 --> 00:58:11,470
+eventually have this bigger pie and then well I can get a smaller proportion of it and eventually
+
+547
+00:58:11,470 --> 00:58:17,790
+I think this might be the clearest indicator how this is different is this notion of
+
+548
+00:58:17,790 --> 00:58:24,490
+leveraging surprises in a causal way a surprise by definition is something negative because it's
+
+549
+00:58:24,490 --> 00:58:50,180
+It distracts you from your goals. Whereas in the effectual world, you're really open and constantly while you're out there making experiences, you try to update your pool of resources. Sometimes you act on that, sometimes you don't, but you really work with this pool of resources that is emerging and this is dynamic. Does this help? Excellent.
+
+550
+00:58:50,180 --> 00:59:20,980
+okay i'm looking around you know i'm very patient yes please session four that's i guess this one
+
+551
+00:59:20,980 --> 00:59:28,810
+and then 21 yeah okay i'll go to this and then it's just the acoustics i think in this room they
+
+552
+00:59:28,810 --> 00:59:33,790
+are made in a way that you can hear me but unfortunately i cannot hear you very well
+
+553
+00:59:33,790 --> 00:59:54,280
+so i just have to move through the room a little bit this is the slide right session 10 no problem
+
+554
+00:59:54,280 --> 01:00:03,540
+because you know what i have all the sessions on my computer um so session 10 session 10 resource
+
+555
+01:00:03,540 --> 01:00:21,770
+mobilization wherever it is um resource mobilization resource mobilization and now you said
+
+556
+01:00:21,770 --> 01:00:38,400
+21 right yeah right i have to walk up it's it's really hard and this is you know the structure
+
+557
+01:00:38,400 --> 01:00:53,390
+of the room. Okay. Yeah. Yeah. Yeah. Okay. Your colleague says for this slide, and I now realize
+
+558
+01:00:53,390 --> 01:00:59,470
+that it's a bit of a mouthful. What does it mean? Reciprocity can arise from uninvited depths and
+
+559
+01:00:59,470 --> 01:01:07,870
+reciprocal concessions. Uninvited depths is if you make somebody else feel that they own you.
+
+560
+01:01:08,710 --> 01:01:15,570
+So, and it's not that they really do, and they've never asked you to do something for them, but you
+
+561
+01:01:15,570 --> 01:01:23,310
+evoke the impression, hey, I'm doing this for you. So now, perhaps the other person feels more
+
+562
+01:01:23,310 --> 01:01:29,540
+inclined to do something for the person in turn, although it's not necessarily the turn. And
+
+563
+01:01:29,540 --> 01:01:38,630
+reciprocal concessions is that you make concessions, offers to somebody else, which then triggers or
+
+564
+01:01:38,630 --> 01:01:45,220
+invites, again, this notion of reciprocity so that they give something back. But excellent question.
+
+565
+01:01:45,220 --> 01:01:58,610
+and you know now I realize that the wording is a bit bulky. I'm here and I'm patient and I'm just
+
+566
+01:01:58,610 --> 01:02:03,300
+looking around and I'm sure that you have questions probably you just wonder if you should
+
+567
+01:02:03,300 --> 01:02:10,000
+ask them and you know what everybody else in the room is hoping that you're the one who's asking a
+
+568
+01:02:10,000 --> 01:03:16,830
+question please session 11 absolutely so um i i try to repeat the question perhaps a little bit
+
+569
+01:03:16,830 --> 01:03:21,750
+shorter but basically your question is well westing great model for entrepreneurial teams
+
+570
+01:03:21,750 --> 01:03:29,360
+what does this mean for later rounds for where equity is diluted where ownership might change
+
+571
+01:03:29,360 --> 01:03:36,070
+where investors come on board, and then in a way you're also asking, and you fully acknowledge
+
+572
+01:03:36,070 --> 01:03:40,450
+that this is simplified, and this would have been my first answer, and you said, well,
+
+573
+01:03:40,570 --> 01:03:46,170
+four years, that won't take you too long when you think of longer development cycles, when
+
+574
+01:03:46,170 --> 01:03:51,150
+you think of investors coming on board over multiple rounds of financing.
+
+575
+01:03:51,610 --> 01:03:59,470
+Excellent question, and you're also right that this is very simplified, and these are
+
+576
+01:03:59,470 --> 01:04:06,530
+the first steps that just relate to you and a co-founder so there are no investors on board
+
+577
+01:04:06,530 --> 01:04:15,310
+and the idea just is that often startups start emerge really early incorporate rather quickly
+
+578
+01:04:15,310 --> 01:04:21,840
+for some for the one or the other reasons because they want to serve customers and and need a
+
+579
+01:04:21,840 --> 01:04:27,200
+specific legal status and then it really makes sense already right from the start to think about
+
+580
+01:04:27,200 --> 01:04:33,050
+ways what do you do if your co-founder realizes like in the first couple of months that they don't
+
+581
+01:04:33,050 --> 01:04:38,850
+want to be a part of this and this is from my perspective like the most painful thing right
+
+582
+01:04:38,850 --> 01:04:46,020
+imagine you meet in a hackathon you work together for a couple of months you incorporate and then
+
+583
+01:04:46,020 --> 01:04:52,210
+you know you're still students one person gets a great offer by a big company the company of their
+
+584
+01:04:52,210 --> 01:04:57,410
+dreams or any other thing that they want to do with their lives and then this is just so painful
+
+585
+01:04:57,410 --> 01:05:03,410
+And this is a mistake where investors are very hard to forgive you and where investors
+
+586
+01:05:03,410 --> 01:05:05,110
+say, well, you cannot have somebody.
+
+587
+01:05:05,210 --> 01:05:08,070
+And also we are talking about like massive equity stakes, right?
+
+588
+01:05:08,290 --> 01:05:13,070
+So if you have somebody on board who was there for coming up with the idea and then leaves
+
+589
+01:05:13,070 --> 01:05:19,830
+after six months and they still have like 25% of the equity, for example, then it's
+
+590
+01:05:19,830 --> 01:05:25,170
+very unlikely that investors are willing to work with you because they say, well, this
+
+591
+01:05:25,170 --> 01:05:26,870
+person can totally ruin the company.
+
+592
+01:05:26,870 --> 01:05:32,870
+they can block basically everything in particular when everybody else's equity is diluted and and
+
+593
+01:05:32,870 --> 01:05:39,270
+then and you're absolutely right the same principles often are um also applied when
+
+594
+01:05:39,270 --> 01:05:48,850
+there is a change in ownership structure i i think that most investors who i know also have some sort
+
+595
+01:05:48,850 --> 01:05:54,660
+of a vesting scheme in place most of them also with a financial cliff which sometimes it's
+
+596
+01:05:54,660 --> 01:06:00,100
+It's painful for founders to accept this, that they again have to regain the equity.
+
+597
+01:06:01,490 --> 01:06:06,230
+But for investors, it's also a way of protecting themselves and their investment.
+
+598
+01:06:07,090 --> 01:06:11,070
+And then also you typically see these type of clips.
+
+599
+01:06:11,290 --> 01:06:12,750
+So you're absolutely right.
+
+600
+01:06:12,870 --> 01:06:15,650
+And then this can also go over multiple rounds, right?
+
+601
+01:06:15,650 --> 01:06:20,150
+So it's not that you have just one cliff and then you're done.
+
+602
+01:06:20,350 --> 01:06:25,010
+As soon as there are changes in ownership, in particular when investors come on board,
+
+603
+01:06:25,170 --> 01:06:32,170
+you can have actually multiple cliffs over the life cycle of early stage growth.
+
+604
+01:06:32,330 --> 01:06:34,130
+So absolutely, absolutely agreed.
+
+605
+01:06:43,620 --> 01:06:46,340
+And again, I'm standing here.
+
+606
+01:06:47,300 --> 01:06:50,280
+First, people are already leaving, but you know, I'm patient.
+
+607
+01:06:50,810 --> 01:06:54,860
+And I'm just looking around if there are further questions.
+
+608
+01:06:55,770 --> 01:06:59,610
+Again, all the questions that you have in your head,
+
+609
+01:07:00,070 --> 01:07:03,410
+everybody else in the room wants you to ask this question.
+
+610
+01:07:06,350 --> 01:07:08,700
+Yes, please.
+
+611
+01:07:27,240 --> 01:07:35,280
+OK, so the question is, have there been made any mistakes in the last years of taking part in the exam?
+
+612
+01:07:35,680 --> 01:07:40,420
+I mean, honestly, like the most obvious one was the student who had his phone in his pocket.
+
+613
+01:07:40,420 --> 01:07:45,540
+Right. And took it out. Oh, you mean with respect to questions?
+
+614
+01:07:45,540 --> 01:08:00,420
+I mean, I typically look at the statistics and it's not that there's like one question and this is the super duper most difficult question.
+
+615
+01:08:00,660 --> 01:08:08,880
+We also checked Tom Tudor, because there you also have the chance to do multiple choice questions.
+
+616
+01:08:09,570 --> 01:08:15,210
+I just think that whenever somebody didn't get the question right, you already asked the chatbot.
+
+617
+01:08:15,310 --> 01:08:21,090
+And again, it was not that there was one question where I would have said, oh, there are so many problems with the question.
+
+618
+01:08:21,230 --> 01:08:25,590
+If not, I would have actually they included the feature because I asked them to include it last year.
+
+619
+01:08:26,410 --> 01:08:34,650
+And because I thought, you know, this could be a great basis for discussion, but there just was no real pattern.
+
+620
+01:08:35,190 --> 01:08:43,120
+So it's not that I would say, oh, this is the session where everybody struggles with and you should go into it in detail.
+
+621
+01:08:43,480 --> 01:08:49,340
+I really think I mean, in particular, those of you who are around all the time, you know, the stories, you know, the storyline.
+
+622
+01:08:49,520 --> 01:08:56,590
+Actually, I think for you, it will be manageable. I mean, also, when you compare the results of the exams over time,
+
+623
+01:08:56,670 --> 01:09:05,670
+mean just please keep in mind we probably have 600 people doing the exam and in the lecture hall
+
+624
+01:09:05,670 --> 01:09:17,070
+there are perhaps like 150 but still it's a great question right and i've thought about it myself is
+
+625
+01:09:17,070 --> 01:09:37,310
+there something that i can do more specifically is there a question in emergence yes yeah the
+
+626
+01:09:37,310 --> 01:09:44,830
+question is is the financial cliff uh somehow rooted in in german laws no it's not it's just
+
+627
+01:09:44,830 --> 01:09:52,430
+I think the usual thing people do, and also why I'm pretty sure that it's not, is I started doing
+
+628
+01:09:52,430 --> 01:09:59,380
+research on equity splits in 2012. And back in those days in Germany, just the startup scene
+
+629
+01:09:59,380 --> 01:10:05,940
+wasn't as professional. Hardly anybody looked into vesting. Hardly anybody looked into those
+
+630
+01:10:05,940 --> 01:10:14,800
+type of cliffs. And only when we adopted more the American way and the Silicon Valley style of
+
+631
+01:10:14,800 --> 01:10:29,460
+starting a company making investments only then this came up yeah i mean dynamic rules in germany
+
+632
+01:10:29,460 --> 01:10:35,060
+are you know i mean there are ways of doing this by having for example like a second company holding
+
+633
+01:10:35,060 --> 01:10:42,060
+some of the equity but if you want to do this i mean you should remember this but you always need
+
+634
+01:10:42,060 --> 01:10:49,340
+a lawyer and also a tax advisor because allocate and you're not i know that you've been there and
+
+635
+01:10:49,340 --> 01:10:55,810
+done that. Giving somebody equity at a later stage in Germany, it's really like a nightmare
+
+636
+01:10:55,810 --> 01:11:02,690
+tax-wise. We're not going there, luckily, but this is something where you definitely need
+
+637
+01:11:02,690 --> 01:11:08,630
+somebody who helps you with getting everything right, so that is not a financial catastrophe
+
+638
+01:11:08,630 --> 01:11:33,480
+for somebody who joins this place. I'm just repeating it for the recording because I think
+
+639
+01:11:33,480 --> 01:11:38,280
+this is a super relevant question. Thank you so much for asking it. The question is, how about
+
+640
+01:11:38,280 --> 01:11:44,220
+the guest lectures? Do we only need to know? I mean, you didn't ask it that extremely, but I'm
+
+641
+01:11:44,220 --> 01:11:49,300
+just now phrasing it that way. Do we only need to know what is written on the slides, but also what
+
+642
+01:11:49,300 --> 01:11:55,330
+people have told you? It's actually the latter. So everything that was communicated in the lecture
+
+643
+01:11:55,330 --> 01:12:02,720
+is relevant. And also for me, I mean, yes, I think I have more content-based slides than our guests,
+
+644
+01:12:02,720 --> 01:12:08,220
+but I also, this is why I'm here, I'm also giving you like additional information, examples, and
+
+645
+01:12:08,220 --> 01:12:14,020
+this is all relevant as well, and this is also why we have the recordings, right, so if you feel that
+
+646
+01:12:14,020 --> 01:12:22,070
+you've perhaps missed out on something, you can always go back and also watch the recording, but
+
+647
+01:12:22,070 --> 01:12:27,160
+that's, I think that was a super important question, right, that you asked it, and probably there is
+
+648
+01:12:27,160 --> 01:12:32,780
+somebody else in the room who has an equally important question in their head, and everybody
+
+649
+01:12:32,780 --> 01:12:51,240
+else is just waiting for you to ask this question. Yeah. Yeah. So I'm again, just repeating for the
+
+650
+01:12:51,240 --> 01:12:58,400
+recording. So for the guest lectures is also like the Q and A where you ask questions. Is this also
+
+651
+01:12:58,400 --> 01:13:06,200
+relevant for the exam? Yes, it is. Yes, please. And again, you know, the acoustics, I'm just walking
+
+652
+01:13:06,200 --> 01:13:20,140
+up. Okay. So the question now goes to me and in another role, in a role of a psychologist and how
+
+653
+01:13:20,140 --> 01:13:26,720
+I would suggest to prepare for the exam first of all the very obvious one don't panic and then
+
+654
+01:13:26,720 --> 01:13:33,390
+I mean I think if I were you I would really go through the slides and think about what is the
+
+655
+01:13:33,390 --> 01:13:40,990
+story behind this slide what have I told you what is there perhaps for concepts is this clear to me
+
+656
+01:13:40,990 --> 01:13:47,830
+do I understand this and I think then more thinking in the narrative of the content that we discussed
+
+657
+01:13:47,830 --> 01:13:53,600
+in the lecture I think that's probably the best preparation but I mean of course there are also
+
+658
+01:13:53,600 --> 01:13:59,830
+some words that you should feel familiar with right like I mean I always said I even made a
+
+659
+01:13:59,830 --> 01:14:04,210
+joke about this that I said well this is a lecture at a university so we'll have a definition
+
+660
+01:14:04,210 --> 01:14:09,910
+and so for the definition I mean it's not that we ask you in a multiple choice question
+
+661
+01:14:09,910 --> 01:14:16,070
+a definition and then we change one word in each and every item and you know you have to
+
+662
+01:14:16,070 --> 01:14:24,370
+know it by heart but for the definitions I think making sure that you really understand the concept
+
+663
+01:14:24,370 --> 01:14:34,510
+goes perhaps beyond understanding what has the slide covered as a story but I think it's I mean
+
+664
+01:14:34,510 --> 01:14:40,090
+no I don't want to actually now you I don't want you to be too relaxed right but if you go through
+
+665
+01:14:40,090 --> 01:14:46,760
+everything and know everything I don't think that the exam is overly difficult I mean all of you
+
+666
+01:14:46,760 --> 01:14:49,150
+you've done exams before. Yes, please.
+
+667
+01:14:55,580 --> 01:15:00,450
+We have any cases, including this pastor that is a very like
+
+668
+01:15:00,450 --> 01:15:07,660
+an entrepreneurial talk about like, Germany, and these
+
+669
+01:15:08,040 --> 01:15:15,610
+alumni organizations, giving a sense that as it like
+
+670
+01:15:15,610 --> 01:15:21,480
+entrepreneurship is like the, like the baseline, and that gives
+
+671
+01:15:21,480 --> 01:15:25,430
+people, there's an element to manage this
+
+672
+01:15:25,430 --> 01:15:29,810
+like you're saying, do not have an idea of the same
+
+673
+01:15:29,810 --> 01:15:33,950
+if, say, if you want to do something entrepreneurial
+
+674
+01:15:33,950 --> 01:15:38,930
+to do an entrepreneurship that you really, at this stage, have no idea
+
+675
+01:15:38,930 --> 01:15:43,090
+and you can't think of something that's like, I already
+
+676
+01:15:43,090 --> 01:15:46,820
+have this technology, this fancy idea, this
+
+677
+01:15:46,820 --> 01:15:51,140
+operation that's this scheme to change the world
+
+678
+01:15:51,140 --> 01:15:59,190
+I love the question. So your colleague said, well, we speak so much about entrepreneurship.
+
+679
+01:15:59,190 --> 01:16:05,220
+There are so many different offerings, but there can be a certain FOMO, as you said,
+
+680
+01:16:05,560 --> 01:16:11,850
+when you don't have an idea yet. So you've seen some of the offerings that I presented to you
+
+681
+01:16:11,850 --> 01:16:18,770
+earlier. I'd say if you want to go into this field, learn more about entrepreneurship and
+
+682
+01:16:18,770 --> 01:16:24,450
+the different offerings, then just check out all those different either events where you can meet
+
+683
+01:16:24,450 --> 01:16:30,910
+like-minded people. I mean, we also do have, if you don't necessarily want to come up with an idea
+
+684
+01:16:30,910 --> 01:16:37,620
+on your own, but rather also would be excited to be perhaps the person bridging the technology and
+
+685
+01:16:37,620 --> 01:16:42,460
+the management side of things. And I guess many of you in the room actually are here because that's
+
+686
+01:16:42,460 --> 01:16:47,280
+what you want to do. Then you could, for example, go to some of those networking events where there
+
+687
+01:16:47,280 --> 01:16:56,480
+are matchmaking sessions, where there are ways of reaching out to founders. On average, I'd say it's
+
+688
+01:16:56,480 --> 01:17:06,040
+at home, more tech-oriented founders looking for somebody contributing in the area of management,
+
+689
+01:17:06,220 --> 01:17:14,530
+sometimes also design. But so I think many of you are just at a perfect spot to help out there.
+
+690
+01:17:14,530 --> 01:17:28,180
+Then we also have really cool formats like hackathons, makeathons, think, make, start is one that I want to point out in particular because also this happens at our own building.
+
+691
+01:17:28,180 --> 01:17:37,650
+And it's two weeks that are full of fun, full of ideas, where you really are put together in an interdisciplinary team based on your skills.
+
+692
+01:17:37,990 --> 01:17:45,290
+And then you get introductions to several problems and you go on a problem search and you develop ideas.
+
+693
+01:17:45,290 --> 01:17:56,890
+And from, I think, the first or the second generation of this type of hackathon, we have now one of the extremely successful startups here.
+
+694
+01:17:57,010 --> 01:17:59,110
+I'm not sure if you've heard about Kevazo.
+
+695
+01:17:59,750 --> 01:18:06,330
+So they are doing, they have a robot that basically builds up scaffolds at construction sites.
+
+696
+01:18:06,330 --> 01:18:21,210
+And what they learned was that for construction workers, the actual construction site is not so much the risk, but erecting the scaffold around the construction site, that's the big risk for these workers.
+
+697
+01:18:21,430 --> 01:18:25,410
+And so they said, well, couldn't this be taken over by robots?
+
+698
+01:18:25,670 --> 01:18:33,260
+and this was an idea that the team jointly developed at the hackathon so i would hope that
+
+699
+01:18:33,260 --> 01:18:38,910
+you know i know the slide was was totally overwhelming and yes i wanted to create the fomo
+
+700
+01:18:40,110 --> 01:18:46,750
+to inspire all of you to dive into the ecosystem but just you know look at this thing are there
+
+701
+01:18:46,750 --> 01:18:52,110
+courses that you want to take for credits are there smaller events like tomorrow night idea
+
+702
+01:18:52,110 --> 01:18:59,500
+award although i'm not sure if they are not overbooked by now um there are many other events
+
+703
+01:18:59,500 --> 01:19:06,470
+festivals around entrepreneurship just you know get a toe in and then if you like it then you can
+
+704
+01:19:06,470 --> 01:19:36,640
+jump uh it is also a good idea to like those who have already an idea you have it there and
+
+705
+01:19:36,640 --> 01:19:43,720
+potentially that they are giving you some information that maybe in the future start
+
+706
+01:19:43,720 --> 01:20:01,280
+Yeah, your colleague now again brings up this point. On the one hand, of course, you can have your own idea, you know, problems that you see that you want to solve. But also in particular here at TUM, we just have so many people who are looking for additional talent joining. And this can be a co-founder.
+
+707
+01:20:01,400 --> 01:20:07,500
+I also often see students who first join a startup as an employee for a year or two.
+
+708
+01:20:07,700 --> 01:20:16,850
+They learn about startup life, how things are done, you know, how to move like a spider in its web to bring back some of our content.
+
+709
+01:20:17,120 --> 01:20:18,740
+And then they start their own company.
+
+710
+01:20:18,860 --> 01:20:23,120
+We also have students, not sure if you've heard about Broglov.
+
+711
+01:20:23,120 --> 01:20:53,780
+That was one of our students who then, after graduating, he joined BMW at the intersection of management and technology, and he realized that everybody working at the assembly line, they had to scan all the different parts that they were working on, and they had to take, like, one part, scan it, put the scanner down, then continue to work with this, take the next one with the scanner, put the scanner down, and so on and so forth.
+
+712
+01:20:53,780 --> 01:20:57,220
+And he just came up with a very simple idea, right?
+
+713
+01:20:57,260 --> 01:21:00,720
+Having a glove where the scanner is already included in the glove.
+
+714
+01:21:01,240 --> 01:21:07,590
+And so I'm not even saying that if you want to start a startup, you don't necessarily
+
+715
+01:21:07,590 --> 01:21:09,690
+have to do it right now.
+
+716
+01:21:10,050 --> 01:21:15,350
+Right now with your own idea, you can explore, you can train your alertness.
+
+717
+01:21:15,430 --> 01:21:19,470
+I mean, this is also a discussion we had a moment ago on the pest conditions.
+
+718
+01:21:19,870 --> 01:21:21,630
+Try to find out what is happening.
+
+719
+01:21:21,810 --> 01:21:23,830
+Perhaps you also explore an industry.
+
+720
+01:21:24,090 --> 01:21:31,290
+based on a job that you have as a student after you graduate, or you might explore
+
+721
+01:21:31,290 --> 01:21:37,370
+what other problems there are out there to solve. I think also Leo made a very good case
+
+722
+01:21:37,370 --> 01:21:44,620
+why the circular economy can give rise to many new ideas. I really think that there are so many
+
+723
+01:21:44,620 --> 01:21:51,380
+ideas out there. I'm 100% sure that for no one here in the room, it's difficult to find the idea,
+
+724
+01:21:52,420 --> 01:22:02,300
+The other, the next steps, they might be a little bit more challenging, but finding an idea, I really don't think that any one of you needs to worry about this.
+
+725
+01:22:02,300 --> 01:22:20,050
+Yes, please. That's one of the questions where I think that now everybody else is happy that you asked it.
+
+726
+01:22:20,450 --> 01:22:33,280
+And this is why I'll repeat it for the recording. Your colleague says, is it that there is some content that where there will be way more questions on than on other content?
+
+727
+01:22:33,400 --> 01:22:41,960
+actually not. So we try to have all sessions somewhat equally represented. I mean, not for
+
+728
+01:22:41,960 --> 01:22:48,360
+all of the sessions and in the two versions of the exam, but we try to really make it as
+
+729
+01:22:48,360 --> 01:22:59,520
+equal as possible across sessions. But I think that was an important one. Yes, please. Yeah.
+
+730
+01:22:59,520 --> 01:23:12,100
+Well, I mean, now the more specific question, the follow-up to the question we just had is
+
+731
+01:23:12,100 --> 01:23:17,740
+how much of the exam will be about the guest lecturers and it's very similar right so I try
+
+732
+01:23:17,740 --> 01:23:26,570
+to give each and every session roughly an equal amount of space and so it might be that for one
+
+733
+01:23:26,570 --> 01:23:31,610
+guest lecturer there's like one question more than for another one or for one session there is one
+
+734
+01:23:31,610 --> 01:23:35,550
+more than for the other one but it's not that there's like a specific focus and this is like
+
+735
+01:23:35,550 --> 01:23:40,310
+the most relevant guest lecturer and the others are not but I think that's a good point for for
+
+736
+01:23:40,310 --> 01:23:47,890
+clarification and again you notice the questions that the others have in their heads are super
+
+737
+01:23:47,890 --> 01:23:54,650
+relevant for you as well so you know if there is still a question then now would be a perfect time
+
+738
+01:23:54,650 --> 01:24:21,120
+to ask it please i'm just you know acoustics excellent question because we've um yesterday
+
+739
+01:24:21,120 --> 01:24:26,640
+and today spoken a little bit about growth and expanding to new markets and new geographic
+
+740
+01:24:26,640 --> 01:24:33,100
+markets, new countries. And the question by your colleague is, how does this really happen?
+
+741
+01:24:33,580 --> 01:24:38,700
+Do companies just enter the market? Do they work together with local companies, agencies?
+
+742
+01:24:39,540 --> 01:24:45,090
+And there are very different ways of how entrance looks like. For example, when you have a digital
+
+743
+01:24:45,090 --> 01:24:49,730
+product, typically you don't need this, right? A typical product, that's perhaps the most easy way
+
+744
+01:24:49,730 --> 01:24:56,260
+to enter another market. And for some companies, it's more about distribution eventually. So they
+
+745
+01:24:56,260 --> 01:25:01,080
+might still manufacture at the place where they are manufacturing. And then they rather partner
+
+746
+01:25:01,080 --> 01:25:08,850
+up with companies helping them to distribute in a specific country. Sometimes you may need
+
+747
+01:25:08,850 --> 01:25:14,630
+more local knowledge. Sometimes you may need to adapt your product to the local market.
+
+748
+01:25:14,630 --> 01:25:21,130
+You may need to do some market research. And then it might really make sense to work with
+
+749
+01:25:21,130 --> 01:25:29,010
+some sort of agencies sometimes also companies enter a foreign market by acquiring a related
+
+750
+01:25:29,010 --> 01:25:38,450
+company to get access to their customers their facilities so there are many different modes of
+
+751
+01:25:38,450 --> 01:25:45,340
+internationalization i think actually that there are also by the chair of um thomas hodgson i think
+
+752
+01:25:45,340 --> 01:25:50,060
+they have a seminar on internationalization strategies so if you're curious about this
+
+753
+01:25:50,060 --> 01:25:56,310
+perhaps this would be a nice course although it's not an entrepreneurship but I'm okay with that
+
+754
+01:25:56,310 --> 01:26:09,330
+hey I'm again trying to check the room if there are those excellent fantastic questions sitting
+
+755
+01:26:09,330 --> 01:26:15,040
+in your head and are just waiting to get out of your head or if it's rather you just waiting to
+
+756
+01:26:15,040 --> 01:26:24,730
+get outside of the room um you want me to do a countdown no there yeah I have to threaten you
+
+757
+01:26:24,730 --> 01:26:37,260
+with the countdown, but there you go. No. So the question is, will I upload the answer to the exam
+
+758
+01:26:37,260 --> 01:26:43,960
+after the exam? No, I cannot do this because there will be a retake also in the summer and the
+
+759
+01:26:43,960 --> 01:26:50,420
+conditions for your exam and everybody who does the retake need to be the same. So no, I cannot do
+
+760
+01:26:50,420 --> 01:26:58,540
+this. However, if you join us for the exam review, of course you will get the right answers because
+
+761
+01:26:58,540 --> 01:27:09,600
+there's no point of reviewing the exam without having the key okay i've already started threatening
+
+762
+01:27:09,600 --> 01:27:20,560
+you with a countdown should we do it like last questions three two and one then i think the only
+
+763
+01:27:20,560 --> 01:27:28,120
+thing i can say is i really enjoyed teaching you um i'm so happy about all those contributions the
+
+764
+01:27:28,120 --> 01:27:34,560
+great questions it's always fun and i really do hope that the lecture is not the end but the start
+
+765
+01:27:34,560 --> 01:27:36,320
+of a conversation thank you so much

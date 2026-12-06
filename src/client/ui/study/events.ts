@@ -42,7 +42,9 @@ function handleKeydown(deps: StudyEventsDeps, event: KeyboardEvent): void {
     dialogOpen: Boolean(doc.querySelector("dialog[open]")),
     editableTarget: target === null || Boolean(target.closest("input, textarea, select, [contenteditable]")),
     interactiveTarget:
-      target !== null && target !== deps.dom["next-question"] && Boolean(target.closest("button, a[href], summary")),
+      target !== null &&
+      target !== deps.dom["next-question"] &&
+      Boolean(target.closest("button, a[href], summary, #transcript-preview")),
     card: deps.currentCard(),
     slideExpandable: deps.slides.isExpandable()
   });

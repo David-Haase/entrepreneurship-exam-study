@@ -10,10 +10,12 @@ import {
   text,
   type Decoder
 } from "./decode.ts";
+import { transcriptPath } from "./transcript.ts";
 
 export interface CourseSourceFiles {
   readonly slides: Readonly<Record<string, string>>;
   readonly papers: Readonly<Record<string, string>>;
+  readonly transcripts?: Readonly<Record<string, string>>;
 }
 
 export interface TourPracticeQuestion {
@@ -47,7 +49,7 @@ export interface CourseMeta {
   readonly nameOnlyLectures: readonly number[];
   /** Exam paper code → name. */
   readonly paperNames: Readonly<Record<string, string>>;
-  /** Relative paths to lecture slide decks and past-exam PDFs. */
+  /** Relative paths to course source files. */
   readonly sourceFiles: CourseSourceFiles;
   /** Optional display explanations for exact revisions of course questions. */
   readonly explanationOverrides?: Readonly<Record<string, ExplanationOverride>>;
@@ -69,7 +71,13 @@ const paperKey = (key: string) => (/^[A-Za-z0-9_-]+$/.test(key) ? null : "must b
 const decodeSourceFiles: Decoder<CourseSourceFiles> = object(
   {
     slides: record(nonEmptyText, lectureKey),
-    papers: record(nonEmptyText, paperKey)
+    papers: record(nonEmptyText, paperKey),
+    transcripts: optional(
+      record(
+        refine(text, value => transcriptPath.test(value), "must be a transcript path"),
+        lectureKey
+      )
+    )
   },
   { extra: "reject" }
 );

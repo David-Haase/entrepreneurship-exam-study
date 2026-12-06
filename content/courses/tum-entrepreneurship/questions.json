@@ -9483,7 +9483,427 @@
       "concept": "Recycling capacity and cost as barriers to closing critical-material loops",
       "page": 35,
       "slideTitle": "A dangerous correlation: Materials with the highest dependency from one supplier show the lowest recycling rates."
+    },
+    {
+      "id": "G5-REC-01",
+      "lecture": 5,
+      "kind": "recording",
+      "stem": "Why did Arctis AI initially choose to focus on the construction industry?",
+      "options": [
+        "The founding team had extensive professional experience in construction.",
+        "The industry combined complex manual processes with a low level of digitalization.",
+        "The industry had already standardized most of its workflows.",
+        "The founding team had developed a product specifically for construction before exploring other industries."
+      ],
+      "answer": 1,
+      "explanation": "The founders explored several industries through outreach to contract managers. They identified construction as promising because complex, manual processes coexisted with limited software penetration, not because they had deep prior industry experience. (Session 5 recording, 00:05:51–00:08:41.)",
+      "concept": "Arctis AI: opportunity identification through industry characteristics and customer discovery",
+      "page": null,
+      "slideTitle": "Session 5 – recording-only explanation",
+      "transcript": {
+        "start": 351,
+        "end": 521
+      }
+    },
+    {
+      "id": "G5-REC-02",
+      "lecture": 5,
+      "kind": "recording",
+      "stem": "Why did Arctis AI pivot from contract management to bid analysis?",
+      "options": [
+        "The need for contract-management software was limited, and its value to customers was difficult to quantify.",
+        "The team found that contract management was a more clearly defined workflow than bid analysis.",
+        "The team wanted to move from construction to an industry with more established software solutions.",
+        "The team had identified strong demand for contract management but wanted to target private consumers instead."
+      ],
+      "answer": 0,
+      "explanation": "Discovery calls suggested the original offering was more nice-to-have than must-have. The workflow was spread across departments, making it difficult to identify a clear user and quantify time savings. Bid analysis offered a more identifiable workflow and measurable business case. (Session 5 recording, 00:10:00–00:14:21.)",
+      "concept": "Arctis AI: why contract management was replaced by bid analysis",
+      "page": null,
+      "slideTitle": "Session 5 – recording-only explanation",
+      "transcript": {
+        "start": 600,
+        "end": 861
+      }
+    },
+    {
+      "id": "G5-REC-03",
+      "lecture": 5,
+      "kind": "recording",
+      "stem": "What was an important advantage for Arctis AI of working with a venture capital fund specializing in construction technology?",
+      "options": [
+        "The fund could take over the development of the startup’s software.",
+        "The fund could finance the venture without acquiring an equity stake.",
+        "The fund could offer access to a broader range of unrelated industries than a generalist fund.",
+        "The fund could provide industry expertise and access to potential customers."
+      ],
+      "answer": 3,
+      "explanation": "Dila described investors with deep construction networks, including links to construction companies through their own investors. Those contacts and sector insights were valuable resources beyond financing. (Session 5 recording, 00:08:41–00:10:00.)",
+      "concept": "Arctis AI: sector-specific venture capital as a strategic resource",
+      "page": null,
+      "slideTitle": "Session 5 – recording-only explanation",
+      "transcript": {
+        "start": 521,
+        "end": 600
+      }
+    },
+    {
+      "id": "G5-REC-04",
+      "lecture": 5,
+      "kind": "recording",
+      "stem": "How did the commercialization of Arctis AI’s product change after its pivot from contract management to bid analysis?",
+      "options": [
+        "The startup switched from paid licenses to free access.",
+        "The startup replaced its B2B sales model with a B2C model.",
+        "The startup moved from unpaid users to paying customers.",
+        "The startup began generating revenue from advertising rather than software sales."
+      ],
+      "answer": 2,
+      "explanation": "Before the pivot, users of Arctis AI’s contract-management product did not pay. After the pivot, customers paid for the software. Paid licenses provide stronger evidence of willingness to pay than unpaid pilots, but do not by themselves establish profitability or scalability. (Session 5 recording, 00:43:06–00:45:47.)",
+      "concept": "Arctis AI: willingness to pay as evidence of customer value",
+      "page": null,
+      "slideTitle": "Session 5 – recording-only explanation",
+      "transcript": {
+        "start": 2586,
+        "end": 2747
+      }
+    },
+    {
+      "id": "G5-REC-05",
+      "lecture": 5,
+      "kind": "recording",
+      "stem": "Why do Arctis AI’s customers tend to prefer fixed annual pricing to usage-based pricing?",
+      "options": [
+        "It allows them to plan their annual software budgets in advance.",
+        "It allows them to pay only for the AI resources they actually use.",
+        "It links software costs to the number of construction projects they win.",
+        "It allows them to determine their software expenditure at the end of the year."
+      ],
+      "answer": 0,
+      "explanation": "Construction companies plan their annual budgets and want to know their costs in advance, rather than receiving a variable bill based on usage at the end of the quarter or year. (Session 5 recording, 00:30:29–00:32:01.)",
+      "concept": "Arctis AI: pricing aligned with customer budgeting",
+      "page": null,
+      "slideTitle": "Session 5 – recording-only explanation",
+      "transcript": {
+        "start": 1829,
+        "end": 1921
+      }
+    },
+    {
+      "id": "G5-REC-06",
+      "lecture": 5,
+      "kind": "recording",
+      "stem": "In the context of implementing Arctis AI’s software at a customer company, what is the role of an internal champion?",
+      "options": [
+        "To advise Arctis AI on its choice of venture capital investors.",
+        "To develop the technical infrastructure of Arctis AI on behalf of the customer.",
+        "To promote the software within the customer company and support its implementation.",
+        "To act as an external sales partner responsible for acquiring new customers."
+      ],
+      "answer": 2,
+      "explanation": "The internal champion is the person who pushed for the pilot or deal and takes responsibility for its implementation. This helps the startup coordinate user training, usage and feedback when employees may resist adopting a new tool. (Session 5 recording, 00:36:32–00:38:00.)",
+      "concept": "Arctis AI: internal champion for B2B adoption",
+      "page": null,
+      "slideTitle": "Session 5 – recording-only explanation",
+      "transcript": {
+        "start": 2192,
+        "end": 2280
+      }
+    },
+    {
+      "id": "G5-REC-07",
+      "lecture": 5,
+      "kind": "recording",
+      "stem": "Which approach to customer discovery is most consistent with the product development process at Arctis AI?",
+      "options": [
+        "Prioritizing the requirements of the first prospective customer.",
+        "Identifying recurring needs across interviews with potential customers.",
+        "Focusing on the requirements of a few highly specialized companies.",
+        "Defining the product’s features before conducting customer interviews."
+      ],
+      "answer": 1,
+      "explanation": "Customer discovery was essential because the founders lacked construction experience. Dila warned against giving one person’s feedback excessive weight; founders should synthesize evidence from different customers and avoid building something wanted only by a few highly specialized firms. (Session 5 recording, 00:41:29–00:43:06.)",
+      "concept": "Arctis AI: synthesizing customer discovery instead of overfitting",
+      "page": null,
+      "slideTitle": "Session 5 – recording-only explanation",
+      "transcript": {
+        "start": 2489,
+        "end": 2586
+      }
+    },
+    {
+      "id": "G6-REC-01",
+      "lecture": 6,
+      "kind": "recording",
+      "stem": "How did the team behind Beautechful identify the initial opportunity for personalized makeup?",
+      "options": [
+        "A team member struggled to find a suitable foundation, and the team explored whether other customers experienced the same problem.",
+        "The team had already developed a skin-analysis sensor and was looking for potential applications.",
+        "A cosmetics retailer commissioned the team to develop a machine for manufacturing personalized products.",
+        "The team identified the opportunity by comparing the market shares of established cosmetics brands."
+      ],
+      "answer": 0,
+      "explanation": "During Think.Make.Start, a team member could not find a suitable replacement foundation in a beauty store. The team investigated whether others experienced the same difficulty and whether its engineers could develop a device for personalized foundation. (Session 6 recording, 00:51:37–00:53:55.)",
+      "concept": "Beautechful: opportunity recognition from an observed customer problem",
+      "page": null,
+      "slideTitle": "Session 6 – recording-only explanation",
+      "transcript": {
+        "start": 3097,
+        "end": 3235
+      }
+    },
+    {
+      "id": "G6-REC-02",
+      "lecture": 6,
+      "kind": "recording",
+      "stem": "Why did Beautechful move from a profit-sharing model toward a combination of hardware sales or leasing and subscriptions?",
+      "options": [
+        "Retailers wanted to calculate payments according to the margin of each cosmetics product.",
+        "Retailers preferred to share the profits from their marketing activities with Beautechful.",
+        "It was difficult to attribute additional profits to the device, and customers preferred a familiar pricing model.",
+        "Beautechful wanted to shift its main revenue source from retailers to individual shoppers."
+      ],
+      "answer": 2,
+      "explanation": "The guest explained that attributing additional retailer profits to Beauty Match was difficult because retailers also ran their own marketing and products had different margins. The venture adopted a more transparent, familiar hardware plus subscription model, offering rental or leasing to facilitate adoption. (Session 6 recording, 00:42:20–00:44:27.)",
+      "concept": "Beautechful: customer acceptance and revenue-stream design",
+      "page": null,
+      "slideTitle": "Session 6 – recording-only explanation",
+      "transcript": {
+        "start": 2540,
+        "end": 2667
+      }
+    },
+    {
+      "id": "G6-REC-03",
+      "lecture": 6,
+      "kind": "recording",
+      "stem": "What is an important strategic function of Beautechful’s network of beauty-analysis devices?",
+      "options": [
+        "To replace the need for personalized recommendation software.",
+        "To allow retailers to manufacture all recommended cosmetics in their stores.",
+        "To standardize product recommendations across customers regardless of their individual needs.",
+        "To collect proprietary data for the development of personalized recommendation models."
+      ],
+      "answer": 3,
+      "explanation": "The founders described the hardware network as an infrastructure for collecting proprietary analysis data. The data can support personalized recommendation models, including recommendations after a customer has been analyzed once. (Session 6 recording, 00:27:02–00:29:02.)",
+      "concept": "Beautechful: hardware as a source of proprietary data",
+      "page": null,
+      "slideTitle": "Session 6 – recording-only explanation",
+      "transcript": {
+        "start": 1622,
+        "end": 1742
+      }
+    },
+    {
+      "id": "G6-REC-04",
+      "lecture": 6,
+      "kind": "recording",
+      "stem": "Why did Beautechful initially integrate sensors from external suppliers instead of developing its own sensors?",
+      "options": [
+        "To enter the market faster and avoid the initial costs of sensor development and certification.",
+        "To avoid the need to develop any software for the devices.",
+        "To establish its own sensor technology as the industry standard before entering the market.",
+        "To avoid relying on external suppliers in the early stages of the venture."
+      ],
+      "answer": 0,
+      "explanation": "The guest explained that developing and certifying a sensor from scratch would take substantial time and money. The team instead assessed available sensors, worked with suppliers and integrated the selected devices, while later pursuing its own sensor development. (Session 6 recording, 00:45:00–00:49:01.)",
+      "concept": "Beautechful: make-or-buy choice for faster market entry",
+      "page": null,
+      "slideTitle": "Session 6 – recording-only explanation",
+      "transcript": {
+        "start": 2700,
+        "end": 2941
+      }
+    },
+    {
+      "id": "G8-REC-01",
+      "lecture": 8,
+      "kind": "recording",
+      "stem": "Which of the following can explain why a venture capital fund rejects a promising startup?",
+      "options": [
+        "The startup has not yet reached profitability, which is a prerequisite for venture capital investment.",
+        "The startup has approached other venture capital funds at the same time.",
+        "The startup has not yet completed a Series A financing round.",
+        "The fund has already invested in similar startups or has limited capital left to invest."
+      ],
+      "answer": 3,
+      "explanation": "Phillip emphasized that founders cannot observe all the fund-level considerations. Existing competing or similar investments and the amount of remaining capital can affect decisions independently of venture quality. Founders should therefore research and approach several funds. (Session 8 recording, 00:33:00–00:33:47.)",
+      "concept": "Funding for Innovators: fund-level reasons for investment rejection",
+      "page": null,
+      "slideTitle": "Session 8 – recording-only explanation",
+      "transcript": {
+        "start": 1980,
+        "end": 2027
+      }
+    },
+    {
+      "id": "G8-REC-02",
+      "lecture": 8,
+      "kind": "recording",
+      "stem": "What is the purpose of pro rata investment rights in venture capital financing?",
+      "options": [
+        "To prevent dilution without requiring the investor to invest additional capital.",
+        "To give the investor the right to participate in future funding rounds and maintain its ownership percentage.",
+        "To give the investor priority when selling existing shares to another investor.",
+        "To guarantee that the investor receives a fixed return on the initial investment."
+      ],
+      "answer": 1,
+      "explanation": "When a startup issues additional shares, an existing investor’s percentage ownership can decrease. Pro rata rights allow the investor to participate in subsequent rounds to maintain its ownership percentage. This is a right to invest, not a guarantee of returns or control. (Session 8 recording, 00:43:56–00:45:11.)",
+      "concept": "Funding for Innovators: pro rata investment rights and dilution",
+      "page": null,
+      "slideTitle": "Session 8 – recording-only explanation",
+      "transcript": {
+        "start": 2636,
+        "end": 2711
+      }
+    },
+    {
+      "id": "G8-REC-03",
+      "lecture": 8,
+      "kind": "recording",
+      "stem": "Why are venture capital investors often reluctant to sign non-disclosure agreements (NDAs) during initial meetings with startups?",
+      "options": [
+        "They want to postpone evaluating the startup’s technology until after the investment.",
+        "They only invest in startups that disclose all their intellectual property publicly.",
+        "They evaluate many startups in similar fields, and confidentiality obligations may restrict future investments.",
+        "They need to be able to transfer the startup’s proprietary technology to other portfolio companies."
+      ],
+      "answer": 2,
+      "explanation": "Phillip distinguished initial meetings from later due diligence. A VC sees many startups in overlapping fields, and signing numerous early NDAs could restrict subsequent investments. Founders can reserve particularly sensitive IP for later discussions. (Session 8 recording, 00:49:03–00:52:06.)",
+      "concept": "Funding for Innovators: confidentiality in initial VC discussions",
+      "page": null,
+      "slideTitle": "Session 8 – recording-only explanation",
+      "transcript": {
+        "start": 2943,
+        "end": 3126
+      }
+    },
+    {
+      "id": "G8-REC-04",
+      "lecture": 8,
+      "kind": "recording",
+      "stem": "What can happen to the founders’ vesting schedule in a later venture capital financing round?",
+      "options": [
+        "Previously agreed vesting terms can no longer be negotiated once the first financing round has taken place.",
+        "A new investor may negotiate a new vesting period even if the founders have completed their original vesting schedule.",
+        "Vesting automatically ends when the company reaches the seed stage.",
+        "Founder vesting is replaced by pro rata rights when new investors acquire shares."
+      ],
+      "answer": 1,
+      "explanation": "Later investors may negotiate a new vesting schedule or cliff even if founders have already worked on the venture for years. This can protect investors against early founder departures; it is not an automatic requirement in every round. (Session 8 recording, 00:59:09–01:00:02; Session 14 recording, 01:03:16–01:06:01.)",
+      "concept": "Founder re-vesting in later financing rounds",
+      "page": null,
+      "slideTitle": "Session 8 – recording-only explanation",
+      "transcript": {
+        "start": 3549,
+        "end": 3602
+      }
+    },
+    {
+      "id": "G10-REC-01",
+      "lecture": 10,
+      "kind": "recording",
+      "stem": "How did Brew Barrel (BrauFässchen) change its strategy when it realized that many of its home-brewing kits were purchased as gifts?",
+      "options": [
+        "It focused its marketing on customers who brew beer for their own consumption.",
+        "It stopped selling home-brewing kits and began producing beer itself.",
+        "It redirected resources toward gift buyers and gift-oriented distribution platforms.",
+        "It abandoned online distribution in favor of its own physical stores."
+      ],
+      "answer": 2,
+      "explanation": "Brew Barrel recognized a new customer opportunity and redirected resources toward gift-oriented distribution platforms while retaining its web shop. A pivot involves a major strategic change and resource reallocation, not just a promotional or product adjustment. (Session 10 recording, 00:59:29–01:02:19.)",
+      "concept": "Brew Barrel: customer evidence, market redirection and resource reallocation",
+      "page": null,
+      "slideTitle": "Session 10 – recording-only explanation",
+      "transcript": {
+        "start": 3569,
+        "end": 3739
+      }
+    },
+    {
+      "id": "G12-REC-01",
+      "lecture": 12,
+      "kind": "recording",
+      "stem": "Why did Patagonia integrate its offering of used and repaired clothing into its main sales platform after initially offering it separately?",
+      "options": [
+        "The resale offering attracted additional customer groups without substantially cannibalizing sales of new products.",
+        "The resale offering primarily attracted customers who had previously bought new products from Patagonia.",
+        "The separate resale offering revealed that customers were no longer interested in new products.",
+        "The main purpose of integrating the offerings was to eliminate the need for product repair."
+      ],
+      "answer": 0,
+      "explanation": "Patagonia initially offered used and repaired clothing through a separate website to test demand and potential cannibalization. When it found that the resale offering expanded its customer base rather than substantially displacing sales of new products, it integrated the two offerings. (Session 12 recording, 01:13:38–01:15:32.)",
+      "concept": "Circular Republic: testing whether refurbished products cannibalize new-product sales",
+      "page": null,
+      "slideTitle": "Session 12 – recording-only explanation",
+      "transcript": {
+        "start": 4418,
+        "end": 4532
+      }
+    },
+    {
+      "id": "G12-REC-02",
+      "lecture": 12,
+      "kind": "recording",
+      "stem": "What is an important risk for circular-economy startups that build their business model solely on environmental regulations?",
+      "options": [
+        "Regulations prevent startups from developing competitive advantages over established firms.",
+        "Regulations make it impossible for startups to charge customers for their products.",
+        "Regulatory requirements remove the need to assess customers’ willingness to pay.",
+        "A change in regulation can remove the basis of customer demand for the venture’s offering."
+      ],
+      "answer": 3,
+      "explanation": "Changes in environmental regulations can undermine the demand on which a business depends. Regulation can support demand, but the venture should also offer a competitive advantage that customers are willing to pay for independently. (Session 12 recording, 01:22:45–01:24:11.)",
+      "concept": "Circular Republic: market advantage versus dependence on regulation",
+      "page": null,
+      "slideTitle": "Session 12 – recording-only explanation",
+      "transcript": {
+        "start": 4965,
+        "end": 5051
+      }
+    },
+    {
+      "id": "G12-REC-03",
+      "lecture": 12,
+      "kind": "recording",
+      "stem": "A retailer sells refurbished drills without earning a margin on the drills themselves. Instead, it earns money from the warranties it offers. What does this example illustrate about circular business models?",
+      "options": [
+        "The profitability of circular business models depends on selling a larger number of new products.",
+        "Circular business models require firms to sell used products at higher prices than new products.",
+        "Product sales remain the main source of profit in all circular business models.",
+        "Circular business models can shift the source of profits from product sales toward services."
+      ],
+      "answer": 3,
+      "explanation": "The guest used refurbished drills to explain how circular business models can shift where profits are generated. The retailer made money from guarantees rather than the refurbished products themselves; the broader transition was from one-off sales toward retention and recurring revenues. (Session 12 recording, 01:17:01–01:19:02.)",
+      "concept": "Circular Republic: shifting value pools through warranties",
+      "page": null,
+      "slideTitle": "Session 12 – recording-only explanation",
+      "transcript": {
+        "start": 4621,
+        "end": 4742
+      }
+    },
+    {
+      "id": "G14-REC-01",
+      "lecture": 14,
+      "kind": "recording",
+      "stem": "What is true about the relationship between causation and effectuation in entrepreneurial decision-making?",
+      "options": [
+        "Entrepreneurs who follow effectuation cannot formulate specific goals.",
+        "Entrepreneurs can combine both decision-making logics when developing their opportunities.",
+        "Entrepreneurs must choose one decision-making logic and follow it throughout the venture’s development.",
+        "Causation applies to established firms only, whereas effectuation applies to startups only."
+      ],
+      "answer": 1,
+      "explanation": "Effectuation starts with available means and allows goals to emerge and change; causation starts with a specified goal and selects the means to achieve it. These are different decision-making tendencies, not mutually exclusive approaches. A venture can use both as it learns about its opportunity. (Session 14 recording, 00:54:32–00:57:34.)",
+      "concept": "Effectuation and causation as complementary decision-making approaches",
+      "page": null,
+      "slideTitle": "Session 14 – recording-only explanation",
+      "transcript": {
+        "start": 3272,
+        "end": 3454
+      }
     }
   ],
-  "revision": "76857699af301890"
+  "revision": "5aa6be72da5f4d51"
 }

@@ -56,7 +56,7 @@ export type Mode = "practice" | "parked" | "history" | "settings";
 export interface Question {
   id: string;
   lecture: number;
-  kind: "original" | "generated" | "lecture";
+  kind: "original" | "generated" | "lecture" | "recording";
   stem: string;
   options: string[];
   answer: number | null;

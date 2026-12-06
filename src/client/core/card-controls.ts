@@ -1,3 +1,4 @@
+import type { TranscriptReference } from "../../shared/transcript.ts";
 import { isUnscored, questionFormat, type BankIndex } from "./bank.ts";
 import { selectedOption } from "./card.ts";
 import { calendarDate, dayFormatter } from "./dates.ts";
@@ -5,8 +6,19 @@ import { scopedQuestions } from "./queue.ts";
 import { eligible, tomorrowReviews } from "./scheduling.ts";
 import { canReviewAgain, type ActiveCard } from "./session.ts";
 import { controlShortcuts, helpKeyForOptionCount } from "./shortcuts.ts";
-import { primarySlide, slidePreviewAsset, type Citations, type SlidePreviewAsset, type SourceLink } from "./sources.ts";
+import {
+  hasPreviewSource,
+  primarySlide,
+  slidePreviewAsset,
+  type Citations,
+  type SlidePreviewAsset,
+  type SourceLink
+} from "./sources.ts";
 import type { CardContext, DeepReadonly, Feedback, StudyState } from "./types.ts";
+
+export interface TranscriptPreview extends TranscriptReference {
+  readonly questionId: string;
+}
 
 export interface SlidePreviewView {
   readonly visible: boolean;
@@ -14,6 +26,7 @@ export interface SlidePreviewView {
   readonly withSlidePreviewClass: boolean;
   readonly source: SourceLink | null;
   readonly asset: SlidePreviewAsset | null;
+  readonly transcript?: TranscriptPreview;
   readonly peekNote: string;
 }
 
@@ -63,9 +76,11 @@ export function contextSelected(context: DeepReadonly<CardContext>): number | nu
   return context.kind === "history" ? null : selectedOption(context.session);
 }
 
-function unknownLabel(canPeek: boolean, assisted: boolean, unscored: boolean): string {
-  if (canPeek && assisted) return "Show slide again";
-  if (canPeek) return "Practice with slide";
+function unknownLabel(card: ActiveCard, { canPeek, assisted }: ControlFlags): string {
+  const source = card.question.transcript ? "transcript" : "slide";
+  if (canPeek && assisted) return `Show ${source} again`;
+  if (canPeek) return `Practice with ${source}`;
+  const unscored = isUnscored(card.question);
   return unscored ? "Reveal answer" : "I don’t know";
 }
 
@@ -92,7 +107,7 @@ function selectHelpControls(card: ActiveCard, flags: ControlFlags) {
   return {
     helpKey,
     unknownHidden: flags.answered || flags.peekOpen || (freeResponse && !flags.canPeek),
-    unknownLabel: unknownLabel(flags.canPeek, flags.assisted, isUnscored(card.question)),
+    unknownLabel: unknownLabel(card, flags),
     unknownShortcut: shortcut(flags.shortcuts, helpKey),
     ...unknownAria(flags.canPeek, flags.peekOpen),
     assistedRevealHidden,
@@ -141,7 +156,18 @@ export function isPeekOpen(card: ActiveCard, canPeek: boolean): boolean {
 function slidePeekNote(card: ActiveCard): string {
   const unscoredOrParked =
     isUnscored(card.question) || (card.context.kind === "session" && card.context.mode === "parked");
-  return unscoredOrParked ? "Read the slide, then try the question." : "No score. You’ll see this question again.";
+  const source = card.question.transcript ? "transcript" : "slide";
+  return unscoredOrParked ? `Read the ${source}, then try the question.` : "No score. You’ll see this question again.";
+}
+
+function previewSlide(citations: Citations, showSource: boolean, transcript?: TranscriptPreview) {
+  const source = showSource && !transcript ? primarySlide(citations) : null;
+  return { source, asset: slidePreviewAsset(source?.href) };
+}
+
+function previewTranscript(card: ActiveCard, citations: Citations, available: boolean): TranscriptPreview | undefined {
+  const reference = citations.transcript;
+  return available && reference ? { ...reference, questionId: card.question.id } : undefined;
 }
 
 export function selectSlidePreview(
@@ -150,18 +176,17 @@ export function selectSlidePreview(
   autoSlidePreview: boolean
 ): SlidePreviewView {
   const answered = contextFeedback(card.context) !== null;
-  const primary = primarySlide(citations);
-  const peekOpen = isPeekOpen(card, !answered && primary !== null);
-  const source = autoSlidePreview || peekOpen ? primary : null;
-  const asset = slidePreviewAsset(source?.href);
-  const peekVisible = peekOpen && source !== null;
-  const visible = peekVisible || (answered && asset !== null);
+  const peekOpen = isPeekOpen(card, !answered && hasPreviewSource(citations));
+  const transcript = previewTranscript(card, citations, answered || peekOpen);
+  const { source, asset } = previewSlide(citations, autoSlidePreview || peekOpen, transcript);
+  const visible = peekOpen || (answered && Boolean(asset ?? (autoSlidePreview && transcript)));
   return {
     visible,
-    peekOpen: peekVisible,
+    peekOpen,
     withSlidePreviewClass: answered && visible,
     source,
     asset,
+    ...(transcript && { transcript }),
     peekNote: slidePeekNote(card)
   };
 }

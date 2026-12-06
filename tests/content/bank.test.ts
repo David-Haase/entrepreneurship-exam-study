@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
-import { assertReleasedBank, courseProblems, loadCourse, type Course } from "../../scripts/lib/course.ts";
+import { assertReleasedBank, coursePaths, courseProblems, loadCourse, type Course } from "../../scripts/lib/course.ts";
 import { decodeBank, decodeVariants } from "../../src/client/core/bank-schema.ts";
 import { bankIdentity, questionSignatures } from "../../src/client/core/fingerprint.ts";
 import { decodeCourseMeta } from "../../src/shared/course.ts";
 import { formatDecodeError } from "../../src/shared/decode.ts";
 import { currentBank } from "../../src/shared/progress.ts";
+import { parseTranscript } from "../../src/shared/transcript.ts";
 
 // The bank contract (AGENTS.md): every edit to questions.json is a new bank revision, so these values change only
 // together with a planned release step.
@@ -17,17 +20,34 @@ test("the served bank keeps its bytes, its content revision and its fingerprint"
   // dist/client/questions.json
   assert.equal(
     createHash("sha256").update(bankJson).digest("hex"),
-    "53afe8ea53ea3090a67b9781be789d1789e1b925068d16696ef9d956d6707a10"
+    "f3ca494b7cd578fd0b414ef8369bd8c316ed33b37e10fcb3c6a899321893511f"
   );
   // The proxy refuses saves to the main bank from other revisions with this identity, without loading the bank.
   assert.deepEqual({ id: served.id, revision: served.revision }, currentBank);
-  assert.equal(bankIdentity(served), "tum-entrepreneurship-study-ws2627-reviewed-e4a8d1b0");
+  assert.equal(bankIdentity(served), "tum-entrepreneurship-study-ws2627-reviewed-9eb08b77");
 });
 
 test("question signatures stay pinned directly to each question's content", () => {
   const signatures = questionSignatures(served.questions);
   assert.equal(signatures["S23-1"], "S23-1-a610822d");
   assert.equal(signatures["G11-49"], "G11-49-1d05247c");
+});
+
+test("recording questions cite an available passage inside a served transcript", () => {
+  const { publicDir } = coursePaths();
+  for (const question of served.questions.filter(question => question.kind === "recording")) {
+    const ref = question.transcript;
+    assert.ok(ref, `${question.id} needs a transcript`);
+    const file = course.meta.sourceFiles.transcripts?.[String(question.lecture)];
+    assert.ok(file, `${question.id} needs a transcript file`);
+    const cues = parseTranscript(readFileSync(path.join(publicDir, file), "utf8"));
+    const last = cues.at(-1);
+    assert.ok(last && ref.end <= Math.ceil(last.end), `${question.id} cites past the transcript`);
+    assert.ok(
+      cues.some(cue => cue.end > ref.start && cue.start < ref.end),
+      `${question.id} has no transcript text in its cited passage`
+    );
+  }
 });
 
 test("editing question content without a release revision fails validation", () => {

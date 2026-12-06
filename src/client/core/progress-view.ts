@@ -248,7 +248,7 @@ function toHistoryRow(
     seen,
     status,
     statusLabel: progressStatusLabels[status],
-    originLabel: record?.lastResult ? `${origin} · ${historyResultLabel(record)}` : origin,
+    originLabel: record?.lastResult ? `${origin} · ${historyResultLabel(record, question.kind)}` : origin,
     detailText: detail.text,
     detailTitle: detail.title
   };
