@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # Maintain verify-app
 
-The target is `.devin/skills/verify-app/` (its `SKILL.md` and `features/`) plus the helpers it owns in `scripts/verify/`. The unit of rigor is the feature file: every file gets a source pass and a live pass, without proving every bullet.
+The target is `.agents/skills/verify-app/` (its `SKILL.md` and `features/`) plus the helpers it owns in `scripts/verify/`. The unit of rigor is the feature file: every file gets a source pass and a live pass, without proving every bullet.
 
-**Edit scope:** `.devin/skills/verify-app/**`, `scripts/verify/**`, and `docs/findings.md` for product gaps. Product code, `tests/e2e/` and `content/` stay as they are during a pass: behaviour the map describes that the app no longer shows is either doc drift (fix the map) or a product gap (record it).
+**Edit scope:** `.agents/skills/verify-app/**`, `scripts/verify/**`, and `docs/findings.md` for product gaps. Product code, `tests/e2e/` and `content/` stay as they are during a pass: behaviour the map describes that the app no longer shows is either doc drift (fix the map) or a product gap (record it).
 
 ## Pass
 
