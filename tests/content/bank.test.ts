@@ -20,11 +20,11 @@ test("the served bank keeps its bytes, its content revision and its fingerprint"
   // dist/client/questions.json
   assert.equal(
     createHash("sha256").update(bankJson).digest("hex"),
-    "f3ca494b7cd578fd0b414ef8369bd8c316ed33b37e10fcb3c6a899321893511f"
+    "55f3cec669248e319927a122bc7c8e54da5c1fd5e82ca6c4e277d4987354a647"
   );
   // The proxy refuses saves to the main bank from other revisions with this identity, without loading the bank.
   assert.deepEqual({ id: served.id, revision: served.revision }, currentBank);
-  assert.equal(bankIdentity(served), "tum-entrepreneurship-study-ws2627-reviewed-9eb08b77");
+  assert.equal(bankIdentity(served), "tum-entrepreneurship-study-ws2627-reviewed-f540ca60");
 });
 
 test("question signatures stay pinned directly to each question's content", () => {

@@ -9538,13 +9538,13 @@
         "The fund could provide industry expertise and access to potential customers."
       ],
       "answer": 3,
-      "explanation": "Dila described investors with deep construction networks, including links to construction companies through their own investors. Those contacts and sector insights were valuable resources beyond financing. (Session 5 recording, 00:08:41–00:10:00.)",
+      "explanation": "Dila described investors with deep construction networks, including links to construction companies through their own investors. Those contacts and sector insights were valuable resources beyond financing. (Session 5 recording, 00:09:55–00:10:20.)",
       "concept": "Arctis AI: sector-specific venture capital as a strategic resource",
       "page": null,
       "slideTitle": "Session 5 – recording-only explanation",
       "transcript": {
-        "start": 521,
-        "end": 600
+        "start": 595,
+        "end": 620
       }
     },
     {
@@ -9559,13 +9559,13 @@
         "The startup began generating revenue from advertising rather than software sales."
       ],
       "answer": 2,
-      "explanation": "Before the pivot, users of Arctis AI’s contract-management product did not pay. After the pivot, customers paid for the software. Paid licenses provide stronger evidence of willingness to pay than unpaid pilots, but do not by themselves establish profitability or scalability. (Session 5 recording, 00:43:06–00:45:47.)",
+      "explanation": "Before the pivot, users of Arctis AI’s contract-management product did not pay. After the pivot, customers paid for the software. Paid licenses provide stronger evidence of willingness to pay than unpaid pilots, but do not by themselves establish profitability or scalability. (Session 5 recording, 00:45:10–00:46:07.)",
       "concept": "Arctis AI: willingness to pay as evidence of customer value",
       "page": null,
       "slideTitle": "Session 5 – recording-only explanation",
       "transcript": {
-        "start": 2586,
-        "end": 2747
+        "start": 2710,
+        "end": 2767
       }
     },
     {
@@ -9790,13 +9790,13 @@
         "Founder vesting is replaced by pro rata rights when new investors acquire shares."
       ],
       "answer": 1,
-      "explanation": "Later investors may negotiate a new vesting schedule or cliff even if founders have already worked on the venture for years. This can protect investors against early founder departures; it is not an automatic requirement in every round. (Session 8 recording, 00:59:09–01:00:02; Session 14 recording, 01:03:16–01:06:01.)",
+      "explanation": "Later investors may negotiate a new vesting schedule or cliff even if founders have already worked on the venture for years. This can protect investors against early founder departures; it is not an automatic requirement in every round. (Session 8 recording, 00:59:46–01:00:11; Session 14 recording, 01:03:16–01:06:01.)",
       "concept": "Founder re-vesting in later financing rounds",
       "page": null,
       "slideTitle": "Session 8 – recording-only explanation",
       "transcript": {
-        "start": 3549,
-        "end": 3602
+        "start": 3586,
+        "end": 3611
       }
     },
     {
@@ -9905,5 +9905,5 @@
       }
     }
   ],
-  "revision": "5aa6be72da5f4d51"
+  "revision": "efac41363b7769e8"
 }
