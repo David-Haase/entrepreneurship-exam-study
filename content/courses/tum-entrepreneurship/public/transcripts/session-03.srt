@@ -1,0 +1,2975 @@
+1
+00:00:29,860 --> 00:00:32,500
+Good morning, everybody, and welcome back.
+
+2
+00:00:33,710 --> 00:00:35,030
+Great that you made it.
+
+3
+00:00:36,410 --> 00:00:41,480
+And today we have, hopefully, an exciting session ahead of us
+
+4
+00:00:41,480 --> 00:00:45,660
+in which you can try out to develop your own ideas,
+
+5
+00:00:46,190 --> 00:00:50,350
+thinking about different building blocks that we'll discuss today
+
+6
+00:00:50,350 --> 00:00:53,530
+when it comes to opportunity identification.
+
+7
+00:00:54,210 --> 00:00:57,310
+But before this, and I already promised to you
+
+8
+00:00:57,590 --> 00:01:05,330
+that we'll build up this routine last week in the last lecture, we'll first look back into
+
+9
+00:01:05,330 --> 00:01:12,270
+what we've covered in the last session before we jump into today's content. So what have we
+
+10
+00:01:12,270 --> 00:01:18,490
+discussed last week? You might remember we've spoken about the entrepreneurial personality,
+
+11
+00:01:18,690 --> 00:01:24,510
+personality not in the sense of VIP, but rather the entrepreneurial personality in the sense of
+
+12
+00:01:24,510 --> 00:01:29,510
+how can we academically describe entrepreneurial traits.
+
+13
+00:01:30,650 --> 00:01:34,550
+I've introduced you to a couple of different traits.
+
+14
+00:01:34,550 --> 00:01:38,510
+I've told you what in general personality means,
+
+15
+00:01:38,510 --> 00:01:41,970
+those dispositions to act in a certain way.
+
+16
+00:01:41,970 --> 00:01:46,750
+And I've introduced to you this big five factor model,
+
+17
+00:01:46,750 --> 00:01:51,750
+which people have come up with to holistically describe
+
+18
+00:01:52,920 --> 00:01:56,420
+each and everyone's personality.
+
+19
+00:01:56,420 --> 00:01:58,900
+And I mean, I told you, if you're curious,
+
+20
+00:01:58,900 --> 00:02:02,580
+you can also do a test and seeing how you score,
+
+21
+00:02:02,580 --> 00:02:04,500
+but even more importantly,
+
+22
+00:02:04,500 --> 00:02:08,080
+I've shown your results on what we know,
+
+23
+00:02:08,080 --> 00:02:12,760
+to what extent entrepreneurs might differ from other groups
+
+24
+00:02:12,760 --> 00:02:15,160
+or more specifically here on this slide,
+
+25
+00:02:15,160 --> 00:02:18,560
+you see differences between entrepreneurs and managers
+
+26
+00:02:18,560 --> 00:02:22,000
+or correlations with either the status
+
+27
+00:02:22,000 --> 00:02:25,080
+of being an entrepreneur versus a manager.
+
+28
+00:02:25,080 --> 00:02:27,940
+And here you can then see for entrepreneurs,
+
+29
+00:02:27,940 --> 00:02:30,940
+the correlations with business performance
+
+30
+00:02:30,940 --> 00:02:35,160
+measured to a variety of different indicators, right?
+
+31
+00:02:36,490 --> 00:02:40,840
+And then we first looked into our own cliches.
+
+32
+00:02:40,840 --> 00:02:43,540
+What do we associate with entrepreneurs?
+
+33
+00:02:43,540 --> 00:02:45,740
+And then we've looked at the real data.
+
+34
+00:02:45,740 --> 00:02:49,040
+I've also pointed out that these are meta-analyses.
+
+35
+00:02:49,040 --> 00:02:55,340
+So this is like the most consolidated version of data that I can present to you in the social sciences.
+
+36
+00:02:55,940 --> 00:02:58,820
+And I'm not walking you through all of this.
+
+37
+00:02:58,900 --> 00:03:07,060
+I want to point out that we've spoken about, for example, conscientiousness, which matters both for business creation and business performance.
+
+38
+00:03:07,060 --> 00:03:16,990
+But we've also seen that a couple of trades that perhaps are in our cliches, that entrepreneurs are not that friendly.
+
+39
+00:03:17,440 --> 00:03:22,690
+Well, it's a small effect, and it's not significant for business performance.
+
+40
+00:03:22,690 --> 00:03:35,010
+We've spoken also about extroversion, where we often have this imagination that entrepreneurs are the people who feel completely comfortable around other people taking the stage and so on,
+
+41
+00:03:35,150 --> 00:03:47,500
+and that this is not necessarily the case, really calling for not just relying on ideas that we have, our implicit theories, how entrepreneurs should look like,
+
+42
+00:03:47,500 --> 00:03:53,940
+but really looking into the data and even more importantly I also try to make the point that
+
+43
+00:03:53,940 --> 00:04:03,370
+these are dispositions yes this these might make it easier for some people to assume certain tasks
+
+44
+00:04:03,370 --> 00:04:11,220
+than for others we've also discussed but this the effect sizes are rather medium to small
+
+45
+00:04:11,220 --> 00:04:18,660
+we've spoken about well it's not a deterministic relationship in contrast to you know when you
+
+46
+00:04:18,660 --> 00:04:26,480
+look at objects in engineering or in the natural sciences where you have natural laws that this is
+
+47
+00:04:26,480 --> 00:04:33,500
+not the case so we still have lots of freedom and remember when you folded your arms that you could
+
+48
+00:04:33,500 --> 00:04:38,820
+do both directions although one might have felt at least for the majority of you more comfortable
+
+49
+00:04:38,820 --> 00:04:45,270
+than the other one okay so this is what we've discussed around trades I've also introduced a
+
+50
+00:04:45,270 --> 00:04:53,070
+couple of other personality characteristics such as motives but then we've also decided to look a
+
+51
+00:04:53,070 --> 00:04:58,610
+little bit more into the emotional side of entrepreneurship why because entrepreneurship
+
+52
+00:04:58,610 --> 00:05:05,870
+is not purely rational some people even say it's an emotional roller coaster which I think from
+
+53
+00:05:05,870 --> 00:05:10,770
+most of the entrepreneurial talents I had the privilege to work with, I can just confirm.
+
+54
+00:05:11,430 --> 00:05:19,920
+And so I also wanted you to be aware of the role that emotions play, that moods play for
+
+55
+00:05:19,920 --> 00:05:27,240
+entrepreneurs. And this can be because they affect certain cognitive processes,
+
+56
+00:05:27,840 --> 00:05:35,560
+how we deal with information, how we store information, but also how we cope with stress
+
+57
+00:05:35,560 --> 00:05:43,850
+And then these cognitive processes in turn can shape important outcomes.
+
+58
+00:05:44,110 --> 00:05:49,670
+We've spoken a little bit already about opportunity recognition and that in a positive mood,
+
+59
+00:05:49,890 --> 00:05:53,130
+you're perhaps more likely to see the big picture.
+
+60
+00:05:53,550 --> 00:05:56,030
+In a negative mood, you see the details.
+
+61
+00:05:56,650 --> 00:06:01,630
+I'm very curious later on in which mood you are and which type of ideas you come up with.
+
+62
+00:06:01,630 --> 00:06:06,490
+But no worries, I'm not manipulating any mood here, at least I hope so.
+
+63
+00:06:07,270 --> 00:06:14,770
+We all speak in much more detail about attracting and persuading stakeholders in session.
+
+64
+00:06:16,250 --> 00:06:26,720
+I think it's either eight or nine, but no worries, I'll bring it up when we'll speak about also different dates in which stakeholders can be in
+
+65
+00:06:26,720 --> 00:06:31,220
+and if they are more responsive to a strong emotional cue or not.
+
+66
+00:06:31,220 --> 00:06:37,280
+And we'll also speak about coping with highly dynamic environments.
+
+67
+00:06:37,800 --> 00:06:51,300
+Actually, we'll already do so tomorrow when we speak about developing the opportunities that we are discovering today and taking into account all the uncertainty that they are typically shrouded in.
+
+68
+00:06:51,700 --> 00:06:59,260
+Now, I've also told you that part of our routine will be to take a look at multiple choice questions.
+
+69
+00:06:59,260 --> 00:07:02,400
+And sorry, I always say multiple choice questions.
+
+70
+00:07:02,560 --> 00:07:04,860
+Obviously, I mean single choice questions.
+
+71
+00:07:04,960 --> 00:07:08,720
+I hope I made this point last week already.
+
+72
+00:07:09,150 --> 00:07:12,810
+Now, let me read out the single choice question to you.
+
+73
+00:07:13,500 --> 00:07:16,420
+What is true about typical motives of entrepreneurs?
+
+74
+00:07:17,280 --> 00:07:20,540
+A, because entrepreneurs have a preference for high standards,
+
+75
+00:07:21,010 --> 00:07:23,360
+they were found to have a high need for achievement.
+
+76
+00:07:24,590 --> 00:07:27,670
+B, because entrepreneurs prefer to set their own goals,
+
+77
+00:07:27,670 --> 00:07:30,430
+they were found to have a low need for achievement.
+
+78
+00:07:30,850 --> 00:07:36,930
+C. Because entrepreneurs prefer to set their own goals, they were found to have a low need for autonomy.
+
+79
+00:07:37,580 --> 00:07:44,020
+And D. Because entrepreneurs have a preference for high standards, they were found to have a high need for autonomy.
+
+80
+00:07:44,460 --> 00:07:50,940
+So now you already see the question is a little bit more complex because first you need to know what is this construct all about.
+
+81
+00:07:50,940 --> 00:07:56,930
+And then you also have to know about the findings from entrepreneurship research.
+
+82
+00:07:57,340 --> 00:07:59,310
+Now, let's do the test.
+
+83
+00:07:59,930 --> 00:08:01,330
+Who says it's A?
+
+84
+00:08:01,720 --> 00:08:06,240
+A lot of hands, thank you. Who says it's B?
+
+85
+00:08:06,240 --> 00:08:12,350
+Who says it's C?
+
+86
+00:08:12,350 --> 00:08:15,660
+Who says it's D?
+
+87
+00:08:15,660 --> 00:08:17,940
+Now, let's take a look at this.
+
+88
+00:08:17,940 --> 00:08:22,190
+It's actually A, so the majority of you was right.
+
+89
+00:08:22,190 --> 00:08:25,030
+Actually, again, everyone who raised their hand,
+
+90
+00:08:25,030 --> 00:08:26,510
+you've done something right.
+
+91
+00:08:26,510 --> 00:08:28,710
+Now, why is it not D?
+
+92
+00:08:28,710 --> 00:08:32,790
+This is why I told you the question is a little bit more tricky
+
+93
+00:08:32,790 --> 00:08:35,190
+than perhaps the questions
+
+94
+00:08:35,190 --> 00:08:39,810
+that you've seen in the last week as example questions.
+
+95
+00:08:39,980 --> 00:08:51,210
+Yes, entrepreneurs do have a preference for high standards, but this is not a need for autonomy, this is the need for achievement.
+
+96
+00:08:51,490 --> 00:08:58,950
+This is why I said these type of questions where you have to link the right definition and the right finding are a little bit more complex.
+
+97
+00:08:59,920 --> 00:09:01,960
+This is why we train those questions.
+
+98
+00:09:01,960 --> 00:09:10,980
+You'll also get access to the old exams so that you can make yourselves familiar with these type of questions.
+
+99
+00:09:11,730 --> 00:09:13,550
+Now, we have another one.
+
+100
+00:09:14,160 --> 00:09:16,670
+And again, a little trick here.
+
+101
+00:09:17,240 --> 00:09:22,430
+I use caps to say which statement is wrong about entrepreneurial passion.
+
+102
+00:09:22,710 --> 00:09:29,150
+We've also spoken about passion as something that many people intuitively associate with entrepreneurs.
+
+103
+00:09:29,630 --> 00:09:31,100
+So what is wrong?
+
+104
+00:09:31,100 --> 00:09:37,740
+Is it A, professional investors tend to prefer entrepreneurs' preparedness compared to their passion?
+
+105
+00:09:38,250 --> 00:09:43,940
+Is it B, entrepreneurs tend to attract stakeholders such as employees based on their passion?
+
+106
+00:09:44,460 --> 00:09:52,340
+Is it C, highlighting an entrepreneur's passion might reduce the feedback that this entrepreneur will receive from stakeholders?
+
+107
+00:09:52,770 --> 00:10:00,130
+Or is it D, obsessive passion tends to have positive consequences for entrepreneurial well-being?
+
+108
+00:10:00,130 --> 00:10:13,110
+So now we are looking for the wrong statement. Who says it's A? Who says it's B? Oh, okay. Who
+
+109
+00:10:13,110 --> 00:10:20,380
+says it's C? A couple of people. And who says it's D? That's the majority. And the majority
+
+110
+00:10:20,380 --> 00:10:28,400
+is always right. Let me just quickly look. This is right. Investors tend to prefer preparedness
+
+111
+00:10:28,400 --> 00:10:34,080
+compared to passion. And this will become even clearer when we speak about different routes,
+
+112
+00:10:34,080 --> 00:10:39,290
+It's how you can convince stakeholders in the session when we'll speak about stakeholder management.
+
+113
+00:10:40,850 --> 00:10:43,610
+Entrepreneurs tend to attract stakeholders based on their passion.
+
+114
+00:10:43,610 --> 00:10:46,630
+I think that's not too unusual.
+
+115
+00:10:46,910 --> 00:10:55,040
+And also when you think about yourself, perhaps introspectively, this is something that many people consider to be appealing to join a startup.
+
+116
+00:10:56,290 --> 00:11:07,040
+And reducing the feedback, I know this was kind of like the very last minutes of last week's session.
+
+117
+00:11:07,040 --> 00:11:13,720
+But you might remember that I asked you to step in the shoes of somebody providing feedback on a painting.
+
+118
+00:11:14,350 --> 00:11:20,830
+And then I said, well, I would tell one half of you that the young artist is very passionate about the art.
+
+119
+00:11:21,190 --> 00:11:31,710
+And the other half of you got this idea, got all the same ideas, but just not the statement about the artist was passionate.
+
+120
+00:11:31,710 --> 00:11:50,730
+And then, at least according to empirical studies, we would see that the feedback from the group of people who will read about passion would be more superficial, more encouraging, less nuanced compared to those where passion is not mentioned.
+
+121
+00:11:50,730 --> 00:11:53,890
+And this is the idea behind this distractor item.
+
+122
+00:11:55,000 --> 00:12:00,810
+Okay, then it's about time to move on to opportunity recognition,
+
+123
+00:12:01,150 --> 00:12:07,330
+unless there is a question in the room that you want me to address here.
+
+124
+00:12:07,960 --> 00:12:12,080
+I've learned always to pause a little bit and to wait,
+
+125
+00:12:12,560 --> 00:12:15,380
+and to give everyone the chance to speak up.
+
+126
+00:12:17,990 --> 00:12:21,830
+No, you, well, I'm not sure if all of you look happy.
+
+127
+00:12:21,950 --> 00:12:23,370
+Okay, and we do have a question.
+
+128
+00:12:23,370 --> 00:12:53,430
+Yes, so I'll first repeat the question for the recording.
+
+129
+00:12:53,610 --> 00:13:04,750
+So the question was, to what extent plays autonomy a role when you want to become an entrepreneur within an established company?
+
+130
+00:13:05,150 --> 00:13:09,310
+Sometimes we refer to this as intrapreneurship or corporate entrepreneurship.
+
+131
+00:13:09,750 --> 00:13:11,370
+And this is a very important question.
+
+132
+00:13:11,810 --> 00:13:20,890
+So first of all, the empirical results that I presented, unfortunately, they don't cover entrepreneurship within established companies.
+
+133
+00:13:20,890 --> 00:13:28,620
+why because when you have empirical studies you often have to break down the world in black and
+
+134
+00:13:28,620 --> 00:13:35,060
+white right and then the question is are you the founder and owner of a firm and then people take
+
+135
+00:13:35,060 --> 00:13:41,730
+yes and others take no however now um where i hope that i can still address your question
+
+136
+00:13:41,730 --> 00:13:50,270
+when we look into not individuals but rather firms so to what extent do firms themselves
+
+137
+00:13:50,270 --> 00:13:59,630
+see the firm as acting entrepreneurially, so assuming risk, trying to be very innovative,
+
+138
+00:14:00,330 --> 00:14:09,270
+trying new things, then we see that on average, these firms also tend to score higher in autonomy.
+
+139
+00:14:09,390 --> 00:14:14,910
+So while we don't have the data at the individual level, at the firm level at least,
+
+140
+00:14:15,190 --> 00:14:18,070
+we do see that autonomy also plays a role.
+
+141
+00:14:18,820 --> 00:14:23,940
+And then my hunch still is that people who within, you know,
+
+142
+00:14:24,000 --> 00:14:28,970
+the boundaries of an established company searching for those projects,
+
+143
+00:14:28,970 --> 00:14:33,490
+where they are pioneers, they can be more innovative.
+
+144
+00:14:34,110 --> 00:14:39,380
+My hunch is that they perhaps have some preference for autonomy,
+
+145
+00:14:39,820 --> 00:14:42,890
+but also not to an extreme extent.
+
+146
+00:14:43,070 --> 00:14:43,350
+Why?
+
+147
+00:14:43,710 --> 00:14:53,190
+Because they will certainly have to convince all the stakeholders within the company much more compared to you being a firm founder.
+
+148
+00:14:53,970 --> 00:15:01,980
+But at the firm level, we do find that autonomy is part of a firm's, the label that we use is strategic posture.
+
+149
+00:15:02,620 --> 00:15:04,200
+So their autonomy plays a role.
+
+150
+00:15:05,680 --> 00:15:06,540
+But great question.
+
+151
+00:15:06,700 --> 00:15:07,680
+Thank you for bringing it up.
+
+152
+00:15:09,200 --> 00:15:09,580
+Excellent.
+
+153
+00:15:09,580 --> 00:15:14,660
+Yeah, I look into somewhat happy faces.
+
+154
+00:15:15,040 --> 00:15:18,380
+Then I'll move on on opportunity recognition.
+
+155
+00:15:19,500 --> 00:15:25,480
+Why? Why do we have now two sessions, one on opportunity recognition and one on opportunity development?
+
+156
+00:15:25,480 --> 00:15:33,000
+You might remember just last week I told you that entrepreneurship has a lot to do with opportunities.
+
+157
+00:15:33,820 --> 00:15:42,220
+This is like a very abbreviated version of this definition that I presented to you, the Shane and Venkat definition,
+
+158
+00:15:42,740 --> 00:15:48,540
+that entrepreneurship is about the discovery, evaluation and exploitation of opportunities.
+
+159
+00:15:49,690 --> 00:15:56,680
+And obviously, we are a lecturer at a university, and we need to have definitions for everything.
+
+160
+00:15:56,680 --> 00:16:01,580
+So I also put a definition of opportunity here on the slide.
+
+161
+00:16:02,520 --> 00:16:09,440
+An opportunity is anchored in a product or service, and it creates or adds value for buyers or users.
+
+162
+00:16:10,530 --> 00:16:15,490
+First of all, I wanted to be really precise on this slide.
+
+163
+00:16:15,730 --> 00:16:28,120
+Often when people, including myself, when we speak about the offerings that entrepreneurs make, we do speak about a product, although this also might be a service, right?
+
+164
+00:16:28,120 --> 00:16:39,140
+So just for your information and also when we have entrepreneurs here in the classroom, they might speak about their product, although the product that they do offer, in fact, is a service.
+
+165
+00:16:40,060 --> 00:16:48,220
+The distinction between buyers and users, I already give you like a glimpse into this.
+
+166
+00:16:48,720 --> 00:16:53,360
+When you're on social media, you're typically a user.
+
+167
+00:16:53,900 --> 00:16:58,200
+You're not the actual customer who buys the product.
+
+168
+00:16:58,340 --> 00:17:06,990
+I mean, for some of you, you might have a premium version to whatever, but typically you're the user, not the real customer.
+
+169
+00:17:07,350 --> 00:17:13,530
+We'll speak about this in much more detail when we look into ways of structuring opportunities,
+
+170
+00:17:13,830 --> 00:17:15,730
+when we look into business models.
+
+171
+00:17:16,510 --> 00:17:17,590
+There, this will come up.
+
+172
+00:17:17,850 --> 00:17:20,510
+So this is just for your information right now.
+
+173
+00:17:20,830 --> 00:17:23,610
+But what is an opportunity now when we look at this?
+
+174
+00:17:23,610 --> 00:17:29,680
+It's about creating and adding value for some groups.
+
+175
+00:17:30,100 --> 00:17:35,930
+And these groups, we'll specify them in two weeks from now.
+
+176
+00:17:36,900 --> 00:17:59,770
+OK. Now, I have a little video for you. In the video, you can see Melanie Perkins. Melanie is one of the founders of Canva. And I want you to listen to the video and, well, first of all, try to understand her Aussie accent. But I'm sure you'll be able to do that well.
+
+177
+00:17:59,770 --> 00:18:07,180
+and then i want you to think about while you're listening to her how did she come up with the
+
+178
+00:18:07,180 --> 00:18:15,870
+idea behind canva what were elements that helped her to see this opportunity okay that's your task
+
+179
+00:18:15,870 --> 00:18:23,030
+then i'll start the video i hope that also for you who are watching from home that you will get
+
+180
+00:18:23,030 --> 00:18:29,610
+the audio if not there is a link to youtube where you could also re-watch the video if something
+
+181
+00:18:29,610 --> 00:18:30,600
+goes wrong.
+
+182
+00:18:30,600 --> 00:18:31,630
+Okay, now let's see.
+
+183
+00:18:31,630 --> 00:18:48,250
+Throughout my life, I've always put a lot of effort into any single thing that I did,
+
+184
+00:18:48,250 --> 00:18:51,470
+and so that could have been a school assignment, that could have been an extracurricular activity,
+
+185
+00:18:51,470 --> 00:18:52,950
+which I did pretty much all of them.
+
+186
+00:18:52,950 --> 00:18:54,850
+I think that that's actually a really important thing.
+
+187
+00:18:54,850 --> 00:18:59,470
+If you can put your mind and effort into something, and then you can actually see that that mind
+
+188
+00:18:59,470 --> 00:19:04,190
+and time and effort and determination actually equates to success, then it means that you'll
+
+189
+00:19:04,190 --> 00:19:06,750
+get more and more ready to take bigger and bigger risks.
+
+190
+00:19:06,750 --> 00:19:12,890
+So the idea for Canva came about when I was at university, so I was teaching design programs
+
+191
+00:19:12,890 --> 00:19:17,110
+like Photoshop and InDesign, and they were just so complex and difficult, it would take
+
+192
+00:19:17,110 --> 00:19:21,020
+a whole semester for people just to learn the very basics, and it became very apparent
+
+193
+00:19:21,020 --> 00:19:24,800
+that in the future it was all going to be online and collaborative and really simple.
+
+194
+00:19:24,800 --> 00:19:28,760
+We've been launched now for two and a half years, and it has been growing like crazy.
+
+195
+00:19:28,760 --> 00:19:33,580
+We have 8 million users around the globe who have created 53 million designs, which is
+
+196
+00:19:33,580 --> 00:19:35,700
+just completely mind-blowing.
+
+197
+00:19:35,700 --> 00:19:40,400
+I think it's two designs a second now which is kind of cool.
+
+198
+00:19:40,400 --> 00:19:45,220
+Every stage of running a company has significant challenges and depending on which stage you're
+
+199
+00:19:45,220 --> 00:19:48,240
+at that challenge is the biggest hardest thing to overcome ever.
+
+200
+00:19:48,240 --> 00:19:52,100
+I mean when we were starting our first company we completely bootstrapped it and so we had
+
+201
+00:19:52,100 --> 00:19:56,060
+to become profitable really quickly and if we didn't we literally would have no company.
+
+202
+00:19:56,060 --> 00:20:00,320
+So my mum's living room converted into our office and we ended up with printing presses
+
+203
+00:20:00,320 --> 00:20:04,120
+there, printing these yearbooks and we ended up with staff scattered all around the floor,
+
+204
+00:20:04,120 --> 00:20:06,080
+not the floor, like around the room.
+
+205
+00:20:06,520 --> 00:20:09,920
+And it was just this crazy time of trying to make something out of nothing.
+
+206
+00:20:10,890 --> 00:20:13,270
+And especially in the very early stages,
+
+207
+00:20:13,390 --> 00:20:16,190
+I think investors were attracted to solving a real problem
+
+208
+00:20:16,190 --> 00:20:18,870
+that really mattered and affected a lot of people.
+
+209
+00:20:18,870 --> 00:20:21,810
+And so that was the thing that we really could prove in the early stages
+
+210
+00:20:21,810 --> 00:20:24,310
+was that a lot of people cared about design.
+
+211
+00:20:24,410 --> 00:20:27,350
+A lot of people need to create great content, but didn't have the tools.
+
+212
+00:20:28,270 --> 00:20:31,470
+I'm sure one of the most important things that has carried us through
+
+213
+00:20:31,470 --> 00:20:34,010
+and got us to where we are today has just been sheer determination.
+
+214
+00:20:34,930 --> 00:20:38,910
+I think most people would probably give up before the 100th revision to their pitch deck,
+
+215
+00:20:38,990 --> 00:20:40,830
+before the 100th invest in their pitch too.
+
+216
+00:20:41,310 --> 00:20:44,250
+But it's just you have to believe in what you're doing before anyone else will.
+
+217
+00:20:44,330 --> 00:20:46,290
+And you just have to keep on persisting and pushing through.
+
+218
+00:20:46,930 --> 00:20:48,150
+And it's not easy.
+
+219
+00:20:48,310 --> 00:20:50,230
+There's nothing about starting a company that's easy.
+
+220
+00:20:50,230 --> 00:20:53,270
+It, by its very nature, is going completely against the grain.
+
+221
+00:20:54,190 --> 00:20:55,470
+But it's so worth it.
+
+222
+00:20:55,670 --> 00:20:58,830
+And if you enjoy a challenge, you don't get a better one than a startup.
+
+223
+00:21:01,940 --> 00:21:08,430
+I know the audio is never really ideal with the song.
+
+224
+00:21:08,510 --> 00:21:14,760
+But still, I think we've heard a couple of elements that Melanie spoke about
+
+225
+00:21:14,760 --> 00:21:20,130
+that contributed to the basic idea of her starting Canva.
+
+226
+00:21:21,280 --> 00:21:25,890
+And anything that you had the chance to pick up, what did you notice?
+
+227
+00:21:26,010 --> 00:21:26,730
+What did she say?
+
+228
+00:21:27,450 --> 00:21:28,060
+Yes, please.
+
+229
+00:21:35,880 --> 00:21:43,710
+So her background, she has taught design classes at university, right?
+
+230
+00:21:43,790 --> 00:21:51,010
+And she noticed that while everybody loves design, at least that's what she claims, that it's really hard, right?
+
+231
+00:21:51,090 --> 00:21:58,530
+That's what she said, that the students struggled, but sometimes also the faculty really struggled in dealing with the software.
+
+232
+00:21:58,530 --> 00:22:06,050
+And I guess all of us who also really hate Photoshop would agree on this.
+
+233
+00:22:07,020 --> 00:22:08,560
+Anything else that you picked up?
+
+234
+00:22:08,760 --> 00:22:09,200
+Yes, please.
+
+235
+00:22:17,770 --> 00:22:23,790
+So your colleague now brings up what she said about the persistence of her funding.
+
+236
+00:22:24,490 --> 00:22:26,330
+And this was not in the video.
+
+237
+00:22:26,570 --> 00:22:30,560
+I'm just quickly sharing a story because I think it's hilarious.
+
+238
+00:22:32,380 --> 00:22:41,910
+So Australia is, well, it's a big country, but it's not that large when it comes to population and also like the entrepreneurship scene.
+
+239
+00:22:42,210 --> 00:22:46,210
+And so she really wanted to get access to some of those investors.
+
+240
+00:22:46,210 --> 00:22:51,230
+and then she realized that there was a kite surfing event
+
+241
+00:22:51,230 --> 00:22:54,770
+where there were many investors, entrepreneurs
+
+242
+00:22:54,770 --> 00:22:58,500
+and before she realized about this event
+
+243
+00:22:58,500 --> 00:23:00,740
+she had absolutely no idea of surfing
+
+244
+00:23:00,740 --> 00:23:04,890
+and then because she really wanted to be a part of this
+
+245
+00:23:04,890 --> 00:23:08,110
+she invested also quite a lot of time and effort
+
+246
+00:23:08,110 --> 00:23:12,470
+in getting at least so familiar with surfing
+
+247
+00:23:12,470 --> 00:23:14,850
+that she could comfortably participate in the event
+
+248
+00:23:14,850 --> 00:23:17,390
+and then talk to several investors.
+
+249
+00:23:17,650 --> 00:23:18,870
+So you're absolutely right.
+
+250
+00:23:18,950 --> 00:23:22,150
+I just thought that I would add this fun fact
+
+251
+00:23:22,150 --> 00:23:24,470
+that sometimes meeting people
+
+252
+00:23:24,470 --> 00:23:27,570
+perhaps also means leaving your comfort zone,
+
+253
+00:23:27,750 --> 00:23:29,570
+but leaving your comfort zone in a way
+
+254
+00:23:29,570 --> 00:23:32,530
+that is perhaps not necessarily connected to your business,
+
+255
+00:23:32,530 --> 00:23:34,110
+but just doing activities
+
+256
+00:23:34,110 --> 00:23:36,950
+where you increase your chances of meeting someone.
+
+257
+00:23:38,180 --> 00:23:39,740
+Anything else that you picked up?
+
+258
+00:23:49,030 --> 00:23:51,850
+Did she only speak about students as her customers?
+
+259
+00:23:57,670 --> 00:23:58,050
+Yes, please.
+
+260
+00:24:03,490 --> 00:24:08,700
+Mm-hmm, mm-hmm, mm-hmm.
+
+261
+00:24:09,110 --> 00:24:16,800
+So while she started, I completely agree with your colleague, based on her experiences as an instructor at university,
+
+262
+00:24:16,800 --> 00:24:24,320
+she also saw the potential, well, what if we gave people the power to work on these ideas,
+
+263
+00:24:24,500 --> 00:24:28,260
+and then these people might find different uses to this.
+
+264
+00:24:28,260 --> 00:24:40,020
+So immediately seeing the bigger use case behind just this frustration that she firsthand experienced at the university.
+
+265
+00:24:40,870 --> 00:24:53,050
+So being open to all those different things and then bringing the effort and the commitment and sometimes perhaps this extra mile, leaving your comfort zone.
+
+266
+00:24:53,050 --> 00:25:11,270
+These all can be parts of recognizing opportunities, and in particular, this prior knowledge can play a really important role in which opportunities we see and that others just might not see.
+
+267
+00:25:11,270 --> 00:25:30,640
+And so what we'll now do, and this will actually keep us busy for the rest of the session, we'll build up a model in which we're throwing in step by step another building block that have been associated with opportunity identification.
+
+268
+00:25:30,640 --> 00:25:41,860
+The first one, and I think that was something quite clear in the snippet that we saw from the Canvas story, is knowledge.
+
+269
+00:25:42,400 --> 00:25:45,920
+Now, let's look at this with another example.
+
+270
+00:25:46,560 --> 00:25:51,040
+And I thought that I would bring a technology that now has been around for a while,
+
+271
+00:25:51,300 --> 00:25:57,900
+but where still I think many use cases are being discovered, right?
+
+272
+00:25:57,900 --> 00:26:03,680
+and where perhaps many of you know the one or the other firm
+
+273
+00:26:03,680 --> 00:26:07,960
+that focuses on 3D printing as the technology,
+
+274
+00:26:08,380 --> 00:26:10,580
+but eventually they do many different things.
+
+275
+00:26:11,100 --> 00:26:15,510
+I guess I don't have to explain much around 3D printing.
+
+276
+00:26:16,270 --> 00:26:21,190
+It was discovered at MIT in 1989,
+
+277
+00:26:22,110 --> 00:26:26,310
+and the important part is while at MIT
+
+278
+00:26:26,310 --> 00:26:35,950
+They discovered the basic technology and they realized that they can now, well, as the names say, create material based on a printer.
+
+279
+00:26:36,090 --> 00:26:41,010
+And they realized that this could be, you know, plastic, but also other materials potentially.
+
+280
+00:26:42,030 --> 00:26:46,820
+At first, they didn't really have a commercial application for this.
+
+281
+00:26:47,160 --> 00:26:48,960
+And this is what we often see.
+
+282
+00:26:49,710 --> 00:26:51,050
+And there are great technologies.
+
+283
+00:26:51,230 --> 00:26:55,750
+And I think we have had similar discussions around blockchain.
+
+284
+00:26:55,750 --> 00:27:03,330
+we're now having the same discussions around AI you see there are many things that you can do but
+
+285
+00:27:03,330 --> 00:27:09,460
+there's and there is not just one use case but what's like the best scenario to put it into use
+
+286
+00:27:09,460 --> 00:27:14,070
+we don't know and probably there is no best solution but there are multiple fantastic
+
+287
+00:27:14,070 --> 00:27:24,340
+solutions okay so 3D printing very versatile and now what happened and Scott Shane the guy who you
+
+288
+00:27:24,340 --> 00:27:32,480
+already know from the definition of entrepreneurship from last week, he actually followed now this
+
+289
+00:27:32,480 --> 00:27:41,020
+entire technology and how it found or did not find its way to the market over the next
+
+290
+00:27:41,020 --> 00:27:41,440
+years.
+
+291
+00:27:42,470 --> 00:27:49,960
+And a couple of examples that I just want to provide to you so that you have an idea
+
+292
+00:27:49,960 --> 00:27:58,920
+what happened and how manifold the ventures were started on this. So one was Therix and
+
+293
+00:27:58,920 --> 00:28:09,350
+they focused on truck delivery. They realized that when you're taking medication, then often
+
+294
+00:28:09,350 --> 00:28:15,610
+it is automatically or it's quickly resolved in our stomachs, right? Because of all the acids,
+
+295
+00:28:15,610 --> 00:28:24,910
+it directly goes into the blood so we have a peak of the concentration of the drug but we don't have
+
+296
+00:28:24,910 --> 00:28:31,130
+this long-term effect that we sometimes want to have over time and then you know you can do some
+
+297
+00:28:31,130 --> 00:28:42,190
+coating of pills but this coating it's not as easy or it's not as systematic as you would want it to
+
+298
+00:28:42,190 --> 00:28:49,590
+be. And so Therese thought, well, perhaps we would create such a microstructure by printing pills.
+
+299
+00:28:50,210 --> 00:28:57,730
+And then we have a very effective, like long-term release of active substances in our body. So this
+
+300
+00:28:57,730 --> 00:29:05,650
+was like one idea. Another idea, very different industry, Z-Corp. And when they realized that
+
+301
+00:29:05,650 --> 00:29:12,260
+there are architects and there are industrial engineers who have to make all those models,
+
+302
+00:29:12,260 --> 00:29:15,380
+and probably many of you have already worked with these type of models
+
+303
+00:29:15,380 --> 00:29:18,160
+and you probably have already 3D printed them.
+
+304
+00:29:18,160 --> 00:29:25,680
+But back in the days, right, you really had to find ways of bringing those models together, right?
+
+305
+00:29:25,800 --> 00:29:29,640
+Often, you know, tons of styrofoam and whatnot.
+
+306
+00:29:29,920 --> 00:29:35,120
+And so they said, well, perhaps, you know, we're not actually using the 3D printer,
+
+307
+00:29:35,220 --> 00:29:42,410
+but we are making 3D printers and then selling them to architects, engineers and the like.
+
+308
+00:29:42,430 --> 00:29:48,100
+And now what we've already seen is two very different ideas.
+
+309
+00:29:48,300 --> 00:30:00,120
+And the idea here was that for Therix, the scientists talked to people with a background in the pharmaceutical industry
+
+310
+00:30:00,120 --> 00:30:04,540
+who knew about one specific problem, the problem of drug release.
+
+311
+00:30:05,570 --> 00:30:12,730
+For Z-Corp, they spoke to somebody with experience in industrial design.
+
+312
+00:30:12,730 --> 00:30:29,910
+They even had conversations, not so much with industry experts, but rather with people in the circle, in the friend circle, who said, well, wouldn't it be nice to use this to create like sculptures from photos?
+
+313
+00:30:30,170 --> 00:30:50,080
+And in fact, I think that like in the early 1990s, there were already 10 very different ideas that Scott Shane could follow up on where this one technology just met knowledge on a variety of different problems.
+
+314
+00:30:50,380 --> 00:30:59,850
+And then each problem combined with the technology gave rise to a new opportunity and a completely different idea.
+
+315
+00:30:59,850 --> 00:31:15,840
+Right. I mean, some of them are a little bit more related than others, but I think all of you, you would agree that creating these type of trucks compared to office devices, compared to sculptures, this has nothing to do with each other.
+
+316
+00:31:16,180 --> 00:31:31,090
+Right. And it's almost, you know, it's almost hard to see what is connecting those ideas beyond the technology, because even like the materials you would use for printing will be completely different.
+
+317
+00:31:31,090 --> 00:31:37,630
+So, really important part, some experiences give rise to some opportunities.
+
+318
+00:31:38,590 --> 00:31:42,790
+Sometimes, you know, you also might have just no relevant experience at all.
+
+319
+00:31:42,970 --> 00:31:51,850
+And you cannot really come up with an idea of what you could do with 3D printing or nowadays AI.
+
+320
+00:31:53,060 --> 00:32:01,000
+Do you think from some of the more established companies that sometimes there still is this question mark, right?
+
+321
+00:32:01,040 --> 00:32:03,620
+What is really in it for us in AI, right?
+
+322
+00:32:03,620 --> 00:32:14,060
+and this would be like here no relevant experience no opportunities so it's not that opportunities
+
+323
+00:32:14,060 --> 00:32:22,020
+are just out there independent of us of our knowledge and we'll see in one moment what other
+
+324
+00:32:22,020 --> 00:32:30,440
+components and play a role but opportunities always need to be recognized discovered by a
+
+325
+00:32:30,440 --> 00:32:39,290
+person who a is willing and to recognize it but b also has the chance of finding a solution to a
+
+326
+00:32:39,290 --> 00:32:46,690
+specific problem to remember create value which was our original and definition of opportunities
+
+327
+00:32:46,690 --> 00:32:55,320
+um that's it right so it's really the prior knowledge that shapes if or if not you'll
+
+328
+00:32:55,320 --> 00:33:02,170
+identify specific opportunity um just on 3d printing i think i've already spoken about the
+
+329
+00:33:02,170 --> 00:33:09,490
+Makerspace in our very first session. If now, right now, you know, in your mind there are multiple
+
+330
+00:33:09,490 --> 00:33:16,570
+opportunities opening up based on 3D printing, in our Makerspace we have different types of 3D
+
+331
+00:33:16,570 --> 00:33:26,040
+printers that allow you to create different types of models, well, or prints. As students, you can
+
+332
+00:33:26,040 --> 00:33:34,730
+always apply for access and to the maker space i just wanted to point this out and to you um so
+
+333
+00:33:34,730 --> 00:33:42,590
+what will we do now um you all see well i've already told you that um over the course of
+
+334
+00:33:42,590 --> 00:33:51,520
+this session we'll step by step build up a model and opportunity and recognition but also you have
+
+335
+00:33:51,520 --> 00:33:59,940
+the chance to use those blocks to discover your own ideas. And now those of you who have
+
+336
+00:33:59,940 --> 00:34:07,960
+any chance to write on a tablet, you could go ideally to slide 33 and think about elements
+
+337
+00:34:07,960 --> 00:34:15,720
+of your knowledge. Those of you who don't, very, very old school, Sarah brought some
+
+338
+00:34:15,720 --> 00:34:23,680
+printout of this very table. So those of you who don't have a chance to make notes, I'm also super
+
+339
+00:34:23,680 --> 00:34:32,610
+happy to pass around those tables. So while I'm doing this, you could already start thinking about
+
+340
+00:34:32,610 --> 00:34:38,650
+what is your knowledge, right? I've given you a couple of examples. This could be your studies,
+
+341
+00:34:38,650 --> 00:34:46,850
+this could be jobs, but this can also be hobbies, this can be activities in clubs.
+
+342
+00:34:49,750 --> 00:35:01,730
+You all seem to be the tech folks. I'm just looking around and just wave at me and pass
+
+343
+00:35:01,730 --> 00:35:08,740
+them through perhaps. There you go. And everybody else and you can already, do you mind passing this
+
+344
+00:35:08,740 --> 00:35:19,670
+and everybody else you can already start thinking about elements of knowledge anybody still needing
+
+345
+00:35:19,670 --> 00:35:28,690
+sheets no you know what this is this is really technological advancement when I started doing
+
+346
+00:35:28,690 --> 00:35:35,190
+this I always had to print for each and every student in the lecture hall those sheets and now
+
+347
+00:35:35,190 --> 00:35:43,950
+most of you seem to make digital notes just take like one or two more minutes I know sometimes it's
+
+348
+00:35:43,950 --> 00:35:50,670
+hard to acknowledge all the knowledge that you have, right? But you've already completed a study
+
+349
+00:35:50,670 --> 00:35:59,140
+program. I know many of you have worked or are working. All of you have hobbies. At least I
+
+350
+00:35:59,140 --> 00:36:06,510
+really hope all of you have hobbies. You might be active in a variety of different contexts and
+
+351
+00:36:06,510 --> 00:36:50,560
+circles. Just try to fill a couple of cells because we'll continue working with this table
+
+352
+00:36:50,560 --> 00:36:57,120
+over the course of the session. And towards the end, I'll promise you'll be able to develop
+
+353
+00:36:57,120 --> 00:37:03,360
+some ideas. Perhaps it's not the ideas that you will definitely want to pursue, but I did have
+
+354
+00:37:03,360 --> 00:37:10,180
+students who used this table and came up with an idea. But I'll only tell you about them on the
+
+355
+00:37:10,180 --> 00:38:07,130
+very last slide. Did you manage to include like a couple of ideas, fill a couple of cells? It can
+
+356
+00:38:07,130 --> 00:38:14,050
+really hard to take stock of everything that that you know i'm aware of this but of course you don't
+
+357
+00:38:14,050 --> 00:38:28,370
+have to include everything you know just a couple of examples when i look around i think that many
+
+358
+00:38:28,370 --> 00:38:38,420
+of you are done writing so um now we've spoken about your knowledge we'll now go to the next
+
+359
+00:38:38,420 --> 00:38:47,000
+building block of opportunity identification. And this is now not what you know, but rather
+
+360
+00:38:47,000 --> 00:38:54,500
+who you know and the role of networks. And I thought that I would bring to the classroom
+
+361
+00:38:54,500 --> 00:39:03,240
+some representative data. It is a bit dated, but still it's some of the best data that we do have
+
+362
+00:39:03,240 --> 00:39:07,420
+on early-stage entrepreneurship that is out there.
+
+363
+00:39:07,840 --> 00:39:09,900
+This is the PSED data set,
+
+364
+00:39:10,000 --> 00:39:12,060
+so the Panel Study of Entrepreneurial Dynamics.
+
+365
+00:39:12,400 --> 00:39:16,480
+You'll actually see data from this big panel
+
+366
+00:39:16,480 --> 00:39:20,140
+later in the lecture as well
+
+367
+00:39:20,140 --> 00:39:21,660
+when we speak about entrepreneurial teams.
+
+368
+00:39:22,300 --> 00:39:25,180
+And here they try to get an idea
+
+369
+00:39:25,180 --> 00:39:30,170
+where entrepreneurs, nascent entrepreneurs,
+
+370
+00:39:30,590 --> 00:39:32,350
+got their inspiration from.
+
+371
+00:39:32,350 --> 00:39:54,470
+And, you know, consistent with what we've just discussed here in Lightblue, yes, it is industry experience, it is knowledge about technologies, but what this also highlights is there is family and friends, there are potential customers, and to a lesser extent, suppliers and distributors, as well as investors.
+
+372
+00:39:54,470 --> 00:40:13,950
+So it's not just what we know, as I've said, but it's also people around us, stakeholders, if you take a very, very broad definition of who your stakeholders could be, can also shape the ideas that you come up with.
+
+373
+00:40:13,950 --> 00:40:20,820
+And now when we take a look into who are the people surrounding us and what do they typically
+
+374
+00:40:20,820 --> 00:40:27,710
+provide, I thought that we would perhaps first make a distinction that some of you might
+
+375
+00:40:27,710 --> 00:40:32,470
+have heard of before, others not, so that we're all on the same page.
+
+376
+00:40:32,530 --> 00:40:34,530
+I thought I would introduce this first.
+
+377
+00:40:34,650 --> 00:40:38,710
+And this is the distinction between weak ties and strong ties.
+
+378
+00:40:39,450 --> 00:40:48,710
+Weak ties are probably rather acquaintances, people you know a bit but you hardly know.
+
+379
+00:40:48,830 --> 00:40:52,330
+Those are people, you know, you met rather infrequently.
+
+380
+00:40:53,050 --> 00:40:56,090
+This could be, you know, former colleagues.
+
+381
+00:40:56,090 --> 00:41:04,090
+This could be people you went to school with but are not really in an intense contact anymore.
+
+382
+00:41:04,730 --> 00:41:09,050
+So people to whom you are connected but the connection is not really substantial.
+
+383
+00:41:09,550 --> 00:41:17,250
+And in contrast to this, there are strong ties who are like close relationships, very trust-based.
+
+384
+00:41:17,370 --> 00:41:19,780
+These are often family members.
+
+385
+00:41:20,600 --> 00:41:28,930
+These are often friends who we have, but, you know, friends in an understanding of not the friends you have on social media,
+
+386
+00:41:28,930 --> 00:41:40,200
+but actual friends who you could call and ask to help when you move or to call when you're feeling down and you want to have a conversation with them.
+
+387
+00:41:41,150 --> 00:41:42,810
+So this is an important distinction.
+
+388
+00:41:43,770 --> 00:41:49,090
+By the way, and this is why I feel that many of you might know
+
+389
+00:41:49,090 --> 00:41:51,650
+the distinction between weak and strong ties.
+
+390
+00:41:52,150 --> 00:41:56,040
+There has been a couple of decades ago already,
+
+391
+00:41:56,600 --> 00:42:01,280
+like one of the revolutionary studies in management that says
+
+392
+00:42:01,280 --> 00:42:06,720
+the power of weak ties, that said in particular when you're trying to get a job,
+
+393
+00:42:07,040 --> 00:42:10,740
+it's often the weak ties that help you to find one,
+
+394
+00:42:11,020 --> 00:42:17,260
+to the strong ties. Why? Because the weak ties often then spread out to different networks
+
+395
+00:42:17,260 --> 00:42:24,420
+that are not closely related to you because often they might have information that you don't have
+
+396
+00:42:24,420 --> 00:42:30,680
+because with the strong ties often we have an overlap in information that we share.
+
+397
+00:42:31,110 --> 00:42:36,490
+Okay, but now how does this look like for entrepreneurs? What role do weak ties play
+
+398
+00:42:36,490 --> 00:42:46,230
+and strong ties. I mean, yes, weak ties also are really relevant, consistent with our insights from
+
+399
+00:42:46,230 --> 00:42:53,230
+the world of dependent employment managers in established companies. They can provide
+
+400
+00:42:53,230 --> 00:42:59,050
+informational support. This is what I just meant, that often they have access to information that
+
+401
+00:42:59,050 --> 00:43:05,390
+you don't have because you don't hang out all the time. You're not in the same circles, but they have
+
+402
+00:43:05,390 --> 00:43:12,860
+their own networks and they can provide you know with advice and suggestions and these could be you
+
+403
+00:43:12,860 --> 00:43:22,280
+know mentors people in in a business network fellow entrepreneurs people in industry and we often have
+
+404
+00:43:22,280 --> 00:43:28,600
+entrepreneurs who tell us how important for them it is to go to trade shows and it's obviously not
+
+405
+00:43:28,600 --> 00:43:35,380
+because they all meet their closest friends there but rather to go into this area to have some
+
+406
+00:43:35,380 --> 00:43:42,960
+contacts in industries to get a better idea of what problems are currently really pressing
+
+407
+00:43:42,960 --> 00:43:50,600
+in a specific industry. And then what can weak ties also do? They can give you support with
+
+408
+00:43:50,600 --> 00:43:57,120
+respect to your own evaluation of how you're doing, which is often referred to as appraisal
+
+409
+00:43:57,120 --> 00:44:04,960
+support. So they can give you feedback, help you to adjust the evaluation of your idea,
+
+410
+00:44:04,960 --> 00:44:11,020
+but perhaps also of you yourself and how you present yourselves so these could be educators
+
+411
+00:44:11,020 --> 00:44:18,140
+coaches but maybe also other entrepreneurs incubator accelerator managers because often
+
+412
+00:44:18,140 --> 00:44:26,680
+people who you know but you know you're not best friends with they sometimes are more open
+
+413
+00:44:26,680 --> 00:44:33,440
+more honest they'll not tell you oh when you present you're always adorable like hopefully
+
+414
+00:44:33,440 --> 00:44:40,870
+all of our moms do, but it's more that they will say, you know, but you're way too nervous,
+
+415
+00:44:41,090 --> 00:44:48,250
+emotional. They are just much better at seeing us in an objective way without those layers of
+
+416
+00:44:48,250 --> 00:44:54,370
+a complex relationship. But now having told you how important weak ties are, you might wonder,
+
+417
+00:44:54,370 --> 00:45:02,660
+but now what about the strong ties? What we know, and this is a case that is particularly relevant
+
+418
+00:45:02,660 --> 00:45:10,200
+in entrepreneurship and less so in established companies when you're in a managerial role is
+
+419
+00:45:10,200 --> 00:45:18,890
+the actual instrumental support so that they really help you you know um i hear this all the
+
+420
+00:45:18,890 --> 00:45:26,370
+time um before the holidays when you want to send out cards to all your stakeholders then it's often
+
+421
+00:45:26,370 --> 00:45:32,190
+not just you doing it but it might be also your significant other who helps you doing those cards
+
+422
+00:45:32,190 --> 00:46:02,860
+It might be that your significant other helps you with the web page or they will just put together a brochure or a flyer or sometimes also, you know, your siblings or your parents, they just provide additional actual labor for your startup, which is very well imaginable in the context of the informal structures of a startup, which is perhaps less imaginable in the context of a startup.
+
+423
+00:46:02,880 --> 00:46:09,880
+established companies at least i've never heard um ceos of public companies that they ask their
+
+424
+00:46:09,880 --> 00:46:15,680
+spouses to help them sending out christmas cards right whereas this might very well be the case
+
+425
+00:46:15,680 --> 00:46:26,410
+in a startup money i've put this here and obviously there are also um uh financial support
+
+426
+00:46:26,410 --> 00:46:36,120
+systems on this side but often like the first couple of thousand euros that your company might
+
+427
+00:46:36,120 --> 00:46:44,880
+need we we always often say they come from the three f's family friends and fools um who provide
+
+428
+00:46:44,880 --> 00:46:53,240
+you with support and um one of the one of the founders who i had in the classroom um a couple
+
+429
+00:46:53,240 --> 00:46:59,660
+of years ago he is the founder of the company or the startup well now not startup anymore that
+
+430
+00:46:59,660 --> 00:47:03,760
+some of you in particular the german-speaking ones you might know this
+
+431
+00:47:03,760 --> 00:47:13,380
+brew barrel in english they provide diy kegs where you can brew at home and i'll tell you a little
+
+432
+00:47:13,380 --> 00:47:18,880
+bit more about the business model because i think they made a very interesting pivot in two weeks
+
+433
+00:47:18,880 --> 00:47:26,750
+from now um but dominic one of the founders he always says the hardest hardest pitch he ever
+
+434
+00:47:26,750 --> 00:47:36,460
+had to do to get some money was asking his grandmother um so um yeah they um can provide
+
+435
+00:47:36,460 --> 00:47:46,070
+support um they uh can volunteer um and um there are even studies on the role of spouses
+
+436
+00:47:46,070 --> 00:47:53,740
+for entrepreneurs and making the business work and I guess all of you who have a background in
+
+437
+00:47:53,740 --> 00:48:01,020
+a family business in particular when it's a small family business you also might know this right
+
+438
+00:48:01,020 --> 00:48:06,820
+that and sometimes on the weekend it's like the entire family and you're not going on an excursion
+
+439
+00:48:06,820 --> 00:48:14,020
+but you're actually going to your parents shop and and helping out there and then and this is
+
+440
+00:48:14,020 --> 00:48:25,680
+something that often, my impression is that my very young, very confident, often also more
+
+441
+00:48:25,680 --> 00:48:31,580
+man-dominated entrepreneurs underestimate, but which you really shouldn't underestimate,
+
+442
+00:48:32,020 --> 00:48:38,540
+is the role of emotional support. Being an entrepreneur, yes, I mean, you can get from
+
+443
+00:48:38,540 --> 00:48:43,240
+me also all the excitement about being an entrepreneur, but it can also be stressful.
+
+444
+00:48:43,240 --> 00:48:51,430
+it is this emotional roller coaster and you sometimes just might feel very lonely yes you
+
+445
+00:48:51,430 --> 00:48:57,110
+might have co-founders but in particular when you do have a conflict with them or when you don't
+
+446
+00:48:57,110 --> 00:49:05,970
+want to share your own anxiety with people from your professional world then the emotional support
+
+447
+00:49:05,970 --> 00:49:13,390
+really matters a lot and that you know you have your mom and she says you're adorable and no matter
+
+448
+00:49:13,390 --> 00:49:21,110
+how you present, you're always adorable, right? So this is something that we typically get from
+
+449
+00:49:21,110 --> 00:49:28,500
+the strong ties and typically don't get from the weak tie. So our networks really matter. And this
+
+450
+00:49:28,500 --> 00:49:34,600
+is why the second column of the table that you've just worked with now deals with your social
+
+451
+00:49:34,600 --> 00:49:42,080
+network. And again, I want you now to fill out a couple of cells by thinking about who do you know,
+
+452
+00:49:42,080 --> 00:49:51,090
+who might help in one way or another but you don't need to already assign resources specific roles
+
+453
+00:49:51,090 --> 00:49:57,010
+to those people so is it perhaps parents or siblings or other family members is it friends
+
+454
+00:49:57,010 --> 00:50:05,230
+colleagues your neighbors other students professors um just think about people who you know
+
+455
+00:50:05,230 --> 00:50:12,910
+and put them in the column and they don't have to match this column so you just put a list of people
+
+456
+00:50:12,910 --> 00:50:20,270
+who you know who might be able in you know all those different ways and to support you
+
+457
+00:50:20,270 --> 00:52:00,310
+and your ideas can also be people from hobbies from clubs okay so my impression standing here
+
+458
+00:52:00,310 --> 00:52:07,900
+looking at you is that most of you have now written down a couple of people in your network
+
+459
+00:52:07,900 --> 00:52:19,830
+Then we'll look into another factor that plays an important role in our recognition of opportunities.
+
+460
+00:52:20,270 --> 00:52:26,830
+And to do that, I first want to give you an example where we need to travel back in time.
+
+461
+00:52:27,310 --> 00:52:37,470
+And now this is an example where we first will look into knowledge, but then we'll also look into what do you need beyond knowledge.
+
+462
+00:52:37,470 --> 00:53:02,720
+So we're traveling to the mid 70s. We're traveling to Japan. We're traveling to Sony. And Sony at this stage has developed the technology behind the compact disc, which back then, I mean, now we've spoken about this when we've discussed Schumpeter and we've spoken about different ways of how you can listen to music.
+
+463
+00:53:04,720 --> 00:53:10,200
+And now, of course, we consume music much more in a digital version.
+
+464
+00:53:10,580 --> 00:53:13,240
+But back then, this was a great idea.
+
+465
+00:53:13,420 --> 00:53:17,540
+But then Sony said, oh, no, this is nothing for us.
+
+466
+00:53:18,000 --> 00:53:24,700
+It's really not viable to put 18 hours of music on one disc.
+
+467
+00:53:25,770 --> 00:53:32,630
+Now I see some of your puzzled faces because probably you also now start wondering, why
+
+468
+00:53:32,630 --> 00:53:34,130
+18 hours?
+
+469
+00:53:34,130 --> 00:53:35,850
+Where does this come from?
+
+470
+00:53:35,890 --> 00:53:45,570
+right now the problem was is that zoni back in the days the only shape that they knew that would
+
+471
+00:53:45,570 --> 00:53:53,480
+include music was the lp record and i know many of you don't really have experiences with lp records
+
+472
+00:53:53,480 --> 00:54:02,220
+anymore but if you think of the size of it and now if you transform this into a compact disc
+
+473
+00:54:02,220 --> 00:54:10,650
+working with the laser for the compact disc well then what you'll be getting is 18 hours of music
+
+474
+00:54:10,650 --> 00:54:20,100
+and they thought oh this doesn't make any sense and for them it was really hard to think of
+
+475
+00:54:20,100 --> 00:54:28,470
+a round thing you can put music on that has a different shape than the LP record and to come up
+
+476
+00:54:28,470 --> 00:54:38,850
+with a much smaller and compact disc so highly skilled developers were restricted by the
+
+477
+00:54:38,850 --> 00:54:46,850
+knowledge that they had at hand and this knowledge was well this is the size of these type of discs
+
+478
+00:54:46,850 --> 00:54:54,850
+right and so sometimes while knowledge can be very helpful to think about potential opportunities
+
+479
+00:54:54,850 --> 00:55:02,590
+our knowledge and in particular our insights of how this has been done before can also really
+
+480
+00:55:02,590 --> 00:55:09,470
+restrict our approaches to new things. And I guess all of you, you've heard this, you have to think
+
+481
+00:55:09,470 --> 00:55:15,850
+outside the box, right? That's like a common phrase and this often is really needed to break
+
+482
+00:55:15,850 --> 00:55:24,410
+out of those patterns. And so what we actually need to move beyond insights generated by knowledge
+
+483
+00:55:24,410 --> 00:55:33,490
+is creativity and so this is the next factor in our model of opportunity identification
+
+484
+00:55:33,490 --> 00:55:42,650
+yes we have to build on things that we already know people who we already know but then this
+
+485
+00:55:42,650 --> 00:55:50,760
+is the art of entrepreneurship of bringing them together in novel ways and i told you we're
+
+486
+00:55:50,760 --> 00:55:57,920
+university. So there is no concept without a proper definition also, so that we are on the
+
+487
+00:55:57,920 --> 00:56:05,260
+same page with our understanding of what creativity really is. So creativity is a generation of ideas
+
+488
+00:56:05,260 --> 00:56:14,940
+inside solutions that are both novel and potentially useful. Useful is part of at least
+
+489
+00:56:14,940 --> 00:56:23,340
+like the academic definition of creativity useful does not necessarily mean making money out of it
+
+490
+00:56:23,340 --> 00:56:32,200
+right and when you think of us as human beings when you think of the arts right then often it's
+
+491
+00:56:32,200 --> 00:56:39,720
+not that art is created to to generate money but this seems to be something that is quite unique
+
+492
+00:56:39,720 --> 00:56:50,730
+to us as human beings to also enjoy ecstatic impressions compared to most animals. So useful
+
+493
+00:56:50,730 --> 00:56:56,610
+could also be for our own enjoyment, not necessarily in the sense of being profitable.
+
+494
+00:56:57,630 --> 00:57:05,350
+Creativity can come in different forms. Creativity can be distinguished into a reactive form of
+
+495
+00:57:05,350 --> 00:57:13,450
+creativity and a proactive form so reactive is much more when you're facing a problem and you
+
+496
+00:57:13,450 --> 00:57:20,570
+need to come up with solutions to solve this but creativity can also be much more forward-oriented
+
+497
+00:57:20,570 --> 00:57:28,130
+and really proactive coming up with something completely novel that the world has not seen
+
+498
+00:57:28,130 --> 00:57:32,290
+that does not necessarily address a problem that is out there,
+
+499
+00:57:32,530 --> 00:57:35,800
+but rather creates a new need, right?
+
+500
+00:57:36,020 --> 00:57:39,100
+And I guess, you know, if all of you now check your pockets,
+
+501
+00:57:39,300 --> 00:57:45,660
+probably 99% of this room would have a smartphone with them today.
+
+502
+00:57:46,660 --> 00:57:50,340
+However, before the smartphone was out,
+
+503
+00:57:50,820 --> 00:57:53,920
+this was just not an idea that even existed, right?
+
+504
+00:57:53,980 --> 00:57:57,240
+And so we can be proactive in a sense that we say,
+
+505
+00:57:57,240 --> 00:58:03,380
+well there is quite a lot of technology around us like the computer, the internet, the phone
+
+506
+00:58:03,380 --> 00:58:10,580
+and now we'll combine it so that you can carry a mini version of a computer around you all day and
+
+507
+00:58:10,580 --> 00:58:20,160
+watch cat videos or whatever you do. So and this idea of looking into the future what might be
+
+508
+00:58:20,160 --> 00:58:27,940
+out there is also of course a form of creativity. Creativity can involve convergent and divergent
+
+509
+00:58:27,940 --> 00:58:35,580
+thinking so it can be follow a creativity can follow like logics building on this previous
+
+510
+00:58:35,580 --> 00:58:47,720
+knowledge generating more of the same but creativity can also be much more divergent
+
+511
+00:58:47,720 --> 00:58:53,980
+where it's much more about this intuition gut feeling a little bit even of irrationality where
+
+512
+00:58:53,980 --> 00:59:02,740
+you leave those established territories of your knowledge, right? As we've seen in the case of
+
+513
+00:59:02,740 --> 00:59:09,520
+Sony, sometimes this is really hard, in particular because we are often trained in convergent
+
+514
+00:59:09,520 --> 00:59:17,160
+thinking. So doing more of the same and perhaps, you know, you know this saying when you have a
+
+515
+00:59:17,160 --> 00:59:23,520
+hammer, everything looks like a nail, right? So that you try to put solutions that have worked
+
+516
+00:59:23,520 --> 00:59:31,430
+for you in the past to new problems and very often this is not just sufficient but this is
+
+517
+00:59:31,430 --> 00:59:37,760
+the satisfactory outcome but sometimes you know we have to leave this and this is hard
+
+518
+00:59:37,760 --> 00:59:45,190
+this divergent thinking but now what is the good part about creativity creativity can be trained
+
+519
+00:59:45,190 --> 00:59:50,770
+and I know we'll have probably lots of people here in the room who say well create I consider
+
+520
+00:59:50,770 --> 00:59:58,290
+myself as a creative person, this is great. But even if you feel that you're not a creative person
+
+521
+00:59:58,290 --> 01:00:05,570
+yet, creativity can really be trained. And more importantly, there are even specific techniques
+
+522
+01:00:05,570 --> 01:00:13,950
+to creativity that you can help to develop new ideas. And what I'll do now is walk you through
+
+523
+01:00:13,950 --> 01:00:20,690
+different approaches to creativity. And the first one, conceptual combination. In one moment,
+
+524
+01:00:20,690 --> 01:00:27,810
+You can even try it out in the classroom and come up with quick ideas, hopefully.
+
+525
+01:00:28,570 --> 01:00:33,160
+But first, let's take a look what conceptual combination actually means.
+
+526
+01:00:33,520 --> 01:00:42,260
+The idea behind conceptual combination is if you combine different concepts, and I'll speak about those concepts in one moment.
+
+527
+01:00:42,260 --> 01:00:49,220
+if you combine them, put them together, just by putting them together, this will develop
+
+528
+01:00:49,220 --> 01:00:58,370
+meaning in your own mind that allows you to come up with new ideas. And this has even more potential
+
+529
+01:00:58,370 --> 01:01:05,970
+when those concepts seem to be in tension. So when you put together two concepts or more concepts
+
+530
+01:01:05,970 --> 01:01:12,390
+that just don't really seem to match, that might even contradict each other, you can come up with
+
+531
+01:01:12,390 --> 01:01:19,350
+completely new ideas that then well in our case in these examples might even
+
+532
+01:01:19,350 --> 01:01:26,000
+address very different customer groups so first example the notion of
+
+533
+01:01:26,000 --> 01:01:33,960
+affordable luxury this was first a notion that was used in an advertisement
+
+534
+01:01:33,960 --> 01:01:40,980
+campaign by by a car manufacturer and affordable luxury is a contradiction
+
+535
+01:01:40,980 --> 01:01:47,840
+right the definition of luxury is that it shouldn't be affordable but now when you bring
+
+536
+01:01:47,840 --> 01:01:55,000
+those two things together right i guess that we can get an idea of how should a car look like how
+
+537
+01:01:55,000 --> 01:02:01,760
+should a car feel like and what should it cost when it's branded with affordable luxury you can
+
+538
+01:02:01,760 --> 01:02:10,850
+develop the same idea with jewelry with watches with furniture right and this then has lots of
+
+539
+01:02:10,850 --> 01:02:18,230
+different implications of how you're developing a product. Next contradiction, healthy fast food,
+
+540
+01:02:18,230 --> 01:02:26,730
+right? Fast food is mainly convenient. Typically, we wouldn't consider fast food to be really
+
+541
+01:02:26,730 --> 01:02:33,700
+healthy. But then people have started to think about this approach to fast food. It's highly
+
+542
+01:02:33,700 --> 01:02:42,740
+standardized. It's very easy. Even if you are in a foreign city, you know what the menu will
+
+543
+01:02:42,740 --> 01:02:50,660
+say it's easy to place your order you'll get precisely what you've ordered but well fast food
+
+544
+01:02:50,660 --> 01:02:56,860
+unfortunately for those of us who who more look into our own health and it's probably not the
+
+545
+01:02:56,860 --> 01:03:03,360
+right choice right even if you knew what you would get um at at like a mcdonald's restaurant that's
+
+546
+01:03:03,360 --> 01:03:10,560
+probably not what you want to have and this actually opened up um quite a big gap for um
+
+547
+01:03:10,560 --> 01:03:17,760
+players like um in germany this would be like dean and david and many of the other um well
+
+548
+01:03:17,760 --> 01:03:26,000
+fast food restaurants that still try to offer rather comparably healthy options and interestingly
+
+549
+01:03:26,000 --> 01:03:33,440
+um when they came to the market also mcdonald's felt the need to address um these target groups
+
+550
+01:03:33,440 --> 01:03:42,040
+and now you can find way more salads and foods for kids as alternative options.
+
+551
+01:03:42,440 --> 01:03:46,380
+But again, you see bringing together concepts that don't really seem to match,
+
+552
+01:03:47,370 --> 01:03:51,130
+different approach, different ideas, perhaps even different firms.
+
+553
+01:03:51,910 --> 01:03:56,520
+Eventually, the concept of clamping brings together, again,
+
+554
+01:03:56,680 --> 01:04:01,470
+concepts that I guess for most of us are not really well connected.
+
+555
+01:04:01,840 --> 01:04:02,920
+What is clamping?
+
+556
+01:04:02,920 --> 01:04:06,960
+It's a mixture between clamor and camping.
+
+557
+01:04:07,330 --> 01:04:11,750
+Not sure how you go camping.
+
+558
+01:04:12,110 --> 01:04:15,750
+Typically, I'd say camping is not really glamorous, right?
+
+559
+01:04:15,890 --> 01:04:20,330
+And you're in an age where probably it's completely okay to sleep on the floor.
+
+560
+01:04:20,770 --> 01:04:22,970
+Just wait for like 10 more years.
+
+561
+01:04:23,370 --> 01:04:25,190
+You'll notice this in your back.
+
+562
+01:04:25,330 --> 01:04:25,870
+Believe me.
+
+563
+01:04:25,870 --> 01:04:37,270
+Now, the idea of clamping is to bring together the five-star resort experience and the camping experience.
+
+564
+01:04:37,750 --> 01:04:42,590
+So you'll sleep in tents, yes, but the tents might look like this, right?
+
+565
+01:04:42,630 --> 01:04:44,890
+You have a very comfortable bed.
+
+566
+01:04:45,190 --> 01:04:47,850
+You'll have a fully equipped bathroom.
+
+567
+01:04:47,850 --> 01:04:57,170
+There might be a chef preparing your food and it's not just you, you know, doing some sort of a casserole dish on one plane.
+
+568
+01:04:57,770 --> 01:05:08,090
+But then still you can go hiking, you just carry like your day pack and all your luggage will already be brought to the next resort like this, right?
+
+569
+01:05:08,090 --> 01:05:18,110
+And this now has been very appealing to tourists who feel that they are still young while perhaps not being that young.
+
+570
+01:05:18,330 --> 01:05:35,330
+Or just for people who enjoy the experience, you know, of going out at night from the tent and seeing all the stars in the sky, but who also enjoy the five stars for their hotel night.
+
+571
+01:05:35,330 --> 01:05:42,590
+so this is the idea behind conceptual combination you bring stuff together and then you wonder what
+
+572
+01:05:42,590 --> 01:05:48,790
+can emerge from those concepts and what does it mean to you and and because this can be a very
+
+573
+01:05:48,790 --> 01:05:56,980
+powerful technique i now suggest that we all try it out so you'll bring you'll take at least two of
+
+574
+01:05:56,980 --> 01:06:03,600
+those concepts you'll bring them together say sushi and train and now you start thinking about
+
+575
+01:06:03,600 --> 01:06:11,630
+what is a sushi train which type of an opportunity could a sushi train be is it a train in which i
+
+576
+01:06:11,630 --> 01:06:19,940
+can enjoy sushi is it a train that carries sushi that goes from table to table well it's it's your
+
+577
+01:06:19,940 --> 01:06:26,060
+decision and feel free to talk to your neighbor or your neighbors bringing together concepts and
+
+578
+01:06:26,060 --> 01:06:33,180
+just start associating between those concepts and i'll give you two minutes and then we'll see who
+
+579
+01:06:33,180 --> 01:09:56,300
+has the most creative idea in the room. Okay. I can see quite some lively discussions and
+
+580
+01:09:56,300 --> 01:10:04,060
+gesturings with hands. Anybody wants to share their ideas and tell us with which concepts you've
+
+581
+01:10:04,060 --> 01:10:38,000
+worked and what you've come up with? Yes, please. As a very passionate reader, I would so love to
+
+582
+01:10:38,000 --> 01:10:43,200
+have an armchair with the bookshelf already integrated and you know when i'm done with the
+
+583
+01:10:43,200 --> 01:10:53,640
+one book then i would immediately get the next one i love the idea any other ideas yes please
+
+584
+01:10:53,640 --> 01:11:06,950
+yep yeah i mean you you still get them as merch right um so your your colleague suggested to
+
+585
+01:11:06,950 --> 01:11:13,750
+include a flash drive into a watch and then she pointed out that perhaps um flash drives are not
+
+586
+01:11:13,750 --> 01:11:20,790
+used as much anymore but perhaps you know it could be something cool to add uh to connect uh
+
+587
+01:11:20,790 --> 01:11:42,320
+to to a computer thank you so much other ideas yes please okay wow so it's clamping brought to
+
+588
+01:11:42,320 --> 01:11:50,000
+the fishing experience so you're not there in those very uncomfortable uh foldable chairs but
+
+589
+01:11:50,000 --> 01:11:56,080
+rather this comfy armchair and perhaps you know why not having the fish brought to you why should
+
+590
+01:11:56,080 --> 01:12:02,760
+you know you worry about them awesome idea and and I do guess there are a couple of perhaps you
+
+591
+01:12:02,760 --> 01:12:10,840
+know elderly gentlemen who would you know with with lumbago they might very much enjoy um this
+
+592
+01:12:10,840 --> 01:12:17,520
+experience yeah you're now laughing but you know wait for a couple of decades um and then you very
+
+593
+01:12:17,520 --> 01:12:27,140
+much appreciate the comfortable chair um further last ideas that you want to share no not yet I
+
+594
+01:12:27,140 --> 01:12:36,020
+just uh came up with a couple of uh pictures uh that i found um and then i thought i would also
+
+595
+01:12:36,020 --> 01:12:43,460
+want to point out that we've spoken about creativity as uh being novel but of course
+
+596
+01:12:43,460 --> 01:12:51,550
+it's not necessarily always and useful and um just and bear in mind that this is not like a
+
+597
+01:12:51,550 --> 01:12:57,660
+strange ai generated photo but this is what um this brand so this is a very
+
+598
+01:12:58,320 --> 01:13:04,400
+famous german chocolate brand and what they have put out for april fool's day
+
+599
+01:13:04,960 --> 01:13:13,310
+um for a couple of years which i thought was it was a hilarious campaign again joining different
+
+600
+01:13:13,310 --> 01:13:22,240
+ideas but probably also pretty disgusting okay so we've spoken about conceptual combinations
+
+601
+01:13:22,240 --> 01:13:31,620
+combinations there are more ways to think about creativity and if you remember the
+
+602
+01:13:31,620 --> 01:13:38,140
+explanations that I've given you around creativity you might remember that we've spoken about
+
+603
+01:13:38,140 --> 01:13:48,050
+convergent and divergent forms of creativity. Often what we do see is this notion of looking
+
+604
+01:13:48,050 --> 01:13:55,500
+into problem solutions in one domain and then taking those solutions into another domain.
+
+605
+01:13:55,500 --> 01:14:05,870
+And very often humans, I guess often engineers, have just looked into nature and have tried to
+
+606
+01:14:05,870 --> 01:14:16,840
+understand how are things working in nature? How has this been solved? And then is this perhaps
+
+607
+01:14:16,840 --> 01:14:26,640
+an idea also for our technologies? And now you see this eagle here, right? And we know many
+
+608
+01:14:26,640 --> 01:14:32,640
+cool stories about eagles. I'm not speaking about any of them. I'm perhaps speaking about a very
+
+609
+01:14:32,640 --> 01:14:42,640
+boring feature of eagles. It's not how well they're able to spot things or how great they
+
+610
+01:14:42,640 --> 01:14:49,570
+are in flying. Today I want to speak about gliding. So they are not just great because they can fly
+
+611
+01:14:49,570 --> 01:14:56,630
+fast and whatnot, but it's also that they are pretty efficient because they can glide through
+
+612
+01:14:56,630 --> 01:15:07,570
+the air for quite a long time without needing too much energy. And when you look at eagles in
+
+613
+01:15:07,570 --> 01:15:13,670
+more detail, and when you look in particular at their wings, you can see that those wings
+
+614
+01:15:13,670 --> 01:15:23,020
+include those little winglets that make this gliding so efficient. And now when you look at
+
+615
+01:15:23,020 --> 01:15:31,100
+some planes you'll also see that a similar feature has been included in the wings of a plane and I
+
+616
+01:15:31,100 --> 01:15:38,560
+think they even call it a winglet like they do for the eagles just also to make not all types of
+
+617
+01:15:38,560 --> 01:15:46,800
+planes obviously but some of them allowing them to glide efficiently. The next example I think
+
+618
+01:15:46,800 --> 01:15:56,080
+that's always a great example in fall when we go for those nice walks. And the person I want to
+
+619
+01:15:56,080 --> 01:16:03,220
+tell you about also really enjoyed going for walks. And in particular, he really enjoyed taking
+
+620
+01:16:03,220 --> 01:16:13,320
+his dogs on walks with him. But when he came home with his dog, then he always noted that the belly
+
+621
+01:16:13,320 --> 01:16:21,910
+of the dog was uh full of full of those purrs actually it's really hard to see not sure why
+
+622
+01:16:21,910 --> 01:16:26,560
+but but i i guess you all are all of you have seen purrs before right and you might have had them
+
+623
+01:16:26,560 --> 01:16:32,680
+attached to to your coats or you know if you have a dog um that's that's a pretty common problem
+
+624
+01:16:32,680 --> 01:16:42,910
+okay now if you ever had tried to remove those um purrs from the fur of a dog then you might
+
+625
+01:16:42,910 --> 01:16:50,370
+have realized it's really hard right they tend to stick um now when you look at this in the
+
+626
+01:16:50,370 --> 01:16:59,050
+microscope you see that there are actually little hooks and this then gave rise to the idea of the
+
+627
+01:16:59,050 --> 01:17:06,670
+velcro which actually functions in exactly the same way as a purse stick to the fur of a dog or
+
+628
+01:17:06,670 --> 01:17:14,430
+to our codes, allows you to put clothes to the Velcro layer.
+
+629
+01:17:15,860 --> 01:17:21,040
+And the next example, I guess, again, you know, this is like a fall-inspired slide almost.
+
+630
+01:17:21,690 --> 01:17:26,080
+I'm already apologizing now for everyone who thinks this is disgusting.
+
+631
+01:17:26,540 --> 01:17:31,780
+They have all the right in the world to say that spiders are disgusting, and I'll now
+
+632
+01:17:31,780 --> 01:17:33,920
+take it to the next level.
+
+633
+01:17:34,650 --> 01:17:35,530
+Just imagine.
+
+634
+01:17:35,530 --> 01:17:40,710
+and and you know you can also just not listen right now but just imagine for those of you who
+
+635
+01:17:40,710 --> 01:17:47,370
+feel comfortable um taking a walk through the woods right and it's fantastic and there is
+
+636
+01:17:47,370 --> 01:17:53,930
+sunlight and all the colorful leaves and you walk around through the forest and suddenly it's like
+
+637
+01:17:53,930 --> 01:18:04,480
+and what do you have in your face a spider sweat oh my god how disgusting and what you might notice
+
+638
+01:18:04,480 --> 01:18:13,780
+is that it looks so fragile. It almost looks elegant, I'd say. But when you ever had the very
+
+639
+01:18:13,780 --> 01:18:21,610
+unpleasant experience of walking into a spider's web, you've realized how robust this is, right?
+
+640
+01:18:22,850 --> 01:18:29,020
+Okay, not many people have shared this experience. Lucky you. But now you just have to believe me,
+
+641
+01:18:29,020 --> 01:18:36,500
+it's incredibly robust. And why is that? Because these webs consist of a very specific
+
+642
+01:18:36,500 --> 01:18:42,720
+protein structure. And now when you look at this protein structure, you can actually take it
+
+643
+01:18:42,720 --> 01:18:53,090
+and use it for tissue. And this is what Amsilk, one of TUM's, well, earlier startups or spinoffs,
+
+644
+01:18:53,090 --> 01:19:00,610
+has done and this has many advantages to produce this type of tissue it's really light right it's
+
+645
+01:19:00,610 --> 01:19:06,690
+almost as delicate or looks as delicate as a spider's web it feels i mean it feels very much
+
+646
+01:19:06,690 --> 01:19:15,090
+like silk actually but you can use it for medical purposes where you need tissue but they also offer
+
+647
+01:19:15,090 --> 01:19:26,220
+now their tissues to the fashion industry to the car industry and because it's a very elegant very
+
+648
+01:19:26,220 --> 01:19:33,660
+light type of tissue and and the overall structure and the way how they construct the structure
+
+649
+01:19:33,660 --> 01:19:42,700
+well indeed has been inspired inspired that was a Freudian slip by the web of spiders and this
+
+650
+01:19:42,700 --> 01:19:50,540
+protein folding structure. So it can be incredibly efficient to check how have others, you know,
+
+651
+01:19:50,620 --> 01:19:59,560
+nature, animals, solved the problem that we have. This idea of analogical reasoning can also work
+
+652
+01:19:59,560 --> 01:20:05,600
+really well when you think about solutions in other markets. And then would you want to take
+
+653
+01:20:05,600 --> 01:20:12,520
+a solution from one market to your home market? Or is there something that you see here that you
+
+654
+01:20:12,520 --> 01:20:19,600
+want to bring to your home country or vice versa. So all those ideas of, well, oh, this is how it
+
+655
+01:20:19,600 --> 01:20:27,780
+can be done. Wow, I have to remember this, can give rise to opportunities, to ideas, even to
+
+656
+01:20:27,780 --> 01:20:34,700
+new technologies. So walking through the world with an open eye of how problems can be solved
+
+657
+01:20:34,700 --> 01:20:43,460
+can really help you to inspire ideas following analogical reasoning. And the next one is way
+
+658
+01:20:43,460 --> 01:20:50,960
+more structured it's even more this idea of triggering convergent responses and
+
+659
+01:20:50,960 --> 01:20:57,080
+then perhaps once in a while have a breakout in in divergent ideas that is
+
+660
+01:20:57,080 --> 01:21:05,240
+when you think of specific technologies materials but also everyday objects and
+
+661
+01:21:05,240 --> 01:21:10,020
+you think about how you could bring them to other uses and by the way we'll speak
+
+662
+01:21:10,020 --> 01:21:15,700
+about this also tomorrow when well i'll introduce the principle tomorrow but where you can also
+
+663
+01:21:15,700 --> 01:21:21,060
+think about um objects that are available for free for example and what can you make out of them
+
+664
+01:21:21,060 --> 01:21:28,740
+right so other ways how to put them to other uses right so for example you can use empty water
+
+665
+01:21:28,740 --> 01:21:38,140
+bottles for floating that would be another use and what we sometimes see perhaps in regions where
+
+666
+01:21:38,140 --> 01:21:42,810
+where there is fewer equipment or less equipment for kids to learn how to swim,
+
+667
+01:21:43,190 --> 01:21:44,790
+well, perhaps this is an approach.
+
+668
+01:21:45,250 --> 01:21:46,150
+Adapting it.
+
+669
+01:21:46,910 --> 01:21:48,450
+Could I copy this?
+
+670
+01:21:48,550 --> 01:21:51,730
+Could I change this and modify this?
+
+671
+01:21:51,850 --> 01:21:55,910
+Magnify, minify, replace stuff, rearrange it,
+
+672
+01:21:56,290 --> 01:21:58,970
+combine it with different elements.
+
+673
+01:21:58,970 --> 01:22:05,950
+So if you start asking those questions on materials that you're confronted with,
+
+674
+01:22:06,070 --> 01:22:17,130
+Very often you do come up with new ideas, how you can bring them together, bring them to a new purpose and perhaps even give life to materials that are out there anyways.
+
+675
+01:22:17,330 --> 01:22:21,290
+And as I've promised, we'll speak about this also tomorrow.
+
+676
+01:22:21,290 --> 01:22:26,770
+Now, creativity was the block that we've just spoken about.
+
+677
+01:22:27,230 --> 01:22:33,610
+The last block I want to introduce is changes in the environmental conditions.
+
+678
+01:22:34,270 --> 01:22:45,440
+The notion that I'll introduce for those of you who are German natives, I always know this sounds a little bit strange because we all speak about pest conditions.
+
+679
+01:22:45,960 --> 01:22:51,080
+Pest is an abbreviation for political, economic, societal, technological conditions.
+
+680
+01:22:51,500 --> 01:22:56,970
+Pest is the German word for the plague, but that's just the word.
+
+681
+01:22:57,190 --> 01:23:01,730
+So we'll stick to this and now let me explain to you what those conditions are.
+
+682
+01:23:01,730 --> 01:23:08,450
+And so those conditions are that we are always living in times of dynamism, right?
+
+683
+01:23:08,510 --> 01:23:15,570
+There might be changes with respect to politics, our economy changes, our society changes.
+
+684
+01:23:15,870 --> 01:23:26,000
+There are new technologies that give rise to opportunities that we just couldn't do at an earlier point in time.
+
+685
+01:23:26,000 --> 01:23:47,070
+So this notion that it's not just our own insights, what we can do, who we know, how we can put this to a creative use, but also the time has to be ripe is one of the facets that is really acknowledged in the idea of opportunity recognition.
+
+686
+01:23:47,070 --> 01:24:06,240
+And I'll just give you an idea of the time has to be right, and those of you who enjoy watching documentaries, this might be a very fascinating one because it also involves the notion of a boom or a hype, but then also the downfall.
+
+687
+01:24:06,240 --> 01:24:15,460
+So a documentary that I really enjoy and that really also got me excited about entrepreneurship in the first place is Startup.com.
+
+688
+01:24:15,720 --> 01:24:26,540
+That's a documentary that has been filmed in the Silicon Valley in the early 2000s.
+
+689
+01:24:26,540 --> 01:24:35,830
+and it captures this idea of this hype and the makers of the documentary thought that they could
+
+690
+01:24:35,830 --> 01:24:42,490
+show us the rise of one of those famous dot-com startups and they've managed to find one in the
+
+691
+01:24:42,490 --> 01:24:49,590
+first half of the documentary it's just this idea of going up up up up up and very impressive very
+
+692
+01:24:49,590 --> 01:24:58,080
+emotional and what had this startup come up with with an idea of having all your interactions with
+
+693
+01:24:58,080 --> 01:25:05,270
+municipal authorities in a digital way right so you have to pay a parking ticket do it digitally
+
+694
+01:25:05,270 --> 01:25:13,070
+you want to get a new driving license a new passport new id card do it digitally so to have
+
+695
+01:25:13,070 --> 01:25:19,730
+the communication basically with your town hall digitalized however back in the days when they
+
+696
+01:25:19,730 --> 01:25:26,570
+came up with this people did like the overall idea that you don't have to go to the town hall
+
+697
+01:25:26,570 --> 01:25:33,880
+anymore but the problem really was that back then there were no smartphones so for people
+
+698
+01:25:33,880 --> 01:25:41,320
+it always would involve to use their computers also the infrastructure in town halls municipalities
+
+699
+01:25:41,320 --> 01:25:47,900
+just hasn't been at a level where they could cope with this and so the second half of the documentary
+
+700
+01:25:47,900 --> 01:25:51,180
+you actually do see the downfall of the startup.
+
+701
+01:25:51,640 --> 01:25:54,560
+And I think this is perhaps even more impressive
+
+702
+01:25:54,560 --> 01:25:59,670
+because you get to experience all the emotions,
+
+703
+01:26:00,570 --> 01:26:05,530
+all the stressful announcements that the founders have to make
+
+704
+01:26:05,530 --> 01:26:09,330
+for their employees, for their entire team.
+
+705
+01:26:09,650 --> 01:26:12,720
+So a very, very recommended documentary
+
+706
+01:26:12,720 --> 01:26:16,600
+that gives you the entire life cycle of one of those startups
+
+707
+01:26:16,600 --> 01:26:21,290
+and that also highlights that eventually the time has to be right
+
+708
+01:26:21,290 --> 01:26:23,690
+and conditions need to be met.
+
+709
+01:26:24,130 --> 01:26:26,410
+And I haven't spoken about something so negative.
+
+710
+01:26:26,410 --> 01:26:31,860
+I thought I would also include a slide with many more positive examples
+
+711
+01:26:31,860 --> 01:26:38,180
+where we can see ideas emerging from changes according to those conditions.
+
+712
+01:26:38,500 --> 01:26:46,550
+The first one was the monopoly that in Germany the German railway system had
+
+713
+01:26:46,550 --> 01:26:51,500
+for long-distance traveling, and when the monopoly fell,
+
+714
+01:26:52,090 --> 01:26:56,670
+then we saw, in particular, Flix, or back then it was Flixbus,
+
+715
+01:26:57,170 --> 01:27:03,310
+emerging, you might know, founders also, alumni coming out of TUM,
+
+716
+01:27:03,310 --> 01:27:08,230
+one of the first investments of our venture capital fund.
+
+717
+01:27:09,150 --> 01:27:14,550
+But this was only possible because of a change in political conditions.
+
+718
+01:27:14,730 --> 01:27:19,870
+And before that, we often had international students who were really surprised, you know,
+
+719
+01:27:19,870 --> 01:27:26,650
+they knew a system of, you know, long distance bus rides, coaches, just not possible in Germany.
+
+720
+01:27:27,010 --> 01:27:28,990
+But then political condition changed.
+
+721
+01:27:30,350 --> 01:27:36,430
+Economic conditions, when you look into how we worked and studied during the pandemic,
+
+722
+01:27:36,910 --> 01:27:44,270
+then it's not a surprise that, you know, we upped our game when it comes to ways of how we can communicate.
+
+723
+01:27:44,890 --> 01:27:49,930
+I'm also in a professional world through digital means.
+
+724
+01:27:50,430 --> 01:27:53,870
+And for Zoom, I guess the pandemic was like the best thing
+
+725
+01:27:53,870 --> 01:27:56,210
+that potentially could ever have happened to them.
+
+726
+01:27:57,720 --> 01:27:59,480
+Societal change, right?
+
+727
+01:28:00,750 --> 01:28:03,840
+When you're manufacturing diapers
+
+728
+01:28:03,840 --> 01:28:07,160
+and you realize that in most Western economies,
+
+729
+01:28:07,750 --> 01:28:10,980
+probably your customer group gets smaller and smaller
+
+730
+01:28:10,980 --> 01:28:14,840
+just because we have an aging population.
+
+731
+01:28:15,360 --> 01:28:21,020
+There are fewer babies, but then you might realize that it's not just babies who are
+
+732
+01:28:21,020 --> 01:28:26,340
+in need of diapers, but it might also be elderly citizens.
+
+733
+01:28:26,340 --> 01:28:32,580
+And so, you know, you could, for example, change what you're doing to adapt to those
+
+734
+01:28:32,580 --> 01:28:35,320
+societal conditions.
+
+735
+01:28:35,320 --> 01:28:38,520
+And eventually, technological changes.
+
+736
+01:28:38,520 --> 01:28:43,140
+For AI, it's really hard to find the one use case, so I thought I would just include the
+
+737
+01:28:43,140 --> 01:28:49,340
+use case uh that we use in the classroom so one tutor which also obviously wouldn't have been
+
+738
+01:28:49,340 --> 01:28:55,760
+possible without ai but i guess you know if i asked you um you could come up with many more
+
+739
+01:28:55,760 --> 01:29:02,810
+examples of how ai gave rise to opportunities that haven't been out there we're not doing this
+
+740
+01:29:02,810 --> 01:29:11,130
+now but tomorrow as a wrap-up i'll then ask you um well first okay um so thinking about those
+
+741
+01:29:11,130 --> 01:29:17,460
+becoming aware of them can help you to discover opportunities. Tomorrow we'll actually fill the
+
+742
+01:29:17,460 --> 01:29:24,510
+last cell and then I'll also tell you about the students who've worked with this table and with
+
+743
+01:29:24,510 --> 01:29:30,630
+which idea they've come up with. I hope now I've created a cliffhanger that makes you curious to
+
+744
+01:29:30,630 --> 01:29:36,090
+come to class tomorrow and I'm very much looking forward to seeing you tomorrow afternoon. Thank you so much.

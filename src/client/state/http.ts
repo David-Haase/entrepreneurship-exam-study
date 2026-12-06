@@ -37,3 +37,12 @@ export const browserHttp: Http = {
     }
   }
 };
+
+export async function fetchText(url: string): Promise<Result<string, HttpFailure>> {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+    return response.ok ? ok(await response.text()) : err({ message: `HTTP ${String(response.status)}` });
+  } catch (error) {
+    return err({ message: errorMessage(error) });
+  }
+}

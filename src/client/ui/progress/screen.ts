@@ -180,7 +180,7 @@ function renderScreen(state: ProgressState, view: RenderView, focus?: FocusTarge
     const queued = reviewRequested(open.record) && !open.record.parked;
     dom["queue-history-question"].disabled = queued;
     dom["queue-history-question"].textContent = queued ? "Queued for review" : "Queue for review";
-    cardHost.showCard(createHistoryCard(open.question, open.record, view.study.day), view);
+    cardHost.showCard(createHistoryCard(open.question, open.record, view.study.day, state.deps.course), view);
   } else {
     if (!view.preview) state.openQuestionId = null;
     cardHost.hideCard();

@@ -1,0 +1,3087 @@
+1
+00:00:14,530 --> 00:00:34,530
+Good afternoon, everyone. And, you know, this is our highlight week. This is the week where we have multiple guests, and not just like random guests, but I hope that what you'll take out over this entire week is how entrepreneurs can be active in a variety of different fields.
+
+2
+00:00:34,530 --> 00:00:45,260
+And yesterday with Dilla, we had the construction industry, but today it will be a fundamentally different industry.
+
+3
+00:00:45,780 --> 00:00:50,780
+Let's see if it's also fundamentally different challenges that you'll be speaking about.
+
+4
+00:00:51,780 --> 00:00:59,540
+And just, you know, to raise the bar, your fellow student also from the Tom School of Management said,
+
+5
+00:00:59,540 --> 00:01:07,630
+well there are some lectures that you remember others perhaps not so much but with this lecture
+
+6
+00:01:07,630 --> 00:01:15,120
+our guest really wants to make sure that this is a lecture that all of you can remember so let's
+
+7
+00:01:15,120 --> 00:01:21,200
+see what we'll do with this challenge thank you so much for joining us today and for presenting
+
+8
+00:01:21,200 --> 00:01:53,800
+beautiful to us check check hello hello okay um how do we change to the slides strange let me just
+
+9
+00:01:53,800 --> 00:02:07,110
+okay perfect so dear students hi my name is alexei a couple of years ago i was sitting
+
+10
+00:02:07,110 --> 00:02:13,190
+exactly in the same room as you and now i'm a startup founder and i wanted to make this session
+
+11
+00:02:13,190 --> 00:02:19,190
+a fun for everybody and recently i've watched the movie odyssey and i found a lot of similarities
+
+12
+00:02:19,190 --> 00:02:24,960
+between the path that the odyssey had to take and what startup journey is like so therefore
+
+13
+00:02:24,960 --> 00:02:30,280
+i decided to do the entire presentation in the theme of this movie and um i call this this
+
+14
+00:02:30,280 --> 00:02:36,880
+lecture how to build a trial force that opens customer doors doors when the market war navigate
+
+15
+00:02:36,880 --> 00:02:43,500
+your startup through uncharted waters and reach your ipo taka so itaka was the the name of the
+
+16
+00:02:43,500 --> 00:02:54,300
+the island he tried to reach. And I suggest that both of us have dedicated roles. So you will be,
+
+17
+00:02:54,560 --> 00:03:00,340
+or all of you, a single one of you will be the Odysseus, and then I'll be the Agamemnon. And
+
+18
+00:03:00,340 --> 00:03:07,340
+therefore, a bit about myself. So after my bachelor's or during the bachelor's, and then
+
+19
+00:03:07,340 --> 00:03:14,650
+after it, I was working in the corporate consulting job. It was kind of okay, but I understood I have
+
+20
+00:03:14,650 --> 00:03:20,980
+to continue my education and then I can get a better job afterwards. So I then did Master of
+
+21
+00:03:20,980 --> 00:03:28,830
+Science at TUM, also TUM Bevel, and graduated 2024. And then I recognized that, or even during
+
+22
+00:03:28,830 --> 00:03:34,810
+the master's, I knew that I actually always wanted to be a founder. So after, or when I was still a
+
+23
+00:03:34,810 --> 00:03:39,910
+student, I started preparing myself for this. And after graduating, I started working full-time as
+
+24
+00:03:39,910 --> 00:03:45,910
+the co-founder of Beautiful. So just a couple of words regarding what we do. We've created a product
+
+25
+00:03:45,910 --> 00:03:52,130
+called Beauty Match. This is a digital beauty consultant placed in beauty retail stores or
+
+26
+00:03:52,130 --> 00:04:00,840
+beauty salons. And what you can imagine is it's kind of like what you see in McDonald's. When you
+
+27
+00:04:00,840 --> 00:04:05,840
+get in the store, there is the screen that helps you buy more products. Or no, I mean, that's what
+
+28
+00:04:05,840 --> 00:04:10,480
+it does. But it helps you navigate and do your order. And it's built in a specific pattern
+
+29
+00:04:10,480 --> 00:04:16,810
+that lets McDonald's to make 50% more revenue through those screens. And what we do is something
+
+30
+00:04:16,810 --> 00:04:23,560
+very similar but for beauty in the beauty industry such a service is much more needed because there
+
+31
+00:04:23,560 --> 00:04:28,820
+are so many brands there are so many products and most of the customers are not experts on beauty
+
+32
+00:04:28,820 --> 00:04:34,980
+and therefore they actually need a support on that and that's why we have a sensor that measures
+
+33
+00:04:34,980 --> 00:04:41,180
+your skin condition skin parameters and then it automatically proactively recommends you
+
+34
+00:04:41,180 --> 00:04:47,750
+products in makeup and skincare within different categories and in different bundles just like
+
+35
+00:04:47,750 --> 00:04:56,580
+mcdonald's does it with burger sauce drink and fries we do something similar so i received your
+
+36
+00:04:56,580 --> 00:05:04,450
+lecture agenda so to say the the topics that you will have during this course and i decided to
+
+37
+00:05:04,450 --> 00:05:11,470
+share some of my ideas on every single element of of your course so we start with the entrepreneurial
+
+38
+00:05:11,470 --> 00:05:19,460
+personality. Well, this lecture won't be very sweet. It will rather show you what the reality
+
+39
+00:05:19,460 --> 00:05:25,080
+is like. And the first reality is that success takes years. And therefore, you have to be
+
+40
+00:05:25,080 --> 00:05:30,120
+consistent throughout the entire years, for your whole journey. Just to put this into perspective,
+
+41
+00:05:31,760 --> 00:05:36,920
+the Odyssey took 10 years to actually win the war, and then 10 years to return back home.
+
+42
+00:05:36,920 --> 00:05:42,550
+And this is very similar to the stories of the biggest companies around the world.
+
+43
+00:05:43,040 --> 00:05:45,060
+Majority of them are over 20 years.
+
+44
+00:05:45,440 --> 00:05:47,540
+It took them roughly 10 years to do the IPO
+
+45
+00:05:47,540 --> 00:05:51,320
+and roughly five years to bring out the first final product.
+
+46
+00:05:52,010 --> 00:05:57,160
+So it is not that you can become a millionaire in a blink of an eye
+
+47
+00:05:57,160 --> 00:06:00,580
+after you do a startup for the first two, four months
+
+48
+00:06:00,580 --> 00:06:01,980
+when you still have your motivation.
+
+49
+00:06:01,980 --> 00:06:05,180
+You really have to make this decision consciously
+
+50
+00:06:05,180 --> 00:06:07,400
+and prepare yourself for a long journey.
+
+51
+00:06:08,740 --> 00:06:13,860
+And as in the movie, Agamemnon had to provide a sacrifice
+
+52
+00:06:13,860 --> 00:06:14,940
+to actually win it.
+
+53
+00:06:15,650 --> 00:06:17,170
+And so will you if you decide
+
+54
+00:06:17,170 --> 00:06:19,550
+to become the startup co-founders.
+
+55
+00:06:20,030 --> 00:06:21,930
+And for everybody, this will be different,
+
+56
+00:06:22,130 --> 00:06:26,940
+but mostly everybody will sacrifice your money
+
+57
+00:06:26,940 --> 00:06:30,000
+because you don't start making money
+
+58
+00:06:30,000 --> 00:06:31,480
+when you start doing a startup.
+
+59
+00:06:31,650 --> 00:06:33,160
+Not like in your corporate job
+
+60
+00:06:33,160 --> 00:06:34,720
+where you can go and just get your wage.
+
+61
+00:06:35,200 --> 00:06:37,520
+Time, if you really want to succeed,
+
+62
+00:06:37,520 --> 00:06:40,240
+then this is your priority number one and only.
+
+63
+00:06:41,070 --> 00:06:44,830
+And therefore, your relationships will...
+
+64
+00:06:45,140 --> 00:06:54,550
+also have less time and some of them will just finish and then your security won't be there
+
+65
+00:06:54,550 --> 00:07:01,780
+because you don't know if that customer will actually agree or not if you can hire required
+
+66
+00:07:01,780 --> 00:07:07,300
+number of staff to fulfill your tech goals and if the technology will work there are many examples
+
+67
+00:07:07,300 --> 00:07:16,850
+but basically there is no security and therefore um there are three key um aspects or key elements
+
+68
+00:07:16,850 --> 00:07:23,770
+of your personality that you should have it's been resistant it has been humble and been bold
+
+69
+00:07:23,770 --> 00:07:32,350
+so regarding the resistant you will approach your customers and then you thought that wasn't
+
+70
+00:07:32,350 --> 00:07:38,190
+a great meeting the product worked they understood what this is about they shake hands they said that
+
+71
+00:07:38,190 --> 00:07:43,910
+they will dial you back in a couple of days and then a couple of months have passed by and they
+
+72
+00:07:43,910 --> 00:07:51,130
+don't respond to the emails you were sending them after the meeting you have to stay humble because
+
+73
+00:07:51,130 --> 00:07:57,680
+this will happen often and you should get used to this and you just do your thing and you have
+
+74
+00:07:57,680 --> 00:08:05,230
+to be bold because normal introductions to or communication with potential customers will not
+
+75
+00:08:05,230 --> 00:08:12,780
+work you have to come up with creative solutions how you can actually catch their attention and
+
+76
+00:08:12,780 --> 00:08:18,140
+you have to become the expert in your industry and so me and my co-founder now are
+
+77
+00:08:19,340 --> 00:08:26,170
+visit professional visitors and beauty beauticians even though none of us studied the field and
+
+78
+00:08:26,170 --> 00:08:30,570
+i was having a master's in energy markets and power engineering so you can imagine this was
+
+79
+00:08:30,570 --> 00:08:37,700
+something very different to me and my cdo i mean he said informatics so also not the biggest beauty
+
+80
+00:08:37,700 --> 00:08:44,340
+fan. That probably raises some questions, but later on when we talk about the team, you'll figure out
+
+81
+00:08:44,340 --> 00:08:50,540
+how we ended up as the last two standing co-founders in the industry we never thought of while studying.
+
+82
+00:08:51,810 --> 00:08:58,240
+So now management and the entrepreneurial team. You have to guide your team, you have to be the
+
+83
+00:08:58,240 --> 00:09:03,460
+leader. And this means praising your co-founders when there is success and taking responsibility
+
+84
+00:09:03,460 --> 00:09:12,910
+for your losses. And rough times will come, and they will be there every week. You have to adapt
+
+85
+00:09:12,910 --> 00:09:19,300
+and adapt quickly, and you have to keep rowing. And there are different obstacles on your path.
+
+86
+00:09:19,380 --> 00:09:24,770
+For example, the sirens. And they will tempt your co-founders, and you'll recognize that the
+
+87
+00:09:24,770 --> 00:09:30,650
+partnerships are finite. For example, here in Munich, there is BMW, Siemens, Google, all of
+
+88
+00:09:30,650 --> 00:09:37,730
+these great employers and then they offer you stability they offer you relatively good wages
+
+89
+00:09:37,730 --> 00:09:44,180
+and other perks and most likely it will happen that one of your co-founders will be fed up with
+
+90
+00:09:44,180 --> 00:09:54,830
+the insecurity and insecurity and then he will actually jump out of the board and for and this
+
+91
+00:09:54,830 --> 00:10:00,750
+can happen with many of them and for different reasons the employers is just one of the examples
+
+92
+00:10:00,750 --> 00:10:05,600
+and what you learn is that you have to let them go and you'll have to replace
+
+93
+00:10:05,600 --> 00:10:11,830
+them opportunity identification so the good news is that everything is in your
+
+94
+00:10:11,830 --> 00:10:18,540
+hands and your actions drive results and outcomes and you have to do that so you
+
+95
+00:10:18,540 --> 00:10:23,400
+can make mistakes and so you can dig deep and you actually understand what
+
+96
+00:10:23,400 --> 00:10:28,370
+how the world works in this specific area that you focus on this is the only
+
+97
+00:10:28,370 --> 00:10:37,880
+boring slide. So basically you have to think in a specific way in order to actually build a startup
+
+98
+00:10:37,880 --> 00:10:42,980
+and what you have to focus on is on the problem. And the number one question is if this problem
+
+99
+00:10:42,980 --> 00:10:49,560
+is actually big enough to be solved. So how you can come up with this problem? You can absorb
+
+100
+00:10:49,560 --> 00:10:56,890
+your life, either your personal or your professional, and most likely you're fed up
+
+101
+00:10:56,890 --> 00:11:01,540
+with something that just doesn't work good or some service that is missing that you always were
+
+102
+00:11:01,540 --> 00:11:09,860
+thinking of and therefore if you find some problem that hasn't been solved or you haven't seen it
+
+103
+00:11:09,860 --> 00:11:17,990
+been solved before you actually should understand if such a market exists and who were those that
+
+104
+00:11:17,990 --> 00:11:28,360
+tried to solve this issue and therefore if they tried was there actually a market is anybody
+
+105
+00:11:28,360 --> 00:11:34,460
+ready to pay for this issue to be solved and if there is a market which are good
+
+106
+00:11:34,460 --> 00:11:38,660
+news the bad news is that there is a competition on this market so you have
+
+107
+00:11:38,660 --> 00:11:43,310
+to analyze your competitors and you have to come up with your USB unique selling
+
+108
+00:11:43,310 --> 00:11:51,170
+points so something that will make you very different to the rest and answer
+
+109
+00:11:51,170 --> 00:11:56,620
+the question why will the market choose you then you will have to identify who
+
+110
+00:11:56,620 --> 00:12:03,950
+are your potential customers and this seems to be a very straightforward question however not always
+
+111
+00:12:03,950 --> 00:12:11,590
+because sometimes the sales channels can be not to direct customers but they could lead you to
+
+112
+00:12:11,590 --> 00:12:18,810
+your customers for instance in our case we always wanted to focus on retailers like drugstores etc
+
+113
+00:12:18,810 --> 00:12:24,940
+for example dm and we thought that that would be great if we can actually recommend all the products
+
+114
+00:12:24,940 --> 00:12:30,820
+that are being sold in DM and not approached to single brands
+
+115
+00:12:30,820 --> 00:12:33,680
+because that's not that efficient for end user.
+
+116
+00:12:34,490 --> 00:12:37,090
+So for a regular customer that goes in the store,
+
+117
+00:12:37,310 --> 00:12:41,930
+we wanted to recommend the best match out of all the products available
+
+118
+00:12:41,930 --> 00:12:43,630
+and make it really personal.
+
+119
+00:12:44,010 --> 00:12:48,000
+But it turned out that the market works a bit differently
+
+120
+00:12:48,000 --> 00:12:50,470
+and I'll tell you about this a bit later.
+
+121
+00:12:51,990 --> 00:12:55,250
+And when you have identified the potential customers,
+
+122
+00:12:55,250 --> 00:13:01,590
+you actually have to answer your question how can you actually reach them because if you can't talk
+
+123
+00:13:01,590 --> 00:13:06,610
+to your customers nobody will pay you and then yeah there is no point of doing this anymore
+
+124
+00:13:07,880 --> 00:13:14,710
+and if you have recognized your customer if you managed to actually find them and set up a call
+
+125
+00:13:14,710 --> 00:13:23,180
+or a meeting you have to understand how you can validate the product market fit this means
+
+126
+00:13:23,180 --> 00:13:30,950
+ensuring that those customers will actually buy your product or it will be needed that is suitable
+
+127
+00:13:30,950 --> 00:13:38,420
+and it fulfills their problems and their goals and most likely what you come up with in the first
+
+128
+00:13:38,420 --> 00:13:45,260
+meeting will not be your final product because customers have a very different mindset and
+
+129
+00:13:45,260 --> 00:13:53,720
+perspective on what the problems are and what they want to change basically these and many
+
+130
+00:13:53,720 --> 00:13:59,400
+many more questions will be raised to you via Unternehmertum and we should be really
+
+131
+00:13:59,400 --> 00:14:04,920
+grateful for being at TUM because we have a standout ecosystem provided by TUM and Unternehmertum
+
+132
+00:14:04,920 --> 00:14:10,920
+with various additional courses and programs. And for instance, I met my co-founders and
+
+133
+00:14:10,920 --> 00:14:17,630
+we started developing our product and the startup at a program called Think Make Start.
+
+134
+00:14:17,630 --> 00:14:23,890
+It's a two-week hackathon where you meet with random guys you never knew before and then
+
+135
+00:14:23,890 --> 00:14:27,830
+You have two weeks to come up with a problem, validate it, and then do your first hardware
+
+136
+00:14:27,830 --> 00:14:32,680
+prototype and yeah, and then you can win it basically.
+
+137
+00:14:32,680 --> 00:14:37,340
+And if you do, then the ecosystem helps you to continue your journey.
+
+138
+00:14:37,340 --> 00:14:38,340
+And that's what we did.
+
+139
+00:14:38,340 --> 00:14:39,340
+We won it.
+
+140
+00:14:39,340 --> 00:14:41,910
+So we continued, but there are many other alternatives.
+
+141
+00:14:41,910 --> 00:14:47,730
+So if you want to be a entrepreneur, then I highly recommend to look at the websites
+
+142
+00:14:47,730 --> 00:14:51,080
+and look at all the opportunities that are always application deadlines.
+
+143
+00:14:51,080 --> 00:14:59,050
+it's good that you know by when you can apply and don't be afraid of your potential customers i mean
+
+144
+00:14:59,050 --> 00:15:06,270
+often this is especially when you do your first cold calls or emails you you're just afraid you
+
+145
+00:15:06,910 --> 00:15:12,760
+come up with some reasons why you shouldn't do this or you'll try to reach them out just via
+
+146
+00:15:12,760 --> 00:15:20,940
+linkedin um and well you shouldn't be afraid because in 99 of the cases they will not even
+
+147
+00:15:20,940 --> 00:15:28,790
+read your email or pick up the phone so don't be afraid i mean that's luck if they actually care
+
+148
+00:15:29,250 --> 00:15:37,740
+so just keep take up the phone and keep dialing opportunity development so the reality is that
+
+149
+00:15:37,740 --> 00:15:45,340
+corporates have a very narrow vision annual plans and budgets so when you approach a company like
+
+150
+00:15:45,340 --> 00:15:53,940
+we did with dm this is something like how they looked at us and um we still i mean whether that
+
+151
+00:15:53,940 --> 00:16:01,670
+was luck or if we're just good probably both but we ended up having our devices in dms and it was
+
+152
+00:16:01,670 --> 00:16:09,450
+a pilot project and um we had up to 110 users per day without any marketing or advertisement
+
+153
+00:16:09,450 --> 00:16:16,260
+people really liked it and dm hired an external marketing team to actually do the analysis
+
+154
+00:16:16,260 --> 00:16:20,760
+how people interact, whether the system is usable for their strategy,
+
+155
+00:16:21,100 --> 00:16:24,460
+whether this fits into their branding.
+
+156
+00:16:25,440 --> 00:16:30,280
+And yeah, 91% of, I mean, the report was 23 pages long
+
+157
+00:16:30,280 --> 00:16:36,360
+and the outcome was fits perfectly well in DM positioning.
+
+158
+00:16:36,740 --> 00:16:39,370
+You should apply it all over the place.
+
+159
+00:16:39,650 --> 00:16:44,430
+With 91% of people wanting the device to be in every store
+
+160
+00:16:44,430 --> 00:16:49,340
+or probably not in the rural areas, but whatever, we get the point.
+
+161
+00:16:49,580 --> 00:16:55,140
+However, it ended up in the way that we're not working with Diem anymore
+
+162
+00:16:55,140 --> 00:16:58,130
+because of this.
+
+163
+00:16:58,940 --> 00:17:02,960
+There is annual planning and annual budgeting.
+
+164
+00:17:03,740 --> 00:17:07,950
+And when we actually reached, so we went through all those stairs
+
+165
+00:17:07,950 --> 00:17:14,810
+to the board members or represented like the head of beauty at Diem.
+
+166
+00:17:14,810 --> 00:17:22,030
+and then they did the analysis and they had the board meeting to do the planning for the next
+
+167
+00:17:22,030 --> 00:17:27,650
+year. And then the board meeting has decided that they should open new stores and the money will go
+
+168
+00:17:27,650 --> 00:17:33,620
+towards opening new stores rather than making existing stores more efficient. So they said
+
+169
+00:17:33,620 --> 00:17:40,580
+that it was all great. We really love your product and we don't have any doubts, but this is the
+
+170
+00:17:40,580 --> 00:17:50,060
+decision so good luck and goodbye that's why you should know what the beachhead market is and this
+
+171
+00:17:50,060 --> 00:17:57,830
+is a easier approach for any startup basically this is a niche smaller market that you can
+
+172
+00:17:57,830 --> 00:18:05,250
+actually directly reach out to and where you can talk to the decision maker in his or her eyes
+
+173
+00:18:06,770 --> 00:18:14,260
+and most likely they will be compassionate and they will be interested because not that many
+
+174
+00:18:14,260 --> 00:18:21,470
+startups go to small beachhead like for us it was beauty salons and there are not that many startups
+
+175
+00:18:21,470 --> 00:18:28,640
+that go to beauty salons so what they will enable you to do is they will enable you to test your
+
+176
+00:18:28,640 --> 00:18:35,040
+product and this is what you definitely need because it you can showcase that your product is
+
+177
+00:18:35,040 --> 00:18:40,350
+on the market even though if at the beginning nobody's paying you for that but it can generate
+
+178
+00:18:40,350 --> 00:18:47,700
+you valuable data and when you have your product that has been used you can start recording videos
+
+179
+00:18:47,700 --> 00:18:56,960
+from your users you can send them to investors you can understand what elements of your product are
+
+180
+00:18:56,960 --> 00:19:03,360
+not as good as they should have been customer feedback enables you to understand how to evolve
+
+181
+00:19:03,360 --> 00:19:11,350
+and continue but um you should find mentors in your industry that are not just within your
+
+182
+00:19:11,350 --> 00:19:20,550
+market but that have actually had experience um for many decades and the best best best examples
+
+183
+00:19:20,550 --> 00:19:28,080
+of those are men and that are 50 years plus that got fed up with their corporate life and that
+
+184
+00:19:28,080 --> 00:19:33,360
+actually are searching for something new in their life and and have all the contacts from your day
+
+185
+00:19:33,360 --> 00:19:40,860
+your previous jobs so this is what we also did and this is how we found distributors in different
+
+186
+00:19:40,860 --> 00:19:46,970
+countries like greece poland and now in middle east um and they are your mentors but also that
+
+187
+00:19:46,970 --> 00:19:55,840
+your distributors or this is kind of the approach you can do and don't be afraid to pivot pivoting
+
+188
+00:19:55,840 --> 00:20:03,490
+means that you change the product and this is exactly what you can realize from your tests in
+
+189
+00:20:03,490 --> 00:20:09,750
+in the field um and our first product was completely different so it was called the
+
+190
+00:20:09,750 --> 00:20:16,230
+foundation station it was basically a personalized makeup printer so it is like this it looks like a
+
+191
+00:20:16,230 --> 00:20:22,910
+printer has this size you scan your skin tone and then within seconds it produces a custom
+
+192
+00:20:22,910 --> 00:20:28,630
+foundation that specifically suits your skin tone and we could have reproduced like 30 different
+
+193
+00:20:28,630 --> 00:20:35,900
+thousand thirty thousand of different colors so again at all the fears it was a no-brainer
+
+194
+00:20:35,900 --> 00:20:43,650
+but when we approached dm with that specific product they told us well cool but we are a
+
+195
+00:20:43,650 --> 00:20:49,060
+retailer we're not a producer and by german law as soon as we start placing some technology
+
+196
+00:20:49,060 --> 00:20:56,220
+that starts producing a new product we become a producer and this requires a lot of licensing
+
+197
+00:20:56,220 --> 00:21:03,070
+certification and brain fog that we don't want and basically that's how we came up to the product that
+
+198
+00:21:03,070 --> 00:21:09,870
+they found much more reasonable meaning we already recommend what they are selling and this is boosts
+
+199
+00:21:09,870 --> 00:21:16,790
+their sales and in general when you talk to your customers and if you want to be a profit company
+
+200
+00:21:16,790 --> 00:21:22,150
+you can only do two things you can either increase their profits or decrease their costs the rest
+
+201
+00:21:22,150 --> 00:21:30,500
+doesn't matter for them and so you've done your beachhead market it helped you out but you
+
+202
+00:21:30,500 --> 00:21:35,060
+recognize it's too small you have to continue because as a startup you want to have big
+
+203
+00:21:35,060 --> 00:21:42,000
+ambitions so you let it go and after your first validations you come for the big fishes again
+
+204
+00:21:42,000 --> 00:21:49,720
+again um so this is kind of what our path has been we first had this experience with dm then
+
+205
+00:21:49,720 --> 00:21:51,920
+Then we started deploying devices in video salons.
+
+206
+00:21:52,470 --> 00:21:56,510
+And now we are again renegotiating, or not renegotiating,
+
+207
+00:21:56,590 --> 00:22:00,940
+we are now preparing contracts and negotiating prices
+
+208
+00:22:00,940 --> 00:22:04,140
+with big retailers in different countries.
+
+209
+00:22:04,220 --> 00:22:09,110
+So you, of course, then still want to come to the big players on the market.
+
+210
+00:22:10,580 --> 00:22:11,240
+Business modeling.
+
+211
+00:22:11,660 --> 00:22:15,950
+So this is the part of your lecture that I will tell you the least about.
+
+212
+00:22:16,530 --> 00:22:19,930
+Well, you have your professors, you have Untanematum,
+
+213
+00:22:20,050 --> 00:22:27,300
+they know it probably better than me at least regarding your theory exams but you normally
+
+214
+00:22:27,300 --> 00:22:34,820
+begin with business model canvas when you describe what this all is about and just go to
+
+215
+00:22:34,820 --> 00:22:41,730
+they'll teach you or your lectures they know what you should do and just one hint is there is a site
+
+216
+00:22:41,730 --> 00:22:47,310
+called slide beans it has a lot of different financial modeling templates very good for
+
+217
+00:22:47,310 --> 00:22:53,320
+different types of startups different products i use them and then i build based on those templates
+
+218
+00:22:54,790 --> 00:22:59,350
+resource mobilization very important for startups because at the beginning you are a nobody and you
+
+219
+00:22:59,350 --> 00:23:06,110
+have nothing so you have to find resources you have to fight for them for me there are two key
+
+220
+00:23:06,110 --> 00:23:11,870
+resources so you can start first is or i'm not saying that money is the most important i don't
+
+221
+00:23:11,870 --> 00:23:17,770
+think that this is the case but you definitely need it especially if you do a hardware product
+
+222
+00:23:17,770 --> 00:23:19,890
+And at the beginning, you bootstrap.
+
+223
+00:23:21,050 --> 00:23:25,690
+And luckily, being a TUM, TUM provides various funding opportunities.
+
+224
+00:23:26,280 --> 00:23:29,720
+TUM and Untanima TUM, we applied for them, we got them.
+
+225
+00:23:29,920 --> 00:23:32,860
+So it was a good opportunity to start things off.
+
+226
+00:23:33,880 --> 00:23:35,820
+And there are also business angels.
+
+227
+00:23:36,570 --> 00:23:37,870
+They are easy to talk to.
+
+228
+00:23:37,950 --> 00:23:38,890
+They will help you out.
+
+229
+00:23:39,230 --> 00:23:43,020
+They provide rather small tickets, like 50,000.
+
+230
+00:23:43,020 --> 00:23:51,340
+I mean startups normally have to raise millions and you normally do it when you're entering the
+
+231
+00:23:51,340 --> 00:23:56,940
+market or when it's time for you to scale but and there is exists a state grant really good
+
+232
+00:23:56,940 --> 00:24:04,950
+one we also got it why because it's free state money they give you like 130 000 euros for a year
+
+233
+00:24:04,950 --> 00:24:12,880
+and you get a stipendium so like your wage and also money for for the development so highly
+
+234
+00:24:12,880 --> 00:24:19,400
+recommend but when the time is over and exist is over you actually have to start the proper
+
+235
+00:24:19,400 --> 00:24:27,740
+investment rounds i mean if you are clever and lucky enough you will be able to have a product
+
+236
+00:24:27,740 --> 00:24:33,980
+that people will pay to you after this first year of exist funding and then you might not need a
+
+237
+00:24:35,230 --> 00:24:41,850
+external funding and generally there are startups there are businesses very different things so
+
+238
+00:24:41,850 --> 00:24:46,320
+So businesses provide clear and understandable services or products
+
+239
+00:24:46,320 --> 00:24:51,100
+that are being sold, and they're there to just make money.
+
+240
+00:24:51,280 --> 00:24:58,010
+And startups are, well, organizations that have their main aim
+
+241
+00:24:58,010 --> 00:25:00,740
+to disrupt a specific market,
+
+242
+00:25:01,180 --> 00:25:04,150
+which means that they develop a new product or a service,
+
+243
+00:25:04,390 --> 00:25:05,510
+basically a new technology.
+
+244
+00:25:05,510 --> 00:25:07,450
+And this comes with a lot of cost,
+
+245
+00:25:08,120 --> 00:25:12,600
+and it will not be profitable for quite a while.
+
+246
+00:25:13,810 --> 00:25:17,180
+And so also you should make the decision consciously
+
+247
+00:25:17,180 --> 00:25:19,690
+if you want to make a business
+
+248
+00:25:19,690 --> 00:25:21,050
+or if you want to make a startup.
+
+249
+00:25:21,650 --> 00:25:24,350
+And startups mainly, or startup founders
+
+250
+00:25:24,350 --> 00:25:26,150
+mainly make money when they exit
+
+251
+00:25:26,150 --> 00:25:28,340
+or when they do the IPO.
+
+252
+00:25:28,960 --> 00:25:31,520
+This is one of the reasons why I call it IPO Taka.
+
+253
+00:25:32,200 --> 00:25:37,270
+But yeah, so just think of what you rather want.
+
+254
+00:25:39,180 --> 00:25:41,200
+And the second most important thing,
+
+255
+00:25:41,200 --> 00:25:44,860
+or even the first one, is your student or your team.
+
+256
+00:25:45,400 --> 00:25:52,950
+we're currently offering an idp which is a project i mean internship for developers for
+
+257
+00:25:53,710 --> 00:26:00,800
+it guys and we also offer project study that will give you credits as in if you wrote two exams
+
+258
+00:26:00,800 --> 00:26:07,490
+and in the business side of things we now hire consumer science and marketing strategy teams
+
+259
+00:26:07,490 --> 00:26:14,300
+or students so if you will be interested in joining we'll be happy to look at your application
+
+260
+00:26:14,810 --> 00:26:18,400
+But besides that, the team is very important.
+
+261
+00:26:18,600 --> 00:26:21,710
+The team should have different skill sets
+
+262
+00:26:21,710 --> 00:26:24,510
+and you don't necessarily have to be friends.
+
+263
+00:26:24,510 --> 00:26:27,540
+You actually have to be very different from one another
+
+264
+00:26:27,540 --> 00:26:30,570
+in terms of what you know and what you can.
+
+265
+00:26:31,240 --> 00:26:34,800
+But it's good to be from the same social class
+
+266
+00:26:34,800 --> 00:26:38,420
+and have similar moral standings.
+
+267
+00:26:38,840 --> 00:26:40,830
+Doesn't mean that you have to have really high moral.
+
+268
+00:26:40,970 --> 00:26:44,360
+You just have to have it on the same level.
+
+269
+00:26:46,100 --> 00:26:47,160
+Market growth and entry.
+
+270
+00:26:47,600 --> 00:26:53,520
+So as a startup, there are big giants that will make it hard for you.
+
+271
+00:26:53,520 --> 00:26:55,560
+First of all, there are AI giants.
+
+272
+00:26:56,370 --> 00:26:59,110
+Well, basically, SaaS is that.
+
+273
+00:26:59,830 --> 00:27:01,870
+SaaS is software as a service.
+
+274
+00:27:02,560 --> 00:27:04,480
+Or, of course, it's not that.
+
+275
+00:27:04,620 --> 00:27:09,880
+I mean, if you can make up a business and if you can find leads, then you might sell your software.
+
+276
+00:27:10,440 --> 00:27:16,260
+But basically, through AI agents, you can reproduce any software through wipe coding.
+
+277
+00:27:16,950 --> 00:27:21,130
+So investment in software is pretty much over.
+
+278
+00:27:21,940 --> 00:27:23,940
+And everybody invests in AI.
+
+279
+00:27:24,790 --> 00:27:31,660
+However, there are these main AI giants and startups that focus on AI.
+
+280
+00:27:31,660 --> 00:27:35,160
+They have to be very specific and very niche to actually have a place.
+
+281
+00:27:35,630 --> 00:27:41,660
+For example, you can build it in legal or you have to do it in the medical sector
+
+282
+00:27:41,660 --> 00:27:47,320
+because the big models, they're too vague.
+
+283
+00:27:47,580 --> 00:27:48,460
+Let's put it this way.
+
+284
+00:27:49,150 --> 00:27:54,820
+So what is still fundable is the combination of AI and hardware.
+
+285
+00:27:55,290 --> 00:28:01,170
+This is also partially why we do it as a hardware product with the software connected to it.
+
+286
+00:28:01,170 --> 00:28:09,390
+But generally, what we do is we create first this infrastructure of hardware devices to do your scan analysis.
+
+287
+00:28:09,610 --> 00:28:15,860
+But actually, this is how we source our proprietary data that will then be used to create models
+
+288
+00:28:15,860 --> 00:28:23,700
+that will enable personalized recommendation for any person that tested the product at least once
+
+289
+00:28:23,700 --> 00:28:31,330
+in all the stores and coming back to what i was saying originally we wanted to create
+
+290
+00:28:31,330 --> 00:28:37,190
+additive manufacturing of personalized products and our vision was that in the future there will
+
+291
+00:28:37,190 --> 00:28:43,210
+be no shelves with pre-produced products we wanted to replace the shelves with our machines
+
+292
+00:28:43,210 --> 00:28:45,860
+and we would sell them to brands
+
+293
+00:28:45,860 --> 00:28:48,560
+and then the ingredients would come from brands.
+
+294
+00:28:48,560 --> 00:28:53,220
+So you still have the quality that you always liked
+
+295
+00:28:53,220 --> 00:28:54,360
+from a specific brand,
+
+296
+00:28:54,480 --> 00:28:57,120
+but the product would be tailored to you.
+
+297
+00:28:57,490 --> 00:28:59,770
+And I mean, this is an incremental change
+
+298
+00:28:59,770 --> 00:29:01,170
+to the way the business works.
+
+299
+00:29:02,030 --> 00:29:06,060
+And L'Oreal, Estée Lauder and all the big companies
+
+300
+00:29:06,060 --> 00:29:08,740
+have invested billions and billions in their factories.
+
+301
+00:29:09,370 --> 00:29:11,900
+So it will be hard for them to make these decisions.
+
+302
+00:29:12,120 --> 00:29:14,420
+That's why we will have to do it ourselves.
+
+303
+00:29:14,540 --> 00:29:44,440
+So, therefore, by first deploying the infrastructure of skin analysis devices and then connecting it with our app and then connecting this infrastructure to our additive manufacturing or personalized makeup factories, we'll be able to ship products that actually will suit you and respond to your needs D2C, so directly to customer, without deploying them in the stores.
+
+304
+00:29:44,440 --> 00:29:51,000
+And why it's important not to place our manufacturing elements in the stores is because EU regulation.
+
+305
+00:29:52,080 --> 00:30:00,210
+So maybe you've seen the news and the head of NVIDIA was telling how Europe is first implementing the law.
+
+306
+00:30:00,430 --> 00:30:05,100
+And this actually makes it harder for startups to create a new technology.
+
+307
+00:30:05,380 --> 00:30:06,890
+This is very much the case.
+
+308
+00:30:07,030 --> 00:30:12,770
+So you should always have a look at EU regulations because a lot of things are restricted.
+
+309
+00:30:12,770 --> 00:30:15,130
+and amount of things that will be restricted
+
+310
+00:30:15,130 --> 00:30:16,130
+will always be more.
+
+311
+00:30:16,720 --> 00:30:18,190
+So you have to navigate
+
+312
+00:30:18,190 --> 00:30:19,770
+and you will need your lawyers
+
+313
+00:30:19,770 --> 00:30:21,990
+that will actually be able to let you
+
+314
+00:30:21,990 --> 00:30:24,460
+design your product in the way
+
+315
+00:30:24,460 --> 00:30:26,140
+that you can bring it on the market.
+
+316
+00:30:27,670 --> 00:30:29,690
+And therefore,
+
+317
+00:30:29,970 --> 00:30:31,490
+there is a lot of corporate bureaucracy,
+
+318
+00:30:31,910 --> 00:30:33,520
+just like all those lawyers,
+
+319
+00:30:34,000 --> 00:30:35,580
+GDPR, consents.
+
+320
+00:30:35,580 --> 00:30:37,760
+You have to build up your infrastructure.
+
+321
+00:30:38,040 --> 00:30:40,840
+You have to have your company set up.
+
+322
+00:30:41,340 --> 00:30:43,740
+And in Germany, creating a holding,
+
+323
+00:30:44,270 --> 00:30:44,800
+I mean...
+
+324
+00:30:45,080 --> 00:31:03,140
+This is the most advantageous setup for a company with receiving VAT numbers and everything that you would need to actually start the business, like four months and bookkeeping, et cetera, et cetera, et cetera.
+
+325
+00:31:03,140 --> 00:31:15,750
+So there is a lot of paperwork and you should have this on place, like settled and done so that you can start actually selling and signing contracts.
+
+326
+00:31:16,210 --> 00:31:21,900
+So this is an important element that startups don't think when they are passionate and they
+
+327
+00:31:21,900 --> 00:31:24,570
+create their product and they love it.
+
+328
+00:31:25,250 --> 00:31:28,750
+But there are at least those three giants you should always consider.
+
+329
+00:31:29,560 --> 00:31:34,470
+AI giants, EU regulation giants, and corporate bureaucracy giants.
+
+330
+00:31:35,680 --> 00:31:39,880
+And so how do you still actually make it work after so many issues?
+
+331
+00:31:40,130 --> 00:31:46,400
+So you have to be creative and come up with your Trojan horse that will actually open
+
+332
+00:31:46,400 --> 00:31:54,430
+up the doors to your first customers and um the way we did it so i mean for us the strong horse
+
+333
+00:31:54,430 --> 00:32:02,970
+was just doing the product preparing it for a specific brand like doing the database having
+
+334
+00:32:02,970 --> 00:32:10,500
+all their images like completely created as if they told us yeah we want to sign a contract
+
+335
+00:32:10,500 --> 00:32:16,720
+prepare so what we did we just created the product i mean tailored it to a specific brand we would
+
+336
+00:32:16,720 --> 00:32:21,920
+have our suitcase with all the gear set up and ready and we would just go in the stores we would
+
+337
+00:32:22,640 --> 00:32:29,700
+introduce ourselves we would take it out and we would just let them try it and when you give your
+
+338
+00:32:29,700 --> 00:32:35,220
+customer an opportunity to try what you have created after you did all this analysis and
+
+339
+00:32:35,220 --> 00:32:42,040
+communications with with the market and understanding what are the issues and needs this
+
+340
+00:32:42,040 --> 00:32:48,280
+is what you do you actually pretend as if they already get it and they try it and they like it
+
+341
+00:32:48,280 --> 00:32:51,080
+if you did your job well, and then you take it away from them.
+
+342
+00:32:51,980 --> 00:32:54,710
+And this makes them actually want it back.
+
+343
+00:32:55,900 --> 00:32:59,100
+So, I mean, for our case, of course, it's a bit easier
+
+344
+00:32:59,100 --> 00:33:01,600
+because there are so many beauty salons, beauty stores,
+
+345
+00:33:01,980 --> 00:33:04,030
+and you just literally can go in.
+
+346
+00:33:05,200 --> 00:33:08,690
+For other startups, it's not that easy.
+
+347
+00:33:09,240 --> 00:33:12,140
+That's why you have to go to fairs.
+
+348
+00:33:13,200 --> 00:33:18,530
+And it's much more important to look in the eyes of your potential customer
+
+349
+00:33:18,530 --> 00:33:23,490
+and actually talk to him and rather listen and only ask questions
+
+350
+00:33:23,490 --> 00:33:28,400
+because your emails, like literally, I'm not joking.
+
+351
+00:33:28,830 --> 00:33:33,210
+If you send LinkedIn inquiries or emails, I mean messages,
+
+352
+00:33:34,700 --> 00:33:38,760
+if you have 1% or 2% response rate, you're rather good.
+
+353
+00:33:40,150 --> 00:33:43,500
+Emails or cold mails, also same.
+
+354
+00:33:44,420 --> 00:33:47,520
+Calling could be good or could work out.
+
+355
+00:33:47,520 --> 00:33:54,400
+But again, if you want to call, you have to call your beachhead market
+
+356
+00:33:54,400 --> 00:34:04,120
+because those players don't get those calls often and if you call to big players like those
+
+357
+00:34:04,120 --> 00:34:10,730
+there'll be an auto reply that will tell you thank you very much for calling we appreciate it
+
+358
+00:34:10,730 --> 00:34:17,600
+please let you ask your feedback blah blah blah so calling is better than writing but still not
+
+359
+00:34:17,600 --> 00:34:27,460
+personal enough that's why you should really find locations and events where your potential
+
+360
+00:34:27,460 --> 00:34:35,840
+customers could be. And then you have to talk to them. This is what gets you leads. And one other
+
+361
+00:34:35,840 --> 00:34:42,960
+thing that you can do to win customers is actually make your suppliers, your sales team. So for
+
+362
+00:34:42,960 --> 00:34:49,530
+instance, we have now an agreement with a company from Hong Kong, produces some of the hardware we
+
+363
+00:34:49,530 --> 00:34:56,120
+use, and they've IPO this year. So they were a startup 10 years ago. It's funny, they are 10
+
+364
+00:34:56,120 --> 00:35:04,890
+years old by now and did the IPO in 10 years so they are multi-billion company and they we did
+
+365
+00:35:04,890 --> 00:35:11,820
+the same we visited them we got in the car took our product drove to them and just showcased it
+
+366
+00:35:11,820 --> 00:35:17,560
+and we had the previous hardware that was worse and what they had was better so they loved the
+
+367
+00:35:17,560 --> 00:35:24,570
+idea and they understood what this is about and that's why they started doing advertisements
+
+368
+00:35:24,570 --> 00:35:32,820
+about us they enable us to put our product in their showrooms and we received 40% discount on
+
+369
+00:35:32,820 --> 00:35:42,070
+from normal prices so your ecosystem can help you a lot and last but not least even in the Odyssey
+
+370
+00:35:42,070 --> 00:35:48,130
+which is not the most optimistic movie the Odyssey still reached the Taka and I wish all of you to
+
+371
+00:35:48,130 --> 00:35:54,850
+reach your Takas but remember that what once was your final goal in the future will just be an
+
+372
+00:35:54,850 --> 00:36:09,090
+intermediary step so be creative have high goals and aims and good luck thank you and we'll
+
+373
+00:36:09,090 --> 00:36:17,380
+appreciate if you'll follow us scan the qr code and you'll see all the social media etc any questions
+
+374
+00:36:17,380 --> 00:37:13,220
+yeah perfect yeah please yes yeah okay yes so if i understood correctly the question was
+
+375
+00:37:13,220 --> 00:37:19,290
+there are like beauty salons and retailers are two very different customer groups so how can you
+
+376
+00:37:19,290 --> 00:37:26,810
+basically sell something to a salon that was intended to a retailer or how can you get or
+
+377
+00:37:26,810 --> 00:37:33,730
+use the feedback so to answer this question we should well there are customers and there are
+
+378
+00:37:33,730 --> 00:37:41,140
+users and they are often very different so for us the users are actually people that get in the
+
+379
+00:37:41,140 --> 00:37:47,820
+salon or in the store and they want to buy a beauty product and our customers are beauty brands
+
+380
+00:37:47,820 --> 00:37:55,510
+beauty salons and beauty retailers so answering to your question the feedback that I meant is
+
+381
+00:37:55,510 --> 00:38:04,920
+at the end it's still a user that uses this interface and I primarily meant that we will
+
+382
+00:38:04,920 --> 00:38:12,450
+receive feedback on how we can do it even more informative and easy to use and how to make the
+
+383
+00:38:12,450 --> 00:38:21,050
+customer journey better selling points are for sure well actually no it's the same selling point
+
+384
+00:38:21,050 --> 00:38:26,510
+I mean, for retailers, it's all about the money.
+
+385
+00:38:26,750 --> 00:38:31,160
+So we help them sell more through this software
+
+386
+00:38:31,160 --> 00:38:35,020
+or this customer journey with cross-salon bundling.
+
+387
+00:38:36,720 --> 00:38:38,740
+And for salons, it's actually the same
+
+388
+00:38:38,740 --> 00:38:42,070
+because salons, like they get 40% margin
+
+389
+00:38:42,070 --> 00:38:44,270
+on any product that they sell.
+
+390
+00:38:44,970 --> 00:38:48,510
+And they work with professional or dedicated beauty brands.
+
+391
+00:38:48,670 --> 00:38:51,990
+So they would order through their internal system.
+
+392
+00:38:51,990 --> 00:38:53,970
+They would then get the product and sell it
+
+393
+00:38:53,970 --> 00:39:01,080
+with a 40 margin and treatments don't bring all that much money to the salons and good salons make
+
+394
+00:39:01,080 --> 00:39:07,730
+50 of their revenue from product sales but all of them are really bad they're good at treatments and
+
+395
+00:39:07,730 --> 00:39:16,430
+bad at sales because they are cosmeticians and not sales employees so um for sure our product when we
+
+396
+00:39:16,430 --> 00:39:21,500
+showcase it to beauty salons was very different from what they've expected because normally
+
+397
+00:39:21,500 --> 00:39:27,760
+the sensor arm our our sensors are much bigger and you would even put your entire face in this device
+
+398
+00:39:27,760 --> 00:39:33,440
+and it would do a really precise in-depth analysis and we don't compete with this market this is not
+
+399
+00:39:33,440 --> 00:39:42,440
+our strongest um yeah focus so we don't try to be the best in the analysis but we are the first
+
+400
+00:39:42,440 --> 00:39:50,090
+that actually combine the analysis with product and treatment recommendations and therefore when
+
+401
+00:39:50,090 --> 00:39:57,920
+we showcase this aspect to salons they were pretty satisfied because they knew they will have more
+
+402
+00:39:58,410 --> 00:40:05,680
+sales and they will have more people doing treatments so yes sometimes what you offer is
+
+403
+00:40:05,680 --> 00:40:11,050
+very different to what is the standard on the market but it's not necessarily bad if this is
+
+404
+00:40:11,050 --> 00:40:17,280
+the case i hope it was somewhere close to what the question was because i also didn't understand
+
+405
+00:40:17,280 --> 00:40:32,310
+completely but yeah um you had your hand up i mean corporate life was a necessity i had to make my
+
+406
+00:40:32,310 --> 00:40:38,170
+living and um i was working there since i was a student probably in the third or fourth semester
+
+407
+00:40:38,170 --> 00:40:44,840
+bachelors and for me that was cool like you know i could wear i would wear a suit and that was
+
+408
+00:40:44,840 --> 00:40:50,980
+around the time when wolf of wall street came out and i was like yo i'll be this dude from the movie
+
+409
+00:40:50,980 --> 00:40:58,740
+and like important and whatever um and the building looked cool so i could brag about
+
+410
+00:40:58,740 --> 00:41:06,490
+working at pwc and then that continued but um to answer you directly i always knew i want to be an
+
+411
+00:41:06,490 --> 00:41:12,560
+entrepreneur i come from an entrepreneurial family i moved to germany by the age of 15
+
+412
+00:41:12,560 --> 00:41:20,830
+myself alone without the family because i knew that i want to be the odyssey or rather um the
+
+413
+00:41:20,830 --> 00:41:28,660
+king argument and conquer the world so it was my conscious decision and i would leave home every
+
+414
+00:41:28,660 --> 00:41:35,450
+time i had summer holidays or any holidays it's cold since i was 11 by my own and getting out of
+
+415
+00:41:35,450 --> 00:41:42,910
+the comfort zone is what it takes and yeah corporate life is in the sense this uh comfort
+
+416
+00:41:42,910 --> 00:41:50,370
+zone so yeah i'd rather i mean you can force yourself but i think that you're rather born
+
+417
+00:41:50,370 --> 00:41:58,810
+to either be an entrepreneur or not to be i know that professors here say the the opposite i mean
+
+418
+00:41:58,810 --> 00:42:06,690
+i visited the lectures but this is my belief so if it's either within you or not and it doesn't
+
+419
+00:42:06,690 --> 00:42:13,590
+mean that that you were bad or somebody's better this is just part of your psychology and you
+
+420
+00:42:13,590 --> 00:42:20,130
+shouldn't harm yourself and try to do something that seems to be cool because elon musk is on hype
+
+421
+00:42:20,130 --> 00:42:39,730
+and a multi-billionaire if that's not for you that's also fine we've very good question because
+
+422
+00:42:39,730 --> 00:42:49,200
+we had to change it so so many times so as a startup founder you always or i was trying to
+
+423
+00:42:49,200 --> 00:42:54,280
+come up with you new business models or something that was not standard for the market and normally
+
+424
+00:42:54,280 --> 00:42:58,500
+when you provide something or suggest something to market to potential customers that they're not
+
+425
+00:42:58,500 --> 00:43:03,650
+used to and that is not understandable for them and transparent they will not continue working
+
+426
+00:43:03,650 --> 00:43:12,110
+with you so uh we tried a bunch of different models and at the end um how we end up is yes
+
+427
+00:43:12,110 --> 00:43:20,110
+we sell the hardware and then we have a subscription plan and to make the purchase
+
+428
+00:43:20,110 --> 00:43:29,090
+easier we have to offer um rent so for pilot projects we just rent the hardware out and then
+
+429
+00:43:29,090 --> 00:43:33,770
+And we would offer product leasing for 12, 24, and 36 months.
+
+430
+00:43:34,510 --> 00:43:39,490
+And after 36 months, by law, it becomes the property of the customer.
+
+431
+00:43:40,260 --> 00:43:42,040
+And so in German, it's called Mietkauf.
+
+432
+00:43:42,280 --> 00:43:46,910
+So it's just like with cars and leasing because people understand it.
+
+433
+00:43:46,970 --> 00:43:47,790
+And this is simple.
+
+434
+00:43:48,370 --> 00:43:54,140
+Because previously, we analyzed by how much we increase the revenue
+
+435
+00:43:54,140 --> 00:43:58,120
+and then how much extra profit this actually is
+
+436
+00:43:58,120 --> 00:44:01,540
+and then how we want to split this profit between us and them.
+
+437
+00:44:02,030 --> 00:44:05,480
+But they were like, yo, yo, yo, bro, like, yeah,
+
+438
+00:44:05,540 --> 00:44:08,860
+we probably can count that the revenue will be increased,
+
+439
+00:44:09,710 --> 00:44:11,920
+but we also have our own marketing.
+
+440
+00:44:12,220 --> 00:44:16,360
+We also have different things we do to boost our sales.
+
+441
+00:44:16,360 --> 00:44:18,940
+So linking this directly is complicated.
+
+442
+00:44:19,160 --> 00:44:21,620
+Plus, you want to sell various products.
+
+443
+00:44:21,740 --> 00:44:23,580
+Every product has its own margin,
+
+444
+00:44:24,260 --> 00:44:27,420
+and negotiations between brands and retailers
+
+445
+00:44:27,420 --> 00:44:36,930
+are also always different so make it as simple as direct and as standard as possible there is this
+
+446
+00:44:36,930 --> 00:44:45,460
+um it's good if you can sell the value of what you deliver and we now have actually some customers
+
+447
+00:44:45,460 --> 00:44:56,450
+that agree with this logic but not in germany and i think car country mentalities or how do you call
+
+448
+00:44:56,450 --> 00:45:03,810
+this um whatever i forgot the word but basically in every country people think in a different way
+
+449
+00:45:03,810 --> 00:45:21,310
+and you have to adapt that's it yeah please um so our hardware consists basically of the screen
+
+450
+00:45:21,310 --> 00:45:30,290
+and then the sensor um so in in the screens there are various um elements that are customizable
+
+451
+00:45:30,290 --> 00:45:36,430
+for instance if you want the camera or not if you want a device for the table over we should stand
+
+452
+00:45:36,430 --> 00:45:41,150
+on the floor or if you want to pay through the department whatever a lot of different options
+
+453
+00:45:42,250 --> 00:45:52,070
+and we started searching for suppliers um and now the final cost actually matters a lot because the
+
+454
+00:45:52,070 --> 00:45:56,550
+economic situation is not the best and your customers will always try to squeeze the last
+
+455
+00:45:56,550 --> 00:46:03,400
+scent out of you so you really have to work with suppliers to put it in the perspective um our
+
+456
+00:46:03,980 --> 00:46:10,820
+the first devices or the first supply that we had uh would offer us a screen for 3000 you i mean
+
+457
+00:46:10,820 --> 00:46:16,980
+it's not just a screen there is 5g there is nfc there are barcode readers like it's a more stacked
+
+458
+00:46:16,980 --> 00:46:34,890
+thing but it was um 3000 um before v80 and now it is um about 400 euros so it's nine times less and
+
+459
+00:46:35,780 --> 00:46:41,300
+you just in the world of wall screen pick up the phone and start dialing you have to work
+
+460
+00:46:41,300 --> 00:46:46,130
+you have to negotiate you have to agree you have to search for through different suppliers
+
+461
+00:46:46,130 --> 00:46:51,700
+and for the sensors so they are the things are trickier because sensors are applied directly
+
+462
+00:46:51,700 --> 00:46:59,240
+on the skin and if you want to develop a sensor yourself boy two years two million and then you'll
+
+463
+00:46:59,240 --> 00:47:07,120
+probably be certified we wanted to get in the market faster so that's why we again did the
+
+464
+00:47:07,120 --> 00:47:11,930
+analysis of all the sensors available we went to fairs we tried out the products
+
+465
+00:47:11,930 --> 00:47:18,470
+and then we made a decision for two suppliers i mean these are different sensors one is rather
+
+466
+00:47:18,470 --> 00:47:24,240
+suitable for makeup analysis or the data can be used to recommend makeup and then the other is for
+
+467
+00:47:24,880 --> 00:47:32,080
+skin care and um we then started working there right not with their representatives in germany
+
+468
+00:47:32,080 --> 00:47:37,210
+but um we started buying from them directly which means from canada and from korea
+
+469
+00:47:37,710 --> 00:47:43,050
+And this also dropped the price twice from the retail price in Germany here.
+
+470
+00:47:43,050 --> 00:47:54,450
+And what we then did, we created just our, how do you call it, like the case where we put the sensors in.
+
+471
+00:47:55,000 --> 00:47:57,860
+And it's important not to disassemble them.
+
+472
+00:47:58,670 --> 00:48:03,330
+And it was a long R&D topic because all of them have bugs.
+
+473
+00:48:03,810 --> 00:48:07,770
+And they were intended for a different application to what we do.
+
+474
+00:48:08,240 --> 00:48:15,730
+So it was technical R&D, we bought many of them, we opened them up, the engineers look at the PCBs,
+
+475
+00:48:15,930 --> 00:48:22,030
+we were soldering, throwing them away, resoldering, then thinking of how we can actually put them
+
+476
+00:48:22,030 --> 00:48:30,030
+together without disassembling. We had our lawyers look at that, and we wanted to have a paper that
+
+477
+00:48:30,030 --> 00:48:34,820
+we are not a medical device, because if you're a medical device, you can't iterate your development,
+
+478
+00:48:35,240 --> 00:48:39,460
+which is very bad, and this costs you money,
+
+479
+00:48:39,580 --> 00:48:42,520
+it makes your product more expensive, not suitable for retail.
+
+480
+00:48:43,350 --> 00:48:45,710
+So this is what we did with suppliers,
+
+481
+00:48:46,230 --> 00:48:49,090
+and our next step is that we will, I mean,
+
+482
+00:48:49,170 --> 00:48:52,490
+we already developed our own sensor from scratch,
+
+483
+00:48:53,670 --> 00:48:56,430
+and we'll be producing in China and then importing here.
+
+484
+00:48:57,330 --> 00:49:01,410
+And again, you have to hire lawyers that will help you
+
+485
+00:49:01,410 --> 00:49:05,180
+do the tooth proofing and all of that stuff.
+
+486
+00:49:05,360 --> 00:49:14,120
+So this is, I mean, probably a year till we can use our own sensor.
+
+487
+00:49:15,110 --> 00:49:20,430
+But if you work with hardware that is already on the market
+
+488
+00:49:20,430 --> 00:49:25,530
+and you recognize what are the pitfalls or the issues with this hardware,
+
+489
+00:49:26,360 --> 00:49:30,650
+and if you know how to make it better, you can actually then do a research.
+
+490
+00:49:30,710 --> 00:49:34,170
+I mean, our case, we just were on the fair this weekend
+
+491
+00:49:34,170 --> 00:49:36,190
+and there are brands that use the same sensor,
+
+492
+00:49:36,330 --> 00:49:39,410
+but all of them say the same issues that it has.
+
+493
+00:49:39,850 --> 00:49:41,110
+And we know how to overcome them.
+
+494
+00:49:41,210 --> 00:49:42,810
+So we just showed them a product and said,
+
+495
+00:49:42,890 --> 00:49:45,270
+yo, look, you still sell this sensor,
+
+496
+00:49:45,370 --> 00:49:46,190
+which is good for us
+
+497
+00:49:46,190 --> 00:49:47,710
+because we don't have to buy them.
+
+498
+00:49:47,770 --> 00:49:48,830
+So less cash required.
+
+499
+00:49:49,180 --> 00:49:51,130
+And you still sell your products.
+
+500
+00:49:51,350 --> 00:49:53,350
+But now we provide you with the screen
+
+501
+00:49:53,350 --> 00:49:54,650
+that connects with the sensor
+
+502
+00:49:54,650 --> 00:49:56,310
+and has the recommendation system,
+
+503
+00:49:56,470 --> 00:49:58,610
+which actually makes you sell more products.
+
+504
+00:49:59,430 --> 00:50:03,090
+So yeah, I mean, it was a long answer.
+
+505
+00:50:03,970 --> 00:50:05,410
+You have to work with suppliers.
+
+506
+00:50:05,510 --> 00:50:06,410
+You have to do analysis.
+
+507
+00:50:06,950 --> 00:50:07,810
+There is AI.
+
+508
+00:50:07,810 --> 00:50:08,950
+It helps you a lot.
+
+509
+00:50:10,750 --> 00:50:36,410
+you have to stay consistent and the journey takes 10 to 20 years please yes you mean i mean we don't
+
+510
+00:50:36,410 --> 00:50:45,710
+get any salary we don't we only spend money and we still invest ourselves um you mean how much we
+
+511
+00:50:45,710 --> 00:50:58,770
+would pay ourselves after we get around it was a specific grant that we received from the state
+
+512
+00:50:58,770 --> 00:51:04,770
+which is called exist and there you get a stipendium and um so that's fixed you get 2.5
+
+513
+00:51:04,770 --> 00:51:13,300
+thousand euros per month, brutto, that's it. And you can't make it smaller or bigger. And then when
+
+514
+00:51:13,300 --> 00:51:21,560
+you do a round, so you should pay yourself okay-ish. So just look for a median or a mean
+
+515
+00:51:21,560 --> 00:51:29,590
+wage in Munich and investors will understand this approach. Munich is expensive to leave. So
+
+516
+00:51:29,590 --> 00:51:37,470
+it's 65,000 a year. This is what we have in our financial planning. And this is about the wage
+
+517
+00:51:37,470 --> 00:51:43,090
+that you should pay to any of your techies that you hire
+
+518
+00:51:43,090 --> 00:51:45,630
+because you still have to be competitive.
+
+519
+00:51:45,930 --> 00:51:47,930
+And if you remember the slides with sirens,
+
+520
+00:51:48,620 --> 00:51:52,340
+there is Google, BMW, Amazon, and people will leave the ship.
+
+521
+00:51:52,340 --> 00:51:56,540
+So yeah, and an alternative way how you can keep the team
+
+522
+00:51:56,540 --> 00:51:58,900
+is by offering, I mean, those that you hire
+
+523
+00:51:58,900 --> 00:52:06,000
+is by offering them some shares or convertibles in the future
+
+524
+00:52:06,000 --> 00:52:08,840
+when we sell the company or we do an IPO.
+
+525
+00:52:09,210 --> 00:52:21,180
+we personally don't do it yet um but yeah this is how you do with finance you're welcome please
+
+526
+00:52:26,540 --> 00:52:34,300
+um so ideas don't cost anything only people that can actually execute cost something
+
+527
+00:52:34,300 --> 00:52:41,720
+so i didn't come neither from me nor my current cto uh back then we were at the program called
+
+528
+00:52:41,720 --> 00:52:48,220
+think make start at tomb highly recommend to join and there you have to come up with an idea
+
+529
+00:52:48,220 --> 00:52:54,970
+basically out of 10 working days we had in the program we were fighting over which idea we should
+
+530
+00:52:54,970 --> 00:53:02,600
+do for the first three and a half days and then we had a break and we had to go we just went for
+
+531
+00:53:02,600 --> 00:53:08,790
+lunch and then one of my ex-co-founders she asked if we can quickly go in a beauty store because
+
+532
+00:53:08,790 --> 00:53:14,870
+her foundation was over like she didn't have any and when then we said like okay of course let's go
+
+533
+00:53:14,870 --> 00:53:22,870
+and then she couldn't find hers it just wasn't there and she couldn't find any good replacement
+
+534
+00:53:22,870 --> 00:53:28,830
+and then i've asked her if this is a frequent thing and then i asked some other girls and then
+
+535
+00:53:28,830 --> 00:53:35,690
+i asked the engineers yo guys can you build a box that would print a personalized foundation color
+
+536
+00:53:35,690 --> 00:53:41,140
+and then they're like yes and that's how we decided to do the foundation station
+
+537
+00:53:41,140 --> 00:53:47,330
+and so this girl she was from in think mix start you have one person from electrical engineering
+
+538
+00:53:47,330 --> 00:53:52,910
+one from mechanical engineering one from informatics one from chemistry and then one
+
+539
+00:53:52,910 --> 00:53:59,590
+business guy so i was the business guy so um yeah we were fighting so much for the idea we actually
+
+540
+00:53:59,590 --> 00:54:07,840
+have to do that we then had the situation where it just came itself and this is how we did it yeah
+
+541
+00:54:07,840 --> 00:55:14,250
+you're right employees of beauty stores are afraid and beauty salon employees sometimes as well
+
+542
+00:55:14,250 --> 00:55:23,150
+of course to some extent they know the products and skin they can analyze the skin but what a
+
+543
+00:55:23,150 --> 00:55:33,390
+human eye can see is not comparable to a system that can that uses multiple sensors and technology
+
+544
+00:55:33,390 --> 00:55:36,760
+that can look on and underneath your skin
+
+545
+00:55:36,760 --> 00:55:38,940
+and then actually get data out of this.
+
+546
+00:55:39,990 --> 00:55:42,770
+And in drugstores, for instance,
+
+547
+00:55:42,850 --> 00:55:45,430
+there are no consultation services at all.
+
+548
+00:55:45,810 --> 00:55:48,090
+In more luxury segments like Douglas,
+
+549
+00:55:48,370 --> 00:55:49,310
+there are consultants,
+
+550
+00:55:49,660 --> 00:55:51,780
+but they are assigned to a brand
+
+551
+00:55:51,780 --> 00:55:53,460
+and the brand is paying for them.
+
+552
+00:55:54,130 --> 00:55:57,890
+So they can advise only within this domain, one brand.
+
+553
+00:55:57,890 --> 00:56:00,090
+And customers don't really like this
+
+554
+00:56:00,090 --> 00:56:03,190
+because it's not that you only buy products from one brand.
+
+555
+00:56:03,710 --> 00:56:06,620
+Beauty salons are better at sales generally.
+
+556
+00:56:08,580 --> 00:56:12,470
+That our offer is not to do the best analysis.
+
+557
+00:56:13,170 --> 00:56:16,550
+Our offer is to help them sell more.
+
+558
+00:56:17,460 --> 00:56:22,180
+So they have this device as a third-party system
+
+559
+00:56:22,180 --> 00:56:25,980
+that is not affiliated to, I mean,
+
+560
+00:56:26,550 --> 00:56:31,950
+so the machine doesn't want to sell you anything.
+
+561
+00:56:32,090 --> 00:56:32,770
+It just works.
+
+562
+00:56:33,150 --> 00:56:35,350
+So when customers have the feeling
+
+563
+00:56:35,350 --> 00:56:36,710
+that there was some analysis
+
+564
+00:56:36,710 --> 00:56:40,960
+and that there are data that recommendations are based on,
+
+565
+00:56:41,630 --> 00:56:44,030
+they trust the system more.
+
+566
+00:56:44,610 --> 00:56:48,790
+And that's why they're willing to buy products more.
+
+567
+00:56:50,540 --> 00:56:55,840
+So, yeah, there are some customers say, no, thanks.
+
+568
+00:56:56,360 --> 00:56:59,200
+We're educating our employees for a while
+
+569
+00:56:59,200 --> 00:57:01,960
+and we can't get rid of them because we're all family.
+
+570
+00:57:02,400 --> 00:57:04,100
+Well, then these are not our customers.
+
+571
+00:57:05,190 --> 00:57:08,260
+And the second question was, I'll sell indirectly.
+
+572
+00:57:09,310 --> 00:57:14,440
+So our sensors are still pretty expensive.
+
+573
+00:57:16,400 --> 00:57:26,230
+The cost of a sensor is about, like, two sensors together is kind of 700 euros.
+
+574
+00:57:26,700 --> 00:57:31,130
+So we would sell it for at least one and a half thousand.
+
+575
+00:57:32,020 --> 00:57:39,210
+And this is not really, like, the market share that would actually pay is very small.
+
+576
+00:57:39,210 --> 00:57:46,490
+And that's also why we're primarily focused on mass market, because the majority of sales are in mass market.
+
+577
+00:57:46,910 --> 00:57:55,170
+If you look at a Michelin star restaurant, of course, the price on the menu is pretty high and you can imagine that people earn more.
+
+578
+00:57:55,570 --> 00:58:00,430
+But if you look at McDonald's and what is their annual revenue, you can't compare those.
+
+579
+00:58:00,790 --> 00:58:03,810
+That's why we want to focus on the mass market.
+
+580
+00:58:03,810 --> 00:58:11,610
+and the idea is that so the way it works is the customer does the analysis receives recommendations
+
+581
+00:58:11,610 --> 00:58:17,310
+and then she's or he scans a qr code and gets the entire interface so a web app on her phone
+
+582
+00:58:17,310 --> 00:58:24,170
+and what we will do now is that you will basically have your account and you need to do the analysis
+
+583
+00:58:24,170 --> 00:58:30,950
+just once and then we will offer you services or yeah subscription elements in the app that
+
+584
+00:58:30,950 --> 00:58:34,460
+if you want to know what's your best tone product,
+
+585
+00:58:35,410 --> 00:58:36,810
+like, I don't know, pay one euro
+
+586
+00:58:36,810 --> 00:58:38,490
+and then we'll tell you best product.
+
+587
+00:58:38,650 --> 00:58:41,290
+Or you want to know what would suit you best in a DM,
+
+588
+00:58:42,240 --> 00:58:43,560
+pay one euro for a month
+
+589
+00:58:43,560 --> 00:58:45,180
+and then we'll tell you what is the best.
+
+590
+00:58:45,540 --> 00:58:47,000
+So we will be doing this,
+
+591
+00:58:47,060 --> 00:58:50,500
+but still it's important to do the analysis via our sensor
+
+592
+00:58:50,500 --> 00:58:52,660
+because this is how we differentiate
+
+593
+00:58:52,660 --> 00:58:57,320
+from all these AR apps because they are fake.
+
+594
+00:58:57,560 --> 00:59:01,860
+They kind of pretend to tell you what you will look like.
+
+595
+00:59:02,360 --> 00:59:08,440
+the future but it's not possible to take your two megapixel camera have an artificial lighting
+
+596
+00:59:08,440 --> 00:59:15,700
+conditions every time i mean and and then do a face analysis like this and then have recommendation
+
+597
+00:59:15,700 --> 00:59:23,880
+this this is good marketing but that's just marketing um so to answer the second question
+
+598
+00:59:23,880 --> 00:59:29,820
+we would still suggest people to go in a store and most likely you'll be in a dm or you'll be
+
+599
+00:59:29,820 --> 00:59:35,900
+in i don't know like douglas or somewhere else and you do one-time analysis you have your account and
+
+600
+00:59:35,900 --> 00:59:41,920
+then we can recommend you any product from any assortment on the world so that's the logic
+
+601
+00:59:41,920 --> 01:00:00,920
+ah yeah sorry i haven't seen you this was pure luck linkedin yeah you just write literally 200
+
+602
+01:00:00,920 --> 01:00:06,200
+people from a specific from a company i mean dm is big enough to have hundreds of people on on
+
+603
+01:00:06,200 --> 01:00:14,430
+LinkedIn and that's what we did and then one of them responded but honestly looking at everything
+
+604
+01:00:14,430 --> 01:00:22,520
+that was afterwards I mean reaching out to other brands and other companies you have to be lucky
+
+605
+01:00:23,690 --> 01:00:30,010
+luck like I said everything is in your hands except for luck and you still need it so just
+
+606
+01:00:30,010 --> 01:00:38,140
+continue and somebody will respond to you but there are more efficient ways how to approach
+
+607
+01:00:38,140 --> 01:00:51,360
+yes um we did it with all of the drugstore chains um and the main outcome from from rothman was that
+
+608
+01:00:51,360 --> 01:01:00,640
+from them it was kind of same but just worded differently their business model is they rent
+
+609
+01:01:00,640 --> 01:01:07,570
+out space and they don't care what your sales are because you as a beauty brand have kpis and you
+
+610
+01:01:07,570 --> 01:01:11,530
+You have to fulfill them and how you will do it is your decision.
+
+611
+01:01:12,050 --> 01:01:16,200
+And maybe that's also one of the reasons why DM blocked us at the
+
+612
+01:01:16,200 --> 01:01:17,640
+end, or we didn't sign a contract.
+
+613
+01:01:18,120 --> 01:01:23,180
+Um, because they basically told us go to brands.
+
+614
+01:01:23,300 --> 01:01:25,400
+We're like the idea you can implement it.
+
+615
+01:01:25,700 --> 01:01:32,640
+We won't pay you because yes, we make a lot of money, but our profits are 1% is
+
+616
+01:01:32,640 --> 01:01:34,820
+what is left, which is not that much.
+
+617
+01:01:34,820 --> 01:01:38,560
+If you compare it to their margins, because they have a lot of costs and there is a
+
+618
+01:01:38,560 --> 01:01:46,140
+reason why they have no employees and such a device would be a replacement for physical employees and
+
+619
+01:01:46,140 --> 01:01:52,510
+of course it's cheaper than having an employee but they just never had such a cost element in
+
+620
+01:01:52,510 --> 01:02:01,960
+their financial modeling so that's why they said yeah no go to brands and that's what we do now so
+
+621
+01:02:01,960 --> 01:02:09,390
+for drugstores like dm and rossman would rather have to form now agreements with brands and then
+
+622
+01:02:09,390 --> 01:02:17,660
+have smaller versions of beauty match attached to the shelf of a specific brand and then it would
+
+623
+01:02:17,660 --> 01:02:28,870
+be able to recommend only what is in this brand shelf or online but yeah so it turned out that
+
+624
+01:02:28,870 --> 01:02:37,420
+drugstores in germany for us are rather a sales channel than a customer but for instance in greece
+
+625
+01:02:37,420 --> 01:02:45,050
+they have a very different attitude in Poland also they are interested maybe they have better
+
+626
+01:02:45,050 --> 01:03:28,770
+margins I don't know less costs but yeah yes yes yes yes yes this is one of the most important
+
+627
+01:03:28,770 --> 01:03:34,010
+questions at the beginning how do we enter the market do we try something like you know whether
+
+628
+01:03:34,010 --> 01:03:41,030
+big headquarter and you have many different customers ahead is it the niche and when do
+
+629
+01:03:41,030 --> 01:03:47,760
+you make the decision to leave the niche how many retreads would you enter at the beginning is it
+
+630
+01:03:47,760 --> 01:03:57,350
+just one is it multiple perhaps you can just tell us a little bit yes um so why we started working
+
+631
+01:03:57,350 --> 01:04:04,680
+with big retailers is because we wanted to create a monopoly we wanted to have such a system run
+
+632
+01:04:04,680 --> 01:04:09,720
+just by us and we wanted it to become a new standard element of the customer journey and we
+
+633
+01:04:09,720 --> 01:04:15,680
+knew that as soon as we bring something like this on the market the competition will will come and
+
+634
+01:04:15,680 --> 01:04:22,280
+as you know now the ordering terminals are in every single uh yeah fast food restaurant you
+
+635
+01:04:22,280 --> 01:04:30,920
+can find not just in mcdonald's um so it was a bold step and we've been working with them for
+
+636
+01:04:30,920 --> 01:04:38,080
+one and a half years it didn't end up as a contract but it gave us visibility and credibility
+
+637
+01:04:38,080 --> 01:04:47,780
+so still we're thankful for that um and the reason why we actually changed the um our approach it was
+
+638
+01:04:47,780 --> 01:04:54,620
+the summer because everything was set to find our first contract without any investment round and
+
+639
+01:04:54,620 --> 01:05:01,360
+start making money and that money would be enough to make a living and continue uh the development
+
+640
+01:05:01,360 --> 01:05:06,780
+But when the board of directors makes decisions, they don't really care what your plans are.
+
+641
+01:05:07,400 --> 01:05:11,810
+So that was a reason why we did the shift to the BGC head market.
+
+642
+01:05:14,120 --> 01:05:20,440
+So it was rather a necessity, but it's much easier to agree because you can look in the
+
+643
+01:05:20,440 --> 01:05:27,860
+eyes of the decision maker, aka BGC loan owner, and then she will either tell you no thanks
+
+644
+01:05:27,860 --> 01:05:29,020
+or interesting.
+
+645
+01:05:30,010 --> 01:05:37,280
+And we had to change the business model because they want to own the product.
+
+646
+01:05:37,420 --> 01:05:42,720
+They don't like the subscription principle because they don't understand why they pay for something.
+
+647
+01:05:42,920 --> 01:05:46,190
+But after a period, it doesn't belong to them.
+
+648
+01:05:47,490 --> 01:05:51,770
+So we had to, and I mean, subscription-based business models are good for investors.
+
+649
+01:05:51,950 --> 01:05:54,630
+They ask you about MRR, ARR.
+
+650
+01:05:54,630 --> 01:06:00,230
+But for startups that require capital, meaning startups that have hardware,
+
+651
+01:06:00,930 --> 01:06:05,060
+it's actually good to sell your first product.
+
+652
+01:06:05,870 --> 01:06:08,330
+And that's why we had to come up with pricing
+
+653
+01:06:08,330 --> 01:06:12,460
+and we have to calculate all those financial models.
+
+654
+01:06:13,190 --> 01:06:17,350
+And why we want to get back to the Sharks
+
+655
+01:06:17,350 --> 01:06:21,230
+is because, yeah, I mean,
+
+656
+01:06:21,370 --> 01:06:25,030
+this is a product originally designed for retail.
+
+657
+01:06:25,860 --> 01:06:28,100
+And this is, I mean, in a beauty salon,
+
+658
+01:06:28,220 --> 01:06:29,580
+you can get five users per day
+
+659
+01:06:29,580 --> 01:06:32,880
+and in a retailer, you get 100 users per day.
+
+660
+01:06:33,380 --> 01:06:40,780
+so honestly speaking there was no very big strategy in terms of how you should do it or not
+
+661
+01:06:41,520 --> 01:06:50,730
+we reach out to any brand or i mean any retailer we could and saw how it's continuing because
+
+662
+01:06:50,730 --> 01:06:58,820
+normally it takes you one year to end up at the pilot project with big brands one year is good
+
+663
+01:06:58,820 --> 01:07:05,560
+it's from one to two years no matter which industry you're in um if not that's luck and
+
+664
+01:07:05,560 --> 01:07:09,940
+So we were continuing, continuing, continuing.
+
+665
+01:07:09,940 --> 01:07:15,440
+And yeah, the beachhead market, we jumped back to it
+
+666
+01:07:15,440 --> 01:07:18,960
+because we had to start showing that we've deployed,
+
+667
+01:07:18,960 --> 01:07:25,070
+even after this DM fuckup, so that we're back on track.
+
+668
+01:07:25,070 --> 01:07:26,630
+And we had to get tension.
+
+669
+01:07:26,630 --> 01:07:29,430
+We have to develop the product.
+
+670
+01:07:29,430 --> 01:07:30,970
+I mean, that's kind of it.
+
+671
+01:07:30,970 --> 01:07:32,930
+So it's not always a very big step.
+
+672
+01:07:32,930 --> 01:07:35,570
+I mean, we still want retail.
+
+673
+01:07:35,570 --> 01:07:38,760
+But beauty salons still seem to be interested.
+
+674
+01:07:38,760 --> 01:07:44,120
+and they're ready to agree fast and not within two years.
+
+675
+01:07:44,120 --> 01:07:50,800
+Not sure that helped, but.
+
+676
+01:08:03,550 --> 01:08:05,570
+And you can have plans
+
+677
+01:08:05,570 --> 01:08:07,750
+and then sometimes they still have to adapt.
+
+678
+01:08:07,750 --> 01:08:10,110
+And I mean, what they're sharing is a lot
+
+679
+01:08:10,110 --> 01:08:15,970
+with people market, it depends on how they are organized,
+
+680
+01:08:15,970 --> 01:08:18,450
+but when there is like one headquarter,
+
+681
+01:08:18,450 --> 01:08:23,430
+it will always be thinking about the headquarter.
+
+682
+01:08:23,430 --> 01:08:25,590
+What people said about corporates,
+
+683
+01:08:25,590 --> 01:08:27,860
+like the long decision making process
+
+684
+01:08:27,860 --> 01:08:36,460
+It's often not and it is easier when you have individual decision makers that have owner-managers of little stores.
+
+685
+01:08:36,460 --> 01:08:44,230
+Yes.
+
+686
+01:08:44,230 --> 01:09:00,190
+Most of them started with customers and they said he would take over the commitment and wouldn't commit and this then takes your vote.
+
+687
+01:09:00,190 --> 01:09:04,490
+So this is a perfect combination of both worlds.
+
+688
+01:09:04,490 --> 01:09:13,370
+so basically basically my i recognize that companies that are really big or earn a lot
+
+689
+01:09:13,370 --> 01:09:18,990
+of money and have high valuations that they have actually changed consumer patterns consumer
+
+690
+01:09:18,990 --> 01:09:27,870
+behavior for example uber like previously you wouldn't open a phone and get the the the taxi
+
+691
+01:09:27,870 --> 01:09:33,350
+you would call and then you would wait and then it would come at some point so they changed the
+
+692
+01:09:33,350 --> 01:09:42,670
+way you actually order like tesla there were no ev cars that you would have to charge just like your
+
+693
+01:09:42,670 --> 01:09:48,720
+phone i mean okay in their case that's a limitation but still this is a change of of your
+
+694
+01:09:48,720 --> 01:09:56,440
+consumer patterns and because we want to change the consumer pattern in the retail it takes a
+
+695
+01:09:56,440 --> 01:10:02,680
+while to explain what we want to do and for them to actually understand and adapt that's why i bring
+
+696
+01:10:02,680 --> 01:10:09,880
+up this example with mcdonald's and this ordering terminals because the data about how much
+
+697
+01:10:09,880 --> 01:10:18,240
+mcdonald's are earning more are public and they said about this themselves and this gives them
+
+698
+01:10:18,240 --> 01:10:24,610
+a clear imagination of what we're offering and the fact that in the beauty industry personalization
+
+699
+01:10:24,610 --> 01:10:32,750
+when purchasing a product is a more important aspect of the customer journey than in mcdonald's
+
+700
+01:10:32,750 --> 01:11:27,130
+this just makes the case stronger please yes um so you're right 70 percent of marketing budgets
+
+701
+01:11:27,130 --> 01:11:34,560
+are dedicated to online marketing but 75 percent of retail beauty retail is in the stores so yes
+
+702
+01:11:34,560 --> 01:11:40,450
+of course you can reach out reach a bigger audience through tiktok or instagram but when
+
+703
+01:11:40,450 --> 01:11:46,020
+you're in the store and you're presented with so many options in front of you that point of
+
+704
+01:11:46,020 --> 01:11:49,910
+Customer decision is not affected by any company.
+
+705
+01:11:50,130 --> 01:11:55,160
+What I mean is that in mass market retail, there are no employees.
+
+706
+01:11:55,240 --> 01:12:01,730
+There is no advertisement there or something that would make you purchase
+
+707
+01:12:01,730 --> 01:12:03,850
+a product from a specific brand.
+
+708
+01:12:03,850 --> 01:12:06,550
+And this is why we still believe in retail.
+
+709
+01:12:06,550 --> 01:12:12,500
+And especially after COVID people enjoy going out and beauty
+
+710
+01:12:12,500 --> 01:12:14,040
+shopping is an experience.
+
+711
+01:12:14,040 --> 01:12:16,780
+It's like a fun, free time thing.
+
+712
+01:12:17,380 --> 01:12:21,640
+Um, that's why we're still focusing on offline, but when we will have our
+
+713
+01:12:21,640 --> 01:12:26,080
+infrastructure and people would have sufficient amount of people that's
+
+714
+01:12:26,320 --> 01:12:33,090
+tried and had an account and we could start the online recommendation marketing.
+
+715
+01:12:33,090 --> 01:12:33,430
+Yes.
+
+716
+01:12:33,430 --> 01:12:34,530
+Very important.
+
+717
+01:12:34,530 --> 01:12:39,510
+We didn't do it lately because we were doing other things.
+
+718
+01:12:39,850 --> 01:12:43,770
+But, uh, two days ago I created a TikTok account for us and we're
+
+719
+01:12:43,770 --> 01:12:45,870
+now hiring and marketing team.
+
+720
+01:12:46,200 --> 01:12:53,940
+So we will definitely have much more of marketing exposure.
+
+721
+01:12:54,750 --> 01:12:58,530
+And lately, I've been doing different interviews, doing videos.
+
+722
+01:12:58,830 --> 01:13:01,050
+Yesterday, I also was shooting videos.
+
+723
+01:13:02,400 --> 01:13:05,530
+Yeah, I mean, why not directly marketing?
+
+724
+01:13:05,530 --> 01:13:13,650
+Because those that actually pay us are brands and retailers, not you, not consumers.
+
+725
+01:13:14,690 --> 01:13:18,660
+That's why we focused on getting the customers first.
+
+726
+01:13:19,500 --> 01:13:27,710
+And yes, yes, you're totally right.
+
+727
+01:13:27,770 --> 01:13:28,970
+We have to do marketing.
+
+728
+01:13:29,130 --> 01:13:32,710
+That's why we're hiring a marketing project study team.
+
+729
+01:13:32,710 --> 01:13:57,700
+There are people, this dude wants to ask something.
+
+730
+01:14:27,070 --> 01:14:31,670
+So company that has a bad technology,
+
+731
+01:14:31,870 --> 01:14:35,110
+but a good UI UX will always win over a company
+
+732
+01:14:35,110 --> 01:14:38,090
+with bad UI UX and a very good technology.
+
+733
+01:14:38,430 --> 01:14:43,220
+So you have to have a very understandable interface
+
+734
+01:14:43,220 --> 01:14:47,190
+or UI and UX, that's why we had multiple
+
+735
+01:14:47,190 --> 01:14:51,070
+theses written at our startups by students
+
+736
+01:14:51,070 --> 01:14:55,270
+like master thesis, bachelor thesis on these topics and that's why we had
+
+737
+01:14:55,270 --> 01:14:59,660
+a huge emphasis on how to make
+
+738
+01:14:59,660 --> 01:15:04,110
+it as simple to use and as understandable
+
+739
+01:15:04,110 --> 01:15:08,590
+as possible, as flawless. So yes, we have a lot
+
+740
+01:15:08,590 --> 01:15:12,770
+of feedback, we have a look at every feedback
+
+741
+01:15:12,770 --> 01:15:24,610
+I mean, the screen is being recorded, so we know how long people, how much time they spent on each page, where they clicked, if they clicked in the wrong place.
+
+742
+01:15:25,180 --> 01:15:30,030
+If something is not, I mean, yes, a lot of data, we constantly develop it.
+
+743
+01:15:30,470 --> 01:15:36,180
+Whether it helps us to find new customers in terms of brands, I don't think so.
+
+744
+01:15:36,570 --> 01:15:43,240
+But it definitely helps us to increase the share of people that finish the process.
+
+745
+01:15:43,240 --> 01:15:48,870
+this is the most important because at the end you have to either decrease cost or increase sales
+
+746
+01:15:48,870 --> 01:15:55,610
+what we do increase sales and this is directly proportionate to the share of users that actually
+
+747
+01:15:55,610 --> 01:16:01,220
+finished the process got recommendations scan the qr code on their phone went to the shelf took the
+
+748
+01:16:01,220 --> 01:16:08,440
+product and paid for it so this this the conversion is what's very important and this is how we use
+
+749
+01:16:08,440 --> 01:16:58,030
+this customer feedbacks yes you're right so different customers behave in different ways
+
+750
+01:16:58,030 --> 01:17:06,480
+and they want different business models and what we care about is the when we will break even so
+
+751
+01:17:06,480 --> 01:17:12,820
+i mean when a device has paid back or the money we've invested so in different countries we have
+
+752
+01:17:12,820 --> 01:17:19,380
+different models and it's always personalized just like our recommendations so it's not a
+
+753
+01:17:19,380 --> 01:17:26,450
+strict thing you just have to have a more complex financial modeling um but we offer different
+
+754
+01:17:26,450 --> 01:17:39,750
+models for different customers in different countries was it what you meant or i mean we
+
+755
+01:17:39,750 --> 01:17:49,980
+we have it here we are preparing the contracts now with two more countries uh and why we do so with
+
+756
+01:17:49,980 --> 01:17:57,190
+dm it was our first experience so we were hoping that we'll do our job and then they will see then
+
+757
+01:17:57,190 --> 01:18:02,310
+they will be happy to sign a contract with us that hasn't happened so what we do now is even if we do
+
+758
+01:18:02,310 --> 01:18:10,870
+a pilot project we do it for money and there are kpis and prerequisites that lead to a an actual
+
+759
+01:18:10,870 --> 01:18:20,260
+contract and that's why it takes longer to agree and financial numbers in every country and every
+
+760
+01:18:20,260 --> 01:18:29,720
+chain are different so it's always personalized but we saw a good case of a successful startup
+
+761
+01:18:29,720 --> 01:18:36,770
+in a different area that do something very similar and we would actually probably replace
+
+762
+01:18:36,770 --> 01:18:44,650
+the model with the one that we recently figured out and so it's like there is a product market
+
+763
+01:18:44,650 --> 01:18:50,890
+fit but there is also a business model customer fit and yeah you have to navigate through deep
+
+764
+01:18:50,890 --> 01:18:52,940
+waters. Hopefully not for
+
+765
+01:18:52,940 --> 01:18:54,660
+10 years, as it took Odissei, but
+
+766
+01:18:54,660 --> 01:18:57,590
+yeah, you have to adapt.
+
+767
+01:19:09,230 --> 01:19:19,000
+I just invite you to join me
+
+768
+01:19:19,000 --> 01:19:20,800
+to thank Alexei from
+
+769
+01:19:20,800 --> 01:19:22,860
+Beautiful for taking us
+
+770
+01:19:22,860 --> 01:19:25,140
+on this hero journey.
+
+771
+01:19:25,480 --> 01:19:27,240
+Thank you so much. Thank you.
+
+772
+01:19:27,300 --> 01:19:28,320
+I hope you enjoyed it.

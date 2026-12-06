@@ -114,6 +114,12 @@ function figureLinks(bank: Bank): Link[] {
   );
 }
 
+function missingTranscripts(meta: CourseMeta, isFile: (file: string) => boolean): string[] {
+  return Object.values(meta.sourceFiles.transcripts ?? {})
+    .filter(file => !isFile(file))
+    .map(file => `Missing transcript ${file}`);
+}
+
 function linkProblems({ file, pattern, invalid, missing }: Link, isFile: (file: string) => boolean): string[] {
   if (!pattern.test(file)) return [invalid];
   return isFile(file) ? [] : [missing];
@@ -131,10 +137,12 @@ export function courseProblems(course: Course, id = defaultCourseId): string[] {
   const { publicDir } = coursePaths(id);
   const isFile = (file: string) => statSync(path.join(publicDir, file), { throwIfNoEntry: false })?.isFile() === true;
   const links = [...pdfLinks(course.meta), ...figureLinks(course.bank)];
+  const transcripts = Object.values(course.meta.sourceFiles.transcripts ?? {});
   return [
     ...metaProblems(course, id, isFile),
     ...links.flatMap(link => linkProblems(link, isFile)),
-    ...unexpectedFiles(publicDir, new Set(links.map(link => link.file)))
+    ...missingTranscripts(course.meta, isFile),
+    ...unexpectedFiles(publicDir, new Set([...links.map(link => link.file), ...transcripts]))
   ];
 }
 
@@ -158,6 +166,15 @@ function paperProblems({ bank, meta }: Course): string[] {
   return [...papers]
     .filter(paper => !Object.hasOwn(meta.paperNames, paper))
     .map(paper => `course.json names no paper ${paper}`);
+}
+
+function transcriptProblems({ bank, meta }: Course): string[] {
+  const sessions = new Set(
+    bank.questions.filter(question => question.transcript).map(question => String(question.lecture))
+  );
+  return [...sessions]
+    .filter(session => !Object.hasOwn(meta.sourceFiles.transcripts ?? {}, session))
+    .map(session => `course.json lists no transcript for session ${session}`);
 }
 
 function overrideProblems({ bank, meta }: Course): string[] {
@@ -186,6 +203,7 @@ function metaProblems(course: Course, id: string, isFile: (file: string) => bool
     ...identityProblems(course, id),
     ...lectureProblems(course),
     ...paperProblems(course),
+    ...transcriptProblems(course),
     ...overrideProblems(course),
     ...tourProblems(course, isFile)
   ];

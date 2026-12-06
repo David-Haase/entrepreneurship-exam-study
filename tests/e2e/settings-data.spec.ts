@@ -95,7 +95,7 @@ async function expectQuestionOrderSyncsAcrossTabs(page: Page) {
 async function expectPreferencesSyncAndPersist(page: Page) {
   const order = page.getByLabel("New question order");
   const sources = page.getByLabel("Expand question sources");
-  const preview = page.getByLabel("Slide preview after answering");
+  const preview = page.getByLabel("Source preview after answering");
   await order.selectOption("shuffle");
   await sources.check();
   await preview.selectOption("false");

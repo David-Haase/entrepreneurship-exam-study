@@ -1,0 +1,3291 @@
+1
+00:00:20,390 --> 00:00:22,590
+Welcome back, everybody, and good afternoon.
+
+2
+00:00:23,730 --> 00:00:28,410
+So we had, I think, a highlight of a session last week.
+
+3
+00:00:29,110 --> 00:00:31,530
+We'll have another highlight next week
+
+4
+00:00:31,530 --> 00:00:36,140
+where we have Leo from Circular Republic,
+
+5
+00:00:36,140 --> 00:00:41,140
+and there will also be two students joining Leo here
+
+6
+00:00:41,920 --> 00:00:44,800
+coming to the lecture who have been in your shoes
+
+7
+00:00:44,800 --> 00:00:46,320
+exactly one year ago,
+
+8
+00:00:46,500 --> 00:00:49,000
+and they'll tell you a little bit about their work
+
+9
+00:00:49,000 --> 00:00:50,040
+at Circular Republic.
+
+10
+00:00:50,360 --> 00:01:08,020
+So there are many highlights to come, but before you can enjoy those highlights, we again have to get back and do some work and cover the grounds that we need to be prepared for our guests to contextualize what they are saying.
+
+11
+00:01:08,020 --> 00:01:11,680
+But of course, also to prepare you for your entrepreneurial journey.
+
+12
+00:01:12,390 --> 00:01:20,770
+And you might remember that in the last session that you had with me, where we covered some
+
+13
+00:01:20,770 --> 00:01:24,630
+content, we spoke about the business model canvas.
+
+14
+00:01:25,250 --> 00:01:28,290
+So this was this canvas that I presented to you.
+
+15
+00:01:28,290 --> 00:01:33,370
+We said, well, here in the center, there's your offering, the value proposition, the
+
+16
+00:01:33,370 --> 00:01:34,890
+core stuff that you do.
+
+17
+00:01:35,250 --> 00:01:41,190
+Then we've already spoken about the front end, so your interactions with the customer.
+
+18
+00:01:41,690 --> 00:01:43,850
+We've spoken about the back ends.
+
+19
+00:01:43,850 --> 00:01:47,110
+We've spoken about the activities that you need to do
+
+20
+00:01:47,110 --> 00:01:49,390
+to realize your value proposition.
+
+21
+00:01:49,390 --> 00:01:52,390
+We've spoken about resources and partners,
+
+22
+00:01:52,390 --> 00:01:55,850
+and there are two leftovers that we still have
+
+23
+00:01:55,850 --> 00:01:59,430
+from the canvas, and those are the financials.
+
+24
+00:01:59,430 --> 00:02:02,500
+So the cost structure and the revenue stream,
+
+25
+00:02:02,500 --> 00:02:07,500
+and we are now jump into the two leftovers from the canvas
+
+26
+00:02:08,320 --> 00:02:13,020
+before we then move on to the actual content of today,
+
+27
+00:02:13,020 --> 00:02:15,360
+namely resource mobilization.
+
+28
+00:02:15,360 --> 00:02:19,840
+And I think it's also a nice gap to jump from the financials
+
+29
+00:02:19,840 --> 00:02:22,320
+to resource mobilization in a moment.
+
+30
+00:02:22,320 --> 00:02:27,750
+So let's now move on to the slide
+
+31
+00:02:29,050 --> 00:02:31,570
+where we'll be speaking about the cost structure.
+
+32
+00:02:31,570 --> 00:02:36,690
+So no matter what you do in your business,
+
+33
+00:02:37,560 --> 00:02:42,910
+Of course, this will always mean that you also have to make some investments, right?
+
+34
+00:02:43,290 --> 00:02:53,390
+This can be with respect to your product, with respect to your infrastructure, with respect to the customer relationships that we've discussed last time.
+
+35
+00:02:53,390 --> 00:03:06,730
+And of course, to eventually have a business that is financially viable, you have to think about all those elements that go into the cost structure.
+
+36
+00:03:06,890 --> 00:03:15,270
+You have to think about what are fixed costs that you always have, what are variable costs
+
+37
+00:03:15,270 --> 00:03:24,100
+that depend on the number of items that you will produce.
+
+38
+00:03:24,100 --> 00:03:31,450
+And then there are a couple of things that I really find that you should take into consideration
+
+39
+00:03:31,450 --> 00:03:38,190
+so that you can make the right decisions connected to the other parts of the business model.
+
+40
+00:03:38,820 --> 00:03:43,880
+And the first one is, is your business model more cost-driven or value-driven, right?
+
+41
+00:03:43,940 --> 00:03:50,600
+So we've already spoken about this, in particular when we've mentioned the customer relationships, right?
+
+42
+00:03:50,600 --> 00:03:55,800
+To what extent do you want to offer to your customers an exclusive feeling?
+
+43
+00:03:56,220 --> 00:04:00,660
+This is probably necessary when you have this value-driven business model.
+
+44
+00:04:01,080 --> 00:04:15,060
+You might remember that I told you when I naively talked to founders who had this idea of doing these lenses, these very, very specialized lenses for microscope, like super niche markets.
+
+45
+00:04:15,060 --> 00:04:19,280
+And then, of course, you have a value-driven business model.
+
+46
+00:04:19,420 --> 00:04:28,860
+So your customers perhaps don't necessarily look at the price, but more at the specific benefits that come with your product.
+
+47
+00:04:29,200 --> 00:04:36,120
+But this then also means that you're not letting them shop, you know, in a supermarket where there is self-service.
+
+48
+00:04:36,220 --> 00:04:39,840
+But then, of course, you have to provide lots of service to them.
+
+49
+00:04:39,840 --> 00:04:51,350
+And when you think of all sorts of luxury goods that you might have bought or you might have seen others buying it, this is a value-driven business model.
+
+50
+00:04:51,490 --> 00:05:20,570
+This just means, you know, high quality materials, lots of customer service, building up specific customer relationships, meaning that there are more costs emerging from working on your product and bringing it out compared to a cost driven business model, which could be more commodities where you are rather trying to compete with respect to the price.
+
+51
+00:05:20,570 --> 00:05:30,810
+And so decisions that you make will rather impact the price so that customers buy your product because it's particularly affordable.
+
+52
+00:05:31,310 --> 00:05:38,680
+And it's not that one product category necessarily is always one or the other.
+
+53
+00:05:39,350 --> 00:05:46,490
+And those of you who have been with us in the session where I introduced the canvas more generally, you already know this.
+
+54
+00:05:46,490 --> 00:05:51,670
+I'm a little bit passionate about bakeries and the products that they sell, right?
+
+55
+00:05:51,930 --> 00:06:01,430
+And already when I'm bringing this up, you might realize there are, of course, self-service kiosks where you just get your bread rolls and your croissants.
+
+56
+00:06:02,230 --> 00:06:13,210
+But then, of course, there are also like high-end, fancy bakeries where they, I don't know, they probably pat the bread before they put it into the oven, right?
+
+57
+00:06:13,210 --> 00:06:21,310
+And then where you have a very dedicated service in the specific shops and the shops look very different compared to a kiosk, right?
+
+58
+00:06:21,570 --> 00:06:38,790
+So it's not that there is one product category and it's either this or that, but it's really a strategic decision that you need to make when you think about introducing your product, how to place this, what would be your customers, what will they appreciate?
+
+59
+00:06:40,320 --> 00:06:43,320
+I've already mentioned fixed variable costs.
+
+60
+00:06:43,660 --> 00:06:49,720
+Let me quickly speak about economies of scale and economies of scope.
+
+61
+00:06:50,010 --> 00:06:54,940
+We will speak about this again, though, when we speak about venture growth.
+
+62
+00:06:55,060 --> 00:07:01,060
+But I do think that this is really important to understand the cost structure in particular over time, right?
+
+63
+00:07:01,440 --> 00:07:09,530
+So imagine you work on a business idea like HelloFresh, right?
+
+64
+00:07:09,530 --> 00:07:11,690
+HelloFresh, probably all of you know this.
+
+65
+00:07:11,790 --> 00:07:25,390
+So you can order boxes where they put in different ingredients and then based on the recipes that they have included in their boxes, you then prepare your dishes.
+
+66
+00:07:25,390 --> 00:07:38,890
+Right. And this is very convenient if you perhaps don't really have the inspiration of which type of food to prepare, but you still somewhat like cooking and you just need a little bit of help of moving on.
+
+67
+00:07:39,090 --> 00:07:45,840
+Right. So if you were a hell of fresh and if you wanted to think about the economies of scale.
+
+68
+00:07:45,840 --> 00:07:54,290
+So how can you get your costs down? Then this just means growth in a sense of selling more boxes.
+
+69
+00:07:54,880 --> 00:08:01,340
+The more boxes you sell, the better you can use the equipment, the tools that you have.
+
+70
+00:08:02,220 --> 00:08:07,990
+And so the price per box goes down. Right. That's economies of scaling.
+
+71
+00:08:08,530 --> 00:08:23,850
+Economies of scope, however, would mean that you're already good at something, you already have some expertise, which would be shipping boxes to customers that have perishable goods in them.
+
+72
+00:08:23,850 --> 00:08:39,430
+And so you could, if you wanted to broaden the scope, you could think about perhaps adding pre-prepared meals that then customers can heat up at home, but they don't have to cook on their own.
+
+73
+00:08:39,430 --> 00:09:07,020
+And again, this can help you to bring down your costs because then you would engage in activities that allow you to reach out to more customers, so generating more revenues, but not in a completely unrelated way to what you're already doing, but rather growing in a way that you can build on the experience that you already have and the infrastructure that you've already built up, right?
+
+74
+00:09:07,020 --> 00:09:28,860
+So that's the difference between those two elements. But eventually, in particular, when you're a young startup, you really have to think of this and you have to think of at least to some extent growing and making sure that you have a financially more viable business by, you know,
+
+75
+00:09:28,860 --> 00:09:38,460
+either offering more of exactly the same or using your expertise that you have to add additional
+
+76
+00:09:38,460 --> 00:09:47,130
+branches to your business. Okay, so that's for the costs. Costs, that's always depressing and
+
+77
+00:09:47,130 --> 00:09:57,140
+negative. So let's finally look into the revenues. Clicker is not active yet, but now it is. So
+
+78
+00:09:57,140 --> 00:10:09,260
+revenues um somehow hopefully there is of course money coming in from your customers and uh when
+
+79
+00:10:09,260 --> 00:10:16,960
+you do that you have to first of all of course also think about how what do customers want to
+
+80
+00:10:16,960 --> 00:10:23,000
+pay for ideally this is the answer that you already offer in your value proposition but then
+
+81
+00:10:23,000 --> 00:10:31,250
+also how do they want to pay for this and you know you're all very young sporty energetic you know
+
+82
+00:10:31,250 --> 00:10:36,930
+when you come to a certain age then for example when you do online shopping the most important
+
+83
+00:10:36,930 --> 00:10:42,330
+option is that you don't have to leave your couch and I see some of you laughing so perhaps some of
+
+84
+00:10:42,330 --> 00:10:48,430
+you share this preference right but by thinking about this what are ways how I can do this and
+
+85
+00:10:48,430 --> 00:10:53,750
+What, again, then do they cost me is something to keep in mind, right?
+
+86
+00:10:54,780 --> 00:11:05,570
+And those of you who perhaps more freshly moved to Germany, you might have realized that in Germany we are a little bit stubborn when it comes to cash.
+
+87
+00:11:05,570 --> 00:11:21,310
+In other countries, this might be very different. In shops and stores where it's completely normal to pay by card, all those elements of how does the money eventually reach you are things that you have to consider.
+
+88
+00:11:21,310 --> 00:11:29,290
+And now let's make it a little bit more specific how you can generate revenue and which types of forms you can do this.
+
+89
+00:11:29,790 --> 00:11:32,950
+And I think sales, that's very obvious, right?
+
+90
+00:11:32,990 --> 00:11:41,470
+So this is everything that happens in any sort of store where you have transactions, money for goods, subscriptions.
+
+91
+00:11:41,970 --> 00:11:43,890
+I guess you know this as well.
+
+92
+00:11:44,410 --> 00:11:47,510
+The old example always have been newspapers.
+
+93
+00:11:47,510 --> 00:11:54,900
+nowadays, I think that's less common. It's perhaps more Netflix. Renting, probably also
+
+94
+00:11:54,900 --> 00:12:02,260
+something that we all know. Licensing, where it's about licensing out, for example, specific
+
+95
+00:12:02,260 --> 00:12:10,600
+technologies that could also be licensing out trademarks, right? In the sense of a franchise,
+
+96
+00:12:11,020 --> 00:12:15,900
+right? And again, all of you know this when you think of, for example, franchise restaurants,
+
+97
+00:12:15,900 --> 00:12:24,770
+Right. Brokerage fees. We've spoken about them to some extent when we've spoken about Mr. Spex.
+
+98
+00:12:25,230 --> 00:12:33,150
+Right. So when you buy your classes online, but you go to a local optician so that they can take the measurement.
+
+99
+00:12:33,990 --> 00:12:42,680
+You probably will also know this when you book a room or an apartment through Airbnb.
+
+100
+00:12:42,680 --> 00:12:50,300
+be, right? So this is a very typical mechanism when you think of platforms. And eventually
+
+101
+00:12:50,300 --> 00:12:56,600
+advertising, I think we all know this, but we also all don't like this. I want to postpone
+
+102
+00:12:56,600 --> 00:13:02,100
+speaking about advertising for one moment. We'll speak about the multi-sided business model
+
+103
+00:13:02,100 --> 00:13:12,380
+in a couple of minutes and their advertisement becomes a big thing. So I'm just raising it here
+
+104
+00:13:12,380 --> 00:13:20,170
+and i'll speak about this in one moment different ways of pricings right you can have lists um and
+
+105
+00:13:20,170 --> 00:13:30,290
+the same book right costs exactly the same amount of money for all the different customers and
+
+106
+00:13:30,290 --> 00:13:35,650
+pharmacies in germany would function according to this it could be based on product features right
+
+107
+00:13:35,650 --> 00:13:43,810
+so when you buy a new phone it gets more expensive the more fancy details it has um customer segment
+
+108
+00:13:43,810 --> 00:13:49,810
+dependent, right? So in a very positive way, and I hope that sometimes you get to enjoy this,
+
+109
+00:13:50,170 --> 00:13:56,430
+there are shops that offer a discount for students, for example. Sometimes it's also
+
+110
+00:13:56,430 --> 00:14:04,390
+different type of customers depending on, for example, the type of supermarket they go shopping,
+
+111
+00:14:04,510 --> 00:14:11,240
+right? So there are a couple of companies who would sell the same product to a high-end
+
+112
+00:14:11,240 --> 00:14:19,320
+supermarket and a discounter. And then they make a different price depending on the expected type
+
+113
+00:14:19,320 --> 00:14:26,650
+of customer that those then businesses who would sell to the final customer would expect.
+
+114
+00:14:27,500 --> 00:14:34,680
+Volume dependent. Unfortunately, this does not happen to me in my bakery, but actually I think
+
+115
+00:14:34,680 --> 00:14:40,840
+I should get a discount given the amount of cake that I buy. But of course, you might have seen
+
+116
+00:14:40,840 --> 00:14:47,080
+this, right? Already on Amazon, when you shop for household supplies and then you buy already
+
+117
+00:14:47,080 --> 00:14:53,420
+20 bottles of shampoo, you get a discount, right? So this would be volume dependent.
+
+118
+00:14:54,540 --> 00:15:01,490
+For dynamic pricing, there's negotiation. Today, we'll also speak about negotiation.
+
+119
+00:15:02,070 --> 00:15:06,910
+I think often when I bring this up, people more think about marketplaces. But, you know,
+
+120
+00:15:06,910 --> 00:15:13,600
+there are often ways of negotiating prices in particular, also in the business to the business
+
+121
+00:15:13,600 --> 00:15:23,200
+world. There is yield management. This sounds very bulky, but I guess that most of us have
+
+122
+00:15:23,200 --> 00:15:29,570
+experienced this before. Have you ever been annoyed when you book flights that they change
+
+123
+00:15:29,570 --> 00:15:35,150
+the prices? So you check it first and then, you know, you want to make a booking like a day later
+
+124
+00:15:35,150 --> 00:15:40,750
+and prices go up. So this would be yield management. And then we have real-time markets
+
+125
+00:15:40,750 --> 00:15:49,430
+when it comes to electricity, gas, and these type of things are based on real-time markets.
+
+126
+00:15:50,680 --> 00:15:55,520
+There is one thing nobody tells you about pricing. And probably also, I mean, in particular,
+
+127
+00:15:55,620 --> 00:16:01,510
+when you're in the master and management, you will have another lecture in market. Oh,
+
+128
+00:16:01,550 --> 00:16:06,510
+you will have a lecture in marketing in the summer and you will speak about pricing.
+
+129
+00:16:06,510 --> 00:16:20,440
+And still, there is one thing that I think textbooks often don't take into account, because for most companies, this doesn't really matter, but it's absolutely essential for you as a startup founder.
+
+130
+00:16:20,440 --> 00:16:35,910
+And this is sometimes, in particular, when you're reaching out to other companies or when you're reaching out to the government, right, municipalities or like the state.
+
+131
+00:16:35,910 --> 00:16:55,820
+Often, there is a certain limit, and below the threshold, there is a clause for this unit, be it a company or be it a municipality, for example, with which they can experiment, right?
+
+132
+00:16:55,820 --> 00:17:07,440
+And often, this is 300 euros, 500 euros, so a budget that for you as a startup, it already is quite a lot, but not necessarily for an established company.
+
+133
+00:17:07,460 --> 00:17:12,000
+and they might say, oh, our departments can decide on these sums.
+
+134
+00:17:12,360 --> 00:17:15,220
+They don't need to involve any higher levels.
+
+135
+00:17:15,890 --> 00:17:19,730
+And knowing about those thresholds can be particularly effective
+
+136
+00:17:19,730 --> 00:17:22,170
+when you want to reach out to your customers.
+
+137
+00:17:22,410 --> 00:17:26,130
+Because then when you want to start first experiments,
+
+138
+00:17:26,650 --> 00:17:32,400
+and in a way we've heard this with Alexei from PUDEC4, right?
+
+139
+00:17:32,400 --> 00:17:57,220
+So if you were to reach out to individual, let's say, supermarket stores and you want them just to give you a chance and try out something and you know their limit is, I don't know, 300 euros and below 300 euros, it's just one manager who makes the decision and there's not the entire upward chain in a company.
+
+140
+00:17:57,220 --> 00:18:03,480
+it can really make sense to use this as the first price point.
+
+141
+00:18:04,360 --> 00:18:08,280
+And this is actually really trivial when you think of this,
+
+142
+00:18:08,560 --> 00:18:11,980
+but taking into account this industry insight
+
+143
+00:18:11,980 --> 00:18:17,180
+can be a very effective way of getting a first foot in the door.
+
+144
+00:18:17,300 --> 00:18:18,960
+And speaking about the foot in the door,
+
+145
+00:18:19,160 --> 00:18:23,680
+we'll include this in our discussions on persuasion later today.
+
+146
+00:18:23,880 --> 00:18:27,600
+But, you know, keeping in mind what are the others not just willing to pay,
+
+147
+00:18:27,600 --> 00:18:34,920
+what they can pay in a very simple way is something that we often forget when we speak
+
+148
+00:18:34,920 --> 00:18:41,000
+about pricing. But for most of the startups that I know, they have to learn more the hard way,
+
+149
+00:18:41,250 --> 00:18:47,130
+going out there, making their first experiences, because often people have not told them before.
+
+150
+00:18:47,390 --> 00:18:53,890
+So now you should know this as another way of thinking about a reasonable price for your
+
+151
+00:18:53,890 --> 00:18:58,910
+product because it is indeed really difficult to do this you'll learn everything else in your
+
+152
+00:18:58,910 --> 00:19:06,140
+marketing lecture at least math and management students now um i have an example here for you
+
+153
+00:19:06,140 --> 00:19:13,830
+um let me just quickly highlight a couple of points i guess all of you know coca-cola just
+
+154
+00:19:13,830 --> 00:19:23,270
+because it's one of the most valuable brands um that um we do have uh on the globe and you can
+
+155
+00:19:23,270 --> 00:19:29,630
+find it almost everywhere. So I think when you think about Coca-Cola, the value proposition
+
+156
+00:19:29,630 --> 00:19:36,850
+is quite obvious, right? A refreshing drink. It's this feeling that is associated with Coca-Cola.
+
+157
+00:19:36,850 --> 00:19:43,990
+But I also promised to you when I introduced this Canvas business model that it can really
+
+158
+00:19:43,990 --> 00:19:50,110
+help you to understand the elements of any type of business. And this is why we are looking
+
+159
+00:19:50,110 --> 00:20:00,160
+into the Coca-Cola company. So who are Coca-Cola's customers? And you'll already notice
+
+160
+00:20:00,160 --> 00:20:10,350
+that although they invest so much money in making all of us constantly aware of Coca-Cola, I mean,
+
+161
+00:20:10,350 --> 00:20:17,610
+when you walk home tonight, just watch out for like any sort of advertisement that you'll see,
+
+162
+00:20:17,710 --> 00:20:24,290
+right? Is it a poster? Is it at a kiosk, a fridge that has this display of Coca-Cola?
+
+163
+00:20:25,290 --> 00:20:31,900
+It's very hard to miss, actually. And, you know, holidays are coming up. There will be, you know,
+
+164
+00:20:31,900 --> 00:20:38,860
+Christmas trucks and all of this, right? And still, we are not their actual customers.
+
+165
+00:20:39,280 --> 00:20:46,310
+The actual customers are either larger retail outlets or they also directly sell to small
+
+166
+00:20:46,310 --> 00:20:52,130
+shops and restaurants. This is why they only have two distribution channels. One is the large-scale
+
+167
+00:20:52,130 --> 00:21:00,010
+distribution. This is color-coordinated, so the green one refers to the larger retail outlets
+
+168
+00:21:00,010 --> 00:21:06,420
+or the small shops, restaurants with the distribution centers. However, the customer
+
+169
+00:21:06,420 --> 00:21:13,740
+relationships, yellow here, that's us, right? So they are still, although I mean, we would probably
+
+170
+00:21:13,740 --> 00:21:23,180
+call them a B2B2C company. So they do reach out to us, but they also, of course, build up
+
+171
+00:21:23,180 --> 00:21:31,100
+relationships with their account managers for both the outlets and the small shops.
+
+172
+00:21:31,700 --> 00:21:36,020
+And then activities, it's, well, the bottling, the distribution, but also marketing,
+
+173
+00:21:36,020 --> 00:21:41,280
+and then the production of the syrup.
+
+174
+00:21:41,970 --> 00:21:45,110
+Key resources, obviously, the secret recipe,
+
+175
+00:21:46,220 --> 00:21:49,940
+the factories, bottling plant and distribution centers
+
+176
+00:21:49,940 --> 00:21:51,760
+and the bottles and the crate.
+
+177
+00:21:52,310 --> 00:21:54,870
+And they do work together with a bottler
+
+178
+00:21:54,870 --> 00:21:57,930
+and the owners of the distribution centers.
+
+179
+00:21:58,350 --> 00:22:00,670
+And eventually when we look into the cost structure,
+
+180
+00:22:01,410 --> 00:22:05,820
+actually their biggest block of costs is marketing.
+
+181
+00:22:05,820 --> 00:22:10,380
+And, you know, walk home tonight and see if you can find them.
+
+182
+00:22:10,520 --> 00:22:14,900
+And then I guess it gets quite obvious why they invest so much money in marketing.
+
+183
+00:22:15,220 --> 00:22:19,400
+But it's also, of course, the production of the syrup, the bottling and distribution.
+
+184
+00:22:19,900 --> 00:22:24,260
+And then, of course, they generate revenue through those two customer segments.
+
+185
+00:22:24,260 --> 00:22:32,220
+So by applying this model, really, you can do this with any type of business from your
+
+186
+00:22:32,220 --> 00:22:35,110
+cafe next door to Siemens.
+
+187
+00:22:35,530 --> 00:22:38,690
+Everything could be fit into this model.
+
+188
+00:22:39,150 --> 00:22:41,470
+But there is one exception.
+
+189
+00:22:41,760 --> 00:22:47,900
+There is one exception that we all now look into where you have to think about the business
+
+190
+00:22:47,900 --> 00:22:48,960
+model in a different way.
+
+191
+00:22:48,960 --> 00:22:55,420
+And this is, again, something that I guess all of you know when you are, let's say, on
+
+192
+00:22:55,420 --> 00:23:03,700
+Instagram, on TikTok. You do use this. You are relevant for Instagram, TikTok, and the like,
+
+193
+00:23:03,700 --> 00:23:09,630
+but you're still not the customer. You don't pay, or at least you think that you don't pay
+
+194
+00:23:09,630 --> 00:23:15,590
+because you don't pay money. Now, what we all look into is called a multi-sided business model.
+
+195
+00:23:16,230 --> 00:23:25,050
+And the multi-sided business model adds one more layer of complexity to the canvas because here
+
+196
+00:23:25,050 --> 00:23:34,190
+you do create value and capture value from your users. So us, when we are on Instagram, for
+
+197
+00:23:34,190 --> 00:23:43,720
+example, but then this is monetized through a different path. So from your users, you capture
+
+198
+00:23:43,720 --> 00:23:49,720
+something else. And this works as a derivative currency. This is not necessarily, or typically
+
+199
+00:23:49,720 --> 00:23:57,890
+not money but it's more our attention our data it could also be our content right on on instagram
+
+200
+00:23:57,890 --> 00:24:06,300
+well we are using this but we are also creating content as soon as we are posting photos so the
+
+201
+00:24:06,300 --> 00:24:14,250
+users have a different quite an active role and still they don't pay with money but the customers
+
+202
+00:24:14,250 --> 00:24:20,860
+do. And the customers then pay on a different market, a secondary market that typically is
+
+203
+00:24:20,860 --> 00:24:30,660
+not visible or not immediately visible for us as the users. And then they would pay for your
+
+204
+00:24:30,660 --> 00:24:38,000
+attention. They would pay for your data. Perhaps they would pay for your content as well and use
+
+205
+00:24:38,000 --> 00:24:44,590
+We have lots of debates around this, what is still okay, what is not, right?
+
+206
+00:24:44,890 --> 00:24:50,430
+Think about the debates of, and this is very different depending on the country in which
+
+207
+00:24:50,430 --> 00:24:59,250
+you use social media, to what extent does, do ads need to be clearly labeled as ads?
+
+208
+00:24:59,250 --> 00:25:13,820
+To what extent does the platform need to provide evidence how they work with your data and do they have to document what they do with this?
+
+209
+00:25:14,100 --> 00:25:20,560
+So there are lots of discussions on this and often this is not obvious to us as users.
+
+210
+00:25:20,560 --> 00:25:36,120
+So this multi-sided business model adds some more complexity and still you can, of course, again, as I've promised, right, I'm not making any fake promises here, you can use the canvas also to describe those business models.
+
+211
+00:25:36,120 --> 00:25:45,220
+And I brought an example, again, I think some of you have already actually connected on LinkedIn.
+
+212
+00:25:45,440 --> 00:25:46,360
+Thank you for that.
+
+213
+00:25:46,740 --> 00:25:54,360
+But now we'll look into LinkedIn also as actually a much more complex business model
+
+214
+00:25:54,360 --> 00:26:03,650
+compared to what we probably see as the users and connecting and sharing our success stories
+
+215
+00:26:03,650 --> 00:26:10,000
+and what we've learned from our cat having thrown up this morning for our business cases.
+
+216
+00:26:10,760 --> 00:26:12,580
+So value proposition.
+
+217
+00:26:13,560 --> 00:26:15,260
+Again, this is color-coded.
+
+218
+00:26:15,440 --> 00:26:18,820
+I think the yellow part, this is most applicable for us.
+
+219
+00:26:19,330 --> 00:26:22,990
+So we want to manage our professional identity, build up a network.
+
+220
+00:26:22,990 --> 00:26:25,150
+So this is internet users.
+
+221
+00:26:25,670 --> 00:26:31,130
+Here we have those same site network effects, and you could have recruiters.
+
+222
+00:26:31,960 --> 00:26:36,920
+For them, there's a different value proposition to identify and reach the right talent.
+
+223
+00:26:37,520 --> 00:26:41,640
+Then there are advertisers, marketers to reach their target audience.
+
+224
+00:26:41,640 --> 00:26:49,220
+And eventually, there are developers who then want to access database content.
+
+225
+00:26:49,780 --> 00:26:54,280
+And then there are also color-coded different revenue streams.
+
+226
+00:26:54,880 --> 00:26:59,980
+So for users, I mean, this is perhaps also then another layer of complexity at LinkedIn.
+
+227
+00:27:00,200 --> 00:27:01,980
+You can use it for free as a user.
+
+228
+00:27:02,280 --> 00:27:07,320
+But then there are some premium users who would also pay a fee to use it.
+
+229
+00:27:08,590 --> 00:27:11,790
+Recruiters have to pay, advertisers have to pay.
+
+230
+00:27:11,790 --> 00:27:18,020
+I think the rest is pretty much the same for any type of business model.
+
+231
+00:27:18,100 --> 00:27:36,000
+But you can see how this really is a very versatile tool to break down activities, groups, things that you have to care for in, I think, quite a nice, quite an easy way.
+
+232
+00:27:36,000 --> 00:28:06,070
+And this is why I really want you to take this tool with you to think about business along those lines and those building blocks and not just, you know, this is what we do and that's it, but seeing how everything is connected and all the choices that you make, in particular with respect to your value proposition, then informs the customers that you'll have, how you'll reach out to them, activities you need to do, costs that you'll be having, revenues.
+
+233
+00:28:06,090 --> 00:28:18,090
+that you can generate and um with that we are i'll just want to make one addition um for those of you
+
+234
+00:28:18,090 --> 00:28:25,090
+who are more interested in topics of sustainability or see them as an additional layer and for those
+
+235
+00:28:25,090 --> 00:28:33,270
+of you as well next week i guess um insights by leo um will be really interesting i just want to
+
+236
+00:28:33,270 --> 00:28:42,640
+give you a very short insight into how would you think about a business model if you cared for more
+
+237
+00:28:42,640 --> 00:28:48,380
+than just your financial bottom line, but also other elements such as the environment
+
+238
+00:28:48,380 --> 00:28:55,100
+and the society. So this would mean that, I mean, this is, it's a little bit like a different type
+
+239
+00:28:55,100 --> 00:29:01,280
+of design, but it's exactly the same what we've seen before in this box and also the financials
+
+240
+00:29:01,280 --> 00:29:07,180
+year. What you do when you want to include sustainability, you would think about what is
+
+241
+00:29:07,180 --> 00:29:13,860
+the impact that you want to create with your venture. And this is on top of your value proposition
+
+242
+00:29:13,860 --> 00:29:20,970
+because this goes beyond a product or an offering that you're making. You'll think about on the
+
+243
+00:29:20,970 --> 00:29:30,080
+front end people who will benefit from this. Strictly speaking, you could also include when
+
+244
+00:29:30,080 --> 00:29:38,380
+you look down in the cost benefit balance here also the ecosystem in like an ecological sense
+
+245
+00:29:38,380 --> 00:29:46,250
+the environment social benefits so all the needs that are brought up that your impact
+
+246
+00:29:46,250 --> 00:29:54,670
+tries to address and then in the back end would be you know the values that drive your business
+
+247
+00:29:54,670 --> 00:30:00,010
+and then when you look into well you're not just looking into the financials but when you're
+
+248
+00:30:00,010 --> 00:30:05,020
+looking at the bottom line, then you have financial costs, environmental costs, and social costs.
+
+249
+00:30:05,690 --> 00:30:11,980
+And beyond the financial revenues, you also have environmental and social benefits. So, you know,
+
+250
+00:30:12,020 --> 00:30:20,370
+you can even make this more complex to consider those elements as well. Most people don't do this,
+
+251
+00:30:20,370 --> 00:30:25,690
+right? I mean, you probably have heard in many discussions that in particular, like environmental
+
+252
+00:30:25,690 --> 00:30:27,790
+and social costs of many businesses
+
+253
+00:30:27,790 --> 00:30:29,130
+are just externalized.
+
+254
+00:30:29,750 --> 00:30:32,430
+And as a society, we all pay for that.
+
+255
+00:30:33,080 --> 00:30:35,140
+But as a sustainable entrepreneur,
+
+256
+00:30:35,580 --> 00:30:39,060
+you would try to take all those elements into account.
+
+257
+00:30:39,400 --> 00:30:43,740
+And I mean, perhaps I'm like positively surprised
+
+258
+00:30:43,740 --> 00:30:45,180
+that I'm seeing this more and more
+
+259
+00:30:45,180 --> 00:30:47,920
+when I have discussions with our entrepreneurial talents
+
+260
+00:30:47,920 --> 00:30:49,860
+that they do keep this in mind.
+
+261
+00:30:50,830 --> 00:30:52,150
+And this is also why next week,
+
+262
+00:30:52,210 --> 00:30:55,680
+I think it's great that we have Leo here
+
+263
+00:30:55,680 --> 00:31:00,990
+who offers a different way of thinking about how our economy could work
+
+264
+00:31:00,990 --> 00:31:03,650
+by including this notion of circularity.
+
+265
+00:31:04,330 --> 00:31:07,210
+But I'm not stealing his show here.
+
+266
+00:31:07,630 --> 00:31:11,130
+I just want you to be curious for next week.
+
+267
+00:31:11,780 --> 00:31:19,850
+Okay, now we will switch slide decks and go to the slide deck of today's session.
+
+268
+00:31:19,850 --> 00:31:33,110
+I just quickly need to change this on Teams so that everybody is still with us, even the people who join us from home.
+
+269
+00:31:34,900 --> 00:31:38,970
+So session of today will be resource mobilization.
+
+270
+00:31:39,270 --> 00:31:49,540
+As always, we are building up or we have already built up the habit of looking back into what we've covered last time.
+
+271
+00:31:49,540 --> 00:31:54,680
+Now, we've already done this, but I want to do a little practical exercise with you.
+
+272
+00:31:54,680 --> 00:32:01,860
+And I actually want all of us to discuss how Flixbus business model could actually
+
+273
+00:32:01,860 --> 00:32:02,520
+look like.
+
+274
+00:32:03,590 --> 00:32:09,070
+And I'm never sure, you know, if I'm telling you stories that all of you know or that you
+
+275
+00:32:09,070 --> 00:32:09,690
+don't know.
+
+276
+00:32:09,990 --> 00:32:15,700
+So let me just look around who feels that they have an idea what Flixbus is and what
+
+277
+00:32:15,700 --> 00:32:16,200
+they do.
+
+278
+00:32:19,490 --> 00:32:22,250
+Hey, that's just very few people.
+
+279
+00:32:22,510 --> 00:32:27,370
+I do have a video where one of the founders explains Flixbus in detail.
+
+280
+00:32:28,420 --> 00:32:29,560
+You want to watch the video?
+
+281
+00:32:32,730 --> 00:32:34,830
+Yeah, I see nods.
+
+282
+00:32:35,030 --> 00:32:36,510
+Then we'll watch the video.
+
+283
+00:32:37,190 --> 00:32:41,910
+For those of you who are watching us from home, unfortunately, and I have absolutely
+
+284
+00:32:41,910 --> 00:32:48,290
+no idea why, I cannot share the sound on Teams, but you'll find the link to this video
+
+285
+00:32:48,290 --> 00:32:51,540
+on this slide uploaded on Moodle.
+
+286
+00:32:52,470 --> 00:33:02,060
+So now we are here, Jochen, speaking about Flixbus and the story behind it, hopefully.
+
+287
+00:33:12,580 --> 00:33:21,800
+Yeah, hello everybody, I'm Jochen. We're here at Flixbus. I guess most of you should be familiar with us, or at least read something about us.
+
+288
+00:33:23,000 --> 00:33:29,120
+And I'm going to tell you a story about how we started the big bus company, and where we now are starting to see our stages go.
+
+289
+00:33:29,260 --> 00:33:32,880
+And I'm always thinking very much about what we should be sharing throughout the project.
+
+290
+00:33:33,020 --> 00:33:35,620
+I love Greek, and I love Greek basketball.
+
+291
+00:33:35,620 --> 00:33:39,600
+I'm going to tell you a little bit about how we got here and what we're doing.
+
+292
+00:33:39,600 --> 00:33:43,270
+I guess we built a house service a few years ago.
+
+293
+00:33:43,270 --> 00:33:48,090
+This was something where people had some shady image and stuff.
+
+294
+00:33:48,090 --> 00:33:54,490
+Older people trying on weekends, people trying on some weird stuff, like heated blankets and stuff like that.
+
+295
+00:33:54,490 --> 00:33:58,180
+So, we completely managed to change the image of the basketball game.
+
+296
+00:33:58,180 --> 00:34:01,230
+We introduced a lot of innovation, we changed the product.
+
+297
+00:34:01,230 --> 00:34:05,360
+We changed the image of this presentation.
+
+298
+00:34:05,360 --> 00:34:10,080
+We introduced great innovation, like free Wi-Fi and more.
+
+299
+00:34:10,080 --> 00:34:15,170
+Such great innovation that's bringing drivers, which isn't necessarily common in our market.
+
+300
+00:34:15,170 --> 00:34:19,420
+And we have a lot of happy customers, and we managed to develop a network of customers.
+
+301
+00:34:19,420 --> 00:34:23,970
+There's also a lot of new innovation that happened in the next year and a half.
+
+302
+00:34:23,970 --> 00:34:32,220
+We had a few years ago, and before that, a very old law took a hit on our products to be live on the market.
+
+303
+00:34:32,220 --> 00:34:37,740
+So today, I think what would happen is that our customers are really on our page.
+
+304
+00:34:37,740 --> 00:34:40,780
+This is the image that we get on our Instagram page.
+
+305
+00:34:41,120 --> 00:34:47,110
+So people associate with our products, traveling, meeting friends, having a great time on the weekend,
+
+306
+00:34:47,330 --> 00:34:49,530
+seeing new cities, making great experiences.
+
+307
+00:34:50,280 --> 00:34:55,300
+And this is also what drives us and our team, trying to allow people to travel more,
+
+308
+00:34:55,720 --> 00:34:57,200
+to visit their friends and family.
+
+309
+00:34:57,980 --> 00:35:01,880
+We do not pay too much money on traveling, but we spend money on the payment.
+
+310
+00:35:01,880 --> 00:35:10,610
+And how did it happen, in fact, what you've been hearing from some of the speakers today
+
+311
+00:35:10,610 --> 00:35:14,920
+yesterday, the market out there is changing dramatically.
+
+312
+00:35:14,920 --> 00:35:20,390
+So there's a lot of new players arising, there's a lot of different graphic and macro trends
+
+313
+00:35:20,390 --> 00:35:25,390
+going on, because people don't want to own their cars, people don't want to waste time
+
+314
+00:35:25,390 --> 00:35:31,210
+and the timing of all of this, and it's one of those sort of easy and comfortable ways
+
+315
+00:35:31,210 --> 00:35:35,550
+to travel and to get along and to see the world, and this is what we're doing.
+
+316
+00:35:35,550 --> 00:35:40,840
+The great part about us and about Kickstarter and putting out our products is that we're in a market
+
+317
+00:35:40,840 --> 00:35:46,450
+that is not crowded, and as far as I can see, that's one of the shortest in the market.
+
+318
+00:35:46,450 --> 00:35:53,430
+The public transit, the players, the hoovers, and the lights, it's pretty crowded, not only
+
+319
+00:35:53,430 --> 00:35:56,950
+in terms of the players, but also in terms of the volume.
+
+320
+00:35:56,950 --> 00:36:00,030
+So we have a very nice comfortable situation
+
+321
+00:36:00,030 --> 00:36:03,110
+in our current market where we usually only compete
+
+322
+00:36:03,110 --> 00:36:07,170
+with large transportation companies, state-owned players,
+
+323
+00:36:07,170 --> 00:36:10,650
+and in that sense, groundless sub-players.
+
+324
+00:36:10,650 --> 00:36:12,670
+So that's something that worked out for us
+
+325
+00:36:12,670 --> 00:36:14,530
+quite nicely and quite well.
+
+326
+00:36:14,530 --> 00:36:16,650
+And what we're doing, and how this works,
+
+327
+00:36:16,650 --> 00:36:18,150
+is we're able to face the customer,
+
+328
+00:36:18,150 --> 00:36:21,010
+create a brand, build a product.
+
+329
+00:36:21,010 --> 00:36:22,710
+There's been a bunch of things really packed
+
+330
+00:36:22,710 --> 00:36:25,260
+that's been happening with us last year.
+
+331
+00:36:25,260 --> 00:36:30,080
+And we sort of do this all together with over 250 bus drivers across the area.
+
+332
+00:36:30,280 --> 00:36:34,000
+So we don't own any of the buses we have typically, which is a question, I guess.
+
+333
+00:36:34,640 --> 00:36:36,220
+We have no drivers for any of the buses.
+
+334
+00:36:36,780 --> 00:36:40,680
+We're still the biggest bus provider in the bus service provider industry.
+
+335
+00:36:41,920 --> 00:36:47,990
+So what we do is we integrate in all the value chain, in a sense, a little franchise-like model.
+
+336
+00:36:48,570 --> 00:36:51,190
+We do all the member planning, all the statements from us.
+
+337
+00:36:51,190 --> 00:36:55,560
+We do all the branding, the marketing, the sales, all the tickets for our customer.
+
+338
+00:36:56,110 --> 00:37:00,010
+I know the operation is domestic through our bus partners.
+
+339
+00:37:00,010 --> 00:37:03,070
+So we, in a strong and different, yeah,
+
+340
+00:37:03,070 --> 00:37:06,990
+very, very co-partnership, we're over 250 partners
+
+341
+00:37:06,990 --> 00:37:10,440
+in a cluster across all sorts of different countries.
+
+342
+00:37:10,440 --> 00:37:12,420
+They've been investing only 300 million
+
+343
+00:37:12,420 --> 00:37:14,920
+into the behind-the-scenes that are out there for us.
+
+344
+00:37:14,920 --> 00:37:16,380
+So it's a group of thousands of buses
+
+345
+00:37:16,380 --> 00:37:18,590
+that are on the road for us.
+
+346
+00:37:18,590 --> 00:37:20,550
+And one thing that empowers all of us
+
+347
+00:37:20,550 --> 00:37:21,950
+is our technology platform.
+
+348
+00:37:21,950 --> 00:37:24,130
+So, and this is basically the piece of what I'm here.
+
+349
+00:37:24,130 --> 00:37:25,890
+It's very, not so much a bus company,
+
+350
+00:37:25,890 --> 00:37:34,690
+from national technology companies and so our booking system is enabled by our platforms
+
+351
+00:37:36,220 --> 00:37:42,580
+and how we see ourselves and hoping the people we're doing is really providing a brand and a
+
+352
+00:37:42,580 --> 00:37:46,660
+custom experience and this is what people are looking for they can't just they don't take
+
+353
+00:37:46,660 --> 00:37:53,420
+anything they get a very um they get the best value products from each other they get a great
+
+354
+00:37:53,420 --> 00:37:59,340
+experience preparing a cocktail is easy they can go to any destination they want to and people
+
+355
+00:37:59,340 --> 00:38:05,000
+probably slide our data into the technology set and we kind of leverage from the inventory that's
+
+356
+00:38:05,000 --> 00:38:10,160
+already in our things we leverage from change the structure our partners already have they
+
+357
+00:38:10,160 --> 00:38:15,170
+usually have a cool business and they add three quick responses from consumers who do this to us
+
+358
+00:38:15,170 --> 00:38:19,240
+and we serve all sorts of different use cases a lot of things to look for
+
+359
+00:38:19,930 --> 00:38:23,930
+very fast
+
+360
+00:38:35,890 --> 00:38:39,670
+and what happened a year a year ago with the distinction of different
+
+361
+00:38:39,670 --> 00:38:44,390
+the year you know we've been in a german like happy case focusing on the dark pages of human
+
+362
+00:38:44,390 --> 00:38:49,520
+speaking countries um today what happened is with the market being written in all the major
+
+363
+00:38:49,520 --> 00:38:54,480
+european geography so we went to france for the generation in place just that summer we went to
+
+364
+00:38:54,480 --> 00:39:00,400
+italy um we've been marketing in these countries as well what we're doing right now is really
+
+365
+00:39:00,400 --> 00:39:06,270
+expanding exactly and taking this to the other level um we're going to implement the history
+
+366
+00:39:06,270 --> 00:39:11,760
+of blue change all the time we're going to promote our largest competitive league company
+
+367
+00:39:11,760 --> 00:39:17,150
+now consolidating over um around eight percent of the market here um i've been seeing quite some
+
+368
+00:39:17,150 --> 00:39:22,070
+strong protocols over the last few years and I don't see any reason why the students continue
+
+369
+00:39:22,070 --> 00:39:26,790
+over the next few years. So we've been in a country after country of less than 18 countries today,
+
+370
+00:39:26,790 --> 00:39:33,290
+it's going to be twice as very soon, and I guess the beauty of our business model is that we're
+
+371
+00:39:33,290 --> 00:39:39,530
+one of the few models where we really have strong city effects across the world. We today provide
+
+372
+00:39:39,530 --> 00:39:46,090
+over 100,000 connections, we see people not only taking the barriers but interchanging in the
+
+373
+00:39:46,090 --> 00:39:51,290
+large cities we have established lots of paths on our network. You can reach almost 700,000
+
+374
+00:39:51,290 --> 00:39:58,850
+people across the world. We've been reaching so far for 12 million customers in our short history
+
+375
+00:39:58,850 --> 00:40:05,800
+and we're going to be doing around 3 million this year. And what we've been seeing is really that
+
+376
+00:40:05,800 --> 00:40:10,120
+once we've grown so much, we usually do this across the border, I can establish a global
+
+377
+00:40:10,120 --> 00:40:14,400
+network around this. So it's really a strong network and we keep practicing what we do.
+
+378
+00:40:14,400 --> 00:40:20,470
+so what's next um i guess green is because of the theme of the day so we really want to make
+
+379
+00:40:20,470 --> 00:40:25,790
+well we can't see any piece in my heart i just couldn't work with anyone any other councilman
+
+380
+00:40:25,790 --> 00:40:31,120
+certainly don't forget about south america's strong boston markets in most others they have
+
+381
+00:40:31,120 --> 00:40:35,280
+to be supported here actually the training was even worse than they are on the year
+
+382
+00:40:35,280 --> 00:40:40,430
+so our product is even more attractive to the customers and on the other hand we really want
+
+383
+00:40:40,430 --> 00:40:42,310
+Once you get me down, it's a whole lot smarter.
+
+384
+00:40:42,550 --> 00:40:44,750
+I'm going to do an office and travel from here.
+
+385
+00:40:44,950 --> 00:40:46,630
+I'm going to do a travel plan program.
+
+386
+00:40:46,790 --> 00:40:49,710
+So if you have a large group that want to meet across the year,
+
+387
+00:40:49,810 --> 00:40:51,470
+just come to our website and click online.
+
+388
+00:40:51,770 --> 00:40:54,610
+We're the only place in Asia where they can actually put this online.
+
+389
+00:40:55,700 --> 00:40:57,680
+So this is definitely the place where we're going.
+
+390
+00:40:57,860 --> 00:40:59,700
+So more people across the world
+
+391
+00:40:59,700 --> 00:41:02,780
+and really making even more people happy.
+
+392
+00:41:03,460 --> 00:41:05,770
+Thanks very much for joining us.
+
+393
+00:41:05,770 --> 00:41:13,800
+So now you had quite a lot of detailed insight
+
+394
+00:41:13,800 --> 00:41:16,620
+into how Jochen has presented the company,
+
+395
+00:41:16,720 --> 00:41:19,820
+what he probably had already to some extent anticipated,
+
+396
+00:41:19,980 --> 00:41:21,560
+but what had not happened yet
+
+397
+00:41:21,560 --> 00:41:26,230
+is now they've bought Greyhound buses in the US.
+
+398
+00:41:26,370 --> 00:41:27,830
+Now there's Flix trains.
+
+399
+00:41:27,830 --> 00:41:30,830
+So this whole expansion course
+
+400
+00:41:31,470 --> 00:41:35,610
+that you can already anticipate in his excitement
+
+401
+00:41:35,610 --> 00:41:37,010
+indeed has happened.
+
+402
+00:41:37,570 --> 00:41:40,380
+So one of the very successful,
+
+403
+00:41:40,960 --> 00:41:47,270
+very well-known companies emerging out of our own ecosystem.
+
+404
+00:41:47,270 --> 00:41:52,000
+But now let's take a look at their business model.
+
+405
+00:41:52,460 --> 00:41:55,180
+And we'll start right in the middle.
+
+406
+00:41:56,260 --> 00:41:57,200
+What have you heard?
+
+407
+00:41:57,300 --> 00:42:00,040
+What has he said about their value proposition?
+
+408
+00:42:00,540 --> 00:42:02,340
+What is special about Flixbus?
+
+409
+00:42:02,840 --> 00:42:04,020
+Yes, please.
+
+410
+00:42:20,990 --> 00:42:24,160
+So your colleague is already bringing up two things.
+
+411
+00:42:24,160 --> 00:42:27,480
+On the one hand, of course, us as the travelers
+
+412
+00:42:27,480 --> 00:42:33,440
+who have hopefully a convenient enjoyable experience on board but then also for the
+
+413
+00:42:33,440 --> 00:42:41,950
+bus companies it's a great platform um to um offer rides that otherwise and and probably you still
+
+414
+00:42:41,950 --> 00:42:48,780
+you don't even remember those cliches of those traveling on coaches to get those heating blankets
+
+415
+00:42:48,780 --> 00:42:55,760
+that he mentioned at the beginning but you know this is also for buses or bus companies um a step
+
+416
+00:42:55,760 --> 00:43:03,480
+out of this so let me just uh show you what i've discovered in in what johan said so this bus
+
+417
+00:43:03,480 --> 00:43:09,080
+service quite a dense network then yes it's convenient and enjoyable but he also mentioned
+
+418
+00:43:09,080 --> 00:43:16,070
+the lower prices and well i mean obviously it depends when you book and which routes you book
+
+419
+00:43:16,070 --> 00:43:24,830
+but i do think it's it's rather reasonably priced um onboard entertainment he's mentioned um wi-fi
+
+420
+00:43:24,830 --> 00:43:30,870
+that you have which for cross-border travel can be another plus the fun experience that what you
+
+421
+00:43:30,870 --> 00:43:38,120
+said as well um he's spoken about um the environmentally friendly way of traveling
+
+422
+00:43:38,120 --> 00:43:43,440
+right compared to at least if everybody jumped in their own cars or if everybody
+
+423
+00:43:43,440 --> 00:43:52,400
+um jumped on a plane and then finally he also mentioned those coop tours which is um probably
+
+424
+00:43:52,400 --> 00:44:00,020
+something flixbus or flix is less known for but which is another way and how they can cater to
+
+425
+00:44:00,020 --> 00:44:07,970
+specific customers needs and this now makes us jump into the front end customer segments what
+
+426
+00:44:07,970 --> 00:44:25,510
+would you think what have you picked up who are their customers yes please yeah people who don't
+
+427
+00:44:25,510 --> 00:44:30,190
+want to travel and who have limited other options you said right at the beginning and that's also
+
+428
+00:44:30,190 --> 00:44:36,260
+what Jochen said, people who don't have cars. So it's probably more people who live in bigger
+
+429
+00:44:36,260 --> 00:44:43,860
+cities, right? And who want to go from one city to the next. I also, he mentioned that it can also
+
+430
+00:44:43,860 --> 00:44:51,980
+be fair conscious people in general, perhaps more younger people, right? So typically when you're
+
+431
+00:44:51,980 --> 00:44:58,180
+traveling with kids, I mean, sometimes you are, but typically you're not on Flixbook. People,
+
+432
+00:44:58,380 --> 00:45:02,680
+That's what you said right from the start, people who don't want to tribe themselves and tourists.
+
+433
+00:45:03,870 --> 00:45:07,410
+Anything you picked up with respect to customer relationships and channels?
+
+434
+00:45:07,410 --> 00:45:15,580
+He did speak about not being a transportation company, but a technological or technology company.
+
+435
+00:45:15,980 --> 00:45:17,220
+What did he mean by that?
+
+436
+00:45:19,120 --> 00:45:20,030
+Yes, please.
+
+437
+00:45:31,890 --> 00:45:31,990
+Exactly.
+
+438
+00:45:32,830 --> 00:45:41,800
+So he really also points out, well, while we do offer transportation, we indeed are this big platform bringing together different players.
+
+439
+00:45:42,310 --> 00:45:48,250
+Anything else that you've noticed around like customer relationships, their channels that Jochen has spoken about?
+
+440
+00:45:51,350 --> 00:45:51,690
+Yes, please.
+
+441
+00:46:18,690 --> 00:46:39,630
+So now your colleague already brought up different aspects of bringing together the whole experience on the platform before you actually book to the booking process to the whole journey that you're connected to this.
+
+442
+00:46:39,710 --> 00:46:41,290
+Then also the color green, right?
+
+443
+00:46:41,330 --> 00:46:43,470
+He spoke about this quite a bit.
+
+444
+00:46:43,470 --> 00:46:56,660
+And nowadays, by the way, when you're a bus company and when you want to order new buses, you can already ask the manufacturers to have it configured in a Flix-compatible way.
+
+445
+00:46:57,200 --> 00:47:01,700
+So even with that respect, they have built this up.
+
+446
+00:47:02,880 --> 00:47:06,060
+And you said it should be like a smooth, nice experience.
+
+447
+00:47:06,060 --> 00:47:13,210
+So they have friendly staff, hotline, social media, different campaigns.
+
+448
+00:47:13,610 --> 00:47:16,130
+They try to make sure that people are happy.
+
+449
+00:47:16,810 --> 00:47:18,490
+They have an app website.
+
+450
+00:47:18,830 --> 00:47:20,670
+They also work through agencies.
+
+451
+00:47:21,510 --> 00:47:23,410
+And then they do, of course, a lot of marketing.
+
+452
+00:47:23,610 --> 00:47:29,470
+And I think having this very bright green is part of being very recognizable.
+
+453
+00:47:29,950 --> 00:47:34,830
+I mean, remember, we've spoken about this also when I presented to you the case of U-Haul.
+
+454
+00:47:34,830 --> 00:47:42,970
+where also like this color of orange played a role in being recognizable anything that anyone
+
+455
+00:47:42,970 --> 00:47:49,090
+remembered from the back end around or perhaps conclusions that you make around the activities
+
+456
+00:47:49,090 --> 00:47:59,380
+resources partners i think in particular partners that's quite obvious i'd say anyone too obvious
+
+457
+00:47:59,380 --> 00:48:07,940
+now you you feel you feel annoyed that i'm asking this question the bus operators yes absolutely
+
+458
+00:48:07,940 --> 00:48:14,800
+yeah so at least you're not annoyed thank you um so we have those subcontractors bus companies
+
+459
+00:48:14,800 --> 00:48:22,290
+they also do work with agencies partners for advertisements then also what is he hasn't
+
+460
+00:48:22,290 --> 00:48:28,210
+spoken about this too much but in many cities this indeed is a problem in munich we do have
+
+461
+00:48:28,210 --> 00:48:37,850
+like a dedicated um long distance bus terminal other cities don't have this or didn't have this
+
+462
+00:48:37,850 --> 00:48:44,890
+And so they also were involved in quite a lot of, you know, lobbying for the infrastructure to be created.
+
+463
+00:48:45,210 --> 00:48:47,940
+And that was a big part of their job.
+
+464
+00:48:48,080 --> 00:48:58,680
+Then activities, the collaboration with partners, the platform management, which I guess is like the biggest chunk, customer service, and then working on growth.
+
+465
+00:48:58,740 --> 00:49:06,240
+And they still are doing this, in particular also when it comes to taking flicks on the rail.
+
+466
+00:49:06,240 --> 00:49:12,560
+And then, yeah, the resources, obviously, the platform, the partnerships, and then the people working for Flixbus.
+
+467
+00:49:13,790 --> 00:49:19,680
+Anything on the financials, cost structures, revenues that you've picked up?
+
+468
+00:49:19,990 --> 00:49:20,310
+Yes, please.
+
+469
+00:49:38,700 --> 00:49:40,150
+Yeah, so you're absolutely right.
+
+470
+00:49:40,230 --> 00:49:48,590
+Like the platform, the marketing, they have some admin costs, personnel, and then they have to pay some fees for travel agencies.
+
+471
+00:49:48,590 --> 00:49:56,640
+And then revenue streams is the sales of the tickets, but also entire packages when there's buses to be chartered.
+
+472
+00:49:57,590 --> 00:50:13,620
+And then they also have, and if you've ever booked a ticket for them, they also have this dynamic pricing that we've discussed earlier that airlines have, that trains have as well nowadays.
+
+473
+00:50:14,860 --> 00:50:25,830
+So again, I really want to make the case how valuable this canvas can be as a tool to understand how companies work, right?
+
+474
+00:50:25,830 --> 00:50:39,420
+And thinking about this and thinking about business activities in those building blocks, from my perspective, can really help you also to raise your awareness how business is done.
+
+475
+00:50:40,110 --> 00:50:53,410
+And at the point where you have your own ideas, it can help you to really sharpen the idea and think of elements that you'll need to do, that you'll still need to make this happen.
+
+476
+00:50:53,410 --> 00:51:11,830
+So this is why I think that this is an essential part, and I also know that some of you have already seen this before, but I think it's so important that it does make sense to always think back of the canvas, breaking down ideas into this.
+
+477
+00:51:11,830 --> 00:51:19,380
+So this is, yeah, we're a little bit behind the schedule, but we will be getting there towards the end, I'll promise.
+
+478
+00:51:20,180 --> 00:51:30,820
+Now, as a final wrap up of the last session on business modeling structuring opportunities, there is again a multiple choice question for you.
+
+479
+00:51:31,360 --> 00:51:33,480
+I'll again read it out to you.
+
+480
+00:51:33,900 --> 00:51:36,800
+When do we speak about a multi-sided business model?
+
+481
+00:51:37,180 --> 00:51:39,680
+A, when there is more than one customer segment.
+
+482
+00:51:39,680 --> 00:51:45,620
+B, when a company generates revenues from customers who are not the primary user base.
+
+483
+00:51:45,920 --> 00:51:49,430
+C, when a company leverages several distribution channels.
+
+484
+00:51:49,930 --> 00:51:56,550
+D, when the users of a product or a service are also involved in the creation of product or service.
+
+485
+00:51:57,110 --> 00:52:00,210
+Again, I'm putting the question out there.
+
+486
+00:52:00,640 --> 00:52:01,880
+Who says it's A?
+
+487
+00:52:03,330 --> 00:52:04,630
+No one.
+
+488
+00:52:04,750 --> 00:52:05,730
+Who says it's B?
+
+489
+00:52:06,800 --> 00:52:08,510
+Some hands up.
+
+490
+00:52:08,800 --> 00:52:09,780
+Who says it's C?
+
+491
+00:52:11,160 --> 00:52:12,090
+No one.
+
+492
+00:52:12,480 --> 00:52:13,560
+Who says it's D?
+
+493
+00:52:13,560 --> 00:52:16,230
+Couple of people.
+
+494
+00:52:16,650 --> 00:52:23,670
+Let's first of all look into this. So B, that's almost like the definition of the multi-sided
+
+495
+00:52:23,670 --> 00:52:30,830
+business model. This is this case where you have users who don't pay with money for the product,
+
+496
+00:52:30,950 --> 00:52:37,820
+but they pay with data, attention, and then there are the actual customers, sometimes hidden to the
+
+497
+00:52:37,820 --> 00:52:45,310
+public, who pay for this. We did have a couple of people raising their hands for D. This is also
+
+498
+00:52:45,310 --> 00:52:52,940
+something we've spoken about um uh when we when we've discussed the overall canvas this was this
+
+499
+00:52:52,940 --> 00:53:00,180
+idea of co-creation and i might have mentioned that allowing customers to have a say of how
+
+500
+00:53:00,180 --> 00:53:06,900
+their final product would look like and often is something how you can be really attractive this
+
+501
+00:53:06,900 --> 00:53:14,030
+can be even part of your well your proposition right i'm not sure if well you're probably not
+
+502
+00:53:14,030 --> 00:53:19,610
+in the age anymore where you care for teddy bears and you're not already at the stage where you
+
+503
+00:53:19,610 --> 00:53:26,570
+would care for this later for kids. But do you know the Build-A-Bear company? You can find them
+
+504
+00:53:26,570 --> 00:53:33,970
+like in most of those bigger U.S. shopping malls where you can, you know, I see some of you nodding.
+
+505
+00:53:34,190 --> 00:53:41,890
+Thank you so much. So where kids can configure their own teddy bear and then it's, you know,
+
+506
+00:53:41,890 --> 00:53:49,710
+the beloved teddy bear that has the fur and even the heart that you really wanted to have and you
+
+507
+00:53:49,710 --> 00:53:57,150
+can buy clothing for your dearest teddy bear and just the fact that you had a say in how it should
+
+508
+00:53:57,150 --> 00:54:03,390
+look like and that there are many different options and not one teddy looks like the other one
+
+509
+00:54:03,390 --> 00:54:10,830
+makes this not just a great experience for kids but also makes the teddy bear much more valuable
+
+510
+00:54:10,830 --> 00:54:17,740
+than anyone that you would just pick in a department store and gift it to a kid.
+
+511
+00:54:17,820 --> 00:54:19,960
+So this idea of co-creation, and we know this.
+
+512
+00:54:19,960 --> 00:54:25,040
+There are lots of even studies on sneakers, and it's like simple things.
+
+513
+00:54:25,140 --> 00:54:30,560
+You can make a choice on the color of the laces of the sneakers, and suddenly this is
+
+514
+00:54:30,560 --> 00:54:31,080
+more valuable.
+
+515
+00:54:31,340 --> 00:54:32,360
+So this is important.
+
+516
+00:54:32,700 --> 00:54:39,450
+We've discussed this, but this is a different type of element of the business model, one
+
+517
+00:54:39,450 --> 00:54:47,690
+way of involving customers by engaging in co-creation or by having them engage in co-creation.
+
+518
+00:54:47,690 --> 00:54:55,930
+And everybody who has raised their hand, you've done something right. Just again, in the exam,
+
+519
+00:54:56,830 --> 00:55:02,240
+the worst thing you can do is just not to give an answer at all, right? I'm just saying this
+
+520
+00:55:02,240 --> 00:55:09,440
+over and over again. I know there are different ways of how single-choice exams can be marked.
+
+521
+00:55:09,740 --> 00:55:16,670
+are no negative points if you get the wrong answer but for sure you won't get any point if you don't
+
+522
+00:55:16,670 --> 00:55:22,590
+give an answer so just as a reminder and i might say this a couple of times uh before we'll actually
+
+523
+00:55:22,590 --> 00:55:33,890
+have the exam okay now um resource mobilization our big topic of the day um and i'll try to give
+
+524
+00:55:33,890 --> 00:55:41,220
+you the essentials um again i think um this is a very important session and when you remember what
+
+525
+00:55:41,220 --> 00:55:49,490
+our two guests have spoken about but also our two like founders and dilla and alexei but also when
+
+526
+00:55:49,490 --> 00:55:56,830
+you think about what we've discussed last time and with philip getting mobile getting resources for
+
+527
+00:55:56,830 --> 00:56:02,870
+your venture is is a very big thing um and so we all look into this from a variety of different
+
+528
+00:56:02,870 --> 00:56:09,710
+perspectives first we'll take more a strategic management perspective on resource mobilization
+
+529
+00:56:09,710 --> 00:56:18,160
+and then we'll again more look into the people side of resource mobilization by speaking about
+
+530
+00:56:18,160 --> 00:56:27,630
+negotiation and persuasion but first a more high level strategy perspective where it's people
+
+531
+00:56:27,630 --> 00:56:36,390
+teams with specific endowments and it's specific organizational outcomes that we want to achieve
+
+532
+00:56:36,390 --> 00:56:43,820
+and to go from here to their personal endowment is not enough so we need to mobilize resources
+
+533
+00:56:43,820 --> 00:56:49,200
+to achieve this and let's make it already a little bit more specific so what are things that you
+
+534
+00:56:49,200 --> 00:56:54,560
+typically bring when you start a venture we've discussed this already in the second session
+
+535
+00:56:54,560 --> 00:56:57,480
+when I've given you this overall figure
+
+536
+00:56:57,480 --> 00:56:59,160
+of the entrepreneurial process
+
+537
+00:56:59,160 --> 00:57:01,840
+based on the paper by Fraser and Gilnick.
+
+538
+00:57:02,060 --> 00:57:04,080
+So this can be your human capital.
+
+539
+00:57:04,720 --> 00:57:07,000
+So education, for example,
+
+540
+00:57:07,040 --> 00:57:08,180
+that you bring to the table,
+
+541
+00:57:08,540 --> 00:57:10,920
+social capital, we've spoken a lot about
+
+542
+00:57:10,920 --> 00:57:13,220
+people who you know, your network,
+
+543
+00:57:13,840 --> 00:57:15,580
+financial capital, obviously.
+
+544
+00:57:16,040 --> 00:57:17,960
+So often at the beginning,
+
+545
+00:57:17,960 --> 00:57:21,140
+it is the founder's own money
+
+546
+00:57:21,140 --> 00:57:23,820
+that helps you pay for the first prototype.
+
+547
+00:57:24,400 --> 00:57:27,840
+And it could be any other form of resources.
+
+548
+00:57:28,080 --> 00:57:37,770
+And we've also discussed them in the lecture that perhaps you are not entirely aware of right from the start, but that emerged to be relevant for your opportunity.
+
+549
+00:57:37,770 --> 00:57:41,840
+Now, organizational outcomes.
+
+550
+00:57:41,980 --> 00:57:47,220
+Well, first of all, of course, it's resources that you have at the organizational level, right?
+
+551
+00:57:47,460 --> 00:58:03,790
+Funding that you might have for growing the company, for developing prototypes, for engaging in exploration of different trajectories of your company, right?
+
+552
+00:58:03,790 --> 00:58:08,830
+Often it is you start with one idea, but then you wonder, is this really it?
+
+553
+00:58:09,110 --> 00:58:14,550
+Or could we take our idea perhaps in different directions?
+
+554
+00:58:14,830 --> 00:58:18,690
+Could we go into a different market that is perhaps even more promising?
+
+555
+00:58:18,690 --> 00:58:23,310
+Or could we diversify right from the start, working on several trajectories?
+
+556
+00:58:24,410 --> 00:58:31,170
+It can be like the pure exploitation of the opportunity so that you can continue operations, right?
+
+557
+00:58:31,410 --> 00:58:39,860
+Often this, well, does involve resources, be it money, be it people who support you to work on specific tasks.
+
+558
+00:58:40,500 --> 00:58:44,140
+Opportunity exploitation can be costly and pivoting.
+
+559
+00:58:44,140 --> 00:58:53,020
+I think we've spoken about pivoting when we had our guests here, but I'm not sure if I formally defined it.
+
+560
+00:58:53,340 --> 00:58:56,020
+So now you can see the definition on the slide.
+
+561
+00:58:56,380 --> 00:58:58,460
+It's basically strategic change.
+
+562
+00:58:59,200 --> 00:59:14,190
+So when you make decisions on changing the market, the technology, basically anything of the elements of the business model that we've just discussed, that would be some sort of a pivot, right?
+
+563
+00:59:14,190 --> 00:59:21,350
+we often see this, that companies first, for example, start in the market as a B2C company
+
+564
+00:59:21,350 --> 00:59:29,550
+and then later develop as a B2B company. Not sure if I've already given you the example. Stop me if
+
+565
+00:59:29,550 --> 00:59:36,420
+I have. There was one company, I mean, they're still around, the founders in our ecosystem.
+
+566
+00:59:36,800 --> 00:59:43,700
+Did I tell you the story of Brew Barrel, Raufesschen? No? Okay. Then I'll just quickly
+
+567
+00:59:43,700 --> 00:59:50,410
+mentioned this just to give you, I think, a very important example of a pivot. So they developed
+
+568
+00:59:50,410 --> 00:59:57,790
+the DIY kit for brewing your own beer at home, specific yeast that they develop in our life
+
+569
+00:59:57,790 --> 01:00:04,900
+science campus in Weinstephan that could do the fermentation within seven days. And they thought,
+
+570
+01:00:04,960 --> 01:00:09,620
+you know, they would bring variety to the beer market and that it was great for all the beer
+
+571
+01:00:09,620 --> 01:00:16,260
+lovers to put together their own beer with different types of tastes in their web shop.
+
+572
+01:00:16,850 --> 01:00:23,420
+And then they noticed one thing, namely that sales went up in particular before Christmas
+
+573
+01:00:23,420 --> 01:00:25,500
+and before Valentine's Days.
+
+574
+01:00:25,500 --> 01:00:31,470
+And these mainly were women who actually were their customers, whereas during the rest of
+
+575
+01:00:31,470 --> 01:00:35,400
+the year, more of their customers were men.
+
+576
+01:00:35,640 --> 01:00:43,380
+And then they realized that they actually had this great opportunity for gift givers and not necessarily for the beer lover.
+
+577
+01:00:43,380 --> 01:01:01,890
+So it's not that you buy your own keg and design your own beer, but it's rather that this is something special that people, I guess typically men, get from their wives, sisters, girlfriends, daughters, nieces.
+
+578
+01:01:02,690 --> 01:01:05,630
+And then they decided to make a very big pivot.
+
+579
+01:01:05,630 --> 01:01:11,690
+I mean, they still do have the web shop, but they have reallocated their resources.
+
+580
+01:01:12,520 --> 01:01:21,270
+So this is what the pivot involves as well, the reallocation or restructuring of resources.
+
+581
+01:01:21,790 --> 01:01:26,950
+And then they've reached out to all those gift-giving platforms, right?
+
+582
+01:01:26,950 --> 01:01:39,070
+I mean, from gift ideas, Geschenke, DE, whatnot, and then you can now buy their beers in specific versions there.
+
+583
+01:01:39,370 --> 01:01:47,970
+So this would be like a major pivot, and you already see how these changes not just mean that you have to think about your business in a different way,
+
+584
+01:01:47,970 --> 01:01:56,490
+but this also means that you have to allocate resources to other activities, right, that you're doing,
+
+585
+01:01:56,610 --> 01:02:01,650
+And perhaps even your product needs to look differently when you do this.
+
+586
+01:02:02,310 --> 01:02:06,470
+So a very important organizational outcome, in particular at the beginning.
+
+587
+01:02:07,020 --> 01:02:10,800
+Remember, entrepreneurship means uncertainty right from the start.
+
+588
+01:02:10,800 --> 01:02:18,920
+You don't necessarily know if this is the right trajectory or if there's a better trajectory just waiting for you.
+
+589
+01:02:19,830 --> 01:02:27,110
+And this is why often, I think more often than not, we see young startups actually doing a pivot.
+
+590
+01:02:27,210 --> 01:02:38,590
+And eventually, of course, from performance in strategic management, perhaps like the outcome that we all strive for understanding and achieving.
+
+591
+01:02:40,350 --> 01:02:44,770
+So now we want to understand how does this resource mobilization work?
+
+592
+01:02:45,420 --> 01:02:53,380
+And to approach resource mobilization, we are breaking this down into searching, accessing and transferring.
+
+593
+01:02:53,820 --> 01:02:56,880
+I will have a little focus on accessing.
+
+594
+01:02:57,810 --> 01:03:02,290
+So searching is identifying resource holders, how to approach them.
+
+595
+01:03:02,530 --> 01:03:11,430
+We'll speak about them also a little bit when we talk about how to, when we speak about the negotiation in the first part.
+
+596
+01:03:11,960 --> 01:03:21,290
+And then we'll speak about accessing resource providers and getting their agreement from those resource holders.
+
+597
+01:03:21,290 --> 01:03:26,720
+And we'll speak about negotiation persuasion, eventually the transfer.
+
+598
+01:03:27,960 --> 01:03:34,570
+Just to fill this a little bit with life, so in the search, on the one hand, everybody
+
+599
+01:03:34,570 --> 01:03:40,430
+has like a pre-existing network, and you know, the network of your network might then be
+
+600
+01:03:40,430 --> 01:03:44,140
+something that you approach in proactive networking.
+
+601
+01:03:45,110 --> 01:03:50,970
+Many founders also tell me that it's incredibly valuable to go to trade shows, right?
+
+602
+01:03:50,970 --> 01:03:56,690
+When you're in a specific industry, when you're working with specific technologies, this is
+
+603
+01:03:56,690 --> 01:04:03,630
+often where you find people who have very valuable, very specialized information that you might want
+
+604
+01:04:03,630 --> 01:04:15,220
+to tap into. For access, we often decide between a more rational approach where it's really just,
+
+605
+01:04:15,220 --> 01:04:22,200
+and I am not condescending here, but it's just an exchange of money and goods, right? So this
+
+606
+01:04:22,200 --> 01:04:29,780
+would be this very transactional approach of resource transfer, but more often, in particular,
+
+607
+01:04:29,900 --> 01:04:36,160
+when you're more limited in resources, it's more an informal process. And today, when we speak
+
+608
+01:04:36,160 --> 01:04:42,680
+about negotiation persuasion, we'll also go more into this informal process. And then eventually
+
+609
+01:04:42,680 --> 01:04:51,720
+around the transfer, contracting plays a role. We'll not really talk about the legal details
+
+610
+01:04:51,720 --> 01:04:58,300
+of those contracts. There are way more specialized courses where you can look into the legal side.
+
+611
+01:04:59,080 --> 01:05:05,500
+But then the question also is, which type of relationships do you have to people in your
+
+612
+01:05:05,500 --> 01:05:11,400
+resource environment? Is it more formal or more informal? Is it a one-time interaction,
+
+613
+01:05:11,400 --> 01:05:17,670
+a repeated interaction? And in particular, when it's repeated interactions, and this is often the
+
+614
+01:05:17,670 --> 01:05:26,210
+case in smaller networks, then you want to build up relationships that are perhaps more based on
+
+615
+01:05:26,210 --> 01:05:34,960
+trust, on a long-term perspective. And this will come up again when we all reflect about the role
+
+616
+01:05:34,960 --> 01:05:42,500
+of persuasion in your communication. And I'll already spoil this insight now. And perhaps it's
+
+617
+01:05:42,500 --> 01:05:48,260
+not necessarily what you do in your communication, but you might also be on the receiving end of
+
+618
+01:05:48,260 --> 01:05:56,480
+those tactics that we'll be looking into. So this is a broad idea of what do we need to take
+
+619
+01:05:56,480 --> 01:06:03,630
+into account when we think about resource mobilization and what could be important
+
+620
+01:06:03,630 --> 01:06:09,650
+questions to ask yourself, how to search for people who have the resources that you need,
+
+621
+01:06:09,650 --> 01:06:15,630
+then how would you access them? And we'll dive into this in a moment. And then the transfer,
+
+622
+01:06:15,970 --> 01:06:22,510
+how can you make sure that you really have a permanent access to those resources?
+
+623
+01:06:23,630 --> 01:06:30,700
+So the access, what often happens, actually not just in entrepreneurship, I think that
+
+624
+01:06:30,700 --> 01:06:37,360
+negotiation, persuasion is something that we are confronted with almost at a daily basis. And this
+
+625
+01:06:37,360 --> 01:06:43,040
+will be relevant for you throughout your career, no matter what you'll be doing, and perhaps not
+
+626
+01:06:43,040 --> 01:06:50,720
+just your career, but we are also negotiating terms of private relationships, right? But in
+
+627
+01:06:50,720 --> 01:06:56,420
+the context of this session, we will focus on entrepreneurs and their social relationships,
+
+628
+01:06:56,420 --> 01:07:03,070
+but you can really see this as something that would be applicable to all other types of
+
+629
+01:07:03,070 --> 01:07:09,880
+relationships. So first of all, what is the difference? We often use those two terms as
+
+630
+01:07:09,880 --> 01:07:16,340
+synonyms, but actually they are not. And you know, in a proper academic lecture, we always start with
+
+631
+01:07:16,340 --> 01:07:22,220
+the definition. So the negotiation is a process through which parties with different interests
+
+632
+01:07:22,220 --> 01:07:28,190
+seek to reach an agreement, right? And this could be with investors over the valuation of your
+
+633
+01:07:28,190 --> 01:07:34,270
+company in specific terms, and we've gotten a glimpse into that with Philip last week,
+
+634
+01:07:34,270 --> 01:07:42,740
+it could be with your suppliers, with customers, with employees. So many things where the others
+
+635
+01:07:42,740 --> 01:07:52,040
+might have different interests compared to us. And then in persuasion, it's a different type
+
+636
+01:07:52,040 --> 01:08:00,310
+of process is a process in which we don't try, well, we also might try to get somebody else's
+
+637
+01:08:00,310 --> 01:08:08,230
+agreement, but where we rather try to influence the other party, their beliefs, their attitudes,
+
+638
+01:08:08,490 --> 01:08:14,660
+their decisions. And we'll speak about different, and this actually also is a little bit fun,
+
+639
+01:08:14,660 --> 01:08:28,800
+We'll speak about communication tactics that were found by very simple tricks, and I really need to call them tricks, that were found to raise the other party's agreement.
+
+640
+01:08:28,960 --> 01:08:37,050
+And we'll speak to all the positive but also potential pitfalls of these tactics later.
+
+641
+01:08:37,630 --> 01:08:40,350
+And entrepreneurs also need to do this, right?
+
+642
+01:08:40,350 --> 01:08:48,370
+And sometimes it's not just an actual negotiation over a valuation, but it's this investors need to believe that this is it.
+
+643
+01:08:48,490 --> 01:08:49,870
+This is the right business idea.
+
+644
+01:08:50,770 --> 01:09:01,380
+Customers who might not want to buy your product, but you want to help them to understand that your product is, of course, the best solution.
+
+645
+01:09:02,300 --> 01:09:09,560
+Your business partners, individuals to join the startups, employees sometimes need to be persuaded.
+
+646
+01:09:09,560 --> 01:09:19,290
+In particular, when, for example, there's a pivot when their tasks change in a startup and you still want them to be on board.
+
+647
+01:09:19,640 --> 01:09:27,110
+So both type of processes really relevant for mobilizing resources.
+
+648
+01:09:27,330 --> 01:09:28,950
+And this is why we'll look into both.
+
+649
+01:09:29,240 --> 01:09:31,980
+And we'll first look into negotiation.
+
+650
+01:09:31,980 --> 01:09:41,480
+And here there is an overarching concept that I want to introduce yourself and then derive points.
+
+651
+01:09:41,700 --> 01:09:46,620
+What does this really mean for you if you engage in a negotiation?
+
+652
+01:09:46,970 --> 01:09:56,640
+I have applied this. So initially, this is by Fisher and Urey from Harvard, and they have been teaching this at the law school.
+
+653
+01:09:56,640 --> 01:10:04,140
+So initially, this comes from a different setting, but I really think that this is incredibly
+
+654
+01:10:04,140 --> 01:10:05,520
+valuable for entrepreneurship.
+
+655
+01:10:05,960 --> 01:10:11,680
+So I've taken that concept, and then I've translated this to the entrepreneurial world
+
+656
+01:10:11,680 --> 01:10:13,520
+with more entrepreneurial examples.
+
+657
+01:10:14,040 --> 01:10:18,560
+But just so that you know, the concept is out there, very established.
+
+658
+01:10:19,210 --> 01:10:24,110
+The examples now are more fitting the concept to entrepreneurship, but these are not the
+
+659
+01:10:24,110 --> 01:10:30,450
+usually examples which are more in the world of, you know, legal negotiations, lawsuits and the
+
+660
+01:10:30,450 --> 01:10:40,290
+like. Why do I like this? Why have I chosen this concept among all the concepts that are out there?
+
+661
+01:10:40,930 --> 01:10:48,440
+I guess by now you hopefully know me a little bit better and that you can understand why I think
+
+662
+01:10:48,440 --> 01:10:55,030
+that emphasizing a concept where you really want to come up with acceptable agreements for both
+
+663
+01:10:55,030 --> 01:11:01,760
+sides. So creating really more win-win situations is something that I personally really want to
+
+664
+01:11:01,760 --> 01:11:08,540
+achieve. And this is also why I think that this could be a valuable tool for you in your careers
+
+665
+01:11:08,540 --> 01:11:15,000
+and in particular, of course, in your entrepreneurial careers. So let's take a look at this
+
+666
+01:11:15,000 --> 01:11:21,860
+concept. This concept consists of four different principles, and I'll walk you through those
+
+667
+01:11:21,860 --> 01:11:28,940
+principles, again, connected with some examples that hopefully put them also to life in an
+
+668
+01:11:28,940 --> 01:11:35,650
+entrepreneurial world. We'll speak about separating people from problems. You might have heard this
+
+669
+01:11:35,650 --> 01:11:43,740
+tough on the issue, soft on the person, right? This is, I think, something that has almost
+
+670
+01:11:43,740 --> 01:11:50,850
+gotten into our colloquial understanding of dealing with conflict at work. We'll speak
+
+671
+01:11:50,850 --> 01:11:57,770
+about focusing on interests, not positions. Here, we'll do a little deep dive, and then how you
+
+672
+01:11:57,770 --> 01:12:04,340
+prepare for negotiations. How can a negotiation really come to life? We'll speak about the
+
+673
+01:12:04,340 --> 01:12:10,620
+creation of mutual gains, and eventually the fourth principle is that you try to use objective
+
+674
+01:12:10,620 --> 01:12:20,470
+criteria. Okay, so that's the concept, and we'll jump right in and speak about the separation of
+
+675
+01:12:20,470 --> 01:12:29,520
+people and problems and so when we're negotiating there are typically two sides to this right so
+
+676
+01:12:29,520 --> 01:12:35,940
+this is what we're negotiating about which can be you know stripped away with from all the
+
+677
+01:12:35,940 --> 01:12:45,980
+interpersonal elements all the emotions sometimes almost like a simple issue but because all of us
+
+678
+01:12:45,980 --> 01:12:52,680
+we're complex human beings we are oftentimes not just like in one conversation with a person
+
+679
+01:12:52,680 --> 01:12:59,060
+but there's a certain history there are certain expectations so there typically is an underlying
+
+680
+01:12:59,060 --> 01:13:11,380
+additional emotional perceptual uh component to our way of communicating and um this is important
+
+681
+01:13:11,380 --> 01:13:19,680
+because we come to negotiation, to any sort of communication with our own perceptions. But you
+
+682
+01:13:19,680 --> 01:13:28,340
+know what? The other party does so too. And this is sometimes ideally the same understanding of
+
+683
+01:13:28,340 --> 01:13:34,790
+the world, but oftentimes this is not. And again, I'm fully aware of the fact how trivial this
+
+684
+01:13:34,790 --> 01:13:39,590
+sounds, right? And this could be something, you know, you put on one of those tiles on Instagram,
+
+685
+01:13:39,590 --> 01:13:53,290
+But I think you have to make it incredibly explicit because very often this is just a big problem in our communication that we're not willing to step in the shoe of the other party.
+
+686
+01:13:53,290 --> 01:14:08,100
+So the example that I brought here is if you were a founder and you talk to your investors, your investor might say your startup's valuation is too high.
+
+687
+01:14:08,620 --> 01:14:17,280
+And now when you hear this, you can go into the one or the other position, and typically we have both in us.
+
+688
+01:14:17,430 --> 01:14:22,020
+So the one is obviously a very problem-focused interpretation, right?
+
+689
+01:14:22,020 --> 01:14:27,860
+So we just have different assumptions of what this company is worth.
+
+690
+01:14:28,400 --> 01:14:31,940
+And then, you know, you would probably speak about your assumptions.
+
+691
+01:14:32,580 --> 01:14:35,400
+You'll speak about different valuation criteria.
+
+692
+01:14:35,800 --> 01:14:38,240
+And this is how the communication could develop.
+
+693
+01:14:38,240 --> 01:14:43,920
+But oftentimes, this is not what is happening, or at least not exclusively.
+
+694
+01:14:44,500 --> 01:14:52,500
+Because oftentimes, such a sentence like your startup's valuation is too high is interpreted as criticism.
+
+695
+01:14:52,700 --> 01:15:18,490
+So you've done something wrong. There is something wrong with your startup. And then you might more react, well, they just don't believe in us. They don't believe in our abilities. And then it's much more likely that you rather defend your valuation, despite the fact that perhaps it would be more productive to speak about, well, how do we come up with this valuation?
+
+696
+01:15:18,490 --> 01:15:34,650
+You're just trying to, you know, provide arguments why you've been right and not arguments that would invite the investor to see your part of the world as well as your willingness to see their part.
+
+697
+01:15:34,650 --> 01:15:47,700
+And this is much easier said than done, but I want you just to be aware of this, that different statements can evoke different reactions, right?
+
+698
+01:15:47,720 --> 01:16:04,480
+And when you think of conversations with your friends, with your significant others, with your parents, then you might realize that often we do have a tendency of reacting more in this personal interpretation space than in the pure problem space, right?
+
+699
+01:16:04,480 --> 01:16:28,760
+And so that's the first principle. The second principle is a focus on interest. And again, this sounds very rational and very plausible. But unfortunately, people sometimes rather prefer to stand their grounds, as you would say it in a positive way, and focus on their positions.
+
+700
+01:16:29,000 --> 01:16:39,300
+Personally, this is something that I see quite a lot in also established organizations where it's often also about, you know, not losing your face, about your status.
+
+701
+01:16:39,970 --> 01:16:56,120
+But this can also, of course, happen in the startup world and where, you know, what people say that they want and why do they want it might not be obvious right from the start.
+
+702
+01:16:56,120 --> 01:17:02,960
+in this, trying to understand why might this other person react in the way that they're doing
+
+703
+01:17:02,960 --> 01:17:09,090
+is sometimes just not trivial. And sometimes it's not our first reaction, because remember,
+
+704
+01:17:09,090 --> 01:17:16,750
+we have this emotional involvement, and we might rather defend ourselves instead of looking into
+
+705
+01:17:16,750 --> 01:17:25,180
+the other side's interests. So I've brought another example about a startup negotiating
+
+706
+01:17:25,180 --> 01:17:32,320
+with a supplier. The startup says, well, we need this discount. And the supplier says, well,
+
+707
+01:17:32,870 --> 01:17:39,380
+out of principle, we don't lower our prices. And these are now statements that at first,
+
+708
+01:17:39,930 --> 01:17:45,470
+they look very incompatible, right? And you can already see or can anticipate that there's just
+
+709
+01:17:45,470 --> 01:17:53,150
+no deal possible. But now when you not just take the statement, but rather try to understand what
+
+710
+01:17:53,150 --> 01:18:01,260
+are underlying motives, I just came up with a couple of ways. Why would a potential startup
+
+711
+01:18:01,260 --> 01:18:06,240
+say, well, we need this discount? I mean, obviously, it could be preserving liquidity,
+
+712
+01:18:06,520 --> 01:18:12,720
+right? Because at the beginning, paying a supplier a large chunk of money is a massive risk to a
+
+713
+01:18:12,720 --> 01:18:20,570
+startup where probably liquidity is always a big issue. It could also be that they want to reduce
+
+714
+01:18:20,570 --> 01:18:28,220
+their costs because they are on a very tight budget. They want to have competitive prices
+
+715
+01:18:28,220 --> 01:18:35,650
+compared to larger competitors that might already, you know, have those economies of scales that we
+
+716
+01:18:35,650 --> 01:18:42,670
+discussed earlier today and that just might be able to offer a more attractive price to the
+
+717
+01:18:42,670 --> 01:18:49,740
+customers. And all of those interests actually, and we'll see this on the next slide when we speak
+
+718
+01:18:49,740 --> 01:18:56,610
+about creating mutual gains, might have different implications where a discussion could go.
+
+719
+01:18:56,870 --> 01:18:59,250
+And all of them are much deeper than this.
+
+720
+01:18:59,430 --> 01:19:00,890
+Well, we need this discount.
+
+721
+01:19:01,340 --> 01:19:03,150
+Now, let's look at the other side.
+
+722
+01:19:03,570 --> 01:19:08,440
+For the other side, now, in our case, when we're stepping in the shoes of the startup,
+
+723
+01:19:08,560 --> 01:19:11,480
+of course, we don't know, but we can guess, right?
+
+724
+01:19:11,840 --> 01:19:15,440
+Why does a supplier say, well, we are not lowering our prices?
+
+725
+01:19:15,640 --> 01:19:17,780
+It might be because of their profit margins.
+
+726
+01:19:17,780 --> 01:19:25,020
+might be about price consistency. They don't want to create precedence for our future
+
+727
+01:19:25,020 --> 01:19:32,990
+interactions with them. So depending on the interest behind statements, there might be
+
+728
+01:19:32,990 --> 01:19:38,330
+different outcomes. There might be different outcomes that are feasible as a compromise,
+
+729
+01:19:38,570 --> 01:19:45,710
+or that might even be like a win-win situation. But you only get there when you move beyond the
+
+730
+01:19:45,710 --> 01:19:53,460
+initial position and you try to understand why do they want the discount or why don't they want
+
+731
+01:19:53,460 --> 01:20:02,400
+the discount to happen. And this now opens up the next principle, which is about creating those
+
+732
+01:20:02,400 --> 01:20:11,950
+mutual gains where you can think about generating different options, allowing for a broader
+
+733
+01:20:11,950 --> 01:20:19,990
+discussion, you know, we've already said we need to move beyond those specific positions that might
+
+734
+01:20:19,990 --> 01:20:26,770
+be very narrow, but we rather try to generate a pool of options. What could we do? How could we
+
+735
+01:20:26,770 --> 01:20:35,260
+move on? And ideally, this can be tricky, but ideally we generate those options without already
+
+736
+01:20:35,260 --> 01:20:41,920
+engaging in an evaluation. So before you say no, first listen to the other party. What do they have
+
+737
+01:20:41,920 --> 01:20:49,100
+to offer and are there perhaps ways of establishing a situation that works out for both sides of the
+
+738
+01:20:49,100 --> 01:20:56,080
+party. So again we have this startup from the last slide this negotiation with a supplier
+
+739
+01:20:56,080 --> 01:21:04,770
+and I now tried from the different interests that we looked into generate different type of
+
+740
+01:21:04,770 --> 01:21:11,500
+agreements right I mean you could then if as a startup your main concern is the liquidity
+
+741
+01:21:11,500 --> 01:21:15,980
+you could actually speak about extended payment terms.
+
+742
+01:21:16,400 --> 01:21:21,360
+And for the supplier, if they're a more established company,
+
+743
+01:21:21,480 --> 01:21:24,140
+they perhaps don't need to worry that much about liquidity.
+
+744
+01:21:24,500 --> 01:21:26,120
+This could be a nice compromise
+
+745
+01:21:26,120 --> 01:21:28,840
+because then they can still maintain their selling price
+
+746
+01:21:28,840 --> 01:21:31,810
+and they just get the money a little bit later.
+
+747
+01:21:32,240 --> 01:21:34,930
+Could it be a volume-based discount, right?
+
+748
+01:21:35,070 --> 01:21:38,410
+So you can reduce your unit costs as a startup,
+
+749
+01:21:38,410 --> 01:21:45,480
+but as a supplier, you might already secure a larger order. Could there be like a long-term
+
+750
+01:21:45,480 --> 01:21:52,290
+agreement? You can already plan. You have predictable demand. So you see how when you
+
+751
+01:21:52,290 --> 01:22:00,310
+look into the interests of both sides, suddenly there are more options than just can we get this
+
+752
+01:22:00,310 --> 01:22:09,680
+discount, yes or no, right? And this, I think, is really an art of negotiating in a way of
+
+753
+01:22:09,680 --> 01:22:18,350
+satisfying interests. And this always means you need to move beyond positions. Now, the fourth
+
+754
+01:22:18,350 --> 01:22:27,650
+criteria, the fourth principle is using objective criteria. Again, when you remember everything that
+
+755
+01:22:27,650 --> 01:22:32,970
+I've said, you might say, well, but what is objective? And you're of course right. Sometimes
+
+756
+01:22:32,970 --> 01:22:39,710
+it's not that easy because, you know, performance can mean very different things for us, but still
+
+757
+01:22:39,710 --> 01:22:47,800
+it is another agreement that you and the other party should try to come up with, right? So how
+
+758
+01:22:47,800 --> 01:22:57,450
+can we evaluate criteria? Which criteria do we want to use? Why are they appropriate? Here again,
+
+759
+01:22:57,450 --> 01:23:05,240
+it makes sense still to be open to those arguments right so again not hiding behind positions but
+
+760
+01:23:05,240 --> 01:23:12,160
+rather listening to the other person and what they have to say um now we're going back to the
+
+761
+01:23:12,160 --> 01:23:18,280
+first example of the startup which is negotiating its valuation with an investor and you know now
+
+762
+01:23:18,280 --> 01:23:24,180
+i made it a little bit more specific so the startup could say we are worth um five million euros and
+
+763
+01:23:24,180 --> 01:23:31,410
+the investor says, no, it's just 3 million euros. And I mean, both might have a point why they come
+
+764
+01:23:31,410 --> 01:23:38,310
+to this conclusion, right? So it's not that this is random factors because the startup might think
+
+765
+01:23:38,310 --> 01:23:43,430
+about, you know, its growth potential. Founders might speak about future revenues, whereas
+
+766
+01:23:43,430 --> 01:23:50,330
+investors rather look into current revenues and the risk that we'll be taking. And so, again,
+
+767
+01:23:50,330 --> 01:23:55,650
+this looks like a deadlock right there's just no deal if you say five million and they say three
+
+768
+01:23:55,650 --> 01:24:04,200
+million but what actually sometimes is missed in a conversation is the idea of speaking about
+
+769
+01:24:04,200 --> 01:24:11,680
+criteria right so are there specific benchmarks right are there similar cases we could and build
+
+770
+01:24:11,680 --> 01:24:17,740
+on we can make the case that this is really our trajectory or vice versa perhaps the investors have
+
+771
+01:24:17,740 --> 01:24:24,500
+other cases in their portfolio, and they will rather convince you why their criteria are
+
+772
+01:24:24,500 --> 01:24:33,310
+relevant. What are assumptions that are reasonable? Are there any insights? Is there any evidence that
+
+773
+01:24:33,310 --> 01:24:40,920
+can back up assumptions on the two sides? And this can at least help you to broaden the
+
+774
+01:24:40,920 --> 01:24:47,500
+conversation. And by the way, I just want to bring this up when you have those conversations with
+
+775
+01:24:47,500 --> 01:24:52,400
+investors, yet might be that there's eventually no deal because you're insisting on this and
+
+776
+01:24:52,400 --> 01:24:55,060
+they're insisting on that or any other terms, right?
+
+777
+01:24:55,120 --> 01:24:57,460
+This is just a very hypothetical example.
+
+778
+01:24:57,960 --> 01:25:05,250
+But if you follow those principles of this Harvard negotiation approach, you will learn.
+
+779
+01:25:05,250 --> 01:25:11,240
+You will learn from each and every conversation because you can really speak about different
+
+780
+01:25:11,240 --> 01:25:16,420
+criteria and this can help you to, well, get more insights into your company.
+
+781
+01:25:16,950 --> 01:25:20,730
+And if it doesn't help you with that respect, then at least you've learned for your next
+
+782
+01:25:20,730 --> 01:25:28,130
+negotiation because you know what are criteria that are used for measuring you and how can
+
+783
+01:25:28,130 --> 01:25:32,370
+you prepare evidence to convince investors about your point.
+
+784
+01:25:33,260 --> 01:25:34,970
+Just checking the time.
+
+785
+01:25:34,970 --> 01:25:41,040
+I will still speak about how you can prepare for the negotiation so that we don't have
+
+786
+01:25:41,040 --> 01:25:43,780
+too many leftovers next week.
+
+787
+01:25:44,660 --> 01:25:49,140
+So when you prepare for a negotiation, of course, you first have to ask yourself,
+
+788
+01:25:49,140 --> 01:25:55,710
+what is my own perspective? What is my desired outcome? Why is this important, right? Think of
+
+789
+01:25:55,710 --> 01:26:01,230
+the interests beyond the position. Then there is a term that is really of high relevance in the
+
+790
+01:26:01,230 --> 01:26:07,040
+Harvard concept, which is BATNA. I know BATNA sounds like very strange, but BATNA is an
+
+791
+01:26:07,040 --> 01:26:13,490
+abbreviation for the best alternative to a negotiated agreement. So the idea is how attractive,
+
+792
+01:26:13,490 --> 01:26:18,270
+How unique is this outcome compared to any other outcome?
+
+793
+01:26:18,390 --> 01:26:22,410
+So, for example, when you talk to an investor, when you talk to a distributor, the question
+
+794
+01:26:22,410 --> 01:26:23,610
+is, are there alternatives?
+
+795
+01:26:23,910 --> 01:26:25,890
+Can I walk away from this negotiation?
+
+796
+01:26:26,490 --> 01:26:27,990
+Could I go to a different investor?
+
+797
+01:26:28,210 --> 01:26:29,570
+Could I go to a different distributor?
+
+798
+01:26:30,190 --> 01:26:31,890
+Could I do distribution on my own?
+
+799
+01:26:32,670 --> 01:26:35,650
+And then you will probably have a resistance point.
+
+800
+01:26:35,970 --> 01:26:41,640
+So that's the least favorable agreement, but I'm still willing to take it.
+
+801
+01:26:41,640 --> 01:26:49,910
+But that's really the lowest point that I'm willing to go and think about additional priorities, tradeoffs.
+
+802
+01:26:50,690 --> 01:26:52,880
+What else can you offer? What is non-negotiable?
+
+803
+01:26:54,540 --> 01:27:02,580
+But also when you prepare for the negotiation, the other party's perspective matters and they have exactly the same points.
+
+804
+01:27:02,740 --> 01:27:05,880
+Right. So you would also try to think about what are their goals?
+
+805
+01:27:06,000 --> 01:27:09,450
+What are their interests? What are their needs, their concerns, their priorities?
+
+806
+01:27:09,450 --> 01:27:15,110
+right? And this will change, right? When you talk to your investors, they want to see this high
+
+807
+01:27:15,110 --> 01:27:20,650
+growth story. When you talk to your bank for a loan, they rather want to make sure that you don't
+
+808
+01:27:20,650 --> 01:27:27,890
+default on the loan. So you rather have to tell a story about how safe everything is and how you
+
+809
+01:27:27,890 --> 01:27:35,590
+have, you know, fallback options. The other party also, of course, has a BATNA. So can they easily
+
+810
+01:27:35,590 --> 01:27:41,430
+walk away from this negotiation. And the more easily they can walk away, the weaker your position
+
+811
+01:27:41,430 --> 01:27:47,850
+is. And think about their resistant points. How low might they be willing to go? What are their
+
+812
+01:27:47,850 --> 01:27:56,210
+constraints? What trade-offs or what opportunities for mutual gains are there? So I guess the best
+
+813
+01:27:56,210 --> 01:28:02,050
+advice I can give you is no matter which type of negotiation you can go into, really do your
+
+814
+01:28:02,050 --> 01:28:07,610
+homework. Think about your own perspective. What do you want? And not just like your position and
+
+815
+01:28:07,610 --> 01:28:13,610
+your maximum outcome, but what are ranges of outcomes, but also try to get information
+
+816
+01:28:13,610 --> 01:28:19,060
+on the other side. I mean, I've already spoken about pricing and sometimes, you know, people
+
+817
+01:28:19,060 --> 01:28:24,630
+might have a budget that they're willing to spend. It makes sense to be aware of this budget. It
+
+818
+01:28:24,630 --> 01:28:30,960
+makes sense to be aware of their preferences, their priorities, their fears, and then to
+
+819
+01:28:30,960 --> 01:28:38,700
+proactively approach them. So I think that we've today spoken already about the rational part
+
+820
+01:28:38,700 --> 01:28:46,430
+about negotiation. Next Tuesday, we'll go a little bit more irrational. We'll speak about
+
+821
+01:28:46,430 --> 01:28:52,270
+persuasion. I hope this is fun. And then we'll actually speak about the next big group of social
+
+822
+01:28:52,270 --> 01:28:57,890
+stakeholders, namely your co-founders. Already looking forward to next session. And I hope that
+
+823
+01:28:57,890 --> 01:29:00,170
+you have a lovely evening. See you next week.

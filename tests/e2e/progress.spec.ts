@@ -110,7 +110,7 @@ test("empty activity copy is neutral, dashboard charts persist, and legend filte
   await openApp(page);
   await switchMode(page, "history");
   await expect(page.locator("#recall-day-detail")).toHaveText(
-    "The timeline starts with your first multiple-choice answer without slides."
+    "The timeline starts with your first unassisted multiple-choice answer."
   );
   await chartButton(page, "activity").click();
   await expect(page.locator("#recall-day-detail")).toHaveText("No study activity recorded yet.");

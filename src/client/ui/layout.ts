@@ -45,7 +45,8 @@ export interface LayoutUi {
 const originLabels = {
   original: "Original exam questions",
   generated: "Generated questions",
-  lecture: "Lecture questions"
+  lecture: "Lecture questions",
+  recording: "Recordings"
 };
 const originOptions: readonly FilterOption[] = questionKinds.map(value => ({ value, label: originLabels[value] }));
 

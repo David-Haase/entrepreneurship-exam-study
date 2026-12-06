@@ -1,0 +1,2943 @@
+1
+00:00:06,500 --> 00:00:15,980
+Welcome back everyone. We have today still a couple of leftovers from yesterday and probably
+
+2
+00:00:15,980 --> 00:00:22,860
+you're curious which ideas you can come up with and perhaps also about an idea other students
+
+3
+00:00:22,860 --> 00:00:34,110
+in this class have come up with. And then also we'll take it from there, from the ideas that
+
+4
+00:00:34,110 --> 00:00:41,020
+people have identified. And today we'll speak about the next steps, namely the development
+
+5
+00:00:41,020 --> 00:00:47,970
+of opportunities. But first, not too much content. This is something you should remember from
+
+6
+00:00:47,970 --> 00:00:56,500
+yesterday, where I spoke about this funny word of pest conditions, which are political, economic,
+
+7
+00:00:56,660 --> 00:01:04,360
+societal, technological conditions. I gave you a couple of examples. And I wanted you to be aware
+
+8
+00:01:04,360 --> 00:01:11,790
+of the fact that those conditions can be a starting point for an opportunity. I think it
+
+9
+00:01:11,790 --> 00:01:17,930
+is quite obvious with technological conditions. And I do think that currently we live in a time
+
+10
+00:01:17,930 --> 00:01:26,790
+of AI where many, not just opportunities per se, as in AI-based startups become feasible,
+
+11
+00:01:26,790 --> 00:01:41,900
+But also where starting a startup becomes just much more feasible because you might have not just potential co-founders and employees, but you really might have additional agents helping you.
+
+12
+00:01:41,960 --> 00:01:48,940
+And when we speak about the entrepreneurial team, we'll do precisely that as well, speak about the non-human co-founder.
+
+13
+00:01:48,940 --> 00:02:05,440
+But not today. Today we are still with the pest conditions. Being aware of those changes, what is out there, what are trends, what is happening, not just with respect to the technology, but also with our society, economic circumstances, politics.
+
+14
+00:02:05,440 --> 00:02:09,780
+Are there any major changes that even open up opportunities?
+
+15
+00:02:10,260 --> 00:02:19,880
+Being aware of this and constantly reflecting what does this mean for potential ideas I could do or also foreshadowing a little bit what we will be doing today.
+
+16
+00:02:20,360 --> 00:02:28,880
+What are implications for what we are already doing is something that is really closely connected to entrepreneurial alertness.
+
+17
+00:02:28,880 --> 00:02:38,640
+And so thinking of potential opportunities based on those test conditions can be very valuable so that the time is just right for the ideas that you want to do.
+
+18
+00:02:38,930 --> 00:02:46,260
+And now you might remember that yesterday we started working on this table with your knowledge and your social networks.
+
+19
+00:02:46,640 --> 00:02:53,320
+And now the next question is, are you aware of any changes that are happening with respect to technology?
+
+20
+00:02:53,320 --> 00:02:55,540
+I mean, we're speaking so much about AI.
+
+21
+00:02:55,900 --> 00:03:00,280
+I guess that this is something that every one of you can put in one of the cells, but
+
+22
+00:03:00,280 --> 00:03:04,540
+it might also be other changes, trends, demographic trends.
+
+23
+00:03:04,920 --> 00:03:10,620
+And so we all now already start with reflecting and hopefully like complementing the table
+
+24
+00:03:10,620 --> 00:03:14,980
+by the last building block of opportunity recognition.
+
+25
+00:03:15,930 --> 00:03:22,250
+But just try to think of a couple of points so that in a minute we can start connecting
+
+26
+00:03:22,250 --> 00:03:27,840
+the dots potentially using the creativity techniques that we've discussed yesterday
+
+27
+00:03:27,840 --> 00:04:13,090
+and come up with opportunities some of you are still writing let's take a couple of more seconds
+
+28
+00:04:13,090 --> 00:04:32,760
+just to wrap up your thoughts bring your thoughts on paper either physically or virtually okay now
+
+29
+00:04:32,760 --> 00:04:41,490
+you should have a table in which you have listed some elements of your knowledge some and people
+
+30
+00:04:41,490 --> 00:04:49,180
+from your social networks and now hopefully you've been able to add some of those pest conditions
+
+31
+00:04:49,180 --> 00:04:56,910
+that as i said might just change opportunities that you just can work on or might the timing
+
+32
+00:04:56,910 --> 00:05:02,640
+better for some than for the other and now you can actually go ahead and try to combine
+
+33
+00:05:03,100 --> 00:05:10,370
+different cells with each other to come up with ideas and just to give you like one insight into
+
+34
+00:05:10,370 --> 00:05:19,880
+how previous students have used such an exercise. I've brought one example. These were actually two
+
+35
+00:05:19,880 --> 00:05:25,240
+students, and they sat next to each other. They knew each other already because they shared a
+
+36
+00:05:25,240 --> 00:05:31,730
+joint passion, which was playing the drums. Also, one of them was an electrical engineer by
+
+37
+00:05:31,730 --> 00:05:37,650
+background. He had some ideas on prototyping, in particular, when it comes to electronics.
+
+38
+00:05:37,650 --> 00:06:06,120
+They knew some music school instructors, and what they noticed was that when they spoke with them about kids learning to play instruments, that for kids nowadays, it seems to be much harder to build up these routines more connected to the physical world and perhaps more inclined to spend their times with more digital products.
+
+39
+00:06:06,120 --> 00:06:19,150
+And so they came up with the idea to develop a prototype, and they developed the prototype, but then, to be very honest, they actually didn't take it further because they came up with what they felt was the much stronger opportunity.
+
+40
+00:06:19,150 --> 00:06:42,410
+But they came up with an interactive kit that should help learners who want to learn how to play the trombone to practice and to do this with little elements of gamifications, little lamps, lighting up in the order and rhythm that each specific instrument should be played.
+
+41
+00:06:42,410 --> 00:06:56,470
+And so you already see how by thinking along those lines and connecting them, today we'll speak even more about the role of resources for opportunity development, you can come up with ideas.
+
+42
+00:06:56,470 --> 00:07:24,480
+And now I hope that all of you, you have some of those categories filled with multiple cells, and I'll just give you a couple of moments just to think about what are opportunities that could emerge, and feel free also to discuss this potentially with your neighbor, and then those of you who want to present their ideas to the rest of us then are cordially invited to do so.
+
+43
+00:07:25,540 --> 00:07:32,180
+so and we'll take a couple of moments just look at yourselves take stock of your resources and
+
+44
+00:07:32,180 --> 00:07:37,220
+try to connect them remember what we've learned about conceptual combination bringing things
+
+45
+00:07:37,220 --> 00:07:42,260
+together what would this mean how would an idea look like what would you do if you bring together
+
+46
+00:07:42,260 --> 00:11:05,100
+different cells okay i see lots of discussions going on and hopefully lots of ideas have been
+
+47
+00:11:05,100 --> 00:11:12,320
+bounced off. Now, of course, I'm very curious if there is an idea in the room that you consider
+
+48
+00:11:12,320 --> 00:11:21,490
+worth sharing, anything you came up with, how you can show us how your knowledge, your networks,
+
+49
+00:11:21,630 --> 00:11:32,110
+and perhaps also some of the conditions around us can shape ideas you can come up with. Any
+
+50
+00:11:32,110 --> 00:11:53,870
+volunteers? I've seen many of you discussing quite lively. Yes, please. Oh, wow.
+
+51
+00:12:03,270 --> 00:12:28,590
+I really like your idea. I'll just share it for the recording. So your colleague has just revealed that him and his neighbor, they share a passion for music, but that actually producing music is kind of difficult with the current tools.
+
+52
+00:12:28,590 --> 00:12:41,860
+And you're thinking of using kind of an AI app that will help people to generate their own music, which I think is super cool. And oh, I mis-retold the story. No? Okay.
+
+53
+00:13:02,120 --> 00:13:16,700
+Okay, I'll just add this because now I learned that, well, I was aware that there is AI generated
+
+54
+00:13:16,700 --> 00:13:22,140
+music, right? But that now this is about the nuances and the complexity when you want to take
+
+55
+00:13:22,140 --> 00:13:27,400
+this to a much more professional level. And what I also like, and not sure if this also has been
+
+56
+00:13:27,400 --> 00:13:33,980
+the inspiration, I see a little bit of a reflection of the story that we heard yesterday by Melanie
+
+57
+00:13:33,980 --> 00:13:42,100
+Perkins who said that she noticed a similar issue with people trying to work on design generating
+
+58
+00:13:42,100 --> 00:13:48,560
+their own pieces of art and design and making the simpler and now for you with music obviously this
+
+59
+00:13:48,560 --> 00:13:57,160
+is much more complex this probably needs right now much more sophisticated expertise but you could
+
+60
+00:13:57,160 --> 00:14:03,800
+actually make the access easier thank you so much for sharing this and I'm not sure if you've been
+
+61
+00:14:03,800 --> 00:14:09,280
+ruminating about this for a long time, or if this came up, I think what you already noticed by such
+
+62
+00:14:09,280 --> 00:14:14,660
+an idea, it's probably not an idea for everyone here in the room, but it might be the perfect
+
+63
+00:14:14,660 --> 00:14:22,850
+idea for the two of you. And when you really take this seriously, so when you constantly think about
+
+64
+00:14:22,850 --> 00:14:28,610
+what is the knowledge that you have, what are people who you might involve, what are technologies
+
+65
+00:14:28,610 --> 00:14:36,070
+that can support you and if you for example keep like idea journals then it is not that difficult
+
+66
+00:14:36,070 --> 00:14:44,620
+to come up with great ideas and ideas that are a perfect match to you specifically and your skills
+
+67
+00:14:44,620 --> 00:14:51,130
+and your interests and the people who you know already and this is something that I really want
+
+68
+00:14:51,130 --> 00:14:59,310
+you to take out of this little exercise that it's not necessarily always opportunities out there
+
+69
+00:14:59,310 --> 00:15:07,730
+that just wait to be discovered, but rather it's our own active role, including all our resources,
+
+70
+00:15:07,730 --> 00:15:16,810
+all our prior knowledge, to then come up with ideas that hopefully will be turned into reality
+
+71
+00:15:16,810 --> 00:15:20,110
+and will be incredibly valuable because they do generate value.
+
+72
+00:15:20,480 --> 00:15:22,410
+So that is the point.
+
+73
+00:15:22,510 --> 00:15:26,350
+And even if you now feel intimidated because you didn't come up with this idea,
+
+74
+00:15:26,590 --> 00:15:29,210
+or perhaps you don't want to share your idea because, you know,
+
+75
+00:15:29,290 --> 00:15:33,030
+you want to patent it and you don't want to make it public,
+
+76
+00:15:33,030 --> 00:15:39,150
+I really want you to be aware of opportunities are not just out there
+
+77
+00:15:39,150 --> 00:15:43,010
+and you have to find them, but in a way you have to create them.
+
+78
+00:15:43,550 --> 00:15:43,730
+Okay?
+
+79
+00:15:44,390 --> 00:15:49,060
+And this is, I guess, already the core takeaway message from yesterday.
+
+80
+00:15:49,520 --> 00:15:54,060
+You working on the table also gave me the chance to share the slide for the recording.
+
+81
+00:15:54,240 --> 00:16:01,520
+Now I'm switching the slide deck and I'll immediately start recording the new slide deck.
+
+82
+00:16:01,620 --> 00:16:03,840
+So the slide deck of our actual session.
+
+83
+00:16:04,220 --> 00:16:06,300
+This is session four already.
+
+84
+00:16:07,490 --> 00:16:13,020
+Let me just quickly go to the presentation mode and move the window out of our way.
+
+85
+00:16:13,790 --> 00:16:15,150
+And there we are.
+
+86
+00:16:15,690 --> 00:16:20,750
+And today we will speak about opportunity development.
+
+87
+00:16:20,770 --> 00:16:23,890
+Now that you all had the chance to find one,
+
+88
+00:16:23,890 --> 00:16:25,770
+the question is, what are the next steps?
+
+89
+00:16:25,770 --> 00:16:27,840
+How can we think about this opportunity?
+
+90
+00:16:29,000 --> 00:16:32,020
+I told you we are building up this routine
+
+91
+00:16:32,020 --> 00:16:33,400
+each and every session.
+
+92
+00:16:33,400 --> 00:16:35,700
+We'll do a little repetition,
+
+93
+00:16:35,700 --> 00:16:40,260
+a recap of what we've covered in the last session.
+
+94
+00:16:40,260 --> 00:16:42,580
+So obviously this was opportunity identification.
+
+95
+00:16:42,580 --> 00:16:48,690
+just spoken about this in the leftover part we've spoken about knowledge networks creativity and
+
+96
+00:16:48,690 --> 00:16:56,790
+then those pest conditions that we also put in the uh at the start of of this session um and now
+
+97
+00:16:56,790 --> 00:17:05,740
+again um i want to throw at you another uh question single choice question i know it always
+
+98
+00:17:05,740 --> 00:17:11,110
+says multiple choice question that's uh i just think that's the term that everybody always uses
+
+99
+00:17:11,110 --> 00:17:16,790
+but now let's look into this question more specifically an entrepreneur worked as a designer
+
+100
+00:17:16,790 --> 00:17:22,820
+and gets to know the three-dimensional printing technology after talking to a friend who works
+
+101
+00:17:22,820 --> 00:17:29,240
+as a surgeon the entrepreneur starts a company that produces bone replacement materials now
+
+102
+00:17:29,240 --> 00:17:35,460
+again we have our four items a the entrepreneur's opportunity recognition was probably influenced
+
+103
+00:17:35,460 --> 00:17:41,550
+by his network which frequently happens b the entrepreneur's opportunity recognition was
+
+104
+00:17:41,550 --> 00:17:47,250
+probably influenced by his network, which rarely happens. C, the entrepreneur's opportunity
+
+105
+00:17:47,250 --> 00:17:52,110
+recognition was probably influenced by his previous experience, which rarely happens.
+
+106
+00:17:52,610 --> 00:17:57,030
+And D, the entrepreneur's opportunity recognition was probably a pure coincidence.
+
+107
+00:17:58,370 --> 00:18:08,970
+Who says it's A, quite a number of hands? Who says it's B, no one so far? Who says it's C,
+
+108
+00:18:10,630 --> 00:18:18,170
+one person? Who says it's D? Yeah, I mean, that very much looks like a distractor item, right?
+
+109
+00:18:18,170 --> 00:18:23,990
+and so the majority of you was right again raising your hand or in the sense of the exam
+
+110
+00:18:23,990 --> 00:18:30,220
+taking one answer is always like the best thing you can do um b i guess that's quite obviously
+
+111
+00:18:30,220 --> 00:18:36,980
+it rarely happens uh that's the wrong part here we even build up this entire model that networks
+
+112
+00:18:36,980 --> 00:18:44,040
+do play a role um and previous experience which rarely happens again in the model that we've
+
+113
+00:18:44,040 --> 00:18:54,150
+discuss experiences was one of the main building blocks of opportunity identification.
+
+114
+00:18:54,150 --> 00:19:00,610
+So that's it for recognizing opportunities today. We all speak about developing opportunities.
+
+115
+00:19:00,610 --> 00:19:05,610
+And for those of you who think we're already covering too much ground, relax. Next week,
+
+116
+00:19:05,610 --> 00:19:13,020
+we all have guest speakers in the classroom. And by the way, while I totally know that
+
+117
+00:19:13,020 --> 00:19:20,870
+have different schedules i totally know how annoying public transportation can be i would
+
+118
+00:19:21,600 --> 00:19:29,440
+really appreciate if you could try to be on time when we have our guests here just as a sign
+
+119
+00:19:29,440 --> 00:19:35,920
+of courtesy and being polite i know that sometimes it's just not possible and you know no need to
+
+120
+00:19:35,920 --> 00:19:42,080
+feel bad about this in regular sessions i know it's sometimes you know many things going on
+
+121
+00:19:42,080 --> 00:19:48,270
+but for our guests you know i always tell them oh and this is also absolutely right right you're
+
+122
+00:19:48,270 --> 00:19:52,670
+standing in front of a group of highly motivated students who can't wait to learn from your
+
+123
+00:19:52,670 --> 00:19:59,310
+experiences and then i want to match this impression okay and we'll speak about opportunity
+
+124
+00:19:59,310 --> 00:20:07,040
+development um i think i already started uh with this idea of well we need to talk about
+
+125
+00:20:07,040 --> 00:20:14,000
+opportunity development because just having an idea or a first insight for an opportunity
+
+126
+00:20:14,000 --> 00:20:21,120
+doesn't necessarily mean that this is the way how you take this forward to the market and you should
+
+127
+00:20:21,120 --> 00:20:29,320
+try to think about is this really viable what are like what is the market demand and is there any
+
+128
+00:20:29,320 --> 00:20:34,120
+competition so what could others need i mean you already spoke about the competition interestingly
+
+129
+00:20:34,120 --> 00:20:41,220
+already he said well yeah sure you can make music with AI already that's one competition yes there
+
+130
+00:20:41,220 --> 00:20:46,420
+are professional tools that's another competition but we want to be in the middle it should be as
+
+131
+00:20:46,420 --> 00:20:52,790
+easy as making music right now with just writing a prompt but it should be at the level like
+
+132
+00:20:52,790 --> 00:20:58,090
+professional tools are but these are things you need to think about and sustainability not
+
+133
+00:20:58,090 --> 00:21:03,790
+necessarily in the sense of environmental sustainability, but can you do this for a
+
+134
+00:21:03,790 --> 00:21:13,390
+longer time period? So is this a sustainable way of doing business? And then another very important
+
+135
+00:21:13,390 --> 00:21:20,570
+name, at least for economists, that's Kertzner, and who says, well, only when we act upon ideas
+
+136
+00:21:20,570 --> 00:21:25,530
+that have this, where we have this perception
+
+137
+00:21:25,530 --> 00:21:27,450
+that there is a profit behind,
+
+138
+00:21:27,790 --> 00:21:29,710
+then it's really an opportunity
+
+139
+00:21:29,710 --> 00:21:32,750
+that we can take forward in entrepreneurship.
+
+140
+00:21:34,060 --> 00:21:38,060
+So we want to move from this first idea of an idea
+
+141
+00:21:38,060 --> 00:21:40,000
+to an actual opportunity.
+
+142
+00:21:40,830 --> 00:21:44,500
+And there are two different,
+
+143
+00:21:44,760 --> 00:21:47,240
+and it's hard to say that they're opposing,
+
+144
+00:21:47,520 --> 00:21:51,670
+but they're almost at least opposites of one another.
+
+145
+00:21:51,670 --> 00:22:00,480
+So there are two trajectories, how people have thought of what makes sense to develop opportunities.
+
+146
+00:22:00,860 --> 00:22:04,140
+And we'll speak about both, but we'll also bring them together.
+
+147
+00:22:04,280 --> 00:22:10,210
+So bear with me when you feel that at first those two approaches contradict each other.
+
+148
+00:22:10,650 --> 00:22:13,250
+So there are different activities.
+
+149
+00:22:13,760 --> 00:22:16,720
+One would be more goal setting and planning.
+
+150
+00:22:16,900 --> 00:22:22,060
+And the other one, and I know this is a very strange word, no need to look it up, right?
+
+151
+00:22:22,080 --> 00:22:28,630
+now because this is not like a regular word. This is a word that was invented to describe what
+
+152
+00:22:28,630 --> 00:22:34,590
+many successful entrepreneurs do. We'll get to this word in a moment. I'll say it now,
+
+153
+00:22:34,750 --> 00:22:43,150
+effectuation, and we'll contrast this idea of planning, preparing versus effectuation
+
+154
+00:22:43,150 --> 00:22:47,590
+on the high levels of uncertainty. But you don't need to understand the word now,
+
+155
+00:22:47,590 --> 00:22:56,200
+but you should understand it at the end of the session. Now, to get us going, I want us to think
+
+156
+00:22:56,200 --> 00:23:04,890
+about two different challenges. And now just imagine I asked you, as part of this lecture,
+
+157
+00:23:05,110 --> 00:23:10,760
+I told you, you know, there's no exam, but now you're working on a project. And the project
+
+158
+00:23:10,760 --> 00:23:17,180
+could either be a hairdresser shop, or the project could be to do mining on the moon. And I just want
+
+159
+00:23:17,180 --> 00:23:21,960
+you to think about this for a moment during this time while you're doing the thinking i can do some
+
+160
+00:23:21,960 --> 00:23:30,000
+walking and go to the blackboard and grab some chalk and then i want you to think about and
+
+161
+00:23:30,000 --> 00:23:37,680
+we'll start with we'll start with mining on the moon and i just want you to think about what would
+
+162
+00:23:37,680 --> 00:23:49,050
+be sorry no we'll start with the hairdresser shop um hairdresser i'll make a note and i want you now
+
+163
+00:23:49,050 --> 00:23:56,700
+to think about what would be challenges if I asked you to open a hairdresser shop what would
+
+164
+00:23:56,700 --> 00:24:02,910
+where would you start what would you need to consider yes please competition exactly yeah
+
+165
+00:24:02,910 --> 00:24:12,420
+there are other hairdressers obviously and this might be a question for you but also for everybody
+
+166
+00:24:12,420 --> 00:24:35,040
+else in the room how would you do this how would you check out who your competition is so now you're
+
+167
+00:24:35,040 --> 00:24:39,960
+actually already bringing up two points one is the location and this is something I mean now you're
+
+168
+00:24:39,960 --> 00:24:44,580
+talking about the location of the competition but obviously this is also relevant for you when you
+
+169
+00:24:44,580 --> 00:24:51,780
+want to start a hairdresser shop you want to check the location and then you're saying well i'll check
+
+170
+00:24:51,780 --> 00:24:57,930
+the reviews what do customers say about those hairdressers what do they offer what could i offer
+
+171
+00:24:57,930 --> 00:25:13,600
+right so offerings anything else yes please absolutely and i'm just assuming you're german
+
+172
+00:25:13,600 --> 00:25:20,420
+because in germany everything is regulated and if you wanted to start a hairdresser shop
+
+173
+00:25:20,420 --> 00:25:28,280
+this now is perhaps only relevant for the germans we have my stuff for cutting and styling hair so
+
+174
+00:25:28,280 --> 00:25:36,700
+you need to have like the highest degree of qualification in cutting hair styling hair
+
+175
+00:25:36,700 --> 00:25:47,170
+to open this so yes you need qualification thank you for bringing this up uh yeah dressing
+
+176
+00:25:47,170 --> 00:26:07,660
+qualification anything else please yes some money and where would you potentially ask for money
+
+177
+00:26:07,660 --> 00:26:26,260
+yeah you need money and you would probably talk to your local bank um please yeah exactly you need
+
+178
+00:26:26,260 --> 00:26:40,640
+suppliers because you need equipment right so suppliers and equipment any final thoughts yes
+
+179
+00:26:40,640 --> 00:26:55,200
+please sorry can you can you repeat that really hard to hear I'm just stepping climbing up the
+
+180
+00:26:55,200 --> 00:27:03,640
+stairs then I also get my 10 000 steps the correct human resources yeah yeah you need you need the
+
+181
+00:27:03,640 --> 00:27:10,900
+skills right so in Germany you have to be the hairdresser if you want to open the shop but
+
+182
+00:27:10,900 --> 00:27:27,240
+you need definitely the qualification and the and the skills absolutely yes please you need a team
+
+183
+00:27:27,240 --> 00:27:35,270
+employees? Yes, perhaps, but perhaps, I mean, not necessarily, but yeah, you might add a team
+
+184
+00:27:35,270 --> 00:27:43,920
+employees. You will probably have other hairdressers. You might also have somebody,
+
+185
+00:27:43,960 --> 00:27:56,540
+you know, who does your tax reports and these type of things. Yes, please. I love that you bring up
+
+186
+00:27:56,540 --> 00:28:02,300
+the business plan. We'll speak about the business plan also later on, but indeed, when you apply
+
+187
+00:28:02,300 --> 00:28:20,390
+for those loans with the bank, you often do need the business plan. Yes, please. The lady in the
+
+188
+00:28:20,390 --> 00:28:29,240
+back. I'm just again, insurance. Absolutely. Yeah. You obviously need insurance. Actually
+
+189
+00:28:29,240 --> 00:28:36,650
+cutting hair is not cutting. I think styling hair is much more risky than you think. If you think
+
+190
+00:28:36,650 --> 00:28:48,120
+of all the chemicals that hairdressers have to have to cope with. Thank you so much. So while
+
+191
+00:28:48,120 --> 00:28:53,550
+I guess the one thing that all of us learned during the pandemic is that cutting hair is
+
+192
+00:28:53,550 --> 00:29:03,220
+definitely not easy, I do think that we have somewhat of an understanding of what steps could
+
+193
+00:29:03,220 --> 00:29:10,750
+be done if we wanted to do this as a project right that's how i read the classroom and all your
+
+194
+00:29:10,750 --> 00:29:18,010
+great comments on how to open this now we'll turn to the other side and you can already start
+
+195
+00:29:18,010 --> 00:29:23,450
+thinking about mining on the moon while i'll just ask the blackboard to come back down to me
+
+196
+00:29:23,450 --> 00:29:34,230
+um and i'll make a note on the moon and now i'm curious what do you think what would you need
+
+197
+00:29:34,230 --> 00:29:53,530
+if this was our project yes please yeah so you're already again bringing up multiple points so
+
+198
+00:29:53,530 --> 00:30:02,290
+you're speaking about transportation and this is I think not just a simple thing like for the
+
+199
+00:30:02,290 --> 00:30:08,240
+hairdresser shop you probably also need like one car or a bike or perhaps you just walk to the
+
+200
+00:30:08,240 --> 00:30:15,460
+place but the transportation here I think it's more like a huge point around logistics right
+
+201
+00:30:15,460 --> 00:30:19,260
+So you really need to set up logistics in a way.
+
+202
+00:30:22,160 --> 00:30:27,680
+And yes, also a hairdresser's salon probably wouldn't work without electricity.
+
+203
+00:30:28,140 --> 00:30:34,400
+But the power and electricity that you would need for that is probably not even comparable
+
+204
+00:30:34,400 --> 00:30:36,860
+when it comes to the scale.
+
+205
+00:30:37,160 --> 00:30:43,830
+So electricity, they always say this, but it's really true.
+
+206
+00:30:43,830 --> 00:30:48,090
+Writing on a blackboard is somehow much harder
+
+207
+00:30:48,090 --> 00:30:51,650
+than making notes on paper.
+
+208
+00:30:51,650 --> 00:30:54,790
+Okay, anything else?
+
+209
+00:30:54,790 --> 00:31:01,060
+Yes, please.
+
+210
+00:31:04,880 --> 00:31:07,080
+So your colleague speaks about technology,
+
+211
+00:31:07,080 --> 00:31:09,130
+says, well, you'll need them,
+
+212
+00:31:09,130 --> 00:31:12,540
+but probably they are not really invented yet.
+
+213
+00:31:12,540 --> 00:31:15,000
+So it's not just that you need technology,
+
+214
+00:31:15,000 --> 00:31:17,870
+but you need technological inventions
+
+215
+00:31:17,870 --> 00:31:19,210
+and you need to make them
+
+216
+00:31:19,210 --> 00:31:29,450
+or have somebody who makes them for you.
+
+217
+00:31:29,450 --> 00:31:30,880
+But we don't know which one.
+
+218
+00:31:34,090 --> 00:31:36,530
+which ones, or perhaps even plural, right?
+
+219
+00:31:37,060 --> 00:31:37,320
+Okay.
+
+220
+00:31:37,830 --> 00:31:38,460
+Yes, please.
+
+221
+00:31:40,790 --> 00:31:42,090
+Environmental conditions.
+
+222
+00:31:42,590 --> 00:31:43,150
+Absolutely.
+
+223
+00:31:43,590 --> 00:31:46,050
+And, you know, you might also,
+
+224
+00:31:46,110 --> 00:31:47,450
+when you open your hairdresser shop,
+
+225
+00:31:47,570 --> 00:31:49,550
+depend on good or bad weather.
+
+226
+00:31:49,550 --> 00:31:55,260
+But here, you are really subject to all those conditions,
+
+227
+00:31:55,580 --> 00:31:57,420
+not just like very locally,
+
+228
+00:31:57,660 --> 00:32:00,120
+but it's really a global, not just a global,
+
+229
+00:32:00,600 --> 00:32:04,660
+a universal dimension of environmental conditions.
+
+230
+00:32:04,960 --> 00:32:26,850
+so universal conditions yes please so for the hairdresser shop we said well you might probably
+
+231
+00:32:26,850 --> 00:32:33,040
+go to your local bank is this a chance for doing mining on the moon oh your neck you should have
+
+232
+00:32:33,040 --> 00:32:40,160
+now looked in your neighbor's eye you look like close to collapsing so i think it's a fair point
+
+233
+00:32:40,160 --> 00:32:47,880
+to say we need investors but where do we find them who would even sponsor such an endeavor is
+
+234
+00:32:48,520 --> 00:33:08,890
+Big question. Defense against extraterrestrials. Yeah. I mean, let's say there might be
+
+235
+00:33:08,890 --> 00:33:16,110
+extraterrestrials. There might be other kind of influences that are really hard to predict.
+
+236
+00:33:16,250 --> 00:33:24,220
+So you need basically to find protection against the unknown because you just don't know what is
+
+237
+00:33:24,220 --> 00:33:57,730
+out there, please. If you hadn't brought up the point, I would have asked exactly about this.
+
+238
+00:33:58,150 --> 00:34:02,770
+So for the hairdresser's shop, we've spoken about the skills, the qualifications.
+
+239
+00:34:03,270 --> 00:34:08,290
+Well, you need hairdressers and then perhaps people who clean, people who do the taxes.
+
+240
+00:34:08,650 --> 00:34:13,530
+Now you're bringing up astronauts, but would astronauts even be sufficient?
+
+241
+00:34:15,150 --> 00:34:16,870
+What other skills would you need?
+
+242
+00:34:18,820 --> 00:34:20,470
+Directly to this?
+
+243
+00:34:21,820 --> 00:34:21,960
+Yeah.
+
+244
+00:34:26,820 --> 00:34:31,540
+Yeah, absolutely.
+
+245
+00:34:31,680 --> 00:34:32,840
+You need technical support.
+
+246
+00:34:32,840 --> 00:34:35,820
+Is this like the only support that you would need if something went wrong?
+
+247
+00:34:37,200 --> 00:34:41,080
+And I'm just asking this back to the whole room, not necessarily you.
+
+248
+00:34:41,340 --> 00:34:45,000
+But we already know, so we need astronauts and they need training.
+
+249
+00:34:47,290 --> 00:35:01,370
+We need tech support, other type of skills or something else.
+
+250
+00:35:01,530 --> 00:35:07,190
+Just, yeah, we need to think about regulators.
+
+251
+00:35:07,190 --> 00:35:13,230
+We probably need to also be very active when it comes to policymakers.
+
+252
+00:35:13,790 --> 00:35:18,110
+I mean, if you ever are bored, and I think, I hope that this will never happen in my lecture,
+
+253
+00:35:18,490 --> 00:35:21,510
+just, you know, dive into the rabbit hole of space law
+
+254
+00:35:21,510 --> 00:35:31,830
+and who thinks that this is not applying to them and and who does so actually this is a gigantic
+
+255
+00:35:31,830 --> 00:35:37,340
+endeavor and i think it becomes really clear when we compare the skill sets that you need so
+
+256
+00:35:37,340 --> 00:36:04,910
+regulators policymakers yes please yeah the the gentleman in the last row so the logistics it's
+
+257
+00:36:04,910 --> 00:36:11,530
+actually not just transportation. It's the creation of the entire infrastructure around
+
+258
+00:36:11,530 --> 00:36:24,540
+the business. So let me just add this to this point, logistics, infrastructure, and you have
+
+259
+00:36:24,540 --> 00:36:56,780
+to create everything from scratch. You also had your hand up. Now you're already making this
+
+260
+00:36:56,780 --> 00:37:02,460
+contrast. You said, well, for a hairdresser shop, it's perhaps a small team. It's a very defined
+
+261
+00:37:02,460 --> 00:37:08,540
+skill set but here i mean we have astronauts we need to train them we need tech support regulators
+
+262
+00:37:08,540 --> 00:37:22,220
+policy makers now you've also added the engineers managers probably you know we could now start
+
+263
+00:37:22,220 --> 00:37:28,060
+discussing what are the skills that we need and we would come up with uh some more and some more
+
+264
+00:37:28,060 --> 00:37:33,260
+and even some more and then probably if we went doing that then we would realize that there are
+
+265
+00:37:33,260 --> 00:37:37,660
+even more different needs that we have in different skills.
+
+266
+00:37:39,180 --> 00:37:45,330
+So again, the problem, a little bit like the technology that is unclear,
+
+267
+00:37:45,330 --> 00:37:51,070
+the universal conditions, the investors, and also the protections against the unknown.
+
+268
+00:37:51,680 --> 00:37:58,580
+Actually, we cannot really come up with this idea of there is a business plan.
+
+269
+00:37:58,880 --> 00:38:02,120
+We now will speak about the steps that we'll be making.
+
+270
+00:38:02,360 --> 00:38:09,120
+we'll need this, we'll invest that, and eventually this is the timeline that we have. This just seems
+
+271
+00:38:09,120 --> 00:38:15,380
+to be quite impossible when we want to make predictions around mining on the moon. Whereas
+
+272
+00:38:15,380 --> 00:38:22,360
+for the hairdresser shop, we had the impression that, yes, it is challenging. Yes, we do admire
+
+273
+00:38:22,360 --> 00:38:31,850
+those people who can do this and who make us look better. Still, this is much more easy to predict.
+
+274
+00:38:32,240 --> 00:38:37,900
+There was one point, one challenge that you first started out mentioning about the hairdressers
+
+275
+00:38:37,900 --> 00:38:40,340
+that we haven't spoken about mining on the moon.
+
+276
+00:38:40,720 --> 00:38:46,940
+And I think that's on the one hand, perhaps first seems to be a benefit, but this is also
+
+277
+00:38:46,940 --> 00:38:47,720
+a big challenge.
+
+278
+00:38:48,040 --> 00:38:49,700
+And that's the notion of competition.
+
+279
+00:38:49,700 --> 00:38:54,660
+When you're entering a market where there are competitors, yes, then it's harder to
+
+280
+00:38:54,660 --> 00:38:58,520
+find your niche, your right space.
+
+281
+00:38:58,770 --> 00:39:02,050
+But it also means that there is precedent.
+
+282
+00:39:02,580 --> 00:39:06,000
+It also means that there are some numbers out there.
+
+283
+00:39:06,080 --> 00:39:08,280
+There are comparisons that you can make.
+
+284
+00:39:08,700 --> 00:39:11,880
+There are people who have already done this.
+
+285
+00:39:12,440 --> 00:39:15,040
+For mining on the moon, probably not.
+
+286
+00:39:15,600 --> 00:39:18,260
+And these are very different worlds.
+
+287
+00:39:18,500 --> 00:39:22,480
+And it's not just two different worlds, but obviously it's an entire continuum.
+
+288
+00:39:22,480 --> 00:39:33,520
+Often when I talk to entrepreneurs who have more tech-based ventures, they tend to be more in the mining on the moon world.
+
+289
+00:39:33,700 --> 00:39:42,660
+They tend to be more in this world of pioneering, doing something that people have not done before.
+
+290
+00:39:42,660 --> 00:39:49,880
+And this is fundamentally different from doing another one of its kind.
+
+291
+00:39:49,960 --> 00:39:57,100
+And even if you do it in a different way, if you have innovative approaches, the challenges just will be very different.
+
+292
+00:39:57,640 --> 00:40:05,090
+And this is also where today we'll look into those two different ways of developing your
+
+293
+00:40:05,090 --> 00:40:05,790
+opportunities.
+
+294
+00:40:06,370 --> 00:40:11,480
+And sometimes you're a little bit more in the world of the hairdresser shop, where you
+
+295
+00:40:11,480 --> 00:40:18,440
+can make predictions, where you can plan, where you can calculate, where you can compare.
+
+296
+00:40:18,440 --> 00:40:25,370
+And sometimes, and in my experience quite often, you're also in the world of mining
+
+297
+00:40:25,370 --> 00:40:33,490
+on the moon where predictions just are not really possible. So important contrast that helps us also
+
+298
+00:40:33,490 --> 00:40:40,450
+to reconcile two different perspectives that we'll discuss today and see under which conditions,
+
+299
+00:40:40,670 --> 00:40:47,330
+which perspective can be most helpful. And for that, I quickly want to introduce the notions
+
+300
+00:40:47,330 --> 00:40:55,150
+of risk versus uncertainty. When we speak about risk, then we, at least when we're not doing this
+
+301
+00:40:55,150 --> 00:41:01,500
+colloquially, but when we do it in a more academic way, we're in a world where, you know, when you
+
+302
+00:41:01,500 --> 00:41:09,360
+imagine you have different urns, we want to get a green ball, like a green ball here or here,
+
+303
+00:41:09,360 --> 00:41:16,640
+and then we can say here our risk of not getting the green ball or the chances of getting the green
+
+304
+00:41:16,640 --> 00:41:24,270
+ball are higher than in this urn, right? So we can come up with certain predictions, certain
+
+305
+00:41:24,270 --> 00:41:31,590
+calculations, we still are blindfolded when we draw the ball. So we don't know which one is the
+
+306
+00:41:31,590 --> 00:41:39,070
+green ball. There is this notion of risk. But still, we can create conditions that move our
+
+307
+00:41:39,070 --> 00:41:46,490
+business from this to this. And this is more applicable, of course, to ideas around the
+
+308
+00:41:46,490 --> 00:41:52,110
+hairdresser shopper. You can just take certain actions to increase your chances of being
+
+309
+00:41:52,110 --> 00:42:00,200
+successful or getting this green ball in the urn. In the world of uncertainty, this is very
+
+310
+00:42:00,200 --> 00:42:06,440
+different. In the world of uncertainty, you just have absolutely no idea and you cannot predict
+
+311
+00:42:06,440 --> 00:42:14,290
+how many green and how many red balls are there. There might additionally be blue balls, right? Or
+
+312
+00:42:14,290 --> 00:42:19,920
+when you put your hand in the urn, there might be a bunny coming out of the urn, like for a little
+
+313
+00:42:19,920 --> 00:42:25,880
+magician. So you cannot make any predictions. And this makes it also incredibly hard for you
+
+314
+00:42:25,880 --> 00:42:31,680
+to tweak your chances, improve your chances, because you are in a world where there are many
+
+315
+00:42:31,680 --> 00:42:36,920
+unnobles that you just cannot know. And this uncertainty is really hard to be resolved.
+
+316
+00:42:36,920 --> 00:42:45,290
+So this is perhaps a more academic way of thinking about this compared to starting a business
+
+317
+00:42:45,290 --> 00:42:51,110
+like a hairdresser shop that is perhaps a bit more conventional and doing something where you
+
+318
+00:42:51,110 --> 00:42:57,430
+really are a pioneer. Or perhaps I should just put the blackboard down a little bit more.
+
+319
+00:42:58,330 --> 00:43:07,460
+We'll first start with the world of planning. Sometimes planning is really key. We have
+
+320
+00:43:07,460 --> 00:43:13,700
+studies that also reveal that planning can help entrepreneurs. Because what I haven't told you
+
+321
+00:43:13,700 --> 00:43:19,420
+yet. So far, I've presented this as two extremes. There is hairdresser shop and there's mining on
+
+322
+00:43:19,420 --> 00:43:28,460
+the moon. But even in those worlds of uncertainty, there might be times where you're more predictably
+
+323
+00:43:28,460 --> 00:43:34,320
+working on specific tasks, right? So for example, when the mining on the moon is now a hard example,
+
+324
+00:43:34,320 --> 00:43:41,020
+but when you're working on a new technology, try to bring it on the market, then doing analyses of
+
+325
+00:43:41,020 --> 00:43:49,330
+who could potentially benefit from this new technology, who might benefit with respect to
+
+326
+00:43:49,330 --> 00:43:56,140
+which type of costs they normally have. So there is also in the world of uncertainty
+
+327
+00:43:56,140 --> 00:44:03,980
+some part of goal setting and planning. And so we'll start with this. Later on when I speak
+
+328
+00:44:03,980 --> 00:44:09,780
+about effectuation, right now you don't need to know what this word means, but the author who's
+
+329
+00:44:09,780 --> 00:44:15,690
+introduced this word has for goal setting and planning has introduced the word causation. I'm
+
+330
+00:44:15,690 --> 00:44:21,190
+just mentioning this here. Later on, this will become much clearer and you'll understand the
+
+331
+00:44:21,190 --> 00:44:27,480
+goal, the combination of causation and effectuation. But right now, we're still with goal setting and
+
+332
+00:44:27,480 --> 00:44:36,650
+planning. So from this perspective, your idea is that when you want to develop an opportunity,
+
+333
+00:44:36,650 --> 00:44:54,810
+You do it in a continuous way. You reach out to other actors in your environment. You talk to them. You try to get feedback. And then you basically refine, elaborate, you change your raw idea, your raw opportunity into the valid opportunity.
+
+334
+00:44:54,950 --> 00:45:10,010
+And often, and you might have heard this, and we also will hear this from the guests we have in the lecture, this might involve pivots, that you change approaches to how you tackle the market, how you work on your opportunity.
+
+335
+00:45:10,340 --> 00:45:17,450
+So the idea is that you can step by step gradually reduce the uncertainty around your business idea.
+
+336
+00:45:17,950 --> 00:45:19,350
+And how can you do this?
+
+337
+00:45:19,350 --> 00:45:37,350
+We have a couple of different insights from research. Again, here I'm presenting some meta-analyses for you that have looked into different ways of how you can engage in goal setting and planning.
+
+338
+00:45:37,350 --> 00:45:45,650
+And we'll speak about goal setting and action planning, and then we'll speak about business planning in two different ways.
+
+339
+00:45:46,480 --> 00:45:53,790
+The one is, and both have been studied and which I find pretty interesting, is it having a business plan?
+
+340
+00:45:54,400 --> 00:46:04,480
+So do you need a document that tells you what are the next steps or is it the process of writing the business plan?
+
+341
+00:46:04,480 --> 00:46:29,990
+And I think that really is, it sounds very trivial as a distinction, but it's not right. So is it about having a document and can somebody else write a document for you, how your business should look like and how should it develop, or is it sitting together with your co founders and jointly doing this and I'll already spoiler this right now because now I've opened the question already.
+
+342
+00:46:29,990 --> 00:46:35,170
+it's actually both. Both of them are related with venture performance and growth,
+
+343
+00:46:35,310 --> 00:46:41,560
+which I think is really interesting because we often have those discussions when we speak about
+
+344
+00:46:41,560 --> 00:46:47,680
+how we can best promote our entrepreneurial talents. Would it be enough to have, for example,
+
+345
+00:46:47,820 --> 00:46:55,330
+business students working together with startups and doing the business plan for them? And yeah,
+
+346
+00:46:55,330 --> 00:47:01,250
+there might be some effects of having the business plan, but then you're not enjoying the benefits of
+
+347
+00:47:01,250 --> 00:47:07,500
+actually writing the business plan and engaging in the process, which often is about getting to
+
+348
+00:47:07,500 --> 00:47:14,340
+know your venture better, collecting information, and also exchanging and discussing information
+
+349
+00:47:14,340 --> 00:47:22,310
+and future visions with your co-founders. Okay, so that's like the big picture. And we know that
+
+350
+00:47:22,310 --> 00:47:27,610
+all of those activities are related to venture performance and or growth. This always depends
+
+351
+00:47:27,610 --> 00:47:33,870
+on which type of study and if they've looked into performance or growth. Now let's look first of all
+
+352
+00:47:33,870 --> 00:47:40,360
+into goal setting. I don't think that I need to spend too much time here on smart goals. I think
+
+353
+00:47:40,360 --> 00:47:47,040
+everyone should have heard the notion of smart goals. I see many of you nodding. So the idea is
+
+354
+00:47:47,040 --> 00:47:54,040
+to have not just like vague goals out there, like, you know, next year I'll start a business that
+
+355
+00:47:54,040 --> 00:47:59,300
+does mining on the moon, but to have something specific where you can hold yourself accountable,
+
+356
+00:47:59,620 --> 00:48:04,240
+which is also achievable, relevant, and where you also have some sort of a deadline.
+
+357
+00:48:04,240 --> 00:48:10,660
+And I just thought that I would add one that, you know, you might or might not adapt after this
+
+358
+00:48:10,660 --> 00:48:15,960
+lecture, which could be that you want to have one business opportunity, so very specific and
+
+359
+00:48:15,960 --> 00:48:22,640
+measurable within the next month. And you talk to five different individuals from three different
+
+360
+00:48:22,640 --> 00:48:30,290
+groups, and they would give you positive feedback that this is a good idea to work on. So this is
+
+361
+00:48:30,290 --> 00:48:37,160
+what I want to become an entrepreneur. If I just find an idea, very vague, very hard to put this
+
+362
+00:48:37,160 --> 00:48:44,030
+into action, this one, much easier to work on this. And I've already started saying putting
+
+363
+00:48:44,030 --> 00:48:49,850
+this into action. This will bring us to the next slide and to the next technique. Action planning
+
+364
+00:48:49,850 --> 00:48:56,790
+is the next step when you have already thought about your goals and when you're clearer for
+
+365
+00:48:56,790 --> 00:49:04,950
+yourself what your goals are. And this often means that one goal is pretty big, right? But you can
+
+366
+00:49:04,950 --> 00:49:11,810
+break it down into specific sub-goals, but also plans how to achieve them. And now going back to
+
+367
+00:49:11,810 --> 00:49:20,750
+this goal that I suggested that you might could have here for the classroom. So you could say
+
+368
+00:49:20,750 --> 00:49:27,800
+you could try to work on those implementation intentions. So when there is situation Y,
+
+369
+00:49:27,920 --> 00:49:34,140
+then I'll do Z. So when I meet somebody from a specific industry, I will talk to them about
+
+370
+00:49:34,140 --> 00:49:40,480
+the business idea. When I read about a new trend, I'll reflect upon business ideas. So it's not just
+
+371
+00:49:40,480 --> 00:49:47,520
+that you say, I'll reflect about this, but that you hold yourself accountable that, you know,
+
+372
+00:49:47,560 --> 00:49:53,740
+as soon as you do one thing, you do the next one. And you probably all have heard about this already
+
+373
+00:49:53,740 --> 00:50:01,280
+when it comes to, you know, things like New Year's resolutions, that then you should do things like
+
+374
+00:50:01,280 --> 00:50:09,110
+when you come home, you immediately have your sports bag and hit the gym, things like this,
+
+375
+00:50:09,110 --> 00:50:19,310
+So that it's not just that you think about what you want to do, but what can be your personal triggers and starting points to engage in an action.
+
+376
+00:50:19,310 --> 00:50:39,600
+And we know from thousands of studies in many, many different fields, often more health related, but also in entrepreneurship, that this is just a very effective way of breaking down a bigger goal into specific actions that you can engage in.
+
+377
+00:50:39,600 --> 00:50:48,480
+And you know what? For yourself, it's also easier because sometimes there might be someone in the room who has great potential to provide feedback.
+
+378
+00:50:49,200 --> 00:50:57,270
+And if you haven't made that deal with yourself, then sometimes, you know, we tend to let this opportunity pass.
+
+379
+00:50:57,690 --> 00:51:05,890
+And if you know that you're a person who reacts that way, then this could be a great, great approach to help you to work towards your own goals.
+
+380
+00:51:05,890 --> 00:51:25,570
+About the business plan. You've mentioned the business plan around the hairdresser shop. I thought I will quickly present to you what are building blocks of the business plan. We've already spoken about the distinction between writing it and having it.
+
+381
+00:51:26,430 --> 00:51:30,690
+I'm not spending too much time on the business plan.
+
+382
+00:51:30,910 --> 00:51:31,250
+Why?
+
+383
+00:51:31,600 --> 00:51:39,560
+My personal experience is that most of the entrepreneurs I've worked with, they haven't
+
+384
+00:51:39,560 --> 00:51:44,680
+really written a formal business plan, or at least not in the very early stages.
+
+385
+00:51:45,000 --> 00:51:51,280
+They then sometimes do it later for more elaborate funding programs, funding schemes.
+
+386
+00:51:51,280 --> 00:52:01,240
+But often this is something that perhaps more a bank would want to see, whereas when you talk to investors, you typically prepare a slide deck.
+
+387
+00:52:01,520 --> 00:52:07,170
+Still the slide deck or a pitch deck, that's how you would normally refer to this, but it is a slide deck.
+
+388
+00:52:07,550 --> 00:52:16,710
+And this can include like the same components, but it's rare that you really do the fully formulated business plan.
+
+389
+00:52:16,710 --> 00:52:20,620
+But, you know, it exists and it has its own right.
+
+390
+00:52:20,760 --> 00:52:33,150
+And, you know, it always starts with a little summary and you describe your company and what you're doing and who's involved and how your market would look like, what your marketing strategy is, financial projections.
+
+391
+00:52:33,170 --> 00:52:40,150
+That's actually something that investors typically also want to see in your pitch deck.
+
+392
+00:52:40,150 --> 00:52:50,850
+Right. And but you'll have I don't at least like for those of you who are in the master management, you'll have like an entire course on entrepreneurial finance.
+
+393
+00:52:50,850 --> 00:52:55,270
+So here I'm only just giving you some small insights.
+
+394
+00:52:55,450 --> 00:53:04,930
+We'll speak a little bit about relationships to investors when we speak about stakeholders and getting access to resources.
+
+395
+00:53:05,490 --> 00:53:11,180
+But this is something that you'll cover in more detail, potentially, you know, funding requests.
+
+396
+00:53:11,180 --> 00:53:21,130
+There are many templates out there when you have a smaller business, more in the form of a hairdresser shop then.
+
+397
+00:53:21,630 --> 00:53:25,010
+And I think this is in many countries the case.
+
+398
+00:53:25,290 --> 00:53:35,210
+Then there are chambers of commerce that are fantastic in providing you with templates and ideas what could go in this.
+
+399
+00:53:35,210 --> 00:53:46,670
+So this is just another helpful resource that we often don't really talk enough about when we dream about the next unicorn and we perhaps forget the hairdresser shop.
+
+400
+00:53:47,610 --> 00:54:00,020
+So there might be other ways of providing this, but I don't want to have a class in entrepreneurship without having at least once mentioned the business plan.
+
+401
+00:54:00,020 --> 00:54:23,830
+But now I said, yes, this is relevant. This matters. And sometimes for you, it's good to work with specific goals and plans and to help yourself moving forward. But often still, you will be in a world that resembles more the idea of mining on the moon.
+
+402
+00:54:23,830 --> 00:54:49,530
+Yes, obviously, this is an extreme example, but often you, if you start more tech-based companies, you will be in a world where there is more uncertainty and where this gradual reduction of uncertainty by talking to different feedback providers just won't really help because those feedback providers might have different type of feedback for you.
+
+403
+00:54:49,530 --> 00:54:53,190
+Feedback might be contradictory, might lead you to different routes.
+
+404
+00:54:53,610 --> 00:54:56,210
+And then the question is, what can you still do, right?
+
+405
+00:54:56,270 --> 00:55:02,740
+Because we do know that there are people who become these type of pioneers and who do ventures
+
+406
+00:55:02,740 --> 00:55:04,140
+like Mining on the Moon.
+
+407
+00:55:04,840 --> 00:55:13,400
+Now, to get to this, the first person who has worked on this contradiction of there
+
+408
+00:55:13,400 --> 00:55:20,140
+are entrepreneurs who get active despite uncertainty is Sarah Saraswati.
+
+409
+00:55:20,140 --> 00:55:43,400
+You can see here on the slide and she says, well, it's expert entrepreneurs who rather try to get control in the ways that they can get control over situation, but they don't think too much about all the uncertainty that their opportunity might be shrouded in.
+
+410
+00:55:43,400 --> 00:55:54,760
+And why is this important? This is important because uncertainty in general is a condition that we as human beings cannot cope with too well.
+
+411
+00:55:55,820 --> 00:56:04,770
+And I just, there are thousands of studies that show us that uncertainty is in general a hindering condition for us as individuals.
+
+412
+00:56:05,090 --> 00:56:10,750
+But I just want to take out one situation and do a little thought experiment with you, right?
+
+413
+00:56:10,750 --> 00:56:18,260
+I just want all of you to think that you just had your exam with me, right?
+
+414
+00:56:18,400 --> 00:56:20,010
+Very easy to imagine.
+
+415
+00:56:20,480 --> 00:56:23,230
+All of you now think about this.
+
+416
+00:56:23,770 --> 00:56:30,880
+And you can imagine that you, you, and you, you are in three different rooms, okay?
+
+417
+00:56:31,400 --> 00:56:33,400
+Three different rooms right after the exam.
+
+418
+00:56:33,800 --> 00:56:35,270
+Okay, you're room number one.
+
+419
+00:56:35,500 --> 00:56:36,460
+And this is hypothetical.
+
+420
+00:56:38,420 --> 00:56:42,480
+I'm coming to your room and I'll tell you, congratulations.
+
+421
+00:56:43,120 --> 00:56:49,600
+I've just run your exam through the scanner, and you've passed the exam, and now what can I do?
+
+422
+00:56:49,600 --> 00:56:55,770
+I can offer to you a free trip to Hawaii, which you want to go. And now what happens in this room
+
+423
+00:56:55,770 --> 00:57:06,500
+where we have the pass condition is that people say, sure thing, of course, we'll go to Hawaii.
+
+424
+00:57:07,050 --> 00:57:11,770
+Now, it's a little bit unfortunate that this is the largest group, but you know, it's just
+
+425
+00:57:11,770 --> 00:57:19,300
+hypothetical and this never happens, but I'm now entering your room and I'll tell you, you know
+
+426
+00:57:19,300 --> 00:57:28,900
+what? Bad news. Just ran your exam for the scanner and unfortunately you failed. So what you need to
+
+427
+00:57:28,900 --> 00:57:36,210
+do is you need to do the retake in the next semester. What I can offer to you is this free
+
+428
+00:57:36,210 --> 00:57:43,590
+trip to Hawaii, which you want to go. So you are in the room, you failed the exam. And again, people
+
+429
+00:57:43,590 --> 00:57:51,750
+say sure thing of course we'll go to a Y and now you're probably curious what happens in your room
+
+430
+00:57:51,750 --> 00:58:00,340
+well I'll tell you you know what unfortunately the scanner broke down for you I just really don't know
+
+431
+00:58:00,340 --> 00:58:08,050
+how the outcome of the exam will look like we just have to wait and see we've informed the technician
+
+432
+00:58:08,050 --> 00:58:15,310
+but you know how it is and this is not a lie they will probably take forever there is nothing that
+
+433
+00:58:15,310 --> 00:58:20,900
+you can do right now, but what I can offer to you is a free trip to Hawaii, which you want to go.
+
+434
+00:58:21,850 --> 00:58:27,610
+And now in this room, and while you now might feel really tempted to go, but in this room,
+
+435
+00:58:27,610 --> 00:58:36,850
+we have created this uncertainty. On average, people decline. On average, people actually
+
+436
+00:58:36,850 --> 00:58:48,300
+don't travel to Hawaii. And why is that? Well, perhaps one exam doesn't bear like the same
+
+437
+00:58:48,300 --> 00:58:53,480
+significance as other events. I just don't want to go into other examples how these studies have
+
+438
+00:58:53,480 --> 00:59:01,440
+been run. But if you feel engaging in the thought experiment, if this was perhaps the diagnosis of
+
+439
+00:59:01,440 --> 00:59:08,780
+a fatal disease, then you might better understand of what is going on in this room. As long as an
+
+440
+00:59:08,780 --> 00:59:17,170
+answer is kind of pending, for us it's worse compared to having a positive outcome or having
+
+441
+00:59:17,170 --> 00:59:25,130
+a negative outcome. In both conditions you would go, but not knowing what the outcome is, is for us
+
+442
+00:59:25,130 --> 00:59:32,850
+as humans really hard to cope with. And then uncertainty rather causes a certain inertia.
+
+443
+00:59:33,210 --> 00:59:40,050
+So we don't tend to take any actions. We're not going to Hawaii. We are rather staying and waiting,
+
+444
+00:59:40,050 --> 00:59:46,920
+although waiting doesn't change anything until this uncertainty has resolved, is a very, very
+
+445
+00:59:46,920 --> 00:59:54,730
+common human tendency. And so it's even more surprising that we do see entrepreneurs who
+
+446
+00:59:54,730 --> 01:00:00,850
+tackle this uncertainty, who do mining on the moon, who become pioneers in their world,
+
+447
+01:00:00,850 --> 01:00:08,140
+because this is actually against our tendency of rather not acting when we are confronted
+
+448
+01:00:08,140 --> 01:00:15,280
+with uncertainty. And the first person who raised this puzzle really is the professor you can see
+
+449
+01:00:15,280 --> 01:00:21,890
+here on the slide so sarah sarah and now let's take a look what the theory means and why
+
+450
+01:00:21,890 --> 01:00:31,240
+entrepreneurs indeed would go um to hawaii um so sarah's in her work and this has then been
+
+451
+01:00:31,240 --> 01:00:38,900
+confirmed in again hundreds of studies we also have some meter analysis but it goes back to her
+
+452
+01:00:38,900 --> 01:00:46,840
+original influential paper where she says that highly successful expert entrepreneurs
+
+453
+01:00:46,840 --> 01:00:55,080
+apply different principles than other individuals, than managers in more established
+
+454
+01:00:55,080 --> 01:01:01,880
+companies where there is more certainty or employees. And in one moment on the next slide,
+
+455
+01:01:01,920 --> 01:01:08,980
+you'll see where her terminology, the notion of effectuation comes from. This is the first
+
+456
+01:01:08,980 --> 01:01:17,300
+principle. But in total, there are four different principles that cover what she has described as
+
+457
+01:01:17,300 --> 01:01:21,660
+an effectuation. And we'll work through those principles step by step. So it's starting with
+
+458
+01:01:21,660 --> 01:01:26,720
+your resources, the affordable loss principle. It's about forming partnerships. And it's about
+
+459
+01:01:26,720 --> 01:01:33,550
+leveraging surprises. And now let's jump in into the first principle, starting with your resources.
+
+460
+01:01:33,550 --> 01:01:40,050
+And this might also hopefully makes it more obvious where those strange words come from.
+
+461
+01:01:40,230 --> 01:01:42,170
+And you won't find them in a dictionary, right?
+
+462
+01:01:42,250 --> 01:01:47,690
+It's words that come out of this logic that she has come up with.
+
+463
+01:01:48,240 --> 01:01:54,440
+So what do you normally do, not just in a business environment, but perhaps also with
+
+464
+01:01:54,440 --> 01:01:56,180
+your own professional life?
+
+465
+01:01:56,520 --> 01:02:02,490
+I think normally this is what you'll learn in strategy and in many other courses as well,
+
+466
+01:02:02,490 --> 01:02:09,340
+that you set yourself some goals, right? That's like a very obvious thing. You think about specific
+
+467
+01:02:09,340 --> 01:02:17,950
+goals that you want to achieve and then you try to align means in a way that you increase the
+
+468
+01:02:17,950 --> 01:02:24,590
+likelihood of achieving your goal, right? That's what we typically do for ourselves and our teams
+
+469
+01:02:24,590 --> 01:02:32,420
+and our departments. Entire organizations are basically a collection of people, units trying
+
+470
+01:02:32,420 --> 01:02:38,400
+to achieve goals now sarah says that what she has observed and this has been now confirmed in
+
+471
+01:02:38,400 --> 01:02:46,440
+multiple studies that entrepreneurs rather first focus on a pool of resources and in a way we've
+
+472
+01:02:46,440 --> 01:02:53,020
+done this also with this table that entrepreneurs think about what are things that we have
+
+473
+01:02:54,370 --> 01:03:01,600
+that perhaps there is some elements in our control resources that we can get access to
+
+474
+01:03:01,600 --> 01:03:09,230
+And then we try to form different ideas, different goals based on our pools of resources.
+
+475
+01:03:09,600 --> 01:03:15,110
+And then you can start working towards one of those potential goals.
+
+476
+01:03:15,110 --> 01:03:25,080
+But then while you're at it, so let's say you're here, you might realize that there's another goal that is more attractive.
+
+477
+01:03:25,250 --> 01:03:31,360
+Because there are more means that you collect while you're on this route and then you realize it should have been this route.
+
+478
+01:03:31,720 --> 01:03:35,440
+Or you open up a new goal and go into a different direction.
+
+479
+01:03:35,440 --> 01:03:42,660
+As a metaphor, I think this nicely connects to how you cook, how you prepare your meals.
+
+480
+01:03:43,400 --> 01:03:50,820
+So when you think about this, when you're hungry and want to eat something, there are two fundamentally different approaches.
+
+481
+01:03:51,810 --> 01:03:56,450
+One is you think about a specific dish you want to create.
+
+482
+01:03:56,800 --> 01:03:59,720
+You try to find a recipe.
+
+483
+01:04:00,180 --> 01:04:02,660
+Then in the recipe, there is a list of ingredients.
+
+484
+01:04:02,660 --> 01:04:08,740
+you go to the supermarket or your local shops, you get those ingredients, you come back home,
+
+485
+01:04:09,590 --> 01:04:15,120
+you follow the instructions from the recipe, and step by step, you create the dish that
+
+486
+01:04:15,120 --> 01:04:21,400
+you want to create, right? That would be one approach. And this is a metaphor for the world
+
+487
+01:04:21,400 --> 01:04:27,490
+of causation. In effectuation, this works differently. Every once in a while, you'll go
+
+488
+01:04:27,490 --> 01:04:33,570
+to the shops, you'll buy four ingredients. And then when you're hungry, you know, you open the
+
+489
+01:04:33,570 --> 01:04:40,270
+fridge, you see what is in there, what has to go, what do you want to eat, and you combine it in a
+
+490
+01:04:40,270 --> 01:04:46,930
+variety of different ways, and voila, you also have created something that you want to eat.
+
+491
+01:04:46,930 --> 01:04:54,610
+And now already with these metaphors, you see that they seem to be probably a little bit black
+
+492
+01:04:54,610 --> 01:05:00,500
+and white. And if I asked you what is the approach that you take, I would assume that quite a lot of
+
+493
+01:05:00,500 --> 01:05:09,430
+you would say somewhere middle or you might say it depends on the conditions right so for example
+
+494
+01:05:09,430 --> 01:05:16,140
+if you want to cook a fancy dinner for your friends then you're probably in this camp right
+
+495
+01:05:16,140 --> 01:05:22,800
+because then you want to make sure that it's enough that it looks nice that it's really tasty
+
+496
+01:05:22,800 --> 01:05:30,000
+that everything goes according to a plan that you've developed so this is causation more day
+
+497
+01:05:30,000 --> 01:05:36,790
+to day life could be effectuation. There might be also something in between, right? So you might
+
+498
+01:05:36,790 --> 01:05:43,250
+go to the shop every once in a while, but then, you know, ask your AI, what can I do? Suggest
+
+499
+01:05:43,250 --> 01:05:51,130
+recipes to me. What food I can prepare based on the ingredients that I have. Or you might be
+
+500
+01:05:51,130 --> 01:05:58,330
+allergic or intolerant or, you know, simply a picky eater, right? So if I see Brussels sprouts
+
+501
+01:05:58,330 --> 01:06:05,780
+in a recipe, I'll replace them. So you will probably find ways in between. And the same
+
+502
+01:06:05,780 --> 01:06:14,570
+is true for effectuation and causation. It's rare that we just see a pure form of either causation
+
+503
+01:06:14,570 --> 01:06:20,970
+or effectuation. But just to get a good understanding of what those two ideas mean,
+
+504
+01:06:21,030 --> 01:06:28,450
+what those two logics comprise, I'll present them in this world and this world and then show to you
+
+505
+01:06:28,450 --> 01:06:31,590
+where there are overlaps between the two.
+
+506
+01:06:32,370 --> 01:06:36,390
+Okay, now, what is this pool of resources?
+
+507
+01:06:37,240 --> 01:06:40,740
+Is this just like the regular things that we assume,
+
+508
+01:06:40,880 --> 01:06:42,760
+like money, specific skills,
+
+509
+01:06:43,120 --> 01:06:45,080
+basically everything that we've also listed
+
+510
+01:06:45,080 --> 01:06:46,640
+that you need for the hairdresser shop?
+
+511
+01:06:46,990 --> 01:06:47,910
+Yes, can be.
+
+512
+01:06:48,280 --> 01:06:50,720
+But also the basis of opportunities
+
+513
+01:06:50,720 --> 01:06:53,780
+that you want to refine and you want to work on
+
+514
+01:06:53,780 --> 01:06:56,740
+could also be things that you want to change,
+
+515
+01:06:56,860 --> 01:06:58,020
+things you dislike.
+
+516
+01:06:58,730 --> 01:07:06,690
+And importantly, it's not just one static pool that you have, let's say, on your day of graduation.
+
+517
+01:07:06,690 --> 01:07:15,350
+This is like the most sophisticated training that you will receive, but rather there is constant new learning coming in.
+
+518
+01:07:15,730 --> 01:07:22,690
+And new learning is not meant in the sense of formal learning, you attending courses and studying,
+
+519
+01:07:23,670 --> 01:07:30,780
+but it's basically all new information that you collect on the way. And now let me just make this
+
+520
+01:07:30,780 --> 01:07:37,660
+a little bit more specific by adding or by presenting a couple of ideas where I feel
+
+521
+01:07:37,660 --> 01:07:44,400
+it's very unique resources that people had that shaped the opportunities that they wanted to work
+
+522
+01:07:44,400 --> 01:07:52,870
+with. The first one, I guess all of you know Steve Jobs, and I also would assume that many of you
+
+523
+01:07:52,870 --> 01:07:59,570
+know a little bit more about his background. But I just want all of us to be on the same page
+
+524
+01:07:59,570 --> 01:08:07,740
+and also to look at his story from this effectuation lens. So when Steve Jobs was in
+
+525
+01:08:07,740 --> 01:08:17,140
+college, he was not enrolled in like one regular program, as I assume all of you, or at least most
+
+526
+01:08:17,140 --> 01:08:24,620
+of you are, but he rather shopped around for many different courses. And I'm not sure how
+
+527
+01:08:24,620 --> 01:08:32,770
+your parents would react if you told them that you attend a class in calligraphy. It's probably
+
+528
+01:08:32,770 --> 01:08:39,360
+not the first association that you would have with a class that you attend in college.
+
+529
+01:08:39,520 --> 01:09:02,310
+Well, Steve Jobs was in a class in calligraphy, and at least in hindsight, he said that this calligraphy class was not just fascinating to him, but it gave him an understanding of design that later helped him in the development of the first Mac,
+
+530
+01:09:02,310 --> 01:09:10,880
+because it was a basic inspiration to think about how things should look like from a different angle.
+
+531
+01:09:10,880 --> 01:09:24,150
+So it's not necessarily that you go into a class in calligraphy or whatnot to build up skills for your business
+
+532
+01:09:24,150 --> 01:09:30,350
+and still it could be that this is an essential building block that later on turns out to be valuable.
+
+533
+01:09:30,880 --> 01:09:34,740
+And now you still might say, well, this is formal education.
+
+534
+01:09:35,560 --> 01:09:38,480
+We want to know more about unusual resources.
+
+535
+01:09:39,520 --> 01:09:42,180
+And here on this slide is the next example.
+
+536
+01:09:42,860 --> 01:09:46,240
+And this is Ben, Ben Cohen from Ben and Jerry's.
+
+537
+01:09:46,360 --> 01:09:47,640
+So the Ben in Ben and Jerry's.
+
+538
+01:09:48,550 --> 01:09:55,440
+And not sure if all of you had the privilege of trying out Ben and Jerry's.
+
+539
+01:09:55,460 --> 01:09:56,240
+I hope you did.
+
+540
+01:09:56,240 --> 01:09:57,820
+Some of you are smiling.
+
+541
+01:09:59,360 --> 01:10:12,620
+So Ben & Jerry's ice cream was, at least when it came out, the first packaged ice cream that was different to like the regular, more plain flavors and types of ice cream.
+
+542
+01:10:12,620 --> 01:10:24,900
+Because it included all these different elements like pieces of nuts and chocolate and cookie and cookie dough to give the ice cream additional texture and structure.
+
+543
+01:10:25,660 --> 01:10:31,840
+And this was not just an idea that emerged because people really like chocolate or nuts,
+
+544
+01:10:31,840 --> 01:10:38,360
+but it actually was because Ben has a very specific condition, and this condition is anosmia.
+
+545
+01:10:39,060 --> 01:10:42,540
+And anosmia means you cannot smell.
+
+546
+01:10:43,130 --> 01:10:50,120
+And when you cannot really smell, then you also cannot really taste subtle flavors.
+
+547
+01:10:51,040 --> 01:11:00,800
+I mean, you can get the sweetness, but you cannot get like full flavors because we take it up through our nose and not with our with our taste buds.
+
+548
+01:11:00,800 --> 01:11:05,610
+And so for Ben, actually, ice cream was not very enjoyable.
+
+549
+01:11:06,050 --> 01:11:08,170
+It was mainly cold and then sweet.
+
+550
+01:11:08,710 --> 01:11:13,790
+And so Ben thought about ways how ice cream could be more enjoyable for him personally.
+
+551
+01:11:14,140 --> 01:11:31,200
+Then they started experimenting with the ice cream, and eventually they ended up with all those, perhaps at least at that time, more crazy types of ice cream, which was a massive building block for their success and for the unique offering that they could make.
+
+552
+01:11:31,200 --> 01:11:36,300
+And the next example is perhaps even more extreme.
+
+553
+01:11:37,330 --> 01:11:38,870
+This is Whitney Wolf.
+
+554
+01:11:39,490 --> 01:11:45,820
+Whitney Wolfe used to be one of the co-founders of Tinder, the dating app.
+
+555
+01:11:47,170 --> 01:11:53,620
+And Whitney Wolfe was in the founding team, and one of the co-founders at that time was
+
+556
+01:11:53,620 --> 01:11:54,160
+her boyfriend.
+
+557
+01:11:54,910 --> 01:12:01,360
+And I hope that I'm not disappointing anyone here in the classroom, but sometimes college
+
+558
+01:12:01,360 --> 01:12:04,470
+romance is not meant to last.
+
+559
+01:12:05,250 --> 01:12:07,090
+Sometimes there are breakups.
+
+560
+01:12:07,090 --> 01:12:12,550
+And in the case of Whitney, there was a very, very ugly breakup.
+
+561
+01:12:13,580 --> 01:12:16,380
+By the way, now she's happily married, right?
+
+562
+01:12:16,700 --> 01:12:18,900
+And I think now she's even Whitney Wolfe heard.
+
+563
+01:12:19,940 --> 01:12:27,980
+But so very ugly breakup and a very bad fight with her, well, then ex-boyfriend.
+
+564
+01:12:28,200 --> 01:12:29,940
+She was kicked out of Tinder.
+
+565
+01:12:30,590 --> 01:12:33,330
+She fought against being kicked out.
+
+566
+01:12:33,330 --> 01:12:46,120
+And she also wanted to stand her ground and still be at least affiliated with Tinder in the sense of being allowed to call herself a Tinder co-founder or co-founder of Tinder.
+
+567
+01:12:46,900 --> 01:12:54,310
+And then the remaining founders started to involve certain online communities.
+
+568
+01:12:54,650 --> 01:13:00,980
+And what she has experienced was like a massive form of cyberbullying.
+
+569
+01:13:00,980 --> 01:13:09,610
+in one interview, she even said that she thought about committing suicide. It was as if the whole
+
+570
+01:13:09,610 --> 01:13:16,760
+world collapsed on her. So a very horrible experience. And I think for many of us,
+
+571
+01:13:16,820 --> 01:13:23,100
+an experience that we hopefully will never, ever make in our lives. But for Whitney,
+
+572
+01:13:24,700 --> 01:13:30,860
+beyond all the drama, there was something else in this experience. And this was this idea of
+
+573
+01:13:30,860 --> 01:13:38,360
+maybe we could change the way of how we interact online and also how dating could look like and
+
+574
+01:13:38,360 --> 01:13:44,220
+how dating apps could look like. And this is how she came up with a different way of creating a
+
+575
+01:13:44,220 --> 01:13:51,450
+dating app. So Whitney Wolf is not just a former co-founder of Tinder, but also a co-founder of
+
+576
+01:13:51,450 --> 01:13:59,270
+Bumble. And I know that they, well, I was told that they've now changed their approach, but
+
+577
+01:13:59,270 --> 01:14:07,760
+when Bumble came out. And the idea was that at least for a heterosexual couple, it always was
+
+578
+01:14:07,760 --> 01:14:13,150
+the woman that had to make the first move. I can see some of you nodding. I'm not looking into the
+
+579
+01:14:13,150 --> 01:14:22,810
+direction so that everything stays anonymous. But now think of mankind. Think of courtship
+
+580
+01:14:22,810 --> 01:14:34,540
+across centuries, across societies, then it's very unusual for human beings that it's women
+
+581
+01:14:34,540 --> 01:14:41,430
+who make the first move, right? That's just when we look into anthropological insights of how
+
+582
+01:14:41,430 --> 01:14:50,040
+humans typically interact. And she felt by changing the dynamics, she might create an
+
+583
+01:14:50,040 --> 01:14:59,090
+environment that is a little bit less toxic, that is perhaps not consistent with what she and what
+
+584
+01:14:59,090 --> 01:15:05,370
+many others have experienced on Tinder. And I know, again, this depends on the country where
+
+585
+01:15:05,370 --> 01:15:11,670
+you're coming from. I've lived in the Midwest in the US, so I can perhaps relate to this a little
+
+586
+01:15:11,670 --> 01:15:21,270
+bit um so um for bumble she wanted at least at the beginning to ban all profile pictures where
+
+587
+01:15:21,270 --> 01:15:29,030
+and people post with with guns right and which is here well why would you even take
+
+588
+01:15:29,030 --> 01:15:32,580
+uh a picture with a gun or perhaps you know it's like your water pistol
+
+589
+01:15:32,580 --> 01:15:40,030
+and you're looking for refreshment but you know coming from a country or building a company in
+
+590
+01:15:40,030 --> 01:15:48,730
+a country where this seems to be more the standard than the exception. And this again shows her wish
+
+591
+01:15:48,730 --> 01:15:56,060
+for having a violence-free communication on her platform. And despite all those very individual
+
+592
+01:15:56,060 --> 01:16:05,010
+insights into those entrepreneurial stories, I just really want to point out that many things
+
+593
+01:16:05,010 --> 01:16:08,950
+that you become aware of information that you have and that
+
+594
+01:16:08,950 --> 01:16:12,930
+others might not, might contribute to the way how you
+
+595
+01:16:12,930 --> 01:16:16,900
+move forward with an idea. Sometimes it's a negative experience
+
+596
+01:16:16,900 --> 01:16:21,430
+or, I mean, anosmia is perhaps not negative, but I enjoy eating, so
+
+597
+01:16:21,430 --> 01:16:25,370
+I wouldn't like that condition. But
+
+598
+01:16:25,370 --> 01:16:29,430
+it could give rise to great ideas. And I'm not saying, you know, that you
+
+599
+01:16:29,430 --> 01:16:33,710
+have to experience misery and then like a phoenix
+
+600
+01:16:33,710 --> 01:16:39,990
+rise from the ashes. That's not the point. I'm just saying that all of us, we make our idiosyncratic
+
+601
+01:16:39,990 --> 01:16:46,190
+experiences. Some might be great, some might be bad, but a true entrepreneur will try to see
+
+602
+01:16:46,190 --> 01:16:53,250
+potential opportunities in all the information that arises throughout our lifetime.
+
+603
+01:16:53,250 --> 01:17:01,440
+Now, we've spoken about principle one, now principle two. Oh, and you know what? I just
+
+604
+01:17:01,440 --> 01:17:08,200
+realize I haven't told you why we talk about effectuation and causation, right? And that's
+
+605
+01:17:08,200 --> 01:17:16,310
+what I promised. So I'll quickly do this before we talk about principle two. I was just so carried
+
+606
+01:17:16,310 --> 01:17:22,690
+away and probably a little bit hungry when I saw that slide. So causation means you work towards
+
+607
+01:17:22,690 --> 01:17:31,840
+a cause, right? This goal is a cause that you set for your own work and then you try everything to
+
+608
+01:17:31,840 --> 01:17:39,220
+get to this cause. And in effectuation, you more think about the different effects that you can
+
+609
+01:17:39,220 --> 01:17:45,240
+create with your resources. And this is where the two names causation and effectuation come from,
+
+610
+01:17:45,490 --> 01:17:49,780
+right? So this is why the first principle, and this is what I wanted to say when I started with
+
+611
+01:17:49,780 --> 01:17:56,060
+the second principle, the first principle seems to be one of the central principles that even
+
+612
+01:17:56,060 --> 01:18:00,140
+gave the name to the entire framework.
+
+613
+01:18:00,660 --> 01:18:03,200
+Now, finally, we're going to the second principle.
+
+614
+01:18:03,750 --> 01:18:06,370
+And this principle now speaks about
+
+615
+01:18:06,370 --> 01:18:07,710
+the downside of entrepreneurship.
+
+616
+01:18:08,190 --> 01:18:10,570
+And I want to be very open here.
+
+617
+01:18:11,040 --> 01:18:11,700
+Oh, yes, please.
+
+618
+01:18:23,310 --> 01:18:25,570
+Thank you so much for asking this.
+
+619
+01:18:25,570 --> 01:18:27,930
+Now, your colleague asked really specifically,
+
+620
+01:18:28,190 --> 01:18:30,190
+but when is causation the right approach?
+
+621
+01:18:30,530 --> 01:18:32,310
+And when would it be effectuation?
+
+622
+01:18:32,970 --> 01:18:35,990
+Causation is in a world where you can plan,
+
+623
+01:18:36,210 --> 01:18:40,510
+where you can make predictions, where there is precedent, where there are numbers.
+
+624
+01:18:40,910 --> 01:18:44,970
+So more in this world of risk and more in the world of the hairdresser shop.
+
+625
+01:18:45,800 --> 01:18:52,280
+Effectuation, though, is often in a world where you don't really know how your outcomes will look like,
+
+626
+01:18:52,340 --> 01:18:56,240
+where you cannot really do calculations on risks and probabilities.
+
+627
+01:18:56,610 --> 01:19:00,010
+Then you focus more on the effects you can create.
+
+628
+01:19:00,360 --> 01:19:01,760
+This is where the name comes from.
+
+629
+01:19:02,180 --> 01:19:05,980
+And also, and now this is like the perfect bridge for our second principle.
+
+630
+01:19:06,940 --> 01:19:12,650
+The idea is you never know whether you will be successful or not.
+
+631
+01:19:12,650 --> 01:19:17,060
+This is just an inherent characteristic of uncertainty.
+
+632
+01:19:17,860 --> 01:19:24,540
+So what you actually do is not that you try to somehow calculate what is like the best
+
+633
+01:19:24,540 --> 01:19:31,100
+alternative for me, but you rather embrace the opportunity that you might experience
+
+634
+01:19:31,100 --> 01:19:41,790
+failure, but that you protect yourself in a way that failure is not completely harming or destroying
+
+635
+01:19:41,790 --> 01:19:48,200
+you. Now, how does this work? So in the causal world, and again, I'm contrasting those two worlds
+
+636
+01:19:48,200 --> 01:19:55,990
+and there might be versions in between. This is what you would normally do when you're in a company
+
+637
+01:19:55,990 --> 01:20:02,730
+everything very well established. And now you're trying to predict what is like the next project
+
+638
+01:20:02,730 --> 01:20:10,390
+that we all dive into with your team. And you'll then look at the opportunities that are available
+
+639
+01:20:10,390 --> 01:20:17,310
+and you'll just think, well, what is like, where's the best upside potential? You'll adjust for risk.
+
+640
+01:20:17,310 --> 01:20:23,250
+What are the likelihoods that you'll be successful or that you might fail? And then you go for the
+
+641
+01:20:23,250 --> 01:20:31,040
+potential best opportunity. But if you just cannot do those calculations, if you cannot run any
+
+642
+01:20:31,040 --> 01:20:37,700
+numbers, then you rather try to think about resources in ways of what are resources that
+
+643
+01:20:37,700 --> 01:20:44,540
+are absolutely essential. And resources that are absolutely essential could be money that you need
+
+644
+01:20:44,540 --> 01:20:53,460
+just to survive. It could be your reputation. It could be certain relationships, right? When I talk
+
+645
+01:20:53,460 --> 01:20:58,660
+to entrepreneurs, they tell me things like, you know, during the week, I'm totally happy to go
+
+646
+01:20:58,660 --> 01:21:06,340
+all in. I'm investing all my time. I'm perhaps not doing some hobbies or some sports to have
+
+647
+01:21:06,340 --> 01:21:12,940
+more time for the venture. But on the weekend, I want to spend some time with my significant other
+
+648
+01:21:12,940 --> 01:21:20,400
+or, you know, my elderly parents. So for all those resources, there might be some that you're
+
+649
+01:21:20,400 --> 01:21:25,840
+willing to put at risk and others that are absolutely essential and that you're not willing
+
+650
+01:21:25,840 --> 01:21:33,720
+to give up on. And the idea in effectuation is that you only risk so much in a sort of experiment
+
+651
+01:21:33,720 --> 01:21:41,190
+that you won't be destroyed if your venture fails. And this sounds very abstract. Now let's look at
+
+652
+01:21:41,190 --> 01:21:47,870
+very specific examples and also implications of this principle. So first of all, the idea then
+
+653
+01:21:47,870 --> 01:21:55,230
+is of course if you don't want to risk too much so that it's not too painful when you fail is that
+
+654
+01:21:55,230 --> 01:22:02,100
+you try to limit investments minimize costs that you think of the flexible use of resources and
+
+655
+01:22:02,100 --> 01:22:08,890
+then I also want to quickly speak about how the affordable loss principle can be a starting point
+
+656
+01:22:08,890 --> 01:22:13,570
+for sustainable businesses but it's actually not me but it's an entrepreneur will tell you his story
+
+657
+01:22:13,570 --> 01:22:23,010
+in a second. But first, let's speak about setting clear limits and with another name that I'm sure
+
+658
+01:22:23,010 --> 01:22:30,430
+that most of you have heard before, also because we've seen his face on the slide last week as
+
+659
+01:22:30,430 --> 01:22:37,070
+one of the famous entrepreneurs knighted by the queen for his merits in entrepreneurship,
+
+660
+01:22:37,070 --> 01:22:45,640
+Richard Branson. And Richard Branson has one principle that is that for all his business
+
+661
+01:22:45,640 --> 01:22:53,410
+ideas, and he's had several hundreds of business ideas, that all of them just get a limited amount
+
+662
+01:22:53,410 --> 01:22:59,960
+of time. And in this amount of time, they need to prove that these are feasible opportunities.
+
+663
+01:23:00,590 --> 01:23:05,410
+And I think that's pretty straightforward when you think of his smaller businesses,
+
+664
+01:23:05,830 --> 01:23:08,650
+like soft drinks, like record labels.
+
+665
+01:23:09,020 --> 01:23:13,470
+But now I want to tell you the story about Virgin Atlantics
+
+666
+01:23:13,470 --> 01:23:17,200
+as an airplane operator,
+
+667
+01:23:17,200 --> 01:23:20,640
+where suddenly this, you try it out for one year,
+
+668
+01:23:21,110 --> 01:23:22,670
+gets much more complex.
+
+669
+01:23:23,080 --> 01:23:23,920
+But that's what he did.
+
+670
+01:23:24,620 --> 01:23:27,680
+So Richard Branson already was a successful entrepreneur
+
+671
+01:23:27,680 --> 01:23:32,840
+and he was commuting between the UK and the US.
+
+672
+01:23:33,320 --> 01:23:34,780
+So he is originally from the UK,
+
+673
+01:23:34,940 --> 01:23:41,420
+commuting to the U.S. for business reasons. And on his numerous trips, he realized that there might
+
+674
+01:23:41,420 --> 01:23:52,360
+be room for a low-cost carrier for the specific route. And he wanted to work on this. And so
+
+675
+01:23:52,360 --> 01:23:59,520
+he thought, how could he set this up, still applying his logic of this one-year check?
+
+676
+01:23:59,520 --> 01:24:16,560
+And what he actually did is he called different airline companies and asked them to rent him a plane, just one plane, just for one year, just to try operations for this one year.
+
+677
+01:24:16,730 --> 01:24:18,420
+The same he did for the crew.
+
+678
+01:24:18,420 --> 01:24:27,390
+And then with one old Boeing that he got from Air Argentina, a crew casted together, several crews probably casted together.
+
+679
+01:24:27,970 --> 01:24:32,230
+He went on this route and started to make first experiences.
+
+680
+01:24:32,890 --> 01:24:39,090
+While he did that, he already realized that, indeed, his intuition that there is room for another carrier was right.
+
+681
+01:24:39,090 --> 01:24:42,870
+And there could be another airline.
+
+682
+01:24:43,330 --> 01:24:45,030
+And then he went all in.
+
+683
+01:24:45,810 --> 01:24:49,650
+And then, you know, Virgin Atlantic became part of the network.
+
+684
+01:24:49,810 --> 01:24:52,660
+And this is, sure, an impressive story.
+
+685
+01:24:52,910 --> 01:24:55,830
+But this is not why I'm telling you the story.
+
+686
+01:24:56,290 --> 01:24:58,990
+I'm telling you the story for the counterfactual.
+
+687
+01:24:59,450 --> 01:25:05,620
+I'm telling you the story just to imagine for one moment what it would have meant if
+
+688
+01:25:05,620 --> 01:25:06,810
+it hadn't worked out.
+
+689
+01:25:07,130 --> 01:25:11,070
+And you know, actually, not too much.
+
+690
+01:25:11,070 --> 01:25:17,920
+If it hadn't worked out after this one year, he could have given back the plane to Air
+
+691
+01:25:17,920 --> 01:25:19,270
+Argentina, right?
+
+692
+01:25:19,310 --> 01:25:21,710
+He just stranded it for one year.
+
+693
+01:25:22,410 --> 01:25:27,020
+It's not that there would be a plane in his backyard forever.
+
+694
+01:25:27,560 --> 01:25:30,280
+So also the same is true for the crew.
+
+695
+01:25:30,400 --> 01:25:32,180
+He didn't make like long-term commitments.
+
+696
+01:25:32,380 --> 01:25:35,560
+He said, let's go on this adventure and try this out.
+
+697
+01:25:35,560 --> 01:25:42,050
+So all in all, while he did an experiment, while he tried out, could this idea work?
+
+698
+01:25:42,590 --> 01:25:48,770
+It still was an experiment that meant comparably little risk.
+
+699
+01:25:48,770 --> 01:25:56,130
+If you think about what would it mean to build up such a company under normal conditions?
+
+700
+01:25:56,350 --> 01:26:00,190
+And this is, I think, a nice example of this affordable loss principle.
+
+701
+01:26:00,840 --> 01:26:04,080
+And the second story, it's not me who is telling you the story.
+
+702
+01:26:04,080 --> 01:26:14,680
+It's Felix, the founder of JobValue, and he'll tell you the story how they have used material,
+
+703
+01:26:14,840 --> 01:26:19,740
+well, as you see, chopsticks that are available for free to build their venture.
+
+704
+01:26:20,440 --> 01:26:25,040
+And now let me just quickly show you the video.
+
+705
+01:26:27,430 --> 01:26:35,180
+No, I'm sorry. I just have to share the sound because if I don't share the sound, then everybody who's watching us from home.
+
+706
+01:26:36,770 --> 01:26:41,110
+OK, so the sound is not working. I'm sorry for everybody who's watching us from home.
+
+707
+01:26:41,110 --> 01:26:46,130
+You will need to listen, hopefully through the speaker, what Felix is saying.
+
+708
+01:26:46,510 --> 01:26:48,150
+And now here's Felix's story.
+
+709
+01:27:06,400 --> 01:27:13,370
+professionals here about 80 people right now i've been in vancouver victoria and one of our over
+
+710
+01:27:13,370 --> 01:27:32,420
+400,000 projects a week interview so value usually deals with the science that actually
+
+711
+01:27:32,420 --> 01:27:37,920
+requires the story so they are usually going to get up there but then there's going to be a lot
+
+712
+01:27:37,920 --> 01:27:42,760
+of requirements in the street designers uh who don't specify what they need to put it
+
+713
+01:27:42,760 --> 01:27:50,080
+where sustainability tries a big role for the end consumer or the story has a big impact.
+
+714
+01:27:50,080 --> 01:27:56,340
+Approaching restaurants is a challenge because you have to make them understand that there's
+
+715
+01:27:56,340 --> 01:27:59,970
+a little more so-called resource than it does if you reside in the park.
+
+716
+01:27:59,970 --> 01:28:05,530
+We pick up around 300 dollar chopsticks a week right now in Kluber only and
+
+717
+01:28:05,530 --> 01:28:10,460
+we've launched the second program in LA, in Victoria, and in Montreal.
+
+718
+01:28:10,460 --> 01:28:16,650
+we believe we can bring this project and this business to as many cities as we can to make
+
+719
+01:28:16,650 --> 01:28:35,040
+people aware of how many other discussions we have. Two years ago we came up with the
+
+720
+01:28:35,040 --> 01:28:41,230
+ideal team of chopsticks. Visit us at the 2018 series to find out more about it today.
+
+721
+01:28:42,490 --> 01:28:50,560
+So I'll also put the video itself on Moodle so everybody could re-watch if you're interested.
+
+722
+01:28:50,560 --> 01:28:59,120
+I want to just point out how Felix makes the point that those chopsticks normally would have been thrown away.
+
+723
+01:28:59,880 --> 01:29:10,160
+But for him, they're really a basis for creating, you know, those tiles and then furniture panels, as you've seen.
+
+724
+01:29:10,160 --> 01:29:20,370
+So, you know, this idea of somebody's trash is somebody else's treasure, I think also comes particularly true for this.
+
+725
+01:29:21,030 --> 01:29:23,870
+We'll hear more about these type of businesses
+
+726
+01:29:23,870 --> 01:29:27,720
+when we have Leo here from Circular Republic
+
+727
+01:29:27,720 --> 01:29:31,240
+and the whole idea of recycling and upcycling
+
+728
+01:29:31,240 --> 01:29:33,000
+will be something that he'll speak about.
+
+729
+01:29:33,540 --> 01:29:35,900
+I know we now have two principal left.
+
+730
+01:29:36,220 --> 01:29:38,820
+No worry, you'll still get them.
+
+731
+01:29:39,280 --> 01:29:42,000
+Not next week though, because we have two guests,
+
+732
+01:29:42,420 --> 01:29:44,120
+but then in the following week,
+
+733
+01:29:44,120 --> 01:29:45,700
+we all do the catch up
+
+734
+01:29:45,700 --> 01:29:48,200
+and then jump into the structuring of resources.
+
+735
+01:29:48,580 --> 01:29:49,820
+Thank you so much for your attention.
+
+736
+01:29:50,140 --> 01:29:51,500
+Looking forward to next week.

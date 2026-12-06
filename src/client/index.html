@@ -294,6 +294,16 @@
                   Reveal expected response
                 </button>
                 <button
+                  id="toggle-transcript"
+                  class="text-button"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="slide-preview"
+                  hidden
+                >
+                  Show transcript
+                </button>
+                <button
                   id="next-question"
                   class="button reveal-action"
                   type="button"
@@ -317,7 +327,7 @@
                     Hide slide
                   </button>
                 </div>
-                <div class="slide-preview-media">
+                <div id="slide-preview-media" class="slide-preview-media">
                   <a
                     id="slide-preview-image-link"
                     aria-label="Open slide PDF in a new tab"
@@ -341,6 +351,18 @@
                 <p id="slide-preview-unavailable" class="slide-preview-unavailable" hidden>
                   Preview unavailable. Open the PDF to see the slide.
                 </p>
+                <div id="transcript-status-row" class="transcript-status-row" hidden>
+                  <p id="transcript-status" class="slide-preview-unavailable" role="status"></p>
+                  <button id="retry-transcript" class="text-button" type="button" hidden>Retry</button>
+                </div>
+                <div
+                  id="transcript-preview"
+                  class="transcript-preview"
+                  role="region"
+                  aria-label="Recording transcript"
+                  tabindex="0"
+                  hidden
+                ></div>
               </figure>
             </form>
           </section>
@@ -394,7 +416,7 @@
                 </div>
                 <p id="recall-day-detail" class="recall-day-detail" aria-live="polite"></p>
                 <p id="recall-trend-note" class="recall-trend-note">
-                  First multiple-choice try per card each day, without slides.
+                  First unassisted multiple-choice try per card each day.
                 </p>
                 <div id="activity-legend" class="activity-legend" hidden></div>
               </section>
@@ -464,6 +486,7 @@
                 <option value="original">Past exams</option>
                 <option value="generated">Generated</option>
                 <option value="lecture">Lecture</option>
+                <option value="recording">Recordings</option>
               </select>
               <select id="parked-sort" aria-label="Sort parked questions">
                 <option value="recent">Newest first</option>
@@ -538,7 +561,7 @@
                     </select>
                   </div>
                   <div class="field">
-                    <label for="settings-slide-preview">Slide preview after answering</label>
+                    <label for="settings-slide-preview">Source preview after answering</label>
                     <select id="settings-slide-preview">
                       <option value="auto">Desktop only</option>
                       <option value="true">On all screen sizes</option>

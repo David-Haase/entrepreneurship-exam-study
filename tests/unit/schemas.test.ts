@@ -259,6 +259,11 @@ test("scenario samples need exactly v2 and v3 for an eligible graded question", 
   });
   const ungradedBank = { ...testBank, questions: [question("Q1", { ungraded: true })] };
   assert.equal(decodeVariants({ Q1: [sample("v2"), sample("v3")] }, ungradedBank).ok, false);
+  const recordingBank = {
+    ...testBank,
+    questions: [question("Q1", { kind: "recording", page: 1, transcript: { start: 10, end: 20 } })]
+  };
+  assert.equal(decodeVariants({ Q1: [sample("v2"), sample("v3")] }, recordingBank).ok, false);
 });
 
 test("parseJson reports the parser's message instead of throwing", () => {

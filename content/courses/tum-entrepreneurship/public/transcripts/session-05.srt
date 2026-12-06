@@ -1,0 +1,2079 @@
+1
+00:00:04,260 --> 00:00:12,720
+morning, everyone, and welcome to one of the sessions that I guess will be one of the highlight
+
+2
+00:00:12,720 --> 00:00:20,660
+sessions that we have in this semester. I'm very happy, completely delighted that we have Dilla
+
+3
+00:00:20,660 --> 00:00:27,960
+here with us. On the one hand, Dilla has been a student at Tom's School of Management, so being
+
+4
+00:00:27,960 --> 00:00:35,220
+in your shoes a couple of years ago, but I think you've done something that is particularly
+
+5
+00:00:35,220 --> 00:00:41,940
+interesting for our students, because Dilla works on a startup, and you'll tell us more about this
+
+6
+00:00:41,940 --> 00:00:48,640
+in one moment. The one thing I want to point out is that even if there are industries where you
+
+7
+00:00:48,640 --> 00:00:55,640
+feel that they are very conservative, where you feel that perhaps the voices of students are not
+
+8
+00:00:55,640 --> 00:01:03,160
+as welcome, because there are so many traditions and established routines, there are ways to
+
+9
+00:01:03,160 --> 00:01:09,260
+revolutionize those industries. And we're speaking about the time has been right for opportunity
+
+10
+00:01:09,260 --> 00:01:16,200
+recognition. And I think you've actually discovered an opportunity that was definitely ripe for a
+
+11
+00:01:16,200 --> 00:01:22,920
+little revolution, at least an AI revolution. And I'm so happy to have Della around to share her
+
+12
+00:01:22,920 --> 00:01:28,100
+story and you can welcome her with a warm applause while we set up the rest
+
+13
+00:01:28,100 --> 00:02:01,450
+of the technology. Hi everyone I'm Dila co-founder and CEO at ArcGIS AI we're
+
+14
+00:02:01,450 --> 00:02:07,240
+building AI agents for pre-construction and before any of this my life was
+
+15
+00:02:07,240 --> 00:02:13,240
+basically fencing I was on the national team for Turkey was ranked first place
+
+16
+00:02:13,240 --> 00:02:19,720
+the country 11 times and top 10 in the world gymnasium and sort of got my first pace of
+
+17
+00:02:19,720 --> 00:02:24,840
+startups when i moved to munich for my studies at tomb and also joined the manufacturing tech
+
+18
+00:02:24,840 --> 00:02:31,120
+startup here in munich and yeah i met my co-founders at tomb and in my second year of
+
+19
+00:02:31,120 --> 00:02:40,980
+bachelor's basically founded artsy so what do we do in simple words we help contractors find price
+
+20
+00:02:40,980 --> 00:02:48,180
+and win projects and you can think of contractors as sort of like the middlemen so usually uh in
+
+21
+00:02:48,180 --> 00:02:53,860
+project settings there's a project developer who issues a project and they hire a contractor to do
+
+22
+00:02:53,860 --> 00:02:59,740
+the most of the construction so they then have to sort of like procure different subcontractors
+
+23
+00:02:59,740 --> 00:03:08,540
+suppliers etc and have the most complexity and our main market is the dark region so we started
+
+24
+00:03:08,540 --> 00:03:13,420
+initially in the german market here and then um also got some customers in austria and now
+
+25
+00:03:13,420 --> 00:03:19,900
+hopefully also in switzerland and typically we are working with uh civil and heavy construction
+
+26
+00:03:19,900 --> 00:03:27,370
+companies making around like 100 to 1 billion of revenues a year we are about 10 people and are
+
+27
+00:03:27,370 --> 00:03:36,670
+based in munich and actually all my team members are from tom so and yeah our stories so far
+
+28
+00:03:36,670 --> 00:03:44,490
+Actually Gryndasena made an article about us like a few months ago which pretty much explains the
+
+29
+00:03:44,490 --> 00:03:51,770
+starting picture so beginning of 20s no network no idea and on top of that no funding so how do you
+
+30
+00:03:51,770 --> 00:04:00,080
+how do you found and as I said basically we were like home students and I had met some true events
+
+31
+00:04:00,080 --> 00:04:05,200
+and so on we were like friends and all of us wanted to found something but the question was
+
+32
+00:04:05,200 --> 00:04:09,520
+like how how do we do that right me and trum we are immigrants just moved to munich we don't have
+
+33
+00:04:09,520 --> 00:04:18,360
+an investor network here nor like any big network um so we thought okay we maybe need an accelerator
+
+34
+00:04:18,360 --> 00:04:23,330
+program to help us go from like zero to one and there are obviously a few options in europe
+
+35
+00:04:23,330 --> 00:04:31,170
+worldwide um like antler entrepreneurs first y combinator etc and we came across ewar um we
+
+36
+00:04:31,170 --> 00:04:38,770
+apply to them and once we got in sort of uh we didn't like apply to the rest and for those of
+
+37
+00:04:38,770 --> 00:04:45,390
+you maybe who never heard of Ivor um it's pretty much like Europe's answer to Y Combinator so it's
+
+38
+00:04:45,390 --> 00:04:51,280
+an accelerator program like founder fellowship um and what's the most interesting is that they're
+
+39
+00:04:51,280 --> 00:04:57,580
+all basically all the partners are ex-founders themselves so you have like your partners as
+
+40
+00:04:57,580 --> 00:05:04,880
+founder of sum up founder of adjust and many more and it's pretty much a bit more tailored
+
+41
+00:05:04,880 --> 00:05:10,650
+in comparison to let's say by c they only accept like 30 startups a year so the support you get
+
+42
+00:05:10,650 --> 00:05:18,170
+is a lot more hands-on um and so far we've been super super happy so basically they sort of took
+
+43
+00:05:18,170 --> 00:05:24,290
+us from zero okay i don't have anything you know i don't have an idea specific idea um i don't know
+
+44
+00:05:24,290 --> 00:05:30,250
+have to fundraise i don't know how to build a good product i don't know how to hire and fire people
+
+45
+00:05:30,250 --> 00:05:36,570
+um so basically they took us through the whole journey um and they had like two tracks mainly
+
+46
+00:05:36,570 --> 00:05:41,330
+one for ideation and one for traction we did the ideation one basically where you don't need
+
+47
+00:05:41,330 --> 00:05:45,170
+anything no team no idea you can just start whatever but you don't get the investment
+
+48
+00:05:45,170 --> 00:05:51,640
+straight away and attraction one is like pretty much parallel to yc you know upfront investment
+
+49
+00:05:51,640 --> 00:05:59,060
+and better if you have some sort of traction um and yeah we start the program and the question
+
+50
+00:05:59,060 --> 00:06:08,780
+was okay what do we build now and we were obviously looking at some specific sectors and
+
+51
+00:06:08,780 --> 00:06:14,260
+the question we had was you know we are not the type of founder who sort of works in a certain
+
+52
+00:06:14,260 --> 00:06:19,990
+industry and then leaves to solve one of the problems there and you know has this like sector
+
+53
+00:06:19,990 --> 00:06:25,990
+expertise i mean straight out of uni you don't have expertise in pretty much nothing you
+
+54
+00:06:25,990 --> 00:06:31,750
+did maybe a couple of internships so um you are i would say the more like american founder type
+
+55
+00:06:31,750 --> 00:06:37,610
+so we were just thinking okay maybe maybe there are some industries where we have some sort of
+
+56
+00:06:37,610 --> 00:06:43,570
+unfair advantage though and this can be obviously true network for example so my co-founder's dad
+
+57
+00:06:43,570 --> 00:06:48,830
+is like director at docusign so we thought okay he's super connected in the contract management
+
+58
+00:06:48,830 --> 00:06:54,750
+field and he might do some intros and so on and give us this like initial start way faster
+
+59
+00:06:54,750 --> 00:07:02,400
+and we just like started looking into the industry and our mentors um at like Ivor were saying yeah
+
+60
+00:07:02,400 --> 00:07:11,480
+with contract management for what for whom it's like such a wild product scope um and then we were
+
+61
+00:07:11,480 --> 00:07:18,110
+basically like trying to drill down on like a certain specific industry a certain like product
+
+62
+00:07:18,110 --> 00:07:24,530
+focus uh and we're basically reaching out to like random people on LinkedIn working as contract
+
+63
+00:07:24,530 --> 00:07:34,630
+managers and energy telecom construction manufacturing etc and by time naturally we
+
+64
+00:07:34,630 --> 00:07:40,090
+realized actually construction in general is like a super interesting market because on the one hand
+
+65
+00:07:40,090 --> 00:07:46,990
+you have super manual very complex processes and at the same time very little software penetration
+
+66
+00:07:46,990 --> 00:07:54,240
+and we were like okay let's let's start here so we built our initial product we kicked off some
+
+67
+00:07:54,240 --> 00:08:05,980
+pilots etc and things were going pretty pretty well and with that sort of Ivor said to us okay
+
+68
+00:08:05,980 --> 00:08:12,190
+um sort of we uh we observed you and so on and you'll come at the point where we think it will
+
+69
+00:08:12,190 --> 00:08:20,800
+be a great way great point to start us working together as like uh investors and founders
+
+70
+00:08:20,800 --> 00:08:29,070
+basically and they decided to invest and usually what happens is that once they invested in you
+
+71
+00:08:29,070 --> 00:08:34,570
+they give you the opportunity to take part in the grant pitch which is pretty much like yc demo day
+
+72
+00:08:34,570 --> 00:08:41,940
+so they expose you to other investors and you can raise your like pre-seed seed round etc and we
+
+73
+00:08:41,940 --> 00:08:49,460
+were like okay let's let's do that um and um sort of like this grant which was like online and then
+
+74
+00:08:49,460 --> 00:08:54,460
+in person we did that and they're like usually like 500 600 investors who are listening to you
+
+75
+00:08:54,460 --> 00:08:58,800
+and then they book meetings with you afterwards through the candle link that is being shared
+
+76
+00:08:58,800 --> 00:09:05,980
+and then you kick off your fundraising journey which is a super ideal way to kick off fundraising
+
+77
+00:09:05,980 --> 00:09:12,210
+because in general you want to have like momentum you want to sort of have all your conversations
+
+78
+00:09:12,210 --> 00:09:19,340
+in a specific period of time let's say one week two weeks like one month to really you know get
+
+79
+00:09:19,340 --> 00:09:25,060
+investors going oh look I got I just got a term sheet from them so are you moving etc to have this
+
+80
+00:09:25,060 --> 00:09:33,910
+you know to create this momentum um and for us um also choosing the type of like investor
+
+81
+00:09:33,910 --> 00:09:41,940
+basically you could just do an angel round you could raise from a vc um and from which we see
+
+82
+00:09:41,940 --> 00:09:47,960
+you can raise from a general fund you can raise from a sector specific fund and for us we thought
+
+83
+00:09:47,960 --> 00:09:55,250
+there are a few very good construction tech um vcs out there who would actually be a very good
+
+84
+00:09:55,250 --> 00:10:00,050
+strategic investor for us because they already have as their lps like all these construction
+
+85
+00:10:00,050 --> 00:10:07,730
+company owners um they are like funded by some gcs um and basically have like really really good
+
+86
+00:10:07,730 --> 00:10:12,730
+contacts and can just do like customer intros and also know about the industry what's going on in
+
+87
+00:10:12,730 --> 00:10:20,420
+the industry super well um and ivor had introduced us to one of them like pt1 uh then sort of ended
+
+88
+00:10:20,420 --> 00:10:26,410
+up being our lead investor um they solely invest in construction tech prop tech and we also got
+
+89
+00:10:26,410 --> 00:10:34,420
+some um industrial angels on board who come from either like construction um like property tech um
+
+90
+00:10:34,420 --> 00:10:45,450
+or like in general like b2b software space then a few months after the fundraise um we came at the
+
+91
+00:10:45,450 --> 00:10:53,870
+point where we were like why isn't why aren't things moving faster for us sort of and we had
+
+92
+00:10:53,870 --> 00:10:59,420
+just fundraise so we were like okay thanks should we pivot like right now is it really like the
+
+93
+00:10:59,420 --> 00:11:07,050
+right decision but our sort of data points that we got from our conversations led us to the decision
+
+94
+00:11:07,050 --> 00:11:13,410
+that yeah we should definitely pivot contract management in general basically ended up being
+
+95
+00:11:13,410 --> 00:11:19,340
+a use case which is which touches so many departments internally it's very hard to say
+
+96
+00:11:19,340 --> 00:11:25,630
+okay this one specific person is doing this workflow and where we could you know calculate
+
+97
+00:11:25,630 --> 00:11:30,190
+error it was like super hard and at the same time you know we were like getting all the feedback
+
+98
+00:11:30,190 --> 00:11:34,830
+from different discovery calls we had and so on like people saying we don't really see the need
+
+99
+00:11:34,830 --> 00:11:43,050
+uh for the solution internally and so on um and we we then ended up deciding okay yeah maybe this is
+
+100
+00:11:43,050 --> 00:11:49,420
+not a good starting point maybe this is an area where things are still like moving manually etc
+
+101
+00:11:49,420 --> 00:11:54,000
+But this doesn't necessarily mean people need a software.
+
+102
+00:11:54,000 --> 00:11:58,700
+You know, it might be good to have, but it's not really a must-have for them.
+
+103
+00:11:59,410 --> 00:12:02,450
+And super hard for us to also, like, make the business case
+
+104
+00:12:02,450 --> 00:12:04,910
+because we couldn't, like, calculate really well,
+
+105
+00:12:05,190 --> 00:12:07,990
+okay, this person spends this much time on this
+
+106
+00:12:07,990 --> 00:12:11,590
+and our value adds in numbers would be this.
+
+107
+00:12:11,970 --> 00:12:12,590
+Super hard.
+
+108
+00:12:13,360 --> 00:12:17,590
+So what we did was we went to San Francisco for a month
+
+109
+00:12:17,590 --> 00:12:21,760
+to basically just lock in, think through things,
+
+110
+00:12:22,100 --> 00:12:23,420
+define what we're going to do next,
+
+111
+00:12:23,920 --> 00:12:29,040
+build another initial product, and start all over.
+
+112
+00:12:29,040 --> 00:12:32,190
+And there were some adjacent workflows
+
+113
+00:12:32,810 --> 00:12:35,410
+that we had come across in our discovery calls before
+
+114
+00:12:35,410 --> 00:12:37,150
+when we were doing contract management,
+
+115
+00:12:37,990 --> 00:12:39,810
+one of which was bid analysis.
+
+116
+00:12:41,290 --> 00:12:43,150
+And looking at our insights,
+
+117
+00:12:43,590 --> 00:12:46,130
+the synthesis we had made from our calls, et cetera,
+
+118
+00:12:46,270 --> 00:12:53,270
+decide okay maybe this is the place to start and bid analysis basically means as a general
+
+119
+00:12:53,270 --> 00:12:59,650
+contractor as i said i have to hire like subcontractor suppliers etc and you have to
+
+120
+00:12:59,650 --> 00:13:05,810
+issue a tender which is pretty much like an application posting where you define like the
+
+121
+00:13:05,810 --> 00:13:11,090
+project specifications and a lot of different subcontractor suppliers sort of apply to you
+
+122
+00:13:11,090 --> 00:13:16,380
+and then in the end you have to compare the offers and then award the project to one of them
+
+123
+00:13:16,380 --> 00:13:23,190
+per work package and per project you can think of like 20 to 30 work packages and this is very very
+
+124
+00:13:23,190 --> 00:13:29,030
+complicated because in germany there are like different specific data formats but at the same
+
+125
+00:13:29,030 --> 00:13:34,980
+time it's not so it's not so that like everyone sends it in that specific data format someone
+
+126
+00:13:34,980 --> 00:13:43,860
+sends the offers and like pdf excels um gab etc handwritten notes and so on it's not regulated at
+
+127
+00:13:43,860 --> 00:13:49,510
+on and basically they they cannot make like an apples to apples comparison it's like always
+
+128
+00:13:49,510 --> 00:13:56,470
+apples to like peers and then very hard to like see in the end okay who is the best part to work
+
+129
+00:13:56,470 --> 00:14:00,860
+with because usually the cheaper one doesn't necessarily mean okay this is like the best
+
+130
+00:14:00,860 --> 00:14:06,390
+uh person to go there are different like you know insurance clauses different guarantees etc which
+
+131
+00:14:06,390 --> 00:14:15,690
+in the end make might make a cheap offer actually the worst offer um so we started there and uh sort
+
+132
+00:14:15,690 --> 00:14:21,480
+of our like ideal customer profile looks like okay like gc and they have a calculation department
+
+133
+00:14:21,480 --> 00:14:28,360
+in-house and there's a one person who does this perfect uh usually let's say per work package they
+
+134
+00:14:28,360 --> 00:14:35,230
+take like two or three days whatever okay perfect with us you can do 15 minutes great business case
+
+135
+00:14:35,230 --> 00:14:50,780
+And we sort of built the initial prototype, which could bring some sort of value in the first few weeks already and close some customers, came back to Germany and kicked off new pilots.
+
+136
+00:14:53,240 --> 00:15:02,550
+So in general, since the pivot, basically what works now is in general, OK, like the product focus a lot, a lot better.
+
+137
+00:15:03,070 --> 00:15:11,870
+And at the same time, we realize, you know, bid levelings, bid analysis is like still a very specific sort of product focus.
+
+138
+00:15:12,410 --> 00:15:16,070
+And a lot of these construction companies, obviously, they're not the most tech savvy.
+
+139
+00:15:16,410 --> 00:15:18,070
+They're afraid of digital transformation.
+
+140
+00:15:18,550 --> 00:15:22,850
+They don't want to buy like 20 different solutions for 20 different problems they have.
+
+141
+00:15:22,850 --> 00:15:35,340
+But they rather want to work with one, two, go workflow by workflow and basically have like an AI partner sort of with whom they can transform their companies digitally.
+
+142
+00:15:36,500 --> 00:15:50,420
+And we thought, OK, there are a lot of adjacent other workflows which are quite easy to build and like add on top that we could like tackle and where we could also make the point, look, we can be that AI partner for you.
+
+143
+00:15:50,700 --> 00:15:59,360
+And we, okay, start with, let's say, bit leveling or, let's say, like, sourcing contractors, like, subcontractors, et cetera, and then we go, like, step by step.
+
+144
+00:16:00,190 --> 00:16:08,930
+So, right now, we're rather, like, positioning ourselves basically like a multi-agent system for pre-construction, and there are different starting points we offer.
+
+145
+00:16:08,930 --> 00:16:17,930
+and when it comes to sales obviously we also tried a few like gtm channels um cold emailing
+
+146
+00:16:17,930 --> 00:16:26,640
+cold uh like linkedin messaging um personal intros cold calling and by far cold calling has worked
+
+147
+00:16:26,640 --> 00:16:32,620
+the best in the dog markets pretty much most of them pick up the phone the worst case is even if
+
+148
+00:16:32,620 --> 00:16:37,640
+they say no we're not interested you ask follow-up questions and you get insights into why this is
+
+149
+00:16:37,640 --> 00:16:45,350
+the case right on spot and obviously we also work through our like playbook there basically okay
+
+150
+00:16:45,350 --> 00:16:50,270
+like you know how do we pitch how do we move from okay we call them and then okay let's book a demo
+
+151
+00:16:50,270 --> 00:16:56,320
+together etc but in general really really high conversion numbers I think in a traditional
+
+152
+00:16:56,320 --> 00:17:03,510
+industry like construction this works super well because also they do their work on phone and what
+
+153
+00:17:03,510 --> 00:17:09,870
+we also change now and what's working super well on the customer side is weekly door fixes with
+
+154
+00:17:09,870 --> 00:17:16,220
+each customer in the in the beginning we were like doing okay every two weeks feedback calls
+
+155
+00:17:16,220 --> 00:17:23,250
+etc and our investors were saying too long do weekly and now with each customer basically we
+
+156
+00:17:23,250 --> 00:17:29,250
+have like a one-hour session every week where we just get feedback from them we create tickets
+
+157
+00:17:29,250 --> 00:17:35,910
+and sort of have this like working session and besides that also like constantly like chatting
+
+158
+00:17:35,910 --> 00:17:45,260
+while it are like teams channels etc so super super close collaboration at the moment and what
+
+159
+00:17:45,260 --> 00:17:51,300
+also makes it easier for us to make the point look we can like really be that ai partner for you we
+
+160
+00:17:51,300 --> 00:17:57,910
+can you know tackle different workflows together etc is because we are also super ai native
+
+161
+00:17:57,910 --> 00:18:05,000
+internally on the on the like product side as well as sales side so on the product side you can think
+
+162
+00:18:05,000 --> 00:18:09,420
+of it as you know we have these door fixes automatically we create like tickets from the
+
+163
+00:18:09,420 --> 00:18:16,500
+meeting recordings and then small fixes are being basically sold by our agents etc bigger tickets are
+
+164
+00:18:16,500 --> 00:18:23,210
+being issued to different like team members and obviously we can just like be a way more efficient
+
+165
+00:18:23,210 --> 00:18:31,410
+like technical team also internally and assign prioritize build and on the sales side we're like
+
+166
+00:18:31,410 --> 00:18:41,380
+sort of like using agents to like source contacts um get reportings on our like success rates
+
+167
+00:18:41,380 --> 00:18:47,640
+follow-ups tracking everything um and also automating like learnings from all our like
+
+168
+00:18:47,640 --> 00:18:55,090
+call recordings etc so what were the rejection points last week etc really being this data
+
+169
+00:18:55,090 --> 00:19:00,970
+centric company is like way easier and be able to track every single thing and have like a great
+
+170
+00:19:00,970 --> 00:19:12,000
+overview every day um i would say was now a super big game changer for us and what's next is
+
+171
+00:19:12,000 --> 00:19:18,440
+obviously the biggest priority is always like expanding your customer base i think we found
+
+172
+00:19:18,440 --> 00:19:25,720
+pretty much a good rhythm um and like an icp group where it's a really good fit we know what they
+
+173
+00:19:25,720 --> 00:19:32,480
+want we know how to approach them etc and our goal right now is to just from all these like top of
+
+174
+00:19:32,480 --> 00:19:39,110
+the funnel companies as a signed contracts with more customers and with that also raise our next
+
+175
+00:19:39,110 --> 00:19:46,290
+round in 2027. um we also made our like first uh founding gtm hires one of them started this week
+
+176
+00:19:46,290 --> 00:19:52,610
+and one of them starting next next week um and we're really now also putting more emphasis on
+
+177
+00:19:52,610 --> 00:19:59,060
+the commercial side of things um which we were sort of holding until now we uh where we found
+
+178
+00:19:59,060 --> 00:20:06,340
+our first signs of like product market fit we were mostly keeping this like team lean and with
+
+179
+00:20:06,340 --> 00:20:12,020
+a bit more like success with customers etc a bit more like progress we said okay now we have to
+
+180
+00:20:12,020 --> 00:20:26,450
+go hardcore on commercial learnings obviously um as a i mean we also exist just for a year now so
+
+181
+00:20:26,450 --> 00:20:33,280
+obviously still in the very early days and i feel like every two months sort of your role
+
+182
+00:20:33,280 --> 00:20:38,160
+description is changing also as a founder because the company is progressing you're like
+
+183
+00:20:38,160 --> 00:20:42,960
+responsibility areas are changing a little bit the priorities are changing a little bit so
+
+184
+00:20:42,960 --> 00:20:50,860
+a lot of different areas where like where you're constantly learning and maybe with starting with
+
+185
+00:20:50,860 --> 00:20:59,090
+the first one basically my biggest learning in how we decide things was I think it's very easy
+
+186
+00:20:59,090 --> 00:21:07,350
+to sort of be be hang up in the daily lists of tasks every day because they're like never ending
+
+187
+00:21:07,350 --> 00:21:12,120
+uh you are defining your tasks they're like unlimited directions you could go to unlimited
+
+188
+00:21:12,120 --> 00:21:17,800
+things you could do and obviously a company only moves as much forward as you are pushing it so you
+
+189
+00:21:17,800 --> 00:21:24,280
+could push it with 24 hours a day so it's like very easy to be caught up in this like rhythm
+
+190
+00:21:24,280 --> 00:21:32,040
+but what's so important is that to sometimes really you know consciously take the opportunity
+
+191
+00:21:32,040 --> 00:21:37,750
+to sit down and really question things i feel like if things are going bad it's like very easy
+
+192
+00:21:37,750 --> 00:21:42,670
+to do so because you're like okay why why you don't have any revenue etc pretty much
+
+193
+00:21:42,670 --> 00:21:49,670
+understandable a point to question things but if things are going a little bit like positively
+
+194
+00:21:49,670 --> 00:21:58,470
+and so on um i think it becomes a little harder um and what you have to think of is always why
+
+195
+00:21:58,470 --> 00:22:05,150
+aren't we moving like 10x faster why aren't we like having 10x more revenue etc and really take
+
+196
+00:22:05,150 --> 00:22:12,120
+the time to question things what are we doing right what are we not doing right and how we work
+
+197
+00:22:12,120 --> 00:22:20,880
+with customers um i think it's not like highlighted enough that it's how how hard it is to find your
+
+198
+00:22:20,880 --> 00:22:25,840
+first customers especially okay like with our profile super young don't come from the industry
+
+199
+00:22:25,840 --> 00:22:31,180
+etc we don't you know you don't really have a name for yourself uh this like trust badge doesn't
+
+200
+00:22:31,180 --> 00:22:38,790
+exist yet you don't have case studies etc it's so hard to crack into the industry but it's like
+
+201
+00:22:38,790 --> 00:22:43,990
+let's say there are like 10 companies that could be your like first customer if one of them says yes
+
+202
+00:22:43,990 --> 00:22:51,110
+then you have to stay as close to them as possible really take every opportunity to go in person sit
+
+203
+00:22:51,110 --> 00:22:58,130
+down with them observe them how they're you know working on your product their problem areas just
+
+204
+00:22:58,130 --> 00:23:06,330
+having this like close contact even maybe move into their offices and on the like product side
+
+205
+00:23:06,330 --> 00:23:13,040
+on how we build basically my biggest learnings was obviously now like there are a lot of these like
+
+206
+00:23:13,040 --> 00:23:20,440
+ai coding tools which make like pushing software a lot faster a lot easier etc this doesn't
+
+207
+00:23:20,440 --> 00:23:27,630
+necessarily mean it's also a lot easier to build a very helpful software so you still have to
+
+208
+00:23:27,630 --> 00:23:34,510
+really do your homework and like all of these AI models know a lot about the world but they know
+
+209
+00:23:34,510 --> 00:23:40,510
+very little about one specific company so it's still your responsibility to go very very deep
+
+210
+00:23:40,510 --> 00:23:49,000
+into the customer's processes stay as close to them as possible and do the sort of not scalable
+
+211
+00:23:49,000 --> 00:23:57,460
+part of the process and a lot of these also companies the more they see how fast you can
+
+212
+00:23:57,460 --> 00:24:03,660
+push code how fast you can improve on the product of course they also ask for more they're like oh
+
+213
+00:24:03,660 --> 00:24:08,420
+but can't we also tackle this can't we also do that okay yeah and then in the end you have like
+
+214
+00:24:08,420 --> 00:24:13,490
+hundreds different things you could yeah somewhat build on the product and maybe also not so out of
+
+215
+00:24:13,490 --> 00:24:19,590
+their product scope but at the same time you have to prioritize and obviously it's so hard to
+
+216
+00:24:19,590 --> 00:24:24,090
+prioritize with your first customers because customers king you want to make them happy
+
+217
+00:24:24,090 --> 00:24:31,910
+but still it's so essential that you have you make the point look we are a software company
+
+218
+00:24:31,910 --> 00:24:37,450
+we're not a software agency who builds this like personalized product for internally this has to
+
+219
+00:24:37,450 --> 00:24:42,990
+be scalable so we have to prioritize and also sort of then getting the customer involved in this like
+
+220
+00:24:42,990 --> 00:24:49,910
+prioritization like uh process um so i think in the end what we experienced was that it's
+
+221
+00:24:49,910 --> 00:24:57,970
+lots better to ship like 20 of the requests super super well on the product then shipping 80 of all
+
+222
+00:24:57,970 --> 00:25:07,360
+the like wishes they have somewhat good somewhat working but not perfectly working and coming to
+
+223
+00:25:07,360 --> 00:25:16,010
+my like last point maybe um also like how we sort of deal with software is changing how people are
+
+224
+00:25:16,490 --> 00:25:23,050
+um using software and wanna use software is changing um one of our mentors like cto adjust
+
+225
+00:25:23,050 --> 00:25:30,590
+and he was also saying you know in the current days customers don't want another platform
+
+226
+00:25:30,590 --> 00:25:36,510
+they want a software they want a product to meet them in the places they already work
+
+227
+00:25:36,510 --> 00:25:44,060
+teams emails whatever in the erp systems etc and we're also experiencing this with our current
+
+228
+00:25:44,060 --> 00:25:50,150
+customers who are like saying uh but can't we do this and that with the ai chatbot of course we
+
+229
+00:25:50,150 --> 00:25:56,340
+have a chatbot and they're like constantly basically like pushing more for okay can i just
+
+230
+00:25:56,340 --> 00:26:03,140
+do it like chat base you know easily like easily in the uh in the chatbot uh space and don't have
+
+231
+00:26:03,140 --> 00:26:09,340
+to navigate you know the platform and i think it's also something to be paid attention to like going
+
+232
+00:26:09,340 --> 00:26:16,060
+forward uh if something doesn't necessarily need an ui you also don't need to build the interface
+
+233
+00:26:16,060 --> 00:26:24,120
+basically around it um and yeah the more you can meet them in the places they work the more easier
+
+234
+00:26:24,120 --> 00:26:32,880
+it is for them to adopt and sort of be already used to um dealing with your product yeah thank
+
+235
+00:26:32,880 --> 00:27:01,500
+you so much for listening ai uh company uh registration so just uh fire away right
+
+236
+00:27:07,200 --> 00:27:38,560
+i don't see anyone i'm sorry yeah i think yeah yeah of course uh so the question was basically
+
+237
+00:27:38,560 --> 00:27:44,160
+uh what i would say our mode is and if if that was like important in the process that we have a mode
+
+238
+00:27:44,160 --> 00:27:51,310
+um and so on or can you just like you know start somewhere and then this develops in the future um
+
+239
+00:27:51,890 --> 00:27:57,450
+i think in the beginning no one has a mode i can also look at like why i see most rising
+
+240
+00:27:57,450 --> 00:28:04,550
+startups just interface built on top of like models no like crazy tech tech infrastructure
+
+241
+00:28:04,550 --> 00:28:09,510
+that they built uh in the background like at all um and i would say also in the beginning
+
+242
+00:28:09,510 --> 00:28:14,470
+also from investors like some ask this but they all know you know probably there isn't a clear
+
+243
+00:28:14,470 --> 00:28:21,110
+mode yet and for us the mode comes with like more data more usage because us specifically all these
+
+244
+00:28:21,110 --> 00:28:28,680
+like contractors have so much like data in-house that they're not using and basically starting
+
+245
+00:28:28,680 --> 00:28:35,880
+every project from scratch price databases not being like properly used project outcomes etc
+
+246
+00:28:35,880 --> 00:28:41,080
+experience with subcontractors and so many data points they're not using and what we're like doing
+
+247
+00:28:41,640 --> 00:28:48,270
+and it was like part of our product is this like intelligence layer where we sort of synthesize all
+
+248
+00:28:48,270 --> 00:28:54,590
+this data and by time sort of this becomes the mode the more data points we have on the platform
+
+249
+00:28:54,590 --> 00:29:01,310
+the more they use etc etc also the better the results from the product becomes and uh also a
+
+250
+00:29:01,310 --> 00:29:34,100
+lot harder for the customer to turn yeah i think most also on digitized like documents are dealing
+
+251
+00:29:34,100 --> 00:29:38,100
+etc in the end they're like scanning and they are sitting somewhere in the folders
+
+252
+00:29:38,100 --> 00:29:44,460
+so with like data collection we didn't have that much of a problem until now it's just that they
+
+253
+00:29:44,460 --> 00:29:50,050
+have to internally sort of organize okay where is this project data this and that and then give
+
+254
+00:29:50,050 --> 00:29:57,070
+us this data like properly um but yeah in the india i think it's not so undigitized
+
+255
+00:29:57,070 --> 00:30:29,060
+at least in germany most stuff is still like in a digital form
+
+256
+00:30:29,470 --> 00:30:42,500
+Um, so the question was, um, how we think about like pricing in general.
+
+257
+00:30:42,970 --> 00:30:46,760
+Um, so it's also a question for most startups right now.
+
+258
+00:30:46,760 --> 00:30:48,220
+So how do you do pricing?
+
+259
+00:30:48,220 --> 00:30:49,780
+Is it going to be like usage based?
+
+260
+00:30:49,780 --> 00:30:56,110
+You know, do you offer unlimited AI usage, um, et cetera, like seed based and so on.
+
+261
+00:30:56,110 --> 00:31:01,590
+And for us, um, we realized that with our type of customer, like they don't
+
+262
+00:31:01,590 --> 00:31:04,490
+want the usage based pricing every year.
+
+263
+00:31:04,490 --> 00:31:08,810
+they have to define their budgets and they want to hear a clear number okay this year i will only
+
+264
+00:31:08,810 --> 00:31:14,690
+be paying 30k let's say for yourself there and that's it this is in their records not like at
+
+265
+00:31:14,690 --> 00:31:20,370
+the end of every year or quarter we build them and then i'll look this was your like usage this
+
+266
+00:31:20,370 --> 00:31:26,010
+this is not wanted and for us in the first periods it wasn't also like a super important
+
+267
+00:31:26,010 --> 00:31:33,470
+question to answer just yet because for most founders it's like super random you you say
+
+268
+00:31:33,470 --> 00:31:39,730
+you start with 60k and if they don't blink and now you say 100k the next time and if they they
+
+269
+00:31:39,730 --> 00:31:45,310
+don't blink and you double double etc until you find like a range where they're willing to pay
+
+270
+00:31:45,310 --> 00:31:52,090
+for this product um and yeah you have also like in the beginning always these like free ai credits
+
+271
+00:31:52,090 --> 00:32:01,810
+from anthropic um like from like aws etc so you don't even pay for your like ai costs so super
+
+272
+00:32:01,810 --> 00:32:07,690
+random just start somewhere and then you figure out along the way and regarding the question with
+
+273
+00:32:07,690 --> 00:32:14,070
+that consultants not really like for us we're like in the end still like a software company we're not
+
+274
+00:32:14,070 --> 00:32:21,020
+doing let's say the work for them but still you know it's a classic software procurement that is
+
+275
+00:32:21,020 --> 00:32:40,610
+happening yeah exactly yeah yeah so we right now have like around 10 but you can also think of them
+
+276
+00:32:40,610 --> 00:32:47,410
+as like conglomerates um so usually in different like regions they have like sub offices etc so
+
+277
+00:32:47,410 --> 00:32:54,250
+in the end let's say with one you might have like five right away uh in different um like
+
+278
+00:32:54,250 --> 00:33:02,590
+quad headquarters um and right now not just not yet but probably by like q1 and uh or so
+
+279
+00:33:02,590 --> 00:33:57,490
+um so uh the question basically um there are like a lot of like erp systems etc that our
+
+280
+00:33:57,490 --> 00:34:25,940
+customers are using and so on and um like regarding data okay okay okay um so your question was um
+
+281
+00:34:25,940 --> 00:34:31,690
+basically there are a lot of um like software solutions where customers are using like erp
+
+282
+00:34:31,690 --> 00:34:36,510
+systems who already have this data and what happens basically to you if they let's say also
+
+283
+00:34:36,510 --> 00:34:42,650
+want to go into that direction and already have this data um in their in their platforms so first
+
+284
+00:34:42,650 --> 00:34:50,260
+of all it's not so easy it's like a complete product uh offering extension and when you look
+
+285
+00:34:50,260 --> 00:34:55,990
+at like the timeline from like how fast they built until now i think it's very unlikely that
+
+286
+00:34:55,990 --> 00:35:03,070
+they let's say in the next like one two years will have super good software for this specific
+
+287
+00:35:03,070 --> 00:35:10,260
+problem areas or even would consider going maybe they would want to acquire some companies
+
+288
+00:35:10,260 --> 00:35:17,500
+but um so i would say from like the erp side we don't see much competition there could be
+
+289
+00:35:17,500 --> 00:35:23,940
+from like project management tools like procore more um who also already have like all the project
+
+290
+00:35:23,940 --> 00:35:31,000
+data but at the same time i think i mean it's the same like arguments with different like enterprises
+
+291
+00:35:31,000 --> 00:35:37,560
+always you know why does not anthropic like build this or like this google build this in the end
+
+292
+00:35:37,560 --> 00:35:44,510
+Like you have all your energy going to this one very specific problem, and you're trying to solve it and all these enterprises
+
+293
+00:35:44,830 --> 00:35:51,620
+They're just like this general product they're offering so they they don't go as deep as you and probably your value proposition still
+
+294
+00:35:51,720 --> 00:35:53,910
+sort of exceeds theirs
+
+295
+00:35:54,810 --> 00:35:59,720
+So I would say the biggest competitors are again just for us
+
+296
+00:35:59,720 --> 00:36:31,330
+I know other startups and maybe in the near like far future project management tools. So the question is
+
+297
+00:36:32,650 --> 00:36:36,360
+If you're, like, seeing resistance internally from, like, the users
+
+298
+00:36:36,360 --> 00:36:38,400
+because, you know, they're not so tech savvy, et cetera,
+
+299
+00:36:38,920 --> 00:36:41,920
+if they have problems using the product,
+
+300
+00:36:41,920 --> 00:36:44,880
+and if yes, how we are sort of, like, solving this issue.
+
+301
+00:36:46,050 --> 00:36:49,010
+And for that, you always have your internal champion.
+
+302
+00:36:49,630 --> 00:36:54,100
+So ideally, there is, like, one person who pushed the deal internally.
+
+303
+00:36:54,280 --> 00:36:56,500
+That's basically a startup pilot, et cetera,
+
+304
+00:36:56,500 --> 00:36:58,320
+and who's taking care of this project.
+
+305
+00:36:58,780 --> 00:36:59,840
+You need that person.
+
+306
+00:36:59,920 --> 00:37:02,800
+And usually, this is the person you assign internally
+
+307
+00:37:02,800 --> 00:37:05,450
+for the success of the implementation.
+
+308
+00:37:06,560 --> 00:37:10,110
+And sort of, yeah, our like also mentor had said,
+
+309
+00:37:10,190 --> 00:37:12,530
+yeah, I mean, all the other users are like your minions
+
+310
+00:37:12,530 --> 00:37:14,270
+and you just have to in front of them
+
+311
+00:37:14,270 --> 00:37:15,730
+say to your internal champion,
+
+312
+00:37:16,150 --> 00:37:18,750
+look, you assigned me as the boss.
+
+313
+00:37:19,130 --> 00:37:20,310
+Now I am their boss.
+
+314
+00:37:20,310 --> 00:37:22,150
+And I'm saying, you have to use this.
+
+315
+00:37:22,230 --> 00:37:23,090
+We have this Jira fix.
+
+316
+00:37:23,330 --> 00:37:26,290
+You have to provide me feedback by this and that time, et cetera.
+
+317
+00:37:26,830 --> 00:37:30,310
+And really like defining also
+
+318
+00:37:30,310 --> 00:37:32,250
+like how you move forward internally,
+
+319
+00:37:32,470 --> 00:37:35,850
+how you first, okay, train them, how they should be interacting,
+
+320
+00:37:36,070 --> 00:37:39,890
+how they should be reporting to you the results, the problems they have, etc.
+
+321
+00:37:40,550 --> 00:37:43,490
+And obviously also, it's a little bit of experimentation as well.
+
+322
+00:37:43,490 --> 00:37:46,630
+Like, okay, should we put that button there or here?
+
+323
+00:37:48,070 --> 00:37:55,280
+It's just then in the process, we are like always sort of like, yeah, changing things.
+
+324
+00:37:55,740 --> 00:38:00,490
+But I would say still they use some software solutions.
+
+325
+00:38:00,630 --> 00:38:05,670
+not like you know it would have been harder for the construction workers on site who are just
+
+326
+00:38:05,670 --> 00:38:11,750
+basically building but in the end we're working with like still like back office employees who
+
+327
+00:38:11,750 --> 00:38:16,710
+are working in front of the computer so still i would say like the gap is not so get gap in
+
+328
+00:38:16,710 --> 00:38:44,890
+software usage is not so um huge uh so the question is uh if when we started we already had
+
+329
+00:38:44,890 --> 00:38:50,720
+uh like specific roles and like title set for all the founders etc or if this like sort of emerged
+
+330
+00:38:50,720 --> 00:38:59,350
+throughout the project process and my learnings from it um completely basically from we didn't
+
+331
+00:38:59,350 --> 00:39:05,270
+have like besides okay for cto it's clear you built tech uh but for the rest of the team sort
+
+332
+00:39:05,270 --> 00:39:09,110
+of okay who is going to be the customer facing person who is going to take care of operations
+
+333
+00:39:09,110 --> 00:39:14,550
+etc i think this sort of happened like more naturally also by seeing okay what do i like
+
+334
+00:39:14,550 --> 00:39:19,940
+doing what i'm good at doing and in the end we should always enable our team members to do
+
+335
+00:39:19,940 --> 00:39:26,170
+what they're best at not work and it's an area basically where they should get better more like
+
+336
+00:39:26,170 --> 00:39:34,380
+okay we have to find who's good at what and then uh make that um like separation um so yeah i mean
+
+337
+00:39:34,380 --> 00:39:41,490
+now it's been like a year basically and i would say now it's like okay more set our roles what's
+
+338
+00:39:41,490 --> 00:39:47,650
+basically completely my responsibility what's my co-founders responsibility etc and i would say
+
+339
+00:39:47,650 --> 00:39:54,020
+like biggest also like learning is um you have to also be able to delegate that's why you have
+
+340
+00:39:54,020 --> 00:40:00,040
+the funding you have to hire people you have to give some of your tasks to the people you hired
+
+341
+00:40:00,040 --> 00:40:06,680
+and for that you have to also like have this like super clear look on all company specific tasks and
+
+342
+00:40:07,880 --> 00:40:15,080
+be able to delegate you shouldn't be doing some things and um and at the same time always have to
+
+343
+00:40:15,080 --> 00:40:21,240
+like pay attention to making employees happy obviously why are people joining a startup also
+
+344
+00:40:21,240 --> 00:40:25,640
+because they want to learn maybe they want to found something themselves so you cannot just
+
+345
+00:40:25,640 --> 00:40:30,760
+sort of task them with what is you know to be done at hand but also give them the opportunity to grow
+
+346
+00:40:30,760 --> 00:40:39,490
+to expand their skill set and so on and um take that's uh i would say also um like concept
+
+347
+00:40:39,490 --> 00:41:29,210
+uh close to heart um so in general the question was basically uh if when starting out we already
+
+348
+00:41:29,210 --> 00:41:34,730
+had this like specific focus on mind etc um and how much like the feedback we got from our like
+
+349
+00:41:34,730 --> 00:41:42,380
+discovery calls etc affected this uh journey obviously we had no idea we most of the stuff
+
+350
+00:41:42,380 --> 00:41:47,740
+we're currently doing also we didn't even have an idea they existed so it was like you know like a
+
+351
+00:41:47,740 --> 00:41:54,940
+bit like sherlock holmes type you talk to someone you um you ask them questions you try to dig as
+
+352
+00:41:54,940 --> 00:42:00,860
+deep as possible so is this really a problem etc give me an example and so on and so forth
+
+353
+00:42:01,820 --> 00:42:07,800
+and then it matures throughout the process and for us also i mean we don't come from construction so
+
+354
+00:42:07,800 --> 00:42:14,200
+i couldn't say damn this bid leveling uh workflow we have to automate um so we could only do it
+
+355
+00:42:14,200 --> 00:42:20,680
+through the uh discovery calls we had and they had like major also influence on how the product ended
+
+356
+00:42:20,680 --> 00:42:25,900
+up being but of course in that process you have to also pay attention not to take let's say one
+
+357
+00:42:25,900 --> 00:42:32,790
+person's feedback like so heavily you have to really look at like the data look at all the
+
+358
+00:42:32,790 --> 00:42:37,470
+people you talk to etc you know decide whose opinion you should really take into account and
+
+359
+00:42:37,470 --> 00:42:43,380
+so on and make sure you're building something that would be wanted by many and not just one or two
+
+360
+00:42:43,380 --> 00:43:06,020
+very very niche companies um but yeah uh so the question is uh yeah our experience with that data
+
+361
+00:43:06,020 --> 00:43:14,660
+regulations uh german bureaucracy etc yeah i mean even let's say we haven't signed a contract yet
+
+362
+00:43:14,660 --> 00:43:20,410
+and so on we i mean in our sales process we usually do okay discovery call and then if there's a fit
+
+363
+00:43:20,410 --> 00:43:25,750
+we do okay we do we will do a proof of concept so for free we sign an nda you send us your documents
+
+364
+00:43:25,750 --> 00:43:29,750
+run them through our like product and you see the results and if it's a past project they already
+
+365
+00:43:29,750 --> 00:43:35,810
+have the results for perfect you compare if if it's the same maybe better then you know with our
+
+366
+00:43:35,810 --> 00:43:41,500
+product you could have done it in 10 15 minutes and even for that like poc obviously we are
+
+367
+00:43:41,500 --> 00:43:49,660
+sometimes getting like 20 like questions list or like data processing or uh where we host our uh
+
+368
+00:43:49,660 --> 00:43:57,580
+like uh software and so like every single thing you can think of and um until now not never ever
+
+369
+00:43:57,580 --> 00:44:03,740
+it failed and we also don't even have like iso certification we have like gdpr which is like
+
+370
+00:44:03,740 --> 00:44:10,250
+self-test but um and most of the basically information we're providing is just basically our
+
+371
+00:44:10,250 --> 00:44:16,650
+like tests or like organization our infrastructure but there doesn't exist a certification yet um
+
+372
+00:44:16,650 --> 00:44:23,410
+and we were also like pushing it a bit uh to the future because uh we were like these let's say
+
+373
+00:44:23,410 --> 00:44:30,610
+iso costs like 8k a year to get certified basically money you just throw out um and
+
+374
+00:44:30,610 --> 00:44:35,950
+we were like saying okay only in the time where it would be really stopping a deal we would be
+
+375
+00:44:35,950 --> 00:44:40,590
+stopping a customer from like buying us then we do and then in one month we can somehow get this
+
+376
+00:44:40,590 --> 00:44:46,110
+you know we can squeeze in there like a lot of like solutions like vanta etc you can get it under
+
+377
+00:44:46,110 --> 00:44:51,550
+one month so we pushed it and until now we would we were basically just like giving our answers
+
+378
+00:44:51,550 --> 00:44:58,390
+um and this was um like satisfactory but in general always you get the question um but still
+
+379
+00:44:58,390 --> 00:45:02,310
+if you have a couple customers names and then you're like name name dropping yeah we're also
+
+380
+00:45:02,310 --> 00:45:10,230
+working with that and so on and it's just some like formal then requirements they're like checking
+
+381
+00:45:10,230 --> 00:45:28,420
+and then it's good to go the question was if our first customers had to pay for our product or it
+
+382
+00:45:28,420 --> 00:45:34,610
+was like free with the contract management they didn't pay and i think we were also not mature
+
+383
+00:45:34,610 --> 00:45:42,020
+enough like we didn't have the guts yet to say look this is 30k um so also as founders we had
+
+384
+00:45:42,020 --> 00:45:47,780
+to learn to charge and basically be cold-hearted when saying the price but with when we once we
+
+385
+00:45:47,780 --> 00:46:07,980
+we pivoted always paid and our licenses are also like 30 40 K a year the
+
+386
+00:46:07,980 --> 00:46:14,740
+question is what we paid attention to when we were like fundraising etc and
+
+387
+00:46:14,740 --> 00:46:19,960
+advice on like how to kick off fundraising in general so pre-seed in
+
+388
+00:46:19,960 --> 00:46:23,820
+general is all about the founders so in general no one really cares about the
+
+389
+00:46:23,820 --> 00:46:28,100
+product you have some slides explaining okay I do this and that they care
+
+390
+00:46:28,100 --> 00:46:31,300
+somewhat about the market okay is it big enough you know it would that be a
+
+391
+00:46:31,300 --> 00:46:36,660
+entry case but in general they just look at the founder's slide okay where did you work before
+
+392
+00:46:36,660 --> 00:46:41,620
+what's your you know learning curve in life in general like how are you in comparison to your
+
+393
+00:46:41,620 --> 00:46:46,740
+peers because then they can expect okay if you are like so much far ahead then we can expect this
+
+394
+00:46:46,740 --> 00:46:51,700
+growth in the coming years and what might have come basically from the company from you um this
+
+395
+00:46:51,700 --> 00:46:56,740
+is like the most important thing they're looking at and a little bit of also charisma a little bit
+
+396
+00:46:56,740 --> 00:47:02,580
+of okay i know what i'm talking about i'm like willing to work i'm uh i i'm like you know
+
+397
+00:47:02,580 --> 00:47:09,440
+competent i'm like self uh self-aware i'm confident and this energy you have to like really bring
+
+398
+00:47:09,440 --> 00:47:15,290
+and besides that pitch deck you know no one really cares about and also like it's just you know
+
+399
+00:47:16,090 --> 00:47:20,730
+in general you don't even let's say i could create a pitch deck to get the investment pitch deck is
+
+400
+00:47:20,730 --> 00:47:26,250
+only an interest creator that is sent to like investors to take a first call with you and then
+
+401
+00:47:26,250 --> 00:47:32,050
+if there is somewhat interest it's all on you anyways um and so you just have to have like a
+
+402
+00:47:32,050 --> 00:47:36,920
+story about yourself about the company where you originated from where you want to go where you
+
+403
+00:47:36,920 --> 00:47:44,990
+think you could go um and sort of have some sort of an idea of like how the business could work
+
+404
+00:47:44,990 --> 00:47:51,590
+um but i would say in the first place the most important thing is just getting a team that is
+
+405
+00:47:51,590 --> 00:47:58,960
+know good in uh different areas like complete team strong profiles maybe also strong like fit
+
+406
+00:47:58,960 --> 00:48:26,970
+to the market you're building in and that should work spoken a little bit about events in the
+
+407
+00:48:26,970 --> 00:48:32,900
+entrepreneurial process and i would be curious if your ability to share with us how do you deal with
+
+408
+00:48:32,900 --> 00:48:42,060
+this how do you manage to turn negative feedback a fat bag into something positive okay the question
+
+409
+00:48:42,060 --> 00:48:49,140
+is about emotion so how uh do i like feel as a founder um basically dealing with like setbacks
+
+410
+00:48:49,140 --> 00:48:58,110
+failures etc and in general you know the emotional uh well-being of me and my co-founders um i mean
+
+411
+00:48:58,110 --> 00:49:02,550
+i think also like coming from like sports backgrounds i mean you already you always know
+
+412
+00:49:02,550 --> 00:49:08,180
+you know some failures are part of winning so you have to lose sometimes to learn more and
+
+413
+00:49:08,180 --> 00:49:16,090
+uh improve on yourself to um get better etc and in the end what counts is the end result you know
+
+414
+00:49:16,090 --> 00:49:21,550
+no like one tournament is like end game but you want to be better every year maybe go to like
+
+415
+00:49:21,550 --> 00:49:28,390
+better tournaments etc etc so really looking at things as like this journey um is like super
+
+416
+00:49:28,390 --> 00:49:33,090
+helpful and i would say this also helps me a lot because like the amount of time where you feel
+
+417
+00:49:33,090 --> 00:49:41,970
+like really bad it's like super often um because one day is like going well the other day not so
+
+418
+00:49:41,970 --> 00:49:48,160
+well and you have to be able to like push it um and I think you know with fundraising also the
+
+419
+00:49:48,160 --> 00:49:55,700
+the usual sort of like process is that for like a month you have no no no no no but you have to
+
+420
+00:49:55,700 --> 00:50:01,140
+just keep in like in the back of your mind like you just need one yes and then your round is full
+
+421
+00:50:01,140 --> 00:50:08,560
+um so i think in the end this is like for us like the coping mechanism that's always thinking we
+
+422
+00:50:08,560 --> 00:50:14,280
+just need a couple of yeses we just have to make something work and until that point the nose the
+
+423
+00:50:14,280 --> 00:50:22,140
+setbacks etc are important um because you know it's it's like a marathon it's not this like
+
+424
+00:50:22,140 --> 00:50:29,680
+sprint we are making it's um gonna maybe go for years etc and you have also a lot of like
+
+425
+00:50:29,680 --> 00:50:36,460
+software companies examples who were completely failing failing the first three years and then
+
+426
+00:50:36,460 --> 00:50:43,060
+couple of pivots and in the end a big success so i think just always reminding us on the horizon
+
+427
+00:50:43,060 --> 00:50:51,390
+you know um things will get better maybe even like better than right now etc um and just like dealing
+
+428
+00:50:51,390 --> 00:51:22,990
+dealing with it um i my father is like a custom shirt maker like he has a shop in istanbul and
+
+429
+00:51:22,990 --> 00:51:27,470
+And I think always, like, growing up, I, like, saw him, like, also small entrepreneur.
+
+430
+00:51:27,890 --> 00:51:29,250
+He had his own business, et cetera.
+
+431
+00:51:29,250 --> 00:51:35,500
+And just, like, growing up, I thought, okay, I really want to, like, do the same, but maybe in, like, a software space.
+
+432
+00:51:35,560 --> 00:51:38,080
+And that's also why I came to TUM out of all unis.
+
+433
+00:51:39,330 --> 00:51:46,170
+And my sort of, like, force behind all of this, I think I can do more.
+
+434
+00:51:46,590 --> 00:51:50,050
+I can do more than, you know, a job, like, being employed somewhere.
+
+435
+00:51:50,290 --> 00:51:51,350
+I want to do more.
+
+436
+00:51:52,850 --> 00:51:59,820
+and i think it's just also super exciting to be like part of some kind of like a technological
+
+437
+00:51:59,820 --> 00:52:08,960
+change in the world um and i just like the ecosystem also always young people super fun
+
+438
+00:52:08,960 --> 00:52:15,520
+you work with your best friends in the team you know i don't have old colleagues or like bosses
+
+439
+00:52:15,520 --> 00:52:21,200
+around like a bunch of friends you're building with um i think that's also what sort of gives
+
+440
+00:52:21,200 --> 00:52:40,770
+your energy constantly um yeah um so questions about like time commitment in general and startup
+
+441
+00:52:40,770 --> 00:52:49,600
+um i think in the first few months it was like every day sort of like no life balance at all
+
+442
+00:52:49,600 --> 00:52:56,730
+like we were doing nothing besides just in the off being in the office and building um and then
+
+443
+00:52:56,730 --> 00:53:02,190
+realize more and more okay actually we have to take some of the time off uh consciously so right
+
+444
+00:53:02,190 --> 00:53:10,430
+now we do like 996 so we have like saturdays off and the rest basically in the office but again
+
+445
+00:53:10,430 --> 00:53:16,590
+like you're working with your friends like you know it's it's fun it's i would say it's it's not
+
+446
+00:53:16,590 --> 00:53:24,200
+so like hard to do if you like the people you're working with and the industry and like the product
+
+447
+00:53:24,200 --> 00:53:31,580
+you're working with etc um but in general also you have to like constantly think um i think a lot of
+
+448
+00:53:31,580 --> 00:53:35,880
+startups have these like waves there are certain periods where you don't have much work you know
+
+449
+00:53:35,880 --> 00:53:41,660
+they are like discovering some like spaces like you're thinking about like next steps etc where
+
+450
+00:53:41,660 --> 00:53:46,240
+you should take more time off to be able to reflect and there are some times where it's like
+
+451
+00:53:46,240 --> 00:53:53,460
+pure crunch time you should just stay up late sales calls calls calls etc and it's also important
+
+452
+00:53:53,460 --> 00:53:59,400
+to then like consciously then be in realization okay maybe we're in like the let's say lower
+
+453
+00:53:59,400 --> 00:54:07,280
+um like intensity phases and be able to you know go back rest a little bit and um you know take
+
+454
+00:54:07,280 --> 00:54:33,350
+take care of yourself so the question is like how we sort of make a distinction between being
+
+455
+00:54:33,350 --> 00:54:38,590
+friends and also being founders you know professionally um i mean in the end we are
+
+456
+00:54:38,590 --> 00:54:44,230
+all responsible for the success of the startups and startup and we are like responsible to one
+
+457
+00:54:44,230 --> 00:54:50,920
+another so we also have to take this make each one of us accountable for the
+
+458
+00:54:50,920 --> 00:54:55,780
+areas they're responsible for and for that to be able to do that everyone has
+
+459
+00:54:55,780 --> 00:55:02,020
+like success metrics you know for me I'm responsible for GTM like like contacts
+
+460
+00:55:02,020 --> 00:55:05,500
+is that your first you know getting the top of the funnel as like biggest
+
+461
+00:55:05,500 --> 00:55:10,600
+possible and let's say my co-founder Leon he has to close deals he is like
+
+462
+00:55:10,600 --> 00:55:15,360
+also native german and so on like that region obviously he is the most like custom facing role
+
+463
+00:55:15,360 --> 00:55:22,670
+so he has to close deals and for trum it's code software are we meeting custom requirements
+
+464
+00:55:22,670 --> 00:55:29,030
+how is customer success going from like product manager uh perspective etc and we have these like
+
+465
+00:55:29,030 --> 00:55:34,550
+success metrics i'm also reporting every week you know to one another um so what happened this week
+
+466
+00:55:34,550 --> 00:55:41,450
+how many cold calls were made how many were converted to discovery calls etc etc and then
+
+467
+00:55:41,450 --> 00:55:48,090
+you can like very easily ask ask one another why is this number 100 less than last week are there
+
+468
+00:55:48,090 --> 00:55:53,950
+like any specific reasons for that etc so i think the most important thing is just defining those
+
+469
+00:55:53,950 --> 00:56:00,840
+metrics per per founder and then making sure everyone is accountable for their own metrics
+
+470
+00:56:00,840 --> 00:56:24,140
+the question is regarding the equity split so it was like it was equal etc how do we like decide
+
+471
+00:56:24,140 --> 00:56:30,990
+on that it was equal it's like like it doesn't make sense to say i should be getting like five
+
+472
+00:56:30,990 --> 00:56:36,270
+percent more and then like completely ruin the dynamics better so if you all started you know
+
+473
+00:56:36,270 --> 00:56:42,090
+pretty much same time like built the idea together equal everyone gets the same amount
+
+474
+00:56:42,090 --> 00:56:48,630
+and it was like I don't know self-explanatory so we didn't really even discuss this we were like
+
+475
+00:56:48,630 --> 00:57:39,260
+of course it's cool yeah the question is how I applied my basically learnings from TUM like TUM
+
+476
+00:57:39,260 --> 00:57:47,010
+into the startup like building I would say maybe there are some classes like you know entrepreneurship
+
+477
+00:57:47,010 --> 00:57:53,690
+etc which are like super relevant because you know you learn about certain terms etc like it's just
+
+478
+00:57:53,690 --> 00:57:59,900
+You have to know them, but things like operations research, I mean, hardly.
+
+479
+00:58:07,970 --> 00:58:26,090
+But, of course, I mean, what's good about TUM is that there are also a lot of, like, practical courses, you know, where you listen to, let's say, like, people from the industry, or you have to do, you know, project studies, work, and startups, and I would say the most value was from some lectures where I learned the terms,
+
+480
+00:58:26,090 --> 00:58:32,530
+and then also to giving the flexibility to also work part-time uh on the side you know you can
+
+481
+00:58:32,530 --> 00:58:37,310
+be a working student you can do internships a lot more freely than let's say in comparison to
+
+482
+00:58:37,310 --> 00:58:45,380
+u.s universities um so most learning still came from i think this like practical side of things
+
+483
+00:58:45,380 --> 00:59:07,240
+um the question is uh once we got like a vc on board how much pressure they put on us
+
+484
+00:59:07,240 --> 00:59:14,940
+um very little and i think it's also like a sign of a good and bad vc it doesn't do anyone good
+
+485
+00:59:14,940 --> 00:59:20,580
+if you put like so much pressure on the founder we're all like doing our best um and obviously
+
+486
+00:59:20,580 --> 00:59:25,840
+you have to show that you're you know pushing things forward you know you're thinking thinking
+
+487
+00:59:25,840 --> 00:59:31,830
+about different directions etc you just have to give that basic impression that you know you are
+
+488
+00:59:31,830 --> 00:59:38,410
+in full control right now and let's say even if it's not you know booming at this point um and
+
+489
+00:59:38,410 --> 00:59:43,220
+for us it was the same they they were like super understanding and also one day once they invested
+
+490
+00:59:43,220 --> 00:59:48,420
+like the email we got the term sheet where we're basically saying we know you're not there yet so
+
+491
+00:59:48,420 --> 00:59:53,520
+we want to be that partner we want to you know figure out things uh together and then move the
+
+492
+00:59:53,520 --> 00:59:59,750
+company to the next stage um and i would say these are the best kind of investors not you know
+
+493
+00:59:59,750 --> 01:00:05,450
+investors that who check with you every day so what's with ARR what is with that and so on you
+
+494
+01:00:05,450 --> 01:00:11,210
+are the founder you are the main responsible for your business and then you have like board
+
+495
+01:00:11,210 --> 01:00:16,450
+meetings where you go more in detail about your operations about sales etc but the rest of the
+
+496
+01:00:16,450 --> 01:00:22,890
+building is like solely your job and they mostly shouldn't intervene with that which is then you
+
+497
+01:00:22,890 --> 01:00:51,030
+know affecting you badly the question is how like being an immigrant sort of affected the like
+
+498
+01:00:51,030 --> 01:00:56,610
+founding journey in general and on the bureaucracy side like super complicated if we didn't have a
+
+499
+01:00:56,610 --> 01:01:02,230
+German co-founder like super hard to found GmbH you can't even become like managing director of
+
+500
+01:01:02,230 --> 01:01:11,170
+your own gear and so on like many many hurdles and I think also you know you have to also think
+
+501
+01:01:11,170 --> 01:01:17,850
+the industry you're selling into let's say in construction duh yeah we need a German co-founder
+
+502
+01:01:17,850 --> 01:01:25,390
+like if we hadn't had one like no way we would have like customers etc you you still need someone
+
+503
+01:01:25,390 --> 01:01:30,670
+like from from that country and someone who speaks their language and someone who understands
+
+504
+01:01:30,670 --> 01:01:36,310
+um so we were like very lucky to have that I think if we hadn't had that that's that this would have
+
+505
+01:01:36,310 --> 01:01:43,240
+been like very hard um but in general also like the journey in general nothing negative I think
+
+506
+01:01:43,240 --> 01:01:47,800
+like Munich also like Germany you know Berlin like all the startup hubs are quite international
+
+507
+01:01:47,800 --> 01:01:55,790
+you have a lot of immigrant founders as well and yeah I would say quite a positive environment to
+
+508
+01:01:55,790 --> 01:02:22,700
+be in but let me just quickly say how impressed I am about the questions that you've asked because
+
+509
+01:02:22,700 --> 01:02:29,710
+many of the concepts you already know a lot about managing the co-founding equity splits
+
+510
+01:02:29,710 --> 01:02:36,250
+dealing with investors getting access to resources these are all topics that we'll still be covering
+
+511
+01:02:36,250 --> 01:02:42,000
+so you already have given us some insight you already seem to be really curious about them
+
+512
+01:02:42,000 --> 01:02:48,620
+so i think that's the best free condition to continue our journey but i think now it's like
+
+513
+01:02:48,620 --> 01:03:01,230
+the last chance to answer any questions anything you're curious about i don't really know because
+
+514
+01:03:01,230 --> 01:03:08,730
+sometimes people just need like this one last chance time to raise their hand they're always
+
+515
+01:03:08,730 --> 01:03:26,120
+patient patients i think now we can all join me in thanking you not just for the insightful
+
+516
+01:03:26,950 --> 01:03:33,690
+presentation that you gave or what you told us about your journey but also your openness
+
+517
+01:03:33,690 --> 01:03:39,650
+right and sharing every personal detail that perhaps everybody's always curious about
+
+518
+01:03:39,650 --> 01:03:45,370
+normally don't get access to this so thank you so much they're a fantastic presentation
+
+519
+01:03:45,370 --> 01:04:02,550
+and from one highlight to the next tomorrow again we all have guests completely different
+
+520
+01:04:03,290 --> 01:04:09,660
+we go from construction beauty i'll be very curious

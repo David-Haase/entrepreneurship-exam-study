@@ -1,7 +1,7 @@
 import { isProgressQuestion, isUnscored, questionFormat, type BankIndex } from "./bank.ts";
 import { setSampleFeedback } from "./card.ts";
 import { bankIdentity } from "./fingerprint.ts";
-import type { CourseLabels } from "./labels.ts";
+import { historyResultLabel, type CourseLabels } from "./labels.ts";
 import { currentKey, scopedQuestions } from "./queue.ts";
 import { nextStamp } from "./records.ts";
 import {
@@ -14,7 +14,7 @@ import {
   type SeenAttemptOptions
 } from "./scheduling.ts";
 import { addRetry, advance, canReviewAgain, currentSession, type ActiveCard, type PrepareEnv } from "./session.ts";
-import { primarySlide, resolveCitations } from "./sources.ts";
+import { assistedSourceFor, hasTranscriptSource, previewSourceKind, resolveCitations } from "./sources.ts";
 import type {
   FocusTarget,
   Question,
@@ -30,6 +30,7 @@ export type StudyAction =
   | { readonly type: "answer"; readonly selected: number | null }
   | { readonly type: "peek-slide" }
   | { readonly type: "hide-slide" }
+  | { readonly type: "transcript-opened"; readonly questionId: string }
   | { readonly type: "reveal-response"; readonly response: string }
   | { readonly type: "self-rate"; readonly rating: "easy" | "hard" }
   | { readonly type: "review-again" }
@@ -132,7 +133,11 @@ function finishAssistedAttempt(
     }
   }
   study.records[question.id] = record;
-  session.feedback = { title: "Practiced with slide", assisted: true, schedule };
+  session.feedback = {
+    title: historyResultLabel(record, assistedSourceFor(question, context.course)),
+    assisted: true,
+    schedule
+  };
   setSampleFeedback(session, sampleNumber);
   return { kind: "changed", focus: "feedback-title", sync: true };
 }
@@ -187,6 +192,7 @@ function applyAnswer(study: StudyState, context: StudyActionContext, selected: n
   session.selected = selected;
   const assisted = finishAssistedAttempt(study, context, target);
   if (assisted) return assisted;
+  session.openPeekId = null;
   if (isUnscored(question)) return applyUnscoredAnswer(study, context, target);
   return applyGradedAnswer(study, context, { ...target, selected });
 }
@@ -196,10 +202,25 @@ function applyPeekSlide(study: StudyState, context: StudyActionContext): ActionO
   if (!target || target.session.feedback) return ignored;
   const { question, session, entry } = target;
   const citations = resolveCitations(question, context.course, false);
-  if (primarySlide(citations) === null) return applyAnswer(study, context, null);
-  study.pendingPeeks[entry.id] = true;
+  const sourceKind = previewSourceKind(citations);
+  if (sourceKind === null) return applyAnswer(study, context, null);
+  if (sourceKind !== "transcript") study.pendingPeeks[entry.id] = true;
   session.openPeekId = entry.id;
   return { kind: "changed", focus: "hide-slide", sync: false };
+}
+
+function applyTranscriptOpened(study: StudyState, context: StudyActionContext, questionId: string): ActionOutcome {
+  const target = displayedTarget(study, context);
+  if (!target || target.entry.id !== questionId || target.session.openPeekId !== questionId) return ignored;
+  if (
+    target.session.feedback ||
+    !hasTranscriptSource(target.question, context.course) ||
+    study.pendingPeeks[questionId]
+  ) {
+    return ignored;
+  }
+  study.pendingPeeks[questionId] = true;
+  return { kind: "changed", sync: false };
 }
 
 function applyHideSlide(study: StudyState, context: StudyActionContext): ActionOutcome {
@@ -334,6 +355,7 @@ const studyHandlers: StudyHandlers = {
   answer: (study, context, action) => applyAnswer(study, context, action.selected),
   "peek-slide": applyPeekSlide,
   "hide-slide": applyHideSlide,
+  "transcript-opened": (study, context, action) => applyTranscriptOpened(study, context, action.questionId),
   "reveal-response": (study, context, action) => applyRevealResponse(study, context, action.response),
   "self-rate": (study, context, action) => applySelfRate(study, context, action.rating),
   "review-again": applyReviewAgain,

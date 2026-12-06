@@ -103,7 +103,9 @@ const sync = createSyncClient({
   }
 });
 
-const slides = createSlideUi(dom);
+const slides = createSlideUi(dom, questionId => {
+  controller.dispatch({ type: "transcript-opened", questionId });
+});
 const cardHost = createStudyCardHost(dom, slides, course);
 const controller = createStudyController({
   store,

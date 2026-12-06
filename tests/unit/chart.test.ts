@@ -13,10 +13,7 @@ test("buildRecallTrend chooses today only when today is the sole day with attemp
   assert.equal(empty.view, "week");
   assert.equal(empty.series.length, 7);
   assert.equal(empty.recentAttempts, 0);
-  assert.equal(
-    selectedDetailText(empty, ""),
-    "The timeline starts with your first multiple-choice answer without slides."
-  );
+  assert.equal(selectedDetailText(empty, ""), "The timeline starts with your first unassisted multiple-choice answer.");
 
   const todayOnlyRecords: Record<string, ProgressRecord> = {
     Q1: { firstRecallByDay: { [today]: [at(10, 0), true] } },

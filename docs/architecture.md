@@ -10,7 +10,7 @@ content/
     questions.json                   question bank; fingerprinted, see contract below
     scenario-variants.json           alternative wordings, served as /variants_patch.json
     course.json                      lecture names, papers, exam date
-    public/                          served unchanged: assets/ slides/ papers/ slide-previews/
+    public/                          served unchanged: assets/ slides/ papers/ slide-previews/ transcripts/
 src/
   client/                            browser app, built by Vite
     index.html                       app markup
@@ -84,7 +84,7 @@ Follow the [release runbook](deployment.md) when changing these contracts.
 - **Bank fingerprint.** The browser's bank identity uses FNV-1a over the stable-stringified bank. Question signatures hash `{ id, question }`. A changed question loses its progress unless the release migrates it. The network release revision is the first 16 hex digits of SHA-256 over compact bank JSON with the `revision` field omitted. The build compares it with the small metadata used by the browser and adapters.
 - **Storage names.** All `tum-entrepreneurship-*` keys in localStorage and sessionStorage, the S3 key layout and the key-derivation salt.
 - **Protocol.** Reads remain available with a valid key. A write requires the current progress version and course release revision on every bank. The active bank ID selects the storage slot. A stale write returns 410 and the app asks the user to reload (D15). Browser sync, the write API and saved documents share one wire decoder. One-time converters run offline or during an approved migration and stay outside the deployed application.
-- **URLs.** `/`, `/questions.json`, `/variants_patch.json`, `/assets/*`, `/slides/*`, `/papers/*`, `/slide-previews/*`, `/api/progress`.
+- **URLs.** `/`, `/questions.json`, `/variants_patch.json`, `/assets/*`, `/slides/*`, `/papers/*`, `/slide-previews/*`, `/transcripts/*`, `/api/progress`.
 
 ## Build output
 
