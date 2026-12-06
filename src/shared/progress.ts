@@ -9,7 +9,7 @@ export const currentProgressVersion = "7";
  * The main bank of this release: all writes need this revision. Kept here rather than read from questions.json,
  * which would put the whole bank into the Netlify function; `tests/content/bank.test.ts` pins it to questions.json.
  */
-export const currentBank = { id: "tum-entrepreneurship-study-ws2627-reviewed", revision: "efac41363b7769e8" } as const;
+export const currentBank = { id: "tum-entrepreneurship-study-ws2627-reviewed", revision: "bf14acf322ed251e" } as const;
 
 export function isCurrentProgressRelease(version: unknown, bankRevision: unknown): boolean {
   return version === currentProgressVersion && bankRevision === currentBank.revision;

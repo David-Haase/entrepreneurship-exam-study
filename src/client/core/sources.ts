@@ -1,7 +1,14 @@
 import { selectReferenceSlide } from "../../shared/reference-slide.ts";
 import type { TranscriptReference } from "../../shared/transcript.ts";
 import { sourcePath } from "./bank.ts";
-import { adaptedOriginText, lectureDisplayName, originText, paperDisplayName, type CourseLabels } from "./labels.ts";
+import {
+  adaptedOriginText,
+  lectureDisplayName,
+  originText,
+  paperDisplayName,
+  type AssistedSource,
+  type CourseLabels
+} from "./labels.ts";
 import type { Question } from "./types.ts";
 
 export interface SourceLink {
@@ -88,9 +95,17 @@ function resolveContext(question: Question): SourceLink | null {
   return { label, href: question.contextUrl };
 }
 
-function resolveTranscript(question: Question, course: CourseSources): TranscriptReference | null {
+function resolveTranscript(question: Question, course: Pick<CourseLabels, "sourceFiles">): TranscriptReference | null {
   const file = course.sourceFiles.transcripts?.[String(question.lecture)];
   return question.transcript && file ? { file, ...question.transcript } : null;
+}
+
+export function hasTranscriptSource(question: Question, course: Pick<CourseLabels, "sourceFiles">): boolean {
+  return resolveTranscript(question, course) !== null;
+}
+
+export function assistedSourceFor(question: Question, course: Pick<CourseLabels, "sourceFiles">): AssistedSource {
+  return hasTranscriptSource(question, course) ? "transcript" : "slide";
 }
 
 export function resolveCitations(question: Question, course: CourseSources, adaptedExam: boolean): Citations {
@@ -117,8 +132,9 @@ export function primarySlide(citations: Citations): SourceLink | null {
   });
 }
 
-export function hasPreviewSource(citations: Citations): boolean {
-  return citations.transcript !== undefined || primarySlide(citations) !== null;
+export function previewSourceKind(citations: Citations): AssistedSource | null {
+  if (citations.transcript !== undefined) return "transcript";
+  return primarySlide(citations) !== null ? "slide" : null;
 }
 
 export function slidePreviewAsset(href: string | null | undefined): SlidePreviewAsset | null {

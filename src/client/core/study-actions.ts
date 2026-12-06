@@ -14,7 +14,7 @@ import {
   type SeenAttemptOptions
 } from "./scheduling.ts";
 import { addRetry, advance, canReviewAgain, currentSession, type ActiveCard, type PrepareEnv } from "./session.ts";
-import { hasPreviewSource, resolveCitations } from "./sources.ts";
+import { assistedSourceFor, hasTranscriptSource, previewSourceKind, resolveCitations } from "./sources.ts";
 import type {
   FocusTarget,
   Question,
@@ -133,7 +133,11 @@ function finishAssistedAttempt(
     }
   }
   study.records[question.id] = record;
-  session.feedback = { title: historyResultLabel(record, question.kind), assisted: true, schedule };
+  session.feedback = {
+    title: historyResultLabel(record, assistedSourceFor(question, context.course)),
+    assisted: true,
+    schedule
+  };
   setSampleFeedback(session, sampleNumber);
   return { kind: "changed", focus: "feedback-title", sync: true };
 }
@@ -188,7 +192,7 @@ function applyAnswer(study: StudyState, context: StudyActionContext, selected: n
   session.selected = selected;
   const assisted = finishAssistedAttempt(study, context, target);
   if (assisted) return assisted;
-  if (question.transcript) session.openPeekId = null;
+  session.openPeekId = null;
   if (isUnscored(question)) return applyUnscoredAnswer(study, context, target);
   return applyGradedAnswer(study, context, { ...target, selected });
 }
@@ -198,8 +202,9 @@ function applyPeekSlide(study: StudyState, context: StudyActionContext): ActionO
   if (!target || target.session.feedback) return ignored;
   const { question, session, entry } = target;
   const citations = resolveCitations(question, context.course, false);
-  if (!hasPreviewSource(citations)) return applyAnswer(study, context, null);
-  if (!citations.transcript) study.pendingPeeks[entry.id] = true;
+  const sourceKind = previewSourceKind(citations);
+  if (sourceKind === null) return applyAnswer(study, context, null);
+  if (sourceKind !== "transcript") study.pendingPeeks[entry.id] = true;
   session.openPeekId = entry.id;
   return { kind: "changed", focus: "hide-slide", sync: false };
 }
@@ -207,7 +212,13 @@ function applyPeekSlide(study: StudyState, context: StudyActionContext): ActionO
 function applyTranscriptOpened(study: StudyState, context: StudyActionContext, questionId: string): ActionOutcome {
   const target = displayedTarget(study, context);
   if (!target || target.entry.id !== questionId || target.session.openPeekId !== questionId) return ignored;
-  if (target.session.feedback || !target.question.transcript || study.pendingPeeks[questionId]) return ignored;
+  if (
+    target.session.feedback ||
+    !hasTranscriptSource(target.question, context.course) ||
+    study.pendingPeeks[questionId]
+  ) {
+    return ignored;
+  }
   study.pendingPeeks[questionId] = true;
   return { kind: "changed", sync: false };
 }

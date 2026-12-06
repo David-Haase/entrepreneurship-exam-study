@@ -41,7 +41,26 @@ interface HostState {
   mounted: MountedCard | null;
 }
 
+function sameUnansweredChoices(previous: CardView | null, next: CardView): boolean {
+  if (!previous || previous.answered || next.answered) return false;
+  if (previous.questionId !== next.questionId || previous.choicesHidden !== next.choicesHidden) return false;
+  if (previous.choices.length !== next.choices.length) return false;
+  return previous.choices.every((item, index) => {
+    const candidate = next.choices[index];
+    return (
+      candidate !== undefined &&
+      item.index === candidate.index &&
+      item.position === candidate.position &&
+      item.keyLabel === candidate.keyLabel &&
+      item.text === candidate.text &&
+      item.state === candidate.state &&
+      item.statusLabel === candidate.statusLabel
+    );
+  });
+}
+
 function showCard(state: HostState, card: ActiveCard, view: RenderView): CardView {
+  const previous = state.mounted?.cardView ?? null;
   const cardView = selectCardView(card, {
     bank: view.bank,
     study: view.study,
@@ -51,7 +70,7 @@ function showCard(state: HostState, card: ActiveCard, view: RenderView): CardVie
   });
   state.mounted = { card, view, cardView };
   state.dom["question-view"].hidden = false;
-  renderCard(state.dom, cardView, state.slides);
+  renderCard(state.dom, cardView, state.slides, sameUnansweredChoices(previous, cardView));
   return cardView;
 }
 

@@ -11,6 +11,7 @@ import {
 } from "./labels.ts";
 import { compareLectures, lecturePage } from "./queue.ts";
 import { progressStatus, studyTotals, type ProgressStatus } from "./scheduling.ts";
+import { assistedSourceFor } from "./sources.ts";
 import type { HistorySort, Question, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
 
 export const historyStatusFilters = [
@@ -105,7 +106,7 @@ interface HistoryEntry {
   readonly nextReview: string;
 }
 
-type HistoryCourse = Pick<CourseLabels, "lectureNames" | "paperNames">;
+type HistoryCourse = Pick<CourseLabels, "lectureNames" | "paperNames" | "sourceFiles">;
 
 const reviewedMostRecently = (left: HistoryEntry, right: HistoryEntry) => right.reviewedAt - left.reviewedAt;
 
@@ -237,7 +238,7 @@ function historyRowDetail(entry: HistoryEntry, sort: HistorySort): { text: strin
 function toHistoryRow(
   entry: HistoryEntry,
   sort: HistorySort,
-  course: Pick<CourseLabels, "paperNames">
+  course: Pick<CourseLabels, "paperNames" | "sourceFiles">
 ): HistoryRowView {
   const { question, record, seen, status } = entry;
   const origin = originText(question, course);
@@ -248,7 +249,9 @@ function toHistoryRow(
     seen,
     status,
     statusLabel: progressStatusLabels[status],
-    originLabel: record?.lastResult ? `${origin} · ${historyResultLabel(record, question.kind)}` : origin,
+    originLabel: record?.lastResult
+      ? `${origin} · ${historyResultLabel(record, assistedSourceFor(question, course))}`
+      : origin,
     detailText: detail.text,
     detailTitle: detail.title
   };

@@ -8,10 +8,11 @@ import type {
   DeepReadonly,
   ProgressRecord,
   Question,
-  QuestionKind,
   ReviewResult,
   ReviewSettings
 } from "./types.ts";
+
+export type AssistedSource = "transcript" | "slide";
 
 export type CourseLabels = Pick<
   CourseMeta,
@@ -101,9 +102,9 @@ export function adaptedOriginText(question: Question, course: Pick<CourseLabels,
 
 export function historyResultLabel(
   record: DeepReadonly<Pick<ProgressRecord, "lastResult">>,
-  kind: QuestionKind
+  assistedSource: AssistedSource = "slide"
 ): string {
-  if (kind === "recording" && record.lastResult === "assisted") return "Practiced with transcript";
+  if (assistedSource === "transcript" && record.lastResult === "assisted") return "Practiced with transcript";
   return record.lastResult ? resultLabels[record.lastResult] : "Seen";
 }
 

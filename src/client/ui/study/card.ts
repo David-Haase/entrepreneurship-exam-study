@@ -127,7 +127,7 @@ function renderControls(dom: Dom, controls: CardControlsView): void {
   renderControlShortcuts(dom, controls);
 }
 
-export function renderCard(dom: Dom, view: CardView, slides: SlideUi): void {
+export function renderCard(dom: Dom, view: CardView, slides: SlideUi, preserveChoices = false): void {
   renderCardHeader(dom, view);
   renderCitations(dom, view.citations);
   renderCardStats(dom, view.stats);
@@ -135,10 +135,14 @@ export function renderCard(dom: Dom, view: CardView, slides: SlideUi): void {
   renderFigure(dom, view.figure);
   dom.choices.hidden = view.choicesHidden;
   dom["recall-box"].hidden = view.recallBoxHidden;
-  dom["recall-response"].value = view.draftText;
-  const doc = dom.choices.ownerDocument;
-  const choiceNodes = view.answered ? [] : view.choices.map(item => buildChoiceRow(doc, item, false));
-  dom.choices.replaceChildren(dom["choices-legend"], ...choiceNodes);
+  if (dom["recall-response"].value !== view.draftText) dom["recall-response"].value = view.draftText;
+  if (preserveChoices) {
+    renderChoiceShortcuts(dom, view.choices);
+  } else {
+    const doc = dom.choices.ownerDocument;
+    const choiceNodes = view.answered ? [] : view.choices.map(item => buildChoiceRow(doc, item, false));
+    dom.choices.replaceChildren(dom["choices-legend"], ...choiceNodes);
+  }
   renderControls(dom, view.controls);
   if (view.feedback) renderFeedback(dom, view.feedback);
   else clearFeedback(dom);

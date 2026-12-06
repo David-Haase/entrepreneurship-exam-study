@@ -261,7 +261,7 @@ const hasSlide = (question: Question) =>
   Boolean(question.page || question.slideSourcePage || question.additionalSlideSources?.length);
 
 function eligibleForSamples(question: Question | undefined): boolean {
-  if (!question) return false;
+  if (!question || question.kind === "recording") return false;
   const graded = question.answer !== null && !question.ungraded;
   const plain = !question.figure && !question.contextUrl;
   return hasSlide(question) && graded && plain && question.lecture > 0 && question.options.length === 4;

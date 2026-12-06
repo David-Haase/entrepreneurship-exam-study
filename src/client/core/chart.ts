@@ -254,8 +254,8 @@ function buildTrendMeta(view: ChartView, recentAttempts: number, recentCorrect: 
     },
     note:
       view === "today"
-        ? "Running accuracy by attempt. First multiple-choice tries without slides."
-        : "First multiple-choice try per card each day, without slides.",
+        ? "Running accuracy by attempt. First unassisted multiple-choice tries."
+        : "First unassisted multiple-choice try per card each day.",
     ariaLabel: isActivity ? "Daily study activity" : "Recall accuracy"
   };
 }
@@ -299,7 +299,7 @@ export function selectedDetailText(trend: RecallTrend, selectedKey: string): str
   if (matched) return matched.label;
   return trend.isActivity
     ? "No study activity recorded yet."
-    : "The timeline starts with your first multiple-choice answer without slides.";
+    : "The timeline starts with your first unassisted multiple-choice answer.";
 }
 
 function layoutActivityBars(

@@ -26,8 +26,12 @@ export function isTranscriptRange(value: unknown): value is TranscriptRange {
 }
 
 function subtitleSeconds(timestamp: string): number {
-  const [hours = 0, minutes = 0, seconds = 0] = timestamp.replace(",", ".").split(":").map(Number);
-  return hours * 3600 + minutes * 60 + seconds;
+  return (
+    Number(timestamp.slice(0, 2)) * 3600 +
+    Number(timestamp.slice(3, 5)) * 60 +
+    Number(timestamp.slice(6, 8)) +
+    Number(timestamp.slice(9, 12)) / 1000
+  );
 }
 
 export function parseTranscript(content: string): TranscriptCue[] {

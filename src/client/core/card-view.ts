@@ -16,7 +16,7 @@ import { recordedPractices } from "./records.ts";
 import { isUnseen, reviewRequested } from "./scheduling.ts";
 import type { ActiveCard } from "./session.ts";
 import { choiceShortcutKey } from "./shortcuts.ts";
-import { hasPreviewSource, resolveCitations, type Citations } from "./sources.ts";
+import { previewSourceKind, resolveCitations, type Citations } from "./sources.ts";
 import type {
   CardContext,
   DeepReadonly,
@@ -256,7 +256,7 @@ export function selectCardView(card: ActiveCard, options: CardViewOptions): Card
       { answered, selected: contextSelected(context), shortcuts: options.shortcuts }
     )
   );
-  const canPeek = !answered && hasPreviewSource(citations);
+  const peekSource = answered ? null : previewSourceKind(citations);
   const assisted = context.kind === "session" && options.study.pendingPeeks[question.id] === true;
   return {
     questionId: question.id,
@@ -282,8 +282,8 @@ export function selectCardView(card: ActiveCard, options: CardViewOptions): Card
     draftText: selectDraftText(card, options.study),
     controls: selectControls(card, options.study, {
       answered,
-      canPeek,
-      peekOpen: isPeekOpen(card, canPeek),
+      peekSource,
+      peekOpen: isPeekOpen(card, peekSource !== null),
       assisted,
       shortcuts: options.shortcuts
     }),

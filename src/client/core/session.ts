@@ -2,7 +2,7 @@ import type { BankIndex } from "./bank.ts";
 import { ensureOptionOrder, sampleQuestion, samplingEnabledFor, selectedOption, studySampleNumber } from "./card.ts";
 import { calendarDate, dayFormatter } from "./dates.ts";
 import { bankIdentity } from "./fingerprint.ts";
-import { historyResultLabel } from "./labels.ts";
+import { historyResultLabel, type CourseLabels } from "./labels.ts";
 import {
   availableInSession,
   createSessionItem,
@@ -18,6 +18,7 @@ import {
   type OrderOptions
 } from "./queue.ts";
 import { isDue, readyForStudy } from "./scheduling.ts";
+import { assistedSourceFor } from "./sources.ts";
 import type {
   CardContext,
   DeepReadonly,
@@ -318,8 +319,13 @@ export function preparePreviewStudy(
   };
 }
 
-export function createHistoryCard(question: Question, record: DeepReadonly<ProgressRecord>, day: string): ActiveCard {
-  const title = historyResultLabel(record, question.kind);
+export function createHistoryCard(
+  question: Question,
+  record: DeepReadonly<ProgressRecord>,
+  day: string,
+  course?: Pick<CourseLabels, "sourceFiles">
+): ActiveCard {
+  const title = historyResultLabel(record, course ? assistedSourceFor(question, course) : "slide");
   const schedule =
     !record.parked && record.due
       ? isDue(record, day)

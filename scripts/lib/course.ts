@@ -7,7 +7,6 @@ import type { Bank } from "../../src/client/core/types.ts";
 import { decodeCourseMeta, type CourseMeta } from "../../src/shared/course.ts";
 import { formatDecodeError } from "../../src/shared/decode.ts";
 import { currentBank } from "../../src/shared/progress.ts";
-import { transcriptPath } from "../../src/shared/transcript.ts";
 import { readJson } from "./json.ts";
 
 export const defaultCourseId = "tum-entrepreneurship";
@@ -115,13 +114,10 @@ function figureLinks(bank: Bank): Link[] {
   );
 }
 
-function transcriptLinks(meta: CourseMeta): Link[] {
-  return Object.values(meta.sourceFiles.transcripts ?? {}).map(file => ({
-    file,
-    pattern: transcriptPath,
-    invalid: `Invalid transcript path ${file}`,
-    missing: `Missing transcript ${file}`
-  }));
+function missingTranscripts(meta: CourseMeta, isFile: (file: string) => boolean): string[] {
+  return Object.values(meta.sourceFiles.transcripts ?? {})
+    .filter(file => !isFile(file))
+    .map(file => `Missing transcript ${file}`);
 }
 
 function linkProblems({ file, pattern, invalid, missing }: Link, isFile: (file: string) => boolean): string[] {
@@ -140,11 +136,13 @@ function unexpectedFiles(publicDir: string, linked: ReadonlySet<string>): string
 export function courseProblems(course: Course, id = defaultCourseId): string[] {
   const { publicDir } = coursePaths(id);
   const isFile = (file: string) => statSync(path.join(publicDir, file), { throwIfNoEntry: false })?.isFile() === true;
-  const links = [...pdfLinks(course.meta), ...figureLinks(course.bank), ...transcriptLinks(course.meta)];
+  const links = [...pdfLinks(course.meta), ...figureLinks(course.bank)];
+  const transcripts = Object.values(course.meta.sourceFiles.transcripts ?? {});
   return [
     ...metaProblems(course, id, isFile),
     ...links.flatMap(link => linkProblems(link, isFile)),
-    ...unexpectedFiles(publicDir, new Set(links.map(link => link.file)))
+    ...missingTranscripts(course.meta, isFile),
+    ...unexpectedFiles(publicDir, new Set([...links.map(link => link.file), ...transcripts]))
   ];
 }
 

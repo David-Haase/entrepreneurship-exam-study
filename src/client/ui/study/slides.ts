@@ -1,7 +1,7 @@
 import type { SlidePreviewView } from "../../core/card-controls.ts";
 import type { SlidePreviewAsset } from "../../core/sources.ts";
 import type { Dom } from "../dom.ts";
-import { createTranscriptPreview } from "./transcript.ts";
+import { createTranscriptPreview, sameTranscriptPassage, type TranscriptUi } from "./transcript.ts";
 
 export interface SlideViewerRequest {
   readonly href: string;
@@ -23,7 +23,7 @@ export interface SlideUi {
 
 interface SlideState {
   readonly dom: Dom;
-  readonly renderTranscript: ReturnType<typeof createTranscriptPreview>;
+  readonly transcript: TranscriptUi;
   readonly onTranscriptPeekShown: (questionId: string) => void;
   preview: SlidePreviewView;
   manualTranscriptOpen: boolean;
@@ -94,7 +94,7 @@ function renderTranscriptControls(state: SlideState, visible: boolean): void {
     dom["slide-preview-label"].removeAttribute("title");
   }
   const note = dom["slide-peek-note"];
-  state.renderTranscript(
+  state.transcript.render(
     transcript,
     preview.peekOpen
       ? questionId => {
@@ -160,6 +160,7 @@ function bindEvents(state: SlideState): void {
     state.manualTranscriptOpen = !state.manualTranscriptOpen;
     renderPreview(state);
   });
+  state.transcript.bindEvents();
   viewerImage.addEventListener("load", () => {
     if (viewerImage.naturalHeight) {
       viewer.style.setProperty("--slide-ratio", String(viewerImage.naturalWidth / viewerImage.naturalHeight));
@@ -183,7 +184,7 @@ function bindEvents(state: SlideState): void {
 export function createSlideUi(dom: Dom, onTranscriptPeekShown: (questionId: string) => void): SlideUi {
   const state: SlideState = {
     dom,
-    renderTranscript: createTranscriptPreview(dom),
+    transcript: createTranscriptPreview(dom),
     onTranscriptPeekShown,
     preview: hiddenPreview,
     manualTranscriptOpen: false,
@@ -192,7 +193,7 @@ export function createSlideUi(dom: Dom, onTranscriptPeekShown: (questionId: stri
   return {
     renderPreview: preview => {
       state.manualTranscriptOpen &&=
-        !preview.visible && preview.transcript?.questionId === state.preview.transcript?.questionId;
+        !preview.peekOpen && sameTranscriptPassage(preview.transcript, state.preview.transcript);
       state.preview = preview;
       renderPreview(state);
     },

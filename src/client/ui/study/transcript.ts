@@ -57,12 +57,10 @@ function renderTranscript(panel: HTMLElement, cues: readonly TranscriptCue[], re
   label.textContent = `Cited passage · ${formatTranscriptTime(reference.start)}–${formatTranscriptTime(reference.end)}`;
   highlight.append(label, paragraphs(doc, cues.slice(first, end)));
   panel.replaceChildren(paragraphs(doc, cues.slice(0, first)), highlight, paragraphs(doc, cues.slice(end)));
-  panel.hidden = false;
-  panel.scrollTop = highlight.offsetTop - 8;
   return true;
 }
 
-function samePassage(left?: TranscriptPreview, right?: TranscriptPreview): boolean {
+export function sameTranscriptPassage(left?: TranscriptPreview, right?: TranscriptPreview): boolean {
   if (!left || !right) return left === right;
   return (
     left.questionId === right.questionId &&
@@ -72,26 +70,79 @@ function samePassage(left?: TranscriptPreview, right?: TranscriptPreview): boole
   );
 }
 
-export function createTranscriptPreview(dom: Dom) {
+export interface TranscriptUi {
+  render(reference?: TranscriptPreview, onShown?: (questionId: string) => void): void;
+  bindEvents(): void;
+}
+
+interface TranscriptRequest {
+  readonly reference: TranscriptPreview | undefined;
+  readonly peek: boolean;
+  readonly onShown: ((questionId: string) => void) | undefined;
+}
+
+export function createTranscriptPreview(dom: Dom): TranscriptUi {
   const cache: TranscriptCache = new Map();
   const panel = dom["transcript-preview"];
+  const statusRow = dom["transcript-status-row"];
   const status = dom["transcript-status"];
-  let current: { reference: TranscriptPreview | undefined; peek: boolean } | undefined;
-  return (reference?: TranscriptPreview, onShown?: (questionId: string) => void): void => {
-    const peek = onShown !== undefined;
-    if (peek === current?.peek && samePassage(reference, current.reference)) return;
-    const request = { reference, peek };
+  const retry = dom["retry-transcript"];
+  let current: TranscriptRequest | undefined;
+
+  const startLoad = (
+    reference: TranscriptPreview,
+    onShown?: (questionId: string) => void,
+    restoreFocus = false
+  ): void => {
+    const request: TranscriptRequest = { reference, peek: onShown !== undefined, onShown };
     current = request;
+    const doc = panel.ownerDocument;
     panel.hidden = true;
     panel.replaceChildren();
-    status.hidden = reference === undefined;
-    if (!reference) return;
+    statusRow.hidden = false;
     status.textContent = "Loading transcript…";
+    retry.hidden = true;
     void loadTranscript(cache, reference.file).then(cues => {
       if (request !== current) return;
-      status.hidden = renderTranscript(panel, cues, reference);
-      if (status.hidden) onShown?.(reference.questionId);
-      else status.textContent = "Transcript unavailable.";
+      const canRestoreFocus = restoreFocus && (doc.activeElement === doc.body || doc.activeElement === retry);
+      if (renderTranscript(panel, cues, reference)) {
+        statusRow.hidden = true;
+        retry.hidden = true;
+        panel.hidden = false;
+        const highlight = panel.querySelector<HTMLElement>(".transcript-passage");
+        if (highlight) panel.scrollTop = highlight.offsetTop - 8;
+        if (canRestoreFocus) panel.focus();
+        onShown?.(reference.questionId);
+      } else {
+        cache.delete(reference.file);
+        status.textContent = "Transcript unavailable.";
+        retry.hidden = false;
+        if (canRestoreFocus) retry.focus();
+      }
     });
+  };
+
+  return {
+    render(reference?: TranscriptPreview, onShown?: (questionId: string) => void): void {
+      const peek = onShown !== undefined;
+      if (peek === current?.peek && sameTranscriptPassage(reference, current.reference)) return;
+      if (!reference) {
+        current = { reference: undefined, peek: false, onShown: undefined };
+        panel.hidden = true;
+        panel.replaceChildren();
+        statusRow.hidden = true;
+        retry.hidden = true;
+        return;
+      }
+      startLoad(reference, onShown);
+    },
+    bindEvents(): void {
+      retry.addEventListener("click", () => {
+        if (!current?.reference || !panel.hidden) return;
+        const restoreFocus = panel.ownerDocument.activeElement === retry;
+        cache.delete(current.reference.file);
+        startLoad(current.reference, current.onShown, restoreFocus);
+      });
+    }
   };
 }

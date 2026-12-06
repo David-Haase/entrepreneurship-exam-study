@@ -9488,422 +9488,254 @@
       "id": "G5-REC-01",
       "lecture": 5,
       "kind": "recording",
-      "stem": "Why did Arctis AI initially choose to focus on the construction industry?",
+      "stem": "In the guest lecture with Arctis AI, Dila Ekrem explained how the founders identified construction as their initial target market despite lacking prior industry experience. Which sequence best reflects their opportunity-identification path?",
       "options": [
-        "The founding team had extensive professional experience in construction.",
-        "The industry combined complex manual processes with a low level of digitalization.",
-        "The industry had already standardized most of its workflows.",
-        "The founding team had developed a product specifically for construction before exploring other industries."
+        "Using a family tie in contract management, then narrowing across sectors via LinkedIn outreach to a manual, under-digitalized market.",
+        "Screening European sectors via macro-trend PEST analysis, then selecting construction for its expanding public infrastructure budgets.",
+        "Joining a specialized construction-tech accelerator cohort, then adopting a problem brief proposed by corporate construction partners.",
+        "Launching a horizontal AI document tool for corporate legal teams, then focusing on construction after inbound contractor inquiries."
       ],
-      "answer": 1,
-      "explanation": "The founders explored several industries through outreach to contract managers. They identified construction as promising because complex, manual processes coexisted with limited software penetration, not because they had deep prior industry experience. (Session 5 recording, 00:05:51–00:08:41.)",
-      "concept": "Arctis AI: opportunity identification through industry characteristics and customer discovery",
+      "answer": 0,
+      "explanation": "Starting from personal means rather than prior construction expertise, the founders first explored contract management through a co-founder's father at DocuSign and then used cold LinkedIn outreach across energy, telecom, manufacturing, and construction after EWOR mentors flagged an overly broad scope. Construction stood out because it combined highly manual, complex processes with low software penetration. Unlike a construction-specific accelerator brief or top-down PEST screen, EWOR was a generalist ideation fellowship and the vertical focus emerged from cross-sector outreach. (Session 5 recording, 00:05:59–00:07:54.)",
+      "concept": "Arctis AI x Opportunity Identification: starting from network means and cross-sector search",
       "page": null,
       "slideTitle": "Session 5 – recording-only explanation",
       "transcript": {
-        "start": 351,
-        "end": 521
+        "start": 359,
+        "end": 474
       }
     },
     {
       "id": "G5-REC-02",
       "lecture": 5,
       "kind": "recording",
-      "stem": "Why did Arctis AI pivot from contract management to bid analysis?",
+      "stem": "In the guest lecture with Arctis AI, Dila Ekrem explained why the founders executed a strategic pivot from contract management to bid analysis shortly after raising pre-seed funding. What primary problem with the initial product drove that pivot?",
       "options": [
-        "The need for contract-management software was limited, and its value to customers was difficult to quantify.",
-        "The team found that contract management was a more clearly defined workflow than bid analysis.",
-        "The team wanted to move from construction to an industry with more established software solutions.",
-        "The team had identified strong demand for contract management but wanted to target private consumers instead."
+        "Contract management faced entrenched enterprise incumbents whose established suites left little room for AI differentiation.",
+        "Contract management crossed too many departments to isolate one clear owner or quantifiable ROI, leaving it a nice-to-have.",
+        "Contract management required formal legal liability warranties that early-stage language models could not reliably guarantee.",
+        "Contract management demanded lengthy enterprise ERP integrations that delayed pilot deployments beyond the startup's runway."
       ],
-      "answer": 0,
-      "explanation": "Discovery calls suggested the original offering was more nice-to-have than must-have. The workflow was spread across departments, making it difficult to identify a clear user and quantify time savings. Bid analysis offered a more identifiable workflow and measurable business case. (Session 5 recording, 00:10:00–00:14:21.)",
-      "concept": "Arctis AI: why contract management was replaced by bid analysis",
+      "answer": 1,
+      "explanation": "Discovery feedback showed that contract management cut across too many internal departments to pinpoint a single workflow owner or quantify time savings, leaving it a nice-to-have despite being manual. By contrast, bid analysis served a clearly defined owner in a contractor's calculation department and cut work-package evaluation from two or three days to about 15 minutes, creating a measurable business case. Incumbent saturation was not the barrier because construction had low software penetration, nor were ERP integrations or legal warranties cited as the pivot driver. (Session 5 recording, 00:10:35–00:14:35.)",
+      "concept": "Arctis AI x Pivoting: diagnosing fragmented ownership and unquantifiable ROI",
       "page": null,
       "slideTitle": "Session 5 – recording-only explanation",
       "transcript": {
-        "start": 600,
-        "end": 861
+        "start": 635,
+        "end": 875
       }
     },
     {
       "id": "G5-REC-03",
       "lecture": 5,
       "kind": "recording",
-      "stem": "What was an important advantage for Arctis AI of working with a venture capital fund specializing in construction technology?",
+      "stem": "In the guest lecture with Arctis AI, Dila Ekrem discussed bringing sector-specific construction-tech VCs such as PT1 onto the pre-seed cap table alongside angels and generalist funds. What specific strategic advantage did she highlight about construction-tech VCs?",
       "options": [
-        "The fund could take over the development of the startup’s software.",
-        "The fund could finance the venture without acquiring an equity stake.",
-        "The fund could offer access to a broader range of unrelated industries than a generalist fund.",
-        "The fund could provide industry expertise and access to potential customers."
-      ],
-      "answer": 3,
-      "explanation": "Dila described investors with deep construction networks, including links to construction companies through their own investors. Those contacts and sector insights were valuable resources beyond financing. (Session 5 recording, 00:09:55–00:10:20.)",
-      "concept": "Arctis AI: sector-specific venture capital as a strategic resource",
-      "page": null,
-      "slideTitle": "Session 5 – recording-only explanation",
-      "transcript": {
-        "start": 595,
-        "end": 620
-      }
-    },
-    {
-      "id": "G5-REC-04",
-      "lecture": 5,
-      "kind": "recording",
-      "stem": "How did the commercialization of Arctis AI’s product change after its pivot from contract management to bid analysis?",
-      "options": [
-        "The startup switched from paid licenses to free access.",
-        "The startup replaced its B2B sales model with a B2C model.",
-        "The startup moved from unpaid users to paying customers.",
-        "The startup began generating revenue from advertising rather than software sales."
+        "They provide specialized legal teams who handle German public-tender compliance and procurement reviews for portfolio startups.",
+        "They maintain proprietary benchmarks on European construction software pricing and enterprise sales cycles for portfolio founders.",
+        "They count construction company owners and general contractors as limited partners, giving direct customer access and sector insight.",
+        "They hold formal co-investment mandates with German public infrastructure grants and regional civil-engineering trade associations."
       ],
       "answer": 2,
-      "explanation": "Before the pivot, users of Arctis AI’s contract-management product did not pay. After the pivot, customers paid for the software. Paid licenses provide stronger evidence of willingness to pay than unpaid pilots, but do not by themselves establish profitability or scalability. (Session 5 recording, 00:45:10–00:46:07.)",
-      "concept": "Arctis AI: willingness to pay as evidence of customer value",
+      "explanation": "Dila Ekrem explained that specialist construction-tech VCs such as lead investor PT1 were particularly valuable because construction company owners and general contractors invest in them as limited partners. That LP network gave an outsider founding team direct customer introductions alongside sector trend insights beyond financing. She did not point to shared tender-compliance legal teams, proprietary pricing benchmarks, or public infrastructure grant mandates. (Session 5 recording, 00:09:26–00:10:34.)",
+      "concept": "Arctis AI x Venture Capital: LP-linked customer access from sector-specific VCs",
       "page": null,
       "slideTitle": "Session 5 – recording-only explanation",
       "transcript": {
-        "start": 2710,
-        "end": 2767
+        "start": 566,
+        "end": 634
       }
     },
     {
       "id": "G5-REC-05",
       "lecture": 5,
       "kind": "recording",
-      "stem": "Why do Arctis AI’s customers tend to prefer fixed annual pricing to usage-based pricing?",
+      "stem": "In the guest lecture with Arctis AI, Dila Ekrem discussed how the startup designed its Business Model Canvas Revenue Streams for civil and heavy construction firms. Which pricing model and rationale align with Arctis AI's approach?",
       "options": [
-        "It allows them to plan their annual software budgets in advance.",
-        "It allows them to pay only for the AI resources they actually use.",
-        "It links software costs to the number of construction projects they win.",
-        "It allows them to determine their software expenditure at the end of the year."
+        "Fixed annual software licenses set through iterative price probing, matching contractors' upfront yearly budget planning.",
+        "Usage-based AI token metering billed at quarter-end, matching contractors' fluctuating tender volumes across project cycles.",
+        "Success-fee commissions tied to awarded construction tenders, aligning software fees with won projects for cautious buyers.",
+        "Cost-plus per-seat subscriptions tied to marginal LLM compute expenses, protecting early gross margins from heavy AI usage."
       ],
       "answer": 0,
-      "explanation": "Construction companies plan their annual budgets and want to know their costs in advance, rather than receiving a variable bill based on usage at the end of the quarter or year. (Session 5 recording, 00:30:29–00:32:01.)",
-      "concept": "Arctis AI: pricing aligned with customer budgeting",
+      "explanation": "Traditional construction contractors lock software budgets annually and reject variable quarterly or year-end usage bills, so Arctis AI aligns its Revenue Streams with customer budgeting via fixed annual licenses while probing willingness to pay iteratively. Because free cloud and AI credits from providers like Anthropic and AWS covered early compute costs, the founders did not price on marginal API expenses, nor did they adopt usage-based metering or tender success fees. (Session 5 recording, 00:30:30–00:32:07.)",
+      "concept": "Arctis AI x Business Model Canvas: aligning Revenue Streams with enterprise budget cycles",
       "page": null,
       "slideTitle": "Session 5 – recording-only explanation",
       "transcript": {
-        "start": 1829,
-        "end": 1921
-      }
-    },
-    {
-      "id": "G5-REC-06",
-      "lecture": 5,
-      "kind": "recording",
-      "stem": "In the context of implementing Arctis AI’s software at a customer company, what is the role of an internal champion?",
-      "options": [
-        "To advise Arctis AI on its choice of venture capital investors.",
-        "To develop the technical infrastructure of Arctis AI on behalf of the customer.",
-        "To promote the software within the customer company and support its implementation.",
-        "To act as an external sales partner responsible for acquiring new customers."
-      ],
-      "answer": 2,
-      "explanation": "The internal champion is the person who pushed for the pilot or deal and takes responsibility for its implementation. This helps the startup coordinate user training, usage and feedback when employees may resist adopting a new tool. (Session 5 recording, 00:36:32–00:38:00.)",
-      "concept": "Arctis AI: internal champion for B2B adoption",
-      "page": null,
-      "slideTitle": "Session 5 – recording-only explanation",
-      "transcript": {
-        "start": 2192,
-        "end": 2280
-      }
-    },
-    {
-      "id": "G5-REC-07",
-      "lecture": 5,
-      "kind": "recording",
-      "stem": "Which approach to customer discovery is most consistent with the product development process at Arctis AI?",
-      "options": [
-        "Prioritizing the requirements of the first prospective customer.",
-        "Identifying recurring needs across interviews with potential customers.",
-        "Focusing on the requirements of a few highly specialized companies.",
-        "Defining the product’s features before conducting customer interviews."
-      ],
-      "answer": 1,
-      "explanation": "Customer discovery was essential because the founders lacked construction experience. Dila warned against giving one person’s feedback excessive weight; founders should synthesize evidence from different customers and avoid building something wanted only by a few highly specialized firms. (Session 5 recording, 00:41:29–00:43:06.)",
-      "concept": "Arctis AI: synthesizing customer discovery instead of overfitting",
-      "page": null,
-      "slideTitle": "Session 5 – recording-only explanation",
-      "transcript": {
-        "start": 2489,
-        "end": 2586
-      }
-    },
-    {
-      "id": "G6-REC-01",
-      "lecture": 6,
-      "kind": "recording",
-      "stem": "How did the team behind Beautechful identify the initial opportunity for personalized makeup?",
-      "options": [
-        "A team member struggled to find a suitable foundation, and the team explored whether other customers experienced the same problem.",
-        "The team had already developed a skin-analysis sensor and was looking for potential applications.",
-        "A cosmetics retailer commissioned the team to develop a machine for manufacturing personalized products.",
-        "The team identified the opportunity by comparing the market shares of established cosmetics brands."
-      ],
-      "answer": 0,
-      "explanation": "During Think.Make.Start, a team member could not find a suitable replacement foundation in a beauty store. The team investigated whether others experienced the same difficulty and whether its engineers could develop a device for personalized foundation. (Session 6 recording, 00:51:37–00:53:55.)",
-      "concept": "Beautechful: opportunity recognition from an observed customer problem",
-      "page": null,
-      "slideTitle": "Session 6 – recording-only explanation",
-      "transcript": {
-        "start": 3097,
-        "end": 3235
+        "start": 1830,
+        "end": 1927
       }
     },
     {
       "id": "G6-REC-02",
       "lecture": 6,
       "kind": "recording",
-      "stem": "Why did Beautechful move from a profit-sharing model toward a combination of hardware sales or leasing and subscriptions?",
+      "stem": "In the guest lecture with Beautechful, Alexei explained why the startup replaced its earlier customized pricing experiments with standard hardware sales, pilot rentals, leasing, and subscriptions. What customer pushback forced that shift?",
       "options": [
-        "Retailers wanted to calculate payments according to the margin of each cosmetics product.",
-        "Retailers preferred to share the profits from their marketing activities with Beautechful.",
-        "It was difficult to attribute additional profits to the device, and customers preferred a familiar pricing model.",
-        "Beautechful wanted to shift its main revenue source from retailers to individual shoppers."
+        "Retailers refused upfront multi-year licensing fees before seeing store-level conversion gains across their main locations.",
+        "Retailers resisted commission splits on private-label cosmetics because store staff already received bonuses on those items.",
+        "Retailers found profit-sharing too complex to attribute across their own marketing, varying product margins, and brand deals.",
+        "Retailers rejected per-scan transaction fees because store managers could not predict monthly software costs during promotions."
       ],
       "answer": 2,
-      "explanation": "The guest explained that attributing additional retailer profits to Beauty Match was difficult because retailers also ran their own marketing and products had different margins. The venture adopted a more transparent, familiar hardware plus subscription model, offering rental or leasing to facilitate adoption. (Session 6 recording, 00:42:20–00:44:27.)",
-      "concept": "Beautechful: customer acceptance and revenue-stream design",
+      "explanation": "Alexei explained that Beautechful initially tested non-standard revenue models including profit-sharing, but retailers pushed back because they also run their own marketing, every cosmetics product carries a different margin, and brand-retailer negotiations vary—making incremental profit attribution too complex. Beautechful therefore switched to transparent, familiar Revenue Streams combining hardware sales, pilot rentals, car-style leasing (Mietkauf), and subscriptions rather than responding to pushback against per-scan fees, multi-year upfront licenses, or private-label staff commissions. (Session 6 recording, 00:42:39–00:44:36.)",
+      "concept": "Beautechful x Business Model Canvas: customer acceptance and Revenue Stream design",
       "page": null,
       "slideTitle": "Session 6 – recording-only explanation",
       "transcript": {
-        "start": 2540,
-        "end": 2667
+        "start": 2559,
+        "end": 2676
       }
     },
     {
       "id": "G6-REC-03",
       "lecture": 6,
       "kind": "recording",
-      "stem": "What is an important strategic function of Beautechful’s network of beauty-analysis devices?",
+      "stem": "In the guest lecture with Beautechful, what core strategic role does deploying a physical network of in-store Beauty Match kiosks play in the venture's long-term positioning?",
       "options": [
-        "To replace the need for personalized recommendation software.",
-        "To allow retailers to manufacture all recommended cosmetics in their stores.",
-        "To standardize product recommendations across customers regardless of their individual needs.",
-        "To collect proprietary data for the development of personalized recommendation models."
+        "To lock retail chains into multi-year hardware maintenance agreements that deter rival kiosk vendors from entering stores.",
+        "To gather proprietary skin-analysis data for cross-store recommendations while staying defensible beyond standalone SaaS.",
+        "To manufacture custom-blended cosmetics directly on retail floors so brands can gradually phase out pre-produced store shelves.",
+        "To monetize high-traffic store screens as a retail-media advertising network sold to cosmetics brands for shopper impressions."
       ],
-      "answer": 3,
-      "explanation": "The founders described the hardware network as an infrastructure for collecting proprietary analysis data. The data can support personalized recommendation models, including recommendations after a customer has been analyzed once. (Session 6 recording, 00:27:02–00:29:02.)",
-      "concept": "Beautechful: hardware as a source of proprietary data",
+      "answer": 1,
+      "explanation": "In the Market Growth and Entry section, Alexei argued that because AI tools make standalone SaaS easy to copy, combining AI with hardware remains defensible and fundable. Deploying a physical network of skin-analysis kiosks serves as a data-sourcing infrastructure that generates proprietary customer data (an Intellectual Key Resource) for cross-store personalized recommendation models. Although Beautechful originally envisioned replacing store shelves with in-store manufacturing, EU regulation rules out retail-floor production, so the kiosks remain analysis units rather than on-site factories or ad-network screens. (Session 6 recording, 00:27:10–00:29:51.)",
+      "concept": "Beautechful x Business Model Canvas: physical hardware network as a source of proprietary data",
       "page": null,
       "slideTitle": "Session 6 – recording-only explanation",
       "transcript": {
-        "start": 1622,
-        "end": 1742
-      }
-    },
-    {
-      "id": "G6-REC-04",
-      "lecture": 6,
-      "kind": "recording",
-      "stem": "Why did Beautechful initially integrate sensors from external suppliers instead of developing its own sensors?",
-      "options": [
-        "To enter the market faster and avoid the initial costs of sensor development and certification.",
-        "To avoid the need to develop any software for the devices.",
-        "To establish its own sensor technology as the industry standard before entering the market.",
-        "To avoid relying on external suppliers in the early stages of the venture."
-      ],
-      "answer": 0,
-      "explanation": "The guest explained that developing and certifying a sensor from scratch would take substantial time and money. The team instead assessed available sensors, worked with suppliers and integrated the selected devices, while later pursuing its own sensor development. (Session 6 recording, 00:45:00–00:49:01.)",
-      "concept": "Beautechful: make-or-buy choice for faster market entry",
-      "page": null,
-      "slideTitle": "Session 6 – recording-only explanation",
-      "transcript": {
-        "start": 2700,
-        "end": 2941
-      }
-    },
-    {
-      "id": "G8-REC-01",
-      "lecture": 8,
-      "kind": "recording",
-      "stem": "Which of the following can explain why a venture capital fund rejects a promising startup?",
-      "options": [
-        "The startup has not yet reached profitability, which is a prerequisite for venture capital investment.",
-        "The startup has approached other venture capital funds at the same time.",
-        "The startup has not yet completed a Series A financing round.",
-        "The fund has already invested in similar startups or has limited capital left to invest."
-      ],
-      "answer": 3,
-      "explanation": "Phillip emphasized that founders cannot observe all the fund-level considerations. Existing competing or similar investments and the amount of remaining capital can affect decisions independently of venture quality. Founders should therefore research and approach several funds. (Session 8 recording, 00:33:00–00:33:47.)",
-      "concept": "Funding for Innovators: fund-level reasons for investment rejection",
-      "page": null,
-      "slideTitle": "Session 8 – recording-only explanation",
-      "transcript": {
-        "start": 1980,
-        "end": 2027
+        "start": 1630,
+        "end": 1791
       }
     },
     {
       "id": "G8-REC-02",
       "lecture": 8,
       "kind": "recording",
-      "stem": "What is the purpose of pro rata investment rights in venture capital financing?",
+      "stem": "In the Funding for Innovators session, Phillip Weinmann noted that the fund rarely drafts equity term sheets because of its small ticket sizes, yet consistently looks for pro rata rights. What is the purpose of pro rata rights?",
       "options": [
-        "To prevent dilution without requiring the investor to invest additional capital.",
-        "To give the investor the right to participate in future funding rounds and maintain its ownership percentage.",
-        "To give the investor priority when selling existing shares to another investor.",
-        "To guarantee that the investor receives a fixed return on the initial investment."
+        "To shield an investor's percentage stake from later-round dilution without contributing additional capital.",
+        "To grant an investor first priority to purchase shares whenever another shareholder sells existing stock.",
+        "To allow an investor to buy new shares in later funding rounds to preserve its existing percentage stake.",
+        "To ensure an investor recovers its invested capital ahead of other shareholders during a company exit."
       ],
-      "answer": 1,
-      "explanation": "When a startup issues additional shares, an existing investor’s percentage ownership can decrease. Pro rata rights allow the investor to participate in subsequent rounds to maintain its ownership percentage. This is a right to invest, not a guarantee of returns or control. (Session 8 recording, 00:43:56–00:45:11.)",
+      "answer": 2,
+      "explanation": "Phillip Weinmann explained that although Funding for Innovators usually accepts the lead investor's equity term sheet, it insists on pro rata rights so it can invest additional capital in follow-on rounds and maintain its ownership percentage (for example, keeping a 3% stake) as new shares are issued. Unlike anti-dilution protection, pro rata rights require contributing fresh capital rather than shielding ownership automatically, and they differ from liquidation preferences or secondary purchase priority. (Session 8 recording, 00:44:40–00:45:24.)",
       "concept": "Funding for Innovators: pro rata investment rights and dilution",
       "page": null,
       "slideTitle": "Session 8 – recording-only explanation",
       "transcript": {
-        "start": 2636,
-        "end": 2711
-      }
-    },
-    {
-      "id": "G8-REC-03",
-      "lecture": 8,
-      "kind": "recording",
-      "stem": "Why are venture capital investors often reluctant to sign non-disclosure agreements (NDAs) during initial meetings with startups?",
-      "options": [
-        "They want to postpone evaluating the startup’s technology until after the investment.",
-        "They only invest in startups that disclose all their intellectual property publicly.",
-        "They evaluate many startups in similar fields, and confidentiality obligations may restrict future investments.",
-        "They need to be able to transfer the startup’s proprietary technology to other portfolio companies."
-      ],
-      "answer": 2,
-      "explanation": "Phillip distinguished initial meetings from later due diligence. A VC sees many startups in overlapping fields, and signing numerous early NDAs could restrict subsequent investments. Founders can reserve particularly sensitive IP for later discussions. (Session 8 recording, 00:49:03–00:52:06.)",
-      "concept": "Funding for Innovators: confidentiality in initial VC discussions",
-      "page": null,
-      "slideTitle": "Session 8 – recording-only explanation",
-      "transcript": {
-        "start": 2943,
-        "end": 3126
+        "start": 2680,
+        "end": 2724
       }
     },
     {
       "id": "G8-REC-04",
       "lecture": 8,
       "kind": "recording",
-      "stem": "What can happen to the founders’ vesting schedule in a later venture capital financing round?",
+      "stem": "Founders who have built their startup for six years and completed their initial vesting schedule enter Series A negotiations with limited competing investor interest. According to Phillip Weinmann in the Funding for Innovators session, what harsh measure did he warn powerful later-stage investors can still impose on the founders' equity?",
       "options": [
-        "Previously agreed vesting terms can no longer be negotiated once the first financing round has taken place.",
-        "A new investor may negotiate a new vesting period even if the founders have completed their original vesting schedule.",
-        "Vesting automatically ends when the company reaches the seed stage.",
-        "Founder vesting is replaced by pro rata rights when new investors acquire shares."
+        "Replacing the expired vesting terms with a four-year secondary-sale lockup that freezes founder liquidity until an exit event.",
+        "Converting previously vested founder shares into performance-vested tranches tied to Series B revenue and valuation targets.",
+        "Requiring founders to transfer a portion of vested shares into an unvested employee retention pool ahead of closing the round.",
+        "Restarting the founders' time-based vesting schedule with a new cliff, putting them back at 0% vested to re-earn their equity."
       ],
-      "answer": 1,
-      "explanation": "Later investors may negotiate a new vesting schedule or cliff even if founders have already worked on the venture for years. This can protect investors against early founder departures; it is not an automatic requirement in every round. (Session 8 recording, 00:59:46–01:00:11; Session 14 recording, 01:03:16–01:06:01.)",
+      "answer": 3,
+      "explanation": "Phillip Weinmann warned that when founders lack bargaining power because few investors are competing for their round, later-seed or Series A investors can restart the time-based vesting schedule with a new cliff—even after founders have worked six years—putting them back at 0% vested in the seventh year so they must re-earn their shares. He specifically highlighted resetting time-based vesting rather than imposing a secondary-sale lockup, performance-vested revenue tranches, or transferring vested shares into an employee pool. (Session 8 recording, 00:59:10–01:00:17.)",
       "concept": "Founder re-vesting in later financing rounds",
       "page": null,
       "slideTitle": "Session 8 – recording-only explanation",
       "transcript": {
-        "start": 3586,
-        "end": 3611
+        "start": 3550,
+        "end": 3617
       }
     },
     {
       "id": "G10-REC-01",
       "lecture": 10,
       "kind": "recording",
-      "stem": "How did Brew Barrel (BrauFässchen) change its strategy when it realized that many of its home-brewing kits were purchased as gifts?",
+      "stem": "In the lecture's example of Brew Barrel (BrauFässchen), the founders initially launched a web shop for beer enthusiasts to customize home-brewing kits before unexpected order data revealed a different market opportunity. Which strategic pivot did they execute?",
       "options": [
-        "It focused its marketing on customers who brew beer for their own consumption.",
-        "It stopped selling home-brewing kits and began producing beer itself.",
-        "It redirected resources toward gift buyers and gift-oriented distribution platforms.",
-        "It abandoned online distribution in favor of its own physical stores."
+        "Targeting corporate B2B event agencies with tailored packages while maintaining their consumer web shop.",
+        "Licensing their seven-day fermentation yeast to regional breweries while keeping their consumer web shop.",
+        "Entering supermarket chains with ready-brewed specialty kegs alongside their online DIY starter kits.",
+        "Partnering with online gift-giving platforms and adapting kit versions while keeping their web shop."
       ],
-      "answer": 2,
-      "explanation": "Brew Barrel recognized a new customer opportunity and redirected resources toward gift-oriented distribution platforms while retaining its web shop. A pivot involves a major strategic change and resource reallocation, not just a promotional or product adjustment. (Session 10 recording, 00:59:29–01:02:19.)",
-      "concept": "Brew Barrel: customer evidence, market redirection and resource reallocation",
+      "answer": 3,
+      "explanation": "After observing sales surges before Christmas and Valentine's Day driven mainly by women buying kits for men, Brew Barrel realized its primary opportunity lay with gift-givers rather than hobby brewers and reallocated resources toward gift-giving platforms and adapted kit versions while retaining its web shop. Shifting from B2C to B2B is a common pivot pattern the lecturer mentioned beforehand, not the strategic redirection Brew Barrel executed. (Session 10 recording, 00:59:29–01:02:27.)",
+      "concept": "Brew Barrel: customer-evidence pivot and resource reallocation",
       "page": null,
       "slideTitle": "Session 10 – recording-only explanation",
       "transcript": {
         "start": 3569,
-        "end": 3739
+        "end": 3747
       }
     },
     {
       "id": "G12-REC-01",
       "lecture": 12,
       "kind": "recording",
-      "stem": "Why did Patagonia integrate its offering of used and repaired clothing into its main sales platform after initially offering it separately?",
+      "stem": "In our guest lecture with CIRCULAR REPUBLIC, the speaker explained that Patagonia initially launched its used and repaired clothing line on a separate website before later integrating it into its core web store. What finding prompted that integration?",
       "options": [
-        "The resale offering attracted additional customer groups without substantially cannibalizing sales of new products.",
-        "The resale offering primarily attracted customers who had previously bought new products from Patagonia.",
-        "The separate resale offering revealed that customers were no longer interested in new products.",
-        "The main purpose of integrating the offerings was to eliminate the need for product repair."
+        "Distinct customer groups bought secondhand versus new gear, showing the offering grew demand without cannibalizing sales.",
+        "Existing Patagonia buyers dominated secondhand orders, making a combined catalog more convenient for loyal repeat shoppers.",
+        "Shoppers hesitated to purchase repaired apparel on an unfamiliar domain without the visibility of the core storefront.",
+        "Operating a separate website and brand identity created duplicate marketing overhead that eroded resale profit margins."
       ],
       "answer": 0,
-      "explanation": "Patagonia initially offered used and repaired clothing through a separate website to test demand and potential cannibalization. When it found that the resale offering expanded its customer base rather than substantially displacing sales of new products, it integrated the two offerings. (Session 12 recording, 01:13:38–01:15:32.)",
-      "concept": "Circular Republic: testing whether refurbished products cannibalize new-product sales",
+      "explanation": "Patagonia launched its used and repaired line on a separate website as a careful trial-and-error experiment to track who bought refurbished items and whether it cannibalized new sales. Once Patagonia saw minimal overlap between the two buyer groups—meaning the secondhand offering enlarged its overall customer base rather than mainly serving existing full-price shoppers—it integrated both options onto its core website. (Session 12 recording, 01:14:22–01:15:46.)",
+      "concept": "Circular Republic: testing whether refurbished offerings cannibalize core sales",
       "page": null,
       "slideTitle": "Session 12 – recording-only explanation",
       "transcript": {
-        "start": 4418,
-        "end": 4532
+        "start": 4462,
+        "end": 4546
       }
     },
     {
       "id": "G12-REC-02",
       "lecture": 12,
       "kind": "recording",
-      "stem": "What is an important risk for circular-economy startups that build their business model solely on environmental regulations?",
+      "stem": "A student team wants to launch a sustainability-focused venture in an industry where European reporting and circularity rules are rapidly shifting. According to the CIRCULAR REPUBLIC guest speaker's entrepreneurial advice, what should form the core foundation of the venture's business model?",
       "options": [
-        "Regulations prevent startups from developing competitive advantages over established firms.",
-        "Regulations make it impossible for startups to charge customers for their products.",
-        "Regulatory requirements remove the need to assess customers’ willingness to pay.",
-        "A change in regulation can remove the basis of customer demand for the venture’s offering."
+        "A verified impact advantage that captures willingness to pay from corporate buyers with public decarbonization pledges.",
+        "A self-paying market advantage that is better, faster, or cheaper, treating evolving regulation as a secondary boost.",
+        "A multi-jurisdiction compliance engine that spreads regulatory risk across separate EU and national reporting mandates.",
+        "A pre-competitive industry consortium that aligns major buyers around shared circular standards before market rollout."
       ],
-      "answer": 3,
-      "explanation": "Changes in environmental regulations can undermine the demand on which a business depends. Regulation can support demand, but the venture should also offer a competitive advantage that customers are willing to pay for independently. (Session 12 recording, 01:22:45–01:24:11.)",
-      "concept": "Circular Republic: market advantage versus dependence on regulation",
+      "answer": 1,
+      "explanation": "Citing how the Omnibus consolidation of sustainability rules wiped out hundreds of ESG consultancies overnight, the speaker strongly advised never founding a venture on regulation and stressed that buyers will not pay a green premium solely for an environmentally or morally superior product. Instead, founders need a self-paying market advantage—something better, faster, or cheaper—treating evolving regulation as a secondary boost rather than relying on multi-jurisdiction compliance tooling, green-premium decarbonization pledges, or pre-competitive consortia as the core foundation. (Session 12 recording, 01:23:26–01:24:33.)",
+      "concept": "Circular Republic: independent market advantage versus regulatory dependence and green premiums",
       "page": null,
       "slideTitle": "Session 12 – recording-only explanation",
       "transcript": {
-        "start": 4965,
-        "end": 5051
-      }
-    },
-    {
-      "id": "G12-REC-03",
-      "lecture": 12,
-      "kind": "recording",
-      "stem": "A retailer sells refurbished drills without earning a margin on the drills themselves. Instead, it earns money from the warranties it offers. What does this example illustrate about circular business models?",
-      "options": [
-        "The profitability of circular business models depends on selling a larger number of new products.",
-        "Circular business models require firms to sell used products at higher prices than new products.",
-        "Product sales remain the main source of profit in all circular business models.",
-        "Circular business models can shift the source of profits from product sales toward services."
-      ],
-      "answer": 3,
-      "explanation": "The guest used refurbished drills to explain how circular business models can shift where profits are generated. The retailer made money from guarantees rather than the refurbished products themselves; the broader transition was from one-off sales toward retention and recurring revenues. (Session 12 recording, 01:17:01–01:19:02.)",
-      "concept": "Circular Republic: shifting value pools through warranties",
-      "page": null,
-      "slideTitle": "Session 12 – recording-only explanation",
-      "transcript": {
-        "start": 4621,
-        "end": 4742
+        "start": 5006,
+        "end": 5073
       }
     },
     {
       "id": "G14-REC-01",
       "lecture": 14,
       "kind": "recording",
-      "stem": "What is true about the relationship between causation and effectuation in entrepreneurial decision-making?",
+      "stem": "During the course wrap-up Q&A on Sarasvathy's (2001) framework, the lecturer acknowledged that ventures often combine effectuation and causation while clarifying how their decision tendencies still differ. Which statement is NOT consistent with her clarification?",
       "options": [
-        "Entrepreneurs who follow effectuation cannot formulate specific goals.",
-        "Entrepreneurs can combine both decision-making logics when developing their opportunities.",
-        "Entrepreneurs must choose one decision-making logic and follow it throughout the venture’s development.",
-        "Causation applies to established firms only, whereas effectuation applies to startups only."
+        "Although both logics avoid reckless spending, effectual founders deliberately seek free or cheaper substitutes and build ideas around affordability.",
+        "Although both logics rely on networking, effectual founders invest beyond strict reciprocity and may even co-create larger markets with competitors.",
+        "Although both logics encounter surprises, effectual founders use them to update dynamic resources rather than viewing them as preset-goal distractions.",
+        "Although both logics learn from market participation, effectual founders keep actions open-ended by avoiding specific goals even after market entry."
       ],
-      "answer": 1,
-      "explanation": "Effectuation starts with available means and allows goals to emerge and change; causation starts with a specified goal and selects the means to achieve it. These are different decision-making tendencies, not mutually exclusive approaches. A venture can use both as it learns about its opportunity. (Session 14 recording, 00:54:32–00:57:34.)",
-      "concept": "Effectuation and causation as complementary decision-making approaches",
+      "answer": 3,
+      "explanation": "During the wrap-up Q&A, the lecturer explicitly agreed that specific goals do emerge in effectual ventures once founders enter the market and learn—the difference is that effectual founders recognize goals are not set in stone and revise them more easily while updating their means, so claiming they avoid specific goals after market entry contradicts her account. By contrast, she affirmed that effectual founders deliberately substitute free or cheaper resources around affordability, invest in partnerships beyond strict reciprocity even with competitors, and treat surprises as inputs to update an emerging resource pool rather than goal distractions. (Session 14 recording, 00:54:36–00:58:50.)",
+      "concept": "Effectuation and causation as combinable yet distinct decision-making tendencies",
       "page": null,
       "slideTitle": "Session 14 – recording-only explanation",
       "transcript": {
-        "start": 3272,
-        "end": 3454
+        "start": 3276,
+        "end": 3530
       }
     }
   ],
-  "revision": "efac41363b7769e8"
+  "revision": "bf14acf322ed251e"
 }

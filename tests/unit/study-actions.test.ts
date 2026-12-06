@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { selectCardView } from "../../src/client/core/card-view.ts";
 import type { CourseLabels } from "../../src/client/core/labels.ts";
 import { defaultReviewSettings, defaultSamplingPreferences } from "../../src/client/core/records.ts";
 import { prepareStudy } from "../../src/client/core/session.ts";
@@ -110,6 +111,32 @@ test("peeking a slide marks the subsequent attempt as assisted without scoring, 
   const revealed = act({ type: "peek-slide" });
   assert.deepEqual(revealed, { kind: "changed", focus: "feedback-title", sync: true });
   assert.equal(study.records["Q2"]?.lastResult, "needs-review");
+});
+
+test("slide-backed recording cards without a hosted transcript use slide peek and assisted labels", () => {
+  const slideRecording = question("R1", {
+    lecture: 1,
+    kind: "recording",
+    page: 5,
+    transcript: { start: 10, end: 30 }
+  });
+  const { bank, context, study, act, display } = setup([slideRecording]);
+  const before = display();
+  assert.ok(before);
+  const beforeView = selectCardView(before, {
+    bank,
+    study,
+    course: context.course,
+    shortcuts: true,
+    autoSlidePreview: true
+  });
+  assert.equal(beforeView.controls.unknownLabel, "Practice with slide");
+
+  assert.equal(act({ type: "peek-slide" }).kind, "changed");
+  assert.equal(study.pendingPeeks["R1"], true);
+  assert.equal(act({ type: "transcript-opened", questionId: "R1" }).kind, "ignored");
+  assert.equal(act({ type: "answer", selected: 0 }).kind, "changed");
+  assert.equal(study.sessions["practice/all/all/all"]?.feedback?.title, "Practiced with slide");
 });
 
 test("free-response draft updates, reveal, self-rating, parking and unparking", () => {
