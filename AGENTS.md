@@ -21,7 +21,7 @@ This is the TUM Entrepreneurship exam-study app. The Vite client runs on Netlify
 
 1. **Trace.** Identify the owner, callers and data that must survive before changing shared code. Compare the same user path before and after a structural refactor.
 2. **Implement.** Reuse the normal entry point and keep the diff focused on the cause. Put a recurring mistake behind a type, lint rule, test or module boundary. Turn an operation you need a second time into a script under `scripts/` and document its invocation.
-3. **Prove.** Use [verify-app](.devin/skills/verify-app/SKILL.md) to drive the change in the private running app. Run `npm run check` and run `npm run verify:mutations` when tests or a mutation target change.
+3. **Prove.** Choose focused checks based on what could regress. Use [verify-app](.devin/skills/verify-app/SKILL.md) when a local browser drive would add evidence beyond CI. Use `npm run verify:mutations` when you need to establish that the browser suite detects a specific regression.
    - **Make each test earn its place.** Name the observable regression each new test catches. Extend the smallest existing test that can catch it. Add a separate case only if it covers a distinct regression the suite would otherwise miss and survives a refactor that preserves behavior. Remove overlapping cases. Use a focused verification drive if the lasting benefit does not justify the setup and maintenance. [Testing principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md).
 4. **Review.** Every change needs an audit by an independent review agent before handoff or push. Give the reviewer the request, base revision, final diff and verification evidence. Have them trace the affected callers and assess both the quality of the code and the behavior it delivers.
    - **Maintainability.** Check that functions have a clear purpose, module boundaries separate responsibilities, and interfaces say what callers need to know. Trace each affected state write to its sole owner. Look for duplicate rules and abstractions that add work. Identify where the next related change belongs.
@@ -32,7 +32,7 @@ This is the TUM Entrepreneurship exam-study app. The Vite client runs on Netlify
 
 | Proceed on your own                                                | Ask David first                                                                                         |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Code, tests, docs and config on a branch, proven with `verify-app` | Manual production deploys, Lambda updates, S3 writes and migrations, environment variables, credentials |
+| Code, tests, docs and config on a branch                           | Manual production deploys, Lambda updates, S3 writes and migrations, environment variables, credentials |
 | Local servers, builds, read-only inspection of AWS and Netlify     | Pushing, merging (which triggers production), rewriting git history, deleting branches                  |
 | Dev dependencies pinned to a version published at least 7 days ago | New runtime dependencies and user-visible behavior changes                                              |
 
