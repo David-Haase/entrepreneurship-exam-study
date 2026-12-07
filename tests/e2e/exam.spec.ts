@@ -76,12 +76,9 @@ async function verifyPauseLeaveAndOvertime(page: Page) {
 
   await switchMode(page, "exam");
   await page.locator("#exam-resume").click();
+  await expect(page.locator("#exam-paused-panel")).toBeHidden();
   await reloadApp(page);
   await expect(page.locator("#exam-progress-counter")).toContainText("1/9 answered");
-
-  await page.clock.fastForward(16 * 60 * 1000);
-  await expect(page.locator("#exam-timer")).toHaveAttribute("data-state", "overtime");
-  await expect(page.locator("#exam-timer")).toContainText("+01:");
 }
 
 async function submitAndVerifyReview(page: Page) {
@@ -111,6 +108,9 @@ test("exam mode enforces scaling, pause/leave/overtime, stays isolated from Stud
   await expect(page.locator("#exam-timer")).toContainText("15:00");
 
   await verifyPauseLeaveAndOvertime(page);
+  await page.clock.fastForward(16 * 60 * 1000);
+  await expect(page.locator("#exam-timer")).toHaveAttribute("data-state", "overtime");
+  await expect(page.locator("#exam-timer")).toContainText("+01:");
   await submitAndVerifyReview(page);
 
   const key = await deviceKey(page);
