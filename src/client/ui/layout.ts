@@ -20,6 +20,8 @@ import { bindDropdownBehavior, createFilterGroup, type FilterGroup, type FilterO
 import type { RenderView } from "./screen.ts";
 import type { StudyCardHost } from "./study/screen.ts";
 
+type LayoutPreference = Exclude<PreferenceName, "includeOptionalPapers">;
+
 export interface LayoutDeps {
   readonly dom: Dom;
   readonly course: CourseLabels;
@@ -36,7 +38,7 @@ export interface LayoutUi {
   autoSlidePreview(): boolean;
   adaptFilters(): void;
   applyPreferences(): void;
-  applyExternalPreference(name: PreferenceName): void;
+  applyExternalPreference(name: LayoutPreference): void;
   bindPreferenceEvents(): void;
   bindNavigationEvents(): void;
   bindMediaEvents(): void;
@@ -57,6 +59,7 @@ interface LayoutState {
   readonly narrowScreen: MediaQueryList;
   readonly desktopSlideScreen: MediaQueryList;
   readonly darkScheme: MediaQueryList;
+  filterBank: BankIndex | null;
 }
 
 function updateTotals(dom: Dom, view: StudyProgressView): void {
@@ -79,6 +82,7 @@ function renderChrome(state: LayoutState, view: RenderView): void {
   for (const button of state.modeButtons) {
     button.setAttribute("aria-pressed", String(button.dataset["mode"] === mode));
   }
+  renderFilterOptions(state, view.bank);
   state.filters.lectures.showSelection(lectures);
   state.filters.origins.showSelection(origins);
   state.filters.papers.showSelection(papers);
@@ -106,12 +110,18 @@ function applyReviewPause({ dom, preferences, refreshStudy }: LayoutDeps): void 
   else refreshStudy();
 }
 
-function showConfiguredBank(state: LayoutState, bank: BankIndex, report: LoadReport): void {
-  const { dom, course } = state.deps;
+function renderFilterOptions(state: LayoutState, bank: BankIndex): void {
+  if (state.filterBank === bank) return;
+  state.filterBank = bank;
+  const { course } = state.deps;
   state.filters.lectures.showOptions(
     bank.lectureValues.map(value => ({ value, label: lectureFilterLabel(course, value) }))
   );
   state.filters.papers.showOptions(bank.paperValues.map(value => ({ value, label: paperFilterLabel(course, value) })));
+}
+
+function showConfiguredBank(state: LayoutState, bank: BankIndex, report: LoadReport): void {
+  const { dom, course } = state.deps;
   const notice = report.revisionChanged
     ? ` Bank updated. ${String(report.preserved)} unchanged question records kept. ${String(report.cleared)} records for revised or removed questions cleared.`
     : "";
@@ -177,7 +187,7 @@ function applyTheme(state: LayoutState): void {
   dom["theme-toggle"].title = action;
 }
 
-function applyExternalPreference(state: LayoutState, name: PreferenceName): void {
+function applyExternalPreference(state: LayoutState, name: LayoutPreference): void {
   switch (name) {
     case "sidebarCollapsed":
       setSidebarCollapsed(state, state.deps.preferences.get("sidebarCollapsed"));
@@ -325,7 +335,8 @@ export function createLayoutUi(deps: LayoutDeps): LayoutUi {
     modeButtons: queryAll(deps.dom.quiz.ownerDocument, "[data-mode]", HTMLButtonElement),
     narrowScreen: window.matchMedia("(max-width: 47rem)"),
     desktopSlideScreen: window.matchMedia("(min-width: 64rem)"),
-    darkScheme: window.matchMedia("(prefers-color-scheme: dark)")
+    darkScheme: window.matchMedia("(prefers-color-scheme: dark)"),
+    filterBank: null
   };
   return {
     renderChrome: view => {

@@ -85,7 +85,7 @@ function updateStats(state: HostState, view: StudyProgressView): boolean {
   if (!state.mounted || state.mounted.cardView.isHistory) return false;
   const mode = view.study.mode;
   if (mode !== "practice" && mode !== "parked") return false;
-  const session = view.study.sessions[currentKey(view.study)];
+  const session = view.study.sessions[currentKey(view.study, view.bank)];
   const entry = session?.items[session.index];
   const question = entry ? view.bank.byId.get(entry.id) : undefined;
   if (session && entry && question) {

@@ -31,8 +31,12 @@ export function bindDropdownBehavior(groups: readonly HTMLDetailsElement[]): voi
   const [first] = groups;
   if (!first) return;
   const closeWhenOutside = (event: Event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    // Let pointer clicks land before closing a menu that can change the page's scroll position.
+    if (event.type === "focusin" && !target.matches(":focus-visible")) return;
     for (const group of groups) {
-      if (group.open && event.target instanceof Node && !group.contains(event.target)) group.open = false;
+      if (group.open && !group.contains(target)) group.open = false;
     }
   };
   first.ownerDocument.addEventListener("click", closeWhenOutside);

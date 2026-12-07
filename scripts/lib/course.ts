@@ -163,9 +163,13 @@ function lectureProblems({ bank, meta }: Course): string[] {
 
 function paperProblems({ bank, meta }: Course): string[] {
   const papers = new Set(bank.questions.flatMap(question => (question.paper === undefined ? [] : [question.paper])));
-  return [...papers]
+  const missingNames = [...papers]
     .filter(paper => !Object.hasOwn(meta.paperNames, paper))
     .map(paper => `course.json names no paper ${paper}`);
+  const missingOptional = (meta.optionalPapers ?? [])
+    .filter(paper => !bank.questions.some(question => question.kind === "original" && question.paper === paper))
+    .map(paper => `course.json optionalPapers: ${paper} has no original exam questions`);
+  return [...missingNames, ...missingOptional];
 }
 
 function transcriptProblems({ bank, meta }: Course): string[] {

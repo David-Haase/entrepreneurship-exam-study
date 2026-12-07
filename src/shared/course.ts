@@ -49,6 +49,8 @@ export interface CourseMeta {
   readonly nameOnlyLectures: readonly number[];
   /** Exam paper code → name. */
   readonly paperNames: Readonly<Record<string, string>>;
+  /** Exam papers learners can add to the default study pool in Settings. */
+  readonly optionalPapers?: readonly string[];
   /** Relative paths to course source files. */
   readonly sourceFiles: CourseSourceFiles;
   /** Optional display explanations for exact revisions of course questions. */
@@ -111,6 +113,13 @@ export const decodeCourseMeta: Decoder<CourseMeta> = object(
       "must list distinct lecture numbers"
     ),
     paperNames: record(nonEmptyText, paperKey),
+    optionalPapers: optional(
+      refine(
+        array(refine(text, value => paperKey(value) === null, "must be a paper code")),
+        list => new Set(list).size === list.length,
+        "must list distinct paper codes"
+      )
+    ),
     sourceFiles: decodeSourceFiles,
     explanationOverrides: optional(
       record(object({ signature: nonEmptyText, explanation: nonEmptyText }, { extra: "reject" }))

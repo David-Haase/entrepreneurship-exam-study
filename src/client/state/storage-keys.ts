@@ -10,6 +10,7 @@ export const preferenceNames = [
   "shortcuts",
   "questionOrder",
   "reviewsPaused",
+  "includeOptionalPapers",
   "chartView",
   "tourSeen",
   "theme"
@@ -22,6 +23,7 @@ const sharedPreferences: readonly PreferenceName[] = [
   "shortcuts",
   "questionOrder",
   "reviewsPaused",
+  "includeOptionalPapers",
   "theme"
 ];
 
@@ -51,6 +53,7 @@ export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
       shortcuts: `${prefix}-study-shortcuts-v1`,
       questionOrder: `${prefix}-question-order-v1`,
       reviewsPaused: `${prefix}-reviews-paused-v1`,
+      includeOptionalPapers: `${prefix}-include-optional-papers-v1`,
       chartView: `${prefix}-chart-view-v1`,
       tourSeen: `${prefix}-quick-tour-v2`,
       theme: `${prefix}-theme-v1`

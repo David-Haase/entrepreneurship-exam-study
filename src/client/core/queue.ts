@@ -70,9 +70,10 @@ export function scopedQuestions(questions: readonly Question[], filters: ScopeFi
 
 const selectionKey = (selected: readonly string[]): string => (selected.length ? selected.join("+") : "all");
 
-export function currentKey(view: ModeScope): string {
+export function currentKey(view: ModeScope, bank?: Pick<BankIndex, "optionalPapersIncluded">): string {
   if (view.mode === "parked") return "parked";
-  return `${view.mode}/${selectionKey(view.lectures)}/${selectionKey(view.origins)}/${selectionKey(view.papers)}`;
+  const key = `${view.mode}/${selectionKey(view.lectures)}/${selectionKey(view.origins)}/${selectionKey(view.papers)}`;
+  return bank?.optionalPapersIncluded ? `${key}/optional-papers` : key;
 }
 
 export function diversify(items: readonly Question[]): Question[] {
@@ -270,6 +271,6 @@ export function startPracticeSession(study: StudyState, bank: BankIndex, options
     })
   );
   const session: Session = { questionOrder: options.questionOrder, items, index: 0, selected: null, feedback: null };
-  study.sessions[currentKey(study)] = session;
+  study.sessions[currentKey(study, bank)] = session;
   return session;
 }

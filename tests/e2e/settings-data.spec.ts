@@ -1,3 +1,4 @@
+import type { APIRequestContext } from "@playwright/test";
 import {
   KEYS,
   answer,
@@ -165,7 +166,7 @@ async function expectImportedInOtherBrowser(
 }
 
 test("v7 progress JSON and strict questions.json export and import into another browser", async ({ page, browser }) => {
-  const { bank } = await studyData();
+  const { bank, defaultQuestionCount } = await studyData();
   await openApp(page);
   await setFilter(page, "origin", "generated");
   const card = await answer(page, "correct");
@@ -188,7 +189,57 @@ test("v7 progress JSON and strict questions.json export and import into another 
   expect(Object.keys(questions.json).sort()).toEqual(["id", "questions", "revision", "schemaVersion"]);
   expect(questions.json.questions).toHaveLength(bank.questions.length);
 
-  await expectImportedInOtherBrowser(browser, progress.download, bank.questions.length);
+  await expectImportedInOtherBrowser(browser, progress.download, defaultQuestionCount);
+});
+
+const latestExamsToggle = (page: Page) => page.getByRole("checkbox", { name: "Include the two latest exams" });
+const latestPapers = (page: Page) => page.locator('#paper-filter input[value="W25"], #paper-filter input[value="S26"]');
+
+async function setLatestExams(page: Page, include: boolean) {
+  await switchMode(page, "settings");
+  await expect(latestExamsToggle(page)).toBeChecked({ checked: !include });
+  await latestExamsToggle(page).setChecked(include);
+}
+
+async function saveLatestExamAnswer(page: Page, request: APIRequestContext): Promise<string> {
+  await setFilter(page, "paper", "W25");
+  const card = await answer(page);
+  expect(card.question.paper).toBe("W25");
+  const key = await deviceKey(page);
+  await expect
+    .poll(async () => (await serverProgress(request, key)).records[card.id]?.record)
+    .toMatchObject({
+      lastResult: "correct"
+    });
+  return card.id;
+}
+
+test("latest exams are opt-in and hiding them preserves answers across reloads", async ({ page, request }) => {
+  const { bank, defaultQuestionCount } = await studyData();
+  const total = page.locator("#questions-done");
+  await openApp(page);
+  await expect(total).toHaveText(`0/${String(defaultQuestionCount)}`);
+  await expect(latestPapers(page)).toHaveCount(0);
+
+  await setLatestExams(page, true);
+  await switchMode(page, "practice");
+  await expect(total).toHaveText(`0/${String(bank.questions.length)}`);
+  await expect(latestPapers(page)).toHaveCount(2);
+  const questionId = await saveLatestExamAnswer(page, request);
+
+  await setLatestExams(page, false);
+  await reloadApp(page);
+  await expect(latestExamsToggle(page)).not.toBeChecked();
+  await switchMode(page, "practice");
+  await expect(total).toHaveText(`0/${String(defaultQuestionCount)}`);
+  await expect(latestPapers(page)).toHaveCount(0);
+  expect((await savedProgress(page))?.records?.[questionId]).toMatchObject({ lastResult: "correct" });
+
+  await setLatestExams(page, true);
+  await reloadApp(page);
+  await expect(latestExamsToggle(page)).toBeChecked();
+  await switchMode(page, "history");
+  await expect(page.locator(`[data-history-question="${questionId}"]`)).toBeVisible();
 });
 
 async function studyCustomBankAndCatchUp(page: Page) {

@@ -209,7 +209,8 @@ function handleStorageEvent(state: BootstrapState, event: StorageEvent): void {
       return;
     case "preference":
       deps.preferences.receive(change.name, event.newValue);
-      deps.layout.applyExternalPreference(change.name);
+      if (change.name === "includeOptionalPapers") deps.study.refreshStudy();
+      else deps.layout.applyExternalPreference(change.name);
       return;
     case "device":
       if (deps.device.isOtherKey(event.newValue)) deps.reloadPage();

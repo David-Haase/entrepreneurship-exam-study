@@ -65,9 +65,9 @@ export interface RetryContext {
   readonly reviewsPaused?: boolean;
 }
 
-export function changeDay(study: StudyState, today: string): void {
+export function changeDay(study: StudyState, today: string, bank?: BankIndex): void {
   if (study.day === today) return;
-  const current = study.sessions[currentKey(study)];
+  const current = study.sessions[currentKey(study, bank)];
   study.day = today;
   study.sessions = Object.fromEntries(
     Object.entries(study.sessions).filter(
@@ -174,7 +174,7 @@ function stripPendingRetries(session: Session): void {
 }
 
 function sessionForMode(study: StudyState, bank: BankIndex, order: OrderOptions, reviewsPaused: boolean): Session {
-  const session = study.sessions[currentKey(study)];
+  const session = study.sessions[currentKey(study, bank)];
   if (!session) return startPracticeSession(study, bank, order);
   if (!study.reviewSettings.retry) stripPendingRetries(session);
   if (study.mode === "parked") return session;
@@ -196,7 +196,7 @@ function sessionForMode(study: StudyState, bank: BankIndex, order: OrderOptions,
 }
 
 export function currentSession(study: StudyState, bank: BankIndex, order: OrderOptions): Session {
-  return study.sessions[currentKey(study)] ?? sessionForMode(study, bank, order, false);
+  return study.sessions[currentKey(study, bank)] ?? sessionForMode(study, bank, order, false);
 }
 
 function dropStaleSampleFeedback(

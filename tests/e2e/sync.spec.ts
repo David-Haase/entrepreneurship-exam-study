@@ -91,7 +91,7 @@ test("sync uses v7 authorized GET/PUT without generation and restores records an
   browser,
   request
 }) => {
-  const total = (await studyData()).bank.questions.length;
+  const total = (await studyData()).defaultQuestionCount;
   const calls: Request[] = [];
   page.on("request", call => {
     if (isProgressCall(call.url())) calls.push(call);
@@ -166,7 +166,7 @@ test("Start fresh clears all app localStorage and sessionStorage keys and issues
   page,
   request
 }) => {
-  const total = (await studyData()).bank.questions.length;
+  const total = (await studyData()).defaultQuestionCount;
   await openApp(page);
   await setFilter(page, "origin", "generated");
   const card = await answer(page, "correct");
