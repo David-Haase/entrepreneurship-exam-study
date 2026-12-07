@@ -334,7 +334,8 @@ test("sync preserves remote exams on upload even when localStorage rejects savin
 
   const service = scriptedService([
     { status: 200, body: { revision: 1, records: {}, exams: [remoteExam] } },
-    { status: 200, body: { revision: 2 } }
+    { status: 200, body: { revision: 2 } },
+    { status: 200, body: { revision: 2, records: {}, exams: [localExam, remoteExam] } }
   ]);
   const sync = createSyncClient({
     http: service.http,
@@ -349,6 +350,19 @@ test("sync preserves remote exams on upload even when localStorage rejects savin
   };
   assert.deepEqual(
     putBody.exams?.map(attempt => attempt.id),
+    ["exam-local", "exam-remote"]
+  );
+  assert.equal(
+    store.importProgress({ schemaVersion: 1, bank: testBank.id, records: {}, exams: [remoteExam] }).kind,
+    "storage-unavailable"
+  );
+  blockExamsWrite = false;
+  await sync.run();
+  const persisted = JSON.parse(
+    base.local.items.get(storageKeys("unit", testBank.id).profile(deviceKey, testBank.id).exams) ?? "[]"
+  ) as { id: string }[];
+  assert.deepEqual(
+    persisted.map(attempt => attempt.id),
     ["exam-local", "exam-remote"]
   );
 });

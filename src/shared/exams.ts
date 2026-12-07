@@ -52,17 +52,24 @@ function isValidSample(value: unknown): value is number {
   return isInteger(value) && value >= 0 && value <= 3;
 }
 
-function isValidItemOutcome(selected: unknown, correct: unknown, optionCount: number): boolean {
-  return isValidExamSelection(selected, optionCount) && isBoolean(correct) && !(selected === null && correct);
+function decodeItemOutcome(
+  selected: unknown,
+  correct: unknown,
+  optionCount: number
+): { readonly selected: number | null; readonly correct: boolean } | null {
+  if (!isValidExamSelection(selected, optionCount) || !isBoolean(correct) || (selected === null && correct)) {
+    return null;
+  }
+  return { selected, correct };
 }
 
 export function decodeExamAttemptItem(value: unknown): ExamAttemptItem | null {
   if (!isObject(value) || Object.keys(value).length !== 6) return null;
   const { id, signature, sample, optionOrder, selected, correct } = value;
   if (!isProgressRecordId(id) || !isProgressSignature(signature) || !isValidSample(sample)) return null;
-  if (!isExamOptionOrder(optionOrder) || !isValidItemOutcome(selected, correct, optionOrder.length)) return null;
-  if (!isValidExamSelection(selected, optionOrder.length) || !isBoolean(correct)) return null;
-  return { id, signature, sample, optionOrder: [...optionOrder], selected, correct };
+  if (!isExamOptionOrder(optionOrder)) return null;
+  const outcome = decodeItemOutcome(selected, correct, optionOrder.length);
+  return outcome ? { id, signature, sample, optionOrder: [...optionOrder], ...outcome } : null;
 }
 
 function decodeExamItems(value: unknown): readonly ExamAttemptItem[] | null {

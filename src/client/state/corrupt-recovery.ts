@@ -29,6 +29,7 @@ export interface RecoveryTarget {
   readonly study: StudyState;
   sampling: SamplingPreferences;
   exams: readonly ExamAttempt[];
+  examsDirty: boolean;
   persist: PersistState;
   stale: "revision" | "bank-recovery" | null;
 }
@@ -52,6 +53,7 @@ function recoverProgress(target: RecoveryTarget, deps: RecoveryDeps, remote: Rem
   applyProgressData(study, data);
   target.sampling = data.sampling;
   target.exams = data.exams;
+  target.examsDirty = false;
   target.persist = { kind: "ok", text: persisted.value };
   if (persisted.value !== null) writeTabState(storage.session, keys, tabViewText(study, bank), null);
   deps.recovered();

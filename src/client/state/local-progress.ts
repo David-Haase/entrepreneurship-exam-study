@@ -107,6 +107,7 @@ export function writeExams(
 export interface LocalSidecars {
   sampling: SamplingPreferences;
   exams: readonly ExamAttempt[];
+  examsDirty: boolean;
 }
 
 export function syncLocalSidecars(
@@ -121,7 +122,9 @@ export function syncLocalSidecars(
   if (persist.sampling) writeSampling(area, bank, keys, target.sampling);
   const exams = mergeExamAttempts(target.exams, readExams(area, keys));
   target.exams = exams.value;
-  if (persist.exams) writeExams(area, keys, target.exams);
+  if ((persist.exams || target.examsDirty) && writeExams(area, keys, target.exams).ok) {
+    target.examsDirty = false;
+  }
   return sampling.changed || exams.changed;
 }
 
@@ -152,6 +155,7 @@ export function saveLocalExams(
   const wrote = writeExams(area, keys, merged);
   if (!wrote.ok) return wrote;
   target.exams = merged;
+  target.examsDirty = false;
   return ok(null);
 }
 
@@ -177,11 +181,15 @@ function mergeRemoteExams(
   requireExamSave: boolean
 ): { readonly changed: boolean; readonly added: number; readonly saved: boolean } {
   const preview = mergeExamAttempts(target.exams, incoming);
-  if (!preview.changed) return { changed: false, added: 0, saved: true };
+  const needsPersist = preview.changed || (target.examsDirty && (incoming.length > 0 || !requireExamSave));
+  if (!needsPersist) return { changed: false, added: 0, saved: true };
   const wrote = saveLocalExams(area, target.keys, target, incoming);
-  if (!wrote.ok && !requireExamSave) target.exams = preview.value;
+  if (!wrote.ok && !requireExamSave) {
+    target.exams = preview.value;
+    target.examsDirty = true;
+  }
   const applied = wrote.ok || !requireExamSave;
-  return { changed: applied, added: applied ? preview.added : 0, saved: wrote.ok };
+  return { changed: applied && preview.changed, added: applied ? preview.added : 0, saved: wrote.ok };
 }
 
 export function commitProgress(target: RemoteMergeTarget, incoming: IncomingProgress): MergeResult {

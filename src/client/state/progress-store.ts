@@ -174,6 +174,7 @@ function configure(store: Store, source: BankSource, initialMode?: Mode): void {
     ),
     sampling: loaded.sampling,
     exams: loaded.exams,
+    examsDirty: false,
     persist: loaded.persist,
     stale: null
   };
