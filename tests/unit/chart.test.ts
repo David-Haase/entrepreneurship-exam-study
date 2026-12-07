@@ -123,7 +123,7 @@ test("resolveSelectedKey keeps a valid selected day on the same view and falls b
   assert.equal(selectedDetailText(week, "2026-11-25"), "25 Nov · No recorded attempts");
 });
 
-test("layoutChart splits line segments across gaps, places guide on selected column, and stacks activity bars", () => {
+test("layoutChart connects the line across days without attempts, places guide on selected column, and stacks activity bars", () => {
   const records: Record<string, ProgressRecord> = {
     Q1: {
       firstRecallByDay: {
@@ -141,13 +141,9 @@ test("layoutChart splits line segments across gaps, places guide on selected col
   const week = buildRecallTrend(cards, records, { day: today, preference: "week" });
   const lineLayout = layoutChart(week, "2026-11-29", { width: 700, height: 114 });
   assert.equal(lineLayout.kind, "line");
-  assert.equal(lineLayout.segments.length, 2);
   assert.deepEqual(
     lineLayout.segments.map(segment => segment.map(point => point.key)),
-    [
-      ["2026-11-25", "2026-11-26"],
-      ["2026-11-29", "2026-11-30", today]
-    ]
+    [["2026-11-25", "2026-11-26", "2026-11-29", "2026-11-30", today]]
   );
   assert.equal(lineLayout.guideX, 450);
   assert.equal(lineLayout.points.find(point => point.selected)?.key, "2026-11-29");
