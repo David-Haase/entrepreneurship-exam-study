@@ -328,27 +328,19 @@ function layoutLineSeries(
   geometry: { readonly dayWidth: number; readonly inset: number; readonly baseline: number }
 ): { segments: PlotPoint[][]; points: PlotPoint[] } {
   const { dayWidth, inset, baseline } = geometry;
-  const mapped: (PlotPoint | null)[] = series.map((point, index) => {
-    if (!point.stats.attempts) return null;
-    return {
-      key: point.key,
-      x: (index + 0.5) * dayWidth,
-      y: baseline - (baseline - inset) * (point.stats.correct / point.stats.attempts),
-      selected: point.key === selectedKey
-    };
-  });
-  const segments: PlotPoint[][] = [];
-  let current: PlotPoint[] = [];
-  for (const point of [...mapped, null]) {
-    if (point) {
-      current.push(point);
-    } else {
-      if (current.length > 1) segments.push(current);
-      current = [];
-    }
-  }
-  const points = mapped.filter((point): point is PlotPoint => point !== null);
-  return { segments, points };
+  const points = series.flatMap((point, index): PlotPoint[] =>
+    point.stats.attempts
+      ? [
+          {
+            key: point.key,
+            x: (index + 0.5) * dayWidth,
+            y: baseline - (baseline - inset) * (point.stats.correct / point.stats.attempts),
+            selected: point.key === selectedKey
+          }
+        ]
+      : []
+  );
+  return { segments: points.length > 1 ? [points] : [], points };
 }
 
 export function layoutChart(trend: RecallTrend, selectedKey: string, box: ChartBox): ChartLayout {
