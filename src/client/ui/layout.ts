@@ -20,6 +20,8 @@ import { bindDropdownBehavior, createFilterGroup, type FilterGroup, type FilterO
 import type { RenderView } from "./screen.ts";
 import type { StudyCardHost } from "./study/screen.ts";
 
+type LayoutPreference = Exclude<PreferenceName, "includeOptionalPapers">;
+
 export interface LayoutDeps {
   readonly dom: Dom;
   readonly course: CourseLabels;
@@ -36,7 +38,7 @@ export interface LayoutUi {
   autoSlidePreview(): boolean;
   adaptFilters(): void;
   applyPreferences(): void;
-  applyExternalPreference(name: PreferenceName): void;
+  applyExternalPreference(name: LayoutPreference): void;
   bindPreferenceEvents(): void;
   bindNavigationEvents(): void;
   bindMediaEvents(): void;
@@ -185,7 +187,7 @@ function applyTheme(state: LayoutState): void {
   dom["theme-toggle"].title = action;
 }
 
-function applyExternalPreference(state: LayoutState, name: PreferenceName): void {
+function applyExternalPreference(state: LayoutState, name: LayoutPreference): void {
   switch (name) {
     case "sidebarCollapsed":
       setSidebarCollapsed(state, state.deps.preferences.get("sidebarCollapsed"));
@@ -200,7 +202,7 @@ function applyExternalPreference(state: LayoutState, name: PreferenceName): void
       applyShortcuts(state.deps);
       return;
     case "questionOrder":
-    case "includeOptionalPapers":
+      applyQuestionOrder(state.deps);
       state.deps.refreshStudy();
       return;
     case "reviewsPaused":
