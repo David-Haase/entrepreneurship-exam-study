@@ -17,6 +17,7 @@ export interface BankIndex {
   readonly variants: Variants;
   readonly signatures: Readonly<Record<string, string>>;
   readonly revision: string;
+  readonly optionalPapersIncluded?: boolean;
 }
 
 export interface BankSource {
@@ -32,17 +33,12 @@ export interface CourseBank {
 
 export const noVariants: Variants = new Map();
 
-export function createBankIndex({ bank, custom, variants }: BankSource, course: CourseBank): BankIndex {
-  const { questions } = bank;
-  const byId = new Map(questions.map(question => [question.id, question]));
-  const isCourseBank = bank.id === course.bankId;
-  const deadline = course.examDate;
+function indexQuestions(
+  questions: readonly Question[]
+): Pick<BankIndex, "questions" | "byId" | "lectureValues" | "paperValues"> {
   return {
-    bank,
-    custom,
-    isCourseBank,
     questions,
-    byId,
+    byId: new Map(questions.map(question => [question.id, question])),
     lectureValues: [...new Set(questions.map(question => String(question.lecture)))].sort(
       (a, b) => Number(a) - Number(b)
     ),
@@ -50,13 +46,32 @@ export function createBankIndex({ bank, custom, variants }: BankSource, course: 
       ...new Set(
         questions.flatMap(question => (question.kind === "original" && question.paper ? [question.paper] : []))
       )
-    ].sort(),
+    ].sort()
+  };
+}
+
+export function createBankIndex({ bank, custom, variants }: BankSource, course: CourseBank): BankIndex {
+  const deadline = course.examDate;
+  return {
+    bank,
+    custom,
+    isCourseBank: bank.id === course.bankId,
+    ...indexQuestions(bank.questions),
     deadline,
     consolidationDay: deadline ? localDay(calendarDate(deadline, -1)) : null,
     variants,
-    signatures: questionSignatures(questions),
+    signatures: questionSignatures(bank.questions),
     revision: bankIdentity(bank)
   };
+}
+
+export function studyBankFor(bank: BankIndex, optionalPapers: readonly string[], include: boolean): BankIndex {
+  if (bank.custom || optionalPapers.length === 0) return bank;
+  const questions = bank.questions.filter(question => !question.paper || !optionalPapers.includes(question.paper));
+  if (questions.length === bank.questions.length) return bank;
+  return include
+    ? { ...bank, optionalPapersIncluded: true }
+    : { ...bank, ...indexQuestions(questions), optionalPapersIncluded: false };
 }
 
 export function questionFormat(question: Question): QuestionFormat {

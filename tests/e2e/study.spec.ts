@@ -118,7 +118,7 @@ async function shufflePlacesSecondOptionFirst(page: Page, seenFirstPositions: (n
 test("fresh session, multiple-choice feedback, geometry, shuffle, review-again, and reload persistence", async ({
   page
 }) => {
-  const total = (await studyData()).bank.questions.length;
+  const total = (await studyData()).defaultQuestionCount;
   await openApp(page);
   await expectFreshSession(page, total);
 
@@ -139,7 +139,7 @@ test("fresh session, multiple-choice feedback, geometry, shuffle, review-again, 
 });
 
 test("self-assessed lecture questions reveal the expected response and record the rating", async ({ page }) => {
-  const total = (await studyData()).bank.questions.length;
+  const total = (await studyData()).defaultQuestionCount;
   await openApp(page);
   await setFilter(page, "lecture", "3");
   await setFilter(page, "origin", "lecture");

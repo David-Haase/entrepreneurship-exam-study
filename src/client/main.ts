@@ -12,7 +12,7 @@ import "./styles/responsive.css";
 import { decodeJson } from "../shared/decode.ts";
 import { decodeBank } from "./core/bank-schema.ts";
 import type { Bank } from "./core/types.ts";
-import { createBankLoader } from "./state/bank-loader.ts";
+import { createBankLoader, createStudyBankReader } from "./state/bank-loader.ts";
 import { systemClock } from "./state/clock.ts";
 import { createDeviceKey } from "./state/device-key.ts";
 import { browserHttp } from "./state/http.ts";
@@ -88,6 +88,18 @@ const { store, studySession } = createProgressStore({
   }
 });
 
+const studyStore = {
+  bank: createStudyBankReader(
+    () => store.bank(),
+    course.optionalPapers ?? [],
+    () => preferences.get("includeOptionalPapers")
+  ),
+  study: () => store.study(),
+  sampling: () => store.sampling(),
+  reconcile: () => store.reconcile(),
+  isStale: () => store.isStale()
+};
+
 const sync = createSyncClient({
   http: browserHttp,
   device,
@@ -108,7 +120,7 @@ const slides = createSlideUi(dom, questionId => {
 });
 const cardHost = createStudyCardHost(dom, slides, course);
 const controller = createStudyController({
-  store,
+  store: studyStore,
   studySession,
   sync,
   questionOrder: () => preferences.get("questionOrder"),
@@ -139,9 +151,17 @@ const controller = createStudyController({
 const { refreshStudy, dispatchView } = controller;
 const notice = createNoticeUi({ dom, store, sync, refreshStudy, reloadPage });
 const layout = createLayoutUi({ dom, course, preferences, cardHost, refreshStudy, dispatchView });
-const parked = createParkedScreen({ dom, course, store, cardHost, dispatchView });
-const progress = createProgressScreen({ dom, course, store, preferences, cardHost, refreshStudy, dispatchView });
-const settings = createSettingsScreen({ dom, store, loader, sync, cardHost, reloadPage, refreshStudy });
+const parked = createParkedScreen({ dom, course, store: studyStore, cardHost, dispatchView });
+const progress = createProgressScreen({
+  dom,
+  course,
+  store: studyStore,
+  preferences,
+  cardHost,
+  refreshStudy,
+  dispatchView
+});
+const settings = createSettingsScreen({ dom, store, loader, sync, preferences, cardHost, reloadPage, refreshStudy });
 const devices = createDevicesUi({ dom, device, store, sync, notice, pageUrl, reloadPage, refreshStudy, dispatchView });
 const tour = createTourUi({
   dom,

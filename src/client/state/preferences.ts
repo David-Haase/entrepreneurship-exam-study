@@ -11,6 +11,7 @@ export interface PreferenceValues {
   readonly shortcuts: boolean;
   readonly questionOrder: QuestionOrder;
   readonly reviewsPaused: boolean;
+  readonly includeOptionalPapers: boolean;
   readonly chartView: ChartView | null;
   readonly tourSeen: boolean;
   readonly theme: ThemeChoice;
@@ -32,6 +33,7 @@ const codecs: { readonly [K in PreferenceName]: Codec<PreferenceValues[K]> } = {
   shortcuts: { decode: text => text !== "false", encode: String },
   questionOrder: { decode: text => (isOneOf(questionOrders, text) ? text : "slide"), encode: value => value },
   reviewsPaused: flag,
+  includeOptionalPapers: flag,
   chartView: { decode: text => (isOneOf(chartViews, text) ? text : null), encode: value => value },
   tourSeen: { decode: text => text === "seen", encode: value => (value ? "seen" : null) },
   theme: {
@@ -83,6 +85,7 @@ export function createPreferences(local: KeyValueStore, keys: StorageKeys): Pref
     shortcuts: cell("shortcuts"),
     questionOrder: cell("questionOrder"),
     reviewsPaused: cell("reviewsPaused"),
+    includeOptionalPapers: cell("includeOptionalPapers"),
     chartView: cell("chartView"),
     tourSeen: cell("tourSeen"),
     theme: cell("theme")

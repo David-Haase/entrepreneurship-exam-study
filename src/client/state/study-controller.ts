@@ -89,8 +89,15 @@ function previewFrame(study: StudyState, data: StudyFrameInputs, mode: Mode): St
   const preview: StudyState = { ...study, mode, sessions: {}, drafts: { ...study.drafts } };
   if (mode !== "practice") return { ...data, study: preview, card: null, preview: true };
   const { card, session } = preparePreviewStudy(preview, data.bank);
-  preview.sessions[currentKey(preview)] = session;
+  preview.sessions[currentKey(preview, data.bank)] = session;
   return { ...data, study: preview, card, preview: true };
+}
+
+function applyStudyScope(study: StudyState, bank: BankIndex): void {
+  if (bank.optionalPapersIncluded !== false) return;
+  study.papers = study.papers.filter(paper => bank.paperValues.includes(paper));
+  study.lectures = study.lectures.filter(lecture => bank.lectureValues.includes(lecture));
+  if (study.sessions["parked"]?.items.some(item => !bank.byId.has(item.id))) clearParkedSession(study);
 }
 
 function refreshStudy(controller: Controller, focus?: FocusTarget, day?: string): void {
@@ -104,7 +111,8 @@ function refreshStudy(controller: Controller, focus?: FocusTarget, day?: string)
   const reviewsPaused = deps.reviewsPaused();
   const data = { bank, sampling, questionOrder, reviewsPaused };
   const frame = studySession.edit(study => {
-    changeDay(study, day ?? localDay(clock.date()));
+    applyStudyScope(study, bank);
+    changeDay(study, day ?? localDay(clock.date()), bank);
     if (mode !== null) return previewFrame(study, data, mode);
     const card = prepareStudy(study, bank, { sampling, questionOrder, reviewsPaused, env, preview: false });
     return { ...data, study, card, preview: false };
@@ -158,7 +166,7 @@ function refreshProgress(controller: Controller): void {
   }
   const today = localDay(clock.date());
   studySession.edit(editable => {
-    changeDay(editable, today);
+    changeDay(editable, today, bank);
   });
   if (hooks.updateProgress({ bank, study })) studySession.save();
   else refreshStudy(controller, undefined, today);
@@ -188,7 +196,7 @@ function refreshBeforeAction(controller: Controller): boolean {
     return true;
   }
   studySession.edit(editable => {
-    changeDay(editable, localDay(clock.date()));
+    changeDay(editable, localDay(clock.date()), store.bank() ?? undefined);
   });
   return false;
 }

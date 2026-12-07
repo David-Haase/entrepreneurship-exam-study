@@ -1,5 +1,5 @@
 import { err, ok, parseJson, type Result } from "../../shared/decode.ts";
-import { noVariants, type BankSource } from "../core/bank.ts";
+import { noVariants, studyBankFor, type BankIndex, type BankSource } from "../core/bank.ts";
 import { decodeBank, decodeVariants, type Variants } from "../core/bank-schema.ts";
 import type { Bank } from "../core/types.ts";
 import type { Http, KeyValueStore } from "./ports.ts";
@@ -33,6 +33,24 @@ export interface BankLoader {
   readUnreadableBankText(): string | null;
   saveCustomBank(bank: Bank): boolean;
   removeCustomBank(): boolean;
+}
+
+// Keep the same study index between renders so the controller can detect when its displayed card is stale.
+export function createStudyBankReader(
+  readBank: () => BankIndex | null,
+  optionalPapers: readonly string[],
+  includeOptionalPapers: () => boolean
+): () => BankIndex | null {
+  let cached: { bank: BankIndex; included: boolean; studyBank: BankIndex } | undefined;
+  return () => {
+    const bank = readBank();
+    if (!bank) return null;
+    const included = includeOptionalPapers();
+    if (cached?.bank !== bank || cached.included !== included) {
+      cached = { bank, included, studyBank: studyBankFor(bank, optionalPapers, included) };
+    }
+    return cached.studyBank;
+  };
 }
 
 type FetchProblem = { readonly kind: "unavailable" } | { readonly kind: "failed"; readonly message: string };

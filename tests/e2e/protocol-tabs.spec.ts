@@ -71,7 +71,7 @@ async function openSecondTab(page: Page) {
 }
 
 test("a 409 retries with a fresh GET, merges the other device's record and syncs", async ({ page }) => {
-  const { bank } = await studyData();
+  const { bank, defaultQuestionCount } = await studyData();
   const otherRecord = {
     practiceCount: 1,
     firstSeen: "2026-11-30",
@@ -112,7 +112,7 @@ test("a 409 retries with a fresh GET, merges the other device's record and syncs
     revision: 1,
     records: { [card.id]: { record: { lastResult: "correct" } }, [other.id]: otherDevice[other.id] }
   });
-  await expect(page.locator("#questions-done")).toHaveText(`2/${String(bank.questions.length)}`);
+  await expect(page.locator("#questions-done")).toHaveText(`2/${String(defaultQuestionCount)}`);
   await expectSavedAnswer(page, card.id);
   await expect.poll(async () => (await savedProgress(page))?.records?.[other.id]).toEqual(otherRecord);
 });
@@ -298,7 +298,7 @@ test("corrupt localStorage stays byte-identical and offers Use synced copy and S
 test("two tabs sync answers and custom banks, keep tab-local view, and recover from localStorage.clear()", async ({
   page
 }) => {
-  const { bank, course } = await studyData();
+  const { bank, course, defaultQuestionCount } = await studyData();
   await openApp(page);
   const second = await openSecondTab(page);
   try {
@@ -306,7 +306,7 @@ test("two tabs sync answers and custom banks, keep tab-local view, and recover f
     const secondCard = await currentCard(second);
     await setFilter(page, "origin", "original");
     const firstCard = await answer(page, "correct");
-    await expect(second.locator("#questions-done")).toHaveText(`1/${String(bank.questions.length)}`);
+    await expect(second.locator("#questions-done")).toHaveText(`1/${String(defaultQuestionCount)}`);
     expect((await currentCard(second)).id).toBe(secondCard.id);
 
     await switchMode(second, "history");
@@ -332,7 +332,7 @@ test("two tabs sync answers and custom banks, keep tab-local view, and recover f
 });
 
 test("reload restores an answer from pending-progress while another tab holds the Web Lock", async ({ page }) => {
-  const { bank } = await studyData();
+  const { defaultQuestionCount } = await studyData();
   const uploads: unknown[] = [];
   await page.context().route("**/api/progress**", async route => {
     const request = route.request();
@@ -358,7 +358,7 @@ test("reload restores an answer from pending-progress while another tab holds th
     expect((await savedProgress(page))?.records).toEqual({});
 
     await reloadApp(page);
-    await expect(page.locator("#questions-done")).toHaveText(`1/${String(bank.questions.length)}`);
+    await expect(page.locator("#questions-done")).toHaveText(`1/${String(defaultQuestionCount)}`);
     expect((await savedProgress(page))?.records).toEqual({});
     expect(uploads).toHaveLength(2);
 

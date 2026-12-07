@@ -14,6 +14,8 @@ David and the architecture review chose one folder per course. Keep names, exam 
 
 David approved scoring S25-1, S25-16 and S25-19 using the official key. The v7 migration reset the earlier signatures for just those cards. S25-1 follows the official answer, Data, while the lecture also lists user-generated content as a derivative currency. [Migration test](../tests/server/migrate-progress-v7.test.ts).
 
+The latest exam papers are opt-in per browser. The study bank filters their visibility, while storage, sync and backups use the full bank and one progress profile.
+
 ## Build and packaging
 
 Hashed build files use `/static/` because `/assets/` holds question figures. Immutable caching applies only to the hashed files. CSS minification stays off to preserve the font license and media queries that older Safari understands. The preview generator uses pinned PDF and WebP tooling for reproducible outputs. [Preview tests](../tests/content/slide-previews.test.ts).

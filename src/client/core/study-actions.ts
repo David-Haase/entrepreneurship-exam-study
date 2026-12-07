@@ -177,7 +177,7 @@ function applyGradedAnswer(
 function displayedTarget(study: StudyState, context: StudyActionContext) {
   const card = context.displayedCard;
   if (card?.context.kind !== "session" || card.context.mode !== study.mode) return null;
-  const session = study.sessions[currentKey(study)];
+  const session = study.sessions[currentKey(study, context.bank)];
   const entry = session?.items[session.index];
   if (session !== card.context.session || !entry || entry !== card.context.entry) return null;
   if (context.bank.byId.get(entry.id) !== card.canonical) return null;

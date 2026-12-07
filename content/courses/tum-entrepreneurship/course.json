@@ -25,8 +25,11 @@
     "W23": "Winter 2023/24",
     "S24": "Summer 2024",
     "W24": "Winter 2024/25",
-    "S25": "Summer 2025"
+    "S25": "Summer 2025",
+    "W25": "Winter 2025/26",
+    "S26": "Summer 2026"
   },
+  "optionalPapers": ["W25", "S26"],
   "sourceFiles": {
     "slides": {
       "1": "slides/L1.pdf",
@@ -49,7 +52,9 @@
       "W23": "papers/W23.pdf",
       "S24": "papers/S24.pdf",
       "W24": "papers/W24.pdf",
-      "S25": "papers/S25.pdf"
+      "S25": "papers/S25.pdf",
+      "W25": "papers/W25.pdf",
+      "S26": "papers/S26.pdf"
     },
     "transcripts": {
       "1": "transcripts/session-01.srt",

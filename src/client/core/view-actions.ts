@@ -109,7 +109,7 @@ function applyCloseParked(study: StudyState): ActionOutcome {
 }
 
 function applyQueueHistory(study: StudyState, context: ViewActionContext, questionId: string): ActionOutcome {
-  if (study.mode !== "history") return ignored;
+  if (study.mode !== "history" || !context.bank.byId.has(questionId)) return ignored;
   const existing = study.records[questionId];
   if (!existing?.firstSeen || (reviewRequested(existing) && !existing.parked)) return ignored;
   const now = context.now();

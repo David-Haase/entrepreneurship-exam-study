@@ -4,6 +4,7 @@ import { reviewIntervalSummary } from "../core/labels.ts";
 import { defaultReviewSettings, intervals, reviewDaysLimit } from "../core/records.ts";
 import type { FocusTarget, ReviewSettings, SamplingPreferences } from "../core/types.ts";
 import type { BankLoader } from "../state/bank-loader.ts";
+import type { Preferences } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import type { SyncClient } from "../state/sync.ts";
 import type { Dom } from "./dom.ts";
@@ -22,6 +23,7 @@ export interface SettingsScreenDeps {
     "decodeCustomBank" | "saveCustomBank" | "removeCustomBank" | "readUnreadableBankText"
   >;
   readonly sync: Pick<SyncClient, "queue">;
+  readonly preferences: Pick<Preferences, "set">;
   readonly cardHost: Pick<StudyCardHost, "hideCard">;
   readonly reloadPage: () => void;
   readonly refreshStudy: (focus?: FocusTarget) => void;
@@ -57,6 +59,8 @@ function renderScreen(state: SettingsState, view: RenderView, focus?: FocusTarge
   const { dom, cardHost } = state.deps;
   cardHost.hideCard();
   dom["settings-view"].hidden = false;
+  dom["optional-paper-settings"].hidden = view.bank.optionalPapersIncluded === undefined;
+  dom["include-optional-papers"].checked = view.bank.optionalPapersIncluded === true;
   dom["sample-settings"].hidden = !view.bank.variants.size;
   const { sampling, examSamples } = view.sampling;
   dom["sample-exam-questions"].disabled = !sampling.enabled;
@@ -174,6 +178,14 @@ function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
   });
 }
 
+function bindOptionalPaperEvents({ dom, preferences, refreshStudy }: SettingsScreenDeps): void {
+  const checkbox = dom["include-optional-papers"];
+  checkbox.addEventListener("change", () => {
+    preferences.set("includeOptionalPapers", checkbox.checked);
+    refreshStudy();
+  });
+}
+
 export function createSettingsScreen(deps: SettingsScreenDeps): SettingsScreenUi {
   const state: SettingsState = { deps, reviewFormDirty: false };
   const reset = () => {
@@ -195,6 +207,7 @@ export function createSettingsScreen(deps: SettingsScreenDeps): SettingsScreenUi
     bindEvents: () => {
       bindReviewFormEvents(state);
       bindBankAndSamplingEvents(deps);
+      bindOptionalPaperEvents(deps);
     }
   };
 }

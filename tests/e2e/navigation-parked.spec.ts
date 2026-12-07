@@ -132,7 +132,7 @@ async function expectParkedListSearchAndSort(page: Page, firstStem: string, seco
 }
 
 test("parked cards can be listed, searched, sorted, opened and unparked", async ({ page }) => {
-  const total = (await studyData()).bank.questions.length;
+  const total = (await studyData()).defaultQuestionCount;
   await openApp(page);
   const parkButton = page.locator("#park-question");
   const count = page.locator("#parked-count");

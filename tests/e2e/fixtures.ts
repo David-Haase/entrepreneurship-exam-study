@@ -80,6 +80,7 @@ export interface CourseInfo {
   title: string;
   examDate: string | null;
   paperNames: Record<string, string>;
+  optionalPapers?: string[];
   sourceFiles: { slides: Record<string, string>; papers: Record<string, string> };
   explanationOverrides?: Record<string, string>;
 }
@@ -107,6 +108,7 @@ export interface StudyData {
   course: CourseInfo;
   variants: Record<string, Sample[]>;
   cards: Card[];
+  defaultQuestionCount: number;
 }
 
 let studyDataPromise: Promise<StudyData> | undefined;
@@ -141,7 +143,10 @@ export function studyData(): Promise<StudyData> {
       readFile(courseUrl, "utf8")
     ]);
     const course = JSON.parse(courseText) as CourseInfo;
-    return { bank, course, variants, cards: buildCards(bank, variants) };
+    const defaultQuestionCount = bank.questions.filter(
+      question => !course.optionalPapers?.includes(question.paper ?? "")
+    ).length;
+    return { bank, course, variants, cards: buildCards(bank, variants), defaultQuestionCount };
   })();
   return studyDataPromise;
 }
