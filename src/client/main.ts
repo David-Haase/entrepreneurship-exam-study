@@ -102,6 +102,7 @@ const studyStore = {
     () => preferences.get("includeOptionalPapers")
   ),
   study: () => store.study(),
+  exams: () => store.exams(),
   sampling: () => store.sampling(),
   reconcile: () => store.reconcile(),
   isStale: () => store.isStale()
@@ -178,6 +179,7 @@ const exam = createExamScreen({
   examStore,
   clock: systemClock,
   cardHost,
+  dispatchView,
   shortcutsEnabled: () => preferences.get("shortcuts")
 });
 const notice = createNoticeUi({ dom, store, sync, refreshStudy, reloadPage });
@@ -190,7 +192,10 @@ const progress = createProgressScreen({
   preferences,
   cardHost,
   refreshStudy,
-  dispatchView
+  dispatchView,
+  openExamReview: examId => {
+    exam.openReview(examId);
+  }
 });
 const settings = createSettingsScreen({ dom, store, loader, sync, preferences, cardHost, reloadPage, refreshStudy });
 const devices = createDevicesUi({ dom, device, store, sync, notice, pageUrl, reloadPage, refreshStudy, dispatchView });

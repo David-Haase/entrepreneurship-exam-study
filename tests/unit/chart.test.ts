@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildRecallTrend, layoutChart, resolveSelectedKey, selectedDetailText } from "../../src/client/core/chart.ts";
+import { buildExamTrend } from "../../src/client/core/exam/trend.ts";
 import type { ProgressRecord } from "../../src/client/core/types.ts";
-import { question } from "./fakes.ts";
+import { finishedExam, question } from "./fakes.ts";
 
 const cards = [question("Q1"), question("Q2"), question("Q3")];
 const today = "2026-12-01";
@@ -169,4 +170,15 @@ test("layoutChart connects the line across days without attempts, places guide o
   assert.equal(newSlice.y + newSlice.height, barLayout.baseline);
   assert.equal(recallSlice.y + recallSlice.height, newSlice.y);
   assert.equal(retrySlice.y + retrySlice.height, recallSlice.y);
+});
+
+test("the exam trend plots the latest 10 exams from oldest to newest, numbered within all exams", () => {
+  const newestFirst = Array.from({ length: 12 }, (_, index) =>
+    finishedExam(`exam-${String(12 - index)}`, { correct: 12 - index, total: 12 })
+  );
+  const trend = buildExamTrend(newestFirst);
+  assert.deepEqual(
+    trend.series.map(point => [point.display.kind === "attempt" && point.display.text, point.stats.correct]),
+    Array.from({ length: 10 }, (_, index) => [String(index + 3), index + 3])
+  );
 });

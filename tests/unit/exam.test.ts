@@ -21,12 +21,13 @@ import {
   selectAnswer,
   type ActiveExam
 } from "../../src/client/core/exam/session.ts";
+import { examSummary } from "../../src/client/core/exam/stats.ts";
 import { defaultSamplingPreferences } from "../../src/client/core/records.ts";
 import type { Bank } from "../../src/client/core/types.ts";
 import { createExamStore } from "../../src/client/state/exam-store.ts";
 import { createProgressStore } from "../../src/client/state/progress-store.ts";
 import { storageKeys } from "../../src/client/state/storage-keys.ts";
-import { course, memoryStorage, question, sampleCourseLabels } from "./fakes.ts";
+import { course, finishedExam, memoryStorage, question, sampleCourseLabels } from "./fakes.ts";
 
 const series = (prefix: string, count: number, fields: Parameters<typeof question>[1] = {}) =>
   Array.from({ length: count }, (_, index) =>
@@ -104,6 +105,20 @@ test("the pool leaves out free-response, ungraded, parked and unselected latest-
   assert.equal(size({ includeLatestExams: true }), 12 + 8 + 12);
   assert.equal(size({ papers: ["B"] }), 12);
   assert.equal(size({}, { ...bank, custom: true }), 12 + 8 + 12);
+});
+
+test("the exam summary averages the scores per exam and the pace per question, overtime included", () => {
+  const newestFirst = [
+    finishedExam("exam-3", { correct: 3, total: 9 }, { elapsedSec: 1080, durationSec: 900 }),
+    finishedExam("exam-2", { correct: 12, total: 18 }, { elapsedSec: 1500, durationSec: 1800 }),
+    finishedExam("exam-1", { correct: 9, total: 9 }, { elapsedSec: 600, durationSec: 900 })
+  ];
+  assert.deepEqual(examSummary(newestFirst), {
+    taken: "3",
+    average: "67%",
+    bestLatest: "100% / 33%",
+    pace: "1m 28s / 1m 40s"
+  });
 });
 
 test("a paused exam keeps its remaining time until it resumes", () => {

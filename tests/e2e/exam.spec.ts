@@ -55,6 +55,26 @@ async function submitAndFilterReview(page: Page) {
   await expect(reviewItems(page)).toHaveCount(correct);
 }
 
+async function findResultInExamAndProgress(page: Page) {
+  const score = /[01]\/9 \(\d+%\)/;
+  await page.getByRole("button", { name: "Back to Exam" }).click();
+  await expect(page.locator("#exam-last-result-text")).toHaveText(new RegExp(`^Last result: ${score.source} · `));
+  await page.getByRole("button", { name: "View review" }).click();
+  await expect(page.locator("#exam-review-title")).toBeFocused();
+
+  await switchMode(page, "history");
+  await expect(page.locator("#exam-taken")).toHaveText("1");
+  await expect(page.locator("#exam-pace")).toHaveText(/ \/ 1m 40s$/);
+  await page.locator('[data-chart-view="exams"]').click();
+  await expect(page.locator("#recall-trend-title")).toHaveText("Exam scores");
+  await expect(page.locator("#recall-chart button")).toHaveText(["1"]);
+  await expect(page.locator("#recall-day-detail")).toHaveText(new RegExp(` · ${score.source}$`));
+  await page.locator("#exam-log summary").click();
+  await page.locator("#exam-log-rows button").press("Enter");
+  await expect(modeButton(page, "exam")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#exam-review-title")).toBeFocused();
+}
+
 test("an exam runs on its own paused-aware clock, takes keyboard answers and reviews the graded result", async ({
   page,
   request
@@ -70,6 +90,7 @@ test("an exam runs on its own paused-aware clock, takes keyboard answers and rev
   await expect(counter(page)).toHaveText("Question 1 of 9 · 1/9 answered");
   await expect(page.locator("#exam-timer")).toHaveText(/^13:\d\d$/);
   await submitAndFilterReview(page);
+  await findResultInExamAndProgress(page);
 
   expect((await savedProgress(page))?.records ?? {}).toEqual({});
   const key = await deviceKey(page);

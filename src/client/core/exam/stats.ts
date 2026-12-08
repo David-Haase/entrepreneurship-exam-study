@@ -46,7 +46,46 @@ export function examDateLabel(attempt: ExamAttempt): string {
   return dateFormatter.format(new Date(attempt.completedAt));
 }
 
-export function examTimeLabel({ elapsedSec, durationSec }: ExamAttempt): string {
-  const used = `${formatDuration(elapsedSec)} / ${formatDuration(durationSec)}`;
-  return elapsedSec > durationSec ? `${used} (+${formatDuration(elapsedSec - durationSec)} overtime)` : used;
+export function examScoreLabel(attempt: ExamAttempt): string {
+  const { correct, total, percent } = attemptStats(attempt);
+  return `${String(correct)}/${String(total)} (${String(percent)}%)`;
+}
+
+/** Time used against the limit, e.g. "62m / 60m", and the overtime, e.g. "+2m", if any. */
+export function examTime({ elapsedSec, durationSec }: ExamAttempt): {
+  readonly used: string;
+  readonly overtime: string | null;
+} {
+  return {
+    used: `${formatDuration(elapsedSec)} / ${formatDuration(durationSec)}`,
+    overtime: elapsedSec > durationSec ? `+${formatDuration(elapsedSec - durationSec)}` : null
+  };
+}
+
+export function examTimeLabel(attempt: ExamAttempt): string {
+  const { used, overtime } = examTime(attempt);
+  return overtime ? `${used} (${overtime} overtime)` : used;
+}
+
+export interface ExamSummary {
+  readonly taken: string;
+  readonly average: string;
+  readonly bestLatest: string;
+  readonly pace: string;
+}
+
+/** Summarises completed exams, newest first; `pace` is the time used per question against the time allowed. */
+export function examSummary(attempts: readonly ExamAttempt[]): ExamSummary | null {
+  const latest = attempts[0];
+  if (!latest) return null;
+  const percents = attempts.map(attempt => attemptStats(attempt).percent);
+  const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
+  const questions = sum(attempts.map(({ items }) => items.length));
+  const perQuestion = (seconds: number) => formatDuration(Math.round(seconds / questions));
+  return {
+    taken: String(attempts.length),
+    average: `${String(Math.round(sum(percents) / attempts.length))}%`,
+    bestLatest: `${String(Math.max(...percents))}% / ${String(attemptStats(latest).percent)}%`,
+    pace: `${perQuestion(sum(attempts.map(({ elapsedSec }) => elapsedSec)))} / ${perQuestion(sum(attempts.map(({ durationSec }) => durationSec)))}`
+  };
 }

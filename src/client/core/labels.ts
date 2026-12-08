@@ -54,7 +54,8 @@ export const activityTypeLabels: Readonly<Record<ActivityType, string>> = {
 export const chartViewTitles: Readonly<Record<ChartView, string>> = {
   today: "Accuracy today",
   week: "Recall over the last 7 days",
-  activity: "Study activity over the last 7 days"
+  activity: "Study activity over the last 7 days",
+  exams: "Exam scores"
 };
 
 const resultLabels: Readonly<Record<ReviewResult, string>> = {

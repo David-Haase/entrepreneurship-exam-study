@@ -5,9 +5,6 @@
   border-radius: 13px;
   background: var(--panel);
 }
-#exam-setup > h3 {
-  margin-top: 1.5rem;
-}
 .exam-row {
   display: flex;
   flex-wrap: wrap;

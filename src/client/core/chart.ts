@@ -44,11 +44,15 @@ export interface RecallTrend {
   };
   readonly note: string;
   readonly ariaLabel: string;
+  readonly emptyDetail: string;
 }
+
+/** The views built from Study records; the exam view is built from completed exams. */
+export type StudyChartView = Exclude<ChartView, "exams">;
 
 export interface RecallTrendOptions {
   readonly day: string;
-  readonly preference: ChartView | null;
+  readonly preference: StudyChartView | null;
   readonly days?: number;
 }
 
@@ -226,10 +230,10 @@ function aggregateWindow(cards: readonly Question[], records: ReadonlyRecords, o
 }
 
 function resolveView(
-  preference: ChartView | null,
+  preference: StudyChartView | null,
   byDay: ReadonlyMap<string, MutableDayStats>,
   todayCount: number
-): ChartView {
+): StudyChartView {
   if (preference !== null) return preference;
   const measuredDays = [...byDay.values()].filter(stats => stats.attempts > 0).length;
   return measuredDays === 1 && todayCount > 0 ? "today" : "week";
@@ -256,7 +260,10 @@ function buildTrendMeta(view: ChartView, recentAttempts: number, recentCorrect: 
       view === "today"
         ? "Running accuracy by attempt. First unassisted multiple-choice tries."
         : "First unassisted multiple-choice try per card each day.",
-    ariaLabel: isActivity ? "Daily study activity" : "Recall accuracy"
+    ariaLabel: isActivity ? "Daily study activity" : "Recall accuracy",
+    emptyDetail: isActivity
+      ? "No study activity recorded yet."
+      : "The timeline starts with your first unassisted multiple-choice answer."
   };
 }
 
@@ -295,11 +302,7 @@ export function resolveSelectedKey(
 }
 
 export function selectedDetailText(trend: RecallTrend, selectedKey: string): string {
-  const matched = trend.series.find(point => point.key === selectedKey);
-  if (matched) return matched.label;
-  return trend.isActivity
-    ? "No study activity recorded yet."
-    : "The timeline starts with your first unassisted multiple-choice answer.";
+  return trend.series.find(point => point.key === selectedKey)?.label ?? trend.emptyDetail;
 }
 
 function layoutActivityBars(

@@ -60,7 +60,7 @@ Locally, `npm run dev` and `npm run preview` serve the same content and mount th
 | Progress settings in sync and backups                   | The settings definitions in `src/shared/progress.ts`. Review the release contract before changing saved data.                          |
 | Browser preferences such as question order or shortcuts | The typed preferences in `src/client/state/preferences.ts`.                                                                            |
 | A slide reference                                       | `src/shared/reference-slide.ts` owns the selection order. The browser resolves links and the generator validates PDFs.                 |
-| Exam mode                                               | Rules in `src/client/core/exam/`, the active exam in `state/exam-store.ts`, screens in `ui/exam/`, history in `src/shared/exams.ts`.   |
+| Exam mode                                               | Rules in `core/exam/`, active exam in `state/exam-store.ts`, screens in `ui/exam/` and `ui/progress/`, history in `shared/exams.ts`.   |
 
 ### Study state and progress
 

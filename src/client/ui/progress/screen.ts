@@ -22,15 +22,17 @@ import { queryAll, type Dom } from "../dom.ts";
 import type { RenderView, Screen } from "../screen.ts";
 import type { StudyCardHost } from "../study/screen.ts";
 import { createRecallChartUi, type RecallChartUi } from "./chart-canvas.ts";
+import { bindExamLog, renderExamStats } from "./exam-stats.ts";
 
 export interface ProgressScreenDeps {
   readonly dom: Dom;
   readonly course: CourseLabels;
-  readonly store: Pick<ProgressStore, "bank" | "study">;
+  readonly store: Pick<ProgressStore, "bank" | "study" | "exams">;
   readonly preferences: Preferences;
   readonly cardHost: Pick<StudyCardHost, "showCard" | "hideCard">;
   readonly refreshStudy: (focus?: FocusTarget) => void;
   readonly dispatchView: (action: ViewAction) => void;
+  readonly openExamReview: (examId: string) => void;
 }
 
 export interface ProgressScreenUi {
@@ -113,13 +115,14 @@ function buildHistoryRow(doc: Document, row: HistoryRowView): HTMLLIElement {
 }
 
 function renderProgressStats(state: ProgressState, cards: readonly Question[], view: RenderView): void {
-  const { dom, course } = state.deps;
+  const { dom, course, store } = state.deps;
   const summary = selectProgressSummary(cards, view.study.records, view.study.day);
   dom["history-seen"].textContent = summary.seenText;
   dom["history-accuracy"].textContent = summary.accuracyText;
   dom["history-accuracy"].title = summary.accuracyTitle;
   dom["history-repeat"].textContent = summary.repeated;
   dom["history-recalled"].textContent = summary.recalled;
+  renderExamStats(dom, store.exams());
   state.chart.render(cards, view.study);
   const lectureRows = selectLectureBreakdown(cards, view.study.records, {
     day: view.study.day,
@@ -271,6 +274,7 @@ export function createProgressScreen(deps: ProgressScreenDeps): ProgressScreenUi
       bindFilterEvents(state);
       state.chart.bindEvents();
       bindDetailEvents(state);
+      bindExamLog(deps.dom, deps.openExamReview);
     }
   };
 }

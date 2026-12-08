@@ -1,13 +1,14 @@
-import type { CourseLabels } from "../../core/labels.ts";
+import type { ExamAttempt } from "../../../shared/exams.ts";
 import { examRemainingSec, formatClock, pauseExam, type ActiveExam } from "../../core/exam/session.ts";
-import { attemptStats } from "../../core/exam/stats.ts";
+import { attemptStats, examDateLabel, examScoreLabel } from "../../core/exam/stats.ts";
+import type { CourseLabels } from "../../core/labels.ts";
+import type { ViewAction } from "../../core/view-actions.ts";
 import type { ExamStore } from "../../state/exam-store.ts";
 import type { Clock } from "../../state/ports.ts";
 import type { ProgressStore } from "../../state/progress-store.ts";
 import type { Dom } from "../dom.ts";
 import type { Screen } from "../screen.ts";
 import type { StudyCardHost } from "../study/screen.ts";
-import { createExamHistory } from "./history.ts";
 import { createExamReview, type ExamReview } from "./review.ts";
 import { createExamRunner, type ExamRunner } from "./runner.ts";
 import { createExamSetup, type ExamSetup } from "./setup.ts";
@@ -20,6 +21,7 @@ export interface ExamScreenDeps {
   readonly examStore: ExamStore;
   readonly clock: Pick<Clock, "now">;
   readonly cardHost: Pick<StudyCardHost, "hideCard">;
+  readonly dispatchView: (action: ViewAction) => void;
   shortcutsEnabled(): boolean;
 }
 
@@ -27,6 +29,8 @@ export interface ExamScreenUi {
   readonly screen: Screen;
   /** Shows the saved exam again after storage changed, e.g. in another tab. */
   refresh(): void;
+  /** Switches to the Exam tab and shows the review of a completed exam. */
+  openReview(examId: string): void;
 }
 
 interface ExamUi {
@@ -34,7 +38,6 @@ interface ExamUi {
   readonly setup: ExamSetup;
   readonly runner: ExamRunner;
   readonly review: ExamReview;
-  readonly history: ReturnType<typeof createExamHistory>;
   visible: boolean;
   reviewId: string | null;
   ticker: ReturnType<typeof setInterval> | null;
@@ -73,6 +76,13 @@ function focusTarget(ui: ExamUi): HTMLElement {
   return dom["exam-review"].hidden ? dom["exam-title"] : dom["exam-review-title"];
 }
 
+function showLastResult(dom: Dom, latest: ExamAttempt | undefined): void {
+  dom["exam-last-result"].hidden = !latest;
+  if (latest) {
+    dom["exam-last-result-text"].textContent = `Last result: ${examScoreLabel(latest)} · ${examDateLabel(latest)}`;
+  }
+}
+
 function render(ui: ExamUi, focus = false): void {
   const { dom, examStore, store, clock } = ui.deps;
   const exam = examStore.active();
@@ -90,7 +100,7 @@ function render(ui: ExamUi, focus = false): void {
   else if (attempt) ui.review.render(attempt, bank);
   else {
     ui.setup.render({ bank, records: study.records, stale: store.isStale(), needsReload: examStore.needsReload() });
-    ui.history.render(store.exams());
+    showLastResult(dom, store.exams()[0]);
   }
   if (focus) focusTarget(ui).focus();
 }
@@ -113,11 +123,14 @@ function submit(ui: ExamUi, examId: string): void {
 }
 
 function createViews(deps: ExamScreenDeps, ui: () => ExamUi) {
-  const { dom, course, examStore, optionalPapers } = deps;
-  const openReview = (examId: string | null) => {
+  const { dom, course, store, examStore, optionalPapers } = deps;
+  const showReview = (examId: string | null) => {
     ui().reviewId = examId;
     render(ui(), true);
   };
+  dom["exam-last-review"].addEventListener("click", () => {
+    showReview(store.exams()[0]?.id ?? null);
+  });
   return {
     setup: createExamSetup({
       dom,
@@ -142,9 +155,8 @@ function createViews(deps: ExamScreenDeps, ui: () => ExamUi) {
       }
     }),
     review: createExamReview(dom, course, () => {
-      openReview(null);
-    }),
-    history: createExamHistory(dom["exam-history-list"], dom["exam-history-empty"], openReview)
+      showReview(null);
+    })
   };
 }
 
@@ -180,6 +192,10 @@ export function createExamScreen(deps: ExamScreenDeps): ExamScreenUi {
     refresh: () => {
       examStore.refresh();
       render(ui);
+    },
+    openReview: examId => {
+      ui.reviewId = examId;
+      deps.dispatchView({ type: "set-mode", mode: "exam" });
     }
   };
 }

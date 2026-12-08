@@ -381,6 +381,10 @@
                 Timed multiple-choice mock exam. Answers stay separate from your Study schedule, and completed exams
                 sync across devices.
               </p>
+              <p id="exam-last-result" class="settings-note" hidden>
+                <span id="exam-last-result-text"></span> ·
+                <button id="exam-last-review" class="text-button" type="button">View review</button>
+              </p>
               <section class="exam-card" aria-labelledby="exam-length-heading">
                 <h3 id="exam-length-heading">Exam length</h3>
                 <p class="settings-note">The question count keeps the exam's pace of 35 questions in 60 minutes.</p>
@@ -433,11 +437,6 @@
                   <button id="exam-start" class="button" type="button">Start exam</button>
                 </div>
               </section>
-              <h3>Past exams</h3>
-              <p id="exam-history-empty" class="settings-note">
-                No completed exams yet. Finished exams sync across your devices.
-              </p>
-              <ul id="exam-history-list" class="history-list"></ul>
             </div>
 
             <div id="exam-runner" hidden>
@@ -536,12 +535,31 @@
                 <dd id="history-recalled"></dd>
               </div>
             </dl>
+            <dl id="exam-metrics" class="progress-metrics" hidden>
+              <div>
+                <dt>Exams taken</dt>
+                <dd id="exam-taken"></dd>
+              </div>
+              <div>
+                <dt>Average score</dt>
+                <dd id="exam-average"></dd>
+              </div>
+              <div>
+                <dt>Best / latest</dt>
+                <dd id="exam-best-latest"></dd>
+              </div>
+              <div>
+                <dt>Time per question / allowed</dt>
+                <dd id="exam-pace"></dd>
+              </div>
+            </dl>
             <div class="dashboard-charts">
               <section id="recall-trend" class="recall-trend" aria-labelledby="recall-trend-title">
                 <div id="recall-view-controls" class="recall-view-controls" role="group" aria-label="Progress chart">
                   <button type="button" data-chart-view="today" aria-pressed="false">Today</button>
                   <button type="button" data-chart-view="week" aria-pressed="true">7-day accuracy</button>
                   <button type="button" data-chart-view="activity" aria-pressed="false">Activity</button>
+                  <button type="button" data-chart-view="exams" aria-pressed="false">Exams</button>
                 </div>
                 <div class="recall-trend-head">
                   <h3 id="recall-trend-title">Recall over the last 7 days</h3>
@@ -598,6 +616,24 @@
                 </thead>
                 <tbody id="history-lecture-rows"></tbody>
               </table>
+            </details>
+            <details id="exam-log" class="history-lectures" hidden>
+              <summary>Exams</summary>
+              <div class="exam-log-scroll">
+                <table aria-label="Completed exams">
+                  <thead>
+                    <tr>
+                      <th scope="col">Date</th>
+                      <th scope="col">Scope</th>
+                      <th scope="col">Score</th>
+                      <th scope="col">%</th>
+                      <th scope="col">Time / limit</th>
+                      <th scope="col">Unanswered</th>
+                    </tr>
+                  </thead>
+                  <tbody id="exam-log-rows"></tbody>
+                </table>
+              </div>
             </details>
             <div class="history-filters">
               <input id="history-search" type="search" placeholder="Search questions" aria-label="Search questions" />
