@@ -154,10 +154,9 @@ function resetTourAnswers(state: TourState): void {
   dom["tour-peek"].before(...state.answers);
 }
 
-function tourSampleQuestion(bank: BankIndex, preferredId: string | undefined): Question | null {
-  const id =
-    preferredId !== undefined && bank.variants.has(preferredId) ? preferredId : bank.variants.keys().next().value;
-  return id === undefined ? null : (bank.byId.get(id) ?? null);
+function tourSampleQuestion({ variants, byId }: BankIndex, preferredId: string | undefined): Question | null {
+  const id = preferredId !== undefined && variants.has(preferredId) ? preferredId : variants.keys().next().value;
+  return id === undefined ? null : (byId.get(id) ?? null);
 }
 
 function openQuickTour(state: TourState, opener: HTMLElement | null = null): void {
