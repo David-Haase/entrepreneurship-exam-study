@@ -1,5 +1,5 @@
 import { excludesStudyGroups, type BankIndex } from "../core/bank.ts";
-import { samplingEnabledFor } from "../core/card.ts";
+import { sampleCountFor, samplingEnabledFor, startingSampleFor } from "../core/card.ts";
 import { localDay } from "../core/dates.ts";
 import type { CourseLabels } from "../core/labels.ts";
 import { currentKey } from "../core/queue.ts";
@@ -139,11 +139,18 @@ function displayedCardChanged(controller: Controller, bank: BankIndex | null): b
   if (!displayed) return false;
   if (displayed.bank !== bank) return true;
   const card = displayed.card;
-  if (card?.context.kind !== "session" || card.context.mode !== "practice" || !bank.variants.has(card.canonical.id)) {
+  if (card?.context.kind !== "session" || card.context.mode !== "practice") {
     return false;
   }
+  const count = sampleCountFor(card.canonical.id, bank.variants);
+  if (count < 2) return false;
+  const sampling = deps.store.sampling();
+  if (samplingEnabledFor(card.canonical, displayed.sampling) !== samplingEnabledFor(card.canonical, sampling))
+    return true;
   return (
-    samplingEnabledFor(card.canonical, displayed.sampling) !== samplingEnabledFor(card.canonical, deps.store.sampling())
+    card.sampleNumber > 0 &&
+    !card.context.session.feedback &&
+    startingSampleFor(count, displayed.sampling) !== startingSampleFor(count, sampling)
   );
 }
 

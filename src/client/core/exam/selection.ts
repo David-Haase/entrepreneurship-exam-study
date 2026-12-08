@@ -5,6 +5,7 @@ import {
   sampleCountFor,
   sampleQuestion,
   samplingEnabledFor,
+  startingSampleFor,
   shuffle,
   shuffleOptionOrder
 } from "../card.ts";
@@ -98,7 +99,9 @@ function examSample(question: Question, bank: BankIndex, mode: ExamVariantMode, 
   const count = sampleCountFor(question.id, bank.variants);
   if (count < 2 || mode === "original") return 0;
   if (mode === "random") return Math.floor(draw.random() * count) + 1;
-  return samplingEnabledFor(question, draw.sampling) ? nextSampleForRecord(draw.records[question.id], count) : 0;
+  return samplingEnabledFor(question, draw.sampling)
+    ? nextSampleForRecord(draw.records[question.id], count, startingSampleFor(count, draw.sampling))
+    : 0;
 }
 
 function examItem(question: Question, bank: BankIndex, config: ExamConfig, draw: ExamDraw): ActiveExamItem {

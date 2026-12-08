@@ -215,6 +215,7 @@ const elementSpec = {
   "sample-exam-questions": HTMLInputElement,
   "sample-questions": HTMLInputElement,
   "sample-settings": HTMLDivElement,
+  "sample-start": HTMLSelectElement,
   "sample-status": HTMLSpanElement,
   schedule: HTMLParagraphElement,
   "self-rating": HTMLDivElement,

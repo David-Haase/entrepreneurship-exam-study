@@ -6,7 +6,7 @@ export const progressApiPath = "/api/progress";
 export const maxProgressBodyBytes = 1024 * 1024;
 
 /** Only the app of this progress version may read or save; older tabs get a 410 and reload. */
-export const currentProgressVersion = "8";
+export const currentProgressVersion = "9";
 
 /**
  * The main bank of this release: every request needs this revision. Kept here rather than read from questions.json,
@@ -42,11 +42,18 @@ export interface SamplingPreference {
   readonly updatedAt: number;
 }
 
+interface StartingSamplePreference {
+  readonly number: number;
+  readonly updatedAt: number;
+}
+
 const defaultSamplingPreference: SamplingPreference = Object.freeze({ enabled: true, updatedAt: 0 });
 const samplingDefaults = { sampling: defaultSamplingPreference, examSamples: defaultSamplingPreference };
-type SamplingPreferenceName = keyof typeof samplingDefaults;
-export type SamplingPreferences = Readonly<Record<SamplingPreferenceName, SamplingPreference>>;
-const samplingPreferenceNames = Object.keys(samplingDefaults).filter((name): name is SamplingPreferenceName =>
+export type SamplingToggle = keyof typeof samplingDefaults;
+export interface SamplingPreferences extends Readonly<Record<SamplingToggle, SamplingPreference>> {
+  readonly startSample?: StartingSamplePreference;
+}
+const samplingToggleNames = Object.keys(samplingDefaults).filter((name): name is SamplingToggle =>
   Object.hasOwn(samplingDefaults, name)
 );
 
@@ -79,29 +86,34 @@ function decodeSamplingPreference(value: unknown): SamplingPreference | null {
   return isBoolean(enabled) && isCount(updatedAt) ? { enabled, updatedAt } : null;
 }
 
+function decodeStartingSample(value: unknown): StartingSamplePreference | null {
+  if (!isObject(value) || Object.keys(value).length !== 2) return null;
+  const { number, updatedAt } = value;
+  return isCount(number) && number > 0 && isCount(updatedAt) && updatedAt > 0 ? { number, updatedAt } : null;
+}
+
 export function decodeSamplingPreferences(value: unknown): Partial<SamplingPreferences> {
-  const decoded: Partial<Record<SamplingPreferenceName, SamplingPreference>> = {};
+  const decoded: Partial<Record<SamplingToggle, SamplingPreference>> = {};
   if (!isObject(value)) return decoded;
-  for (const name of samplingPreferenceNames) {
+  for (const name of samplingToggleNames) {
     const preference = decodeSamplingPreference(value[name]);
     if (preference !== null) decoded[name] = preference;
   }
-  return decoded;
-}
-
-function completeSamplingPreferences(value: Partial<SamplingPreferences>): value is SamplingPreferences {
-  return samplingPreferenceNames.every(name => value[name] !== undefined);
+  const startSample = decodeStartingSample(value["startSample"]);
+  return startSample ? { ...decoded, startSample } : decoded;
 }
 
 export function decodeSavedSamplingPreferences(value: unknown): SamplingPreferences | null {
-  if (!isObject(value) || Object.keys(value).length !== samplingPreferenceNames.length) return null;
-  const decoded = decodeSamplingPreferences(value);
-  return completeSamplingPreferences(decoded) ? decoded : null;
+  if (!isObject(value)) return null;
+  const { sampling, examSamples, startSample } = decodeSamplingPreferences(value);
+  const fieldCount = samplingToggleNames.length + Number(startSample !== undefined);
+  if (!sampling || !examSamples || Object.keys(value).length !== fieldCount) return null;
+  return { sampling, examSamples, ...(startSample && { startSample }) };
 }
 
-function mapSamplingPreferences(select: (name: SamplingPreferenceName) => SamplingPreference): SamplingPreferences {
+function mapSamplingPreferences(select: (name: SamplingToggle) => SamplingPreference) {
   const preferences = { ...samplingDefaults };
-  for (const name of samplingPreferenceNames) preferences[name] = select(name);
+  for (const name of samplingToggleNames) preferences[name] = select(name);
   return preferences;
 }
 
@@ -109,6 +121,15 @@ const wins = (incoming: SamplingPreference | undefined, current: SamplingPrefere
   incoming !== undefined &&
   (incoming.updatedAt > current.updatedAt ||
     (incoming.updatedAt > 0 && incoming.updatedAt === current.updatedAt && !incoming.enabled && current.enabled));
+
+function latestStartingSample(
+  current: StartingSamplePreference | undefined,
+  incoming: StartingSamplePreference | undefined
+): StartingSamplePreference | undefined {
+  if (!incoming || !current) return incoming ?? current;
+  if (incoming.updatedAt !== current.updatedAt) return incoming.updatedAt > current.updatedAt ? incoming : current;
+  return incoming.number < current.number ? incoming : current;
+}
 
 export function mergeSamplingPreferences(
   current: SamplingPreferences,
@@ -118,12 +139,10 @@ export function mergeSamplingPreferences(
     const preference = incoming[name];
     return wins(preference, current[name]) ? preference : current[name];
   });
-  const changed = samplingPreferenceNames.some(name => merged[name] !== current[name]);
-  return { value: changed ? merged : current, changed };
-}
-
-export function samplingChoiceChanged(before: SamplingPreferences, after: SamplingPreferences): boolean {
-  return samplingPreferenceNames.some(name => before[name].enabled !== after[name].enabled);
+  const startSample = latestStartingSample(current.startSample, incoming.startSample);
+  const changed =
+    startSample !== current.startSample || samplingToggleNames.some(name => merged[name] !== current[name]);
+  return { value: changed ? { ...merged, ...(startSample && { startSample }) } : current, changed };
 }
 
 interface ProgressSettingFields {
@@ -176,7 +195,10 @@ export function updatedProgressSettings(
 ): ProgressSettings {
   return {
     ...(reviewSettings !== null && reviewSettings.updatedAt > 0 && { reviewSettings }),
-    ...(sampling !== undefined && samplingPreferenceNames.some(name => sampling[name].updatedAt > 0) && { sampling }),
+    ...(sampling !== undefined &&
+      (sampling.startSample !== undefined || samplingToggleNames.some(name => sampling[name].updatedAt > 0)) && {
+        sampling
+      }),
     ...(exams.length > 0 && { exams })
   };
 }

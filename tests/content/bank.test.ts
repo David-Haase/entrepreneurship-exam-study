@@ -80,6 +80,13 @@ test("course.json names every lecture and paper of the bank, and every file the 
   assert.deepEqual(courseProblems(course), []);
 });
 
+test("a course without alternate samples can omit the sample example from its tour", () => {
+  const { slide, question } = course.meta.tour;
+  const meta = decodeCourseMeta({ ...course.meta, tour: { slide, question } });
+  assert.ok(meta.ok);
+  assert.deepEqual(courseProblems({ ...course, meta: meta.value, variants: new Map(), variantsJson: "{}" }), []);
+});
+
 test("shared content decoders reject one broken case per file with a pinpointed error", () => {
   const brokenCourse = decodeCourseMeta({
     ...course.meta,

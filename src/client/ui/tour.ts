@@ -158,9 +158,11 @@ function openQuickTour(state: TourState, opener: HTMLElement | null = null): voi
   const bank = store.bank();
   const dialog = dom["quick-tour"];
   if (!store.study() || !bank || dialog.open || dom.quiz.ownerDocument.querySelector("dialog[open]")) return;
-  const exampleId = bank.variants.has(course.tour.sampleQuestionId)
-    ? course.tour.sampleQuestionId
-    : bank.variants.keys().next().value;
+  const { sampleQuestionId } = course.tour;
+  const exampleId =
+    sampleQuestionId !== undefined && bank.variants.has(sampleQuestionId)
+      ? sampleQuestionId
+      : bank.variants.keys().next().value;
   state.sampleQuestion = exampleId !== undefined ? (bank.byId.get(exampleId) ?? null) : null;
   state.sections = state.allSections.filter(
     section => state.sampleQuestion !== null || section.dataset["tourTarget"] !== "sample-settings"

@@ -1,8 +1,10 @@
 import { isOneOf, type Result } from "../../shared/decode.ts";
+import type { SamplingToggle } from "../../shared/progress.ts";
 import { noVariants, type StudyScopeGroup } from "../core/bank.ts";
+import { maximumSampleCount, startingSampleFor } from "../core/card.ts";
 import { reviewIntervalSummary } from "../core/labels.ts";
 import { defaultReviewSettings, intervals, reviewDaysLimit } from "../core/records.ts";
-import type { FocusTarget, ReviewSettings, SamplingPreferences } from "../core/types.ts";
+import type { FocusTarget, ReviewSettings } from "../core/types.ts";
 import type { BankLoader } from "../state/bank-loader.ts";
 import type { Preferences, StudyScopePreference } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
@@ -87,6 +89,26 @@ function updateReviewIntervalPreview(dom: Dom): void {
   dom["review-intervals"].textContent = reviewIntervalSummary(mode, input.valueAsNumber, input.validity.valid);
 }
 
+function renderSamplingSettings(dom: Dom, view: RenderView): void {
+  const count = maximumSampleCount(view.bank.variants);
+  const { sampling, examSamples } = view.sampling;
+  const start = dom["sample-start"];
+  dom["sample-settings"].hidden = count < 2;
+  dom["sample-exam-questions"].disabled = !sampling.enabled;
+  dom["sample-questions"].checked = sampling.enabled;
+  dom["sample-exam-questions"].checked = examSamples.enabled;
+  start.disabled = !sampling.enabled || count < 2;
+  if (start.options.length !== count) {
+    const options = document.createDocumentFragment();
+    for (let sample = 1; sample <= count; sample += 1) {
+      const number = String(sample);
+      options.append(new Option(`Sample ${number}`, number));
+    }
+    start.replaceChildren(options);
+  }
+  start.value = String(startingSampleFor(count, view.sampling));
+}
+
 function renderScreen(state: SettingsState, view: RenderView, focus?: FocusTarget): void {
   const { dom, cardHost } = state.deps;
   cardHost.hideCard();
@@ -96,11 +118,7 @@ function renderScreen(state: SettingsState, view: RenderView, focus?: FocusTarge
     dom[toggle.section].hidden = included === undefined;
     dom[toggle.checkbox].checked = included === toggle.checkedWhenIncluded;
   }
-  dom["sample-settings"].hidden = !view.bank.variants.size;
-  const { sampling, examSamples } = view.sampling;
-  dom["sample-exam-questions"].disabled = !sampling.enabled;
-  dom["sample-questions"].checked = sampling.enabled;
-  dom["sample-exam-questions"].checked = examSamples.enabled;
+  renderSamplingSettings(dom, view);
   if (!state.reviewFormDirty) {
     const { mode, days, retry } = view.study.reviewSettings;
     dom["review-mode"].value = mode;
@@ -180,9 +198,8 @@ function handleImportedBank(deps: SettingsScreenDeps, file: Result<string, strin
   sync.queue();
 }
 
-function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
-  const { dom, store, loader, sync, refreshStudy } = deps;
-  const samplingBindings: readonly [HTMLInputElement, keyof SamplingPreferences][] = [
+function bindSamplingEvents({ dom, store, sync, refreshStudy }: SettingsScreenDeps): void {
+  const samplingBindings: readonly [HTMLInputElement, SamplingToggle][] = [
     [dom["sample-questions"], "sampling"],
     [dom["sample-exam-questions"], "examSamples"]
   ];
@@ -193,6 +210,16 @@ function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
       sync.queue();
     });
   }
+  const start = dom["sample-start"];
+  start.addEventListener("change", () => {
+    if (store.setSampling("startSample", Number(start.value)) !== "saved") return;
+    refreshStudy();
+    sync.queue();
+  });
+}
+
+function bindBankEvents(deps: SettingsScreenDeps): void {
+  const { dom, store, loader } = deps;
   dom["download-bank"].addEventListener("click", () => {
     if (!store.study()) return;
     store.reconcile();
@@ -243,7 +270,8 @@ export function createSettingsScreen(deps: SettingsScreenDeps): SettingsScreenUi
     resetOnBankChange: reset,
     bindEvents: () => {
       bindReviewFormEvents(state);
-      bindBankAndSamplingEvents(deps);
+      bindSamplingEvents(deps);
+      bindBankEvents(deps);
       bindStudyScopeEvents(deps);
     }
   };

@@ -1,5 +1,5 @@
 import { studyScopeGroups, type BankIndex, type StudyScopeGroup } from "./bank.ts";
-import { initialSampleNumber, sampleQuestion, shuffle, shuffleOptionOrder } from "./card.ts";
+import { initialSample, sampleQuestion, shuffle, shuffleOptionOrder } from "./card.ts";
 import { eligible, isDue, isUnseen, readyForStudy, reviewRequested } from "./scheduling.ts";
 import type {
   DeepReadonly,
@@ -38,22 +38,17 @@ export interface SessionItemOptions {
 }
 
 export function createSessionItem(question: Question, options: SessionItemOptions): SessionItem {
-  const sampleNumber = options.sampling
-    ? initialSampleNumber(question, {
+  const sample = options.sampling
+    ? initialSample(question, {
         mode: options.study.mode,
         record: options.study.records[question.id],
         variants: options.bank.variants,
         sampling: options.sampling
       })
-    : 0;
-  const displayed = sampleQuestion(question, options.bank.variants, sampleNumber);
+    : {};
+  const displayed = sampleQuestion(question, options.bank.variants, sample.sampleNumber ?? 0);
   const optionOrder = shuffleOptionOrder(displayed.options, options.random);
-  return {
-    id: question.id,
-    retry: options.retry,
-    optionOrder,
-    ...(sampleNumber > 0 && { sampleNumber })
-  };
+  return { id: question.id, retry: options.retry, optionOrder, ...sample };
 }
 
 const matchesSelection = (selected: readonly string[], value: string | undefined): boolean =>

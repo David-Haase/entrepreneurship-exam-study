@@ -64,31 +64,55 @@ export function sampleCountFor(questionId: string, variants: Variants): number {
   return list?.length ? list.length + 1 : 0;
 }
 
-export function nextSampleForRecord(record: Pick<ProgressRecord, "recallCorrect"> | undefined, count: number): number {
-  return ((record?.recallCorrect ?? 0) % count) + 1;
+export function maximumSampleCount(variants: Variants): number {
+  let count = 1;
+  for (const samples of variants.values()) count = Math.max(count, samples.length + 1);
+  return count;
 }
 
-export function initialSampleNumber(
+export function startingSampleFor(count: number, sampling: SamplingPreferences): number {
+  return Math.min(sampling.startSample?.number ?? 1, count);
+}
+
+export function nextSampleForRecord(
+  record: Pick<ProgressRecord, "recallCorrect"> | undefined,
+  count: number,
+  start: number
+): number {
+  return ((((record?.recallCorrect ?? 0) % count) + start - 1) % count) + 1;
+}
+
+export function initialSample(
   question: Question,
   context: Pick<SampleContext, "mode" | "record" | "variants" | "sampling">
-): number {
+): Pick<SessionItem, "sampleNumber" | "sampleStart"> {
   const count = sampleCountFor(question.id, context.variants);
-  if (count < 2 || context.mode !== "practice" || !samplingEnabledFor(question, context.sampling)) return 0;
-  return nextSampleForRecord(context.record, count);
-}
-
-function resetOptionOrderIfSampleChanged(entry: SessionItem, previous: number, next: number): void {
-  if (next !== previous && (next > 1 || previous > 1)) delete entry.optionOrder;
+  if (count < 2 || context.mode !== "practice" || !samplingEnabledFor(question, context.sampling)) return {};
+  const start = startingSampleFor(count, context.sampling);
+  return { sampleNumber: nextSampleForRecord(context.record, count, start), ...(start > 1 && { sampleStart: start }) };
 }
 
 function resolveActiveSample(
   question: Question,
   context: Pick<SampleContext, "entry" | "record" | "sampling">,
-  count: number
+  count: number,
+  start: number
 ): number {
   if (!samplingEnabledFor(question, context.sampling)) return 0;
   const saved = context.entry.sampleNumber;
-  return saved && saved <= count ? saved : nextSampleForRecord(context.record, count);
+  if (saved && saved > 0 && saved <= count && (context.entry.sampleStart ?? 1) === start) return saved;
+  return nextSampleForRecord(context.record, count, start);
+}
+
+function saveActiveSample({ session, entry }: SampleContext, sample: number, start: number): void {
+  const previous = entry.sampleNumber ?? 0;
+  if (sample !== previous && (sample > 1 || previous > 1)) {
+    delete entry.optionOrder;
+    session.selected = null;
+  }
+  if (sample > 0 && start > 1) entry.sampleStart = start;
+  else delete entry.sampleStart;
+  entry.sampleNumber = sample;
 }
 
 export function studySampleNumber(question: Question, context: SampleContext): number {
@@ -97,10 +121,9 @@ export function studySampleNumber(question: Question, context: SampleContext): n
   if (count < 2 || mode !== "practice" || preview) return 0;
   if (session.feedback) return session.feedback.sample || 0;
   if (entry.id !== question.id) return 0;
-  const previousSample = entry.sampleNumber ?? 0;
-  const sampleNumber = resolveActiveSample(question, context, count);
-  resetOptionOrderIfSampleChanged(entry, previousSample, sampleNumber);
-  entry.sampleNumber = sampleNumber;
+  const start = startingSampleFor(count, context.sampling);
+  const sampleNumber = resolveActiveSample(question, context, count, start);
+  saveActiveSample(context, sampleNumber, start);
   return sampleNumber;
 }
 

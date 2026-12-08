@@ -1,5 +1,12 @@
 import type { BankIndex } from "./bank.ts";
-import { ensureOptionOrder, sampleQuestion, samplingEnabledFor, selectedOption, studySampleNumber } from "./card.ts";
+import {
+  ensureOptionOrder,
+  sampleCountFor,
+  sampleQuestion,
+  samplingEnabledFor,
+  selectedOption,
+  studySampleNumber
+} from "./card.ts";
 import { calendarDate, dayFormatter } from "./dates.ts";
 import { bankIdentity } from "./fingerprint.ts";
 import { historyResultLabel, type CourseLabels } from "./labels.ts";
@@ -210,10 +217,15 @@ function dropStaleSampleFeedback(
   bank: BankIndex,
   options: Pick<PrepareOptions, "sampling" | "env">
 ): void {
-  if ((session.feedback?.sample ?? 0) <= 1) return;
+  const sample = session.feedback?.sample ?? 0;
+  if (sample <= 1) return;
   const entryId = session.items[session.index]?.id;
   const answered = entryId ? bank.byId.get(entryId) : undefined;
-  if (!answered || !bank.variants.has(answered.id) || !samplingEnabledFor(answered, options.sampling)) {
+  if (
+    !answered ||
+    sample > sampleCountFor(answered.id, bank.variants) ||
+    !samplingEnabledFor(answered, options.sampling)
+  ) {
     advance(session, study, bank, options.env);
   }
 }

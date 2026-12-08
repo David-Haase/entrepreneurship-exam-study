@@ -15,7 +15,7 @@ const study: MutationTest = {
 };
 const sync: MutationTest = {
   file: "sync.spec.ts",
-  title: "sync uses v7 authorized GET/PUT without generation and restores records and settings in another browser"
+  title: "authorized sync restores records and settings in another browser"
 };
 const protocol = (title: string): MutationTest => ({ file: "protocol-tabs.spec.ts", title });
 const retry = protocol("a 409 retries with a fresh GET, merges the other device's record and syncs");
@@ -47,7 +47,7 @@ const mutations = [
     replace: "[3, 4, 7, 14, 21]"
   },
   {
-    name: "sync progressVersion 8 -> 7",
+    name: "sync sends an outdated progress version",
     test: sync,
     file: "src/client/state/sync.ts",
     search: 'url.searchParams.set("progressVersion", currentProgressVersion);',

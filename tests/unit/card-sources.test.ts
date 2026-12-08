@@ -189,7 +189,7 @@ test("studySampleNumber recovers active sample immediately when sampling turns o
   assert.deepEqual(firstEntry.optionOrder, [1, 3, 0, 2]);
 });
 
-test("sample rotation and badge text scale dynamically with 1, 2, or 3 scenario variants", () => {
+test("sample rotation wraps from any starting position and caps it for shorter questions", () => {
   const q = question("Q1");
   const sampling = defaultSamplingPreferences();
   const v4: ScenarioSample = {
@@ -200,7 +200,7 @@ test("sample rotation and badge text scale dynamically with 1, 2, or 3 scenario 
     answer: 3
   };
   const makeSession = (entry: SessionItem): Session => ({ items: [entry], index: 0, selected: null, feedback: null });
-  const sequence = (list: readonly ScenarioSample[], recalls: readonly number[]) => {
+  const sequence = (list: readonly ScenarioSample[], recalls: readonly number[], start = 1) => {
     const map: Variants = new Map([["Q1", list]]);
     return recalls.map(recallCorrect => {
       const entry: SessionItem = { id: "Q1", retry: false };
@@ -210,7 +210,7 @@ test("sample rotation and badge text scale dynamically with 1, 2, or 3 scenario 
         entry,
         record: { recallCorrect },
         variants: map,
-        sampling,
+        sampling: { ...sampling, startSample: { number: start, updatedAt: 1 } },
         preview: false
       });
     });
@@ -221,6 +221,9 @@ test("sample rotation and badge text scale dynamically with 1, 2, or 3 scenario 
   assert.equal(sampleCountFor("Q1", new Map([["Q1", [...variantPair, v4]]])), 4);
   assert.deepEqual(sequence(variantPair.slice(0, 1), [0, 1, 2]), [1, 2, 1]);
   assert.deepEqual(sequence([...variantPair, v4], [0, 1, 2, 3, 4]), [1, 2, 3, 4, 1]);
+  assert.deepEqual(sequence(variantPair, [0, 1, 2, 3], 3), [3, 1, 2, 3]);
+  assert.deepEqual(sequence([...variantPair, v4], [0, 1, 2, 3, 4], 4), [4, 1, 2, 3, 4]);
+  assert.deepEqual(sequence(variantPair.slice(0, 1), [0, 1, 2], 4), [2, 1, 2]);
   assert.equal(sampleBadgeText(2, 2, false), "Sample 2/2");
   assert.equal(sampleBadgeText(2, 3, true), "Practice sample 2/3");
   assert.equal(sampleBadgeText(4, 4, false), "Sample 4/4");
