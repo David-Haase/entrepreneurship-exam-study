@@ -10,18 +10,18 @@ import {
 } from "../core/labels.ts";
 import { resolveTheme, themeChoices, toggledChoice } from "../core/theme.ts";
 import { studyTotals } from "../core/scheduling.ts";
-import { modes, questionKinds, questionOrders } from "../core/types.ts";
+import { modes, questionOrders } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
 import type { LoadReport } from "../state/local-progress.ts";
-import type { Preferences } from "../state/preferences.ts";
+import type { Preferences, StudyScopePreference } from "../state/preferences.ts";
 import type { PreferenceName } from "../state/storage-keys.ts";
 import type { StudyProgressView } from "../state/study-controller.ts";
 import { queryAll, type Dom } from "./dom.ts";
-import { bindDropdownBehavior, createFilterGroup, type FilterGroup, type FilterOption } from "./filter-group.ts";
+import { bindDropdownBehavior, createFilterGroup, type FilterGroup } from "./filter-group.ts";
 import type { RenderView } from "./screen.ts";
 import type { StudyCardHost } from "./study/screen.ts";
 
-type LayoutPreference = Exclude<PreferenceName, "includeOptionalPapers">;
+type LayoutPreference = Exclude<PreferenceName, StudyScopePreference>;
 
 export interface LayoutDeps {
   readonly dom: Dom;
@@ -44,11 +44,6 @@ export interface LayoutUi {
   bindNavigationEvents(): void;
   bindMediaEvents(): void;
 }
-
-const originOptions: readonly FilterOption[] = questionKinds.map(value => ({
-  value,
-  label: originFilterLabels[value]
-}));
 
 interface LayoutState {
   readonly deps: LayoutDeps;
@@ -116,6 +111,7 @@ function renderFilterOptions(state: LayoutState, bank: BankIndex): void {
   state.filters.lectures.showOptions(
     bank.lectureValues.map(value => ({ value, label: lectureFilterLabel(course, value) }))
   );
+  state.filters.origins.showOptions(bank.originValues.map(value => ({ value, label: originFilterLabels[value] })));
   state.filters.papers.showOptions(bank.paperValues.map(value => ({ value, label: paperFilterLabel(course, value) })));
 }
 
@@ -319,7 +315,6 @@ function createFilters(dom: Dom): LayoutState["filters"] {
     origins: createFilterGroup(dom["origin-filter"], "All question origins"),
     papers: createFilterGroup(dom["paper-filter"], "All exam papers")
   };
-  filters.origins.showOptions(originOptions);
   bindDropdownBehavior(filterMenus(dom));
   dom["filter-panel"].addEventListener("toggle", () => {
     if (!dom["filter-panel"].open) closeFilterMenus(dom);

@@ -1,5 +1,5 @@
 import { maxExamOptions } from "../../../shared/exams.ts";
-import { isProgressQuestion, type BankIndex } from "../bank.ts";
+import { isProgressQuestion, type BankIndex, type QuestionTest } from "../bank.ts";
 import {
   nextSampleForRecord,
   sampleCountFor,
@@ -37,6 +37,13 @@ export const defaultExamConfig: ExamConfig = {
   variantMode: "original"
 };
 
+/** The Study settings that shape exams. Exam setup chooses the optional papers itself. */
+export interface ExamScope {
+  readonly optionalPapers: readonly string[];
+  /** Questions hidden in Settings: exams skip them and a whole past paper keeps them unscored. */
+  readonly hidden: QuestionTest;
+}
+
 export interface ExamDraw {
   readonly id: string;
   readonly now: number;
@@ -44,7 +51,7 @@ export interface ExamDraw {
   readonly sampling: SamplingPreferences;
   readonly random: Random;
   readonly course: CourseLabels;
-  readonly optionalPapers: readonly string[];
+  readonly scope: ExamScope;
 }
 
 /** Keeps the pace of the real exam: 35 questions in 60 minutes. */
@@ -69,27 +76,28 @@ function inScope(question: Question, config: ExamConfig, optionalPapers: readonl
   );
 }
 
-export function examPool(
-  bank: BankIndex,
-  records: ReadonlyRecords,
-  config: ExamConfig,
-  optionalPapers: readonly string[]
-): Question[] {
-  const optional = bank.custom ? [] : optionalPapers;
+/** One past paper at its full length: it keeps the bank's paper order and its hidden questions. */
+function isWholePaper(bank: BankIndex, config: ExamConfig): boolean {
+  const [paper, ...others] = config.papers;
+  if (paper === undefined || others.length) return false;
+  const paperSize = bank.questions.filter(q => q.kind === "original" && q.paper === paper && isExamQuestion(q)).length;
+  return examQuestionCount(config.minutes) === paperSize;
+}
+
+export function examPool(bank: BankIndex, records: ReadonlyRecords, config: ExamConfig, scope: ExamScope): Question[] {
+  const optional = bank.custom ? [] : scope.optionalPapers;
+  const keepHidden = isWholePaper(bank, config);
   return bank.questions.filter(
     question =>
       isExamQuestion(question) &&
+      (keepHidden || !scope.hidden(question)) &&
       (config.includeParked || !records[question.id]?.parked) &&
       inScope(question, config, optional)
   );
 }
 
-/** A whole past paper keeps the bank's paper order; any other selection is a random sample. */
 function pickQuestions(pool: readonly Question[], bank: BankIndex, config: ExamConfig, random: Random) {
-  const count = examQuestionCount(config.minutes);
-  const [paper] = config.papers;
-  const paperSize = bank.questions.filter(q => q.kind === "original" && q.paper === paper && isExamQuestion(q)).length;
-  return config.papers.length === 1 && count === paperSize ? pool : shuffle(pool, random).slice(0, count);
+  return isWholePaper(bank, config) ? pool : shuffle(pool, random).slice(0, examQuestionCount(config.minutes));
 }
 
 function examSample(question: Question, bank: BankIndex, mode: ExamVariantMode, draw: ExamDraw): number {
@@ -125,7 +133,7 @@ function scopeTitle(config: ExamConfig, course: CourseLabels): string {
 
 /** A new running exam, or null when the filters leave fewer questions than the length needs. */
 export function createExam(bank: BankIndex, config: ExamConfig, draw: ExamDraw): ActiveExam | null {
-  const pool = examPool(bank, draw.records, config, draw.optionalPapers);
+  const pool = examPool(bank, draw.records, config, draw.scope);
   const count = examQuestionCount(config.minutes);
   if (pool.length < count) return null;
   return {

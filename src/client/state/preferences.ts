@@ -1,4 +1,5 @@
 import { isOneOf } from "../../shared/decode.ts";
+import type { StudyScopeChoices } from "../core/bank.ts";
 import { themeChoices, type ThemeChoice } from "../core/theme.ts";
 import { chartViews, questionOrders, type ChartView, type QuestionOrder } from "../core/types.ts";
 import type { KeyValueStore } from "./ports.ts";
@@ -12,6 +13,8 @@ export interface PreferenceValues {
   readonly questionOrder: QuestionOrder;
   readonly reviewsPaused: boolean;
   readonly includeOptionalPapers: boolean;
+  readonly includeHistorical: boolean;
+  readonly excludeLectureQuestions: boolean;
   readonly chartView: ChartView | null;
   readonly tourSeen: boolean;
   readonly theme: ThemeChoice;
@@ -34,6 +37,8 @@ const codecs: { readonly [K in PreferenceName]: Codec<PreferenceValues[K]> } = {
   questionOrder: { decode: text => (isOneOf(questionOrders, text) ? text : "slide"), encode: value => value },
   reviewsPaused: flag,
   includeOptionalPapers: flag,
+  includeHistorical: flag,
+  excludeLectureQuestions: flag,
   chartView: { decode: text => (isOneOf(chartViews, text) ? text : null), encode: value => value },
   tourSeen: { decode: text => text === "seen", encode: value => (value ? "seen" : null) },
   theme: {
@@ -41,6 +46,25 @@ const codecs: { readonly [K in PreferenceName]: Codec<PreferenceValues[K]> } = {
     encode: value => (value === "system" ? null : value)
   }
 };
+
+export const studyScopePreferences = [
+  "includeOptionalPapers",
+  "includeHistorical",
+  "excludeLectureQuestions"
+] as const satisfies readonly PreferenceName[];
+export type StudyScopePreference = (typeof studyScopePreferences)[number];
+
+export function isStudyScopePreference(name: PreferenceName): name is StudyScopePreference {
+  return isOneOf(studyScopePreferences, name);
+}
+
+export function studyScopeChoices(preferences: Pick<Preferences, "get">): StudyScopeChoices {
+  return {
+    optionalPapers: preferences.get("includeOptionalPapers"),
+    historical: preferences.get("includeHistorical"),
+    lectureQuestions: !preferences.get("excludeLectureQuestions")
+  };
+}
 
 export interface Preferences {
   get<K extends PreferenceName>(name: K): PreferenceValues[K];
@@ -86,6 +110,8 @@ export function createPreferences(local: KeyValueStore, keys: StorageKeys): Pref
     questionOrder: cell("questionOrder"),
     reviewsPaused: cell("reviewsPaused"),
     includeOptionalPapers: cell("includeOptionalPapers"),
+    includeHistorical: cell("includeHistorical"),
+    excludeLectureQuestions: cell("excludeLectureQuestions"),
     chartView: cell("chartView"),
     tourSeen: cell("tourSeen"),
     theme: cell("theme")

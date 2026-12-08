@@ -155,10 +155,11 @@ function lectureProblems({ bank, meta }: Course): string[] {
   const missing = [...lectures]
     .filter(lecture => !Object.hasOwn(meta.lectureNames, lecture))
     .map(lecture => `course.json names no lecture ${lecture}`);
-  const nameOnly = meta.nameOnlyLectures
-    .filter(lecture => !lectures.has(String(lecture)))
-    .map(lecture => `course.json nameOnlyLectures: ${String(lecture)} is no bank lecture`);
-  return [...missing, ...nameOnly];
+  const unknown = (field: "nameOnlyLectures" | "historicalLectures") =>
+    (meta[field] ?? [])
+      .filter(lecture => !lectures.has(String(lecture)))
+      .map(lecture => `course.json ${field}: ${String(lecture)} is no bank lecture`);
+  return [...missing, ...unknown("nameOnlyLectures"), ...unknown("historicalLectures")];
 }
 
 function paperProblems({ bank, meta }: Course): string[] {

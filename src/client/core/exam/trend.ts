@@ -2,27 +2,27 @@ import type { ExamAttempt } from "../../../shared/exams.ts";
 import type { ChartPoint, RecallTrend } from "../chart.ts";
 import { localDay } from "../dates.ts";
 import { chartViewTitles, plural } from "../labels.ts";
-import { attemptStats, examDateLabel, examScoreLabel } from "./stats.ts";
+import { attemptStats, examDateLabel, examScoreLabel, type ExamScoring } from "./stats.ts";
 
 const examTrendLength = 10;
 
-function examPoint(attempt: ExamAttempt, number: number): ChartPoint {
-  const { total, correct } = attemptStats(attempt);
+function examPoint(attempt: ExamAttempt, number: number, scoring: ExamScoring): ChartPoint {
+  const { total, correct } = attemptStats(attempt, scoring);
   const day = localDay(new Date(attempt.completedAt));
   return {
     key: attempt.id,
     stats: { day, attempts: total, correct, cards: 0, new: 0, recall: 0, retry: 0 },
-    label: `${examDateLabel(attempt)} · ${attempt.label} · ${examScoreLabel(attempt)}`,
+    label: `${examDateLabel(attempt)} · ${attempt.label} · ${examScoreLabel(attempt, scoring)}`,
     display: { kind: "attempt", text: String(number) }
   };
 }
 
 /** Plots the scores of the latest completed exams from oldest to newest; `attempts` are newest first. */
-export function buildExamTrend(attempts: readonly ExamAttempt[]): RecallTrend {
+export function buildExamTrend(attempts: readonly ExamAttempt[], scoring: ExamScoring): RecallTrend {
   const shown = attempts.slice(0, examTrendLength).reverse();
   const first = attempts.length - shown.length + 1;
-  const series = shown.map((attempt, index) => examPoint(attempt, first + index));
-  const percents = attempts.reduce((sum, attempt) => sum + attemptStats(attempt).percent, 0);
+  const series = shown.map((attempt, index) => examPoint(attempt, first + index, scoring));
+  const percents = attempts.reduce((sum, attempt) => sum + attemptStats(attempt, scoring).percent, 0);
   return {
     view: "exams",
     title: chartViewTitles.exams,

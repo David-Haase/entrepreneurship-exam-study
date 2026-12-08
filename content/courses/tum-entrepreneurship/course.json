@@ -19,6 +19,7 @@
     "14": "Course wrap-up"
   },
   "nameOnlyLectures": [0, 5, 6, 8, 12],
+  "historicalLectures": [0],
   "paperNames": {
     "W22": "Winter 2022/23",
     "S23": "Summer 2023",

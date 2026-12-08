@@ -1,12 +1,17 @@
 import type { ExamAttempt, ExamAttemptItem } from "../../../shared/exams.ts";
 
-export type ExamOutcome = "correct" | "wrong" | "unanswered";
+export type ExamOutcome = "correct" | "wrong" | "unanswered" | "unscored";
+
+/** Whether a question counts toward exam scores. Questions hidden in Settings do not. */
+export type ExamScoring = (questionId: string) => boolean;
+export const scoreEveryQuestion: ExamScoring = () => true;
 
 export interface AttemptStats {
   readonly total: number;
   readonly correct: number;
   readonly wrong: number;
   readonly unanswered: number;
+  readonly unscored: number;
   readonly percent: number;
 }
 
@@ -17,21 +22,25 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   minute: "2-digit"
 });
 
-export function itemOutcome(item: ExamAttemptItem): ExamOutcome {
+export function itemOutcome(item: ExamAttemptItem, scoring: ExamScoring): ExamOutcome {
+  if (!scoring(item.id)) return "unscored";
   if (item.correct) return "correct";
   return item.selected === null ? "unanswered" : "wrong";
 }
 
-export function attemptStats(attempt: ExamAttempt): AttemptStats {
-  const outcomes = attempt.items.map(itemOutcome);
+export function attemptStats(attempt: ExamAttempt, scoring: ExamScoring): AttemptStats {
+  const outcomes = attempt.items.map(item => itemOutcome(item, scoring));
   const tally = (outcome: ExamOutcome) => outcomes.filter(entry => entry === outcome).length;
   const correct = tally("correct");
+  const unscored = tally("unscored");
+  const total = outcomes.length - unscored;
   return {
-    total: outcomes.length,
+    total,
     correct,
     wrong: tally("wrong"),
     unanswered: tally("unanswered"),
-    percent: Math.round((correct / outcomes.length) * 100)
+    unscored,
+    percent: total ? Math.round((correct / total) * 100) : 0
   };
 }
 
@@ -46,8 +55,8 @@ export function examDateLabel(attempt: ExamAttempt): string {
   return dateFormatter.format(new Date(attempt.completedAt));
 }
 
-export function examScoreLabel(attempt: ExamAttempt): string {
-  const { correct, total, percent } = attemptStats(attempt);
+export function examScoreLabel(attempt: ExamAttempt, scoring: ExamScoring): string {
+  const { correct, total, percent } = attemptStats(attempt, scoring);
   return `${String(correct)}/${String(total)} (${String(percent)}%)`;
 }
 

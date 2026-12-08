@@ -501,6 +501,10 @@
                   <dt>Unanswered</dt>
                   <dd id="exam-review-unanswered"></dd>
                 </div>
+                <div id="exam-review-unscored-row" hidden>
+                  <dt>Not scored</dt>
+                  <dd id="exam-review-unscored"></dd>
+                </div>
                 <div>
                   <dt>Time used</dt>
                   <dd id="exam-review-time"></dd>
@@ -718,7 +722,27 @@
                       Include the two latest exams
                     </label>
                     <p id="optional-papers-note" class="settings-note">
-                      Adds 70 questions from Winter 2025/26 and Summer 2026. Progress is kept when you turn this off.
+                      Adds the Winter 2025/26 and Summer 2026 exam questions. Progress is kept when you turn this off.
+                    </p>
+                  </div>
+                  <div id="historical-settings" hidden>
+                    <label class="settings-check">
+                      <input id="include-historical" type="checkbox" aria-describedby="historical-note" />
+                      Include historical exam questions
+                    </label>
+                    <p id="historical-note" class="settings-note">
+                      Adds past-exam questions on guest lectures and topics this year's course no longer covers. While
+                      they are off, exams skip them and a full past paper shows them unscored. Progress is kept.
+                    </p>
+                  </div>
+                  <div id="lecture-question-settings" hidden>
+                    <label class="settings-check">
+                      <input id="exclude-lecture-questions" type="checkbox" aria-describedby="lecture-questions-note" />
+                      Hide lecture questions
+                    </label>
+                    <p id="lecture-questions-note" class="settings-note">
+                      Hides the questions asked during the lectures from Study and exams. Progress is kept when you turn
+                      this off.
                     </p>
                   </div>
                   <div class="field">
@@ -726,6 +750,7 @@
                     <select id="question-order">
                       <option value="slide">Slide order</option>
                       <option value="shuffle">Shuffle within lectures</option>
+                      <option value="random">Shuffle all questions</option>
                     </select>
                   </div>
                   <div class="field">

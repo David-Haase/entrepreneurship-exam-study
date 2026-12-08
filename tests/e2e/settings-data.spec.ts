@@ -215,7 +215,8 @@ async function saveLatestExamAnswer(page: Page, request: APIRequestContext): Pro
 }
 
 test("latest exams are opt-in and hiding them preserves answers across reloads", async ({ page, request }) => {
-  const { bank, defaultQuestionCount } = await studyData();
+  const { bank, course, defaultQuestionCount } = await studyData();
+  const withLatest = bank.questions.filter(question => !course.historicalLectures?.includes(question.lecture)).length;
   const total = page.locator("#questions-done");
   await openApp(page);
   await expect(total).toHaveText(`0/${String(defaultQuestionCount)}`);
@@ -223,7 +224,7 @@ test("latest exams are opt-in and hiding them preserves answers across reloads",
 
   await setLatestExams(page, true);
   await switchMode(page, "practice");
-  await expect(total).toHaveText(`0/${String(bank.questions.length)}`);
+  await expect(total).toHaveText(`0/${String(withLatest)}`);
   await expect(latestPapers(page)).toHaveCount(2);
   const questionId = await saveLatestExamAnswer(page, request);
 

@@ -133,6 +133,7 @@ test("courseProblems reports each way course.json, the bank and the public files
       id: "other-course",
       lectureNames: without(meta.lectureNames, first),
       nameOnlyLectures: [...meta.nameOnlyLectures, 999],
+      historicalLectures: [998],
       paperNames: without(meta.paperNames, paper),
       explanationOverrides: {
         [plainA.id]: { signature: "unknown", explanation: "Override" },
@@ -153,6 +154,7 @@ test("courseProblems reports each way course.json, the bank and the public files
     "course.json id other-course differs from its folder tum-entrepreneurship",
     `course.json names no lecture ${first}`,
     "course.json nameOnlyLectures: 999 is no bank lecture",
+    "course.json historicalLectures: 998 is no bank lecture",
     `course.json names no paper ${paper}`,
     `course.json explanationOverrides: ${plainA.id} has a different signature`,
     "course.json explanationOverrides: NO-SUCH-Q is no bank question",

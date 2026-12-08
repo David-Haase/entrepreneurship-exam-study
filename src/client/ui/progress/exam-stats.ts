@@ -1,9 +1,9 @@
 import type { ExamAttempt } from "../../../shared/exams.ts";
-import { attemptStats, examDateLabel, examTime } from "../../core/exam/stats.ts";
+import { attemptStats, examDateLabel, examTime, type ExamScoring } from "../../core/exam/stats.ts";
 import type { Dom } from "../dom.ts";
 
-function examRow(doc: Document, attempt: ExamAttempt): HTMLTableRowElement {
-  const { correct, total, percent, unanswered } = attemptStats(attempt);
+function examRow(doc: Document, attempt: ExamAttempt, scoring: ExamScoring): HTMLTableRowElement {
+  const { correct, total, percent, unanswered } = attemptStats(attempt, scoring);
   const { used, overtime } = examTime(attempt);
   const row = doc.createElement("tr");
   row.dataset["examId"] = attempt.id;
@@ -31,10 +31,10 @@ function examRow(doc: Document, attempt: ExamAttempt): HTMLTableRowElement {
 }
 
 /** Lists completed exams, newest first; the log stays hidden until an exam is completed. */
-export function renderExamStats(dom: Dom, attempts: readonly ExamAttempt[]): void {
+export function renderExamStats(dom: Dom, attempts: readonly ExamAttempt[], scoring: ExamScoring): void {
   dom["exam-log"].hidden = attempts.length === 0;
   const doc = dom["exam-log-rows"].ownerDocument;
-  dom["exam-log-rows"].replaceChildren(...attempts.map(attempt => examRow(doc, attempt)));
+  dom["exam-log-rows"].replaceChildren(...attempts.map(attempt => examRow(doc, attempt, scoring)));
 }
 
 export function bindExamLog(dom: Dom, openReview: (examId: string) => void): void {

@@ -52,8 +52,20 @@ function buildParkedRow(doc: Document, row: ParkedRowView): HTMLLIElement {
   return item;
 }
 
+function showAvailableOrigins(state: ParkedState, bank: BankIndex): void {
+  const select = state.deps.dom["parked-origin"];
+  for (const option of select.options) {
+    const unavailable = option.value !== "all" && !bank.originValues.some(origin => origin === option.value);
+    option.hidden = unavailable;
+    option.disabled = unavailable;
+  }
+  if (state.origin !== "all" && !bank.originValues.includes(state.origin)) state.origin = "all";
+  select.value = state.origin;
+}
+
 function renderParkedList(state: ParkedState, bank: BankIndex, study: DeepReadonly<StudyState>): void {
   const { dom, course } = state.deps;
+  showAvailableOrigins(state, bank);
   const result = selectParked(bank, study.records, {
     course,
     filter: { query: state.query, origin: state.origin, sort: study.parkedSort }

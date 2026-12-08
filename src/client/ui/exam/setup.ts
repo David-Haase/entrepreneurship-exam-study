@@ -4,6 +4,7 @@ import {
   defaultExamConfig,
   examMinutes,
   examPool,
+  type ExamScope,
   examQuestionCount,
   examVariantModes,
   isExamQuestion,
@@ -36,6 +37,7 @@ interface SetupDeps {
   readonly dom: Dom;
   readonly course: CourseLabels;
   readonly optionalPapers: readonly string[];
+  readonly examScope: (bank: BankIndex) => ExamScope;
   start(config: ExamConfig): void;
   changed(): void;
 }
@@ -50,11 +52,12 @@ function presetButton(doc: Document, minutes: number): HTMLButtonElement {
   return button;
 }
 
-function poolStatus(available: number, required: number, minutes: number): string {
+function poolStatus(available: number, required: number, minutes: number, hiding: boolean): string {
   const eligible = `${String(available)} eligible ${plural(available, "question")}`;
+  const hint = hiding ? " Questions hidden in Settings are left out." : "";
   return available >= required
     ? `${eligible} · ${String(required)} will be sampled.`
-    : `Only ${eligible}; ${String(minutes)} min needs ${String(required)}. Widen the filters or pick a shorter exam.`;
+    : `Only ${eligible}; ${String(minutes)} min needs ${String(required)}. Widen the filters or pick a shorter exam.${hint}`;
 }
 
 export function createExamSetup(deps: SetupDeps): ExamSetup {
@@ -138,12 +141,13 @@ export function createExamSetup(deps: SetupDeps): ExamSetup {
       dom["exam-include-latest"].checked = config.includeLatestExams;
       dom["exam-include-parked"].checked = config.includeParked;
       dom["exam-variant-mode"].value = config.variantMode;
-      const available = examPool(bank, records, config, optionalPapers).length;
+      const scope = deps.examScope(bank);
+      const available = examPool(bank, records, config, scope).length;
       const required = examQuestionCount(config.minutes);
       const status = dom["exam-pool-status"];
       status.textContent = needsReload
         ? "Reload to continue your saved exam."
-        : poolStatus(available, required, config.minutes);
+        : poolStatus(available, required, config.minutes, bank.questions.some(scope.hidden));
       status.dataset["blocked"] = String(needsReload || available < required);
       dom["exam-start"].disabled = stale || needsReload || available < required;
     }

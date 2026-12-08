@@ -1,5 +1,6 @@
 import type { ExamAttempt } from "../../shared/exams.ts";
-import { createExam, type ExamConfig } from "../core/exam/selection.ts";
+import type { BankIndex } from "../core/bank.ts";
+import { createExam, type ExamConfig, type ExamScope } from "../core/exam/selection.ts";
 import { gradeExam, readActiveExam, type ActiveExam, type ExamTransition } from "../core/exam/session.ts";
 import type { CourseLabels } from "../core/labels.ts";
 import type { Random } from "../core/types.ts";
@@ -15,7 +16,7 @@ export interface ExamStoreDeps {
   >;
   readonly sync: Pick<SyncClient, "queue">;
   readonly course: CourseLabels;
-  readonly optionalPapers: readonly string[];
+  readonly examScope: (bank: BankIndex) => ExamScope;
   readonly clock: Pick<Clock, "now">;
   readonly random: Random;
   newExamId(): string;
@@ -76,7 +77,7 @@ async function locked(state: State, task: (key: string) => void): Promise<void> 
 }
 
 function start(state: State, key: string, config: ExamConfig): void {
-  const { store, clock, random, course, optionalPapers } = state.deps;
+  const { store, clock, random, course, examScope } = state.deps;
   const bank = store.bank();
   const study = store.study();
   if (active(state) || state.saved === "variants-missing" || !bank || !study || store.isStale()) return;
@@ -87,7 +88,7 @@ function start(state: State, key: string, config: ExamConfig): void {
     sampling: store.sampling(),
     random,
     course,
-    optionalPapers
+    scope: examScope(bank)
   });
   if (exam) state.deps.storageSaved(save(state, key, exam));
 }

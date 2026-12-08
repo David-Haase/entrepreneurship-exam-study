@@ -1,7 +1,9 @@
 import type { ExamAttempt } from "../../../shared/exams.ts";
 import { examRemainingSec, formatClock, pauseExam, type ActiveExam } from "../../core/exam/session.ts";
-import { attemptStats, examDateLabel, examScoreLabel } from "../../core/exam/stats.ts";
-import type { CourseLabels } from "../../core/labels.ts";
+import { attemptStats, examDateLabel, examScoreLabel, type ExamScoring } from "../../core/exam/stats.ts";
+import type { ExamScope } from "../../core/exam/selection.ts";
+import type { BankIndex } from "../../core/bank.ts";
+import { plural, type CourseLabels } from "../../core/labels.ts";
 import type { ViewAction } from "../../core/view-actions.ts";
 import type { ExamStore } from "../../state/exam-store.ts";
 import type { Clock } from "../../state/ports.ts";
@@ -17,6 +19,8 @@ export interface ExamScreenDeps {
   readonly dom: Dom;
   readonly course: CourseLabels;
   readonly optionalPapers: readonly string[];
+  readonly examScope: (bank: BankIndex) => ExamScope;
+  readonly examScoring: ExamScoring;
   readonly store: Pick<ProgressStore, "bank" | "study" | "exams" | "isStale">;
   readonly examStore: ExamStore;
   readonly clock: Pick<Clock, "now">;
@@ -76,10 +80,11 @@ function focusTarget(ui: ExamUi): HTMLElement {
   return dom["exam-review"].hidden ? dom["exam-title"] : dom["exam-review-title"];
 }
 
-function showLastResult(dom: Dom, latest: ExamAttempt | undefined): void {
+function showLastResult(dom: Dom, latest: ExamAttempt | undefined, scoring: ExamScoring): void {
   dom["exam-last-result"].hidden = !latest;
   if (latest) {
-    dom["exam-last-result-text"].textContent = `Last result: ${examScoreLabel(latest)} · ${examDateLabel(latest)}`;
+    dom["exam-last-result-text"].textContent =
+      `Last result: ${examScoreLabel(latest, scoring)} · ${examDateLabel(latest)}`;
   }
 }
 
@@ -100,7 +105,7 @@ function render(ui: ExamUi, focus = false): void {
   else if (attempt) ui.review.render(attempt, bank);
   else {
     ui.setup.render({ bank, records: study.records, stale: store.isStale(), needsReload: examStore.needsReload() });
-    showLastResult(dom, store.exams()[0]);
+    showLastResult(dom, store.exams()[0], ui.deps.examScoring);
   }
   if (focus) focusTarget(ui).focus();
 }
@@ -114,16 +119,17 @@ function after(ui: ExamUi, task: Promise<unknown>, focus = false): void {
 function submit(ui: ExamUi, examId: string): void {
   void ui.deps.examStore.submit(examId).then(attempt => {
     if (attempt) {
-      const { correct, total } = attemptStats(attempt);
+      const { correct, total, unscored } = attemptStats(attempt, ui.deps.examScoring);
       ui.reviewId = attempt.id;
-      ui.deps.dom.announcement.textContent = `Exam submitted. Score: ${String(correct)} of ${String(total)}.`;
+      const note = unscored ? ` ${String(unscored)} hidden ${plural(unscored, "question")} not scored.` : "";
+      ui.deps.dom.announcement.textContent = `Exam submitted. Score: ${String(correct)} of ${String(total)}.${note}`;
     }
     render(ui, true);
   });
 }
 
 function createViews(deps: ExamScreenDeps, ui: () => ExamUi) {
-  const { dom, course, store, examStore, optionalPapers } = deps;
+  const { dom, course, store, examStore, optionalPapers, examScope, examScoring } = deps;
   const showReview = (examId: string | null) => {
     ui().reviewId = examId;
     render(ui(), true);
@@ -136,6 +142,7 @@ function createViews(deps: ExamScreenDeps, ui: () => ExamUi) {
       dom,
       course,
       optionalPapers,
+      examScope,
       start: config => {
         after(ui(), examStore.start(config), true);
       },
@@ -154,7 +161,7 @@ function createViews(deps: ExamScreenDeps, ui: () => ExamUi) {
         submit(ui(), examId);
       }
     }),
-    review: createExamReview(dom, course, () => {
+    review: createExamReview(dom, { course, scoring: examScoring }, () => {
       showReview(null);
     })
   };
