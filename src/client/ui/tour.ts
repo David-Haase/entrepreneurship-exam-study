@@ -1,5 +1,6 @@
 import type { CourseMeta, TourPracticeQuestion } from "../../shared/course.ts";
 import { isOneOf } from "../../shared/decode.ts";
+import type { BankIndex } from "../core/bank.ts";
 import { sampleCountFor, sampleQuestion, shuffleOptionOrder } from "../core/card.ts";
 import { examWordingLabel, sampleBadgeText } from "../core/card-view.ts";
 import {
@@ -153,17 +154,18 @@ function resetTourAnswers(state: TourState): void {
   dom["tour-peek"].before(...state.answers);
 }
 
+function tourSampleQuestion(bank: BankIndex, preferredId: string | undefined): Question | null {
+  const id =
+    preferredId !== undefined && bank.variants.has(preferredId) ? preferredId : bank.variants.keys().next().value;
+  return id === undefined ? null : (bank.byId.get(id) ?? null);
+}
+
 function openQuickTour(state: TourState, opener: HTMLElement | null = null): void {
   const { dom, course, store, preferences } = state.deps;
   const bank = store.bank();
   const dialog = dom["quick-tour"];
   if (!store.study() || !bank || dialog.open || dom.quiz.ownerDocument.querySelector("dialog[open]")) return;
-  const { sampleQuestionId } = course.tour;
-  const exampleId =
-    sampleQuestionId !== undefined && bank.variants.has(sampleQuestionId)
-      ? sampleQuestionId
-      : bank.variants.keys().next().value;
-  state.sampleQuestion = exampleId !== undefined ? (bank.byId.get(exampleId) ?? null) : null;
+  state.sampleQuestion = tourSampleQuestion(bank, course.tour.sampleQuestionId);
   state.sections = state.allSections.filter(
     section => state.sampleQuestion !== null || section.dataset["tourTarget"] !== "sample-settings"
   );
