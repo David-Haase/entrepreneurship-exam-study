@@ -54,7 +54,7 @@ const draw: ExamDraw = {
   sampling: defaultSamplingPreferences(),
   random: () => 0,
   course: sampleCourseLabels,
-  scope: { optionalPapers: [], hidden: () => false }
+  scope: { hidden: () => false }
 };
 const config = (fields: Partial<ExamConfig>): ExamConfig => ({ ...defaultExamConfig, minutes: 15, ...fields });
 
@@ -98,18 +98,16 @@ test("a whole past paper keeps its order while a paper with parked questions is 
   assert.notDeepEqual(partial, ["B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11", "B12"]);
 });
 
-test("the pool leaves out free-response, ungraded, parked and unselected latest-paper questions", () => {
-  const size = (fields: Partial<ExamConfig>, index = bank) =>
-    examPool(index, { A1: { parked: true } }, config(fields), { optionalPapers: ["B"], hidden: () => false }).length;
-  assert.equal(size({}), 12 + 8);
-  assert.equal(size({ includeParked: true }), 12 + 9);
-  assert.equal(size({ includeLatestExams: true }), 12 + 8 + 12);
+test("the pool leaves out free-response, ungraded and parked questions", () => {
+  const size = (fields: Partial<ExamConfig>) =>
+    examPool(bank, { A1: { parked: true } }, config(fields), { hidden: () => false }).length;
+  assert.equal(size({}), 12 + 8 + 12);
+  assert.equal(size({ includeParked: true }), 12 + 9 + 12);
   assert.equal(size({ papers: ["B"] }), 12);
-  assert.equal(size({}, { ...bank, custom: true }), 12 + 8 + 12);
 });
 
 test("hidden questions leave sampled exams, stay unscored in a whole paper and drop out of the score", () => {
-  const scope = { optionalPapers: [], hidden: (q: Question) => q.id === "A1" || q.id === "G1" };
+  const scope = { hidden: (q: Question) => q.id === "A1" || q.id === "G1" };
   const sampled = drawnExam({ minutes: 30 }, { scope }).items.map(item => item.id);
   assert.ok(!sampled.includes("A1") && !sampled.includes("G1"));
   const paper = gradeExam(drawnExam({ papers: ["A"] }, { scope }), bank, 1000);

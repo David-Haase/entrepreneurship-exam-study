@@ -21,8 +21,6 @@ export interface ExamConfig {
   readonly lectures: readonly string[];
   readonly origins: readonly QuestionKind[];
   readonly papers: readonly string[];
-  /** Includes the optional latest papers, which a paper filter can also select on its own. */
-  readonly includeLatestExams: boolean;
   readonly includeParked: boolean;
   readonly variantMode: ExamVariantMode;
 }
@@ -32,14 +30,12 @@ export const defaultExamConfig: ExamConfig = {
   lectures: [],
   origins: [],
   papers: [],
-  includeLatestExams: false,
   includeParked: false,
   variantMode: "original"
 };
 
-/** The Study settings that shape exams. Exam setup chooses the optional papers itself. */
+/** The Settings choices that shape exams. */
 export interface ExamScope {
-  readonly optionalPapers: readonly string[];
   /** Questions hidden in Settings: exams skip them and a whole past paper keeps them unscored. */
   readonly hidden: QuestionTest;
 }
@@ -66,9 +62,8 @@ export function isExamQuestion(question: Question): boolean {
 
 const matches = (selected: readonly string[], value: string) => selected.length === 0 || selected.includes(value);
 
-function inScope(question: Question, config: ExamConfig, optionalPapers: readonly string[]): boolean {
+function inScope(question: Question, config: ExamConfig): boolean {
   const { paper = "" } = question;
-  if (optionalPapers.includes(paper) && !config.includeLatestExams && !config.papers.includes(paper)) return false;
   return (
     matches(config.lectures, String(question.lecture)) &&
     matches(config.origins, question.kind) &&
@@ -85,14 +80,13 @@ function isWholePaper(bank: BankIndex, config: ExamConfig): boolean {
 }
 
 export function examPool(bank: BankIndex, records: ReadonlyRecords, config: ExamConfig, scope: ExamScope): Question[] {
-  const optional = bank.custom ? [] : scope.optionalPapers;
   const keepHidden = isWholePaper(bank, config);
   return bank.questions.filter(
     question =>
       isExamQuestion(question) &&
       (keepHidden || !scope.hidden(question)) &&
       (config.includeParked || !records[question.id]?.parked) &&
-      inScope(question, config, optional)
+      inScope(question, config)
   );
 }
 

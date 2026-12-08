@@ -103,7 +103,6 @@ const studyScope = {
   choices: () => studyScopeChoices(preferences)
 };
 const examScope = (bank: BankIndex): ExamScope => ({
-  optionalPapers,
   hidden: excludedByStudyScope(bank, studyScope.source, studyScope.choices(), ["historical", "lectureQuestions"])
 });
 const examScoring: ExamScoring = questionId => {
@@ -186,7 +185,6 @@ const examStore = createExamStore({
 const exam = createExamScreen({
   dom,
   course,
-  optionalPapers,
   examScope,
   examScoring,
   store,

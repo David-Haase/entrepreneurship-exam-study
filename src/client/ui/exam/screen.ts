@@ -18,7 +18,6 @@ import { createExamSetup, type ExamSetup } from "./setup.ts";
 export interface ExamScreenDeps {
   readonly dom: Dom;
   readonly course: CourseLabels;
-  readonly optionalPapers: readonly string[];
   readonly examScope: (bank: BankIndex) => ExamScope;
   readonly examScoring: ExamScoring;
   readonly store: Pick<ProgressStore, "bank" | "study" | "exams" | "isStale">;
@@ -122,14 +121,15 @@ function submit(ui: ExamUi, examId: string): void {
       const { correct, total, unscored } = attemptStats(attempt, ui.deps.examScoring);
       ui.reviewId = attempt.id;
       const note = unscored ? ` ${String(unscored)} hidden ${plural(unscored, "question")} not scored.` : "";
-      ui.deps.dom.announcement.textContent = `Exam submitted. Score: ${String(correct)} of ${String(total)}.${note}`;
+      const score = total ? `Score: ${String(correct)} of ${String(total)}.` : "No scored questions.";
+      ui.deps.dom.announcement.textContent = `Exam submitted. ${score}${note}`;
     }
     render(ui, true);
   });
 }
 
 function createViews(deps: ExamScreenDeps, ui: () => ExamUi) {
-  const { dom, course, store, examStore, optionalPapers, examScope, examScoring } = deps;
+  const { dom, course, store, examStore, examScope, examScoring } = deps;
   const showReview = (examId: string | null) => {
     ui().reviewId = examId;
     render(ui(), true);
@@ -141,7 +141,6 @@ function createViews(deps: ExamScreenDeps, ui: () => ExamUi) {
     setup: createExamSetup({
       dom,
       course,
-      optionalPapers,
       examScope,
       start: config => {
         after(ui(), examStore.start(config), true);

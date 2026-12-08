@@ -18,7 +18,9 @@ function examPoint(attempt: ExamAttempt, number: number, scoring: ExamScoring): 
 }
 
 /** Plots the scores of the latest completed exams from oldest to newest; `attempts` are newest first. */
-export function buildExamTrend(attempts: readonly ExamAttempt[], scoring: ExamScoring): RecallTrend {
+export function buildExamTrend(completed: readonly ExamAttempt[], scoring: ExamScoring): RecallTrend {
+  // An exam whose questions are all hidden in Settings has no score to plot.
+  const attempts = completed.filter(attempt => attemptStats(attempt, scoring).total > 0);
   const shown = attempts.slice(0, examTrendLength).reverse();
   const first = attempts.length - shown.length + 1;
   const series = shown.map((attempt, index) => examPoint(attempt, first + index, scoring));
