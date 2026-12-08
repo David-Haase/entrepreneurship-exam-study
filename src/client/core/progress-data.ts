@@ -8,6 +8,7 @@ import {
   type Dict,
   type Result
 } from "../../shared/decode.ts";
+import { mergeExamAttempts, type ExamAttempt } from "../../shared/exams.ts";
 import {
   decodeProgressSettings,
   decodeSamplingPreferences,
@@ -26,12 +27,14 @@ export interface ProgressData {
   readonly records: Records;
   readonly reviewSettings: ReviewSettings;
   readonly sampling: SamplingPreferences;
+  readonly exams: readonly ExamAttempt[];
 }
 
 export interface IncomingProgress {
   readonly records: readonly (readonly [string, ProgressRecord])[];
   readonly reviewSettings: ReviewSettings | null;
   readonly sampling: Partial<SamplingPreferences>;
+  readonly exams: readonly ExamAttempt[];
 }
 
 export interface MergeResult {
@@ -40,6 +43,7 @@ export interface MergeResult {
   readonly matched: number;
   readonly settingsChanged: boolean;
   readonly samplingChanged: boolean;
+  readonly examsAdded: number;
 }
 
 export interface StoredProgress {
@@ -81,13 +85,15 @@ export function mergeProgressData(local: ProgressData, incoming: IncomingProgres
     ? latestReviewSettings(local.reviewSettings, incoming.reviewSettings)
     : local.reviewSettings;
   const sampling = mergeSamplingPreferences(local.sampling, incoming.sampling);
+  const exams = mergeExamAttempts(local.exams, incoming.exams);
   const settingsChanged = reviewSettings !== local.reviewSettings;
   return {
-    data: { records: records.value, reviewSettings, sampling: sampling.value },
-    changed: records.changed || settingsChanged || sampling.changed,
+    data: { records: records.value, reviewSettings, sampling: sampling.value, exams: exams.value },
+    changed: records.changed || settingsChanged || sampling.changed || exams.added > 0,
     matched: incoming.records.length,
     settingsChanged,
-    samplingChanged: sampling.changed
+    samplingChanged: sampling.changed,
+    examsAdded: exams.added
   };
 }
 
@@ -152,7 +158,7 @@ export function storedToIncoming(stored: StoredProgress, bank: BankIndex): Incom
       ? [[id, normalizeProgressRecord(record)] as const]
       : []
   );
-  return { records, reviewSettings: stored.reviewSettings, sampling: {} };
+  return { records, reviewSettings: stored.reviewSettings, sampling: {}, exams: [] };
 }
 
 export function snapshotToIncoming(remote: RemoteProgress, bank: BankIndex): IncomingProgress {
@@ -164,7 +170,8 @@ export function snapshotToIncoming(remote: RemoteProgress, bank: BankIndex): Inc
   return {
     records,
     reviewSettings: remote.reviewSettings ? decodeSavedReviewSettings(remote.reviewSettings) : null,
-    sampling: bank.isCourseBank && remote.sampling ? decodeSamplingPreferences(remote.sampling) : {}
+    sampling: bank.isCourseBank && remote.sampling ? decodeSamplingPreferences(remote.sampling) : {},
+    exams: remote.exams ?? []
   };
 }
 
@@ -177,7 +184,7 @@ export function progressSnapshot(data: ProgressData, bank: BankIndex): ProgressS
   }
   return {
     records,
-    ...updatedProgressSettings(data.reviewSettings, bank.isCourseBank ? data.sampling : undefined)
+    ...updatedProgressSettings(data.reviewSettings, bank.isCourseBank ? data.sampling : undefined, data.exams)
   };
 }
 

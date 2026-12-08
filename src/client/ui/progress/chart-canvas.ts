@@ -9,6 +9,7 @@ import {
   type PlotPoint,
   type RecallTrend
 } from "../../core/chart.ts";
+import { buildExamTrend } from "../../core/exam/trend.ts";
 import { activityTypeLabels } from "../../core/labels.ts";
 import { scopedQuestions } from "../../core/queue.ts";
 import { activityTypes } from "../../core/records.ts";
@@ -19,7 +20,7 @@ import { queryAll, type Dom } from "../dom.ts";
 
 export interface RecallChartDeps {
   readonly dom: Dom;
-  readonly store: Pick<ProgressStore, "bank" | "study">;
+  readonly store: Pick<ProgressStore, "bank" | "study" | "exams">;
   readonly preferences: Preferences;
 }
 
@@ -197,9 +198,13 @@ function selectRecallDay(state: RecallChartState, key: string): void {
 }
 
 function renderTrend(state: RecallChartState, cards: readonly Question[], study: DeepReadonly<StudyState>): void {
-  const { dom, preferences } = state.deps;
+  const { dom, preferences, store } = state.deps;
   const previousView = state.trend?.view ?? null;
-  const trend = buildRecallTrend(cards, study.records, { day: study.day, preference: preferences.get("chartView") });
+  const preference = preferences.get("chartView");
+  const trend =
+    preference === "exams"
+      ? buildExamTrend(store.exams())
+      : buildRecallTrend(cards, study.records, { day: study.day, preference });
   state.trend = trend;
   dom["recall-scale-top"].textContent = trend.scale.top;
   dom["recall-scale-middle"].textContent = trend.scale.middle;

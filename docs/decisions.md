@@ -24,7 +24,7 @@ AWS runs one ESM Lambda bundle. The build prefers ESM SDK modules and supplies `
 
 ## D15 One current release and progress format
 
-David chose one live release and stored format so every tab follows the same rules. Writes require the current progress version and course release revision even for uploaded question sets. The proxy checks the browser's release and Lambda checks the invoking deployment's release before accessing storage. Stale writes return 410 and the app asks the learner to reload.
+David chose one live release and stored format so every tab follows the same rules. Reads and writes require the current progress version and course release revision even for uploaded question sets. The proxy checks the browser's release and Lambda checks the invoking deployment's release before accessing storage. Stale requests return 410 and the app asks the learner to reload.
 
 Stable keys, conditional writes and per-question signatures preserve progress across reloads. A format change uses a one-time migration with writers paused. The app reads the current bank format and offers the original file when an upload cannot be read. The offline converters still recover older uploads and progress exports. [Release and recovery steps](deployment.md) · [Lambda release checks](../tests/server/lambda-bundle.test.ts).
 
@@ -35,6 +35,12 @@ Stable keys, conditional writes and per-question signatures preserve progress ac
 David chose one owner for each state change. The controller applies commands and prepares the frame. The progress store merges and saves records, including imports and sync updates. The renderer draws from prepared, read-only data. This lets layout work stay local to the screen and keeps saving independent of a redraw. [Controller tests](../tests/unit/study-controller.test.ts) · [Progress store tests](../tests/unit/progress-store.test.ts).
 
 David requested a reversible pause for scheduled reviews. It is a preference shared by tabs in the same browser, like new question order. Study holds due cards and restores the mix of reviews and new cards on resume. New retries count cards available when they are queued. Pausing can bring an already queued retry forward. Due dates and the due count still reflect the saved review schedule.
+
+## Exam mode
+
+Malte proposed timed mock exams and David chose to keep them apart from Study: exam answers never change Study records, schedules or filters. The exam in progress stays in this browser, and the storage lock orders changes from its tabs. Completed exams sync in the progress document's `exams` list, merged by attempt ID, kept to the newest 50 and included in backups. When a document would exceed the 1 MiB request limit, sync leaves out the oldest exams so Study records always upload.
+
+Adding `exams` raised the progress version to 8. Version 7 tabs could not decode such a document, so the proxy and Lambda now refuse stale reads as well as writes. Lambda and Netlify must be rolled out together. Saved v7 documents need no migration. [Exam tests](../tests/unit/exam.test.ts).
 
 ## Production builds from main
 

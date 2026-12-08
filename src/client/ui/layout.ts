@@ -3,6 +3,7 @@ import type { BankIndex } from "../core/bank.ts";
 import {
   examCaption,
   lectureFilterLabel,
+  originFilterLabels,
   paperFilterLabel,
   studyTotalsDetail,
   type CourseLabels
@@ -44,13 +45,10 @@ export interface LayoutUi {
   bindMediaEvents(): void;
 }
 
-const originLabels = {
-  original: "Original exam questions",
-  generated: "Generated questions",
-  lecture: "Lecture questions",
-  recording: "Recordings"
-};
-const originOptions: readonly FilterOption[] = questionKinds.map(value => ({ value, label: originLabels[value] }));
+const originOptions: readonly FilterOption[] = questionKinds.map(value => ({
+  value,
+  label: originFilterLabels[value]
+}));
 
 interface LayoutState {
   readonly deps: LayoutDeps;
@@ -88,9 +86,10 @@ function renderChrome(state: LayoutState, view: RenderView): void {
   state.filters.papers.showSelection(papers);
   dom["question-order"].value = view.questionOrder;
   renderReviewPause(dom, view.reviewsPaused);
-  dom["filter-panel"].hidden = mode === "settings" || mode === "parked";
+  const studyChrome = mode === "practice" || mode === "history";
+  dom["filter-panel"].hidden = !studyChrome;
   if (dom["filter-panel"].hidden) closeFilterMenus(dom);
-  dom["daily-plan-details"].hidden = mode === "settings" || mode === "parked";
+  dom["daily-plan-details"].hidden = !studyChrome;
   const active = [lectures, origins, papers].filter(selected => selected.length > 0).length;
   dom["filter-summary"].textContent = active ? `Filters (${String(active)} active)` : "Filters";
   updateTotals(dom, view);

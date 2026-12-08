@@ -49,7 +49,8 @@ function progressEvent(key: string, method: string, body?: unknown): LambdaProgr
     rawPath: "/api/progress",
     rawQueryString: new URLSearchParams({ bank }).toString(),
     requestContext: { http: { method } },
-    ...(method === "PUT" && { writeVersion: currentProgressVersion, writeBankRevision: currentBank.revision }),
+    progressVersion: currentProgressVersion,
+    bankRevision: currentBank.revision,
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     ...(body !== undefined && { body: Buffer.from(JSON.stringify(body)).toString("base64"), isBase64Encoded: true })
   };
@@ -71,7 +72,13 @@ function s3PreconditionFailed(headers: StubRequest["headers"], stored: { etag: s
 
 test("the bundled Lambda loads on its own and answers without AWS", async t => {
   const handler = await bundledHandler(t);
-  const event = { rawPath: "/api/progress", rawQueryString: "bank=b", requestContext: { http: { method: "GET" } } };
+  const event = {
+    rawPath: "/api/progress",
+    rawQueryString: "bank=b",
+    progressVersion: currentProgressVersion,
+    bankRevision: currentBank.revision,
+    requestContext: { http: { method: "GET" } }
+  };
 
   const notFound = await handler({ ...event, rawPath: "/api/other" });
   assert.equal(notFound.statusCode, 404);
@@ -200,8 +207,8 @@ test("an older deploy cannot touch S3 even when it uses the current protocol", a
   });
   const handler = await bundledHandler(t);
   const preRelease = progressEvent(newKey(), "PUT", { revision: 0, records: {} });
-  delete preRelease.writeBankRevision;
-  for (const event of [preRelease, { ...preRelease, writeBankRevision: "old-bank" }]) {
+  delete preRelease.bankRevision;
+  for (const event of [preRelease, { ...preRelease, bankRevision: "old-bank" }]) {
     const result = await handler(event);
     assert.equal(result.statusCode, 410);
     assert.deepEqual(JSON.parse(result.body), { error: "reload_after_bank_update" });

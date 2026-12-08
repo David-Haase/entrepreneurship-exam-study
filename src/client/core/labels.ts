@@ -8,6 +8,7 @@ import type {
   DeepReadonly,
   ProgressRecord,
   Question,
+  QuestionKind,
   ReviewResult,
   ReviewSettings
 } from "./types.ts";
@@ -18,6 +19,13 @@ export type CourseLabels = Pick<
   CourseMeta,
   "title" | "lectureNames" | "nameOnlyLectures" | "paperNames" | "sourceFiles" | "explanationOverrides"
 >;
+
+export const originFilterLabels: Readonly<Record<QuestionKind, string>> = {
+  original: "Original exam questions",
+  generated: "Generated questions",
+  lecture: "Lecture questions",
+  recording: "Recordings"
+};
 
 export const progressStatusOrder: readonly ProgressStatus[] = [
   "new",
@@ -46,7 +54,8 @@ export const activityTypeLabels: Readonly<Record<ActivityType, string>> = {
 export const chartViewTitles: Readonly<Record<ChartView, string>> = {
   today: "Accuracy today",
   week: "Recall over the last 7 days",
-  activity: "Study activity over the last 7 days"
+  activity: "Study activity over the last 7 days",
+  exams: "Exam scores"
 };
 
 const resultLabels: Readonly<Record<ReviewResult, string>> = {

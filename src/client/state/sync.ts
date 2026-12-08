@@ -4,6 +4,7 @@ import {
   currentProgressVersion,
   decodeProgressDocument,
   hasProgressSettings,
+  maxProgressBodyBytes,
   progressApiPath,
   progressSettingsOf,
   type ProgressDocument,
@@ -155,8 +156,20 @@ function remoteDocumentBody(remote: ProgressDocument): ProgressDocumentBody {
 function nextDocumentBody(remote: ProgressDocument, store: SyncDeps["store"]): SyncUpload {
   const snap = store.snapshot();
   const records = { ...remote.records, ...snap.records };
-  return { records, ...progressSettingsOf(snap, remote) };
+  return trimToBodyLimit(remote.revision, { records, ...progressSettingsOf(snap, remote) });
 }
+
+/** Drops the oldest exams until the upload fits the service's body limit, so Study records always sync. */
+function trimToBodyLimit(revision: number, body: SyncUpload): SyncUpload {
+  const { exams = [], ...rest } = body;
+  let fitted = body;
+  for (let kept = exams.length; kept > 0 && byteLength({ revision, ...fitted }) > maxProgressBodyBytes; kept -= 1) {
+    fitted = kept > 1 ? { ...rest, exams: exams.slice(0, kept - 1) } : rest;
+  }
+  return fitted;
+}
+
+const byteLength = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).length;
 
 async function upload(
   deps: SyncDeps,

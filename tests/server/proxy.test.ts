@@ -26,7 +26,7 @@ function setup() {
   return { store, key, slot: (bank: string = bankId) => ({ profile, bank }), api };
 }
 
-test("reads return the stored progress unchanged to every app version and bank revision", async () => {
+test("reads need the current protocol and app release and return the stored progress unchanged", async () => {
   const { store, key, slot, api } = setup();
   const stored = {
     revision: 1,
@@ -43,24 +43,21 @@ test("reads return the stored progress unchanged to every app version and bank r
     }
   };
   assert.equal(await store.write(slot(), 0, JSON.stringify(stored), signal), true);
-  const olderApps: Record<string, string>[] = [
-    { progressVersion: "2", bankRevision: "outdated" },
-    { progressVersion: "6" },
-    { progressVersion: "8" }
-  ];
-  for (const query of olderApps) {
-    assert.deepEqual(await readProgress(await studyClient(api, key, query)()), stored);
+  for (const query of [{ progressVersion: "7" }, { bankRevision: "outdated" }]) {
+    const outdated = await studyClient(api, key, query)();
+    assert.equal(outdated.status, 410);
+    assert.deepEqual(await outdated.json(), { error: "reload_after_bank_update" });
   }
-  assert.deepEqual(await store.read(slot(), signal), stored);
+  assert.deepEqual(await readProgress(await studyClient(api, key)()), stored);
 });
 
 test("saves on any bank need the current protocol and app release", async () => {
   const { store, key, slot, api } = setup();
   const olderApps: Record<string, string>[] = [
-    { progressVersion: "6" },
+    { progressVersion: "7" },
     { progressVersion: "" },
     { bankRevision: "outdated" },
-    { bank: "Other Bank", progressVersion: "6" },
+    { bank: "Other Bank", progressVersion: "7" },
     { bank: "Other Bank", bankRevision: "outdated" }
   ];
   for (const query of olderApps) {

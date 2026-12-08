@@ -46,7 +46,7 @@ export async function handler(event: LambdaProgressEvent): Promise<LambdaProgres
   const method = progressMethod(event.requestContext.http.method);
   if (method instanceof Response) return lambdaResult(method);
   // Older immutable Netlify deploys can still invoke this function after the site switches versions.
-  if (method === "PUT" && !isCurrentProgressRelease(event.writeVersion, event.writeBankRevision)) {
+  if (!isCurrentProgressRelease(event.progressVersion, event.bankRevision)) {
     return lambdaResult(jsonError(410, "reload_after_bank_update"));
   }
   // Without a bucket the SDK fails before sending anything, which reports progress as unavailable.

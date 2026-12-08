@@ -31,6 +31,8 @@ export interface ProfileKeys {
   readonly progress: string;
   readonly samples: string;
   readonly pending: string;
+  readonly exams: string;
+  readonly activeExam: string;
 }
 
 export interface StorageKeys {
@@ -60,7 +62,13 @@ export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
     },
     profile(deviceKey, bankId) {
       const progress = `${prefix}-study-profile-v2/${deviceKey}/${encodeStorageId(bankId)}`;
-      return { progress, samples: `${progress}/scenario-samples`, pending: `${progress}/pending-progress` };
+      return {
+        progress,
+        samples: `${progress}/scenario-samples`,
+        pending: `${progress}/pending-progress`,
+        exams: `${progress}/exams`,
+        activeExam: `${progress}/active-exam`
+      };
     }
   };
 }
@@ -71,6 +79,7 @@ export type StorageChange =
   | { readonly kind: "device" }
   | { readonly kind: "custom-bank" }
   | { readonly kind: "progress" }
+  | { readonly kind: "active-exam" }
   | { readonly kind: "other" };
 
 export function classifyStorageChange(
@@ -83,8 +92,9 @@ export function classifyStorageChange(
   if (name) return { kind: "preference", name };
   if (key === keys.device) return { kind: "device" };
   if (key === keys.customBank) return { kind: "custom-bank" };
-  if (profile && (key === profile.progress || key === profile.samples)) return { kind: "progress" };
-  return { kind: "other" };
+  if (!profile) return { kind: "other" };
+  if (key === profile.progress || key === profile.samples || key === profile.exams) return { kind: "progress" };
+  return key === profile.activeExam ? { kind: "active-exam" } : { kind: "other" };
 }
 
 export function clearAppKeys(

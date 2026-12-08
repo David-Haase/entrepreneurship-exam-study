@@ -7,6 +7,7 @@ import "./styles/feedback.css";
 import "./styles/progress.css";
 import "./styles/accessibility.css";
 import "./styles/settings.css";
+import "./styles/exam.css";
 import "./styles/tour.css";
 import "./styles/responsive.css";
 import { decodeJson } from "../shared/decode.ts";
@@ -15,6 +16,7 @@ import type { Bank } from "./core/types.ts";
 import { createBankLoader, createStudyBankReader } from "./state/bank-loader.ts";
 import { systemClock } from "./state/clock.ts";
 import { createDeviceKey } from "./state/device-key.ts";
+import { createExamStore } from "./state/exam-store.ts";
 import { browserHttp } from "./state/http.ts";
 import { createPreferences } from "./state/preferences.ts";
 import { createProgressStore } from "./state/progress-store.ts";
@@ -26,6 +28,7 @@ import { createSyncClient } from "./state/sync.ts";
 import { reloadPage, startApp } from "./ui/bootstrap.ts";
 import { createDevicesUi } from "./ui/devices.ts";
 import { collectDom } from "./ui/dom.ts";
+import { createExamScreen } from "./ui/exam/screen.ts";
 import { createLayoutUi } from "./ui/layout.ts";
 import { createNoticeUi } from "./ui/notice.ts";
 import { createParkedScreen } from "./ui/parked.ts";
@@ -53,6 +56,10 @@ const preferences = createPreferences(platform.local, keys);
 const device = createDeviceKey(platform, keys, cryptoRandom);
 const loader = createBankLoader({ http: browserHttp, local: platform.local, keys, embedded: embeddedBank, pageUrl });
 const writerId = createWriterId(systemClock);
+const optionalPapers = course.optionalPapers ?? [];
+const showStorageSaved = (saved: boolean) => {
+  dom["storage-note"].hidden = saved;
+};
 
 const { store, studySession } = createProgressStore({
   storage: platform,
@@ -68,6 +75,7 @@ const { store, studySession } = createProgressStore({
     bankConfigured: (bank, report) => {
       progress.resetOnBankChange();
       settings.resetOnBankChange();
+      exam.refresh();
       layout.showConfiguredBank(bank, report);
     },
     staleTab: () => {
@@ -75,15 +83,14 @@ const { store, studySession } = createProgressStore({
       dom["bank-status"].textContent = message;
       notice.showReloadRequired(message);
     },
-    storageSaved: saved => {
-      dom["storage-note"].hidden = saved;
-    },
+    storageSaved: showStorageSaved,
     corruptStorage: message => {
       console.error(`Stored progress could not be read (${message}); leaving it untouched.`);
       notice.showCorruptStorage();
     },
     corruptStorageCleared: () => {
       notice.clearCorruptStorage();
+      exam.refresh();
     }
   }
 });
@@ -91,10 +98,11 @@ const { store, studySession } = createProgressStore({
 const studyStore = {
   bank: createStudyBankReader(
     () => store.bank(),
-    course.optionalPapers ?? [],
+    optionalPapers,
     () => preferences.get("includeOptionalPapers")
   ),
   study: () => store.study(),
+  exams: () => store.exams(),
   sampling: () => store.sampling(),
   reconcile: () => store.reconcile(),
   isStale: () => store.isStale()
@@ -149,6 +157,31 @@ const controller = createStudyController({
 });
 
 const { refreshStudy, dispatchView } = controller;
+const examStore = createExamStore({
+  storage: platform,
+  store,
+  sync,
+  course,
+  optionalPapers,
+  clock: systemClock,
+  random,
+  newExamId: () => `exam-${cryptoRandom.hex(8)}`,
+  report: error => {
+    reportError(error);
+  },
+  storageSaved: showStorageSaved
+});
+const exam = createExamScreen({
+  dom,
+  course,
+  optionalPapers,
+  store,
+  examStore,
+  clock: systemClock,
+  cardHost,
+  dispatchView,
+  shortcutsEnabled: () => preferences.get("shortcuts")
+});
 const notice = createNoticeUi({ dom, store, sync, refreshStudy, reloadPage });
 const layout = createLayoutUi({ dom, course, preferences, cardHost, refreshStudy, dispatchView });
 const parked = createParkedScreen({ dom, course, store: studyStore, cardHost, dispatchView });
@@ -159,7 +192,10 @@ const progress = createProgressScreen({
   preferences,
   cardHost,
   refreshStudy,
-  dispatchView
+  dispatchView,
+  openExamReview: examId => {
+    exam.openReview(examId);
+  }
 });
 const settings = createSettingsScreen({ dom, store, loader, sync, preferences, cardHost, reloadPage, refreshStudy });
 const devices = createDevicesUi({ dom, device, store, sync, notice, pageUrl, reloadPage, refreshStudy, dispatchView });
@@ -179,6 +215,7 @@ const tour = createTourUi({
 const renderer = createScreenRenderer({
   screens: {
     practice: createPracticeScreen(dom, cardHost),
+    exam: exam.screen,
     parked: parked.screen,
     history: progress.screen,
     settings: settings.screen
@@ -225,5 +262,6 @@ const isResumePending = startApp({
   notice,
   tour,
   study: controller,
+  exam,
   reloadPage
 });

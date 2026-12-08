@@ -1,10 +1,12 @@
 import { decodeJson, emptyDict, formatDecodeError, ok, parseJson, type Result } from "../../shared/decode.ts";
+import { decodeSavedExams, type ExamAttempt } from "../../shared/exams.ts";
 import type { BankIndex } from "../core/bank.ts";
 import {
   decodeStoredProgress,
   mergeProgressData,
   storedProgressText,
   storedToIncoming,
+  type IncomingProgress,
   type ProgressData,
   type StoredProgress
 } from "../core/progress-data.ts";
@@ -36,12 +38,18 @@ export interface LoadReport {
 export interface LoadedProgress {
   readonly study: StudyState;
   readonly sampling: SamplingPreferences;
+  readonly exams: readonly ExamAttempt[];
   readonly persist: PersistState;
   readonly report: LoadReport;
 }
 
 export function emptyProgressData(): ProgressData {
-  return { records: emptyDict(), reviewSettings: defaultReviewSettings, sampling: defaultSamplingPreferences() };
+  return {
+    records: emptyDict(),
+    reviewSettings: defaultReviewSettings,
+    sampling: defaultSamplingPreferences(),
+    exams: []
+  };
 }
 
 export function applyProgressData(study: StudyState, data: ProgressData): void {
@@ -63,15 +71,32 @@ export function readProgress(area: KeyValueStore, key: string): StoredRead {
     : { kind: "corrupt", text, message: formatDecodeError(progress.error) };
 }
 
-export function readSampling(area: KeyValueStore, bank: BankIndex, keys: ProfileKeys): Partial<SamplingPreferences> {
-  if (!bank.isCourseBank) return {};
-  const read = area.read(keys.samples);
+function readJson(area: KeyValueStore, key: string): unknown {
+  const read = area.read(key);
   const parsed = read.ok && read.value !== null ? parseJson(read.value) : null;
-  return parsed?.ok ? decodeSamplingPreferences(parsed.value) : {};
+  return parsed?.ok ? parsed.value : null;
 }
 
-export function writeSampling(area: KeyValueStore, bank: BankIndex, keys: ProfileKeys, sampling: SamplingPreferences) {
-  if (bank.isCourseBank) area.write(keys.samples, JSON.stringify(sampling));
+/** The settings kept next to the progress document: sampling preferences and completed exams. */
+export function readSidecars(
+  area: KeyValueStore,
+  bank: BankIndex,
+  keys: ProfileKeys
+): Pick<IncomingProgress, "sampling" | "exams"> {
+  return {
+    sampling: bank.isCourseBank ? decodeSamplingPreferences(readJson(area, keys.samples)) : {},
+    exams: decodeSavedExams(readJson(area, keys.exams)) ?? []
+  };
+}
+
+export function writeSidecars(
+  area: KeyValueStore,
+  bank: BankIndex,
+  keys: ProfileKeys,
+  data: Pick<ProgressData, "sampling" | "exams">
+): Result<null, StorageFailure> {
+  if (bank.isCourseBank) area.write(keys.samples, JSON.stringify(data.sampling));
+  return data.exams.length > 0 ? area.write(keys.exams, JSON.stringify(data.exams)) : ok(null);
 }
 
 export function writeRecoveredProgress(
@@ -83,7 +108,7 @@ export function writeRecoveredProgress(
   const serialized = storedProgressText(data, bank);
   const wrote = storage.local.write(keys.progress, serialized);
   if (!wrote.ok) return wrote;
-  writeSampling(storage.local, bank, keys, data.sampling);
+  writeSidecars(storage.local, bank, keys, data);
   return ok(serialized);
 }
 
@@ -91,6 +116,8 @@ export function clearProfileProgress(storage: BrowserStorage, keys: ProfileKeys)
   const removed = storage.local.remove(keys.progress);
   if (!removed.ok) return removed;
   storage.local.remove(keys.samples);
+  storage.local.remove(keys.exams);
+  storage.local.remove(keys.activeExam);
   storage.session.remove(keys.progress);
   storage.session.remove(keys.pending);
   return ok(null);
@@ -125,13 +152,10 @@ export function loadProgress(storage: BrowserStorage, bank: BankIndex, keys: Pro
   const read = readProgress(storage.local, keys.progress);
   const stored = read.kind === "progress" ? read.progress : null;
   const incoming = stored ? storedToIncoming(stored, bank) : { records: [], reviewSettings: null };
-  const saved = mergeProgressData(emptyProgressData(), {
-    ...incoming,
-    sampling: readSampling(storage.local, bank, keys)
-  });
+  const saved = mergeProgressData(emptyProgressData(), { ...incoming, ...readSidecars(storage.local, bank, keys) });
   // An answer waiting to save survives a bank update if its question signature still matches.
   const pending = readProgress(storage.session, keys.pending);
-  const { records, reviewSettings, sampling } =
+  const { records, reviewSettings, sampling, exams } =
     pending.kind === "progress"
       ? mergeProgressData(saved.data, storedToIncoming(pending.progress, bank)).data
       : saved.data;
@@ -139,6 +163,7 @@ export function loadProgress(storage: BrowserStorage, bank: BankIndex, keys: Pro
   return {
     study,
     sampling,
+    exams,
     persist: persistStateOf(read),
     report: loadReport(stored, bank, saved.matched)
   };

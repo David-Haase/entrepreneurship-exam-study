@@ -365,6 +365,30 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.exam-log-scroll {
+  overflow-x: auto;
+}
+#exam-log tbody tr {
+  cursor: pointer;
+}
+#exam-log tbody tr:hover {
+  background: var(--soft);
+}
+#exam-log :is(th, td):nth-child(2) {
+  min-width: 8rem;
+  white-space: normal;
+  text-align: left;
+}
+#exam-log .text-button {
+  min-height: 2.25rem;
+  padding-inline: 0;
+  font-size: inherit;
+  white-space: nowrap;
+}
+.exam-overtime {
+  color: var(--error-ink);
+  font-weight: 600;
+}
 .history-filters {
   display: flex;
   flex-wrap: wrap;

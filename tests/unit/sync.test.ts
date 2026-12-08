@@ -7,7 +7,7 @@ import { createProgressStore } from "../../src/client/state/progress-store.ts";
 import { storageKeys } from "../../src/client/state/storage-keys.ts";
 import { createSyncClient, hasSyncedCopy, syncStatusMessage, type SyncStatus } from "../../src/client/state/sync.ts";
 import { err, ok } from "../../src/shared/decode.ts";
-import { currentBank, currentProgressVersion } from "../../src/shared/progress.ts";
+import { currentBank, currentProgressVersion, maxProgressBodyBytes } from "../../src/shared/progress.ts";
 import { course, indexOf, memoryStorage, testBank } from "./fakes.ts";
 
 const deviceKey = "b".repeat(64);
@@ -220,4 +220,36 @@ test("the request names the active bank independently of the app release", async
     bankRevision: currentBank.revision,
     progressVersion: currentProgressVersion
   });
+});
+
+test("an upload keeps the Study records and leaves out the oldest exams beyond the body limit", async () => {
+  const { store, sync, requests } = setup([
+    { status: 200, body: { revision: 1, records: {} } },
+    { status: 200, body: { revision: 2 } }
+  ]);
+  const items = Array.from({ length: 60 }, (_, index) => ({
+    id: `Q${"x".repeat(250)}${String(index)}`,
+    signature: "s".repeat(1000),
+    sample: 0,
+    optionOrder: [0, 1],
+    selected: 0,
+    correct: true
+  }));
+  for (let index = 0; index < 20; index += 1) {
+    store.recordExam({
+      id: `exam-${String(index)}`,
+      label: "Exam",
+      completedAt: index + 1,
+      durationSec: 900,
+      elapsedSec: 60,
+      items
+    });
+  }
+  await sync.run();
+  const upload = requests[1]?.request.body ?? "";
+  assert.ok(new TextEncoder().encode(upload).length <= maxProgressBodyBytes);
+  const body = JSON.parse(upload) as { records: Record<string, unknown>; exams: { id: string }[] };
+  assert.deepEqual(Object.keys(body.records), ["Q1"]);
+  assert.ok(body.exams.length > 0 && body.exams.length < 20);
+  assert.equal(body.exams[0]?.id, "exam-19");
 });

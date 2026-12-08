@@ -2,7 +2,7 @@ import { parseJson, type Result } from "../../shared/decode.ts";
 import { plural } from "../core/labels.ts";
 import type { ViewAction } from "../core/view-actions.ts";
 import type { DeviceConnection, DeviceKey } from "../state/device-key.ts";
-import type { ProgressStore } from "../state/progress-store.ts";
+import type { MergeSummary, ProgressStore } from "../state/progress-store.ts";
 import { syncStatusMessage, type SyncClient, type SyncStatus } from "../state/sync.ts";
 import type { Dom } from "./dom.ts";
 import { bindFileImport, copyText, downloadJson } from "./io.ts";
@@ -88,6 +88,17 @@ async function copyOldResumeLink(dom: Dom): Promise<void> {
   }
 }
 
+function importStatusMessage({ matched, settingsChanged, examsAdded }: MergeSummary): string {
+  const parts = [
+    ...(matched ? [`progress for ${String(matched)} ${plural(matched, "question")}`] : []),
+    ...(examsAdded ? [`${String(examsAdded)} ${plural(examsAdded, "exam")}`] : [])
+  ];
+  if (parts.length) return `Merged ${parts.join(" and ")}.`;
+  return settingsChanged
+    ? "Review schedule imported."
+    : "No question records or exams in this file match the current bank.";
+}
+
 function handleProgressImport(deps: DevicesDeps, file: Result<string, string>): void {
   const { dom, store, sync, refreshStudy } = deps;
   if (!store.study()) return;
@@ -110,11 +121,7 @@ function handleProgressImport(deps: DevicesDeps, file: Result<string, string>): 
       return;
     case "merged":
       if (result.changed) refreshStudy();
-      dom["progress-status"].textContent = result.matched
-        ? `Merged progress for ${String(result.matched)} ${plural(result.matched, "question")}.`
-        : result.settingsChanged
-          ? "Review schedule imported."
-          : "No question records in this file match the current bank.";
+      dom["progress-status"].textContent = importStatusMessage(result);
       sync.queue();
   }
 }

@@ -4,6 +4,7 @@ import type { CourseLabels } from "../../src/client/core/labels.ts";
 import type { Bank, Question } from "../../src/client/core/types.ts";
 import type { BrowserStorage, ExclusiveRunner, KeyValueStore } from "../../src/client/state/ports.ts";
 import { err, ok } from "../../src/shared/decode.ts";
+import type { ExamAttempt } from "../../src/shared/exams.ts";
 
 export function question(id: string, overrides: Partial<Question> = {}): Question {
   return {
@@ -19,6 +20,23 @@ export function question(id: string, overrides: Partial<Question> = {}): Questio
     slideTitle: "Slide",
     ...overrides
   };
+}
+
+/** A completed exam of `total` questions whose first `correct` answers were right. */
+export function finishedExam(
+  id: string,
+  score: { readonly correct: number; readonly total: number },
+  time = { elapsedSec: 600, durationSec: 900 }
+): ExamAttempt {
+  const items = Array.from({ length: score.total }, (_, index) => ({
+    id: `Q${String(index + 1)}`,
+    signature: "s".repeat(16),
+    sample: 1,
+    optionOrder: [0, 1, 2, 3],
+    selected: 0,
+    correct: index < score.correct
+  }));
+  return { id, label: "All lectures", completedAt: 0, ...time, items };
 }
 
 export const testBank: Bank = {

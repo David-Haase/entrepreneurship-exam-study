@@ -4,11 +4,12 @@ import type { BankLoader, BankProblem, InitialBank } from "../state/bank-loader.
 import type { DeviceKey } from "../state/device-key.ts";
 import type { Preferences } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
-import { classifyStorageChange, type StorageKeys } from "../state/storage-keys.ts";
+import { classifyStorageChange, type StorageChange, type StorageKeys } from "../state/storage-keys.ts";
 import type { StudyController } from "../state/study-controller.ts";
 import type { SyncClient } from "../state/sync.ts";
 import type { DevicesUi } from "./devices.ts";
 import type { Dom } from "./dom.ts";
+import type { ExamScreenUi } from "./exam/screen.ts";
 import type { LayoutUi } from "./layout.ts";
 import type { NoticeUi } from "./notice.ts";
 import type { TourUi } from "./tour.ts";
@@ -29,6 +30,7 @@ export interface BootstrapDeps {
   >;
   readonly tour: Pick<TourUi, "open" | "wasOpened">;
   readonly study: Pick<StudyController, "refreshStudy" | "refreshFromStorage">;
+  readonly exam: Pick<ExamScreenUi, "refresh">;
   readonly reloadPage: () => void;
 }
 
@@ -60,6 +62,7 @@ function bankProblemText(problem: BankProblem | null): string {
 
 function refreshOnTabReturn({ deps, resumePending }: BootstrapState): void {
   deps.study.refreshFromStorage("tab-return");
+  deps.exam.refresh();
   if (!resumePending && !deps.store.isStale()) deps.sync.queue();
 }
 
@@ -198,6 +201,14 @@ function handleClearedStorage(state: BootstrapState): void {
   switchBankFromOtherTab(state, null);
 }
 
+type ChangedPreference = Extract<StorageChange, { kind: "preference" }>["name"];
+
+function receivePreference(deps: BootstrapDeps, name: ChangedPreference, value: string | null): void {
+  deps.preferences.receive(name, value);
+  if (name === "includeOptionalPapers") deps.study.refreshStudy();
+  else deps.layout.applyExternalPreference(name);
+}
+
 function handleStorageEvent(state: BootstrapState, event: StorageEvent): void {
   const { deps } = state;
   const bank = deps.store.bank();
@@ -208,9 +219,7 @@ function handleStorageEvent(state: BootstrapState, event: StorageEvent): void {
       handleClearedStorage(state);
       return;
     case "preference":
-      deps.preferences.receive(change.name, event.newValue);
-      if (change.name === "includeOptionalPapers") deps.study.refreshStudy();
-      else deps.layout.applyExternalPreference(change.name);
+      receivePreference(deps, change.name, event.newValue);
       return;
     case "device":
       if (deps.device.isOtherKey(event.newValue)) deps.reloadPage();
@@ -220,6 +229,9 @@ function handleStorageEvent(state: BootstrapState, event: StorageEvent): void {
       return;
     case "progress":
       deps.study.refreshFromStorage("storage-event");
+      return;
+    case "active-exam":
+      deps.exam.refresh();
       return;
     case "other":
       return;

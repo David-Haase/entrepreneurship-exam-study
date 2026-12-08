@@ -34,6 +34,7 @@ export interface ServerProgress {
     sampling: { enabled: boolean; updatedAt: number };
     examSamples: { enabled: boolean; updatedAt: number };
   };
+  exams?: readonly unknown[];
 }
 
 export function requireValue<T>(value: T | null | undefined, label: string): T {
@@ -59,7 +60,7 @@ export async function readServerProgress(
     params: {
       bank: bank.id,
       bankRevision: requireValue(bank.revision, "bank revision"),
-      progressVersion: "7"
+      progressVersion: "8"
     },
     headers: { Authorization: `Bearer ${key}` }
   });
@@ -81,7 +82,7 @@ export async function verifyProgressRequest(
   expect(Object.fromEntries(url.searchParams)).toEqual({
     bank: bank.id,
     bankRevision: revision,
-    progressVersion: "7"
+    progressVersion: "8"
   });
   const headers = await request.allHeaders();
   expect(headers.authorization).toBe(`Bearer ${key}`);

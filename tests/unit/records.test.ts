@@ -29,7 +29,8 @@ const signature = (id: string) => bank.signatures[id] ?? "";
 const data = (records: Record<string, ProgressRecord>, reviewSettings = defaultReviewSettings): ProgressData => ({
   records,
   reviewSettings,
-  sampling: defaultSamplingPreferences()
+  sampling: defaultSamplingPreferences(),
+  exams: []
 });
 
 test("the next practice counts both attempts made offline before syncing", () => {
@@ -227,7 +228,8 @@ test("merging an __proto__ question id keeps it as ordinary data on a null-proto
   const merged = mergeProgressData(data({}), {
     records: [["__proto__", { recallAttempts: 1 }]],
     reviewSettings: null,
-    sampling: {}
+    sampling: {},
+    exams: []
   });
   assert.equal(Object.getPrototypeOf(merged.data.records), null);
   assert.deepEqual(merged.data.records["__proto__"], { recallAttempts: 1 });

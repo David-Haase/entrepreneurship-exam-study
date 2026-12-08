@@ -1,3 +1,4 @@
+import type { ExamAttempt } from "../../shared/exams.ts";
 import { createBankIndex, noVariants, type BankIndex, type BankSource, type CourseBank } from "../core/bank.ts";
 import { bankIdentity } from "../core/fingerprint.ts";
 import {
@@ -14,28 +15,15 @@ import {
   type RemoteProgress,
   type StoredProgress
 } from "../core/progress-data.ts";
-import {
-  decodeSavedReviewSettings,
-  defaultSamplingPreferences,
-  mergeSamplingPreferences,
-  nextStamp
-} from "../core/records.ts";
-import type {
-  Bank,
-  DeepReadonly,
-  Mode,
-  ReviewSettings,
-  SamplingPreference,
-  SamplingPreferences,
-  StudyState
-} from "../core/types.ts";
+import { decodeSavedReviewSettings, defaultSamplingPreferences, nextStamp } from "../core/records.ts";
+import type { Bank, DeepReadonly, Mode, ReviewSettings, SamplingPreferences, StudyState } from "../core/types.ts";
 import { tabViewText } from "../core/view-state.ts";
 import { beginCorruptRecovery, type CorruptRecovery, type RecoveryTarget } from "./corrupt-recovery.ts";
 import {
   loadProgress,
   readProgress,
-  readSampling,
-  writeSampling,
+  readSidecars,
+  writeSidecars,
   writeTabState,
   type LoadReport,
   type PersistState,
@@ -67,11 +55,7 @@ export interface ProgressStoreDeps {
 
 export type ReconcileResult = "same" | "merged" | "reconfigured" | "stale";
 
-export interface MergeSummary {
-  readonly changed: boolean;
-  readonly matched: number;
-  readonly settingsChanged: boolean;
-}
+export type MergeSummary = Pick<MergeResult, "changed" | "matched" | "settingsChanged" | "examsAdded">;
 
 export type ImportResult =
   { readonly kind: "wrong-file" } | { readonly kind: "stale" } | ({ readonly kind: "merged" } & MergeSummary);
@@ -83,6 +67,8 @@ export interface ProgressStore {
   bank(): BankIndex | null;
   study(): DeepReadonly<StudyState> | null;
   sampling(): SamplingPreferences;
+  exams(): readonly ExamAttempt[];
+  activeExamKey(): string | null;
   persistStatus(): PersistStatus;
   isStale(): boolean;
   configure(source: BankSource, initialMode?: Mode): void;
@@ -95,6 +81,8 @@ export interface ProgressStore {
   importProgress(value: unknown): ImportResult;
   saveReviewSettings(choice: Omit<ReviewSettings, "updatedAt">): ReviewSettingsResult;
   setSampling(name: keyof SamplingPreferences, enabled: boolean): SamplingResult;
+  /** Saves a completed exam and returns whether this browser stored it. */
+  recordExam(attempt: ExamAttempt): boolean;
 }
 
 export interface StudySessionStore {
@@ -106,22 +94,24 @@ interface Active extends RecoveryTarget {
   readonly queue: SaveQueue;
 }
 
-const unchanged: MergeSummary = { changed: false, matched: 0, settingsChanged: false };
+const unchanged: MergeSummary = { changed: false, matched: 0, settingsChanged: false, examsAdded: 0 };
 
 function commit(target: Active, incoming: IncomingProgress): MergeResult {
-  const { study } = target;
-  const local = { records: study.records, reviewSettings: study.reviewSettings, sampling: target.sampling };
+  const { study, sampling, exams } = target;
+  const local = { records: study.records, reviewSettings: study.reviewSettings, sampling, exams };
   const result = mergeProgressData(local, incoming);
   study.records = result.data.records;
   study.reviewSettings = result.data.reviewSettings;
   target.sampling = result.data.sampling;
+  target.exams = result.data.exams;
   return result;
 }
 
-const summary = ({ changed, matched, settingsChanged }: MergeResult): MergeSummary => ({
+const summary = ({ changed, matched, settingsChanged, examsAdded }: MergeResult): MergeSummary => ({
   changed,
   matched,
-  settingsChanged
+  settingsChanged,
+  examsAdded
 });
 
 interface Store {
@@ -135,16 +125,16 @@ function reportCorrupt({ deps }: Store, target: Active, text: string, message: s
   if (!alreadyReported) deps.hooks.corruptStorage?.(message);
 }
 
-function mergeLocalSampling({ deps }: Store, target: Active): boolean {
-  const stored = readSampling(deps.storage.local, target.bank, target.keys);
-  const merged = mergeSamplingPreferences(target.sampling, stored);
-  target.sampling = merged.value;
-  return merged.changed;
+function mergeLocalSidecars({ deps }: Store, target: Active): boolean {
+  const stored = readSidecars(deps.storage.local, target.bank, target.keys);
+  return commit(target, { records: [], reviewSettings: null, ...stored }).changed;
 }
 
-function storeSampling(store: Store, target: Active): void {
-  mergeLocalSampling(store, target);
-  writeSampling(store.deps.storage.local, target.bank, target.keys, target.sampling);
+/** Writes the sidecars with `change` and what other tabs stored in the meantime. */
+function storeSidecars(store: Store, target: Active, change?: Pick<IncomingProgress, "sampling" | "exams">): boolean {
+  if (change) commit(target, { records: [], reviewSettings: null, ...change });
+  mergeLocalSidecars(store, target);
+  return writeSidecars(store.deps.storage.local, target.bank, target.keys, target).ok;
 }
 
 function matchesStoredText(persist: PersistState, text: string | null): boolean {
@@ -213,6 +203,7 @@ function configure(store: Store, source: BankSource, initialMode?: Mode): void {
       deps.report
     ),
     sampling: loaded.sampling,
+    exams: loaded.exams,
     persist: loaded.persist,
     stale: null
   };
@@ -261,26 +252,26 @@ function reconcile(store: Store): ReconcileResult {
   const target = store.active;
   if (!target) return "same";
   if (target.stale === "bank-recovery") return "stale";
-  const samplingChanged = mergeLocalSampling(store, target);
+  const sidecarsChanged = mergeLocalSidecars(store, target);
   const read = readProgress(store.deps.storage.local, target.keys.progress);
   const outcome = reconcileProgressRead(store, target, read);
   if (outcome === "reconfigured" || outcome === "stale") return outcome;
-  return outcome === "merged" || samplingChanged ? "merged" : "same";
+  return outcome === "merged" || sidecarsChanged ? "merged" : "same";
 }
 
 function mergeRemote(store: Store, remote: RemoteProgress): MergeSummary {
   const target = store.active;
   if (!target || target.stale === "bank-recovery") return unchanged;
   const result = commit(target, snapshotToIncoming(remote, target.bank));
-  if (result.samplingChanged) storeSampling(store, target);
+  if (result.samplingChanged || result.examsAdded > 0) storeSidecars(store, target);
   if (result.changed) save(store, "progress");
   return summary(result);
 }
 
 function snapshot({ active }: Store): ProgressSnapshot {
   if (!active) return { records: {} };
-  const { study, sampling, bank } = active;
-  return progressSnapshot({ records: study.records, reviewSettings: study.reviewSettings, sampling }, bank);
+  const { study, sampling, exams, bank } = active;
+  return progressSnapshot({ records: study.records, reviewSettings: study.reviewSettings, sampling, exams }, bank);
 }
 
 function reconcileActive(store: Store): Active | null {
@@ -313,10 +304,14 @@ function setSampling(store: Store, name: keyof SamplingPreferences, enabled: boo
   if (!target?.bank.variants.size) return "unavailable";
   if (target.stale) return "stale";
   const updatedAt = nextStamp(store.deps.clock.now(), target.sampling[name].updatedAt);
-  const preference: SamplingPreference = { enabled, updatedAt };
-  target.sampling = mergeSamplingPreferences(target.sampling, { [name]: preference }).value;
-  storeSampling(store, target);
+  storeSidecars(store, target, { sampling: { [name]: { enabled, updatedAt } }, exams: [] });
   return "saved";
+}
+
+function recordExam(store: Store, attempt: ExamAttempt): boolean {
+  const target = store.active;
+  if (!target) return false;
+  return storeSidecars(store, target, { sampling: {}, exams: [attempt] });
 }
 
 function createProgressOperations(store: Store): ProgressStore {
@@ -325,6 +320,8 @@ function createProgressOperations(store: Store): ProgressStore {
     bank: () => store.active?.bank ?? null,
     study: () => store.active?.study ?? null,
     sampling: () => store.active?.sampling ?? defaultSamplingPreferences(),
+    exams: () => store.active?.exams ?? [],
+    activeExamKey: () => store.active?.keys.activeExam ?? null,
     persistStatus: () => store.active?.persist.kind ?? "ok",
     isStale: () => Boolean(store.active?.stale),
     configure: (source, initialMode) => {
@@ -355,7 +352,8 @@ function createProgressOperations(store: Store): ProgressStore {
     },
     importProgress: value => importProgress(store, value),
     saveReviewSettings: choice => saveReviewSettings(store, choice),
-    setSampling: (name, enabled) => setSampling(store, name, enabled)
+    setSampling: (name, enabled) => setSampling(store, name, enabled),
+    recordExam: attempt => recordExam(store, attempt)
   };
 }
 

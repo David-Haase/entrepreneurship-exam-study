@@ -36,12 +36,9 @@ function admit(request: Request): { method: "GET" | "PUT"; key: string } | Respo
   if (method instanceof Response) return method;
   const key = syncKey(request);
   if (key instanceof Response) return key;
-  // Reads are independent of the app release. The release gate only protects writes.
-  if (method === "PUT") {
-    const query = new URL(request.url).searchParams;
-    if (!isCurrentProgressRelease(query.get("progressVersion"), query.get("bankRevision"))) {
-      return jsonError(410, "reload_after_bank_update");
-    }
+  const query = new URL(request.url).searchParams;
+  if (!isCurrentProgressRelease(query.get("progressVersion"), query.get("bankRevision"))) {
+    return jsonError(410, "reload_after_bank_update");
   }
   return { method, key };
 }

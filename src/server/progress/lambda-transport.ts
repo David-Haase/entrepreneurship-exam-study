@@ -9,8 +9,8 @@ import type { Upstream, UpstreamRequest } from "./proxy.ts";
 export interface LambdaProgressEvent {
   rawPath: string;
   rawQueryString?: string;
-  writeVersion?: string;
-  writeBankRevision?: string;
+  progressVersion?: string;
+  bankRevision?: string;
   requestContext: { http: { method: string } };
   headers?: Record<string, string>;
   body?: string | null;
@@ -58,7 +58,8 @@ async function invoke(client: LambdaClient, functionName: string, request: Upstr
     rawQueryString: query,
     requestContext: { http: { method } },
     headers,
-    ...(method === "PUT" && { writeVersion: currentProgressVersion, writeBankRevision: currentBank.revision }),
+    progressVersion: currentProgressVersion,
+    bankRevision: currentBank.revision,
     ...(body && { body: Buffer.from(body).toString("base64"), isBase64Encoded: true })
   };
   const { StatusCode, FunctionError, Payload } = await client.send(
