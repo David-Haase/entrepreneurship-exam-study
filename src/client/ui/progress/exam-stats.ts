@@ -1,5 +1,5 @@
 import type { ExamAttempt } from "../../../shared/exams.ts";
-import { attemptStats, examDateLabel, examSummary, examTime } from "../../core/exam/stats.ts";
+import { attemptStats, examDateLabel, examTime } from "../../core/exam/stats.ts";
 import type { Dom } from "../dom.ts";
 
 function examRow(doc: Document, attempt: ExamAttempt): HTMLTableRowElement {
@@ -30,17 +30,9 @@ function examRow(doc: Document, attempt: ExamAttempt): HTMLTableRowElement {
   return row;
 }
 
-/** Shows the exam summary and log, newest first; both stay hidden until an exam is completed. */
+/** Lists completed exams, newest first; the log stays hidden until an exam is completed. */
 export function renderExamStats(dom: Dom, attempts: readonly ExamAttempt[]): void {
-  const summary = examSummary(attempts);
-  dom["exam-metrics"].hidden = summary === null;
-  dom["exam-log"].hidden = summary === null;
-  if (summary) {
-    dom["exam-taken"].textContent = summary.taken;
-    dom["exam-average"].textContent = summary.average;
-    dom["exam-best-latest"].textContent = summary.bestLatest;
-    dom["exam-pace"].textContent = summary.pace;
-  }
+  dom["exam-log"].hidden = attempts.length === 0;
   const doc = dom["exam-log-rows"].ownerDocument;
   dom["exam-log-rows"].replaceChildren(...attempts.map(attempt => examRow(doc, attempt)));
 }

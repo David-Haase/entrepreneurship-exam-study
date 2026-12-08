@@ -63,8 +63,6 @@ async function findResultInExamAndProgress(page: Page) {
   await expect(page.locator("#exam-review-title")).toBeFocused();
 
   await switchMode(page, "history");
-  await expect(page.locator("#exam-taken")).toHaveText("1");
-  await expect(page.locator("#exam-pace")).toHaveText(/ \/ 1m 40s$/);
   await page.locator('[data-chart-view="exams"]').click();
   await expect(page.locator("#recall-trend-title")).toHaveText("Exam scores");
   await expect(page.locator("#recall-chart button")).toHaveText(["1"]);

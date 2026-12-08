@@ -23,10 +23,6 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.035em;
 }
-.progress-metrics + .progress-metrics {
-  margin-top: 0;
-  border-top: 0;
-}
 .dashboard-charts {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);

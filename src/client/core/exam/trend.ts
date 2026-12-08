@@ -2,7 +2,7 @@ import type { ExamAttempt } from "../../../shared/exams.ts";
 import type { ChartPoint, RecallTrend } from "../chart.ts";
 import { localDay } from "../dates.ts";
 import { chartViewTitles, plural } from "../labels.ts";
-import { attemptStats, examDateLabel, examScoreLabel, examSummary } from "./stats.ts";
+import { attemptStats, examDateLabel, examScoreLabel } from "./stats.ts";
 
 const examTrendLength = 10;
 
@@ -22,6 +22,7 @@ export function buildExamTrend(attempts: readonly ExamAttempt[]): RecallTrend {
   const shown = attempts.slice(0, examTrendLength).reverse();
   const first = attempts.length - shown.length + 1;
   const series = shown.map((attempt, index) => examPoint(attempt, first + index));
+  const percents = attempts.reduce((sum, attempt) => sum + attemptStats(attempt).percent, 0);
   return {
     view: "exams",
     title: chartViewTitles.exams,
@@ -31,7 +32,7 @@ export function buildExamTrend(attempts: readonly ExamAttempt[]): RecallTrend {
     recentCorrect: series.reduce((sum, point) => sum + point.stats.correct, 0),
     scale: { max: 100, top: "100%", middle: "50%", zero: "0%" },
     totalLabel: {
-      value: examSummary(attempts)?.average ?? "",
+      value: attempts.length ? `${String(Math.round(percents / attempts.length))}%` : "",
       detail: `average of ${String(attempts.length)} ${plural(attempts.length, "exam")}`
     },
     note: `Score per exam, up to your latest ${String(examTrendLength)}.`,

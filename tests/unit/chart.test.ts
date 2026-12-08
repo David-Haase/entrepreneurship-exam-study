@@ -172,7 +172,7 @@ test("layoutChart connects the line across days without attempts, places guide o
   assert.equal(retrySlice.y + retrySlice.height, recallSlice.y);
 });
 
-test("the exam trend plots the latest 10 exams from oldest to newest, numbered within all exams", () => {
+test("the exam trend plots the latest 10 exams from oldest to newest, numbered and averaged within all exams", () => {
   const newestFirst = Array.from({ length: 12 }, (_, index) =>
     finishedExam(`exam-${String(12 - index)}`, { correct: 12 - index, total: 12 })
   );
@@ -181,4 +181,5 @@ test("the exam trend plots the latest 10 exams from oldest to newest, numbered w
     trend.series.map(point => [point.display.kind === "attempt" && point.display.text, point.stats.correct]),
     Array.from({ length: 10 }, (_, index) => [String(index + 3), index + 3])
   );
+  assert.equal(trend.totalLabel.value, "54%");
 });
