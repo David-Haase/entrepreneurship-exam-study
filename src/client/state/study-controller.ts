@@ -1,4 +1,4 @@
-import type { BankIndex } from "../core/bank.ts";
+import { excludesStudyGroups, type BankIndex } from "../core/bank.ts";
 import { samplingEnabledFor } from "../core/card.ts";
 import { localDay } from "../core/dates.ts";
 import type { CourseLabels } from "../core/labels.ts";
@@ -94,9 +94,10 @@ function previewFrame(study: StudyState, data: StudyFrameInputs, mode: Mode): St
 }
 
 function applyStudyScope(study: StudyState, bank: BankIndex): void {
-  if (bank.optionalPapersIncluded !== false) return;
+  if (!excludesStudyGroups(bank)) return;
   study.papers = study.papers.filter(paper => bank.paperValues.includes(paper));
   study.lectures = study.lectures.filter(lecture => bank.lectureValues.includes(lecture));
+  study.origins = study.origins.filter(origin => bank.originValues.includes(origin));
   if (study.sessions["parked"]?.items.some(item => !bank.byId.has(item.id))) clearParkedSession(study);
 }
 

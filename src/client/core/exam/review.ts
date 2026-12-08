@@ -5,7 +5,7 @@ import { choiceItem, selectFigure, type CardView, type ChoiceItemView } from "..
 import { lectureFilterLabel, type CourseLabels } from "../labels.ts";
 import { resolveCitations, type SourceLink } from "../sources.ts";
 import { examQuestion } from "./session.ts";
-import { itemOutcome, type ExamOutcome } from "./stats.ts";
+import { itemOutcome, type ExamOutcome, type ExamScoring } from "./stats.ts";
 
 export const reviewFilters = ["all", "wrong", "correct"] as const;
 export type ReviewFilter = (typeof reviewFilters)[number];
@@ -27,7 +27,7 @@ export interface ExamReviewView {
 
 const shows: Readonly<Record<ReviewFilter, (outcome: ExamOutcome) => boolean>> = {
   all: () => true,
-  wrong: outcome => outcome !== "correct",
+  wrong: outcome => outcome === "wrong" || outcome === "unanswered",
   correct: outcome => outcome === "correct"
 };
 
@@ -39,8 +39,14 @@ const removedItem = {
   sources: []
 };
 
-function reviewItem(item: ExamAttemptItem, number: number, bank: BankIndex, course: CourseLabels): ReviewItemView {
-  const outcome = itemOutcome(item);
+function reviewItem(
+  item: ExamAttemptItem,
+  number: number,
+  bank: BankIndex,
+  context: { readonly course: CourseLabels; readonly scoring: ExamScoring }
+): ReviewItemView {
+  const { course } = context;
+  const outcome = itemOutcome(item, context.scoring);
   const label = `Q${String(number + 1)}`;
   const question = examQuestion(item, bank);
   if (!question) return { outcome, meta: label, ...removedItem };
@@ -62,15 +68,15 @@ function reviewItem(item: ExamAttemptItem, number: number, bank: BankIndex, cour
 export function examReview(
   attempt: ExamAttempt,
   bank: BankIndex,
-  course: CourseLabels,
-  filter: ReviewFilter
+  context: { readonly course: CourseLabels; readonly scoring: ExamScoring; readonly filter: ReviewFilter }
 ): ExamReviewView {
-  const outcomes = attempt.items.map(itemOutcome);
+  const { filter } = context;
+  const outcomes = attempt.items.map(item => itemOutcome(item, context.scoring));
   const count = (shown: ReviewFilter) => outcomes.filter(shows[shown]).length;
   return {
     counts: { all: count("all"), wrong: count("wrong"), correct: count("correct") },
     items: attempt.items.flatMap((item, number) =>
-      shows[filter](itemOutcome(item)) ? [reviewItem(item, number, bank, course)] : []
+      shows[filter](outcomes[number] ?? "unscored") ? [reviewItem(item, number, bank, context)] : []
     )
   };
 }

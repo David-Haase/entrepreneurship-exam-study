@@ -11,14 +11,17 @@ import "./styles/exam.css";
 import "./styles/tour.css";
 import "./styles/responsive.css";
 import { decodeJson } from "../shared/decode.ts";
+import { excludedByStudyScope, type BankIndex } from "./core/bank.ts";
 import { decodeBank } from "./core/bank-schema.ts";
+import type { ExamScope } from "./core/exam/selection.ts";
+import type { ExamScoring } from "./core/exam/stats.ts";
 import type { Bank } from "./core/types.ts";
 import { createBankLoader, createStudyBankReader } from "./state/bank-loader.ts";
 import { systemClock } from "./state/clock.ts";
 import { createDeviceKey } from "./state/device-key.ts";
 import { createExamStore } from "./state/exam-store.ts";
 import { browserHttp } from "./state/http.ts";
-import { createPreferences } from "./state/preferences.ts";
+import { createPreferences, studyScopeChoices } from "./state/preferences.ts";
 import { createProgressStore } from "./state/progress-store.ts";
 import { createWriterId, cryptoRandom, random } from "./state/random.ts";
 import { browserStorage } from "./state/storage.ts";
@@ -95,12 +98,20 @@ const { store, studySession } = createProgressStore({
   }
 });
 
+const studyScope = {
+  source: { optionalPapers, historicalLectures: course.historicalLectures ?? [] },
+  choices: () => studyScopeChoices(preferences)
+};
+const examScope = (bank: BankIndex): ExamScope => ({
+  hidden: excludedByStudyScope(bank, studyScope.source, studyScope.choices(), ["historical", "lectureQuestions"])
+});
+const examScoring: ExamScoring = questionId => {
+  const bank = store.bank();
+  const question = bank?.byId.get(questionId);
+  return !bank || !question || !examScope(bank).hidden(question);
+};
 const studyStore = {
-  bank: createStudyBankReader(
-    () => store.bank(),
-    optionalPapers,
-    () => preferences.get("includeOptionalPapers")
-  ),
+  bank: createStudyBankReader(() => store.bank(), studyScope.source, studyScope.choices),
   study: () => store.study(),
   exams: () => store.exams(),
   sampling: () => store.sampling(),
@@ -162,7 +173,7 @@ const examStore = createExamStore({
   store,
   sync,
   course,
-  optionalPapers,
+  examScope,
   clock: systemClock,
   random,
   newExamId: () => `exam-${cryptoRandom.hex(8)}`,
@@ -174,7 +185,8 @@ const examStore = createExamStore({
 const exam = createExamScreen({
   dom,
   course,
-  optionalPapers,
+  examScope,
+  examScoring,
   store,
   examStore,
   clock: systemClock,
@@ -193,6 +205,7 @@ const progress = createProgressScreen({
   cardHost,
   refreshStudy,
   dispatchView,
+  examScoring,
   openExamReview: examId => {
     exam.openReview(examId);
   }

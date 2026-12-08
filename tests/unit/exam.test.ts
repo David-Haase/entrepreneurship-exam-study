@@ -22,7 +22,9 @@ import {
   type ActiveExam
 } from "../../src/client/core/exam/session.ts";
 import { defaultSamplingPreferences } from "../../src/client/core/records.ts";
-import type { Bank } from "../../src/client/core/types.ts";
+import type { Bank, Question } from "../../src/client/core/types.ts";
+import { examReview } from "../../src/client/core/exam/review.ts";
+import { attemptStats } from "../../src/client/core/exam/stats.ts";
 import { createExamStore } from "../../src/client/state/exam-store.ts";
 import { createProgressStore } from "../../src/client/state/progress-store.ts";
 import { storageKeys } from "../../src/client/state/storage-keys.ts";
@@ -52,7 +54,7 @@ const draw: ExamDraw = {
   sampling: defaultSamplingPreferences(),
   random: () => 0,
   course: sampleCourseLabels,
-  optionalPapers: []
+  scope: { hidden: () => false }
 };
 const config = (fields: Partial<ExamConfig>): ExamConfig => ({ ...defaultExamConfig, minutes: 15, ...fields });
 
@@ -96,14 +98,32 @@ test("a whole past paper keeps its order while a paper with parked questions is 
   assert.notDeepEqual(partial, ["B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11", "B12"]);
 });
 
-test("the pool leaves out free-response, ungraded, parked and unselected latest-paper questions", () => {
-  const size = (fields: Partial<ExamConfig>, index = bank) =>
-    examPool(index, { A1: { parked: true } }, config(fields), ["B"]).length;
-  assert.equal(size({}), 12 + 8);
-  assert.equal(size({ includeParked: true }), 12 + 9);
-  assert.equal(size({ includeLatestExams: true }), 12 + 8 + 12);
+test("the pool leaves out free-response, ungraded and parked questions", () => {
+  const size = (fields: Partial<ExamConfig>) =>
+    examPool(bank, { A1: { parked: true } }, config(fields), { hidden: () => false }).length;
+  assert.equal(size({}), 12 + 8 + 12);
+  assert.equal(size({ includeParked: true }), 12 + 9 + 12);
   assert.equal(size({ papers: ["B"] }), 12);
-  assert.equal(size({}, { ...bank, custom: true }), 12 + 8 + 12);
+});
+
+test("hidden questions leave sampled exams, stay unscored in a whole paper and drop out of the score", () => {
+  const scope = { hidden: (q: Question) => q.id === "A1" || q.id === "G1" };
+  const sampled = drawnExam({ minutes: 30 }, { scope }).items.map(item => item.id);
+  assert.ok(!sampled.includes("A1") && !sampled.includes("G1"));
+  const paper = gradeExam(drawnExam({ papers: ["A"] }, { scope }), bank, 1000);
+  assert.equal(paper.items[0]?.id, "A1");
+  const scoring = (id: string) => id !== "A1";
+  assert.deepEqual(attemptStats(paper, scoring), {
+    total: 8,
+    correct: 0,
+    wrong: 0,
+    unanswered: 8,
+    unscored: 1,
+    percent: 0
+  });
+  const review = examReview(paper, bank, { course: sampleCourseLabels, scoring, filter: "wrong" });
+  assert.deepEqual(review.counts, { all: 9, wrong: 8, correct: 0 });
+  assert.ok(!review.items.some(item => item.outcome === "unscored"));
 });
 
 test("a paused exam keeps its remaining time until it resumes", () => {
@@ -142,7 +162,7 @@ function tabs(variants: Variants) {
       store,
       sync: { queue: () => undefined },
       course: sampleCourseLabels,
-      optionalPapers: [],
+      examScope: () => draw.scope,
       clock: { now: () => 5000 },
       random: () => 0.99,
       newExamId: () => `exam-${String((examIds += 1))}`,

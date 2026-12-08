@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { studyBankFor, type BankIndex, type StudyScopeChoices } from "../../src/client/core/bank.ts";
 import { currentKey, scopedQuestions } from "../../src/client/core/queue.ts";
 import { createTabView, restoreTabView } from "../../src/client/core/view-state.ts";
 import { indexOf, question, testBank } from "./fakes.ts";
@@ -55,4 +56,38 @@ test("the restored filters use the same session key regardless of selection orde
     bank
   );
   assert.equal(currentKey(restored), "practice/1+3/original+lecture/S24+W23");
+});
+
+test("study scope toggles combine and give each non-default scope its own session", () => {
+  const bank = indexOf({
+    ...testBank,
+    questions: [
+      ...questions,
+      question("L0-old", { lecture: 0, kind: "original", paper: "S24", number: 4 }),
+      question("L0-latest", { lecture: 0, kind: "original", paper: "W25", number: 3 })
+    ]
+  });
+  const source = { optionalPapers: ["W25"], historicalLectures: [0] };
+  const scoped = (choices: Partial<StudyScopeChoices>) =>
+    studyBankFor(bank, source, { optionalPapers: false, historical: false, lectureQuestions: true, ...choices });
+  const practice = { ...createTabView(), mode: "practice" as const };
+  const ids = (scopedBank: BankIndex) => scopedBank.questions.map(q => q.id);
+
+  const defaults = scoped({});
+  assert.deepEqual(ids(defaults), ["L1-gen", "L2-gen", "L2-orig", "L3-orig", "L3-lec"]);
+  assert.equal(currentKey(practice, defaults), "practice/all/all/all");
+
+  const latest = scoped({ optionalPapers: true });
+  assert.deepEqual(ids(latest), ["L1-gen", "L2-gen", "L2-orig", "L3-orig", "L3-lec"]);
+  assert.equal(currentKey(practice, latest), "practice/all/all/all/optional-papers");
+
+  const everything = scoped({ optionalPapers: true, historical: true });
+  assert.equal(everything.questions.length, 7);
+  assert.equal(currentKey(practice, everything), "practice/all/all/all/optional-papers/historical");
+
+  const noLecture = scoped({ lectureQuestions: false });
+  assert.deepEqual(ids(noLecture), ["L1-gen", "L2-gen", "L2-orig", "L3-orig"]);
+  assert.deepEqual(noLecture.originValues, ["original", "generated"]);
+  assert.deepEqual(noLecture.studyScope, { optionalPapers: false, historical: false, lectureQuestions: false });
+  assert.equal(currentKey(practice, noLecture), "practice/all/all/all/without-lecture-questions");
 });

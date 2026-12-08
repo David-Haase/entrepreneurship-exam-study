@@ -51,6 +51,8 @@ export interface CourseMeta {
   readonly paperNames: Readonly<Record<string, string>>;
   /** Exam papers learners can add to the default study pool in Settings. */
   readonly optionalPapers?: readonly string[];
+  /** Lectures holding past-exam material outside the current course, which learners can hide in Settings. */
+  readonly historicalLectures?: readonly number[];
   /** Relative paths to course source files. */
   readonly sourceFiles: CourseSourceFiles;
   /** Optional display explanations for exact revisions of course questions. */
@@ -67,6 +69,11 @@ export interface CourseMeta {
 
 const nonEmptyText = refine(text, value => /\S/.test(value), "must be a non-empty string");
 const lectureNumber = refine(integer, value => value >= 0, "must be a non-negative integer");
+const lectureList = refine(
+  array(lectureNumber),
+  list => new Set(list).size === list.length,
+  "must list distinct lecture numbers"
+);
 const lectureKey = (key: string) => (/^(?:0|[1-9][0-9]*)$/.test(key) ? null : "must be a lecture number");
 const paperKey = (key: string) => (/^[A-Za-z0-9_-]+$/.test(key) ? null : "must be a paper code");
 
@@ -107,11 +114,7 @@ export const decodeCourseMeta: Decoder<CourseMeta> = object(
     title: nonEmptyText,
     examDate: nullable(refine(text, isCalendarDate, "must be a YYYY-MM-DD calendar date")),
     lectureNames: record(nonEmptyText, lectureKey),
-    nameOnlyLectures: refine(
-      array(lectureNumber),
-      list => new Set(list).size === list.length,
-      "must list distinct lecture numbers"
-    ),
+    nameOnlyLectures: lectureList,
     paperNames: record(nonEmptyText, paperKey),
     optionalPapers: optional(
       refine(
@@ -120,6 +123,7 @@ export const decodeCourseMeta: Decoder<CourseMeta> = object(
         "must list distinct paper codes"
       )
     ),
+    historicalLectures: optional(lectureList),
     sourceFiles: decodeSourceFiles,
     explanationOverrides: optional(
       record(object({ signature: nonEmptyText, explanation: nonEmptyText }, { extra: "reject" }))

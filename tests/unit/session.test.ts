@@ -57,6 +57,10 @@ test("diversify round-robins across lecture/kind buckets, and orderNewQuestions 
     shuffled.map(item => item.lecture),
     [1, 1, 2, 0]
   );
+  assert.deepEqual(
+    orderNewQuestions(cards, "random", () => 0.25).map(item => item.lecture),
+    [2, 1, 0, 1]
+  );
 
   const mixed = [
     question("A1", { lecture: 1, kind: "generated" }),
@@ -180,6 +184,19 @@ test("changeDay keeps only answered or active sessions, and skipUnavailable clea
   assert.equal(active.openPeekId, null);
   assert.equal(active.response, "");
   assert.equal(study.drafts["Q1"]?.cleared, true);
+
+  const hiddenWithFeedback: Session = {
+    items: [
+      { id: "HIDDEN", retry: false },
+      { id: "Q2", retry: false }
+    ],
+    index: 0,
+    selected: 0,
+    feedback: { title: "Correct" }
+  };
+  skipUnavailable(hiddenWithFeedback, study, bank, draftEnv);
+  assert.equal(hiddenWithFeedback.index, 1);
+  assert.equal(hiddenWithFeedback.feedback, null);
 });
 
 test("addRetry inserts after 10 to 15 available cards with eager optionOrder and skips when short, disabled, or already a retry", () => {

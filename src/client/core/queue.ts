@@ -1,4 +1,4 @@
-import type { BankIndex } from "./bank.ts";
+import { studyScopeGroups, type BankIndex, type StudyScopeGroup } from "./bank.ts";
 import { initialSampleNumber, sampleQuestion, shuffle, shuffleOptionOrder } from "./card.ts";
 import { eligible, isDue, isUnseen, readyForStudy, reviewRequested } from "./scheduling.ts";
 import type {
@@ -70,10 +70,22 @@ export function scopedQuestions(questions: readonly Question[], filters: ScopeFi
 
 const selectionKey = (selected: readonly string[]): string => (selected.length ? selected.join("+") : "all");
 
-export function currentKey(view: ModeScope, bank?: Pick<BankIndex, "optionalPapersIncluded">): string {
+// Default scopes keep the plain key so saved sessions survive; each other scope gets its own session.
+const scopeKeys: Readonly<Record<StudyScopeGroup, { readonly included: boolean; readonly suffix: string }>> = {
+  optionalPapers: { included: false, suffix: "optional-papers" },
+  historical: { included: false, suffix: "historical" },
+  lectureQuestions: { included: true, suffix: "without-lecture-questions" }
+};
+
+export function currentKey(view: ModeScope, bank?: Pick<BankIndex, "studyScope">): string {
   if (view.mode === "parked") return "parked";
   const key = `${view.mode}/${selectionKey(view.lectures)}/${selectionKey(view.origins)}/${selectionKey(view.papers)}`;
-  return bank?.optionalPapersIncluded ? `${key}/optional-papers` : key;
+  const scope = bank?.studyScope ?? {};
+  const suffixes = studyScopeGroups.flatMap(group => {
+    const included = scope[group];
+    return included === undefined || included === scopeKeys[group].included ? [] : [scopeKeys[group].suffix];
+  });
+  return [key, ...suffixes].join("/");
 }
 
 export function diversify(items: readonly Question[]): Question[] {
@@ -114,10 +126,14 @@ export function compareLectures(a: Pick<Question, "lecture">, b: Pick<Question, 
 }
 
 export function orderNewQuestions(unseen: readonly Question[], order: QuestionOrder, random: Random): Question[] {
-  if (order !== "shuffle") {
-    return [...unseen].sort((a, b) => compareLectures(a, b) || lecturePage(a) - lecturePage(b));
+  switch (order) {
+    case "slide":
+      return [...unseen].sort((a, b) => compareLectures(a, b) || lecturePage(a) - lecturePage(b));
+    case "shuffle":
+      return shuffle(unseen, random).sort(compareLectures);
+    case "random":
+      return shuffle(unseen, random);
   }
-  return shuffle(unseen, random).sort(compareLectures);
 }
 
 export function availableInSession(

@@ -107,7 +107,12 @@ export function advance(session: Session, study: StudyState, bank: Pick<BankInde
 }
 
 export function skipUnavailable(session: Session, study: StudyState, bank: BankIndex, env: DraftEnv): void {
-  if (session.feedback) return;
+  if (session.feedback) {
+    // Feedback for a card the study bank no longer holds, e.g. one hidden in Settings, cannot be shown.
+    const shown = session.items[session.index];
+    if (!shown || bank.byId.has(shown.id)) return;
+    advance(session, study, bank, env);
+  }
   while (session.index < session.items.length) {
     const item = session.items[session.index];
     if (!item || availableInSession(item, study, bank)) return;

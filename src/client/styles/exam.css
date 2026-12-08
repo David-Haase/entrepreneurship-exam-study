@@ -158,6 +158,9 @@
 .exam-review-item:not([data-outcome="correct"]) {
   border-left-color: var(--error-ink);
 }
+.exam-review-item[data-outcome="unscored"] {
+  border-left-color: var(--line);
+}
 .exam-review-stem {
   font-weight: 660;
   white-space: pre-line;

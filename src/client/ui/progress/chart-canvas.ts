@@ -9,6 +9,7 @@ import {
   type PlotPoint,
   type RecallTrend
 } from "../../core/chart.ts";
+import type { ExamScoring } from "../../core/exam/stats.ts";
 import { buildExamTrend } from "../../core/exam/trend.ts";
 import { activityTypeLabels } from "../../core/labels.ts";
 import { scopedQuestions } from "../../core/queue.ts";
@@ -22,6 +23,7 @@ export interface RecallChartDeps {
   readonly dom: Dom;
   readonly store: Pick<ProgressStore, "bank" | "study" | "exams">;
   readonly preferences: Preferences;
+  readonly examScoring: ExamScoring;
 }
 
 export interface RecallChartUi {
@@ -203,7 +205,7 @@ function renderTrend(state: RecallChartState, cards: readonly Question[], study:
   const preference = preferences.get("chartView");
   const trend =
     preference === "exams"
-      ? buildExamTrend(store.exams())
+      ? buildExamTrend(store.exams(), state.deps.examScoring)
       : buildRecallTrend(cards, study.records, { day: study.day, preference });
   state.trend = trend;
   dom["recall-scale-top"].textContent = trend.scale.top;

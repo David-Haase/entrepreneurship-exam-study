@@ -282,6 +282,13 @@ test("selectParked supports multi-term search, origin filtering, sort orders and
     ["Q2"]
   );
 
+  const hiddenInSettings = selectParked(
+    bank,
+    { ...records, HIDDEN: { parked: true } },
+    { course, filter: { query: "", origin: "all", sort: "recent" } }
+  );
+  assert.equal(hiddenInSettings.summaryText, "3 parked questions · 1 more hidden in Settings");
+
   const empty = selectParked(bank, {}, { course, filter: { query: "", origin: "all", sort: "recent" } });
   assert.equal(empty.summaryText, "Park a question in Study to find it here.");
 });

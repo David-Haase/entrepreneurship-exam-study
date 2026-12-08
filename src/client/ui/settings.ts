@@ -1,10 +1,10 @@
 import { isOneOf, type Result } from "../../shared/decode.ts";
-import { noVariants } from "../core/bank.ts";
+import { noVariants, type StudyScopeGroup } from "../core/bank.ts";
 import { reviewIntervalSummary } from "../core/labels.ts";
 import { defaultReviewSettings, intervals, reviewDaysLimit } from "../core/records.ts";
 import type { FocusTarget, ReviewSettings, SamplingPreferences } from "../core/types.ts";
 import type { BankLoader } from "../state/bank-loader.ts";
-import type { Preferences } from "../state/preferences.ts";
+import type { Preferences, StudyScopePreference } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import type { SyncClient } from "../state/sync.ts";
 import type { Dom } from "./dom.ts";
@@ -40,6 +40,38 @@ interface SettingsState {
   reviewFormDirty: boolean;
 }
 
+interface StudyScopeToggle {
+  readonly group: StudyScopeGroup;
+  readonly preference: StudyScopePreference;
+  readonly section: "optional-paper-settings" | "historical-settings" | "lecture-question-settings";
+  readonly checkbox: "include-optional-papers" | "include-historical" | "exclude-lecture-questions";
+  readonly checkedWhenIncluded: boolean;
+}
+
+const studyScopeToggles: readonly StudyScopeToggle[] = [
+  {
+    group: "optionalPapers",
+    preference: "includeOptionalPapers",
+    section: "optional-paper-settings",
+    checkbox: "include-optional-papers",
+    checkedWhenIncluded: true
+  },
+  {
+    group: "historical",
+    preference: "includeHistorical",
+    section: "historical-settings",
+    checkbox: "include-historical",
+    checkedWhenIncluded: true
+  },
+  {
+    group: "lectureQuestions",
+    preference: "excludeLectureQuestions",
+    section: "lecture-question-settings",
+    checkbox: "exclude-lecture-questions",
+    checkedWhenIncluded: false
+  }
+];
+
 const reviewModes: readonly ReviewSettings["mode"][] = ["growing", "fixed"];
 
 function readReviewMode(dom: Dom): ReviewSettings["mode"] {
@@ -59,8 +91,11 @@ function renderScreen(state: SettingsState, view: RenderView, focus?: FocusTarge
   const { dom, cardHost } = state.deps;
   cardHost.hideCard();
   dom["settings-view"].hidden = false;
-  dom["optional-paper-settings"].hidden = view.bank.optionalPapersIncluded === undefined;
-  dom["include-optional-papers"].checked = view.bank.optionalPapersIncluded === true;
+  for (const toggle of studyScopeToggles) {
+    const included = view.bank.studyScope?.[toggle.group];
+    dom[toggle.section].hidden = included === undefined;
+    dom[toggle.checkbox].checked = included === toggle.checkedWhenIncluded;
+  }
   dom["sample-settings"].hidden = !view.bank.variants.size;
   const { sampling, examSamples } = view.sampling;
   dom["sample-exam-questions"].disabled = !sampling.enabled;
@@ -178,12 +213,14 @@ function bindBankAndSamplingEvents(deps: SettingsScreenDeps): void {
   });
 }
 
-function bindOptionalPaperEvents({ dom, preferences, refreshStudy }: SettingsScreenDeps): void {
-  const checkbox = dom["include-optional-papers"];
-  checkbox.addEventListener("change", () => {
-    preferences.set("includeOptionalPapers", checkbox.checked);
-    refreshStudy();
-  });
+function bindStudyScopeEvents({ dom, preferences, refreshStudy }: SettingsScreenDeps): void {
+  for (const toggle of studyScopeToggles) {
+    const checkbox = dom[toggle.checkbox];
+    checkbox.addEventListener("change", () => {
+      preferences.set(toggle.preference, checkbox.checked);
+      refreshStudy();
+    });
+  }
 }
 
 export function createSettingsScreen(deps: SettingsScreenDeps): SettingsScreenUi {
@@ -207,7 +244,7 @@ export function createSettingsScreen(deps: SettingsScreenDeps): SettingsScreenUi
     bindEvents: () => {
       bindReviewFormEvents(state);
       bindBankAndSamplingEvents(deps);
-      bindOptionalPaperEvents(deps);
+      bindStudyScopeEvents(deps);
     }
   };
 }

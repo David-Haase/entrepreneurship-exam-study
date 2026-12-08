@@ -2,7 +2,13 @@ import { isOneOf } from "../../../shared/decode.ts";
 import type { ExamAttempt } from "../../../shared/exams.ts";
 import type { BankIndex } from "../../core/bank.ts";
 import { examReview, reviewFilters, type ReviewFilter, type ReviewItemView } from "../../core/exam/review.ts";
-import { attemptStats, examDateLabel, examTimeLabel, type ExamOutcome } from "../../core/exam/stats.ts";
+import {
+  attemptStats,
+  examDateLabel,
+  examTimeLabel,
+  type ExamOutcome,
+  type ExamScoring
+} from "../../core/exam/stats.ts";
 import type { CourseLabels } from "../../core/labels.ts";
 import { queryAll, type Dom } from "../dom.ts";
 import { buildChoiceRow } from "../study/feedback.ts";
@@ -20,7 +26,8 @@ const filterLabels: Readonly<Record<ReviewFilter, string>> = {
 const outcomeLabels: Readonly<Record<ExamOutcome, string>> = {
   correct: "Correct",
   wrong: "Wrong",
-  unanswered: "Unanswered"
+  unanswered: "Unanswered",
+  unscored: "Not scored"
 };
 
 function textElement<K extends keyof HTMLElementTagNameMap>(doc: Document, tag: K, className: string, text: string) {
@@ -62,7 +69,11 @@ function reviewCard(doc: Document, item: ReviewItemView): HTMLLIElement {
   return card;
 }
 
-export function createExamReview(dom: Dom, course: CourseLabels, back: () => void): ExamReview {
+export function createExamReview(
+  dom: Dom,
+  context: { readonly course: CourseLabels; readonly scoring: ExamScoring },
+  back: () => void
+): ExamReview {
   let filter: ReviewFilter = "all";
   let shown: { readonly attempt: ExamAttempt; readonly bank: BankIndex } | null = null;
   const buttons = queryAll(dom["exam-review-filters"], "button[data-review-filter]", HTMLButtonElement);
@@ -70,8 +81,8 @@ export function createExamReview(dom: Dom, course: CourseLabels, back: () => voi
   function render(attempt: ExamAttempt, bank: BankIndex): void {
     if (shown?.attempt.id !== attempt.id) filter = "all";
     shown = { attempt, bank };
-    const stats = attemptStats(attempt);
-    const review = examReview(attempt, bank, course, filter);
+    const stats = attemptStats(attempt, context.scoring);
+    const review = examReview(attempt, bank, { ...context, filter });
     dom["exam-review-title"].textContent = attempt.label;
     dom["exam-review-score"].textContent = `${String(stats.correct)} / ${String(stats.total)}`;
     dom["exam-review-percent"].textContent = `${String(stats.percent)}%`;
@@ -79,6 +90,8 @@ export function createExamReview(dom: Dom, course: CourseLabels, back: () => voi
     dom["exam-review-correct"].textContent = String(stats.correct);
     dom["exam-review-wrong"].textContent = String(stats.wrong);
     dom["exam-review-unanswered"].textContent = String(stats.unanswered);
+    dom["exam-review-unscored-row"].hidden = stats.unscored === 0;
+    dom["exam-review-unscored"].textContent = String(stats.unscored);
     dom["exam-review-time"].textContent = examTimeLabel(attempt);
     for (const button of buttons) {
       const value = button.dataset["reviewFilter"];

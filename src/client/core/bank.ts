@@ -2,7 +2,7 @@ import type { CourseMeta } from "../../shared/course.ts";
 import { safeRelativePath, type Variants } from "./bank-schema.ts";
 import { calendarDate, localDay } from "./dates.ts";
 import { bankIdentity, questionSignatures } from "./fingerprint.ts";
-import type { Bank, Question, QuestionFormat } from "./types.ts";
+import { questionKinds, type Bank, type Question, type QuestionFormat, type QuestionKind } from "./types.ts";
 
 export interface BankIndex {
   readonly bank: Bank;
@@ -17,7 +17,19 @@ export interface BankIndex {
   readonly variants: Variants;
   readonly signatures: Readonly<Record<string, string>>;
   readonly revision: string;
-  readonly optionalPapersIncluded?: boolean;
+  readonly originValues: readonly QuestionKind[];
+  readonly studyScope?: StudyScope;
+}
+
+export const studyScopeGroups = ["optionalPapers", "historical", "lectureQuestions"] as const;
+export type StudyScopeGroup = (typeof studyScopeGroups)[number];
+export type StudyScopeChoices = Readonly<Record<StudyScopeGroup, boolean>>;
+/** Whether each group the study bank contains is included. Groups without questions are absent. */
+export type StudyScope = Readonly<Partial<Record<StudyScopeGroup, boolean>>>;
+
+export interface StudyScopeSource {
+  readonly optionalPapers: readonly string[];
+  readonly historicalLectures: readonly number[];
 }
 
 export interface BankSource {
@@ -35,9 +47,10 @@ export const noVariants: Variants = new Map();
 
 function indexQuestions(
   questions: readonly Question[]
-): Pick<BankIndex, "questions" | "byId" | "lectureValues" | "paperValues"> {
+): Pick<BankIndex, "questions" | "byId" | "lectureValues" | "paperValues" | "originValues"> {
   return {
     questions,
+    originValues: questionKinds.filter(kind => questions.some(question => question.kind === kind)),
     byId: new Map(questions.map(question => [question.id, question])),
     lectureValues: [...new Set(questions.map(question => String(question.lecture)))].sort(
       (a, b) => Number(a) - Number(b)
@@ -65,13 +78,51 @@ export function createBankIndex({ bank, custom, variants }: BankSource, course: 
   };
 }
 
-export function studyBankFor(bank: BankIndex, optionalPapers: readonly string[], include: boolean): BankIndex {
-  if (bank.custom || optionalPapers.length === 0) return bank;
-  const questions = bank.questions.filter(question => !question.paper || !optionalPapers.includes(question.paper));
-  if (questions.length === bank.questions.length) return bank;
-  return include
-    ? { ...bank, optionalPapersIncluded: true }
-    : { ...bank, ...indexQuestions(questions), optionalPapersIncluded: false };
+export type QuestionTest = (question: Question) => boolean;
+
+function studyScopeTests(bank: BankIndex, source: StudyScopeSource): Partial<Record<StudyScopeGroup, QuestionTest>> {
+  const lectureQuestions: QuestionTest = question => question.kind === "lecture";
+  if (bank.custom) return { lectureQuestions };
+  return {
+    optionalPapers: question => question.paper !== undefined && source.optionalPapers.includes(question.paper),
+    historical: question => source.historicalLectures.includes(question.lecture),
+    lectureQuestions
+  };
+}
+
+export function studyBankFor(bank: BankIndex, source: StudyScopeSource, choices: StudyScopeChoices): BankIndex {
+  const tests = studyScopeTests(bank, source);
+  const scope: Partial<Record<StudyScopeGroup, boolean>> = {};
+  const excluded: QuestionTest[] = [];
+  for (const group of studyScopeGroups) {
+    const test = tests[group];
+    if (!test || !bank.questions.some(test)) continue;
+    scope[group] = choices[group];
+    if (!choices[group]) excluded.push(test);
+  }
+  if (Object.keys(scope).length === 0) return bank;
+  if (excluded.length === 0) return { ...bank, studyScope: scope };
+  const questions = bank.questions.filter(question => !excluded.some(test => test(question)));
+  return { ...bank, ...indexQuestions(questions), studyScope: scope };
+}
+
+/** Matches questions in the given groups that the choices leave out. */
+export function excludedByStudyScope(
+  bank: BankIndex,
+  source: StudyScopeSource,
+  choices: StudyScopeChoices,
+  groups: readonly StudyScopeGroup[]
+): QuestionTest {
+  const tests = studyScopeTests(bank, source);
+  const excluded = groups.flatMap(group => {
+    const test = tests[group];
+    return test && !choices[group] ? [test] : [];
+  });
+  return question => excluded.some(test => test(question));
+}
+
+export function excludesStudyGroups(bank: Pick<BankIndex, "studyScope">): boolean {
+  return Object.values(bank.studyScope ?? {}).includes(false);
 }
 
 export function questionFormat(question: Question): QuestionFormat {

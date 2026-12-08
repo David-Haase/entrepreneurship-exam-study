@@ -23,6 +23,7 @@ import type { RenderView, Screen } from "../screen.ts";
 import type { StudyCardHost } from "../study/screen.ts";
 import { createRecallChartUi, type RecallChartUi } from "./chart-canvas.ts";
 import { bindExamLog, renderExamStats } from "./exam-stats.ts";
+import type { ExamScoring } from "../../core/exam/stats.ts";
 
 export interface ProgressScreenDeps {
   readonly dom: Dom;
@@ -33,6 +34,7 @@ export interface ProgressScreenDeps {
   readonly refreshStudy: (focus?: FocusTarget) => void;
   readonly dispatchView: (action: ViewAction) => void;
   readonly openExamReview: (examId: string) => void;
+  readonly examScoring: ExamScoring;
 }
 
 export interface ProgressScreenUi {
@@ -122,7 +124,7 @@ function renderProgressStats(state: ProgressState, cards: readonly Question[], v
   dom["history-accuracy"].title = summary.accuracyTitle;
   dom["history-repeat"].textContent = summary.repeated;
   dom["history-recalled"].textContent = summary.recalled;
-  renderExamStats(dom, store.exams());
+  renderExamStats(dom, store.exams(), state.deps.examScoring);
   state.chart.render(cards, view.study);
   const lectureRows = selectLectureBreakdown(cards, view.study.records, {
     day: view.study.day,
@@ -247,7 +249,12 @@ function bindDetailEvents(state: ProgressState): void {
 export function createProgressScreen(deps: ProgressScreenDeps): ProgressScreenUi {
   const state: ProgressState = {
     deps,
-    chart: createRecallChartUi({ dom: deps.dom, store: deps.store, preferences: deps.preferences }),
+    chart: createRecallChartUi({
+      dom: deps.dom,
+      store: deps.store,
+      preferences: deps.preferences,
+      examScoring: deps.examScoring
+    }),
     openQuestionId: null,
     status: "seen",
     query: "",

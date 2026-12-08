@@ -176,7 +176,7 @@ test("the exam trend plots the latest 10 exams from oldest to newest, numbered a
   const newestFirst = Array.from({ length: 12 }, (_, index) =>
     finishedExam(`exam-${String(12 - index)}`, { correct: 12 - index, total: 12 })
   );
-  const trend = buildExamTrend(newestFirst);
+  const trend = buildExamTrend(newestFirst, () => true);
   assert.deepEqual(
     trend.series.map(point => [point.display.kind === "attempt" && point.display.text, point.stats.correct]),
     Array.from({ length: 10 }, (_, index) => [String(index + 3), index + 3])

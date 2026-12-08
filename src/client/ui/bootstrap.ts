@@ -2,7 +2,7 @@ import { noVariants } from "../core/bank.ts";
 import { shouldOpenFirstRunTour } from "../core/view-state.ts";
 import type { BankLoader, BankProblem, InitialBank } from "../state/bank-loader.ts";
 import type { DeviceKey } from "../state/device-key.ts";
-import type { Preferences } from "../state/preferences.ts";
+import { isStudyScopePreference, type Preferences } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
 import { classifyStorageChange, type StorageChange, type StorageKeys } from "../state/storage-keys.ts";
 import type { StudyController } from "../state/study-controller.ts";
@@ -205,7 +205,7 @@ type ChangedPreference = Extract<StorageChange, { kind: "preference" }>["name"];
 
 function receivePreference(deps: BootstrapDeps, name: ChangedPreference, value: string | null): void {
   deps.preferences.receive(name, value);
-  if (name === "includeOptionalPapers") deps.study.refreshStudy();
+  if (isStudyScopePreference(name)) deps.study.refreshStudy();
   else deps.layout.applyExternalPreference(name);
 }
 
