@@ -234,7 +234,7 @@ test("rejects ids with control or lone surrogate characters and accepts other Un
   assert.equal((await save(`${"x".repeat(254)}📝`)).status, 200);
 });
 
-test("rejects progress with extra keys, @study pseudo-records, or invalid top-level settings, and saves valid v7 settings", async () => {
+test("rejects progress with extra keys, @study pseudo-records, or invalid top-level settings, and saves valid settings", async () => {
   const { saved, progress } = setup();
   const entry = { signature: "v1", record: {} };
   const validSettings = { updatedAt: 500, mode: "fixed", days: 7, retry: false };
@@ -242,6 +242,8 @@ test("rejects progress with extra keys, @study pseudo-records, or invalid top-le
     examSamples: { updatedAt: 0, enabled: true },
     sampling: { updatedAt: 600, enabled: false }
   };
+  const item = { id: "Q1", signature: "v1", sample: 0, optionOrder: [1, 0], selected: 0, correct: true };
+  const exam = { id: "exam-1", label: "Exam", completedAt: 1, durationSec: 900, elapsedSec: 60, items: [item] };
   for (const body of [
     { revision: 0, records: { Q1: entry }, extra: true },
     { revision: 0, records: { Q1: { ...entry, extra: true } } },
@@ -249,20 +251,23 @@ test("rejects progress with extra keys, @study pseudo-records, or invalid top-le
     { revision: 0, records: { "@study/review-settings": entry } },
     { revision: 0, records: {}, reviewSettings: { ...validSettings, updatedAt: 0 } },
     { revision: 0, records: {}, reviewSettings: { ...validSettings, extra: 1 } },
-    { revision: 0, records: {}, sampling: { sampling: { enabled: true, updatedAt: 1 } } }
+    { revision: 0, records: {}, sampling: { sampling: { enabled: true, updatedAt: 1 } } },
+    { revision: 0, records: {}, exams: [exam, exam] },
+    { revision: 0, records: {}, exams: [{ ...exam, items: [{ ...item, selected: 2 }] }] }
   ]) {
     await expectError(progress({ method: "PUT", body }), 400, "invalid_progress");
   }
   assert.equal(saved.length, 0);
   const put = await progress({
     method: "PUT",
-    body: { sampling: validSampling, reviewSettings: validSettings, records: { Q1: entry }, revision: 0 }
+    body: { exams: [exam], sampling: validSampling, reviewSettings: validSettings, records: { Q1: entry }, revision: 0 }
   });
   const documentJson = JSON.stringify({
     revision: 1,
     records: { Q1: entry },
     reviewSettings: validSettings,
-    sampling: validSampling
+    sampling: validSampling,
+    exams: [exam]
   });
   assert.equal(put.status, 200);
   assert.equal(await put.text(), documentJson);
@@ -315,30 +320,4 @@ test("rejects a declared Content-Length above 1 MiB before reading the body", as
   assert.equal(reads, 0);
   assert.equal((await save(1024 * 1024)).status, 200);
   assert.equal(reads, 1);
-});
-
-test("preserves valid exam history and rejects malformed exam payloads", async () => {
-  const { progress } = setup();
-  const exam = {
-    id: "exam-1",
-    completedAt: 1_796_217_600_000,
-    durationSec: 900,
-    elapsedSec: 600,
-    score: 1,
-    total: 1,
-    label: "Summer 2024 · 1 question",
-    variantMode: "original",
-    items: [{ id: "S23-1", signature: "v1", sample: 0, optionOrder: [0, 1, 2, 3], selected: 0, correct: true }]
-  };
-  const saved = await progress({ method: "PUT", body: { revision: 0, records: {}, exams: [exam] } });
-  assert.equal(saved.status, 200);
-  assert.deepEqual(await saved.json(), { revision: 1, records: {}, exams: [exam] });
-  assert.deepEqual(await (await progress()).json(), { revision: 1, records: {}, exams: [exam] });
-  for (const bad of [[{ ...exam, score: 2 }], [exam, exam], [{ ...exam, items: [] }], "not-array"]) {
-    await expectError(
-      progress({ method: "PUT", body: { revision: 1, records: {}, exams: bad } }),
-      400,
-      "invalid_progress"
-    );
-  }
 });

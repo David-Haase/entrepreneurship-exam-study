@@ -4,11 +4,12 @@ import type { BankLoader, BankProblem, InitialBank } from "../state/bank-loader.
 import type { DeviceKey } from "../state/device-key.ts";
 import type { Preferences } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
-import { classifyStorageChange, type StorageKeys } from "../state/storage-keys.ts";
+import { classifyStorageChange, type StorageChange, type StorageKeys } from "../state/storage-keys.ts";
 import type { StudyController } from "../state/study-controller.ts";
 import type { SyncClient } from "../state/sync.ts";
 import type { DevicesUi } from "./devices.ts";
 import type { Dom } from "./dom.ts";
+import type { ExamScreenUi } from "./exam/screen.ts";
 import type { LayoutUi } from "./layout.ts";
 import type { NoticeUi } from "./notice.ts";
 import type { TourUi } from "./tour.ts";
@@ -29,7 +30,7 @@ export interface BootstrapDeps {
   >;
   readonly tour: Pick<TourUi, "open" | "wasOpened">;
   readonly study: Pick<StudyController, "refreshStudy" | "refreshFromStorage">;
-  readonly exam?: { refreshFromStorage(): void };
+  readonly exam: Pick<ExamScreenUi, "refresh">;
   readonly reloadPage: () => void;
 }
 
@@ -61,7 +62,7 @@ function bankProblemText(problem: BankProblem | null): string {
 
 function refreshOnTabReturn({ deps, resumePending }: BootstrapState): void {
   deps.study.refreshFromStorage("tab-return");
-  deps.exam?.refreshFromStorage();
+  deps.exam.refresh();
   if (!resumePending && !deps.store.isStale()) deps.sync.queue();
 }
 
@@ -200,47 +201,41 @@ function handleClearedStorage(state: BootstrapState): void {
   switchBankFromOtherTab(state, null);
 }
 
-function applyPreferenceChange(deps: BootstrapDeps, name: Parameters<Preferences["receive"]>[0], value: string | null) {
+type ChangedPreference = Extract<StorageChange, { kind: "preference" }>["name"];
+
+function receivePreference(deps: BootstrapDeps, name: ChangedPreference, value: string | null): void {
   deps.preferences.receive(name, value);
   if (name === "includeOptionalPapers") deps.study.refreshStudy();
   else deps.layout.applyExternalPreference(name);
-}
-
-function applyStorageChange(
-  state: BootstrapState,
-  change: ReturnType<typeof classifyStorageChange>,
-  value: string | null
-) {
-  const { deps } = state;
-  switch (change.kind) {
-    case "cleared":
-      handleClearedStorage(state);
-      return;
-    case "preference":
-      applyPreferenceChange(deps, change.name, value);
-      return;
-    case "device":
-      if (deps.device.isOtherKey(value)) deps.reloadPage();
-      return;
-    case "custom-bank":
-      switchBankFromOtherTab(state, value);
-      return;
-    case "progress":
-      deps.study.refreshFromStorage("storage-event");
-      return;
-    case "active-exam":
-      deps.exam?.refreshFromStorage();
-      return;
-    case "other":
-      return;
-  }
 }
 
 function handleStorageEvent(state: BootstrapState, event: StorageEvent): void {
   const { deps } = state;
   const bank = deps.store.bank();
   const profile = bank ? deps.keys.profile(deps.device.key(), bank.bank.id) : null;
-  applyStorageChange(state, classifyStorageChange(deps.keys, event.key, profile), event.newValue);
+  const change = classifyStorageChange(deps.keys, event.key, profile);
+  switch (change.kind) {
+    case "cleared":
+      handleClearedStorage(state);
+      return;
+    case "preference":
+      receivePreference(deps, change.name, event.newValue);
+      return;
+    case "device":
+      if (deps.device.isOtherKey(event.newValue)) deps.reloadPage();
+      return;
+    case "custom-bank":
+      switchBankFromOtherTab(state, event.newValue);
+      return;
+    case "progress":
+      deps.study.refreshFromStorage("storage-event");
+      return;
+    case "active-exam":
+      deps.exam.refresh();
+      return;
+    case "other":
+      return;
+  }
 }
 
 function bindGlobalEvents(state: BootstrapState): void {

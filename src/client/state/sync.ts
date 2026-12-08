@@ -1,5 +1,4 @@
 import { err, ok, type Dict, type Result } from "../../shared/decode.ts";
-import { mergeExamAttempts, trimExamsToByteBudget, utf8ByteLength } from "../../shared/exams.ts";
 import {
   currentBank,
   currentProgressVersion,
@@ -157,17 +156,20 @@ function remoteDocumentBody(remote: ProgressDocument): ProgressDocumentBody {
 function nextDocumentBody(remote: ProgressDocument, store: SyncDeps["store"]): SyncUpload {
   const snap = store.snapshot();
   const records = { ...remote.records, ...snap.records };
-  const settings = progressSettingsOf(snap, remote);
-  const mergedExams = mergeExamAttempts(snap.exams ?? [], remote.exams ?? []).value;
-  if (!mergedExams.length) return { records, ...settings };
-  const base: SyncUpload = {
-    records,
-    ...(settings.reviewSettings !== undefined && { reviewSettings: settings.reviewSettings }),
-    ...(settings.sampling !== undefined && { sampling: settings.sampling })
-  };
-  const fitted = trimExamsToByteBudget(utf8ByteLength(JSON.stringify(base)), mergedExams, maxProgressBodyBytes);
-  return fitted.length > 0 ? { ...base, exams: fitted } : base;
+  return trimToBodyLimit(remote.revision, { records, ...progressSettingsOf(snap, remote) });
 }
+
+/** Drops the oldest exams until the upload fits the service's body limit, so Study records always sync. */
+function trimToBodyLimit(revision: number, body: SyncUpload): SyncUpload {
+  const exams = body.exams ?? [];
+  let fitted = body;
+  for (let kept = exams.length; kept > 0 && byteLength({ revision, ...fitted }) > maxProgressBodyBytes; kept -= 1) {
+    fitted = { ...body, exams: exams.slice(0, kept - 1) };
+  }
+  return fitted;
+}
+
+const byteLength = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).length;
 
 async function upload(
   deps: SyncDeps,

@@ -1,13 +1,8 @@
 import {
-  chooseFile,
   deviceKey,
-  downloadJSON,
   expect,
-  expectNoHorizontalOverflow,
   modeButton,
   openApp,
-  openDevices,
-  openInNewBrowser,
   reloadApp,
   savedProgress,
   serverProgress,
@@ -16,205 +11,91 @@ import {
   type Page
 } from "./fixtures.ts";
 
-async function selectExamPreset(page: Page, minutes: number) {
-  const button = page.locator(`.exam-preset[data-exam-minutes="${String(minutes)}"]`);
-  await button.click();
-  await expect(button).toHaveAttribute("aria-pressed", "true");
-}
-
-async function toggleExamFilter(page: Page, kind: "lecture" | "origin" | "paper", value: string) {
-  const group = page.locator(`#exam-${kind}-filter`);
-  if (!(await group.evaluate(el => (el as HTMLDetailsElement).open))) {
-    await group.locator("summary").click();
-  }
-  await group.locator(`input[value="${value}"]`).click();
-  await group.locator("summary").click();
-}
-
-async function verifySetupScalingAndFilters(page: Page) {
-  await expect(page.locator('.exam-preset[data-exam-minutes="60"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#exam-pool-status")).toContainText("35 will be sampled");
-  await expect(page.locator("#exam-include-latest")).not.toBeChecked();
-
-  await toggleExamFilter(page, "origin", "recording");
-  await expect(page.locator("#exam-start")).toBeDisabled();
-  await expect(page.locator("#exam-pool-status")).toHaveAttribute("data-blocked", "true");
-
-  await selectExamPreset(page, 15);
-  await expect(page.locator("#exam-pool-status")).toContainText("12 eligible questions · 9 will be sampled");
-  await expect(page.locator("#exam-start")).toBeEnabled();
-
-  await toggleExamFilter(page, "origin", "recording");
-  await selectExamPreset(page, 60);
-  await toggleExamFilter(page, "paper", "W25");
-  await expect(page.locator("#exam-pool-status")).toContainText("35 eligible questions · 35 will be sampled");
-  await toggleExamFilter(page, "paper", "W25");
-}
-
-async function verifyPauseLeaveAndOvertime(page: Page) {
-  const firstStem = await page.locator("#exam-question-title").textContent();
-  await page.locator("#exam-choices button.choice-row").first().click();
-  await expect(page.locator("#exam-progress-counter")).toContainText("1/9 answered");
-  await page.locator("#exam-flag").click();
-  await expect(page.locator("#exam-flag")).toHaveAttribute("aria-pressed", "true");
-
-  await page.locator("#exam-pause").click();
-  await expect(page.locator("#exam-paused-panel")).toBeVisible();
-  await expect(page.locator("#exam-question-title")).toBeHidden();
-  await page.locator("#exam-resume").click();
-  await expect(page.locator("#exam-question-title")).toHaveText(firstStem ?? "");
-
-  await modeButton(page, "practice").click();
-  await expect(page.locator("#exam-leave-dialog")).toBeVisible();
-  await page.locator("#exam-leave-dialog").getByRole("button", { name: "Stay in exam" }).click();
-  await expect(page.locator("#exam-question-title")).toBeVisible();
-
-  await modeButton(page, "practice").click();
-  await page.locator("#exam-confirm-leave").click();
-  await expect(page.locator("#question-view")).toBeVisible();
-  await expect(page.locator("#exam-timer-badge")).toHaveText("Paused");
-
+async function startExam(page: Page, minutes: number) {
   await switchMode(page, "exam");
-  await page.locator("#exam-resume").click();
-  await expect(page.locator("#exam-paused-panel")).toBeHidden();
-  await reloadApp(page);
-  await expect(page.locator("#exam-progress-counter")).toContainText("1/9 answered");
+  await page.locator(`#exam-presets [data-minutes="${String(minutes)}"]`).click();
+  await page.getByRole("button", { name: "Start exam" }).click();
+  await expect(page.locator("#exam-progress-counter")).toContainText("Question 1 of");
 }
 
-async function submitAndVerifyReview(page: Page) {
-  await page.locator("#exam-submit").click();
-  await expect(page.locator("#exam-submit-dialog")).toBeVisible();
+const counter = (page: Page) => page.locator("#exam-progress-counter");
+const reviewItems = (page: Page) => page.locator("#exam-review-list > li");
+
+async function answerByKeyboard(page: Page) {
+  const first = page.locator("#exam-choices button[data-answer]").first();
+  await expect(first).toHaveAttribute("aria-keyshortcuts", "1");
+  await page.keyboard.press("1");
+  await expect(first).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press(" ");
+  await expect(counter(page)).toHaveText("Question 2 of 9 · 1/9 answered");
+  await page.keyboard.press("ArrowLeft");
+  await expect(counter(page)).toContainText("Question 1 of 9");
+}
+
+async function leaveAndResume(page: Page) {
+  await switchMode(page, "practice");
+  await expect(page.locator("#exam-timer-badge")).toHaveText("Paused");
+  await page.clock.fastForward(10 * 60_000);
+  await switchMode(page, "exam");
+  await expect(page.locator("#exam-question")).toBeHidden();
+  await page.getByRole("button", { name: "Resume exam" }).click();
+  await expect(page.locator("#exam-question")).toBeVisible();
+}
+
+async function submitAndFilterReview(page: Page) {
+  await page.getByRole("button", { name: "Submit exam" }).click();
+  await expect(page.locator("#exam-submit-message")).toContainText("8 questions still unanswered");
   await page.locator("#exam-confirm-submit").click();
-  await expect(page.locator("#exam-review-score")).toContainText("/ 9");
-  await expect(page.locator("#exam-review-list .exam-review-item")).toHaveCount(9);
-  await page.locator('[data-exam-review-filter="wrong"]').click();
-  expect(await page.locator("#exam-review-list .exam-review-item").count()).toBeGreaterThanOrEqual(8);
-  expect((await savedProgress(page))?.records ?? {}).toEqual({});
+  await expect(page.locator("#exam-review-score")).toHaveText(/^[01] \/ 9$/);
+  const correct = Number(await page.locator("#exam-review-correct").textContent());
+  await expect(reviewItems(page)).toHaveCount(9);
+  await page.getByRole("button", { name: /^Wrong & unanswered/ }).click();
+  await expect(reviewItems(page)).toHaveCount(9 - correct);
+  await page.getByRole("button", { name: /^Correct/ }).click();
+  await expect(reviewItems(page)).toHaveCount(correct);
 }
 
-test("exam mode enforces scaling, pause/leave/overtime, stays isolated from Study, and syncs across devices", async ({
+test("an exam runs on its own paused-aware clock, takes keyboard answers and reviews the graded result", async ({
   page,
-  browser,
   request
 }) => {
   await openApp(page);
-  await switchMode(page, "exam");
-  await verifySetupScalingAndFilters(page);
+  await startExam(page, 15);
+  await expect(counter(page)).toHaveText("Question 1 of 9 · 0/9 answered");
+  await expect(page.locator("#exam-timer")).toHaveText("15:00");
+  await answerByKeyboard(page);
+  await leaveAndResume(page);
+  await page.clock.fastForward(60_000);
+  await reloadApp(page);
+  await expect(counter(page)).toHaveText("Question 1 of 9 · 1/9 answered");
+  await expect(page.locator("#exam-timer")).toHaveText(/^13:\d\d$/);
+  await submitAndFilterReview(page);
 
-  await toggleExamFilter(page, "origin", "recording");
-  await selectExamPreset(page, 15);
-  await page.locator("#exam-start").click();
-  await expect(page.locator("#exam-progress-counter")).toContainText("Question 1 of 9 · 0/9 answered");
-  await expect(page.locator("#exam-timer")).toContainText("15:00");
-
-  await verifyPauseLeaveAndOvertime(page);
-  await page.clock.fastForward(16 * 60 * 1000);
-  await expect(page.locator("#exam-timer")).toHaveAttribute("data-state", "overtime");
-  await expect(page.locator("#exam-timer")).toContainText("+01:");
-  await submitAndVerifyReview(page);
-
+  expect((await savedProgress(page))?.records ?? {}).toEqual({});
   const key = await deviceKey(page);
-  await expect.poll(async () => (await serverProgress(request, key)).exams?.length ?? 0).toBe(1);
-
-  const second = await openInNewBrowser(browser, `${new URL(page.url()).origin}/#pair=${key}`);
-  try {
-    await switchMode(second.page, "exam");
-    await expect(second.page.locator("#exam-history-list .exam-history-button")).toHaveCount(1);
-    await second.page.locator("#exam-history-list .exam-history-button").first().click();
-    await expect(second.page.locator("#exam-review-score")).toContainText("/ 9");
-  } finally {
-    await second.context.close();
-  }
+  await expect.poll(async () => (await serverProgress(request, key)).exams?.length).toBe(1);
 });
 
-test("exam history round-trips through progress backup export and import", async ({ page, browser }) => {
-  await openApp(page);
-  await switchMode(page, "exam");
-  await toggleExamFilter(page, "origin", "recording");
-  await selectExamPreset(page, 15);
-  await page.locator("#exam-start").click();
-  await page.locator("#exam-submit").click();
-  await page.locator("#exam-confirm-submit").click();
-  await expect(page.locator("#exam-review-score")).toContainText("/ 9");
-
-  await openDevices(page);
-  const exported = await downloadJSON(page, page.getByRole("button", { name: "Download progress" }));
-  expect(Array.isArray(exported.json["exams"])).toBe(true);
-
-  const fresh = await openInNewBrowser(browser, new URL(page.url()).origin);
-  try {
-    await openDevices(fresh.page);
-    await chooseFile(fresh.page, fresh.page.getByRole("button", { name: "Import progress" }), {
-      name: "study-progress.json",
-      json: exported.json
-    });
-    await expect(fresh.page.locator("#progress-status")).toContainText("1 exam");
-    await switchMode(fresh.page, "exam");
-    await expect(fresh.page.locator("#exam-history-list .exam-history-button")).toHaveCount(1);
-  } finally {
-    await fresh.context.close();
-  }
-});
-
-test("exam screen hides study card cleanly and avoids horizontal overflow on mobile @mobile", async ({ page }) => {
-  await openApp(page);
-  await switchMode(page, "exam");
-  await expect(page.locator("#question-view")).toBeHidden();
-  await expect(page.locator("#exam-view")).toBeVisible();
-  await expectNoHorizontalOverflow(page);
-
-  await toggleExamFilter(page, "origin", "recording");
-  await selectExamPreset(page, 15);
-  await page.locator("#exam-start").click();
-  await expect(page.locator("#exam-question-title")).toBeVisible();
-  await expectNoHorizontalOverflow(page);
-
-  await page.locator("#exam-pause").click();
-  await expect(page.locator("#exam-paused-panel")).toBeVisible();
-  await expectNoHorizontalOverflow(page);
-
-  // Two-step discard confirmation prevents accidental exam loss.
-  await page.locator("#exam-discard").click();
-  await expect(page.locator("#exam-discard")).toHaveText("Confirm discard");
-  await page.locator("#exam-discard").click();
-  await expect(page.locator("#exam-start")).toBeVisible();
-});
-
-test("narrow 320px nav keeps Parked badge clear of Progress, and failed pause keeps user in Exam mode", async ({
-  page
+test("an open submit dialog follows the exam another tab changes and closes when it is replaced", async ({
+  page,
+  context
 }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
   await openApp(page);
-  await page.evaluate(() => {
-    const parked = document.querySelector("#parked-count");
-    if (parked) {
-      parked.textContent = "10";
-      parked.removeAttribute("hidden");
-    }
-  });
-  const parkedBox = await modeButton(page, "parked").boundingBox();
-  const progressBox = await modeButton(page, "history").boundingBox();
-  const badgeBox = await page.locator("#parked-count").boundingBox();
-  expect(parkedBox && progressBox && badgeBox).toBeTruthy();
-  expect((badgeBox?.x ?? 0) + (badgeBox?.width ?? 0)).toBeLessThanOrEqual((progressBox?.x ?? 0) + 0.5);
-  await expectNoHorizontalOverflow(page);
+  await startExam(page, 15);
+  const other = await context.newPage();
+  await openApp(other);
+  await switchMode(other, "exam");
 
-  await switchMode(page, "exam");
-  await toggleExamFilter(page, "origin", "recording");
-  await selectExamPreset(page, 15);
-  await page.locator("#exam-start").click();
-  await expect(page.locator("#exam-question-title")).toBeVisible();
+  await page.getByRole("button", { name: "Submit exam" }).click();
+  await expect(page.locator("#exam-submit-message")).toContainText("answered 0 of 9");
+  await other.keyboard.press("1");
+  await expect(page.locator("#exam-submit-message")).toContainText("answered 1 of 9");
 
-  await page.evaluate(() => {
-    const save = Storage.prototype.setItem.bind(localStorage);
-    Storage.prototype.setItem = function (key: string, value: string) {
-      if (key.endsWith("/active-exam")) throw new DOMException("Quota exceeded", "QuotaExceededError");
-      save(key, value);
-    };
-  });
-  await modeButton(page, "practice").click();
-  await page.locator("#exam-confirm-leave").click();
-  await expect(page.locator("#exam-view")).toBeVisible();
-  await expect(page.locator("#exam-alert")).toBeVisible();
-  await expect(page.locator("#question-view")).toBeHidden();
+  await other.getByRole("button", { name: "Pause" }).click();
+  await other.getByRole("button", { name: "Discard exam" }).click();
+  await other.getByRole("button", { name: "Confirm discard" }).click();
+  await startExam(other, 30);
+  await expect(page.locator("#exam-submit-dialog")).toBeHidden();
+  await expect(counter(page)).toHaveText("Question 1 of 18 · 0/18 answered");
+  await expect(modeButton(page, "exam")).toContainText("30:00");
 });

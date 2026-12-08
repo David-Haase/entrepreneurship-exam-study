@@ -83,18 +83,6 @@
   }
 }
 
-@media (max-width: 26rem) {
-  .mode {
-    gap: 0.14rem;
-    padding-inline: 0.14rem;
-    font-size: 0.74rem;
-  }
-  .mode-number {
-    padding: 0.02rem 0.2rem;
-    font-size: 0.68rem;
-  }
-}
-
 @media (max-width: 32rem) {
   .choice-row {
     grid-template-columns: 1.65rem minmax(0, 1fr);

@@ -1,183 +1,76 @@
 import type { ExamAttempt, ExamAttemptItem } from "../../../shared/exams.ts";
 import type { BankIndex } from "../bank.ts";
-import { explanationForDisplay, sampleCountFor, sampleQuestion } from "../card.ts";
+import { explanationForDisplay } from "../card.ts";
+import { choiceItem, selectFigure, type CardView, type ChoiceItemView } from "../card-view.ts";
 import { lectureFilterLabel, type CourseLabels } from "../labels.ts";
-import { resolveCitations, type Citations } from "../sources.ts";
-import type { Question } from "../types.ts";
-import { examItemSignature } from "./selection.ts";
-import { formatDurationLabel } from "./session.ts";
+import { resolveCitations, type SourceLink } from "../sources.ts";
+import { examQuestion } from "./session.ts";
+import { itemOutcome, type ExamOutcome } from "./stats.ts";
 
-export type ExamReviewFilter = "all" | "wrong";
-export type ExamItemOutcome = "correct" | "incorrect" | "unanswered";
+export const reviewFilters = ["all", "wrong", "correct"] as const;
+export type ReviewFilter = (typeof reviewFilters)[number];
 
-export interface ExamReviewOption {
-  readonly position: number;
-  readonly text: string;
-  readonly isSelected: boolean;
-  readonly isCorrect: boolean;
-}
-
-export interface ExamReviewItem {
-  readonly number: number;
-  readonly id: string;
-  readonly outcome: ExamItemOutcome;
-  readonly available: boolean;
-  readonly origin: string;
-  readonly lecture: string;
-  readonly sampleLabel: string;
+export interface ReviewItemView {
+  readonly outcome: ExamOutcome;
+  readonly meta: string;
   readonly stem: string;
-  readonly figure: string | null;
-  readonly figureAlt: string;
-  readonly figureCaption: string;
-  readonly options: readonly ExamReviewOption[];
+  readonly figure: CardView["figure"];
+  readonly choices: readonly ChoiceItemView[];
   readonly explanation: string;
-  readonly citations: Citations | null;
-}
-
-export interface ExamReviewSummary {
-  readonly id: string;
-  readonly label: string;
-  readonly completedAt: number;
-  readonly score: number;
-  readonly total: number;
-  readonly percent: number;
-  readonly correctCount: number;
-  readonly wrongCount: number;
-  readonly unansweredCount: number;
-  readonly durationLabel: string;
-  readonly elapsedLabel: string;
-  readonly overtimeSec: number;
-  readonly overtimeLabel: string;
+  readonly sources: readonly SourceLink[];
 }
 
 export interface ExamReviewView {
-  readonly summary: ExamReviewSummary;
-  readonly items: readonly ExamReviewItem[];
-  readonly totalItems: number;
+  readonly counts: Readonly<Record<ReviewFilter, number>>;
+  readonly items: readonly ReviewItemView[];
 }
 
-const examDateFormatter = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit"
-});
+const shows: Readonly<Record<ReviewFilter, (outcome: ExamOutcome) => boolean>> = {
+  all: () => true,
+  wrong: outcome => outcome !== "correct",
+  correct: outcome => outcome === "correct"
+};
 
-function outcomeOf(item: ExamAttemptItem): ExamItemOutcome {
-  if (item.correct) return "correct";
-  return item.selected === null ? "unanswered" : "incorrect";
-}
+const removedItem = {
+  stem: "This question was edited or removed in a newer question bank revision.",
+  figure: null,
+  choices: [],
+  explanation: "",
+  sources: []
+};
 
-function buildAvailableRow(
-  item: ExamAttemptItem,
-  number: number,
-  canonical: Question,
-  bank: BankIndex,
-  course: CourseLabels
-): ExamReviewItem {
-  const question = sampleQuestion(canonical, bank.variants, item.sample);
-  const adaptedExam = canonical.kind === "original" && item.sample > 1;
-  const citations = resolveCitations(canonical, course, adaptedExam);
-  const sampleCount = sampleCountFor(canonical.id, bank.variants);
-  const sampleLabel = item.sample > 0 && sampleCount > 1 ? `Sample ${String(item.sample)}/${String(sampleCount)}` : "";
-  const options: ExamReviewOption[] = item.optionOrder.map((optionIndex, pos) => ({
-    position: pos + 1,
-    text: question.options[optionIndex] ?? "",
-    isSelected: item.selected === optionIndex,
-    isCorrect: question.answer === optionIndex
-  }));
+function reviewItem(item: ExamAttemptItem, number: number, bank: BankIndex, course: CourseLabels): ReviewItemView {
+  const outcome = itemOutcome(item);
+  const label = `Q${String(number + 1)}`;
+  const question = examQuestion(item, bank);
+  if (!question) return { outcome, meta: label, ...removedItem };
+  const citations = resolveCitations(question, course, question.kind === "original" && item.sample > 1);
+  const lectureLink = citations.lecture.kind === "link" ? citations.lecture.link : null;
   return {
-    number,
-    id: item.id,
-    outcome: outcomeOf(item),
-    available: true,
-    origin: citations.origin,
-    lecture: lectureFilterLabel(course, canonical.lecture),
-    sampleLabel,
+    outcome,
+    meta: [label, citations.origin, lectureFilterLabel(course, question.lecture)].join(" · "),
     stem: question.stem,
-    figure: question.figure ?? null,
-    figureAlt: question.figureAlt ?? "Question illustration",
-    figureCaption: question.figureCaption ?? "",
-    options,
+    figure: selectFigure(question),
+    choices: item.optionOrder.map((index, position) =>
+      choiceItem(question, { index, position }, { answered: true, selected: item.selected, shortcuts: false })
+    ),
     explanation: explanationForDisplay(question, item.optionOrder, course.explanationOverrides),
-    citations
+    sources: [lectureLink, citations.examPage, citations.keyPage].filter(link => link !== null)
   };
 }
 
-function buildUnavailableRow(item: ExamAttemptItem, number: number): ExamReviewItem {
-  return {
-    number,
-    id: item.id,
-    outcome: outcomeOf(item),
-    available: false,
-    origin: item.id,
-    lecture: "",
-    sampleLabel: "",
-    stem: "This question was edited or removed in a newer question bank revision.",
-    figure: null,
-    figureAlt: "",
-    figureCaption: "",
-    options: [],
-    explanation: "",
-    citations: null
-  };
-}
-
-function reviewItemMatchesBank(
-  item: ExamAttemptItem,
-  canonical: Question | undefined,
-  bank: BankIndex
-): canonical is Question {
-  if (!canonical) return false;
-  if (item.sample > 1 && bank.variants.get(item.id)?.[item.sample - 2] === undefined) return false;
-  if (item.signature !== examItemSignature(canonical, bank, item.sample)) return false;
-  return sampleQuestion(canonical, bank.variants, item.sample).options.length === item.optionOrder.length;
-}
-
-export function buildExamReview(
+export function examReview(
   attempt: ExamAttempt,
   bank: BankIndex,
   course: CourseLabels,
-  filter: ExamReviewFilter
+  filter: ReviewFilter
 ): ExamReviewView {
-  let wrongCount = 0;
-  let unansweredCount = 0;
-  const rows: ExamReviewItem[] = [];
-  for (const [index, item] of attempt.items.entries()) {
-    const outcome = outcomeOf(item);
-    if (outcome === "incorrect") wrongCount += 1;
-    else if (outcome === "unanswered") unansweredCount += 1;
-    if (filter === "wrong" && outcome === "correct") continue;
-    const canonical = bank.byId.get(item.id);
-    rows.push(
-      reviewItemMatchesBank(item, canonical, bank)
-        ? buildAvailableRow(item, index + 1, canonical, bank, course)
-        : buildUnavailableRow(item, index + 1)
-    );
-  }
-  const overtimeSec = Math.max(0, attempt.elapsedSec - attempt.durationSec);
-  const percent = attempt.total > 0 ? Math.round((attempt.score / attempt.total) * 100) : 0;
+  const outcomes = attempt.items.map(itemOutcome);
+  const count = (shown: ReviewFilter) => outcomes.filter(shows[shown]).length;
   return {
-    summary: {
-      id: attempt.id,
-      label: attempt.label,
-      completedAt: attempt.completedAt,
-      score: attempt.score,
-      total: attempt.total,
-      percent,
-      correctCount: attempt.score,
-      wrongCount,
-      unansweredCount,
-      durationLabel: formatDurationLabel(attempt.durationSec),
-      elapsedLabel: formatDurationLabel(attempt.elapsedSec),
-      overtimeSec,
-      overtimeLabel: overtimeSec > 0 ? `+${formatDurationLabel(overtimeSec)}` : ""
-    },
-    items: rows,
-    totalItems: attempt.items.length
+    counts: { all: count("all"), wrong: count("wrong"), correct: count("correct") },
+    items: attempt.items.flatMap((item, number) =>
+      shows[filter](itemOutcome(item)) ? [reviewItem(item, number, bank, course)] : []
+    )
   };
-}
-
-export function formatExamDate(timestamp: number): string {
-  return examDateFormatter.format(new Date(timestamp));
 }

@@ -12,7 +12,8 @@ import {
   type Dict,
   type Result
 } from "../../shared/decode.ts";
-import { isProgressBankId, isProgressRecordId } from "../../shared/progress.ts";
+import { isProgressRecordId } from "../../shared/ids.ts";
+import { isProgressBankId } from "../../shared/progress.ts";
 import { isTranscriptRange } from "../../shared/transcript.ts";
 import { questionKinds, type Bank, type Question, type ScenarioSample } from "./types.ts";
 

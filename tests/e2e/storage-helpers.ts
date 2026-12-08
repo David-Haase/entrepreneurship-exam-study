@@ -34,17 +34,7 @@ export interface ServerProgress {
     sampling: { enabled: boolean; updatedAt: number };
     examSamples: { enabled: boolean; updatedAt: number };
   };
-  exams?: readonly {
-    id: string;
-    completedAt: number;
-    durationSec: number;
-    elapsedSec: number;
-    score: number;
-    total: number;
-    label: string;
-    variantMode: string;
-    items: readonly unknown[];
-  }[];
+  exams?: readonly unknown[];
 }
 
 export function requireValue<T>(value: T | null | undefined, label: string): T {

@@ -1,7 +1,7 @@
 import type { Citations, SourceLink } from "../../core/sources.ts";
 import type { Dom } from "../dom.ts";
 
-function makeSourceLink(doc: Document, source: SourceLink): HTMLAnchorElement {
+export function makeSourceLink(doc: Document, source: SourceLink): HTMLAnchorElement {
   const link = doc.createElement("a");
   link.className = "source-link";
   link.href = source.href;

@@ -84,6 +84,12 @@ export const text: Decoder<string> = (input, path = "") =>
 export const integer: Decoder<number> = (input, path = "") =>
   Number.isInteger(input) ? ok(input as number) : shapeError(path, "expected an integer");
 
+export const count: Decoder<number> = (input, path = "") =>
+  isCount(input) ? ok(input) : shapeError(path, "expected a non-negative integer");
+
+export const boolean: Decoder<boolean> = (input, path = "") =>
+  isBoolean(input) ? ok(input) : shapeError(path, "expected a boolean");
+
 const optionalTag = Symbol("optional");
 
 export type OptionalDecoder<T> = Decoder<T | undefined> & { readonly [optionalTag]: true };

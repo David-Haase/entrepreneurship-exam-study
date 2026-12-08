@@ -49,6 +49,21 @@ export type TourKeyCommand =
   | { readonly kind: "expand-slide" }
   | { readonly kind: "advance" };
 
+export interface ExamKeyContext {
+  readonly enabled: boolean;
+  readonly dialogOpen: boolean;
+  readonly editableTarget: boolean;
+  readonly interactiveTarget: boolean;
+  readonly index: number;
+  readonly count: number;
+  readonly optionCount: number;
+}
+
+export type ExamKeyCommand =
+  | { readonly kind: "answer"; readonly position: number }
+  | { readonly kind: "go"; readonly index: number }
+  | { readonly kind: "next" };
+
 const maxChoiceShortcut = 9;
 
 export function choiceShortcutKey(position: number): string | null {
@@ -136,4 +151,20 @@ export function resolveTourKey(input: KeyInput, context: TourKeyContext): TourKe
   }
   if (isContinueKey(input.key) && !context.interactiveTarget) return { kind: "advance" };
   return null;
+}
+
+const examKeysOff = (context: ExamKeyContext) => !context.enabled || context.dialogOpen || context.editableTarget;
+
+function resolveExamArrow(key: "ArrowLeft" | "ArrowRight", context: ExamKeyContext): ExamKeyCommand | null {
+  const index = key === "ArrowRight" ? context.index + 1 : context.index - 1;
+  return index >= 0 && index < context.count ? { kind: "go", index } : null;
+}
+
+export function resolveExamKey(input: KeyInput, context: ExamKeyContext): ExamKeyCommand | null {
+  if (examKeysOff(context) || ignoredKey(input)) return null;
+  const { key } = input;
+  if (isContinueKey(key)) return context.interactiveTarget ? null : { kind: "next" };
+  if (key === "ArrowLeft" || key === "ArrowRight") return resolveExamArrow(key, context);
+  const position = Number(key);
+  return choiceShortcutKey(position) === key && position <= context.optionCount ? { kind: "answer", position } : null;
 }

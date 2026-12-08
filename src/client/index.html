@@ -375,8 +375,145 @@
           </section>
 
           <section id="exam-view" aria-labelledby="exam-title" hidden>
-            <h2 id="exam-title" class="empty-title" tabindex="-1">Exam</h2>
-            <div id="exam-content"></div>
+            <div id="exam-setup">
+              <h2 id="exam-title" class="empty-title" tabindex="-1">Exam</h2>
+              <p class="settings-note">
+                Timed multiple-choice mock exam. Answers stay separate from your Study schedule, and completed exams
+                sync across devices.
+              </p>
+              <section class="exam-card" aria-labelledby="exam-length-heading">
+                <h3 id="exam-length-heading">Exam length</h3>
+                <p class="settings-note">The question count keeps the exam's pace of 35 questions in 60 minutes.</p>
+                <div id="exam-presets" class="exam-row" role="group" aria-labelledby="exam-length-heading"></div>
+              </section>
+              <section class="exam-card" aria-labelledby="exam-scope-heading">
+                <h3 id="exam-scope-heading">Questions to include</h3>
+                <div class="filters exam-filters">
+                  <details id="exam-lecture-filter" class="filter-group">
+                    <summary>
+                      <span class="filter-name">Lecture</span>
+                      <span class="filter-value">All lectures</span>
+                    </summary>
+                    <div class="filter-options" role="group" aria-label="Lecture"></div>
+                  </details>
+                  <details id="exam-origin-filter" class="filter-group">
+                    <summary>
+                      <span class="filter-name">Question origin</span>
+                      <span class="filter-value">All question origins</span>
+                    </summary>
+                    <div class="filter-options" role="group" aria-label="Question origin"></div>
+                  </details>
+                  <details id="exam-paper-filter" class="filter-group">
+                    <summary>
+                      <span class="filter-name">Exam paper</span>
+                      <span class="filter-value">All exam papers</span>
+                    </summary>
+                    <div class="filter-options" role="group" aria-label="Exam paper"></div>
+                  </details>
+                </div>
+                <div class="exam-row">
+                  <label id="exam-latest-option" class="settings-check">
+                    <input id="exam-include-latest" type="checkbox" />
+                    <span>Include latest exams <span id="exam-latest-papers"></span></span>
+                  </label>
+                  <label class="settings-check">
+                    <input id="exam-include-parked" type="checkbox" /> Include parked questions
+                  </label>
+                  <div id="exam-variant-field" class="field">
+                    <label for="exam-variant-mode">Question wording</label>
+                    <select id="exam-variant-mode">
+                      <option value="original">Original wording</option>
+                      <option value="random">Random variant</option>
+                      <option value="study">Current Study variant</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="exam-row exam-start">
+                  <p id="exam-pool-status" role="status"></p>
+                  <button id="exam-start" class="button" type="button">Start exam</button>
+                </div>
+              </section>
+              <h3>Past exams</h3>
+              <p id="exam-history-empty" class="settings-note">
+                No completed exams yet. Finished exams sync across your devices.
+              </p>
+              <ul id="exam-history-list" class="history-list"></ul>
+            </div>
+
+            <div id="exam-runner" hidden>
+              <div class="exam-row exam-topbar">
+                <div>
+                  <p id="exam-label" class="settings-note"></p>
+                  <p id="exam-progress-counter" class="exam-counter"></p>
+                </div>
+                <div class="exam-row">
+                  <p id="exam-timer" class="exam-timer" role="timer"></p>
+                  <button id="exam-pause" class="button button-secondary" type="button">Pause</button>
+                  <button id="exam-submit" class="button" type="button">Submit exam</button>
+                </div>
+              </div>
+              <div id="exam-paused" class="exam-paused" hidden>
+                <h2 id="exam-paused-title" tabindex="-1">Exam paused</h2>
+                <p id="exam-paused-detail" class="settings-note"></p>
+                <div class="exam-row">
+                  <button id="exam-resume" class="button" type="button">Resume exam</button>
+                  <button id="exam-discard" class="text-button" type="button">Discard exam</button>
+                </div>
+              </div>
+              <div id="exam-question">
+                <h2 id="exam-question-title" class="question" tabindex="-1"></h2>
+                <figure id="exam-figure-wrap" class="question-figure" hidden>
+                  <img id="exam-figure" alt="" decoding="async" />
+                  <figcaption id="exam-figure-caption"></figcaption>
+                </figure>
+                <fieldset id="exam-choices" class="choices">
+                  <legend id="exam-choices-legend" class="sr-only">Choose one answer</legend>
+                </fieldset>
+                <div class="exam-row exam-nav">
+                  <button id="exam-prev" class="button button-secondary" type="button">Previous</button>
+                  <button id="exam-flag" class="sources-toggle" type="button" aria-pressed="false">
+                    Flag for review
+                  </button>
+                  <button id="exam-next" class="button" type="button">Next question</button>
+                </div>
+                <nav aria-label="Exam questions">
+                  <div id="exam-navigator" class="exam-navigator"></div>
+                </nav>
+              </div>
+            </div>
+
+            <div id="exam-review" hidden>
+              <button id="exam-review-back" class="sources-toggle" type="button">Back to Exam</button>
+              <h2 id="exam-review-title" class="empty-title" tabindex="-1"></h2>
+              <p class="exam-score">
+                <strong id="exam-review-score"></strong> <span id="exam-review-percent"></span>
+                <span id="exam-review-date" class="settings-note"></span>
+              </p>
+              <dl class="progress-metrics">
+                <div>
+                  <dt>Correct</dt>
+                  <dd id="exam-review-correct"></dd>
+                </div>
+                <div>
+                  <dt>Wrong</dt>
+                  <dd id="exam-review-wrong"></dd>
+                </div>
+                <div>
+                  <dt>Unanswered</dt>
+                  <dd id="exam-review-unanswered"></dd>
+                </div>
+                <div>
+                  <dt>Time used</dt>
+                  <dd id="exam-review-time"></dd>
+                </div>
+              </dl>
+              <div id="exam-review-filters" class="exam-row" role="group" aria-label="Show questions">
+                <button class="sources-toggle" type="button" data-review-filter="all"></button>
+                <button class="sources-toggle" type="button" data-review-filter="wrong"></button>
+                <button class="sources-toggle" type="button" data-review-filter="correct"></button>
+              </div>
+              <ol id="exam-review-list" class="exam-review-list"></ol>
+            </div>
           </section>
 
           <section id="history-view" aria-labelledby="history-title" hidden>
@@ -727,22 +864,6 @@
       <form method="dialog" class="reset-actions">
         <button class="button button-secondary" type="submit" autofocus>Cancel</button>
         <button id="confirm-reset" class="button" type="button">Start at zero</button>
-      </form>
-    </dialog>
-    <dialog
-      id="exam-leave-dialog"
-      class="reset-dialog"
-      aria-labelledby="exam-leave-title"
-      aria-describedby="exam-leave-description"
-    >
-      <h2 id="exam-leave-title">Leave active exam?</h2>
-      <p id="exam-leave-description">
-        Your exam is still in progress. Leaving pauses the timer and keeps your answers so you can resume from the Exam
-        tab.
-      </p>
-      <form method="dialog" class="reset-actions">
-        <button class="button button-secondary" type="submit" autofocus>Stay in exam</button>
-        <button id="exam-confirm-leave" class="button" type="button">Pause &amp; leave</button>
       </form>
     </dialog>
     <dialog

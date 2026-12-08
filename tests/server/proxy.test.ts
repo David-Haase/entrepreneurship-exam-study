@@ -26,7 +26,7 @@ function setup() {
   return { store, key, slot: (bank: string = bankId) => ({ profile, bank }), api };
 }
 
-test("reads return the stored progress unchanged to every app version and bank revision", async () => {
+test("reads need the current protocol and app release and return the stored progress unchanged", async () => {
   const { store, key, slot, api } = setup();
   const stored = {
     revision: 1,
@@ -43,45 +43,12 @@ test("reads return the stored progress unchanged to every app version and bank r
     }
   };
   assert.equal(await store.write(slot(), 0, JSON.stringify(stored), signal), true);
-  const olderApps: Record<string, string>[] = [
-    { progressVersion: "2", bankRevision: "outdated" },
-    { progressVersion: "7" },
-    { progressVersion: "9" }
-  ];
-  for (const query of olderApps) {
-    assert.deepEqual(await readProgress(await studyClient(api, key, query)()), stored);
+  for (const query of [{ progressVersion: "7" }, { bankRevision: "outdated" }]) {
+    const outdated = await studyClient(api, key, query)();
+    assert.equal(outdated.status, 410);
+    assert.deepEqual(await outdated.json(), { error: "reload_after_bank_update" });
   }
-  assert.deepEqual(await store.read(slot(), signal), stored);
-});
-
-test("stale-version reads return 410 once a profile stores exams so older tabs reload", async () => {
-  const { store, key, slot, api } = setup();
-  const withExams = {
-    revision: 2,
-    records,
-    exams: [
-      {
-        id: "exam-1",
-        completedAt: 1000,
-        durationSec: 900,
-        elapsedSec: 300,
-        score: 1,
-        total: 1,
-        label: "Exam 1",
-        variantMode: "original",
-        items: [{ id: "W23-24", signature: "v1", sample: 0, optionOrder: [0, 1, 2, 3], selected: 0, correct: true }]
-      }
-    ]
-  };
-  assert.equal(await store.write(slot(), 0, JSON.stringify(withExams), signal), true);
-
-  for (const query of [{ progressVersion: "7" }, { progressVersion: "" }]) {
-    const stale = await studyClient(api, key, query)();
-    assert.equal(stale.status, 410);
-    assert.equal(stale.headers.get("Cache-Control"), "no-store");
-    assert.deepEqual(await stale.json(), { error: "reload_after_bank_update" });
-  }
-  assert.deepEqual(await readProgress(await studyClient(api, key)()), withExams);
+  assert.deepEqual(await readProgress(await studyClient(api, key)()), stored);
 });
 
 test("saves on any bank need the current protocol and app release", async () => {

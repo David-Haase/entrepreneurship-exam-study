@@ -1,372 +1,257 @@
 import type { BankIndex } from "../../core/bank.ts";
-import { sampleQuestion } from "../../core/card.ts";
+import { choiceItem, selectFigure, type CardView } from "../../core/card-view.ts";
 import {
-  examAnsweredCount,
+  answeredCount,
+  examQuestion,
   examRemainingSec,
-  formatExamClock,
+  formatClock,
+  goToQuestion,
+  pauseExam,
+  resumeExam,
+  selectAnswer,
+  toggleFlag,
   type ActiveExam,
-  type ActiveExamItem
+  type ExamTransition
 } from "../../core/exam/session.ts";
-import { makeButton, makeEl } from "./dom.ts";
+import { plural } from "../../core/labels.ts";
+import { resolveExamKey, type ExamKeyCommand } from "../../core/shortcuts.ts";
+import type { Question } from "../../core/types.ts";
+import { queryAll, type Dom } from "../dom.ts";
+import { buildChoiceRow } from "../study/feedback.ts";
 
-export interface ExamRunnerCallbacks {
-  readonly onSelect: (optionIndex: number) => void;
-  readonly onToggleFlag: () => void;
-  readonly onGoTo: (index: number) => void;
-  readonly onPauseToggle: () => void;
-  readonly onRequestSubmit: () => void;
-  readonly onDiscard: () => void;
+export interface RunnerCommands {
+  update(transition: ExamTransition, focus?: boolean): void;
+  discard(): void;
+  submit(examId: string): void;
 }
 
-export interface ExamRunnerView {
-  readonly root: HTMLElement;
-  readonly title: HTMLHeadingElement;
-  render(exam: ActiveExam, bank: BankIndex, now: number): void;
-  updateTimer(exam: ActiveExam, now: number): void;
+export interface ExamRunner {
+  render(exam: ActiveExam, bank: BankIndex, now: number, shortcuts: boolean): void;
+  showTime(exam: ActiveExam, now: number): void;
+  /** Keeps an open submit dialog about the exam it was opened for. */
+  syncDialog(exam: ActiveExam | null): void;
+  handleKey(event: KeyboardEvent, exam: ActiveExam | null, shortcuts: boolean): void;
+  focusTarget(exam: ActiveExam): HTMLElement;
 }
 
-const lowTimeThresholdSec = 300;
-
-interface RunnerNodes {
-  readonly root: HTMLElement;
-  readonly label: HTMLParagraphElement;
-  readonly progress: HTMLParagraphElement;
-  readonly timer: HTMLDivElement;
-  readonly timerValue: HTMLSpanElement;
-  readonly timerTag: HTMLSpanElement;
-  readonly pauseButton: HTMLButtonElement;
-  readonly submitButton: HTMLButtonElement;
-  readonly pausedPanel: HTMLDivElement;
-  readonly pausedDetail: HTMLParagraphElement;
-  readonly resumeButton: HTMLButtonElement;
-  readonly discardButton: HTMLButtonElement;
-  readonly body: HTMLDivElement;
-  readonly title: HTMLHeadingElement;
-  readonly figureWrap: HTMLElement;
-  readonly figureImg: HTMLImageElement;
-  readonly figureCaption: HTMLElement;
-  readonly choices: HTMLFieldSetElement;
-  readonly prevButton: HTMLButtonElement;
-  readonly flagButton: HTMLButtonElement;
-  readonly nextButton: HTMLButtonElement;
-  readonly stripGrid: HTMLDivElement;
+interface Runner {
+  readonly dom: Dom;
+  readonly commands: RunnerCommands;
+  shown: ActiveExam | null;
+  choicesKey: string;
+  dialogExamId: string | null;
+  discardArmed: boolean;
 }
 
-interface MountedRunner {
-  questionKey: string | null;
-  examId: string | null;
-  choiceButtons: Map<number, HTMLButtonElement>;
-  dotButtons: HTMLButtonElement[];
-  confirmingDiscard: boolean;
-}
+const lowTimeSec = 300;
+const timerSuffix = { paused: " · Paused", overtime: " overtime", low: "", normal: "" } as const;
 
-function buildTimerControls(doc: Document) {
-  const controls = makeEl(doc, "div", "exam-topbar-controls");
-  const timer = makeEl(doc, "div", "exam-timer");
-  timer.id = "exam-timer";
-  timer.setAttribute("role", "timer");
-  const timerValue = makeEl(doc, "span");
-  const timerTag = makeEl(doc, "span", "exam-timer-tag");
-  timer.append(timerValue, timerTag);
-  const pauseButton = makeButton(doc, "exam-pause", "button button-secondary");
-  const submitButton = makeButton(doc, "exam-submit", "button", "Submit exam");
-  controls.append(timer, pauseButton, submitButton);
-  return { controls, timer, timerValue, timerTag, pauseButton, submitButton };
-}
-
-function buildTopbar(doc: Document) {
-  const topbar = makeEl(doc, "div", "exam-topbar");
-  const info = makeEl(doc, "div", "exam-topbar-info");
-  const label = makeEl(doc, "p", "exam-topbar-label");
-  const progress = makeEl(doc, "p", "exam-topbar-progress");
-  progress.id = "exam-progress-counter";
-  info.append(label, progress);
-  const timerControls = buildTimerControls(doc);
-  topbar.append(info, timerControls.controls);
-  return { topbar, label, progress, ...timerControls };
-}
-
-function buildPausedPanel(doc: Document) {
-  const pausedPanel = makeEl(doc, "div", "exam-paused-panel");
-  pausedPanel.id = "exam-paused-panel";
-  pausedPanel.hidden = true;
-  const pausedDetail = makeEl(doc, "p");
-  const actions = makeEl(doc, "div", "exam-paused-actions");
-  const resumeButton = makeButton(doc, "exam-resume", "button", "Resume exam");
-  const discardButton = makeButton(doc, "exam-discard", "text-button", "Discard exam");
-  actions.append(resumeButton, discardButton);
-  pausedPanel.append(makeEl(doc, "h3", undefined, "Exam paused"), pausedDetail, actions);
-  return { pausedPanel, pausedDetail, resumeButton, discardButton };
-}
-
-function buildNavActions(doc: Document) {
-  const navActions = makeEl(doc, "div", "exam-nav-actions");
-  const leftGroup = makeEl(doc, "div", "exam-nav-group");
-  const prevButton = makeButton(doc, "exam-prev", "button button-secondary", "Previous");
-  const flagButton = makeButton(doc, "exam-flag", "sources-toggle exam-flag-button");
-  flagButton.setAttribute("aria-pressed", "false");
-  leftGroup.append(prevButton, flagButton);
-  const nextButton = makeButton(doc, "exam-next", "button");
-  navActions.append(leftGroup, nextButton);
-  return { navActions, prevButton, flagButton, nextButton };
-}
-
-function buildStrip(doc: Document) {
-  const strip = makeEl(doc, "div", "exam-strip");
-  const stripGrid = makeEl(doc, "div", "exam-strip-grid");
-  stripGrid.id = "exam-navigator";
-  stripGrid.setAttribute("role", "navigation");
-  stripGrid.setAttribute("aria-label", "Exam questions");
-  strip.append(makeEl(doc, "p", "exam-strip-label", "Questions"), stripGrid);
-  return { strip, stripGrid };
-}
-
-function buildRunnerBody(doc: Document) {
-  const body = makeEl(doc, "div");
-  const title = makeEl(doc, "h2", "question");
-  title.id = "exam-question-title";
-  title.tabIndex = -1;
-  const figureWrap = makeEl(doc, "figure", "question-figure");
-  figureWrap.hidden = true;
-  const figureImg = makeEl(doc, "img");
-  figureImg.decoding = "async";
-  const figureCaption = makeEl(doc, "figcaption");
-  figureWrap.append(figureImg, figureCaption);
-  const choices = makeEl(doc, "fieldset", "choices");
-  choices.id = "exam-choices";
-  const nav = buildNavActions(doc);
-  const strip = buildStrip(doc);
-  body.append(title, figureWrap, choices, nav.navActions, strip.strip);
-  return {
-    body,
-    title,
-    figureWrap,
-    figureImg,
-    figureCaption,
-    choices,
-    prevButton: nav.prevButton,
-    flagButton: nav.flagButton,
-    nextButton: nav.nextButton,
-    stripGrid: strip.stripGrid
-  };
-}
-
-function renderTimerDisplay(nodes: RunnerNodes, exam: ActiveExam, now: number): void {
+function showTime({ dom }: Runner, exam: ActiveExam, now: number): void {
   const remaining = examRemainingSec(exam, now);
   const paused = exam.runningSince === null;
-  const overtime = remaining < 0;
-  nodes.timerValue.textContent = formatExamClock(remaining);
-  nodes.timerTag.textContent = paused ? "Paused" : overtime ? "Overtime" : "";
-  nodes.timer.dataset["state"] = paused
-    ? "paused"
-    : overtime
-      ? "overtime"
-      : remaining <= lowTimeThresholdSec
-        ? "low"
-        : "normal";
-  nodes.pauseButton.textContent = paused ? "Resume" : "Pause";
-  nodes.pausedDetail.textContent = overtime
-    ? `Overtime ${formatExamClock(remaining)}. Question hidden while paused.`
-    : `${formatExamClock(remaining)} remaining. Question hidden while paused.`;
+  const state = paused ? "paused" : remaining < 0 ? "overtime" : remaining <= lowTimeSec ? "low" : "normal";
+  dom["exam-timer"].dataset["state"] = state;
+  dom["exam-timer"].textContent = `${formatClock(remaining)}${timerSuffix[state]}`;
+  dom["exam-pause"].textContent = paused ? "Resume" : "Pause";
+  dom["exam-paused-detail"].textContent =
+    `${formatClock(remaining)} ${remaining < 0 ? "overtime" : "remaining"}. The question stays hidden while paused.`;
 }
 
-function applyChoiceState(button: HTMLButtonElement, selected: boolean): void {
-  button.className = selected ? "choice-row exam-choice-selected" : "choice-row";
-  button.setAttribute("aria-pressed", String(selected));
+function dialogMessage(exam: ActiveExam): string {
+  const total = exam.items.length;
+  const unanswered = total - answeredCount(exam);
+  return unanswered
+    ? `You have answered ${String(total - unanswered)} of ${String(total)} questions (${String(unanswered)} ${plural(unanswered, "question")} still unanswered). Submit anyway?`
+    : `You have answered all ${String(total)} questions. Submit and see your results?`;
 }
 
-function makeChoiceRow(
-  doc: Document,
-  optionIndex: number,
-  position: number,
-  text: string,
-  selected: boolean,
-  onSelect: (optionIndex: number) => void
-): { readonly wrap: HTMLDivElement; readonly button: HTMLButtonElement } {
-  const wrap = makeEl(doc, "div", "choice");
-  const button = makeEl(doc, "button");
-  button.type = "button";
-  button.dataset["examOption"] = String(optionIndex);
-  applyChoiceState(button, selected);
-  button.addEventListener("click", () => {
-    onSelect(optionIndex);
-  });
-  const letter = makeEl(doc, "span", "choice-letter", String(position));
-  letter.setAttribute("aria-hidden", "true");
-  button.append(letter, makeEl(doc, "span", "choice-text", text));
-  wrap.append(button);
-  return { wrap, button };
+function openDialog(runner: Runner, exam: ActiveExam): void {
+  runner.dialogExamId = exam.id;
+  runner.dom["exam-submit-message"].textContent = dialogMessage(exam);
+  if (!runner.dom["exam-submit-dialog"].open) runner.dom["exam-submit-dialog"].showModal();
 }
 
-function applyDotState(button: HTMLButtonElement, item: ActiveExamItem, index: number, currentIndex: number): void {
-  button.dataset["answered"] = String(item.selected !== null);
-  button.dataset["flagged"] = String(item.flagged);
-  if (index === currentIndex) button.setAttribute("aria-current", "step");
-  else button.removeAttribute("aria-current");
-  const states = [item.selected !== null ? "answered" : "unanswered"];
-  if (item.flagged) states.push("flagged");
-  button.setAttribute("aria-label", `Question ${String(index + 1)}, ${states.join(", ")}`);
+function syncDialog({ dom, dialogExamId }: Runner, exam: ActiveExam | null): void {
+  if (!dom["exam-submit-dialog"].open) return;
+  if (exam?.id === dialogExamId) dom["exam-submit-message"].textContent = dialogMessage(exam);
+  else dom["exam-submit-dialog"].close();
 }
 
-function syncStrip(
-  nodes: RunnerNodes,
-  mounted: MountedRunner,
-  exam: ActiveExam,
-  onGoTo: (index: number) => void
-): void {
-  const doc = nodes.root.ownerDocument;
-  if (mounted.examId !== exam.id || mounted.dotButtons.length !== exam.items.length) {
-    mounted.examId = exam.id;
-    mounted.dotButtons = exam.items.map((entry, idx) => {
-      const button = makeEl(doc, "button", "exam-dot", String(idx + 1));
-      button.type = "button";
-      applyDotState(button, entry, idx, exam.index);
-      button.addEventListener("click", () => {
-        onGoTo(idx);
-      });
-      return button;
-    });
-    nodes.stripGrid.replaceChildren(...mounted.dotButtons);
-    return;
-  }
-  for (const [idx, entry] of exam.items.entries()) {
-    const button = mounted.dotButtons[idx];
-    if (button) applyDotState(button, entry, idx, exam.index);
-  }
+function next(runner: Runner, exam: ActiveExam): void {
+  if (exam.index < exam.items.length - 1)
+    runner.commands.update(stored => goToQuestion(stored, stored.index + 1), true);
+  else openDialog(runner, exam);
 }
 
-function syncQuestionChoices(
-  nodes: RunnerNodes,
-  mounted: MountedRunner,
-  exam: ActiveExam,
-  item: ActiveExamItem,
-  options: readonly string[],
-  onSelect: (optionIndex: number) => void
-): void {
-  const key = `${exam.id}:${String(exam.index)}:${item.id}`;
-  if (mounted.questionKey === key) {
-    for (const [optIdx, button] of mounted.choiceButtons.entries()) {
-      applyChoiceState(button, item.selected === optIdx);
-    }
-    return;
-  }
-  mounted.questionKey = key;
-  mounted.choiceButtons = new Map();
-  const doc = nodes.root.ownerDocument;
-  const legend = makeEl(doc, "legend", "sr-only", "Choose one answer");
-  const rows = item.optionOrder.map((optIdx, pos) => {
-    const { wrap, button } = makeChoiceRow(
-      doc,
-      optIdx,
-      pos + 1,
-      options[optIdx] ?? "",
-      item.selected === optIdx,
-      onSelect
-    );
-    mounted.choiceButtons.set(optIdx, button);
-    return wrap;
-  });
-  nodes.choices.replaceChildren(legend, ...rows);
-}
-
-function renderQuestionCard(
-  nodes: RunnerNodes,
-  mounted: MountedRunner,
-  exam: ActiveExam,
-  bank: BankIndex,
-  callbacks: ExamRunnerCallbacks
-): void {
+function renderChoices(runner: Runner, exam: ActiveExam, question: Question, shortcuts: boolean): void {
+  const { dom } = runner;
   const item = exam.items[exam.index];
-  const canonical = item ? bank.byId.get(item.id) : undefined;
-  if (!item || !canonical) return;
-  const question = sampleQuestion(canonical, bank.variants, item.sample);
-  nodes.title.textContent = question.stem;
-  nodes.figureWrap.hidden = !question.figure;
-  if (question.figure) {
-    nodes.figureImg.src = question.figure;
-    nodes.figureImg.alt = question.figureAlt ?? "Question illustration";
-    nodes.figureCaption.textContent = question.figureCaption ?? "";
+  if (!item) return;
+  const key = `${exam.id}:${String(exam.index)}:${String(shortcuts)}`;
+  if (runner.choicesKey !== key) {
+    runner.choicesKey = key;
+    const doc = dom["exam-choices"].ownerDocument;
+    const state = { answered: false, selected: null, shortcuts };
+    const rows = item.optionOrder.map((index, position) =>
+      buildChoiceRow(doc, choiceItem(question, { index, position }, state), false)
+    );
+    dom["exam-choices"].replaceChildren(dom["exam-choices-legend"], ...rows);
   }
-  syncQuestionChoices(nodes, mounted, exam, item, question.options, callbacks.onSelect);
-  nodes.prevButton.disabled = exam.index === 0;
-  nodes.flagButton.setAttribute("aria-pressed", String(item.flagged));
-  nodes.flagButton.textContent = item.flagged ? "Flagged for review" : "Flag for review";
-  nodes.nextButton.textContent = exam.index === exam.items.length - 1 ? "Review & submit" : "Next question";
-  syncStrip(nodes, mounted, exam, callbacks.onGoTo);
+  for (const button of queryAll(dom["exam-choices"], "button[data-answer]", HTMLButtonElement)) {
+    button.setAttribute("aria-pressed", String(Number(button.dataset["answer"]) === item.selected));
+  }
 }
 
-function resetDiscardButton(nodes: RunnerNodes, mounted: MountedRunner): void {
-  mounted.confirmingDiscard = false;
-  nodes.discardButton.textContent = "Discard exam";
+function navigatorDot(doc: Document, exam: ActiveExam, index: number): HTMLButtonElement {
+  const item = exam.items[index];
+  const dot = doc.createElement("button");
+  dot.type = "button";
+  dot.dataset["index"] = String(index);
+  dot.dataset["answered"] = String(item?.selected !== null);
+  dot.dataset["flagged"] = String(item?.flagged);
+  dot.textContent = String(index + 1);
+  const states = [item?.selected === null ? "unanswered" : "answered", ...(item?.flagged ? ["flagged"] : [])];
+  dot.setAttribute("aria-label", `Question ${String(index + 1)}, ${states.join(", ")}`);
+  if (index === exam.index) dot.setAttribute("aria-current", "step");
+  return dot;
 }
 
-export function createExamRunnerView(doc: Document, callbacks: ExamRunnerCallbacks): ExamRunnerView {
-  const root = makeEl(doc, "div");
-  const top = buildTopbar(doc);
-  const paused = buildPausedPanel(doc);
-  const body = buildRunnerBody(doc);
-  root.append(top.topbar, paused.pausedPanel, body.body);
-  const nodes: RunnerNodes = { root, ...top, ...paused, ...body };
-  const mounted: MountedRunner = {
-    questionKey: null,
-    examId: null,
-    choiceButtons: new Map(),
-    dotButtons: [],
-    confirmingDiscard: false
-  };
-  let currentExam: ActiveExam | null = null;
+function showFigure(dom: Dom, figure: CardView["figure"]): void {
+  dom["exam-figure-wrap"].hidden = figure === null;
+  if (!figure) return;
+  dom["exam-figure"].src = figure.src;
+  dom["exam-figure"].alt = figure.alt;
+  dom["exam-figure-caption"].textContent = figure.caption;
+}
 
-  nodes.pauseButton.addEventListener("click", () => {
-    resetDiscardButton(nodes, mounted);
-    callbacks.onPauseToggle();
-  });
-  nodes.resumeButton.addEventListener("click", () => {
-    resetDiscardButton(nodes, mounted);
-    callbacks.onPauseToggle();
-  });
-  nodes.submitButton.addEventListener("click", () => {
-    callbacks.onRequestSubmit();
-  });
-  nodes.discardButton.addEventListener("click", () => {
-    if (!mounted.confirmingDiscard) {
-      mounted.confirmingDiscard = true;
-      nodes.discardButton.textContent = "Confirm discard";
+function renderQuestion(runner: Runner, exam: ActiveExam, bank: BankIndex, shortcuts: boolean): void {
+  const { dom } = runner;
+  const item = exam.items[exam.index];
+  const question = item ? examQuestion(item, bank) : null;
+  if (!item || !question) return;
+  dom["exam-question-title"].textContent = question.stem;
+  showFigure(dom, selectFigure(question));
+  renderChoices(runner, exam, question, shortcuts);
+  dom["exam-prev"].disabled = exam.index === 0;
+  dom["exam-flag"].setAttribute("aria-pressed", String(item.flagged));
+  dom["exam-flag"].textContent = item.flagged ? "Flagged for review" : "Flag for review";
+  dom["exam-next"].textContent = exam.index === exam.items.length - 1 ? "Review & submit" : "Next question";
+  const doc = dom["exam-navigator"].ownerDocument;
+  dom["exam-navigator"].replaceChildren(...exam.items.map((_, index) => navigatorDot(doc, exam, index)));
+}
+
+function render(runner: Runner, exam: ActiveExam, bank: BankIndex, now: number, shortcuts: boolean): void {
+  const { dom } = runner;
+  const paused = exam.runningSince === null;
+  if (runner.shown?.id !== exam.id || !paused) {
+    runner.discardArmed = false;
+    dom["exam-discard"].textContent = "Discard exam";
+  }
+  runner.shown = exam;
+  const total = String(exam.items.length);
+  dom["exam-label"].textContent = exam.label;
+  dom["exam-progress-counter"].textContent =
+    `Question ${String(exam.index + 1)} of ${total} · ${String(answeredCount(exam))}/${total} answered`;
+  showTime(runner, exam, now);
+  dom["exam-paused"].hidden = !paused;
+  dom["exam-question"].hidden = paused;
+  if (!paused) renderQuestion(runner, exam, bank, shortcuts);
+}
+
+function runKey(runner: Runner, exam: ActiveExam, command: ExamKeyCommand): void {
+  switch (command.kind) {
+    case "answer": {
+      const option = exam.items[exam.index]?.optionOrder[command.position - 1];
+      if (option !== undefined) runner.commands.update(stored => selectAnswer(stored, option));
       return;
     }
-    resetDiscardButton(nodes, mounted);
-    callbacks.onDiscard();
-  });
-  nodes.prevButton.addEventListener("click", () => {
-    if (currentExam && currentExam.index > 0) callbacks.onGoTo(currentExam.index - 1);
-  });
-  nodes.flagButton.addEventListener("click", () => {
-    callbacks.onToggleFlag();
-  });
-  nodes.nextButton.addEventListener("click", () => {
-    if (!currentExam) return;
-    if (currentExam.index < currentExam.items.length - 1) callbacks.onGoTo(currentExam.index + 1);
-    else callbacks.onRequestSubmit();
-  });
+    case "go":
+      runner.commands.update(stored => goToQuestion(stored, command.index), true);
+      return;
+    case "next":
+      next(runner, exam);
+  }
+}
 
-  return {
-    root,
-    title: nodes.title,
-    render: (exam, bank, now) => {
-      if (currentExam?.id !== exam.id || exam.runningSince !== null) resetDiscardButton(nodes, mounted);
-      currentExam = exam;
-      const answered = examAnsweredCount(exam);
-      const total = exam.items.length;
-      nodes.label.textContent = exam.label;
-      nodes.progress.textContent = `Question ${String(exam.index + 1)} of ${String(total)} · ${String(answered)}/${String(total)} answered`;
-      renderTimerDisplay(nodes, exam, now);
-      const isPaused = exam.runningSince === null;
-      nodes.pausedPanel.hidden = !isPaused;
-      nodes.body.hidden = isPaused;
-      if (!isPaused) renderQuestionCard(nodes, mounted, exam, bank, callbacks);
-    },
-    updateTimer: (exam, now) => {
-      currentExam = exam;
-      renderTimerDisplay(nodes, exam, now);
+function handleKey(runner: Runner, event: KeyboardEvent, exam: ActiveExam | null, shortcuts: boolean): void {
+  if (!exam) return;
+  const target = event.target instanceof Element ? event.target : null;
+  const command = resolveExamKey(event, {
+    enabled: shortcuts && exam.runningSince !== null,
+    dialogOpen: Boolean(runner.dom["exam-view"].ownerDocument.querySelector("dialog[open]")),
+    editableTarget: Boolean(target?.closest("input, textarea, select, [contenteditable]")),
+    interactiveTarget: Boolean(target?.closest("button, a[href], summary")),
+    index: exam.index,
+    count: exam.items.length,
+    optionCount: exam.items[exam.index]?.optionOrder.length ?? 0
+  });
+  if (!command) return;
+  event.preventDefault();
+  runKey(runner, exam, command);
+}
+
+function bindEvents(runner: Runner): void {
+  const { dom, commands } = runner;
+  const current = () => runner.shown;
+  dom["exam-choices"].addEventListener("click", event => {
+    const button = event.target instanceof Element ? event.target.closest("button[data-answer]") : null;
+    const option = button instanceof HTMLButtonElement ? Number(button.dataset["answer"]) : null;
+    if (option !== null) commands.update(exam => selectAnswer(exam, option));
+  });
+  dom["exam-navigator"].addEventListener("click", event => {
+    const dot = event.target instanceof HTMLElement ? event.target.dataset["index"] : undefined;
+    if (dot !== undefined) commands.update(exam => goToQuestion(exam, Number(dot)), true);
+  });
+  dom["exam-prev"].addEventListener("click", () => {
+    commands.update(exam => goToQuestion(exam, exam.index - 1), true);
+  });
+  dom["exam-next"].addEventListener("click", () => {
+    const exam = current();
+    if (exam) next(runner, exam);
+  });
+  dom["exam-flag"].addEventListener("click", () => {
+    commands.update(toggleFlag);
+  });
+  dom["exam-pause"].addEventListener("click", () => {
+    commands.update(current()?.runningSince === null ? resumeExam : pauseExam, true);
+  });
+  dom["exam-resume"].addEventListener("click", () => {
+    commands.update(resumeExam, true);
+  });
+  dom["exam-discard"].addEventListener("click", () => {
+    if (runner.discardArmed) {
+      commands.discard();
+      return;
     }
+    runner.discardArmed = true;
+    dom["exam-discard"].textContent = "Confirm discard";
+  });
+  dom["exam-submit"].addEventListener("click", () => {
+    const exam = current();
+    if (exam) openDialog(runner, exam);
+  });
+  dom["exam-confirm-submit"].addEventListener("click", () => {
+    dom["exam-submit-dialog"].close();
+    if (runner.dialogExamId !== null) commands.submit(runner.dialogExamId);
+  });
+}
+
+export function createExamRunner(dom: Dom, commands: RunnerCommands): ExamRunner {
+  const runner: Runner = { dom, commands, shown: null, choicesKey: "", dialogExamId: null, discardArmed: false };
+  bindEvents(runner);
+  return {
+    render: (exam, bank, now, shortcuts) => {
+      render(runner, exam, bank, now, shortcuts);
+    },
+    showTime: (exam, now) => {
+      showTime(runner, exam, now);
+    },
+    syncDialog: exam => {
+      syncDialog(runner, exam);
+    },
+    handleKey: (event, exam, shortcuts) => {
+      handleKey(runner, event, exam, shortcuts);
+    },
+    focusTarget: exam => (exam.runningSince === null ? dom["exam-paused-title"] : dom["exam-question-title"])
   };
 }

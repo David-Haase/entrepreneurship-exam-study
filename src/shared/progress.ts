@@ -2,16 +2,14 @@ import { invalid, isBoolean, isCount, isObject, isOneOf, ok, type Dict, type Res
 import { decodeSavedExams, type ExamAttempt } from "./exams.ts";
 import { isProgressId, isProgressRecordId, isProgressSignature } from "./ids.ts";
 
-export { isProgressId, isProgressRecordId };
-
 export const progressApiPath = "/api/progress";
 export const maxProgressBodyBytes = 1024 * 1024;
 
-/** Only the app of this progress version may save; older tabs get a 410 and reload. */
+/** Only the app of this progress version may read or save; older tabs get a 410 and reload. */
 export const currentProgressVersion = "8";
 
 /**
- * The main bank of this release: all writes need this revision. Kept here rather than read from questions.json,
+ * The main bank of this release: every request needs this revision. Kept here rather than read from questions.json,
  * which would put the whole bank into the Netlify function; `tests/content/bank.test.ts` pins it to questions.json.
  */
 export const currentBank = { id: "tum-entrepreneurship-study-ws2627-reviewed", revision: "be1f6f69573c2e61" } as const;
@@ -174,12 +172,12 @@ export function progressSettingsOf(value: ProgressSettings, fallback?: ProgressS
 export function updatedProgressSettings(
   reviewSettings: ReviewSettings | null,
   sampling?: SamplingPreferences,
-  exams?: readonly ExamAttempt[]
+  exams: readonly ExamAttempt[] = []
 ): ProgressSettings {
   return {
     ...(reviewSettings !== null && reviewSettings.updatedAt > 0 && { reviewSettings }),
     ...(sampling !== undefined && samplingPreferenceNames.some(name => sampling[name].updatedAt > 0) && { sampling }),
-    ...(exams !== undefined && exams.length > 0 && { exams })
+    ...(exams.length > 0 && { exams })
   };
 }
 

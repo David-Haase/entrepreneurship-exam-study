@@ -82,12 +82,6 @@ export type StorageChange =
   | { readonly kind: "active-exam" }
   | { readonly kind: "other" };
 
-function classifyProfileKey(key: string, profile: ProfileKeys | null): StorageChange {
-  if (!profile) return { kind: "other" };
-  if (key === profile.progress || key === profile.samples || key === profile.exams) return { kind: "progress" };
-  return key === profile.activeExam ? { kind: "active-exam" } : { kind: "other" };
-}
-
 export function classifyStorageChange(
   keys: StorageKeys,
   key: string | null,
@@ -98,7 +92,9 @@ export function classifyStorageChange(
   if (name) return { kind: "preference", name };
   if (key === keys.device) return { kind: "device" };
   if (key === keys.customBank) return { kind: "custom-bank" };
-  return classifyProfileKey(key, profile);
+  if (!profile) return { kind: "other" };
+  if (key === profile.progress || key === profile.samples || key === profile.exams) return { kind: "progress" };
+  return key === profile.activeExam ? { kind: "active-exam" } : { kind: "other" };
 }
 
 export function clearAppKeys(

@@ -1,5 +1,5 @@
-import { maxExamOptions, type ExamVariantMode } from "../../../shared/exams.ts";
-import { isProgressQuestion, questionFormat, type BankIndex } from "../bank.ts";
+import { maxExamOptions } from "../../../shared/exams.ts";
+import { isProgressQuestion, type BankIndex } from "../bank.ts";
 import {
   nextSampleForRecord,
   sampleCountFor,
@@ -8,230 +8,134 @@ import {
   shuffle,
   shuffleOptionOrder
 } from "../card.ts";
-import { bankIdentity } from "../fingerprint.ts";
-import { lectureFilterLabel, paperDisplayName, plural, type CourseLabels } from "../labels.ts";
+import { lectureFilterLabel, originFilterLabels, paperDisplayName, plural, type CourseLabels } from "../labels.ts";
 import type { Question, QuestionKind, Random, ReadonlyRecords, SamplingPreferences } from "../types.ts";
+import { examItemSignature, type ActiveExam, type ActiveExamItem } from "./session.ts";
 
-export interface ExamPreset {
+export const examMinutes = [15, 30, 45, 60, 90] as const;
+export const examVariantModes = ["original", "random", "study"] as const;
+type ExamVariantMode = (typeof examVariantModes)[number];
+
+export interface ExamConfig {
   readonly minutes: number;
-  readonly durationSec: number;
-  readonly questionCount: number;
-}
-
-const defaultExamMinutes = 60;
-const defaultExamQuestions = 35;
-
-export function examQuestionCount(minutes: number): number {
-  return Math.max(1, Math.round((minutes * defaultExamQuestions) / defaultExamMinutes));
-}
-
-const presetMinutes = [15, 30, 45, 60, 90] as const;
-export type ExamPresetMinutes = (typeof presetMinutes)[number];
-
-export const examPresets: readonly ExamPreset[] = presetMinutes.map(minutes => ({
-  minutes,
-  durationSec: minutes * 60,
-  questionCount: examQuestionCount(minutes)
-}));
-
-export const defaultExamPresetMinutes: ExamPresetMinutes = 60;
-
-export function isExamPresetMinutes(value: number): value is ExamPresetMinutes {
-  return presetMinutes.some(preset => preset === value);
-}
-
-const defaultExamPreset: ExamPreset = {
-  minutes: defaultExamMinutes,
-  durationSec: defaultExamMinutes * 60,
-  questionCount: defaultExamQuestions
-};
-
-export function presetForMinutes(minutes: ExamPresetMinutes): ExamPreset {
-  return examPresets.find(preset => preset.minutes === minutes) ?? defaultExamPreset;
-}
-
-export interface ExamSetupConfig {
-  readonly minutes: ExamPresetMinutes;
   readonly lectures: readonly string[];
   readonly origins: readonly QuestionKind[];
   readonly papers: readonly string[];
+  /** Includes the optional latest papers, which a paper filter can also select on its own. */
   readonly includeLatestExams: boolean;
   readonly includeParked: boolean;
   readonly variantMode: ExamVariantMode;
 }
 
-export function defaultExamSetupConfig(): ExamSetupConfig {
-  return {
-    minutes: defaultExamPresetMinutes,
-    lectures: [],
-    origins: [],
-    papers: [],
-    includeLatestExams: false,
-    includeParked: false,
-    variantMode: "original"
-  };
+export const defaultExamConfig: ExamConfig = {
+  minutes: 60,
+  lectures: [],
+  origins: [],
+  papers: [],
+  includeLatestExams: false,
+  includeParked: false,
+  variantMode: "original"
+};
+
+export interface ExamDraw {
+  readonly id: string;
+  readonly now: number;
+  readonly records: ReadonlyRecords;
+  readonly sampling: SamplingPreferences;
+  readonly random: Random;
+  readonly course: CourseLabels;
+  readonly optionalPapers: readonly string[];
 }
 
-export function isExamEligibleQuestion(question: Question): boolean {
-  const format = questionFormat(question);
+/** Keeps the pace of the real exam: 35 questions in 60 minutes. */
+export function examQuestionCount(minutes: number): number {
+  return Math.max(1, Math.round((minutes * 35) / 60));
+}
+
+export function isExamQuestion(question: Question): boolean {
+  const { options, answer } = question;
+  return options.length >= 2 && options.length <= maxExamOptions && answer !== null && isProgressQuestion(question);
+}
+
+const matches = (selected: readonly string[], value: string) => selected.length === 0 || selected.includes(value);
+
+function inScope(question: Question, config: ExamConfig, optionalPapers: readonly string[]): boolean {
+  const { paper = "" } = question;
+  if (optionalPapers.includes(paper) && !config.includeLatestExams && !config.papers.includes(paper)) return false;
   return (
-    format.kind === "choice" &&
-    format.answer !== null &&
-    format.options.length >= 2 &&
-    format.options.length <= maxExamOptions &&
-    isProgressQuestion(question)
+    matches(config.lectures, String(question.lecture)) &&
+    matches(config.origins, question.kind) &&
+    (config.papers.length === 0 || (question.kind === "original" && config.papers.includes(paper)))
   );
 }
 
-export function examItemSignature(
-  question: Question,
-  bank: Pick<BankIndex, "signatures" | "variants">,
-  sample: number
-): string {
-  if (sample <= 1) return bank.signatures[question.id] ?? bankIdentity({ id: question.id, question });
-  return bankIdentity({ id: question.id, question: sampleQuestion(question, bank.variants, sample) });
-}
-
-function excludedOptionalPaper(
-  question: Question,
-  config: ExamSetupConfig,
-  optionalPapers: readonly string[]
-): boolean {
-  if (!question.paper || !optionalPapers.includes(question.paper)) return false;
-  return !config.includeLatestExams && !config.papers.includes(question.paper);
-}
-
-function matchesScopeFilters(question: Question, config: ExamSetupConfig): boolean {
-  if (config.lectures.length > 0 && !config.lectures.includes(String(question.lecture))) return false;
-  if (config.origins.length > 0 && !config.origins.includes(question.kind)) return false;
-  if (
-    config.papers.length > 0 &&
-    !(question.kind === "original" && question.paper && config.papers.includes(question.paper))
-  ) {
-    return false;
-  }
-  return true;
-}
-
-export function eligibleExamQuestions(
+export function examPool(
   bank: BankIndex,
   records: ReadonlyRecords,
-  config: ExamSetupConfig,
+  config: ExamConfig,
   optionalPapers: readonly string[]
 ): Question[] {
-  const effectiveOptional = bank.custom ? [] : optionalPapers;
-  return bank.questions.filter(question => {
-    if (!isExamEligibleQuestion(question)) return false;
-    if (!config.includeParked && records[question.id]?.parked) return false;
-    if (excludedOptionalPaper(question, config, effectiveOptional)) return false;
-    return matchesScopeFilters(question, config);
-  });
+  const optional = bank.custom ? [] : optionalPapers;
+  return bank.questions.filter(
+    question =>
+      isExamQuestion(question) &&
+      (config.includeParked || !records[question.id]?.parked) &&
+      inScope(question, config, optional)
+  );
 }
 
-export function examPoolSummary(
-  bank: BankIndex,
-  records: ReadonlyRecords,
-  config: ExamSetupConfig,
-  optionalPapers: readonly string[]
-): {
-  readonly available: number;
-  readonly required: number;
-  readonly canStart: boolean;
-  readonly pool: readonly Question[];
-} {
-  const pool = eligibleExamQuestions(bank, records, config, optionalPapers);
-  const required = presetForMinutes(config.minutes).questionCount;
-  return { available: pool.length, required, canStart: pool.length >= required, pool };
+/** A whole past paper keeps the bank's paper order; any other selection is a random sample. */
+function pickQuestions(pool: readonly Question[], bank: BankIndex, config: ExamConfig, random: Random) {
+  const count = examQuestionCount(config.minutes);
+  const [paper] = config.papers;
+  const paperSize = bank.questions.filter(q => q.kind === "original" && q.paper === paper && isExamQuestion(q)).length;
+  return config.papers.length === 1 && count === paperSize ? pool : shuffle(pool, random).slice(0, count);
 }
 
-function isSingleFullPastExam(pool: readonly Question[], config: ExamSetupConfig, required: number): boolean {
-  if (config.papers.length !== 1 || config.lectures.length > 0 || pool.length !== required) return false;
-  if (config.origins.length > 0 && (config.origins.length !== 1 || config.origins[0] !== "original")) return false;
-  return pool.every(question => question.kind === "original" && question.paper === config.papers[0]);
-}
-
-function comparePaperNumber(left: Question, right: Question): number {
-  const leftNum = Number(left.number);
-  const rightNum = Number(right.number);
-  if (Number.isFinite(leftNum) && Number.isFinite(rightNum) && leftNum !== rightNum) return leftNum - rightNum;
-  return String(left.number ?? left.id).localeCompare(String(right.number ?? right.id));
-}
-
-export function resolveExamSample(
-  question: Question,
-  bank: BankIndex,
-  config: Pick<ExamSetupConfig, "variantMode">,
-  context: { readonly records: ReadonlyRecords; readonly sampling: SamplingPreferences; readonly random: Random }
-): number {
+function examSample(question: Question, bank: BankIndex, mode: ExamVariantMode, draw: ExamDraw): number {
   const count = sampleCountFor(question.id, bank.variants);
-  if (count < 2 || config.variantMode === "original") return 0;
-  if (config.variantMode === "random") return Math.floor(context.random() * count) + 1;
-  if (!samplingEnabledFor(question, context.sampling)) return 0;
-  return nextSampleForRecord(context.records[question.id], count);
+  if (count < 2 || mode === "original") return 0;
+  if (mode === "random") return Math.floor(draw.random() * count) + 1;
+  return samplingEnabledFor(question, draw.sampling) ? nextSampleForRecord(draw.records[question.id], count) : 0;
 }
 
-export interface GeneratedExamItem {
-  readonly id: string;
-  readonly signature: string;
-  readonly sample: number;
-  readonly optionOrder: readonly number[];
-  readonly selected: null;
-  readonly flagged: false;
+function examItem(question: Question, bank: BankIndex, config: ExamConfig, draw: ExamDraw): ActiveExamItem {
+  const sample = examSample(question, bank, config.variantMode, draw);
+  const { options } = sampleQuestion(question, bank.variants, sample);
+  return {
+    id: question.id,
+    signature: examItemSignature(question, bank, sample),
+    sample,
+    optionOrder: shuffleOptionOrder(options, draw.random),
+    selected: null,
+    flagged: false
+  };
 }
 
-export function pickExamItems(
-  pool: readonly Question[],
-  bank: BankIndex,
-  config: ExamSetupConfig,
-  context: { readonly records: ReadonlyRecords; readonly sampling: SamplingPreferences; readonly random: Random }
-): GeneratedExamItem[] | null {
-  const required = presetForMinutes(config.minutes).questionCount;
-  if (pool.length < required) return null;
-  const chosen = isSingleFullPastExam(pool, config, required)
-    ? [...pool].sort(comparePaperNumber)
-    : shuffle(pool, context.random).slice(0, required);
-  return chosen.map(question => {
-    const sample = resolveExamSample(question, bank, config, context);
-    const resolved = sampleQuestion(question, bank.variants, sample);
-    const optionOrder = shuffleOptionOrder(resolved.options, context.random);
-    return {
-      id: question.id,
-      signature: examItemSignature(question, bank, sample),
-      sample,
-      optionOrder,
-      selected: null,
-      flagged: false
-    };
-  });
+function scopeTitle(config: ExamConfig, course: CourseLabels): string {
+  const [paper, ...otherPapers] = config.papers;
+  if (paper !== undefined)
+    return otherPapers.length ? `${String(config.papers.length)} exam papers` : paperDisplayName(course, paper);
+  const [lecture, ...otherLectures] = config.lectures;
+  if (lecture !== undefined)
+    return otherLectures.length ? `${String(config.lectures.length)} lectures` : lectureFilterLabel(course, lecture);
+  const [origin, ...otherOrigins] = config.origins;
+  return origin !== undefined && otherOrigins.length === 0 ? originFilterLabels[origin] : "All questions";
 }
 
-const originScopeLabels: Readonly<Record<QuestionKind, string>> = {
-  original: "Past exams",
-  generated: "Generated questions",
-  lecture: "Lecture questions",
-  recording: "Recordings"
-};
-
-function scopeTitle(
-  config: ExamSetupConfig,
-  course: Pick<CourseLabels, "lectureNames" | "nameOnlyLectures" | "paperNames">
-): string {
-  const [onlyPaper] = config.papers;
-  if (config.papers.length === 1 && onlyPaper) return paperDisplayName(course, onlyPaper);
-  if (config.papers.length > 1) return `${String(config.papers.length)} exam papers`;
-  const [onlyLecture] = config.lectures;
-  if (config.lectures.length === 1 && onlyLecture) return lectureFilterLabel(course, onlyLecture);
-  if (config.lectures.length > 1) return `${String(config.lectures.length)} lectures`;
-  const [onlyOrigin] = config.origins;
-  if (config.origins.length === 1 && onlyOrigin) return originScopeLabels[onlyOrigin];
-  return config.includeLatestExams ? "All questions (incl. latest)" : "All questions";
-}
-
-export function examLabelFor(
-  config: ExamSetupConfig,
-  course: Pick<CourseLabels, "lectureNames" | "nameOnlyLectures" | "paperNames">,
-  questionCount: number
-): string {
-  const raw = `${scopeTitle(config, course)} · ${String(questionCount)} ${plural(questionCount, "question")}`;
-  return raw.length <= 120 ? raw : `${raw.slice(0, 117)}…`;
+/** A new running exam, or null when the filters leave fewer questions than the length needs. */
+export function createExam(bank: BankIndex, config: ExamConfig, draw: ExamDraw): ActiveExam | null {
+  const pool = examPool(bank, draw.records, config, draw.optionalPapers);
+  const count = examQuestionCount(config.minutes);
+  if (pool.length < count) return null;
+  return {
+    id: draw.id,
+    bankRevision: bank.revision,
+    label: `${scopeTitle(config, draw.course)} · ${String(count)} ${plural(count, "question")}`,
+    durationSec: config.minutes * 60,
+    elapsedMs: 0,
+    runningSince: draw.now,
+    index: 0,
+    items: pickQuestions(pool, bank, config, draw.random).map(question => examItem(question, bank, config, draw))
+  };
 }

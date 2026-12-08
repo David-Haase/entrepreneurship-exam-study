@@ -9,9 +9,8 @@ import type { Upstream, UpstreamRequest } from "./proxy.ts";
 export interface LambdaProgressEvent {
   rawPath: string;
   rawQueryString?: string;
-  readVersion?: string;
-  writeVersion?: string;
-  writeBankRevision?: string;
+  progressVersion?: string;
+  bankRevision?: string;
   requestContext: { http: { method: string } };
   headers?: Record<string, string>;
   body?: string | null;
@@ -53,14 +52,14 @@ function isLambdaResult(value: unknown): value is Partial<LambdaProgressResult> 
 }
 
 async function invoke(client: LambdaClient, functionName: string, request: UpstreamRequest): Promise<Response> {
-  const { method, query, headers, body, signal, allowExams } = request;
+  const { method, query, headers, body, signal } = request;
   const event: LambdaProgressEvent = {
     rawPath: progressApiPath,
     rawQueryString: query,
     requestContext: { http: { method } },
     headers,
-    ...(method === "GET" && allowExams === true && { readVersion: currentProgressVersion }),
-    ...(method === "PUT" && { writeVersion: currentProgressVersion, writeBankRevision: currentBank.revision }),
+    progressVersion: currentProgressVersion,
+    bankRevision: currentBank.revision,
     ...(body && { body: Buffer.from(body).toString("base64"), isBase64Encoded: true })
   };
   const { StatusCode, FunctionError, Payload } = await client.send(

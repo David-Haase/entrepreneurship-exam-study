@@ -13,19 +13,19 @@ import type {
   ReviewSettings
 } from "./types.ts";
 
-export const originFilterLabels: Readonly<Record<QuestionKind, string>> = {
-  original: "Original exam questions",
-  generated: "Generated questions",
-  lecture: "Lecture questions",
-  recording: "Recordings"
-};
-
 export type AssistedSource = "transcript" | "slide";
 
 export type CourseLabels = Pick<
   CourseMeta,
   "title" | "lectureNames" | "nameOnlyLectures" | "paperNames" | "sourceFiles" | "explanationOverrides"
 >;
+
+export const originFilterLabels: Readonly<Record<QuestionKind, string>> = {
+  original: "Original exam questions",
+  generated: "Generated questions",
+  lecture: "Lecture questions",
+  recording: "Recordings"
+};
 
 export const progressStatusOrder: readonly ProgressStatus[] = [
   "new",

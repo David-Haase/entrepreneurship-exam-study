@@ -1,62 +1,37 @@
 import type { ExamAttempt } from "../../../shared/exams.ts";
-import { formatExamDate } from "../../core/exam/review.ts";
-import { formatDurationLabel } from "../../core/exam/session.ts";
-import { makeEl } from "./dom.ts";
+import { attemptStats, examDateLabel, examTimeLabel } from "../../core/exam/stats.ts";
 
-function makeHistoryMeta(doc: Document, attempt: ExamAttempt): HTMLDivElement {
-  const meta = makeEl(doc, "div", "exam-history-meta");
-  meta.append(
-    makeEl(doc, "span", undefined, formatExamDate(attempt.completedAt)),
-    makeEl(
-      doc,
-      "span",
-      undefined,
-      `${formatDurationLabel(attempt.elapsedSec)} / ${formatDurationLabel(attempt.durationSec)}`
-    )
-  );
-  const overtime = Math.max(0, attempt.elapsedSec - attempt.durationSec);
-  if (overtime > 0)
-    meta.append(makeEl(doc, "span", "exam-overtime-badge", `+${formatDurationLabel(overtime)} overtime`));
-  return meta;
-}
-
-export function makeHistoryRow(doc: Document, attempt: ExamAttempt, onOpen: (id: string) => void): HTMLLIElement {
-  const li = makeEl(doc, "li");
-  const button = makeEl(doc, "button", "exam-history-button");
+function historyRow(doc: Document, attempt: ExamAttempt): HTMLLIElement {
+  const { correct, total, percent } = attemptStats(attempt);
+  const item = doc.createElement("li");
+  const button = doc.createElement("button");
   button.type = "button";
+  button.className = "history-row";
   button.dataset["examId"] = attempt.id;
-  button.addEventListener("click", () => {
-    onOpen(attempt.id);
-  });
-  const left = makeEl(doc, "div");
-  left.append(makeEl(doc, "div", "exam-history-title", attempt.label), makeHistoryMeta(doc, attempt));
-  const percent = attempt.total > 0 ? Math.round((attempt.score / attempt.total) * 100) : 0;
-  const right = makeEl(doc, "div", "exam-history-score");
-  right.append(
-    makeEl(doc, "strong", undefined, `${String(attempt.score)}/${String(attempt.total)}`),
-    makeEl(doc, "span", undefined, `${String(percent)}%`)
-  );
-  button.append(left, right);
-  li.append(button);
-  return li;
+  const label = doc.createElement("span");
+  label.className = "history-stem";
+  label.textContent = attempt.label;
+  const score = doc.createElement("strong");
+  score.textContent = `${String(correct)}/${String(total)} · ${String(percent)}%`;
+  const meta = doc.createElement("span");
+  meta.className = "history-meta";
+  meta.textContent = `${examDateLabel(attempt)} · ${examTimeLabel(attempt)}`;
+  button.append(label, score, meta);
+  item.append(button);
+  return item;
 }
 
-export function buildHistorySection(doc: Document): {
-  readonly section: HTMLElement;
-  readonly historyEmpty: HTMLParagraphElement;
-  readonly historyList: HTMLUListElement;
-} {
-  const section = makeEl(doc, "section", "exam-history");
-  const head = makeEl(doc, "div", "exam-history-head");
-  head.append(makeEl(doc, "h3", undefined, "Past exams"));
-  const historyEmpty = makeEl(
-    doc,
-    "p",
-    "settings-note",
-    "No completed exams yet. Finished exams sync across your devices."
-  );
-  const historyList = makeEl(doc, "ul", "exam-history-list");
-  historyList.id = "exam-history-list";
-  section.append(head, historyEmpty, historyList);
-  return { section, historyEmpty, historyList };
+/** Lists completed exams, newest first; choosing one calls `open` with its ID. */
+export function createExamHistory(list: HTMLElement, empty: HTMLElement, open: (examId: string) => void) {
+  list.addEventListener("click", event => {
+    const button = event.target instanceof Element ? event.target.closest("button[data-exam-id]") : null;
+    const examId = button instanceof HTMLButtonElement ? button.dataset["examId"] : undefined;
+    if (examId) open(examId);
+  });
+  return {
+    render(attempts: readonly ExamAttempt[]): void {
+      empty.hidden = attempts.length > 0;
+      list.replaceChildren(...attempts.map(attempt => historyRow(list.ownerDocument, attempt)));
+    }
+  };
 }

@@ -95,22 +95,30 @@ function choiceOutcome(question: Question, index: number, selected: number | nul
   return { state, statusLabel: choiceStatusLabel(isCorrect, isSelected) };
 }
 
+export function choiceItem(
+  question: Question,
+  entry: { readonly index: number; readonly position: number },
+  state: { readonly answered: boolean; readonly selected: number | null; readonly shortcuts: boolean }
+): ChoiceItemView {
+  const shortcut = !state.answered && state.shortcuts ? choiceShortcutKey(entry.position + 1) : null;
+  const outcome = choiceOutcome(question, entry.index, state.selected, state.answered);
+  return {
+    index: entry.index,
+    position: entry.position + 1,
+    keyLabel: String(entry.position + 1),
+    text: question.options[entry.index] ?? "",
+    shortcut,
+    ...outcome
+  };
+}
+
 function buildChoiceItem(
   card: ActiveCard,
   entry: { readonly index: number; readonly position: number },
   state: { readonly answered: boolean; readonly selected: number | null; readonly shortcuts: boolean }
 ): ChoiceItemView {
-  const keyLabel = card.context.kind === "history" ? String.fromCharCode(65 + entry.index) : String(entry.position + 1);
-  const shortcut = !state.answered && state.shortcuts ? choiceShortcutKey(entry.position + 1) : null;
-  const outcome = choiceOutcome(card.question, entry.index, state.selected, state.answered);
-  return {
-    index: entry.index,
-    position: entry.position + 1,
-    keyLabel,
-    text: card.question.options[entry.index] ?? "",
-    shortcut,
-    ...outcome
-  };
+  const item = choiceItem(card.question, entry, state);
+  return card.context.kind === "history" ? { ...item, keyLabel: String.fromCharCode(65 + entry.index) } : item;
 }
 
 function reviewStatLabel(
@@ -210,7 +218,7 @@ function selectStatusBadge(
   return { text, repeat: assisted || repeated };
 }
 
-function selectFigure(question: Question) {
+export function selectFigure(question: Question): CardView["figure"] {
   if (!question.figure) return null;
   return {
     src: question.figure,

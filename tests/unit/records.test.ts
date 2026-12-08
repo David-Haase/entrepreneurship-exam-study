@@ -228,7 +228,8 @@ test("merging an __proto__ question id keeps it as ordinary data on a null-proto
   const merged = mergeProgressData(data({}), {
     records: [["__proto__", { recallAttempts: 1 }]],
     reviewSettings: null,
-    sampling: {}
+    sampling: {},
+    exams: []
   });
   assert.equal(Object.getPrototypeOf(merged.data.records), null);
   assert.deepEqual(merged.data.records["__proto__"], { recallAttempts: 1 });

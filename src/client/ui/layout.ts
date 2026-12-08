@@ -30,7 +30,6 @@ export interface LayoutDeps {
   readonly cardHost: Pick<StudyCardHost, "refreshSlidePreview" | "refreshShortcuts">;
   readonly refreshStudy: () => void;
   readonly dispatchView: (action: ViewAction) => void;
-  readonly requestLeaveMode?: (nextMode: (typeof modes)[number], proceed: () => void) => void;
 }
 
 export interface LayoutUi {
@@ -87,9 +86,10 @@ function renderChrome(state: LayoutState, view: RenderView): void {
   state.filters.papers.showSelection(papers);
   dom["question-order"].value = view.questionOrder;
   renderReviewPause(dom, view.reviewsPaused);
-  dom["filter-panel"].hidden = mode === "settings" || mode === "parked" || mode === "exam";
+  const studyChrome = mode === "practice" || mode === "history";
+  dom["filter-panel"].hidden = !studyChrome;
   if (dom["filter-panel"].hidden) closeFilterMenus(dom);
-  dom["daily-plan-details"].hidden = mode === "settings" || mode === "parked" || mode === "exam";
+  dom["daily-plan-details"].hidden = !studyChrome;
   const active = [lectures, origins, papers].filter(selected => selected.length > 0).length;
   dom["filter-summary"].textContent = active ? `Filters (${String(active)} active)` : "Filters";
   updateTotals(dom, view);
@@ -162,10 +162,17 @@ function autoSlidePreview(state: LayoutState): boolean {
 }
 
 function applySlidePreview(state: LayoutState): void {
-  const { dom, preferences } = state.deps;
-  const saved = preferences.get("slidePreview");
-  dom["settings-slide-preview"].value = saved === null ? "auto" : String(saved);
+  const saved = state.deps.preferences.get("slidePreview");
+  state.deps.dom["settings-slide-preview"].value = saved === null ? "auto" : String(saved);
   state.deps.cardHost.refreshSlidePreview(autoSlidePreview(state));
+}
+
+function applyShortcuts(deps: LayoutDeps): void {
+  deps.cardHost.refreshShortcuts(deps.preferences.get("shortcuts"));
+}
+
+function applyQuestionOrder(deps: LayoutDeps): void {
+  deps.dom["question-order"].value = deps.preferences.get("questionOrder");
 }
 
 function applyTheme(state: LayoutState): void {
@@ -191,10 +198,10 @@ function applyExternalPreference(state: LayoutState, name: LayoutPreference): vo
       setQuestionSourcesOpen(state.deps.dom, state.deps.preferences.get("sourcesOpen"));
       return;
     case "shortcuts":
-      state.deps.cardHost.refreshShortcuts(state.deps.preferences.get("shortcuts"));
+      applyShortcuts(state.deps);
       return;
     case "questionOrder":
-      state.deps.dom["question-order"].value = state.deps.preferences.get("questionOrder");
+      applyQuestionOrder(state.deps);
       state.deps.refreshStudy();
       return;
     case "reviewsPaused":
@@ -233,7 +240,7 @@ function bindPreferenceEvents(state: LayoutState): void {
   });
   dom["settings-shortcuts"].addEventListener("change", () => {
     preferences.set("shortcuts", dom["settings-shortcuts"].checked);
-    state.deps.cardHost.refreshShortcuts(preferences.get("shortcuts"));
+    applyShortcuts(state.deps);
   });
   dom["question-order"].addEventListener("change", () => {
     const { value } = dom["question-order"];
@@ -268,16 +275,12 @@ function bindReviewPauseEvents(deps: LayoutDeps): void {
 }
 
 function bindNavigationEvents(state: LayoutState): void {
-  const { dispatchView, requestLeaveMode } = state.deps;
+  const { dispatchView } = state.deps;
   for (const button of state.modeButtons) {
     const mode = button.dataset["mode"];
     if (!isOneOf(modes, mode)) continue;
     button.addEventListener("click", () => {
-      const go = () => {
-        dispatchView({ type: "set-mode", mode });
-      };
-      if (requestLeaveMode) requestLeaveMode(mode, go);
-      else go();
+      dispatchView({ type: "set-mode", mode });
     });
   }
   state.filters.lectures.onSelectionChange(lectures => {
@@ -352,21 +355,21 @@ export function createLayoutUi(deps: LayoutDeps): LayoutUi {
       setSidebarCollapsed(state, deps.preferences.get("sidebarCollapsed"));
       setQuestionSourcesOpen(deps.dom, deps.preferences.get("sourcesOpen"));
       applySlidePreview(state);
-      deps.cardHost.refreshShortcuts(deps.preferences.get("shortcuts"));
-      deps.dom["question-order"].value = deps.preferences.get("questionOrder");
+      applyShortcuts(deps);
+      applyQuestionOrder(deps);
       applyTheme(state);
     },
     applyExternalPreference: name => {
       applyExternalPreference(state, name);
     },
-    bindPreferenceEvents() {
+    bindPreferenceEvents: () => {
       bindPreferenceEvents(state);
       bindReviewPauseEvents(deps);
     },
-    bindNavigationEvents() {
+    bindNavigationEvents: () => {
       bindNavigationEvents(state);
     },
-    bindMediaEvents() {
+    bindMediaEvents: () => {
       bindMediaEvents(state);
     }
   };

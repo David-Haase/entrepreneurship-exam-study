@@ -56,6 +56,10 @@ const preferences = createPreferences(platform.local, keys);
 const device = createDeviceKey(platform, keys, cryptoRandom);
 const loader = createBankLoader({ http: browserHttp, local: platform.local, keys, embedded: embeddedBank, pageUrl });
 const writerId = createWriterId(systemClock);
+const optionalPapers = course.optionalPapers ?? [];
+const showStorageSaved = (saved: boolean) => {
+  dom["storage-note"].hidden = saved;
+};
 
 const { store, studySession } = createProgressStore({
   storage: platform,
@@ -71,7 +75,7 @@ const { store, studySession } = createProgressStore({
     bankConfigured: (bank, report) => {
       progress.resetOnBankChange();
       settings.resetOnBankChange();
-      exam.resetOnBankChange();
+      exam.refresh();
       layout.showConfiguredBank(bank, report);
     },
     staleTab: () => {
@@ -79,16 +83,14 @@ const { store, studySession } = createProgressStore({
       dom["bank-status"].textContent = message;
       notice.showReloadRequired(message);
     },
-    storageSaved: saved => {
-      dom["storage-note"].hidden = saved;
-    },
+    storageSaved: showStorageSaved,
     corruptStorage: message => {
       console.error(`Stored progress could not be read (${message}); leaving it untouched.`);
       notice.showCorruptStorage();
     },
     corruptStorageCleared: () => {
       notice.clearCorruptStorage();
-      exam.refreshFromStorage();
+      exam.refresh();
     }
   }
 });
@@ -96,7 +98,7 @@ const { store, studySession } = createProgressStore({
 const studyStore = {
   bank: createStudyBankReader(
     () => store.bank(),
-    course.optionalPapers ?? [],
+    optionalPapers,
     () => preferences.get("includeOptionalPapers")
   ),
   study: () => store.study(),
@@ -155,50 +157,31 @@ const controller = createStudyController({
 
 const { refreshStudy, dispatchView } = controller;
 const examStore = createExamStore({
-  local: platform.local,
-  exclusive: platform.exclusive,
-  keys,
-  device,
+  storage: platform,
   store,
   sync,
   course,
-  optionalPapers: course.optionalPapers ?? [],
+  optionalPapers,
   clock: systemClock,
   random,
-  createExamId: () => `exam-${cryptoRandom.hex(8)}`,
+  newExamId: () => `exam-${cryptoRandom.hex(8)}`,
   report: error => {
     reportError(error);
   },
-  onStorageSaved: saved => {
-    dom["storage-note"].hidden = saved;
-  }
+  storageSaved: showStorageSaved
 });
 const exam = createExamScreen({
   dom,
   course,
-  optionalPapers: course.optionalPapers ?? [],
+  optionalPapers,
   store,
   examStore,
   clock: systemClock,
-  shortcutsEnabled: () => preferences.get("shortcuts"),
-  hideStudyCard: () => {
-    cardHost.hideCard();
-  },
-  reloadPage
+  cardHost,
+  shortcutsEnabled: () => preferences.get("shortcuts")
 });
 const notice = createNoticeUi({ dom, store, sync, refreshStudy, reloadPage });
-const layout = createLayoutUi({
-  dom,
-  course,
-  preferences,
-  cardHost,
-  refreshStudy,
-  dispatchView,
-  requestLeaveMode: (nextMode, proceed) => {
-    if (nextMode === "exam") proceed();
-    else exam.requestLeave(proceed);
-  }
-});
+const layout = createLayoutUi({ dom, course, preferences, cardHost, refreshStudy, dispatchView });
 const parked = createParkedScreen({ dom, course, store: studyStore, cardHost, dispatchView });
 const progress = createProgressScreen({
   dom,
@@ -210,20 +193,7 @@ const progress = createProgressScreen({
   dispatchView
 });
 const settings = createSettingsScreen({ dom, store, loader, sync, preferences, cardHost, reloadPage, refreshStudy });
-const devices = createDevicesUi({
-  dom,
-  device,
-  store,
-  sync,
-  notice,
-  pageUrl,
-  reloadPage,
-  refreshStudy,
-  dispatchView,
-  requestLeaveExam: proceed => {
-    exam.requestLeave(proceed);
-  }
-});
+const devices = createDevicesUi({ dom, device, store, sync, notice, pageUrl, reloadPage, refreshStudy, dispatchView });
 const tour = createTourUi({
   dom,
   course,
@@ -268,7 +238,6 @@ mountStudyEvents({
   }
 });
 parked.bindEvents();
-exam.bindEvents();
 progress.bindEvents();
 layout.bindNavigationEvents();
 settings.bindEvents();

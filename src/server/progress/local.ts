@@ -5,7 +5,7 @@ import { createProgressProxy, type Upstream } from "./proxy.ts";
 
 /** Hands upstream calls straight to `handleProgress`, in place of the Lambda invocation. */
 export function createInProcessUpstream(store: ProgressStore): Upstream {
-  return ({ method, query, headers, body, allowExams, signal }) =>
+  return ({ method, query, headers, body, signal }) =>
     handleProgress(
       new Request(`https://progress.invalid${progressApiPath}?${query}`, {
         method,
@@ -13,9 +13,7 @@ export function createInProcessUpstream(store: ProgressStore): Upstream {
         ...(body !== undefined && { body }),
         signal
       }),
-      store,
-      undefined,
-      { allowExams: allowExams ?? true }
+      store
     );
 }
 

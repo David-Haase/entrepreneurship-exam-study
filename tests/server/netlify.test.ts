@@ -145,8 +145,6 @@ test("Netlify and Lambda serve a migrated resume link and drop the Lambda's extr
   assert.ok(event);
   assert.equal(event.rawPath, "/api/progress");
   assert.equal(event.rawQueryString, new URLSearchParams({ bank: bankId }).toString());
-  assert.equal(event.readVersion, currentProgressVersion);
-  assert.equal(event.writeVersion, undefined);
   assert.deepEqual(event.headers, { Authorization: `Bearer ${sha256(`study-progress-v2:${key}`)}` });
   assert.equal(event.body, undefined);
 });
@@ -167,8 +165,8 @@ test("Netlify and Lambda let exactly one of two concurrent saves win", async t =
   assert.deepEqual(JSON.parse(bucket.objects.get(objectKey)?.body ?? ""), latest);
   const save = lambda.events.find(event => event.requestContext.http.method === "PUT");
   assert.ok(save);
-  assert.equal(save.writeVersion, currentProgressVersion);
-  assert.equal(save.writeBankRevision, bankRevision);
+  assert.equal(save.progressVersion, currentProgressVersion);
+  assert.equal(save.bankRevision, bankRevision);
   assert.deepEqual(save.headers, {
     Authorization: `Bearer ${sha256(`study-progress-v2:${key}`)}`,
     "Content-Type": "application/json"

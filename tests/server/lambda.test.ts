@@ -4,21 +4,22 @@ import test from "node:test";
 import { S3Client } from "@aws-sdk/client-s3";
 import { handler as lambdaProgress } from "../../aws/progress.ts";
 import type { LambdaProgressEvent } from "../../src/server/progress/lambda-transport.ts";
-import { progressObjectKey } from "../../src/server/progress/s3-store.ts";
 import { currentBank, currentProgressVersion } from "../../src/shared/progress.ts";
-import { bank, mockS3Bucket, sha256, useEnvironment } from "./support.ts";
+import { bank } from "./support.ts";
 
-test("an older Netlify deploy cannot write to the current Lambda", async t => {
+test("an older Netlify deploy can neither read nor write through the current Lambda", async t => {
   const s3 = t.mock.method(S3Client.prototype, "send", () => Promise.reject(new Error("Unexpected bucket access")));
-  const result = await lambdaProgress({
-    rawPath: "/api/progress",
-    rawQueryString: new URLSearchParams({ bank }).toString(),
-    requestContext: { http: { method: "PUT" } },
-    headers: { Authorization: `Bearer ${"a".repeat(64)}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ revision: 0, records: {} })
-  });
-  assert.equal(result.statusCode, 410);
-  assert.deepEqual(JSON.parse(result.body), { error: "reload_after_bank_update" });
+  for (const method of ["GET", "PUT"]) {
+    const result = await lambdaProgress({
+      rawPath: "/api/progress",
+      rawQueryString: new URLSearchParams({ bank }).toString(),
+      requestContext: { http: { method } },
+      headers: { Authorization: `Bearer ${"a".repeat(64)}`, "Content-Type": "application/json" },
+      ...(method === "PUT" && { body: JSON.stringify({ revision: 0, records: {} }) })
+    });
+    assert.equal(result.statusCode, 410);
+    assert.deepEqual(JSON.parse(result.body), { error: "reload_after_bank_update" });
+  }
   assert.equal(s3.mock.callCount(), 0);
 });
 
@@ -29,8 +30,8 @@ test("Lambda bounds requests and only accepts the progress route", async t => {
   const event: LambdaProgressEvent = {
     rawPath: "/api/progress",
     rawQueryString: new URLSearchParams({ bank }).toString(),
-    writeVersion: currentProgressVersion,
-    writeBankRevision: currentBank.revision,
+    progressVersion: currentProgressVersion,
+    bankRevision: currentBank.revision,
     requestContext: { http: { method: "PUT" } },
     headers: { Authorization: `Bearer ${"a".repeat(64)}`, "Content-Type": "application/json" }
   };
@@ -61,51 +62,4 @@ test("Lambda bounds requests and only accepts the progress route", async t => {
     assert.deepEqual(JSON.parse(rejected.body), { error: "progress_too_large" });
   }
   assert.equal(s3.mock.callCount(), 0);
-});
-
-test("an older Netlify deploy reading a profile with exams receives 410 from Lambda while v8 reads succeed", async t => {
-  useEnvironment(t, { ESHIP_S3_BUCKET: "test-bucket" });
-  const bucket = mockS3Bucket(t);
-  const key = "a".repeat(64);
-  const objectKey = progressObjectKey(sha256(key), bank);
-  const baseEvent: LambdaProgressEvent = {
-    rawPath: "/api/progress",
-    rawQueryString: new URLSearchParams({ bank }).toString(),
-    requestContext: { http: { method: "GET" } },
-    headers: { Authorization: `Bearer ${key}` }
-  };
-
-  // Without exams, older deploys (no readVersion) still read 200 unchanged.
-  const withoutExams = { revision: 1, records: {} };
-  bucket.objects.set(objectKey, { etag: "1", body: JSON.stringify(withoutExams) });
-  const oldPlain = await lambdaProgress(baseEvent);
-  assert.equal(oldPlain.statusCode, 200);
-  assert.deepEqual(JSON.parse(oldPlain.body), withoutExams);
-
-  // Once the profile stores exams, older deploys get 410 reload_after_bank_update while current v8 reads succeed.
-  const withExams = {
-    revision: 2,
-    records: {},
-    exams: [
-      {
-        id: "exam-1",
-        completedAt: 1000,
-        durationSec: 900,
-        elapsedSec: 300,
-        score: 1,
-        total: 1,
-        label: "Exam 1",
-        variantMode: "original",
-        items: [{ id: "Q1", signature: "sig", sample: 0, optionOrder: [0, 1, 2, 3], selected: 0, correct: true }]
-      }
-    ]
-  };
-  bucket.objects.set(objectKey, { etag: "2", body: JSON.stringify(withExams) });
-  const oldWithExams = await lambdaProgress(baseEvent);
-  assert.equal(oldWithExams.statusCode, 410);
-  assert.deepEqual(JSON.parse(oldWithExams.body), { error: "reload_after_bank_update" });
-
-  const currentWithExams = await lambdaProgress({ ...baseEvent, readVersion: currentProgressVersion });
-  assert.equal(currentWithExams.statusCode, 200);
-  assert.deepEqual(JSON.parse(currentWithExams.body), withExams);
 });
