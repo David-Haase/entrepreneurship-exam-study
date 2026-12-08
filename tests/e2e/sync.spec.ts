@@ -42,6 +42,7 @@ async function answerParkAndConfigureSettings(page: Page) {
   await page.locator("#review-days").fill("5");
   await page.getByRole("button", { name: "Save review schedule" }).click();
   await expect(page.locator("#review-settings-status")).toHaveText("Review schedule saved.");
+  await page.getByLabel("Start with sample").selectOption("3");
   await page.getByLabel("Rotate question samples").uncheck();
   await expect(page.locator("#sync-status")).toHaveText("Progress synced.");
   return { answered, parked };
@@ -67,6 +68,8 @@ async function expectRestoredBrowser(
   await expect(page.getByLabel("After a correct answer")).toHaveValue("fixed");
   await expect(page.locator("#review-days")).toHaveValue("5");
   await expect(page.getByLabel("Rotate question samples")).not.toBeChecked();
+  await expect(page.getByLabel("Start with sample")).toHaveValue("3");
+  await expect(page.getByLabel("Start with sample")).toBeDisabled();
 }
 
 async function expectSyncedServerState(
@@ -82,15 +85,11 @@ async function expectSyncedServerState(
         [ids.parkedId]: { record: { parked: true } }
       },
       reviewSettings: { mode: "fixed", days: 5, retry: true },
-      sampling: { sampling: { enabled: false }, examSamples: { enabled: true } }
+      sampling: { sampling: { enabled: false }, examSamples: { enabled: true }, startSample: { number: 3 } }
     });
 }
 
-test("sync uses v7 authorized GET/PUT without generation and restores records and settings in another browser", async ({
-  page,
-  browser,
-  request
-}) => {
+test("authorized sync restores records and settings in another browser", async ({ page, browser, request }) => {
   const total = (await studyData()).defaultQuestionCount;
   const calls: Request[] = [];
   page.on("request", call => {

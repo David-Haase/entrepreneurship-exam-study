@@ -787,9 +787,13 @@
                       />
                       Include past-exam questions</label
                     >
+                    <div class="field">
+                      <label for="sample-start">Start with sample</label>
+                      <select id="sample-start" aria-describedby="sample-settings-note" disabled></select>
+                    </div>
                     <p id="sample-settings-note" class="settings-note">
-                      Eligible questions start with the original wording. A correct answer unlocks the next sample. Both
-                      preferences sync with your resume link.
+                      A correct answer advances to the next sample. Questions with fewer samples start at their last
+                      one. These settings sync with your resume link.
                     </p>
                   </div>
                 </div>
@@ -980,8 +984,8 @@
         hidden
       >
         <p class="tour-prompt">
-          Some cards have three versions. You start with Sample 1/3 and move on after a correct answer. Missed and
-          slide-assisted attempts keep the same sample.
+          Some cards have multiple versions. By default, you start with Sample 1 and move on after a correct answer.
+          Missed and slide-assisted attempts keep the same sample.
         </p>
         <div class="tour-example" role="status" aria-atomic="true">
           <div class="tour-sample-labels">

@@ -59,7 +59,7 @@ export interface CourseMeta {
   readonly explanationOverrides?: Readonly<Record<string, ExplanationOverride>>;
   readonly tour: {
     /** A bank question with scenario variants. */
-    readonly sampleQuestionId: string;
+    readonly sampleQuestionId?: string;
     /** The slide behind "Try expanding a slide": `slides/<deck>.pdf#page=<n>` and its title. */
     readonly slide: { readonly href: string; readonly title: string };
     /** The interactive practice question shown in the first step of the quick tour. */
@@ -130,7 +130,7 @@ export const decodeCourseMeta: Decoder<CourseMeta> = object(
     ),
     tour: object(
       {
-        sampleQuestionId: nonEmptyText,
+        sampleQuestionId: optional(nonEmptyText),
         slide: object(
           {
             href: refine(

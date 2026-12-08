@@ -269,22 +269,25 @@ function eligibleForSamples(question: Question | undefined): boolean {
 }
 
 const isAnswerIndex = (value: unknown): value is number => isInteger(value) && value >= 0 && value < 4;
+const isSampleId = (value: unknown, index: number): value is ScenarioSample["id"] => value === `v${String(index + 2)}`;
 
 function decodeSample(value: unknown, index: number): ScenarioSample | null {
   if (!isObject(value) || Object.keys(value).length !== 5) return null;
   const { id, stem, explanation, options, answer } = value;
-  const expectedId = index === 0 ? "v2" : "v3";
   const texts = nonEmpty(stem) && nonEmpty(explanation) && isArrayOf(options, nonEmpty) && options.length === 4;
-  return id === expectedId && texts && isAnswerIndex(answer)
-    ? { id: expectedId, stem, explanation, options, answer }
-    : null;
+  return isSampleId(id, index) && texts && isAnswerIndex(answer) ? { id, stem, explanation, options, answer } : null;
 }
 
 function decodeSamples(id: string, value: unknown, question: Question | undefined): Result<readonly ScenarioSample[]> {
   if (!eligibleForSamples(question)) return invalid(`${id} is ineligible for scenario samples.`, id);
-  const samples = Array.isArray(value) && value.length === 2 ? value.map(decodeSample) : [];
-  const [second, third] = samples;
-  return second && third ? ok([second, third]) : invalid(`${id} needs complete v2 and v3 samples.`, id);
+  if (!Array.isArray(value) || !value.length) return invalid(`${id} needs at least one scenario sample.`, id);
+  const samples: ScenarioSample[] = [];
+  for (const [index, raw] of value.entries()) {
+    const sample = decodeSample(raw, index);
+    if (!sample) return invalid(`${id} needs a complete v${String(index + 2)} sample.`, id);
+    samples.push(sample);
+  }
+  return ok(samples);
 }
 
 export function decodeVariants(value: unknown, bank: Bank): Result<Variants> {

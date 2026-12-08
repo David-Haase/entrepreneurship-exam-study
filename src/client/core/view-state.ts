@@ -90,7 +90,8 @@ function decodeSessionItem(value: unknown): SessionItem | null {
   const item: SessionItem = { id: value["id"], retry: value["retry"] };
   const valid = [
     optionalField(item, "optionOrder", value["optionOrder"], isIndexList),
-    optionalField(item, "sampleNumber", value["sampleNumber"], isInteger)
+    optionalField(item, "sampleNumber", value["sampleNumber"], isInteger),
+    optionalField(item, "sampleStart", value["sampleStart"], isCount)
   ];
   return valid.every(Boolean) ? item : null;
 }

@@ -133,9 +133,16 @@ test("backup import keeps a valid settings section when the other would make syn
   const sampling = { sampling: { enabled: false, updatedAt: 11 }, examSamples: { enabled: true, updatedAt: 0 } };
   const records = { Q1: { signature: "v1", record: { parked: true } } };
   const backup = { schemaVersion: 1, bank: testBank.id, records };
+  const doc = { revision: 1, records, sampling };
+  assert.equal(decodeProgressDocument(doc).ok, true);
+  assert.equal(
+    decodeProgressDocument({ ...doc, sampling: { ...sampling, startSample: { number: 12, updatedAt: 13 } } }).ok,
+    true
+  );
   for (const [invalidSettings, recoveredSettings] of [
     [{ reviewSettings: { ...reviewSettings, updatedAt: 0 }, sampling }, { sampling }],
-    [{ reviewSettings, sampling: { sampling: sampling.sampling } }, { reviewSettings }]
+    [{ reviewSettings, sampling: { sampling: sampling.sampling } }, { reviewSettings }],
+    [{ reviewSettings, sampling: { ...sampling, startSample: { number: 0, updatedAt: 13 } } }, { reviewSettings }]
   ]) {
     assert.equal(decodeProgressDocument({ revision: 1, records, ...invalidSettings }).ok, false);
     assert.deepEqual(decodeProgressFile({ ...backup, ...invalidSettings }, testBank.id), {
@@ -244,14 +251,17 @@ test("bank problems keep the messages the import shows", () => {
     assert.deepEqual(decodeBank(value), { ok: false, error: { kind: "shape", path: "", message } });
 });
 
-test("scenario samples need exactly v2 and v3 for an eligible graded question", () => {
+test("eligible cards accept different numbers of consecutively numbered samples", () => {
   const sample = (id: string) => ({ id, stem: "S", explanation: "E", options: ["a", "b", "c", "d"], answer: 1 });
-  const good = decodeVariants({ Q1: [sample("v2"), sample("v3")] }, testBank);
-  assert.ok(good.ok);
-  assert.equal(good.value.get("Q1")?.length, 2);
-  assert.deepEqual(decodeVariants({ Q1: [sample("v2")] }, testBank), {
+  for (const count of [1, 2, 4, 11]) {
+    const samples = Array.from({ length: count }, (_, index) => sample(`v${String(index + 2)}`));
+    const valid = decodeVariants({ Q1: samples }, testBank);
+    assert.ok(valid.ok);
+    assert.deepEqual(valid.value.get("Q1"), samples);
+  }
+  assert.deepEqual(decodeVariants({ Q1: [sample("v2"), sample("v4")] }, testBank), {
     ok: false,
-    error: { kind: "shape", path: "Q1", message: "Q1 needs complete v2 and v3 samples." }
+    error: { kind: "shape", path: "Q1", message: "Q1 needs a complete v3 sample." }
   });
   assert.deepEqual(decodeVariants({ Q9: [sample("v2"), sample("v3")] }, testBank), {
     ok: false,

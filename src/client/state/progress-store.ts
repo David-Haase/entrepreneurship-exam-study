@@ -1,5 +1,8 @@
+import { isCount } from "../../shared/decode.ts";
 import type { ExamAttempt } from "../../shared/exams.ts";
+import type { SamplingToggle } from "../../shared/progress.ts";
 import { createBankIndex, noVariants, type BankIndex, type BankSource, type CourseBank } from "../core/bank.ts";
+import { maximumSampleCount } from "../core/card.ts";
 import { bankIdentity } from "../core/fingerprint.ts";
 import {
   decodeProgressFile,
@@ -61,7 +64,8 @@ export type ImportResult =
   { readonly kind: "wrong-file" } | { readonly kind: "stale" } | ({ readonly kind: "merged" } & MergeSummary);
 
 export type ReviewSettingsResult = "saved" | "stale" | "invalid";
-export type SamplingResult = "saved" | "stale" | "unavailable";
+export type SamplingResult = "saved" | "stale" | "unavailable" | "invalid";
+type SamplingChoice = [name: SamplingToggle, enabled: boolean] | [name: "startSample", sample: number];
 
 export interface ProgressStore {
   bank(): BankIndex | null;
@@ -80,7 +84,7 @@ export interface ProgressStore {
   exportProgress(): ProgressFile | null;
   importProgress(value: unknown): ImportResult;
   saveReviewSettings(choice: Omit<ReviewSettings, "updatedAt">): ReviewSettingsResult;
-  setSampling(name: keyof SamplingPreferences, enabled: boolean): SamplingResult;
+  setSampling(...choice: SamplingChoice): SamplingResult;
   /** Saves a completed exam and returns whether this browser stored it. */
   recordExam(attempt: ExamAttempt): boolean;
 }
@@ -299,12 +303,17 @@ function saveReviewSettings(store: Store, choice: Omit<ReviewSettings, "updatedA
   return "saved";
 }
 
-function setSampling(store: Store, name: keyof SamplingPreferences, enabled: boolean): SamplingResult {
+function setSampling(store: Store, [name, value]: SamplingChoice): SamplingResult {
   const target = reconcileActive(store);
   if (!target?.bank.variants.size) return "unavailable";
   if (target.stale) return "stale";
-  const updatedAt = nextStamp(store.deps.clock.now(), target.sampling[name].updatedAt);
-  storeSidecars(store, target, { sampling: { [name]: { enabled, updatedAt } }, exams: [] });
+  const updatedAt = nextStamp(store.deps.clock.now(), target.sampling[name]?.updatedAt);
+  if (name === "startSample" && (!isCount(value) || value < 1 || value > maximumSampleCount(target.bank.variants))) {
+    return "invalid";
+  }
+  const sampling =
+    name === "startSample" ? { startSample: { number: value, updatedAt } } : { [name]: { enabled: value, updatedAt } };
+  storeSidecars(store, target, { sampling, exams: [] });
   return "saved";
 }
 
@@ -352,7 +361,7 @@ function createProgressOperations(store: Store): ProgressStore {
     },
     importProgress: value => importProgress(store, value),
     saveReviewSettings: choice => saveReviewSettings(store, choice),
-    setSampling: (name, enabled) => setSampling(store, name, enabled),
+    setSampling: (...choice) => setSampling(store, choice),
     recordExam: attempt => recordExam(store, attempt)
   };
 }

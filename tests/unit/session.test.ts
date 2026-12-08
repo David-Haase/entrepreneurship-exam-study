@@ -294,3 +294,25 @@ test("preparePreviewStudy builds a deterministic fixed demo session without rand
   assert.equal(preview.session.items.length, 1);
   assert.deepEqual(preview.session.items[0]?.optionOrder, [0, 1, 2, 3]);
 });
+
+test("restoring feedback skips a sample that was removed from the course", () => {
+  const bank = {
+    ...indexOf({ schemaVersion: 1, id: "shorter-bank", questions: [question("Q1"), question("Q2")] }),
+    variants: new Map<string, readonly ScenarioSample[]>([
+      ["Q1", [{ id: "v2", stem: "V2 stem", explanation: "V2 exp", options: ["A", "B", "C", "D"], answer: 1 }]]
+    ])
+  };
+  const sampling = defaultSamplingPreferences();
+  const study = makeStudy();
+  const order = { questionOrder: "slide", random: () => 0.2, sampling } as const;
+  const session = startPracticeSession(study, bank, order);
+  session.feedback = { title: "Correct", sample: 3 };
+  const card = prepareStudy(study, bank, {
+    ...order,
+    reviewsPaused: false,
+    env: { ...draftEnv, random: order.random },
+    preview: false
+  });
+  assert.equal(card?.canonical.id, "Q2");
+  assert.equal(session.feedback, null);
+});

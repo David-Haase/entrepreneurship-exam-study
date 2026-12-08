@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, type APIRequestContext, type Download, type Locator, type Page, type Request } from "@playwright/test";
+import { currentProgressVersion, type SamplingPreferences } from "../../src/shared/progress.ts";
 import { baseUrl } from "./base-url.ts";
 
 export const ORIGIN = new URL(baseUrl).origin;
@@ -30,10 +31,7 @@ export interface ServerProgress {
   revision: number;
   records: Record<string, { signature: string; record: Record<string, unknown> }>;
   reviewSettings?: { mode: string; days: number; retry: boolean; updatedAt: number };
-  sampling?: {
-    sampling: { enabled: boolean; updatedAt: number };
-    examSamples: { enabled: boolean; updatedAt: number };
-  };
+  sampling?: SamplingPreferences;
   exams?: readonly unknown[];
 }
 
@@ -60,7 +58,7 @@ export async function readServerProgress(
     params: {
       bank: bank.id,
       bankRevision: requireValue(bank.revision, "bank revision"),
-      progressVersion: "8"
+      progressVersion: currentProgressVersion
     },
     headers: { Authorization: `Bearer ${key}` }
   });
@@ -82,7 +80,7 @@ export async function verifyProgressRequest(
   expect(Object.fromEntries(url.searchParams)).toEqual({
     bank: bank.id,
     bankRevision: revision,
-    progressVersion: "8"
+    progressVersion: currentProgressVersion
   });
   const headers = await request.allHeaders();
   expect(headers.authorization).toBe(`Bearer ${key}`);

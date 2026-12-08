@@ -196,7 +196,10 @@ function overrideProblems({ bank, meta }: Course): string[] {
 function tourProblems({ bank, variants, meta }: Course, isFile: (file: string) => boolean): string[] {
   const { sampleQuestionId, slide } = meta.tour;
   const problems: string[] = [];
-  if (!bank.questions.some(question => question.id === sampleQuestionId) || !variants.has(sampleQuestionId))
+  if (
+    sampleQuestionId !== undefined &&
+    (!bank.questions.some(question => question.id === sampleQuestionId) || !variants.has(sampleQuestionId))
+  )
     problems.push(`course.json tour: ${sampleQuestionId} is no bank question with scenario variants`);
   const preview = slide.href.replace(/^slides\/([A-Za-z0-9_-]+)\.pdf#page=(\d+)$/, "slide-previews/$1-$2.webp");
   if (!isFile(preview)) problems.push(`course.json tour: missing slide preview ${preview}`);

@@ -178,6 +178,24 @@ test("the later sampling choice wins, and at the same time turning it off wins",
   assert.equal(mergeSamplingPreferences(current, { sampling: { enabled: false, updatedAt: 0 } }).changed, false);
 });
 
+test("a starting sample syncs independently of the rotation switch, including a reset to Sample 1", () => {
+  const startSample = { number: 12, updatedAt: 10 };
+  const chosen = mergeSamplingPreferences(defaultSamplingPreferences(), { startSample }).value;
+  assert.deepEqual(progressSnapshot({ ...data({}), sampling: chosen }, bank).sampling?.startSample, startSample);
+
+  const sampling = { enabled: false, updatedAt: 11 };
+  const paused = mergeSamplingPreferences(chosen, { sampling }).value;
+  assert.deepEqual(paused, { ...chosen, sampling });
+  const reset = { number: 1, updatedAt: 12 };
+  const resetSettings = mergeSamplingPreferences(paused, { startSample: reset }).value;
+  assert.deepEqual(resetSettings, { ...paused, startSample: reset });
+  assert.equal(mergeSamplingPreferences(resetSettings, { startSample }).changed, false);
+  assert.equal(
+    mergeSamplingPreferences(resetSettings, { startSample: { ...startSample, updatedAt: 12 } }).changed,
+    false
+  );
+});
+
 test("normalizing keeps only valid known fields and strips legacy fields", () => {
   assert.deepEqual(
     normalizeProgressRecord({

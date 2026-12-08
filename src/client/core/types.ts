@@ -106,6 +106,7 @@ export interface SessionItem {
   retry: boolean;
   optionOrder?: number[];
   sampleNumber?: number;
+  sampleStart?: number;
 }
 
 export interface Feedback {

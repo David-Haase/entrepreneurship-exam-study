@@ -28,6 +28,8 @@ David chose one live release and stored format so every tab follows the same rul
 
 Stable keys, conditional writes and per-question signatures preserve progress across reloads. A format change uses a one-time migration with writers paused. The app reads the current bank format and offers the original file when an upload cannot be read. The offline converters still recover older uploads and progress exports. [Release and recovery steps](deployment.md) · [Lambda release checks](../tests/server/lambda-bundle.test.ts).
 
+The synced starting sample raised the progress version to 9. An absent choice means Sample 1, so stored progress needs no migration. Roll out Lambda and Netlify together before enabling writes from the new client. If a rollback to v8 is needed after v9 saves, remove `sampling.startSample` from the latest affected documents while writers are paused.
+
 `tum-entrepreneurship-theme-v1` stores explicit theme overrides in localStorage.
 
 ## Study state ownership
