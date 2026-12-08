@@ -12,6 +12,7 @@ import {
 import {
   lectureFilterLabel,
   originFilterLabels,
+  paperDisplayName,
   paperFilterLabel,
   plural,
   type CourseLabels
@@ -72,7 +73,8 @@ export function createExamSetup(deps: SetupDeps): ExamSetup {
   dom["exam-presets"].replaceChildren(
     ...examMinutes.map(minutes => presetButton(dom["exam-presets"].ownerDocument, minutes))
   );
-  dom["exam-latest-papers"].textContent = `(${optionalPapers.join(" & ")})`;
+  dom["exam-latest-papers"].textContent =
+    `(${optionalPapers.map(paper => paperDisplayName(course, paper)).join(" & ")})`;
   dom["exam-presets"].addEventListener("click", event => {
     const button = event.target instanceof Element ? event.target.closest("button[data-minutes]") : null;
     if (button instanceof HTMLButtonElement) update({ minutes: Number(button.dataset["minutes"]) });

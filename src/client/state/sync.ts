@@ -161,10 +161,10 @@ function nextDocumentBody(remote: ProgressDocument, store: SyncDeps["store"]): S
 
 /** Drops the oldest exams until the upload fits the service's body limit, so Study records always sync. */
 function trimToBodyLimit(revision: number, body: SyncUpload): SyncUpload {
-  const exams = body.exams ?? [];
+  const { exams = [], ...rest } = body;
   let fitted = body;
   for (let kept = exams.length; kept > 0 && byteLength({ revision, ...fitted }) > maxProgressBodyBytes; kept -= 1) {
-    fitted = { ...body, exams: exams.slice(0, kept - 1) };
+    fitted = kept > 1 ? { ...rest, exams: exams.slice(0, kept - 1) } : rest;
   }
   return fitted;
 }

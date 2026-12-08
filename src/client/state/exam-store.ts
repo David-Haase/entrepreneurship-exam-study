@@ -98,8 +98,7 @@ function submit(state: State, key: string, examId: string): ExamAttempt | null {
   const bank = store.bank();
   if (exam?.id !== examId || !bank) return null;
   const attempt = gradeExam(exam, bank, clock.now());
-  const recorded = store.recordExam(attempt);
-  state.deps.storageSaved(save(state, key, null) && recorded);
+  state.deps.storageSaved(store.recordExam(attempt) && save(state, key, null));
   sync.queue();
   return attempt;
 }
