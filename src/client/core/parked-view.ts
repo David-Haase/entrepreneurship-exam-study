@@ -71,7 +71,7 @@ function buildParkedEntry(
 }
 
 export function selectParked(
-  bank: Pick<BankIndex, "questions">,
+  bank: Pick<BankIndex, "questions" | "byId">,
   records: ReadonlyRecords,
   options: { readonly course: ParkedCourse; readonly filter: ParkedFilter }
 ): ParkedSelection {
@@ -95,5 +95,7 @@ export function selectParked(
     stem: question.stem,
     meta: `${source} · ${lecture} · ${format}`
   }));
-  return { rows, total, summaryText: parkedSummaryText(rows.length, total) };
+  const hidden = Object.entries(records).filter(([id, record]) => record?.parked && !bank.byId.has(id)).length;
+  const hiddenText = hidden ? ` · ${String(hidden)} more hidden in Settings` : "";
+  return { rows, total, summaryText: parkedSummaryText(rows.length, total) + hiddenText };
 }
