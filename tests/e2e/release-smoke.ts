@@ -34,10 +34,12 @@ async function withProfile<T>(browser: Browser, origin: URL, key: string, exerci
   const context = await browser.newContext({ locale: "en-GB", timezoneId: "Europe/Berlin", serviceWorkers: "block" });
   try {
     await prepareContext(context);
-    await context.route("**/*", route => {
+    await context.route("**/*", async route => {
       const request = route.request();
-      if (new URL(request.url()).origin !== origin.origin || request.redirectedFrom()) return route.abort();
-      return route.continue();
+      if (new URL(request.url()).origin !== origin.origin) return route.abort();
+      const response = await route.fetch({ maxRedirects: 0, timeout: 8000 });
+      if (response.status() >= 300 && response.status() < 400) return route.abort();
+      return route.fulfill({ response });
     });
     const url = new URL(origin);
     url.hash = new URLSearchParams({ pair: key }).toString();
