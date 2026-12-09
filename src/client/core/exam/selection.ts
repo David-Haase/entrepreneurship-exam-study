@@ -62,7 +62,6 @@ export function examQuestionCount(minutes: number): number {
   return Math.max(1, Math.round((minutes * paceQuestions) / paceMinutes));
 }
 
-/** The time the real exam's pace gives a number of questions. */
 export function examMinutesFor(count: number): number {
   return Math.max(1, Math.round((count * paceMinutes) / paceQuestions));
 }
@@ -83,12 +82,17 @@ function inScope(question: Question, config: ExamConfig): boolean {
   );
 }
 
+export function paperQuestions(bank: BankIndex, paper: string): Question[] {
+  return bank.questions
+    .filter(question => question.kind === "original" && question.paper === paper && isExamQuestion(question))
+    .sort((a, b) => String(a.number ?? "").localeCompare(String(b.number ?? ""), undefined, { numeric: true }));
+}
+
 /** One past paper at its full length: it keeps the bank's paper order and its hidden questions. */
 function isWholePaper(bank: BankIndex, config: ExamConfig): boolean {
   const [paper, ...others] = config.papers;
   if (paper === undefined || others.length) return false;
-  const paperSize = bank.questions.filter(q => q.kind === "original" && q.paper === paper && isExamQuestion(q)).length;
-  return examQuestionCount(config.minutes) === paperSize;
+  return examQuestionCount(config.minutes) === paperQuestions(bank, paper).length;
 }
 
 export function examPool(bank: BankIndex, records: ReadonlyRecords, config: ExamConfig, scope: ExamScope): Question[] {

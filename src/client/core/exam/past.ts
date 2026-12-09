@@ -5,6 +5,7 @@ import {
   examItemFor,
   examMinutesFor,
   isExamQuestion,
+  paperQuestions,
   type ExamDraw,
   type ExamScope,
   type OptionOrder
@@ -26,7 +27,7 @@ function paperAge(paper: string): number {
   return match ? Number(match[2]) * 2 + (match[1] === "W" ? 1 : 0) : -1;
 }
 
-/** The papers that can be taken as an exam, newest first. */
+/** Newest first. */
 export function pastExamPapers(bank: BankIndex): string[] {
   const papers = bank.paperValues.filter(paper =>
     bank.questions.some(
@@ -40,20 +41,12 @@ export function excludesHistorical(config: PastExamConfig, scope: ExamScope): bo
   return config.excludeHistorical ?? !scope.historicalIncluded;
 }
 
-/** The questions of one paper in the paper's own order. */
-export function paperQuestions(bank: BankIndex, paper: string): Question[] {
-  return bank.questions
-    .filter(question => question.kind === "original" && question.paper === paper && isExamQuestion(question))
-    .sort((a, b) => String(a.number ?? "").localeCompare(String(b.number ?? ""), undefined, { numeric: true }));
-}
-
 export function pastExamQuestions(bank: BankIndex, config: PastExamConfig, scope: ExamScope): Question[] {
   if (config.paper === null) return [];
   const exclude = excludesHistorical(config, scope);
   return paperQuestions(bank, config.paper).filter(question => !(exclude && scope.historical(question)));
 }
 
-/** One past paper in its own order, with the time the real exam's pace gives its questions. */
 export function createPastExam(bank: BankIndex, config: PastExamConfig, draw: ExamDraw): ActiveExam | null {
   const { paper } = config;
   const questions = pastExamQuestions(bank, config, draw.scope);

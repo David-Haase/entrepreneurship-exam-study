@@ -3,12 +3,11 @@ import type { BankIndex } from "../../core/bank.ts";
 import {
   defaultPastExamConfig,
   excludesHistorical,
-  paperQuestions,
   pastExamPapers,
   pastExamQuestions,
   type PastExamConfig
 } from "../../core/exam/past.ts";
-import { examMinutesFor, optionOrders, type ExamScope } from "../../core/exam/selection.ts";
+import { examMinutesFor, optionOrders, paperQuestions, type ExamScope } from "../../core/exam/selection.ts";
 import { paperFilterLabel, plural, type CourseLabels } from "../../core/labels.ts";
 import type { Dom } from "../dom.ts";
 import type { SetupState } from "./setup.ts";
