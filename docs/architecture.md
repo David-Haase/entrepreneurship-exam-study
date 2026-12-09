@@ -58,7 +58,7 @@ Locally, `npm run dev` and `npm run preview` serve the same content and mount th
 | Card layout, labels or controls                         | The view model in `src/client/core/card-view.ts` and the DOM code in `src/client/ui/study/`.                                           |
 | Study behavior                                          | A command in `src/client/core/study-actions.ts` or `view-actions.ts`. Put scheduling and session rules in their existing core modules. |
 | Progress settings in sync and backups                   | The settings definitions in `src/shared/progress.ts`. Review the release contract before changing saved data.                          |
-| Browser preferences such as question order or shortcuts | The typed preferences in `src/client/state/preferences.ts`.                                                                            |
+| Profile preferences such as question order or shortcuts | The client store in `src/client/state/preferences.ts` and the wire schema in `src/shared/preferences.ts`.                              |
 | A slide reference                                       | `src/shared/reference-slide.ts` owns the selection order. The browser resolves links and the generator validates PDFs.                 |
 | Exam mode                                               | Rules in `core/exam/`, active exam in `state/exam-store.ts`, screens in `ui/exam/` and `ui/progress/`, history in `shared/exams.ts`.   |
 
@@ -67,6 +67,8 @@ Locally, `npm run dev` and `npm run preview` serve the same content and mount th
 `main.ts` wires a study controller to the progress store and the screen renderer. The controller applies study and navigation commands, prepares the session and requests its save through the store. Only the controller receives the study session's edit capability. Screens can read the model and send commands. The renderer receives a prepared frame and owns DOM updates and focus.
 
 The progress store merges and saves records independently of the renderer. A sync response can update stats in place so the current card and response draft stay on screen. Full preparation runs on a transition or when the screen needs to be drawn again. The Quick Tour displays a separate preview session.
+
+The preference store owns local settings by resume profile. Sync stores them on the course bank's document, even when the learner uses an imported bank. Review schedules, scenario samples and records retain their existing bank scope.
 
 ## Layer rules
 

@@ -22,7 +22,8 @@ import {
   studyData,
   switchMode,
   test,
-  type Page
+  type Page,
+  savedPreference
 } from "./fixtures.ts";
 
 async function expectFreshSession(page: Page, total: number) {
@@ -75,7 +76,7 @@ async function studyCorrectAndIncorrect(page: Page, total: number) {
   await page.getByRole("button", { name: "Show sources" }).click();
   await expect(page.getByRole("button", { name: "Hide sources" })).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#lecture-source a")).toHaveAttribute("href", /^slides\/L\d+\.pdf#page=\d+$/);
-  await expect.poll(() => page.evaluate(key => localStorage.getItem(key), KEYS.sources)).toBe("true");
+  await expect.poll(() => savedPreference(page, "sourcesOpen")).toBe(true);
 
   const secondFirstPos = await expectIncorrectFeedback(page, first.id);
   return { first, firstPositions: [firstOrder[0], secondFirstPos] };
@@ -199,7 +200,7 @@ async function expectShortcutsDisabledPersists(page: Page, blockedId: string) {
   const toggle = page.getByLabel("Enable study keyboard shortcuts");
   await expect(toggle).toBeChecked();
   await toggle.uncheck();
-  expect(await page.evaluate(key => localStorage.getItem(key), KEYS.shortcuts)).toBe("false");
+  await expect.poll(() => savedPreference(page, "shortcuts")).toBe(false);
 
   await switchMode(page, "practice");
   expect(await countShortcutAttributes(page)).toBe(0);

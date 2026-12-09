@@ -1,6 +1,8 @@
+import type { QuestionOrder } from "../../shared/preferences.ts";
 import type { ReviewSettings, SamplingPreference, SamplingPreferences } from "../../shared/progress.ts";
 import type { TranscriptRange } from "../../shared/transcript.ts";
 
+export { chartViews, questionOrders, type ChartView, type QuestionOrder } from "../../shared/preferences.ts";
 export type { ReviewSettings, SamplingPreference, SamplingPreferences };
 
 export type Random = () => number;
@@ -9,10 +11,6 @@ export const questionKinds = ["original", "generated", "lecture", "recording"] a
 export type QuestionKind = (typeof questionKinds)[number];
 export const modes = ["practice", "exam", "parked", "history", "settings"] as const;
 export type Mode = (typeof modes)[number];
-export const chartViews = ["today", "week", "activity", "exams"] as const;
-export type ChartView = (typeof chartViews)[number];
-export const questionOrders = ["slide", "shuffle", "random"] as const;
-export type QuestionOrder = (typeof questionOrders)[number];
 export type HistorySort = "recent" | "most-attempts" | "fewest-attempts" | "accuracy" | "due" | "lecture";
 export type ParkedSort = "recent" | "oldest" | "lecture" | "attempts";
 export type ReviewResult = "correct" | "incorrect" | "needs-review" | "self-assessed" | "assisted";

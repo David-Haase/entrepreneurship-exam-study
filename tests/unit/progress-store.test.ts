@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { noVariants } from "../../src/client/core/bank.ts";
-import { createPreferences } from "../../src/client/state/preferences.ts";
 import { createProgressStore } from "../../src/client/state/progress-store.ts";
 import { classifyStorageChange, storageKeys } from "../../src/client/state/storage-keys.ts";
-import { course, indexOf, memoryStorage, settle, testBank } from "./fakes.ts";
+import { course, indexOf, memoryStorage, settle, testBank, testPreferences } from "./fakes.ts";
 
 const deviceKey = "a".repeat(64);
 const keys = storageKeys("unit", testBank.id);
@@ -13,12 +12,14 @@ const profile = keys.profile(deviceKey, testBank.id);
 function setup() {
   const { local, session, storage } = memoryStorage();
   const events: string[] = [];
+  const preferences = testPreferences(storage, deviceKey, keys);
   const { store, studySession } = createProgressStore({
     storage,
     keys,
     device: { key: () => deviceKey },
     course,
     clock: { now: () => 1_000 },
+    preferences,
     storedCustomBank: () => null,
     report: error => {
       throw error;
@@ -34,7 +35,7 @@ function setup() {
   const configure = () => {
     store.configure({ bank: testBank, custom: false, variants: noVariants });
   };
-  return { local, session, store, studySession, events, configure };
+  return { local, session, store, studySession, events, configure, preferences };
 }
 
 const signature = (id: string) => indexOf().signatures[id] ?? "";
@@ -134,19 +135,36 @@ test("a realistic previous-version localStorage payload upgrades cleanly without
   assert.equal(upgraded.records["Q2"], undefined);
 });
 
-test("questionOrder is persisted in Preferences and routed on cross-tab storage events", () => {
-  const { local } = memoryStorage();
-  const prefs = createPreferences(local, keys);
-  assert.equal(prefs.get("questionOrder"), "slide");
-  prefs.set("questionOrder", "shuffle");
-  assert.equal(local.items.get(keys.preferences.questionOrder), "shuffle");
-  assert.equal(createPreferences(local, keys).get("questionOrder"), "shuffle");
-  assert.deepEqual(classifyStorageChange(keys, keys.preferences.questionOrder, profile), {
-    kind: "preference",
-    name: "questionOrder"
+test("preferences are scoped to a resume link and routed on cross-tab storage events", () => {
+  const { storage } = memoryStorage();
+  const first = testPreferences(storage, deviceKey, keys);
+  const second = testPreferences(storage, deviceKey, keys);
+  const different = testPreferences(storage, "b".repeat(64), keys);
+  assert.equal(first.get("questionOrder"), "slide");
+  first.set("questionOrder", "shuffle");
+  second.reconcile();
+  assert.equal(second.get("questionOrder"), "shuffle");
+  assert.equal(different.get("questionOrder"), "slide");
+  assert.deepEqual(classifyStorageChange(keys, keys.profilePreferences(deviceKey), profile, deviceKey), {
+    kind: "preferences"
   });
-  prefs.receive("questionOrder", "slide");
-  assert.equal(prefs.get("questionOrder"), "slide");
+});
+
+test("progress backups round-trip profile preferences, including explicit defaults", () => {
+  const first = setup();
+  first.configure();
+  first.preferences.set("theme", "dark");
+  first.preferences.set("includeHistorical", true);
+  first.preferences.set("includeHistorical", false);
+  const backup = first.store.exportProgress();
+  assert.ok(backup);
+  assert.deepEqual(backup.preferences?.includeHistorical, { value: false, updatedAt: 1_001 });
+
+  const other = setup();
+  other.configure();
+  assert.equal(other.store.importProgress(backup).kind, "merged");
+  assert.equal(other.preferences.get("theme"), "dark");
+  assert.deepEqual(other.store.exportProgress()?.preferences, backup.preferences);
 });
 
 test("a save first merges what another tab stored, so neither tab's answer is lost", async () => {

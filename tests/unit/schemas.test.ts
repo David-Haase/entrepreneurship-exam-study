@@ -141,6 +141,7 @@ test("backup import keeps a valid settings section when the other would make syn
   );
   for (const [invalidSettings, recoveredSettings] of [
     [{ reviewSettings: { ...reviewSettings, updatedAt: 0 }, sampling }, { sampling }],
+    [{ preferences: { includeHistorical: { value: "false", updatedAt: 3 } }, sampling }, { sampling }],
     [{ reviewSettings, sampling: { sampling: sampling.sampling } }, { reviewSettings }],
     [{ reviewSettings, sampling: { ...sampling, startSample: { number: 0, updatedAt: 13 } } }, { reviewSettings }]
   ]) {

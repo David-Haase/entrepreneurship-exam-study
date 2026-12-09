@@ -17,20 +17,24 @@ const escapeHtml = (text: string) =>
 
 // HTML escaping does not escape JavaScript inside a script element.
 function scriptStringSafe(text: string): string {
-  if (!/^[\w-]+$/.test(text)) throw new Error(`index.html: "${text}" is not safe to place inside a script string`);
+  if (!/^[\w-]+\/?$/.test(text)) throw new Error(`index.html: "${text}" is not safe to place inside a script string`);
   return text;
 }
 
-const htmlPlaceholders = (meta: CourseMeta) =>
-  new Map([
+const htmlPlaceholders = (meta: CourseMeta) => {
+  const keys = storageKeys(meta.id, "");
+  return new Map([
     ["title", meta.title],
-    ["themeStorageKey", scriptStringSafe(storageKeys(meta.id, "").preferences.theme)],
+    ["themeStorageKey", scriptStringSafe(keys.legacyPreferences.theme)],
+    ["deviceStorageKey", scriptStringSafe(keys.device)],
+    ["preferencesStoragePrefix", scriptStringSafe(keys.preferencesPrefix)],
     // Layout writes the same caption once the bank is configured.
     [
       "examCaption",
       meta.examDate === null ? "Lecture and exam practice" : `Exam ${dayFormatter.format(calendarDate(meta.examDate))}`
     ]
   ]);
+};
 
 /** Netlify advertises byte ranges on every static file, including HEAD responses; Vite's static server only does so on GET. */
 const acceptRanges: Connect.NextHandleFunction = (_request, response, next) => {

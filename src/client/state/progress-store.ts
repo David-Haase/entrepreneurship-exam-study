@@ -34,6 +34,7 @@ import {
   type StoredRead
 } from "./local-progress.ts";
 import type { BrowserStorage, Clock } from "./ports.ts";
+import type { Preferences } from "./preferences.ts";
 import { createSaveQueue, type SaveQueue } from "./save-queue.ts";
 import type { StorageKeys } from "./storage-keys.ts";
 
@@ -50,6 +51,7 @@ export interface ProgressStoreDeps {
   readonly keys: StorageKeys;
   readonly device: { key(): string };
   readonly course: CourseBank;
+  readonly preferences: Pick<Preferences, "merge" | "reconcile" | "snapshot">;
   readonly clock: Pick<Clock, "now">;
   storedCustomBank(): Bank | null;
   readonly report: (error: unknown) => void;
@@ -110,13 +112,6 @@ function commit(target: Active, incoming: IncomingProgress): MergeResult {
   target.exams = result.data.exams;
   return result;
 }
-
-const summary = ({ changed, matched, settingsChanged, examsAdded }: MergeResult): MergeSummary => ({
-  changed,
-  matched,
-  settingsChanged,
-  examsAdded
-});
 
 interface Store {
   readonly deps: ProgressStoreDeps;
@@ -263,13 +258,18 @@ function reconcile(store: Store): ReconcileResult {
   return outcome === "merged" || sidecarsChanged ? "merged" : "same";
 }
 
-function mergeRemote(store: Store, remote: RemoteProgress): MergeSummary {
+function mergeRemote(store: Store, remote: RemoteProgress, preferences?: RemoteProgress["preferences"]): MergeSummary {
   const target = store.active;
   if (!target || target.stale === "bank-recovery") return unchanged;
-  const result = commit(target, snapshotToIncoming(remote, target.bank));
-  if (result.samplingChanged || result.examsAdded > 0) storeSidecars(store, target);
-  if (result.changed) save(store, "progress");
-  return summary(result);
+  const { samplingChanged, examsAdded, changed, matched, settingsChanged } = commit(
+    target,
+    snapshotToIncoming(remote, target.bank)
+  );
+  if (samplingChanged || examsAdded > 0) storeSidecars(store, target);
+  if (changed) save(store, "progress");
+  const importedPreferences = preferences !== undefined && store.deps.preferences.merge(preferences);
+  const settings = settingsChanged || samplingChanged || importedPreferences;
+  return { changed: changed || settings, matched, examsAdded, settingsChanged: settings };
 }
 
 function snapshot({ active }: Store): ProgressSnapshot {
@@ -289,7 +289,7 @@ function importProgress(store: Store, value: unknown): ImportResult {
   if (!file?.ok) return { kind: "wrong-file" };
   const target = reconcileActive(store);
   if (!target || target.stale || target.bank.bank.id !== file.value.bank) return { kind: "stale" };
-  return { kind: "merged", ...mergeRemote(store, file.value) };
+  return { kind: "merged", ...mergeRemote(store, file.value, file.value.preferences) };
 }
 
 function saveReviewSettings(store: Store, choice: Omit<ReviewSettings, "updatedAt">): ReviewSettingsResult {
@@ -357,7 +357,9 @@ function createProgressOperations(store: Store): ProgressStore {
     exportProgress() {
       const target = reconcileActive(store);
       if (!target || target.stale === "bank-recovery") return null;
-      return { schemaVersion: 1, bank: target.bank.bank.id, ...snapshot(store) };
+      deps.preferences.reconcile();
+      const preferences = deps.preferences.snapshot();
+      return { schemaVersion: 1, bank: target.bank.bank.id, ...snapshot(store), ...(preferences && { preferences }) };
     },
     importProgress: value => importProgress(store, value),
     saveReviewSettings: choice => saveReviewSettings(store, choice),

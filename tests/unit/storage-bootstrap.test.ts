@@ -3,11 +3,10 @@ import { test } from "node:test";
 import { shouldOpenFirstRunTour } from "../../src/client/core/view-state.ts";
 import { createBankLoader } from "../../src/client/state/bank-loader.ts";
 import { createDeviceKey } from "../../src/client/state/device-key.ts";
-import type { Http, HttpResponse } from "../../src/client/state/ports.ts";
-import { createPreferences } from "../../src/client/state/preferences.ts";
+import type { BrowserStorage, Http, HttpResponse } from "../../src/client/state/ports.ts";
 import { classifyStorageChange, clearAppKeys, storageKeys } from "../../src/client/state/storage-keys.ts";
 import { err, ok, type Result } from "../../src/shared/decode.ts";
-import { memoryStorage, question, testBank } from "./fakes.ts";
+import { memoryStorage, question, testBank, testPreferences, unconnectedPreferences } from "./fakes.ts";
 
 const keys = storageKeys("tum-entrepreneurship", testBank.id);
 
@@ -15,7 +14,7 @@ test("clearAppKeys wipes every app-prefixed key from both local and session stor
   const { local, session, storage } = memoryStorage();
   local.items.set(keys.device, "a".repeat(64));
   local.items.set(keys.customBank, "{}");
-  local.items.set(keys.preferences.shortcuts, "false");
+  local.items.set(keys.legacyPreferences.shortcuts, "false");
   local.items.set("tum-entrepreneurship-retired-legacy-key", "old");
   local.items.set("other-app-key", "keep-local");
   session.items.set("tum-entrepreneurship-study-profile-v2/abc/unit-bank", "{}");
@@ -28,15 +27,15 @@ test("clearAppKeys wipes every app-prefixed key from both local and session stor
   assert.deepEqual([...session.items.entries()], [["other-session-key", "keep-session"]]);
 });
 
-test("createDeviceKey.replace clears all app keys in both storages before writing a fresh key", () => {
+test("createDeviceKey.replace clears all app keys in both storages before writing a fresh key", async () => {
   const { local, session, storage } = memoryStorage();
   let counter = 0;
   const random = { hex: () => String(++counter).repeat(64).slice(0, 64) };
-  const device = createDeviceKey(storage, keys, random);
+  const device = createDeviceKey(storage, keys, random, () => Promise.resolve(true));
 
-  device.connect("https://study.example/");
+  await device.connect("https://study.example/");
   const firstKey = device.key();
-  local.items.set(keys.preferences.tourSeen, "seen");
+  local.items.set(keys.tourSeen, "seen");
   local.items.set("tum-entrepreneurship-old-key", "stale");
   local.items.set("foreign-key", "keep");
   session.items.set("tum-entrepreneurship-tab-view", "view");
@@ -71,21 +70,91 @@ test("shouldOpenFirstRunTour suppresses the tour when opened with an invalid res
 });
 
 test("null storage key classifies as cleared and preferences.resetFromStorage restores every default", () => {
-  const { local } = memoryStorage();
-  const profile = keys.profile("a".repeat(64), testBank.id);
-  assert.deepEqual(classifyStorageChange(keys, null, profile), { kind: "cleared" });
+  const { local, storage } = memoryStorage();
+  const deviceKey = "a".repeat(64);
+  const profile = keys.profile(deviceKey, testBank.id);
+  assert.deepEqual(classifyStorageChange(keys, null, profile, deviceKey), { kind: "cleared" });
 
-  const prefs = createPreferences(local, keys);
+  const prefs = testPreferences(storage, deviceKey, keys);
   prefs.set("sidebarCollapsed", true);
   prefs.set("shortcuts", false);
   prefs.set("questionOrder", "shuffle");
   prefs.set("tourSeen", true);
+  local.items.clear();
   prefs.resetFromStorage();
 
   assert.equal(prefs.get("sidebarCollapsed"), false);
   assert.equal(prefs.get("shortcuts"), true);
   assert.equal(prefs.get("questionOrder"), "slide");
   assert.equal(prefs.get("tourSeen"), false);
+});
+
+function pairingDevice(storage: BrowserStorage, key: string) {
+  const prefs = unconnectedPreferences(storage, keys);
+  const device = createDeviceKey(storage, keys, { hex: () => key }, (current, previous) =>
+    prefs.connect(current, previous)
+  );
+  return { device, prefs };
+}
+
+test("legacy settings stay with the old profile while its migration lock is held during pairing", async () => {
+  const oldKey = "a".repeat(64);
+  const newKey = "b".repeat(64);
+  const releases: (() => void)[] = [];
+  const { local, storage } = memoryStorage(
+    (name, task) =>
+      new Promise(resolve => {
+        assert.equal(name, keys.profilePreferences(oldKey));
+        releases.push(() => {
+          task();
+          resolve(ok(null));
+        });
+      })
+  );
+  local.items.set(keys.device, oldKey);
+  local.items.set(keys.legacyPreferences.includeHistorical, "true");
+
+  const paired = pairingDevice(storage, newKey);
+  const follower = pairingDevice(storage, newKey);
+  const pending = paired.device.connect(`https://study.example/#pair=${newKey}`);
+  const reloading = follower.device.connect("https://study.example/");
+  assert.equal(local.items.get(keys.device), oldKey);
+  assert.equal(releases.length, 2);
+  releases[0]?.();
+  await pending;
+  releases[1]?.();
+  await reloading;
+
+  assert.equal(local.items.get(keys.device), newKey);
+  assert.equal(local.items.has(keys.legacyPreferences.includeHistorical), false);
+  assert.equal(follower.device.key(), newKey);
+  assert.equal(follower.prefs.get("includeHistorical"), false);
+  assert.equal(paired.prefs.get("includeHistorical"), false);
+  assert.equal(testPreferences(storage, oldKey, keys).get("includeHistorical"), true);
+});
+
+test("pairing keeps the link available if the previous profile's settings cannot migrate", async () => {
+  const { local, storage } = memoryStorage();
+  const oldKey = "a".repeat(64);
+  const newKey = "b".repeat(64);
+  local.items.set(keys.device, oldKey);
+  local.items.set(keys.legacyPreferences.includeHistorical, "true");
+  const limited = {
+    ...storage,
+    local: {
+      ...local,
+      write: (key: string, value: string) =>
+        key === keys.profilePreferences(oldKey) ? err({ message: "quota exceeded" }) : local.write(key, value)
+    }
+  };
+  const { device, prefs } = pairingDevice(limited, newKey);
+  const result = await device.connect(`https://study.example/#pair=${newKey}`);
+
+  assert.deepEqual(result, { cleanUrl: null, link: "valid", saved: false });
+  assert.equal(device.key(), newKey);
+  assert.equal(prefs.get("includeHistorical"), false);
+  assert.equal(local.items.get(keys.device), oldKey);
+  assert.equal(local.items.get(keys.legacyPreferences.includeHistorical), "true");
 });
 
 test("createBankLoader keeps the latest loadInitial result when an older slower fetch finishes later", async () => {

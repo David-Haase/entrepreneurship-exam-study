@@ -210,6 +210,7 @@ function tabs(variants: Variants) {
       device: { key: () => "d".repeat(64) },
       course,
       clock: { now: () => 1000 },
+      preferences: { merge: () => false, reconcile: () => undefined, snapshot: () => undefined },
       storedCustomBank: () => null,
       report: error => {
         throw error;

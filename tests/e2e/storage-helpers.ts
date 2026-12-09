@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, type APIRequestContext, type Download, type Locator, type Page, type Request } from "@playwright/test";
+import type { PreferenceName, SavedPreferences } from "../../src/shared/preferences.ts";
 import { currentProgressVersion, type SamplingPreferences } from "../../src/shared/progress.ts";
 import { baseUrl } from "./base-url.ts";
 
@@ -8,13 +9,7 @@ export const ORIGIN = new URL(baseUrl).origin;
 export const KEYS = {
   tour: "tum-entrepreneurship-quick-tour-v2",
   device: "tum-entrepreneurship-device-sync-v1",
-  sources: "tum-entrepreneurship-show-sources-v1",
-  slidePreview: "tum-entrepreneurship-slide-preview-v1",
-  shortcuts: "tum-entrepreneurship-study-shortcuts-v1",
-  questionOrder: "tum-entrepreneurship-question-order-v1",
-  chartView: "tum-entrepreneurship-chart-view-v1",
-  theme: "tum-entrepreneurship-theme-v1",
-  sidebar: "tum-entrepreneurship-sidebar-v1",
+  preferencesPrefix: "tum-entrepreneurship-profile-preferences-v1/",
   profilePrefix: "tum-entrepreneurship-study-profile-v2/",
   customBankPrefix: "tum-entrepreneurship-custom-bank-v2/"
 } as const;
@@ -32,6 +27,7 @@ export interface ServerProgress {
   records: Record<string, { signature: string; record: Record<string, unknown> }>;
   reviewSettings?: { mode: string; days: number; retry: boolean; updatedAt: number };
   sampling?: SamplingPreferences;
+  preferences?: SavedPreferences;
   exams?: readonly unknown[];
 }
 
@@ -45,6 +41,16 @@ export const encodeStorageId = (id: string) =>
 
 export const deviceKey = async (page: Page) =>
   requireValue(await page.evaluate(key => localStorage.getItem(key), KEYS.device), "stored device key");
+
+export const preferencesKey = async (page: Page) => KEYS.preferencesPrefix + (await deviceKey(page));
+
+export async function savedPreference<K extends PreferenceName>(page: Page, name: K) {
+  const values = await page.evaluate(
+    key => JSON.parse(localStorage.getItem(key) ?? "{}") as SavedPreferences,
+    await preferencesKey(page)
+  );
+  return values[name]?.value;
+}
 
 export const localStorageKeys = (page: Page) => page.evaluate(() => Object.keys(localStorage).sort());
 export const sessionStorageKeys = (page: Page) => page.evaluate(() => Object.keys(sessionStorage).sort());

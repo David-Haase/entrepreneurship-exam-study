@@ -1,5 +1,6 @@
-export const themeChoices = ["system", "light", "dark"] as const;
-export type ThemeChoice = (typeof themeChoices)[number];
+import type { ThemeChoice } from "../../shared/preferences.ts";
+
+export { themeChoices, type ThemeChoice } from "../../shared/preferences.ts";
 export type ResolvedTheme = "light" | "dark";
 
 export function resolveTheme(choice: ThemeChoice, systemPrefersDark: boolean): ResolvedTheme {

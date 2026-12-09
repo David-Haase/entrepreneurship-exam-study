@@ -2,6 +2,8 @@
 import { createBankIndex, noVariants, type BankIndex } from "../../src/client/core/bank.ts";
 import type { CourseLabels } from "../../src/client/core/labels.ts";
 import type { Bank, Question } from "../../src/client/core/types.ts";
+import { createPreferences } from "../../src/client/state/preferences.ts";
+import { storageKeys } from "../../src/client/state/storage-keys.ts";
 import type { BrowserStorage, ExclusiveRunner, KeyValueStore } from "../../src/client/state/ports.ts";
 import { err, ok } from "../../src/shared/decode.ts";
 import type { ExamAttempt } from "../../src/shared/exams.ts";
@@ -102,3 +104,22 @@ export function memoryStorage(exclusive: ExclusiveRunner = immediateLock) {
 
 /** Lets pending promise callbacks (lock releases, `finally`) run. */
 export const settle = () => new Promise<void>(resolve => setImmediate(resolve));
+
+export function unconnectedPreferences(storage: BrowserStorage, keys = storageKeys("unit", testBank.id)) {
+  return createPreferences({
+    storage,
+    keys,
+    clock: { now: () => 1_000 },
+    onExternalChange: () => undefined,
+    onLocalChange: () => undefined,
+    report: error => {
+      throw error;
+    }
+  });
+}
+
+export function testPreferences(storage: BrowserStorage, deviceKey: string, keys = storageKeys("unit", testBank.id)) {
+  const preferences = unconnectedPreferences(storage, keys);
+  void preferences.connect(deviceKey, null);
+  return preferences;
+}

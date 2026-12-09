@@ -11,6 +11,7 @@ import "./styles/exam.css";
 import "./styles/tour.css";
 import "./styles/responsive.css";
 import { decodeJson } from "../shared/decode.ts";
+import type { PreferenceName } from "../shared/preferences.ts";
 import { excludedByStudyScope, studyScopeGroupTest, type BankIndex } from "./core/bank.ts";
 import { decodeBank } from "./core/bank-schema.ts";
 import type { ExamScope } from "./core/exam/selection.ts";
@@ -21,7 +22,7 @@ import { systemClock } from "./state/clock.ts";
 import { createDeviceKey } from "./state/device-key.ts";
 import { createExamStore } from "./state/exam-store.ts";
 import { browserHttp } from "./state/http.ts";
-import { createPreferences, studyScopeChoices } from "./state/preferences.ts";
+import { createPreferences, isStudyScopePreference, studyScopeChoices } from "./state/preferences.ts";
 import { createProgressStore } from "./state/progress-store.ts";
 import { createWriterId, cryptoRandom, random } from "./state/random.ts";
 import { browserStorage } from "./state/storage.ts";
@@ -55,8 +56,34 @@ const embeddedBank = decodeEmbeddedBank(dom.questions.textContent || "");
 const pageUrl = () => window.location.href;
 const platform = browserStorage();
 const keys = storageKeys(course.id, embeddedBank.id);
-const preferences = createPreferences(platform.local, keys);
-const device = createDeviceKey(platform, keys, cryptoRandom);
+function applySyncedPreferences(names: readonly PreferenceName[]): void {
+  layout.applyPreferences();
+  const refresh = names.some(
+    name =>
+      isStudyScopePreference(name) ||
+      name === "questionOrder" ||
+      name === "reviewsPaused" ||
+      (name === "chartView" && store.study()?.mode === "history")
+  );
+  if (refresh) controller.refreshStudy();
+  else if (names.includes("shortcuts")) exam.refresh();
+}
+
+const preferences = createPreferences({
+  storage: platform,
+  keys,
+  clock: systemClock,
+  onExternalChange: applySyncedPreferences,
+  onLocalChange: () => {
+    sync.queue();
+  },
+  report: error => {
+    reportError(error);
+  }
+});
+const device = createDeviceKey(platform, keys, cryptoRandom, (key, previousKey) =>
+  preferences.connect(key, previousKey)
+);
 const loader = createBankLoader({ http: browserHttp, local: platform.local, keys, embedded: embeddedBank, pageUrl });
 const writerId = createWriterId(systemClock);
 const optionalPapers = course.optionalPapers ?? [];
@@ -68,6 +95,7 @@ const { store, studySession } = createProgressStore({
   storage: platform,
   keys,
   device,
+  preferences,
   course: { bankId: embeddedBank.id, examDate: course.examDate },
   clock: systemClock,
   storedCustomBank: () => loader.storedCustomBank(),
@@ -127,6 +155,8 @@ const studyStore = {
 const sync = createSyncClient({
   http: browserHttp,
   device,
+  courseBankId: embeddedBank.id,
+  preferences,
   store,
   pageUrl,
   hooks: {

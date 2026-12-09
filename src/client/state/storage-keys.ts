@@ -1,35 +1,8 @@
 // Storage key names are part of the persistence contract; renaming one drops saved browser state.
 import { ok, type Result } from "../../shared/decode.ts";
+import type { PreferenceName } from "../../shared/preferences.ts";
 import { encodeStorageId } from "../core/fingerprint.ts";
 import type { BrowserStorage, StorageFailure } from "./ports.ts";
-
-export const preferenceNames = [
-  "sidebarCollapsed",
-  "sourcesOpen",
-  "slidePreview",
-  "shortcuts",
-  "questionOrder",
-  "reviewsPaused",
-  "includeOptionalPapers",
-  "includeHistorical",
-  "excludeLectureQuestions",
-  "chartView",
-  "tourSeen",
-  "theme"
-] as const;
-export type PreferenceName = (typeof preferenceNames)[number];
-const sharedPreferences: readonly PreferenceName[] = [
-  "sidebarCollapsed",
-  "slidePreview",
-  "sourcesOpen",
-  "shortcuts",
-  "questionOrder",
-  "reviewsPaused",
-  "includeOptionalPapers",
-  "includeHistorical",
-  "excludeLectureQuestions",
-  "theme"
-];
 
 export interface ProfileKeys {
   readonly progress: string;
@@ -43,16 +16,23 @@ export interface StorageKeys {
   readonly prefix: string;
   readonly device: string;
   readonly customBank: string;
-  readonly preferences: Readonly<Record<PreferenceName, string>>;
+  readonly legacyPreferences: Readonly<Record<PreferenceName, string>>;
+  readonly tourSeen: string;
+  readonly preferencesPrefix: string;
+  profilePreferences(deviceKey: string): string;
   profile(deviceKey: string, bankId: string): ProfileKeys;
 }
 
 export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
+  const preferencesPrefix = `${prefix}-profile-preferences-v1/`;
   return {
     prefix: `${prefix}-`,
     device: `${prefix}-device-sync-v1`,
     customBank: `${prefix}-custom-bank-v2/${encodeStorageId(courseBankId)}`,
-    preferences: {
+    preferencesPrefix,
+    profilePreferences: deviceKey => preferencesPrefix + deviceKey,
+    tourSeen: `${prefix}-quick-tour-v2`,
+    legacyPreferences: {
       sidebarCollapsed: `${prefix}-sidebar-v1`,
       sourcesOpen: `${prefix}-show-sources-v1`,
       slidePreview: `${prefix}-slide-preview-v1`,
@@ -63,7 +43,6 @@ export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
       includeHistorical: `${prefix}-include-historical-v1`,
       excludeLectureQuestions: `${prefix}-exclude-lecture-questions-v1`,
       chartView: `${prefix}-chart-view-v1`,
-      tourSeen: `${prefix}-quick-tour-v2`,
       theme: `${prefix}-theme-v1`
     },
     profile(deviceKey, bankId) {
@@ -81,7 +60,7 @@ export function storageKeys(prefix: string, courseBankId: string): StorageKeys {
 
 export type StorageChange =
   | { readonly kind: "cleared" }
-  | { readonly kind: "preference"; readonly name: PreferenceName }
+  | { readonly kind: "preferences" }
   | { readonly kind: "device" }
   | { readonly kind: "custom-bank" }
   | { readonly kind: "progress" }
@@ -91,11 +70,11 @@ export type StorageChange =
 export function classifyStorageChange(
   keys: StorageKeys,
   key: string | null,
-  profile: ProfileKeys | null
+  profile: ProfileKeys | null,
+  deviceKey: string
 ): StorageChange {
   if (key === null) return { kind: "cleared" };
-  const name = sharedPreferences.find(preference => keys.preferences[preference] === key);
-  if (name) return { kind: "preference", name };
+  if (key === keys.profilePreferences(deviceKey)) return { kind: "preferences" };
   if (key === keys.device) return { kind: "device" };
   if (key === keys.customBank) return { kind: "custom-bank" };
   if (!profile) return { kind: "other" };

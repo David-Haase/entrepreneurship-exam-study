@@ -20,6 +20,7 @@ function makeController(variants: Variants = noVariants, render?: StudyControlle
     device: { key: () => "dev-1" },
     course,
     clock: { now: () => 10_000 },
+    preferences: { merge: () => false, reconcile: () => undefined, snapshot: () => undefined },
     storedCustomBank: () => null,
     report: error => {
       throw error;

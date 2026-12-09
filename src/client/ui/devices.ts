@@ -21,7 +21,7 @@ export interface DevicesDeps {
 }
 
 export interface DevicesUi {
-  connect(): DeviceConnection["link"];
+  connect(): Promise<DeviceConnection["link"]>;
   renderSyncStatus(status: SyncStatus): void;
   showCopyResumeButton(): void;
   bindEvents(): void;
@@ -34,15 +34,20 @@ function renderSyncStatus(deps: DevicesDeps, status: SyncStatus): void {
   else if (status.kind === "synced" && !deps.store.isStale()) deps.notice.clearReloadRequired();
 }
 
-function connect(deps: DevicesDeps): DeviceConnection["link"] {
+async function connect(deps: DevicesDeps): Promise<DeviceConnection["link"]> {
   const { dom, device, pageUrl } = deps;
-  const connection = device.connect(pageUrl());
+  const connection = await device.connect(pageUrl());
   if (connection.cleanUrl !== null) {
     window.history.replaceState(null, "", connection.cleanUrl);
     if (connection.link === "invalid") {
       dom["progress-tools"].open = true;
       dom["progress-status"].textContent = "This resume link is incomplete.";
     }
+  }
+  if (connection.link === "valid" && !connection.saved) {
+    dom["progress-tools"].open = true;
+    dom["progress-status"].textContent =
+      "This browser could not save the resume link. Keep this page’s address to reopen the same profile.";
   }
   dom["online-progress"].hidden = false;
   renderSyncStatus(deps, { kind: "syncing" });
@@ -94,9 +99,7 @@ function importStatusMessage({ matched, settingsChanged, examsAdded }: MergeSumm
     ...(examsAdded ? [`${String(examsAdded)} ${plural(examsAdded, "exam")}`] : [])
   ];
   if (parts.length) return `Merged ${parts.join(" and ")}.`;
-  return settingsChanged
-    ? "Review schedule imported."
-    : "No question records or exams in this file match the current bank.";
+  return settingsChanged ? "Settings imported." : "No question records or exams in this file match the current bank.";
 }
 
 function handleProgressImport(deps: DevicesDeps, file: Result<string, string>): void {
