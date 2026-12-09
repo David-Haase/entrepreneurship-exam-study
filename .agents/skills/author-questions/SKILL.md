@@ -18,6 +18,8 @@ A **holdout** is the newest 1–2 past exams reserved as untouched learner mock 
 
 ## 1. Build or review a course bank (`questions.json`)
 
+Use the full bank workflow for a new bank or a broad rewrite. For a scoped batch, inspect the affected sources and new or rewritten items. For a verbatim past-paper import, compare every stem, option and key against the official paper, then use step 6. For deletions only, use the pruning workflow and preserve the signatures of retained items.
+
 1. **Stage and export.** Work on scratch copies, leaving source files untouched. Export every current-semester lecture and guest deck to page PNGs and extracted text, writing a manifest that flags image-only or visually dense decks for mandatory PNG inspection. Extract older in-bank past exams separately from coordinator-only holdout exams.
    _Done when scratch copies hold page PNGs, extracted text, and a visual-deck manifest for every current deck, and older in-bank past exams are extracted separately from coordinator-only holdout exams._
 2. **Lint and calibrate.** Read [`quality-bar.md`](quality-bar.md). Measure baseline metrics from [`quality-bar.md`](quality-bar.md#5-quantitative-deterministic-gate) plus graph/number density on the draft bank against real past exams. Write a course rubric on disk anchored in verbatim older past-exam exemplars for every major question archetype plus concrete defect examples from the draft bank.
@@ -28,8 +30,8 @@ A **holdout** is the newest 1–2 past exams reserved as untouched learner mock 
    _Done when `decodeBank` and every [`quality-bar.md`](quality-bar.md#5-quantitative-deterministic-gate) hard bound pass with zero errors and every holdout pair with token Jaccard `>= 0.35` is manually cleared or rewritten._
 5. **Harden and blind-verify.** Run Workflow 3.
    _Done when Workflow 3's completion criteria pass._
-6. **Integrate and verify.** Write updated files under `content/courses/<course>/`, regenerate previews (`npm run render:slide-previews -- content/courses/<course>/questions.json content/courses/<course>/public` on Node 22) only if slide citations changed, update coordinated revision/metadata pins when `questions.json` changed, and run focused checks (`npm run format:check`, `npm run lint`, `npm run typecheck`, and `node --test "tests/content/**/*.test.ts"`). Reserve full `npm run check` (including Playwright e2e) for UI/code changes or CI—do not re-run browser tests for content-only or pruning edits. Follow [docs/deployment.md](../../../docs/deployment.md) for any coordinated cutover.
-   _Done when affected previews and revision/course pins are updated, focused content/static checks pass, and David approves the release plan before any push or merge._
+6. **Integrate and verify.** Write updated files under `content/courses/<course>/`, regenerate previews (`npm run render:slide-previews -- content/courses/<course>/questions.json content/courses/<course>/public` on Node 22) if needed for changed slide citations, and update revision and metadata pins when `questions.json` changes. Run the affected content and static checks. Use CI for the full check and add a focused browser drive when the change affects a specific user journey that CI misses. Follow [docs/deployment.md](../../../docs/deployment.md) for a coordinated cutover.
+   _Done when the tests pass, the PR states the final question count and impact on retained signatures, and release authorization is established before cutover._
 
 ## 2. Prune study overhead
 

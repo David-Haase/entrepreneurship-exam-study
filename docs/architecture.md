@@ -53,14 +53,14 @@ Locally, `npm run dev` and `npm run preview` serve the same content and mount th
 
 ## Where a change belongs
 
-| Change                                                  | Start here                                                                                                                             |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Card layout, labels or controls                         | The view model in `src/client/core/card-view.ts` and the DOM code in `src/client/ui/study/`.                                           |
-| Study behavior                                          | A command in `src/client/core/study-actions.ts` or `view-actions.ts`. Put scheduling and session rules in their existing core modules. |
-| Progress settings in sync and backups                   | The settings definitions in `src/shared/progress.ts`. Review the release contract before changing saved data.                          |
-| Profile preferences such as question order or shortcuts | The client store in `src/client/state/preferences.ts` and the wire schema in `src/shared/preferences.ts`.                              |
-| A slide reference                                       | `src/shared/reference-slide.ts` owns the selection order. The browser resolves links and the generator validates PDFs.                 |
-| Exam mode                                               | Rules in `core/exam/`, active exam in `state/exam-store.ts`, screens in `ui/exam/` and `ui/progress/`, history in `shared/exams.ts`.   |
+| Change                                                  | Start here                                                                                                                                      |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Card layout, labels or controls                         | The view model in `src/client/core/card-view.ts` and the DOM code in `src/client/ui/study/`.                                                    |
+| Study behavior                                          | A command in `src/client/core/study-actions.ts` or `view-actions.ts`. Put scheduling and session rules in their existing core modules.          |
+| Progress settings in sync and backups                   | The settings definitions in `src/shared/progress.ts`. Review the release contract before changing saved data.                                   |
+| Profile preferences such as question order or shortcuts | The client store in `src/client/state/preferences.ts` and the wire schema in `src/shared/preferences.ts`.                                       |
+| A slide reference                                       | `src/shared/reference-slide.ts` owns the selection order. The browser resolves links and the generator validates PDFs.                          |
+| Exam mode                                               | Rules in `core/exam/`, active exam in `state/exam-store.ts`, completed attempts in `state/progress-store.ts`, wire schema in `shared/exams.ts`. |
 
 ### Study state and progress
 

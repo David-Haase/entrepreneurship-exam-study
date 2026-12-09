@@ -7,7 +7,7 @@ This is the TUM Entrepreneurship exam-study app. The Vite client runs on Netlify
 - **Findings.** Use [docs/findings.md](docs/findings.md) for unresolved problems that maintainers need to track beyond the current PR. Record the cause and evidence. Remove the entry once resolved.
 - **Releases.** Follow [docs/deployment.md](docs/deployment.md) for staging, migration and rollback.
 - **Question bank.** Use [author-questions](.agents/skills/author-questions/SKILL.md) for `questions.json` or `scenario-variants.json` work.
-- **Collaboration.** Work on a branch and open a PR. GitHub requires the `check` job to pass before merging into `main`. A merge starts the Netlify production release. Coordinate changes to the question bank, progress format or AWS code with the release operator before merging.
+- **Collaboration.** Work on a branch and open a PR. GitHub requires the `check` job before merging into `main`. A merge starts the Netlify release. Coordinate changes to the bank revision, progress contract or Lambda artifact before merging.
 - **Backend.** The Netlify Function at `/api/progress` calls the private `entrepreneurship-study-progress` Lambda in `eu-north-1`. Lambda owns access to versioned S3 progress records. See [AWS configuration](aws/README.md) for adapter paths, access and release checks. Local development uses an in-memory store.
 
 ## Code quality
@@ -20,15 +20,13 @@ This is the TUM Entrepreneurship exam-study app. The Vite client runs on Netlify
 
 ## How to work here
 
-1. **Trace.** Identify the owner, callers and data that must survive before changing shared code. Compare the same user path before and after a structural refactor.
-2. **Implement.** Reuse the normal entry point and keep the diff focused on the cause. Put a recurring mistake behind a type, lint rule, test or module boundary. Turn an operation you need a second time into a script under `scripts/` and document its invocation.
-3. **Prove.** Choose focused checks based on what could regress. Use [verify-app](.agents/skills/verify-app/SKILL.md) when a local browser drive would add evidence beyond CI. Use `npm run verify:mutations` when you need to establish that the browser suite detects a specific regression.
-   - **Full ICU.** Date-label tests expect `en-GB` output. A Node built with `small-icu` (check `node -p process.config.variables.icu_small`), such as the Amazon Linux system package, formats `en-GB` as US dates and fails them. Use a Node with full ICU, as CI does.
-   - **Make each test earn its place.** Name the observable regression each new test catches. Extend the smallest existing test that can catch it. Add a separate case only if it covers a distinct regression the suite would otherwise miss and survives a refactor that preserves behavior. Remove overlapping cases. Use a focused verification drive if the lasting benefit does not justify the setup and maintenance. [Testing principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md).
-4. **Review.** Every change needs an audit by an independent review agent before handoff or push. Give the reviewer the request, base revision, final diff and verification evidence. Have them trace the affected callers and assess both the quality of the code and the behavior it delivers.
-   - **Maintainability.** Check that functions have a clear purpose, module boundaries separate responsibilities, and interfaces say what callers need to know. Trace each affected state write to its sole owner. Look for duplicate rules and abstractions that add work. Identify where the next related change belongs.
-   - **Correctness.** Check the requested behavior and existing contracts. Where relevant, inspect saved data, errors, retries and concurrent writes. Verify that tests catch observable regressions and that docs match the code and release procedure.
-   - **Close the review.** Reproduce or verify each finding yourself and decide how to address it. Have the reviewer recheck the fixes. Record the evidence and any remaining risk in the handoff.
+1. **Trace.** Name the result the user should see. Before changing shared rules, writes or module boundaries, identify the existing owner, affected callers and data that must survive. Sketch the supported path before adding a new owner or changing a saved format.
+2. **Implement.** Extend the normal entry point and keep the diff focused on the cause. Put a recurring mistake behind an interface, type or executable check that fails on a reproduced example. Use [correct](.agents/skills/correct/SKILL.md) for a requested look across changes at a pattern of repeated corrections.
+3. **Prove.** Name the observable regression and extend the smallest existing test that catches it. Use focused local checks and let the required GitHub check cover the rest. Add a [browser drive](.agents/skills/verify-app/SKILL.md) or a mutation run when it answers a specific question the normal suite leaves open. [Testing principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md)
+   - On `aws-vps`, run lightweight checks only. Run required Playwright or other heavy checks in CI or on the approved isolated MacBook. Check the Mac with `ssh -o BatchMode=yes -o ConnectTimeout=5 mac-david true`. If a required Mac-only check is blocked, report it and finish the other checks while waiting.
+   - For date-label tests, use full-ICU Node as CI does. Amazon Linux system Node can report `icu_small=true` and format `en-GB` as US dates.
+4. **Review.** Before handoff or push, give one independent reviewer the request, base, final diff and proof. Have them trace the normal caller, the owner of any write and the behavior that could regress. Check complexity, duplication and scope. Verify findings, have the reviewer recheck fixes and record the reviewed SHA and any remaining risk. Scale the depth to the change.
+5. **Release.** For an authorized release, follow the runbook through the published commit and the required live proof. If blocked, record the last verified phase and the next action. Reuse approval for the same scope when resuming.
 
 ## Autonomy
 

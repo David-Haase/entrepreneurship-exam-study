@@ -9,7 +9,7 @@ Progress syncs to `/api/progress` under a random per-browser device key. A priva
 - **Sync status texts and visible notices.** `Syncing…`, `Progress synced.`, `Saved on this device. Sync will retry when you return.` (network or server failure), `Saved on this device. Reload to sync with the updated question bank.` (HTTP 410 on GET or PUT). HTTP 410 on GET or PUT and an external bank revision in another tab show the visible `#app-notice` (`role="alert"`) banner with a `Reload` button (`#notice-reload`). Unreadable local progress stays byte-identical in `localStorage` and shows the `#app-notice` recovery banner with `Use synced copy` (`#notice-use-synced`) and `Start fresh` (`#notice-start-fresh`).
 - **Copy resume link.** Header `#copy-resume` (shown once the bank loads) or `#settings-copy-resume`. End state: clipboard holds `<origin>/#pair=<key>`, the button reads `Resume link copied` for 2 s, `#announcement` `Resume link copied. Keep it private.` When the clipboard is blocked: Settings opens with `#progress-tools` open, `#pair-panel` visible and `#pair-url` focused with the link.
 - **Open a resume link.** In another browser `<origin>/#pair=<key>` adopts the key, removes the hash (URL becomes `<origin>/`), shows "Opening your study progress" while it syncs, then restores `#questions-done`, `#parked-count`, history, parked list, review and sampling settings, and profile preferences. An incomplete link clears the hash, suppresses the first-run tour, and opens Settings → Progress and devices with `#progress-status` `This resume link is incomplete.`
-- **Start fresh.** `#open-reset` opens `#reset-dialog` with `#old-resume-link` (current link) and `#copy-old-resume`; Cancel keeps the key; `#confirm-reset` ("Start at zero") clears all `tum-entrepreneurship-*` keys from both `localStorage` and `sessionStorage`, stores a new key and reloads. End state: new 64-hex key, `#questions-done` `0/513`, old profile/preference/session keys gone, server empty for the new key and unchanged for the old one.
+- **Start fresh.** `#open-reset` opens `#reset-dialog` with `#old-resume-link` (current link) and `#copy-old-resume`; Cancel keeps the key; `#confirm-reset` ("Start at zero") clears all `tum-entrepreneurship-*` keys from both `localStorage` and `sessionStorage`, stores a new key and reloads. End state: new 64-hex key, zero questions done, old profile/preference/session keys gone, server empty for the new key and unchanged for the old one.
 
 ## How to get to it (user POV)
 
@@ -23,7 +23,7 @@ Sync runs by itself. The header shows "Copy resume link"; the header "Devices" l
 - Clipboard: `stubClipboard(page, "accept" | "reject")` before `openApp`, then `copiedText(page)`.
 - Second browser: `openInNewBrowser(browser, link)` (close its `context` in `finally`).
 - Start fresh: `reloadedBy(page, () => page.locator("#confirm-reset").click())`.
-- Spec reference: `sync.spec.ts` (v7 GET/PUT, copy, blocked clipboard, resume link restoring records and top-level settings, start fresh clearing all app keys).
+- Spec reference: `sync.spec.ts` (release GET/PUT, copy, blocked clipboard, resume link restoring records and settings, start fresh clearing all app keys).
 - Spec reference: `protocol-tabs.spec.ts` (409 retry, 410 GET/PUT reload banner, invalid resume link suppressing tour, external bank revision block, corrupt storage recovery banner, cross-tab answer/bank/`localStorage.clear()` sync, Web Lock `pending-progress`).
 
 ## Gotchas

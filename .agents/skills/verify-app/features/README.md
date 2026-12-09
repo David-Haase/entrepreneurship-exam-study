@@ -7,6 +7,7 @@ Drives import `test`, `expect` and helpers from `tests/e2e/fixtures.ts`, so the 
 | Feature                                                                        | File                                       | Suite coverage                                         |
 | ------------------------------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------ |
 | Study: multiple choice, self-assessed, feedback, review again, park, shortcuts | [study.md](study.md)                       | `study.spec.ts`, `navigation-parked.spec.ts`, `sync`   |
+| Exam: build a timed attempt, take a past paper, review results                 | [exam.md](exam.md)                         | `exam.spec.ts`                                         |
 | Parked list                                                                    | [parked.md](parked.md)                     | `navigation-parked.spec.ts`                            |
 | Progress dashboard and history                                                 | [progress.md](progress.md)                 | `progress.spec.ts`                                     |
 | Settings: review schedule, sources, slide preview, shortcuts, question order   | [settings.md](settings.md)                 | `settings-data.spec.ts`, `study.spec.ts` (shortcuts)   |
@@ -17,4 +18,4 @@ Drives import `test`, `expect` and helpers from `tests/e2e/fixtures.ts`, so the 
 | Data: progress and bank export/import, custom bank, restore default            | [data.md](data.md)                         | `settings-data.spec.ts`                                |
 | Navigation and layout: modes, filters, mobile panel, sidebar                   | [navigation.md](navigation.md)             | `navigation-parked.spec.ts`                            |
 
-Storage keys a proof reads (constants in `fixtures.ts` `KEYS`): progress lives in localStorage under `tum-entrepreneurship-study-profile-v2/<device key>/<hex bank id>` (`progressKey`, `savedProgress`); the tab's view (mode, filters, queue, sorts, drafts) lives in sessionStorage under the same key; preferences (including `questionOrder`) have their own `tum-entrepreneurship-*-v1` keys in localStorage.
+Use `savedProgress(page)` for the bank-scoped local record, `savedPreference(page, name)` for resume-profile preferences and `serverProgress(request, key)` for sync. The tab's view, including mode and active filters, uses sessionStorage.

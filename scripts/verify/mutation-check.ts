@@ -3,11 +3,11 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import os from "node:os";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import { build, preview, type Plugin } from "vite";
 import { host, playwrightCli, repoRoot } from "./lib.ts";
 import { mutationFailure, readSuiteReport, type MutationTest, type SuiteReport } from "./mutation-report.ts";
 
-// Usage: node scripts/verify/mutation-check.ts
 // Each search must match its file exactly once. Each mutation must fail an assertion in its designated browser test.
 const study: MutationTest = {
   file: "study.spec.ts",
@@ -200,6 +200,19 @@ const mutations = [
 
 type Mutation = (typeof mutations)[number];
 
+const { values } = parseArgs({ options: { list: { type: "boolean" }, case: { type: "string" } } });
+if (values.list) {
+  for (const mutation of mutations) console.log(mutation.name);
+  process.exit(0);
+}
+const chosen = mutations.find(mutation => mutation.name === values.case);
+if (values.case !== undefined && !chosen) {
+  console.error("Unknown mutation. Use --list to see the case names.");
+  process.exit(1);
+}
+const selected = chosen ? [chosen] : mutations;
+const target = chosen?.test;
+
 process.chdir(repoRoot);
 const configFile = path.join(repoRoot, "vite.config.ts");
 const reporterFile = path.join(import.meta.dirname, "mutation-reporter.ts");
@@ -240,7 +253,7 @@ function freePort(): Promise<number> {
   });
 }
 
-function runSuite(url: string, directory: string): Promise<SuiteReport> {
+function runSuite(url: string, directory: string, target?: MutationTest): Promise<SuiteReport> {
   const report = path.join(directory, "report.json");
   const args = [
     playwrightCli,
@@ -250,6 +263,11 @@ function runSuite(url: string, directory: string): Promise<SuiteReport> {
     `--output=${path.join(directory, "results")}`,
     "--update-snapshots=none"
   ];
+  if (target) {
+    const literalTitle = target.title.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+    const literalFile = target.file.replaceAll(".", "\\.");
+    args.push(`/${literalFile}$`, "--grep", ` ${literalTitle}$`);
+  }
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, args, {
       cwd: repoRoot,
@@ -272,7 +290,7 @@ function runSuite(url: string, directory: string): Promise<SuiteReport> {
   });
 }
 
-/** Builds into a temp outDir, serves it on a free port and runs the whole suite against it. */
+/** Builds and tests a private preview on a free port. */
 async function check(mutation?: Mutation): Promise<SuiteReport> {
   scratch = mkdtempSync(path.join(os.tmpdir(), "verify-mutation-"));
   const outDir = path.join(scratch, "client");
@@ -293,7 +311,7 @@ async function check(mutation?: Mutation): Promise<SuiteReport> {
       preview: { host, port, strictPort: true, open: false }
     });
     try {
-      return await runSuite(`http://${host}:${String(port)}`, scratch);
+      return await runSuite(`http://${host}:${String(port)}`, scratch, target);
     } finally {
       await server.close();
     }
@@ -308,7 +326,7 @@ const counts = ({ tests }: SuiteReport) =>
 const seconds = (since: number) => `${String(Math.round((Date.now() - since) / 1000))} s`;
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
-const invalid = mutations.flatMap(mutation => {
+const invalid = selected.flatMap(mutation => {
   const found = occurrences(readFileSync(path.join(repoRoot, mutation.file), "utf8"), mutation.search);
   return found === 1
     ? []
@@ -331,7 +349,7 @@ if (control.status !== "passed" || !control.tests.some(test => test.outcome === 
 console.log(`ok      control (no mutation): ${counts(control)} (${seconds(started)})`);
 
 let missed = 0;
-for (const mutation of mutations) {
+for (const mutation of selected) {
   started = Date.now();
   try {
     const result = await check(mutation);

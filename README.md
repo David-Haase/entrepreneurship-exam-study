@@ -20,7 +20,7 @@ npm run dev                       # http://localhost:5173
 npm run check
 ```
 
-Runs formatting, lint, type checks, the unit and server tests, the production build and the Playwright browser suite (desktop and phone). CI runs the same command. `npm run verify:mutations` breaks the app on purpose and confirms the suite notices.
+Runs formatting, lint, type checks, Node tests, the production build and Playwright (desktop and phone). CI runs the full checks for code and content and checks formatting for documentation-only PRs. Use focused local checks for small changes and let CI run Chromium. `npm run verify:mutations` checks whether the suite catches deliberate breakages.
 
 ESLint loads `eslint.config.ts` through Node's built-in type stripping (`--flag unstable_native_nodejs_ts_config`, set in `npm run lint`); configure that flag in editor ESLint extensions if needed.
 
