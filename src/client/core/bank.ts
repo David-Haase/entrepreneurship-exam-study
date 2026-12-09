@@ -106,6 +106,11 @@ export function studyBankFor(bank: BankIndex, source: StudyScopeSource, choices:
   return { ...bank, ...indexQuestions(questions), studyScope: scope };
 }
 
+/** Matches the questions of one study-scope group, whether or not the choices include it. */
+export function studyScopeGroupTest(bank: BankIndex, source: StudyScopeSource, group: StudyScopeGroup): QuestionTest {
+  return studyScopeTests(bank, source)[group] ?? (() => false);
+}
+
 /** Matches questions in the given groups that the choices leave out. */
 export function excludedByStudyScope(
   bank: BankIndex,

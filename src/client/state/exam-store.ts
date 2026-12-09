@@ -1,6 +1,7 @@
 import type { ExamAttempt } from "../../shared/exams.ts";
 import type { BankIndex } from "../core/bank.ts";
-import { createExam, type ExamConfig, type ExamScope } from "../core/exam/selection.ts";
+import { createPastExam, type PastExamConfig } from "../core/exam/past.ts";
+import { createExam, type ExamConfig, type ExamDraw, type ExamScope } from "../core/exam/selection.ts";
 import { gradeExam, readActiveExam, type ActiveExam, type ExamTransition } from "../core/exam/session.ts";
 import type { CourseLabels } from "../core/labels.ts";
 import type { Random } from "../core/types.ts";
@@ -31,6 +32,7 @@ export interface ExamStore {
   needsReload(): boolean;
   refresh(): void;
   start(config: ExamConfig): Promise<void>;
+  startPast(config: PastExamConfig): Promise<void>;
   update(transition: ExamTransition): Promise<void>;
   discard(): Promise<void>;
   /** Grades the exam the caller showed; another tab may have replaced it in the meantime. */
@@ -76,12 +78,12 @@ async function locked(state: State, task: (key: string) => void): Promise<void> 
   deps.storageSaved(false);
 }
 
-function start(state: State, key: string, config: ExamConfig): void {
+function start(state: State, key: string, create: (bank: BankIndex, draw: ExamDraw) => ActiveExam | null): void {
   const { store, clock, random, course, examScope } = state.deps;
   const bank = store.bank();
   const study = store.study();
   if (active(state) || state.saved === "variants-missing" || !bank || !study || store.isStale()) return;
-  const exam = createExam(bank, config, {
+  const exam = create(bank, {
     id: state.deps.newExamId(),
     now: clock.now(),
     records: study.records,
@@ -114,7 +116,11 @@ export function createExamStore(deps: ExamStoreDeps): ExamStore {
     },
     start: config =>
       locked(state, key => {
-        start(state, key, config);
+        start(state, key, (bank, draw) => createExam(bank, config, draw));
+      }),
+    startPast: config =>
+      locked(state, key => {
+        start(state, key, (bank, draw) => createPastExam(bank, config, draw));
       }),
     update: transition =>
       locked(state, key => {

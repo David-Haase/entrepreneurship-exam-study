@@ -39,6 +39,9 @@ export const defaultExamConfig: ExamConfig = {
 export interface ExamScope {
   /** Questions hidden in Settings: exams skip them and a whole past paper keeps them unscored. */
   readonly hidden: QuestionTest;
+  /** The questions the historical-questions setting governs, whether it is on or off. */
+  readonly historical: QuestionTest;
+  readonly historicalIncluded: boolean;
 }
 
 export interface ExamDraw {
@@ -51,9 +54,17 @@ export interface ExamDraw {
   readonly scope: ExamScope;
 }
 
+const paceQuestions = 35;
+const paceMinutes = 60;
+
 /** Keeps the pace of the real exam: 35 questions in 60 minutes. */
 export function examQuestionCount(minutes: number): number {
-  return Math.max(1, Math.round((minutes * 35) / 60));
+  return Math.max(1, Math.round((minutes * paceQuestions) / paceMinutes));
+}
+
+/** The time the real exam's pace gives a number of questions. */
+export function examMinutesFor(count: number): number {
+  return Math.max(1, Math.round((count * paceMinutes) / paceQuestions));
 }
 
 export function isExamQuestion(question: Question): boolean {
@@ -104,17 +115,29 @@ function examSample(question: Question, bank: BankIndex, mode: ExamVariantMode, 
     : 0;
 }
 
-function examItem(question: Question, bank: BankIndex, config: ExamConfig, draw: ExamDraw): ActiveExamItem {
-  const sample = examSample(question, bank, config.variantMode, draw);
+export const optionOrders = ["original", "shuffled"] as const;
+export type OptionOrder = (typeof optionOrders)[number];
+
+export function examItemFor(
+  question: Question,
+  bank: BankIndex,
+  sample: number,
+  order: OptionOrder,
+  random: Random
+): ActiveExamItem {
   const { options } = sampleQuestion(question, bank.variants, sample);
   return {
     id: question.id,
     signature: examItemSignature(question, bank, sample),
     sample,
-    optionOrder: shuffleOptionOrder(options, draw.random),
+    optionOrder: order === "original" ? options.map((_, index) => index) : shuffleOptionOrder(options, random),
     selected: null,
     flagged: false
   };
+}
+
+function examItem(question: Question, bank: BankIndex, config: ExamConfig, draw: ExamDraw): ActiveExamItem {
+  return examItemFor(question, bank, examSample(question, bank, config.variantMode, draw), "shuffled", draw.random);
 }
 
 function scopeTitle(config: ExamConfig, course: CourseLabels): string {

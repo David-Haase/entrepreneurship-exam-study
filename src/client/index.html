@@ -385,52 +385,87 @@
                 <span id="exam-last-result-text"></span> ·
                 <button id="exam-last-review" class="text-button" type="button">View review</button>
               </p>
-              <section class="exam-card" aria-labelledby="exam-length-heading">
-                <h3 id="exam-length-heading">Exam length</h3>
-                <p class="settings-note">The question count keeps the exam's pace of 35 questions in 60 minutes.</p>
-                <div id="exam-presets" class="exam-row" role="group" aria-labelledby="exam-length-heading"></div>
-              </section>
-              <section class="exam-card" aria-labelledby="exam-scope-heading">
-                <h3 id="exam-scope-heading">Questions to include</h3>
-                <div class="filters exam-filters">
-                  <details id="exam-lecture-filter" class="filter-group">
-                    <summary>
-                      <span class="filter-name">Lecture</span>
-                      <span class="filter-value">All lectures</span>
-                    </summary>
-                    <div class="filter-options" role="group" aria-label="Lecture"></div>
-                  </details>
-                  <details id="exam-origin-filter" class="filter-group">
-                    <summary>
-                      <span class="filter-name">Question origin</span>
-                      <span class="filter-value">All question origins</span>
-                    </summary>
-                    <div class="filter-options" role="group" aria-label="Question origin"></div>
-                  </details>
-                  <details id="exam-paper-filter" class="filter-group">
-                    <summary>
-                      <span class="filter-name">Exam paper</span>
-                      <span class="filter-value">All exam papers</span>
-                    </summary>
-                    <div class="filter-options" role="group" aria-label="Exam paper"></div>
-                  </details>
-                </div>
+              <div id="exam-mode" class="exam-row" role="group" aria-label="Exam type">
+                <button class="sources-toggle" type="button" data-exam-mode="build">Build an exam</button>
+                <button class="sources-toggle" type="button" data-exam-mode="past">Past exam</button>
+              </div>
+              <div id="exam-build">
+                <section class="exam-card" aria-labelledby="exam-length-heading">
+                  <h3 id="exam-length-heading">Exam length</h3>
+                  <p class="settings-note">The question count keeps the exam's pace of 35 questions in 60 minutes.</p>
+                  <div id="exam-presets" class="exam-row" role="group" aria-labelledby="exam-length-heading"></div>
+                </section>
+                <section class="exam-card" aria-labelledby="exam-scope-heading">
+                  <h3 id="exam-scope-heading">Questions to include</h3>
+                  <div class="filters exam-filters">
+                    <details id="exam-lecture-filter" class="filter-group">
+                      <summary>
+                        <span class="filter-name">Lecture</span>
+                        <span class="filter-value">All lectures</span>
+                      </summary>
+                      <div class="filter-options" role="group" aria-label="Lecture"></div>
+                    </details>
+                    <details id="exam-origin-filter" class="filter-group">
+                      <summary>
+                        <span class="filter-name">Question origin</span>
+                        <span class="filter-value">All question origins</span>
+                      </summary>
+                      <div class="filter-options" role="group" aria-label="Question origin"></div>
+                    </details>
+                    <details id="exam-paper-filter" class="filter-group">
+                      <summary>
+                        <span class="filter-name">Exam paper</span>
+                        <span class="filter-value">All exam papers</span>
+                      </summary>
+                      <div class="filter-options" role="group" aria-label="Exam paper"></div>
+                    </details>
+                  </div>
+                  <div class="exam-row">
+                    <label class="settings-check">
+                      <input id="exam-include-parked" type="checkbox" /> Include parked questions
+                    </label>
+                    <div id="exam-variant-field" class="field">
+                      <label for="exam-variant-mode">Question wording</label>
+                      <select id="exam-variant-mode">
+                        <option value="original">Original wording</option>
+                        <option value="random">Random variant</option>
+                        <option value="study">Current Study variant</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="exam-row exam-start">
+                    <p id="exam-pool-status" role="status"></p>
+                    <button id="exam-start" class="button" type="button">Start exam</button>
+                  </div>
+                </section>
+              </div>
+              <section id="exam-past" class="exam-card" aria-labelledby="exam-past-heading" hidden>
+                <h3 id="exam-past-heading">Past exam</h3>
+                <p class="settings-note">
+                  One real exam paper in its own question order, at the real exam's pace of 35 questions in 60 minutes.
+                </p>
                 <div class="exam-row">
-                  <label class="settings-check">
-                    <input id="exam-include-parked" type="checkbox" /> Include parked questions
-                  </label>
-                  <div id="exam-variant-field" class="field">
-                    <label for="exam-variant-mode">Question wording</label>
-                    <select id="exam-variant-mode">
-                      <option value="original">Original wording</option>
-                      <option value="random">Random variant</option>
-                      <option value="study">Current Study variant</option>
+                  <div class="field">
+                    <label for="exam-past-paper">Exam paper</label>
+                    <select id="exam-past-paper"></select>
+                  </div>
+                  <div class="field">
+                    <label for="exam-past-option-order">Answer options</label>
+                    <select id="exam-past-option-order">
+                      <option value="original">Original order</option>
+                      <option value="shuffled">Shuffled</option>
                     </select>
                   </div>
                 </div>
+                <div id="exam-past-historical">
+                  <label class="settings-check">
+                    <input id="exam-past-exclude" type="checkbox" /> Exclude historical questions
+                  </label>
+                  <p id="exam-past-exclude-note" class="settings-note"></p>
+                </div>
                 <div class="exam-row exam-start">
-                  <p id="exam-pool-status" role="status"></p>
-                  <button id="exam-start" class="button" type="button">Start exam</button>
+                  <p id="exam-past-status" role="status"></p>
+                  <button id="exam-past-start" class="button" type="button">Start exam</button>
                 </div>
               </section>
             </div>

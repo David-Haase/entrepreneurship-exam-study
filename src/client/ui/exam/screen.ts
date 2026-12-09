@@ -145,6 +145,9 @@ function createViews(deps: ExamScreenDeps, ui: () => ExamUi) {
       start: config => {
         after(ui(), examStore.start(config), true);
       },
+      startPast: config => {
+        after(ui(), examStore.startPast(config), true);
+      },
       changed: () => {
         render(ui());
       }

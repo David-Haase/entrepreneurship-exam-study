@@ -9,7 +9,8 @@ import {
   examPool,
   examQuestionCount,
   type ExamConfig,
-  type ExamDraw
+  type ExamDraw,
+  type ExamScope
 } from "../../src/client/core/exam/selection.ts";
 import {
   examRemainingSec,
@@ -23,6 +24,7 @@ import {
 } from "../../src/client/core/exam/session.ts";
 import { defaultSamplingPreferences } from "../../src/client/core/records.ts";
 import type { Bank, Question } from "../../src/client/core/types.ts";
+import { createPastExam, defaultPastExamConfig, pastExamPapers } from "../../src/client/core/exam/past.ts";
 import { examReview } from "../../src/client/core/exam/review.ts";
 import { attemptStats } from "../../src/client/core/exam/stats.ts";
 import { createExamStore } from "../../src/client/state/exam-store.ts";
@@ -47,6 +49,11 @@ const examBank: Bank = {
   ]
 };
 const bank = createBankIndex({ bank: examBank, custom: false, variants: noVariants }, course);
+const scopeOf = (hidden: (question: Question) => boolean): ExamScope => ({
+  hidden,
+  historical: () => false,
+  historicalIncluded: true
+});
 const draw: ExamDraw = {
   id: "exam-1",
   now: 0,
@@ -54,7 +61,7 @@ const draw: ExamDraw = {
   sampling: defaultSamplingPreferences(),
   random: () => 0,
   course: sampleCourseLabels,
-  scope: { hidden: () => false }
+  scope: scopeOf(() => false)
 };
 const config = (fields: Partial<ExamConfig>): ExamConfig => ({ ...defaultExamConfig, minutes: 15, ...fields });
 
@@ -100,14 +107,19 @@ test("a whole past paper keeps its order while a paper with parked questions is 
 
 test("the pool leaves out free-response, ungraded and parked questions", () => {
   const size = (fields: Partial<ExamConfig>) =>
-    examPool(bank, { A1: { parked: true } }, config(fields), { hidden: () => false }).length;
+    examPool(
+      bank,
+      { A1: { parked: true } },
+      config(fields),
+      scopeOf(() => false)
+    ).length;
   assert.equal(size({}), 12 + 8 + 12);
   assert.equal(size({ includeParked: true }), 12 + 9 + 12);
   assert.equal(size({ papers: ["B"] }), 12);
 });
 
 test("hidden questions leave sampled exams, stay unscored in a whole paper and drop out of the score", () => {
-  const scope = { hidden: (q: Question) => q.id === "A1" || q.id === "G1" };
+  const scope = scopeOf((q: Question) => q.id === "A1" || q.id === "G1");
   const sampled = drawnExam({ minutes: 30 }, { scope }).items.map(item => item.id);
   assert.ok(!sampled.includes("A1") && !sampled.includes("G1"));
   const paper = gradeExam(drawnExam({ papers: ["A"] }, { scope }), bank, 1000);
@@ -124,6 +136,54 @@ test("hidden questions leave sampled exams, stay unscored in a whole paper and d
   const review = examReview(paper, bank, { course: sampleCourseLabels, scoring, filter: "wrong" });
   assert.deepEqual(review.counts, { all: 9, wrong: 8, correct: 0 });
   assert.ok(!review.items.some(item => item.outcome === "unscored"));
+});
+
+test("a past exam is one whole paper in its order, timed at the real pace, and its exclusion follows Settings until chosen", () => {
+  const dated = createBankIndex(
+    {
+      bank: {
+        ...examBank,
+        id: "dated",
+        questions: ["S23", "W22", "W23", "S24"].flatMap(paper => series(paper, 1, { kind: "original", paper }))
+      },
+      custom: false,
+      variants: noVariants
+    },
+    course
+  );
+  assert.deepEqual(pastExamPapers(dated), ["S24", "W23", "S23", "W22"]);
+  assert.deepEqual(pastExamPapers(bank), ["A", "B"]);
+  const settings = (historicalIncluded: boolean) => ({
+    ...scopeOf((q: Question) => !historicalIncluded && q.id === "A1"),
+    historical: (q: Question) => q.id === "A1" || q.id === "A2",
+    historicalIncluded
+  });
+  const take = (fields: Partial<typeof defaultPastExamConfig>, historicalIncluded: boolean) => {
+    const exam = createPastExam(
+      bank,
+      { ...defaultPastExamConfig, paper: "A", ...fields },
+      { ...draw, scope: settings(historicalIncluded) }
+    );
+    assert.ok(exam);
+    return exam;
+  };
+  const full = take({}, true);
+  assert.deepEqual(
+    full.items.map(item => item.id),
+    ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9"]
+  );
+  assert.deepEqual(full.items[0]?.optionOrder, [0, 1, 2, 3]);
+  assert.equal(full.durationSec, 15 * 60);
+  const shuffled = take({ optionOrder: "shuffled" }, true).items[0]?.optionOrder ?? [];
+  assert.notDeepEqual(shuffled, [0, 1, 2, 3]);
+  assert.deepEqual([...shuffled].sort(), [0, 1, 2, 3]);
+
+  const followsSettings = take({}, false);
+  assert.equal(followsSettings.items.length, 7);
+  assert.equal(followsSettings.durationSec, 12 * 60);
+  assert.equal(followsSettings.label, "A past exam · 7 questions");
+  assert.equal(take({ excludeHistorical: false }, false).items.length, 9);
+  assert.equal(take({ excludeHistorical: true }, true).items.length, 7);
 });
 
 test("a paused exam keeps its remaining time until it resumes", () => {
