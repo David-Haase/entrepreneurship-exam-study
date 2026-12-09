@@ -1,16 +1,15 @@
+import { maxExamItems } from "../../../shared/exams.ts";
 import type { BankIndex } from "../bank.ts";
 import { paperDisplayName, plural } from "../labels.ts";
-import type { Question } from "../types.ts";
 import {
   examItemFor,
   examMinutesFor,
-  isExamQuestion,
   paperQuestions,
   type ExamDraw,
   type ExamScope,
   type OptionOrder
 } from "./selection.ts";
-import type { ActiveExam } from "./session.ts";
+import { createActiveExam, type ActiveExam } from "./session.ts";
 
 export interface PastExamConfig {
   readonly paper: string | null;
@@ -29,37 +28,41 @@ function paperAge(paper: string): number {
 
 /** Newest first. */
 export function pastExamPapers(bank: BankIndex): string[] {
-  const papers = bank.paperValues.filter(paper =>
-    bank.questions.some(
-      question => question.paper === paper && question.kind === "original" && isExamQuestion(question)
-    )
-  );
-  return papers.sort((a, b) => paperAge(b) - paperAge(a) || a.localeCompare(b));
+  return bank.paperValues
+    .filter(paper => paperQuestions(bank, paper).length > 0)
+    .sort((a, b) => paperAge(b) - paperAge(a) || a.localeCompare(b));
 }
 
-export function excludesHistorical(config: PastExamConfig, scope: ExamScope): boolean {
-  return config.excludeHistorical ?? !scope.historicalIncluded;
-}
+const questionNumberOrder = new Intl.Collator("en", { numeric: true });
 
-export function pastExamQuestions(bank: BankIndex, config: PastExamConfig, scope: ExamScope): Question[] {
-  if (config.paper === null) return [];
-  const exclude = excludesHistorical(config, scope);
-  return paperQuestions(bank, config.paper).filter(question => !(exclude && scope.historical(question)));
-}
-
-export function createPastExam(bank: BankIndex, config: PastExamConfig, draw: ExamDraw): ActiveExam | null {
-  const { paper } = config;
-  const questions = pastExamQuestions(bank, config, draw.scope);
-  if (paper === null || questions.length === 0) return null;
+export function planPastExam(bank: BankIndex, config: PastExamConfig, scope: ExamScope) {
+  const paper = config.paper === null ? [] : paperQuestions(bank, config.paper);
+  const historicalCount = paper.filter(scope.historical).length;
+  const excludeHistorical = config.excludeHistorical ?? !scope.historicalIncluded;
+  const questions = excludeHistorical ? paper.filter(question => !scope.historical(question)) : paper;
   const count = questions.length;
-  return {
-    id: draw.id,
-    bankRevision: bank.revision,
-    label: `${paperDisplayName(draw.course, paper)} past exam · ${String(count)} ${plural(count, "question")}`,
-    durationSec: examMinutesFor(count) * 60,
-    elapsedMs: 0,
-    runningSince: draw.now,
-    index: 0,
-    items: questions.map(question => examItemFor(question, bank, 0, config.optionOrder, draw.random))
-  };
+  const blocked = count === 0 ? "empty" : count > maxExamItems ? "too-long" : null;
+  return { questions, historicalCount, excludeHistorical, minutes: examMinutesFor(count), blocked };
+}
+
+export function createPastExam(
+  bank: BankIndex,
+  config: PastExamConfig,
+  draw: Pick<ExamDraw, "id" | "now" | "random" | "course" | "scope">
+): ActiveExam | null {
+  const { paper } = config;
+  const { questions, minutes, blocked } = planPastExam(bank, config, draw.scope);
+  if (paper === null || blocked) return null;
+  const count = questions.length;
+  questions.sort((a, b) => questionNumberOrder.compare(String(a.number ?? ""), String(b.number ?? "")));
+  return createActiveExam(
+    {
+      id: draw.id,
+      bankRevision: bank.revision,
+      label: `${paperDisplayName(draw.course, paper)} past exam · ${String(count)} ${plural(count, "question")}`,
+      durationSec: minutes * 60,
+      items: questions.map(question => examItemFor(question, bank, 0, config.optionOrder, draw.random))
+    },
+    draw.now
+  );
 }

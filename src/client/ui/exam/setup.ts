@@ -1,5 +1,6 @@
 import { isOneOf } from "../../../shared/decode.ts";
 import type { BankIndex } from "../../core/bank.ts";
+import type { PastExamConfig } from "../../core/exam/past.ts";
 import {
   defaultExamConfig,
   examMinutes,
@@ -20,7 +21,6 @@ import {
 import { questionKinds, type ReadonlyRecords } from "../../core/types.ts";
 import type { Dom } from "../dom.ts";
 import { bindDropdownBehavior, createFilterGroup } from "../filter-group.ts";
-import type { PastExamConfig } from "../../core/exam/past.ts";
 import { createPastExamSetup } from "./past-setup.ts";
 
 export interface SetupState {
@@ -39,7 +39,7 @@ export interface SetupDeps {
   readonly course: CourseLabels;
   readonly examScope: (bank: BankIndex) => ExamScope;
   start(config: ExamConfig): void;
-  startPast(config: PastExamConfig): void;
+  startPast(config: PastExamConfig): Promise<boolean>;
   changed(): void;
 }
 
@@ -53,7 +53,7 @@ function presetButton(doc: Document, minutes: number): HTMLButtonElement {
   return button;
 }
 
-const showAll: ExamScope = { hidden: () => false, historical: () => false, historicalIncluded: true };
+const showAll = { hidden: () => false };
 
 function poolStatus(available: number, required: number, minutes: number, hiding: boolean): string {
   const eligible = `${String(available)} eligible ${plural(available, "question")}`;

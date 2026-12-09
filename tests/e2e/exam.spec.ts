@@ -96,7 +96,7 @@ test("an exam runs on its own paused-aware clock, takes keyboard answers and rev
   await expect.poll(async () => (await serverProgress(request, key)).exams?.length).toBe(1);
 });
 
-test("a past exam takes one whole paper in its own order and scales the time when historical questions are left out", async ({
+test("past exams leave retained historical questions unscored and reset the exclusion for the next attempt", async ({
   page
 }) => {
   const { bank, course } = await studyData();
@@ -104,32 +104,34 @@ test("a past exam takes one whole paper in its own order and scales the time whe
   const historical = new Set(course.historicalLectures ?? []);
   const original = bank.questions.filter(question => question.kind === "original" && question.paper === paper);
   const kept = original.filter(question => !historical.has(question.lecture));
-  const clock = (count: number) => `${String(Math.round((count * 60) / 35))}:00`;
-  expect(kept.length).toBeLessThan(original.length);
+  const [first] = original;
+  if (!first) throw new Error("Missing Summer 2024 paper");
 
   await openApp(page);
   await switchMode(page, "exam");
   await page.getByRole("button", { name: "Past exam" }).click();
   await page.locator("#exam-past-paper").selectOption(paper);
-  await expect(page.locator("#exam-past-status")).toContainText(`${String(kept.length)} questions`);
   await expect(page.locator("#exam-past-exclude")).toBeChecked();
 
   await page.locator("#exam-past-exclude").uncheck();
-  await expect(page.locator("#exam-past-status")).toContainText(`${String(original.length)} questions`);
-  await page.locator("#exam-past-exclude").check();
+  await expect(page.locator("#exam-past-status")).toHaveText("35 questions · 60 min");
   await page.locator("#exam-past-option-order").selectOption("shuffled");
+  await page.evaluate(() => {
+    Math.random = () => 0;
+  });
   await page.locator("#exam-past-start").click();
 
-  await expect(counter(page)).toHaveText(`Question 1 of ${String(kept.length)} · 0/${String(kept.length)} answered`);
-  await expect(page.locator("#exam-timer")).toHaveText(clock(kept.length));
-  await expect(page.locator("#exam-question-title")).toHaveText(kept[0]?.stem ?? "");
-  const savedOrders = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find(name => name.endsWith("/active-exam"));
-    const saved = key === undefined ? null : localStorage.getItem(key);
-    const exam = JSON.parse(saved ?? "{}") as { items?: { optionOrder: number[] }[] };
-    return exam.items?.map(item => item.optionOrder) ?? [];
-  });
-  expect(savedOrders.some(order => order.some((option, position) => option !== position))).toBe(true);
+  await expect(counter(page)).toContainText("Question 1 of 35");
+  await expect(page.locator("#exam-question-title")).toHaveText(first.stem);
+  await expect(page.locator("#exam-choices .choice-text")).toHaveText(
+    first.options.slice(1).concat(first.options.slice(0, 1))
+  );
+
+  await page.getByRole("button", { name: "Submit exam" }).click();
+  await page.locator("#exam-confirm-submit").click();
+  await expect(page.locator("#exam-review-unscored")).toHaveText(String(original.length - kept.length));
+  await page.getByRole("button", { name: "Back to Exam" }).click();
+  await expect(page.locator("#exam-past-exclude")).toBeChecked();
 });
 
 test("an open submit dialog follows the exam another tab changes and closes when it is replaced", async ({

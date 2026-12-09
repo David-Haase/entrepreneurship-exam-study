@@ -102,11 +102,14 @@ const studyScope = {
   source: { optionalPapers, historicalLectures: course.historicalLectures ?? [] },
   choices: () => studyScopeChoices(preferences)
 };
-const examScope = (bank: BankIndex): ExamScope => ({
-  hidden: excludedByStudyScope(bank, studyScope.source, studyScope.choices(), ["historical", "lectureQuestions"]),
-  historical: studyScopeGroupTest(bank, studyScope.source, "historical"),
-  historicalIncluded: studyScope.choices().historical
-});
+const examScope = (bank: BankIndex): ExamScope => {
+  const choices = studyScope.choices();
+  return {
+    hidden: excludedByStudyScope(bank, studyScope.source, choices, ["historical", "lectureQuestions"]),
+    historical: studyScopeGroupTest(bank, studyScope.source, "historical"),
+    historicalIncluded: choices.historical
+  };
+};
 const examScoring: ExamScoring = questionId => {
   const bank = store.bank();
   const question = bank?.byId.get(questionId);

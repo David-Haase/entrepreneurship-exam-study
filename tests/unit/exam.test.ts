@@ -9,8 +9,7 @@ import {
   examPool,
   examQuestionCount,
   type ExamConfig,
-  type ExamDraw,
-  type ExamScope
+  type ExamDraw
 } from "../../src/client/core/exam/selection.ts";
 import {
   examRemainingSec,
@@ -30,6 +29,7 @@ import { attemptStats } from "../../src/client/core/exam/stats.ts";
 import { createExamStore } from "../../src/client/state/exam-store.ts";
 import { createProgressStore } from "../../src/client/state/progress-store.ts";
 import { storageKeys } from "../../src/client/state/storage-keys.ts";
+import { maxExamItems } from "../../src/shared/exams.ts";
 import { course, memoryStorage, question, sampleCourseLabels } from "./fakes.ts";
 
 const series = (prefix: string, count: number, fields: Parameters<typeof question>[1] = {}) =>
@@ -49,12 +49,6 @@ const examBank: Bank = {
   ]
 };
 const bank = createBankIndex({ bank: examBank, custom: false, variants: noVariants }, course);
-const scopeOf = (hidden: (question: Question) => boolean): ExamScope => ({
-  hidden,
-  historical: () => false,
-  historicalIncluded: true
-});
-const nothingHidden = scopeOf(() => false);
 const draw: ExamDraw = {
   id: "exam-1",
   now: 0,
@@ -62,7 +56,7 @@ const draw: ExamDraw = {
   sampling: defaultSamplingPreferences(),
   random: () => 0,
   course: sampleCourseLabels,
-  scope: nothingHidden
+  scope: { hidden: () => false, historical: () => false, historicalIncluded: true }
 };
 const config = (fields: Partial<ExamConfig>): ExamConfig => ({ ...defaultExamConfig, minutes: 15, ...fields });
 
@@ -108,14 +102,14 @@ test("a whole past paper keeps its order while a paper with parked questions is 
 
 test("the pool leaves out free-response, ungraded and parked questions", () => {
   const size = (fields: Partial<ExamConfig>) =>
-    examPool(bank, { A1: { parked: true } }, config(fields), nothingHidden).length;
+    examPool(bank, { A1: { parked: true } }, config(fields), draw.scope).length;
   assert.equal(size({}), 12 + 8 + 12);
   assert.equal(size({ includeParked: true }), 12 + 9 + 12);
   assert.equal(size({ papers: ["B"] }), 12);
 });
 
 test("hidden questions leave sampled exams, stay unscored in a whole paper and drop out of the score", () => {
-  const scope = scopeOf((q: Question) => q.id === "A1" || q.id === "G1");
+  const scope = { ...draw.scope, hidden: (q: Question) => q.id === "A1" || q.id === "G1" };
   const sampled = drawnExam({ minutes: 30 }, { scope }).items.map(item => item.id);
   assert.ok(!sampled.includes("A1") && !sampled.includes("G1"));
   const paper = gradeExam(drawnExam({ papers: ["A"] }, { scope }), bank, 1000);
@@ -134,13 +128,16 @@ test("hidden questions leave sampled exams, stay unscored in a whole paper and d
   assert.ok(!review.items.some(item => item.outcome === "unscored"));
 });
 
-test("a past exam is one whole paper in its order, timed at the real pace, and its exclusion follows Settings until chosen", () => {
+test("past exams list papers newest first and pace the selected paper in question order", () => {
+  const paper = series("S24", 35, { kind: "original", paper: "S24" });
   const dated = createBankIndex(
     {
       bank: {
         ...examBank,
-        id: "dated",
-        questions: ["S23", "W22", "W23", "S24"].flatMap(paper => series(paper, 1, { kind: "original", paper }))
+        questions: [
+          ...["S23", "W22", "W23"].map(code => question(code, { kind: "original", paper: code, number: 1 })),
+          ...paper.toReversed()
+        ]
       },
       custom: false,
       variants: noVariants
@@ -148,35 +145,45 @@ test("a past exam is one whole paper in its order, timed at the real pace, and i
     course
   );
   assert.deepEqual(pastExamPapers(dated), ["S24", "W23", "S23", "W22"]);
-  const settings = (historicalIncluded: boolean) => ({
-    ...scopeOf((q: Question) => !historicalIncluded && q.id === "A1"),
-    historical: (q: Question) => q.id === "A1" || q.id === "A2",
-    historicalIncluded
-  });
-  const take = (fields: Partial<typeof defaultPastExamConfig>, historicalIncluded: boolean) => {
-    const exam = createPastExam(
-      bank,
-      { ...defaultPastExamConfig, paper: "A", ...fields },
-      { ...draw, scope: settings(historicalIncluded) }
-    );
-    assert.ok(exam);
-    return exam;
+  const config = { ...defaultPastExamConfig, paper: "S24" };
+  const scope = {
+    ...draw.scope,
+    historical: (q: Question) => Number(q.number) <= 3,
+    historicalIncluded: false
   };
-  const full = take({}, true);
+  const shorter = createPastExam(dated, config, { ...draw, scope });
+  assert.ok(shorter);
   assert.deepEqual(
-    full.items.map(item => item.id),
-    ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9"]
+    shorter.items.map(item => item.id),
+    paper.slice(3).map(item => item.id)
   );
-  assert.deepEqual(full.items[0]?.optionOrder, [0, 1, 2, 3]);
-  const shuffled = take({ optionOrder: "shuffled" }, true).items[0]?.optionOrder ?? [];
-  assert.notDeepEqual(shuffled, [0, 1, 2, 3]);
-  assert.deepEqual([...shuffled].sort(), [0, 1, 2, 3]);
+  assert.equal(shorter.durationSec, 55 * 60);
+  assert.equal(shorter.label, "Summer 2024 past exam · 32 questions");
 
-  const followsSettings = take({}, false);
-  assert.equal(followsSettings.items.length, 7);
-  assert.equal(followsSettings.durationSec, 12 * 60);
-  assert.equal(followsSettings.label, "A past exam · 7 questions");
-  assert.equal(take({ excludeHistorical: false }, false).items.length, 9);
+  const full = createPastExam(dated, { ...config, excludeHistorical: false }, { ...draw, scope });
+  assert.ok(full);
+  assert.equal(full.items.length, 35);
+  assert.equal(full.durationSec, 60 * 60);
+  assert.deepEqual(full.items[0]?.optionOrder, [0, 1, 2, 3]);
+});
+
+test("whole imported papers can start only within the saved exam limit", () => {
+  const config = { ...defaultPastExamConfig, paper: "C" };
+  const imported = (count: number) =>
+    createBankIndex(
+      {
+        bank: { ...examBank, questions: series("C", count, { kind: "original", paper: "C" }) },
+        custom: true,
+        variants: noVariants
+      },
+      course
+    );
+  const allowed = imported(maxExamItems);
+  const exam = createPastExam(allowed, config, draw);
+  const restored = readActiveExam(JSON.stringify(exam), allowed);
+  assert.ok(restored && restored !== "variants-missing");
+  assert.equal(restored.items.length, maxExamItems);
+  assert.equal(createPastExam(imported(maxExamItems + 1), config, draw), null);
 });
 
 test("a paused exam keeps its remaining time until it resumes", () => {

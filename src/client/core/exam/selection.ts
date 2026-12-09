@@ -11,7 +11,7 @@ import {
 } from "../card.ts";
 import { lectureFilterLabel, originFilterLabels, paperDisplayName, plural, type CourseLabels } from "../labels.ts";
 import type { Question, QuestionKind, Random, ReadonlyRecords, SamplingPreferences } from "../types.ts";
-import { examItemSignature, type ActiveExam, type ActiveExamItem } from "./session.ts";
+import { createActiveExam, examItemSignature, type ActiveExam, type ActiveExamItem } from "./session.ts";
 
 export const examMinutes = [15, 30, 45, 60, 90] as const;
 export const examVariantModes = ["original", "random", "study"] as const;
@@ -95,7 +95,12 @@ function isWholePaper(bank: BankIndex, config: ExamConfig): boolean {
   return examQuestionCount(config.minutes) === paperQuestions(bank, paper).length;
 }
 
-export function examPool(bank: BankIndex, records: ReadonlyRecords, config: ExamConfig, scope: ExamScope): Question[] {
+export function examPool(
+  bank: BankIndex,
+  records: ReadonlyRecords,
+  config: ExamConfig,
+  scope: Pick<ExamScope, "hidden">
+): Question[] {
   const keepHidden = isWholePaper(bank, config);
   return bank.questions.filter(
     question =>
@@ -140,10 +145,6 @@ export function examItemFor(
   };
 }
 
-function examItem(question: Question, bank: BankIndex, config: ExamConfig, draw: ExamDraw): ActiveExamItem {
-  return examItemFor(question, bank, examSample(question, bank, config.variantMode, draw), "shuffled", draw.random);
-}
-
 function scopeTitle(config: ExamConfig, course: CourseLabels): string {
   const [paper, ...otherPapers] = config.papers;
   if (paper !== undefined)
@@ -160,14 +161,17 @@ export function createExam(bank: BankIndex, config: ExamConfig, draw: ExamDraw):
   const pool = examPool(bank, draw.records, config, draw.scope);
   const count = examQuestionCount(config.minutes);
   if (pool.length < count) return null;
-  return {
-    id: draw.id,
-    bankRevision: bank.revision,
-    label: `${scopeTitle(config, draw.course)} · ${String(count)} ${plural(count, "question")}`,
-    durationSec: config.minutes * 60,
-    elapsedMs: 0,
-    runningSince: draw.now,
-    index: 0,
-    items: pickQuestions(pool, bank, config, draw.random).map(question => examItem(question, bank, config, draw))
-  };
+  const items = pickQuestions(pool, bank, config, draw.random).map(question =>
+    examItemFor(question, bank, examSample(question, bank, config.variantMode, draw), "shuffled", draw.random)
+  );
+  return createActiveExam(
+    {
+      id: draw.id,
+      bankRevision: bank.revision,
+      label: `${scopeTitle(config, draw.course)} · ${String(count)} ${plural(count, "question")}`,
+      durationSec: config.minutes * 60,
+      items
+    },
+    draw.now
+  );
 }
