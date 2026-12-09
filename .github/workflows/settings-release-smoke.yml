@@ -1,0 +1,48 @@
+name: Settings sync release verification
+
+on:
+  push:
+    branches: [verify/settings-sync-release-4379b30]
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Save and reopen a disposable profile on the draft
+        run: node scripts/verify/settings-release-smoke.mjs draft
+        env:
+          STUDY_SMOKE_ORIGIN: ${{ secrets.STUDY_SETTINGS_V10_DRAFT }}
+          STUDY_SMOKE_PAIR: ${{ secrets.STUDY_SETTINGS_V10_PAIR }}
+
+  live:
+    needs: draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Reopen the same disposable profile on the production URL
+        run: node scripts/verify/settings-release-smoke.mjs live
+        env:
+          STUDY_SMOKE_ORIGIN: https://entrepreneurship-exam-study.netlify.app
+          STUDY_SMOKE_PAIR: ${{ secrets.STUDY_SETTINGS_V10_PAIR }}
