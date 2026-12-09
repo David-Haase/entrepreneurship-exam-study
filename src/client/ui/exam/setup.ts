@@ -1,5 +1,6 @@
 import { isOneOf } from "../../../shared/decode.ts";
 import type { BankIndex } from "../../core/bank.ts";
+import type { PastExamConfig } from "../../core/exam/past.ts";
 import {
   defaultExamConfig,
   examMinutes,
@@ -20,6 +21,7 @@ import {
 import { questionKinds, type ReadonlyRecords } from "../../core/types.ts";
 import type { Dom } from "../dom.ts";
 import { bindDropdownBehavior, createFilterGroup } from "../filter-group.ts";
+import { createPastExamSetup } from "./past-setup.ts";
 
 export interface SetupState {
   readonly bank: BankIndex;
@@ -32,11 +34,12 @@ export interface ExamSetup {
   render(state: SetupState): void;
 }
 
-interface SetupDeps {
+export interface SetupDeps {
   readonly dom: Dom;
   readonly course: CourseLabels;
   readonly examScope: (bank: BankIndex) => ExamScope;
   start(config: ExamConfig): void;
+  startPast(config: PastExamConfig): Promise<boolean>;
   changed(): void;
 }
 
@@ -64,6 +67,8 @@ export function createExamSetup(deps: SetupDeps): ExamSetup {
   const { dom, course } = deps;
   let config = defaultExamConfig;
   let shownBank: BankIndex | null = null;
+  let mode: "build" | "past" = "build";
+  const past = createPastExamSetup(deps);
   const lectures = createFilterGroup(dom["exam-lecture-filter"], "All lectures");
   const origins = createFilterGroup(dom["exam-origin-filter"], "All question origins");
   const papers = createFilterGroup(dom["exam-paper-filter"], "All exam papers");
@@ -99,6 +104,14 @@ export function createExamSetup(deps: SetupDeps): ExamSetup {
   dom["exam-start"].addEventListener("click", () => {
     deps.start(config);
   });
+  dom["exam-mode"].addEventListener("click", event => {
+    const button = event.target instanceof Element ? event.target.closest("button[data-exam-mode]") : null;
+    const chosen = button instanceof HTMLButtonElement ? button.dataset["examMode"] : undefined;
+    if (chosen === "build" || chosen === "past") {
+      mode = chosen;
+      deps.changed();
+    }
+  });
 
   function showBank(bank: BankIndex): void {
     config = defaultExamConfig;
@@ -124,7 +137,18 @@ export function createExamSetup(deps: SetupDeps): ExamSetup {
   }
 
   return {
-    render: ({ bank, records, stale, needsReload }) => {
+    render: state => {
+      for (const panel of dom["exam-setup"].querySelectorAll<HTMLElement>("[data-exam-panel]")) {
+        panel.hidden = panel.dataset["examPanel"] !== mode;
+      }
+      for (const button of dom["exam-mode"].querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button.dataset["examMode"] === mode));
+      }
+      if (mode === "past") {
+        past.render(state);
+        return;
+      }
+      const { bank, records, stale, needsReload } = state;
       if (bank !== shownBank) showBank(bank);
       for (const button of dom["exam-presets"].querySelectorAll("button")) {
         button.setAttribute("aria-pressed", String(button.dataset["minutes"] === String(config.minutes)));

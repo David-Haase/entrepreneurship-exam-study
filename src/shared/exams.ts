@@ -3,7 +3,7 @@ import { isProgressId, isProgressRecordId, isProgressSignature } from "./ids.ts"
 
 const maxSavedExams = 50;
 export const maxExamOptions = 16;
-const maxExamItems = 60;
+export const maxExamItems = 60;
 
 export interface ExamAttemptItem {
   readonly id: string;

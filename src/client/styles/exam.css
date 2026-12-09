@@ -28,11 +28,11 @@
   padding-top: 0.9rem;
   border-top: 1px solid var(--line);
 }
-#exam-pool-status {
+.exam-pool-status {
   color: var(--secondary);
   font-size: 0.88rem;
 }
-#exam-pool-status[data-blocked="true"] {
+.exam-pool-status[data-blocked="true"] {
   color: var(--error-ink);
   font-weight: 600;
 }

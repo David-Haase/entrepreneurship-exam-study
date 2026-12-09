@@ -6,6 +6,7 @@ import {
   reloadApp,
   savedProgress,
   serverProgress,
+  studyData,
   switchMode,
   test,
   type Page
@@ -93,6 +94,44 @@ test("an exam runs on its own paused-aware clock, takes keyboard answers and rev
   expect((await savedProgress(page))?.records ?? {}).toEqual({});
   const key = await deviceKey(page);
   await expect.poll(async () => (await serverProgress(request, key)).exams?.length).toBe(1);
+});
+
+test("past exams leave retained historical questions unscored and reset the exclusion for the next attempt", async ({
+  page
+}) => {
+  const { bank, course } = await studyData();
+  const paper = "S24";
+  const historical = new Set(course.historicalLectures ?? []);
+  const original = bank.questions.filter(question => question.kind === "original" && question.paper === paper);
+  const kept = original.filter(question => !historical.has(question.lecture));
+  const [first] = original;
+  if (!first) throw new Error("Missing Summer 2024 paper");
+
+  await openApp(page);
+  await switchMode(page, "exam");
+  await page.getByRole("button", { name: "Past exam" }).click();
+  await page.locator("#exam-past-paper").selectOption(paper);
+  await expect(page.locator("#exam-past-exclude")).toBeChecked();
+
+  await page.locator("#exam-past-exclude").uncheck();
+  await expect(page.locator("#exam-past-status")).toHaveText("35 questions · 60 min");
+  await page.locator("#exam-past-option-order").selectOption("shuffled");
+  await page.evaluate(() => {
+    Math.random = () => 0;
+  });
+  await page.locator("#exam-past-start").click();
+
+  await expect(counter(page)).toContainText("Question 1 of 35");
+  await expect(page.locator("#exam-question-title")).toHaveText(first.stem);
+  await expect(page.locator("#exam-choices .choice-text")).toHaveText(
+    first.options.slice(1).concat(first.options.slice(0, 1))
+  );
+
+  await page.getByRole("button", { name: "Submit exam" }).click();
+  await page.locator("#exam-confirm-submit").click();
+  await expect(page.locator("#exam-review-unscored")).toHaveText(String(original.length - kept.length));
+  await page.getByRole("button", { name: "Back to Exam" }).click();
+  await expect(page.locator("#exam-past-exclude")).toBeChecked();
 });
 
 test("an open submit dialog follows the exam another tab changes and closes when it is replaced", async ({

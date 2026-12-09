@@ -28,6 +28,13 @@ export interface ActiveExam {
 
 export type ExamTransition = (exam: ActiveExam, now: number) => ActiveExam;
 
+export function createActiveExam(
+  exam: Pick<ActiveExam, "id" | "bankRevision" | "label" | "durationSec" | "items">,
+  now: number
+): ActiveExam {
+  return { ...exam, elapsedMs: 0, runningSince: now, index: 0 };
+}
+
 /** Identifies the wording and answer key an item was asked with, so later bank edits are detected. */
 export function examItemSignature(question: Question, bank: BankIndex, sample: number): string {
   return bankIdentity({ id: question.id, question: sampleQuestion(question, bank.variants, sample) });

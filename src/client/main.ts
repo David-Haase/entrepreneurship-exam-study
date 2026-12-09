@@ -11,7 +11,7 @@ import "./styles/exam.css";
 import "./styles/tour.css";
 import "./styles/responsive.css";
 import { decodeJson } from "../shared/decode.ts";
-import { excludedByStudyScope, type BankIndex } from "./core/bank.ts";
+import { excludedByStudyScope, studyScopeGroupTest, type BankIndex } from "./core/bank.ts";
 import { decodeBank } from "./core/bank-schema.ts";
 import type { ExamScope } from "./core/exam/selection.ts";
 import type { ExamScoring } from "./core/exam/stats.ts";
@@ -102,9 +102,14 @@ const studyScope = {
   source: { optionalPapers, historicalLectures: course.historicalLectures ?? [] },
   choices: () => studyScopeChoices(preferences)
 };
-const examScope = (bank: BankIndex): ExamScope => ({
-  hidden: excludedByStudyScope(bank, studyScope.source, studyScope.choices(), ["historical", "lectureQuestions"])
-});
+const examScope = (bank: BankIndex): ExamScope => {
+  const choices = studyScope.choices();
+  return {
+    hidden: excludedByStudyScope(bank, studyScope.source, choices, ["historical", "lectureQuestions"]),
+    historical: studyScopeGroupTest(bank, studyScope.source, "historical"),
+    historicalIncluded: choices.historical
+  };
+};
 const examScoring: ExamScoring = questionId => {
   const bank = store.bank();
   const question = bank?.byId.get(questionId);
