@@ -64,13 +64,7 @@ export function createPastExamSetup(deps: PastSetupDeps): PastExamSetup {
   function showBank(bank: BankIndex, papers: readonly string[]): void {
     config = defaultPastExamConfig;
     shownBank = bank;
-    dom["exam-past-paper"].replaceChildren(
-      ...papers.map(paper => {
-        const count = paperQuestions(bank, paper).length;
-        const label = `${paperFilterLabel(course, paper)} · ${String(count)} ${plural(count, "question")}`;
-        return new Option(label, paper);
-      })
-    );
+    dom["exam-past-paper"].replaceChildren(...papers.map(paper => new Option(paperFilterLabel(course, paper), paper)));
   }
 
   return {
