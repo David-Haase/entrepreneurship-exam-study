@@ -24,7 +24,8 @@ import {
   studyData,
   switchMode,
   test,
-  type Page
+  type Page,
+  savedPreference
 } from "./fixtures.ts";
 
 const customBank = {
@@ -103,7 +104,7 @@ async function expectPreferencesSyncAndPersist(page: Page) {
   await expect(page.locator("body")).not.toHaveClass(/slide-preview-enabled/);
   await preview.selectOption("true");
   await expect(page.locator("body")).toHaveClass(/slide-preview-enabled/);
-  expect(await page.evaluate(key => localStorage.getItem(key), KEYS.questionOrder)).toBe("shuffle");
+  await expect.poll(() => savedPreference(page, "questionOrder")).toBe("shuffle");
 
   await expectQuestionOrderSyncsAcrossTabs(page);
 
@@ -112,7 +113,7 @@ async function expectPreferencesSyncAndPersist(page: Page) {
   await expect(sources).toBeChecked();
   await expect(preview).toHaveValue("true");
   await preview.selectOption("auto");
-  expect(await page.evaluate(key => localStorage.getItem(key), KEYS.slidePreview)).toBeNull();
+  await expect.poll(() => savedPreference(page, "slidePreview")).toBeNull();
 }
 
 test("review schedule, persistent question order, sources and slide preview preferences survive reload and tabs", async ({

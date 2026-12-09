@@ -1,12 +1,13 @@
 import { invalid, isBoolean, isCount, isObject, isOneOf, ok, type Dict, type Result } from "./decode.ts";
 import { decodeSavedExams, type ExamAttempt } from "./exams.ts";
+import { decodeSavedPreferences, type SavedPreferences } from "./preferences.ts";
 import { isProgressId, isProgressRecordId, isProgressSignature } from "./ids.ts";
 
 export const progressApiPath = "/api/progress";
 export const maxProgressBodyBytes = 1024 * 1024;
 
 /** Only the app of this progress version may read or save; older tabs get a 410 and reload. */
-export const currentProgressVersion = "9";
+export const currentProgressVersion = "10";
 
 /**
  * The main bank of this release: every request needs this revision. Kept here rather than read from questions.json,
@@ -149,6 +150,7 @@ interface ProgressSettingFields {
   reviewSettings: ReviewSettings;
   sampling: SamplingPreferences;
   exams: readonly ExamAttempt[];
+  preferences: SavedPreferences;
 }
 type SettingsName = keyof ProgressSettingFields;
 export type ProgressSettings = Readonly<Partial<ProgressSettingFields>>;
@@ -156,7 +158,8 @@ export type ProgressSettings = Readonly<Partial<ProgressSettingFields>>;
 const savedSettingsDecoders: { [Name in SettingsName]: (value: unknown) => ProgressSettingFields[Name] | null } = {
   reviewSettings: decodeSavedReviewSettings,
   sampling: decodeSavedSamplingPreferences,
-  exams: decodeSavedExams
+  exams: decodeSavedExams,
+  preferences: decodeSavedPreferences
 };
 const isSettingsName = (name: string): name is SettingsName => Object.hasOwn(savedSettingsDecoders, name);
 const settingsNames = Object.keys(savedSettingsDecoders).filter(isSettingsName);

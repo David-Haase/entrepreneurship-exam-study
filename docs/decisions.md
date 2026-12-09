@@ -14,7 +14,7 @@ David and the architecture review chose one folder per course. Keep names, exam 
 
 David approved scoring S25-1, S25-16 and S25-19 using the official key. The v7 migration reset the earlier signatures for just those cards. S25-1 follows the official answer, Data, while the lecture also lists user-generated content as a derivative currency. [Migration test](../tests/server/migrate-progress-v7.test.ts).
 
-The latest exam papers are opt-in per browser, and historical exam material (`historicalLectures` in `course.json`) is opt-in and lecture questions can be hidden per browser. The study bank filters their visibility in Practice, History, Parked and Progress, while storage, sync and backups use the full bank and one progress profile. Exams always include the latest papers. Hidden historical and lecture questions leave random exams. Whole papers can include historical questions. Every exam score leaves out the questions hidden at viewing time without changing the saved attempt. Each non-default scope keeps its own practice session key, so the default key stays compatible with saved sessions. Hidden cards keep their review schedule and return overdue when shown again.
+The latest papers and historical exam material (`historicalLectures` in `course.json`) are opt-in. Learners can hide lecture questions. These choices follow the resume link. The study bank filters their visibility in Practice, History, Parked and Progress, while storage, sync and backups use the full bank and one progress profile. Exams always include the latest papers. Hidden historical and lecture questions leave random exams. Whole papers can include historical questions. Every exam score leaves out the questions hidden at viewing time without changing the saved attempt. Each non-default scope keeps its own practice session key, so the default key stays compatible with saved sessions. Hidden cards keep their review schedule and return overdue when shown again.
 
 ## Build and packaging
 
@@ -30,13 +30,13 @@ Stable keys, conditional writes and per-question signatures preserve progress ac
 
 The synced starting sample raised the progress version to 9. An absent choice means Sample 1, so stored progress needs no migration. Roll out Lambda and Netlify together before enabling writes from the new client. If a rollback to v8 is needed after v9 saves, remove `sampling.startSample` from the latest affected documents while writers are paused.
 
-`tum-entrepreneurship-theme-v1` stores explicit theme overrides in localStorage.
+Progress version 10 adds an optional `preferences` section to the course bank's progress document. Its settings follow the resume link across banks and merge independently by timestamp. The browser imports its legacy settings with timestamp zero into its existing profile. Explicit edits take priority. Existing v9 cloud documents need no migration. Roll out Lambda and Netlify together. After v10 writes, a rollback to v9 must remove the `preferences` section from affected live documents while writers are paused.
 
 ## Study state ownership
 
 David chose one owner for each state change. The controller applies commands and prepares the frame. The progress store merges and saves records, including imports and sync updates. The renderer draws from prepared, read-only data. This lets layout work stay local to the screen and keeps saving independent of a redraw. [Controller tests](../tests/unit/study-controller.test.ts) · [Progress store tests](../tests/unit/progress-store.test.ts).
 
-David requested a reversible pause for scheduled reviews. It is a preference shared by tabs in the same browser, like new question order. Study holds due cards and restores the mix of reviews and new cards on resume. New retries count cards available when they are queued. Pausing can bring an already queued retry forward. Due dates and the due count still reflect the saved review schedule.
+David requested a reversible pause for scheduled reviews. It is a preference shared through the resume link, like new question order. Study holds due cards and restores the mix of reviews and new cards on resume. New retries count cards available when they are queued. Pausing can bring an already queued retry forward. Due dates and the due count still reflect the saved review schedule.
 
 ## Exam mode
 

@@ -13,15 +13,12 @@ import { studyTotals } from "../core/scheduling.ts";
 import { modes, questionOrders } from "../core/types.ts";
 import type { ViewAction } from "../core/view-actions.ts";
 import type { LoadReport } from "../state/local-progress.ts";
-import type { Preferences, StudyScopePreference } from "../state/preferences.ts";
-import type { PreferenceName } from "../state/storage-keys.ts";
+import type { Preferences } from "../state/preferences.ts";
 import type { StudyProgressView } from "../state/study-controller.ts";
 import { queryAll, type Dom } from "./dom.ts";
 import { bindDropdownBehavior, createFilterGroup, type FilterGroup } from "./filter-group.ts";
 import type { RenderView } from "./screen.ts";
 import type { StudyCardHost } from "./study/screen.ts";
-
-type LayoutPreference = Exclude<PreferenceName, StudyScopePreference>;
 
 export interface LayoutDeps {
   readonly dom: Dom;
@@ -39,7 +36,6 @@ export interface LayoutUi {
   autoSlidePreview(): boolean;
   adaptFilters(): void;
   applyPreferences(): void;
-  applyExternalPreference(name: LayoutPreference): void;
   bindPreferenceEvents(): void;
   bindNavigationEvents(): void;
   bindMediaEvents(): void;
@@ -180,36 +176,6 @@ function applyTheme(state: LayoutState): void {
   const action = shown === "dark" ? "Switch to light theme" : "Switch to dark theme";
   dom["theme-toggle"].setAttribute("aria-label", action);
   dom["theme-toggle"].title = action;
-}
-
-function applyExternalPreference(state: LayoutState, name: LayoutPreference): void {
-  switch (name) {
-    case "sidebarCollapsed":
-      setSidebarCollapsed(state, state.deps.preferences.get("sidebarCollapsed"));
-      return;
-    case "slidePreview":
-      applySlidePreview(state);
-      return;
-    case "sourcesOpen":
-      setQuestionSourcesOpen(state.deps.dom, state.deps.preferences.get("sourcesOpen"));
-      return;
-    case "shortcuts":
-      applyShortcuts(state.deps);
-      return;
-    case "questionOrder":
-      applyQuestionOrder(state.deps);
-      state.deps.refreshStudy();
-      return;
-    case "reviewsPaused":
-      applyReviewPause(state.deps);
-      return;
-    case "theme":
-      applyTheme(state);
-      return;
-    case "chartView":
-    case "tourSeen":
-      return;
-  }
 }
 
 function bindPreferenceEvents(state: LayoutState): void {
@@ -353,9 +319,7 @@ export function createLayoutUi(deps: LayoutDeps): LayoutUi {
       applyShortcuts(deps);
       applyQuestionOrder(deps);
       applyTheme(state);
-    },
-    applyExternalPreference: name => {
-      applyExternalPreference(state, name);
+      renderReviewPause(deps.dom, deps.preferences.get("reviewsPaused"));
     },
     bindPreferenceEvents: () => {
       bindPreferenceEvents(state);

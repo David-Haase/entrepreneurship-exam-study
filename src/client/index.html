@@ -10,7 +10,19 @@
       (function () {
         var saved = null;
         try {
-          saved = localStorage.getItem("{{course.themeStorageKey}}");
+          var device = localStorage.getItem("{{course.deviceStorageKey}}");
+          var paired = new URLSearchParams(location.hash.slice(1)).get("pair");
+          var profile = /^[0-9a-f]{64}$/.test(paired) ? paired : device;
+          var key = "{{course.preferencesStoragePrefix}}" + profile;
+          var stored = JSON.parse(localStorage.getItem(key))?.theme;
+          var pending = JSON.parse(sessionStorage.getItem(key))?.theme;
+          var pendingWins =
+            pending &&
+            (!stored ||
+              pending.updatedAt > stored.updatedAt ||
+              (pending.updatedAt === stored.updatedAt && pending.value > stored.value));
+          var theme = pendingWins ? pending : stored;
+          saved = theme?.value ?? (profile === device ? localStorage.getItem("{{course.themeStorageKey}}") : null);
         } catch (error) {
           /* Blocked storage: follow the device setting. */
         }
@@ -805,7 +817,7 @@
                   <label class="settings-check"
                     ><input id="settings-shortcuts" type="checkbox" checked /> Enable study keyboard shortcuts</label
                   >
-                  <p class="settings-note">These study preferences are remembered in this browser.</p>
+                  <p class="settings-note">These preferences sync across devices using your resume link.</p>
                   <div id="sample-settings" hidden>
                     <label class="settings-check"
                       ><input id="sample-questions" type="checkbox" checked aria-describedby="sample-settings-note" />

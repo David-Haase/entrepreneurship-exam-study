@@ -1,6 +1,5 @@
 import type { APIRequestContext } from "@playwright/test";
 import {
-  KEYS,
   ORIGIN,
   answer,
   copiedText,
@@ -16,6 +15,7 @@ import {
   openDevices,
   openInNewBrowser,
   progressKey,
+  preferencesKey,
   reloadedBy,
   requireValue,
   serverProgress,
@@ -44,6 +44,9 @@ async function answerParkAndConfigureSettings(page: Page) {
   await expect(page.locator("#review-settings-status")).toHaveText("Review schedule saved.");
   await page.getByLabel("Start with sample").selectOption("3");
   await page.getByLabel("Rotate question samples").uncheck();
+  await page.getByLabel("Include historical exam questions").check();
+  await page.getByLabel("Hide lecture questions").check();
+  await page.getByLabel("Theme", { exact: true }).selectOption("dark");
   await expect(page.locator("#sync-status")).toHaveText("Progress synced.");
   return { answered, parked };
 }
@@ -70,6 +73,9 @@ async function expectRestoredBrowser(
   await expect(page.getByLabel("Rotate question samples")).not.toBeChecked();
   await expect(page.getByLabel("Start with sample")).toHaveValue("3");
   await expect(page.getByLabel("Start with sample")).toBeDisabled();
+  await expect(page.getByLabel("Include historical exam questions")).toBeChecked();
+  await expect(page.getByLabel("Hide lecture questions")).toBeChecked();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 }
 
 async function expectSyncedServerState(
@@ -85,12 +91,20 @@ async function expectSyncedServerState(
         [ids.parkedId]: { record: { parked: true } }
       },
       reviewSettings: { mode: "fixed", days: 5, retry: true },
-      sampling: { sampling: { enabled: false }, examSamples: { enabled: true }, startSample: { number: 3 } }
+      sampling: { sampling: { enabled: false }, examSamples: { enabled: true }, startSample: { number: 3 } },
+      preferences: {
+        includeHistorical: { value: true },
+        excludeLectureQuestions: { value: true },
+        theme: { value: "dark" }
+      }
     });
 }
 
 test("authorized sync restores records and settings in another browser", async ({ page, browser, request }) => {
-  const total = (await studyData()).defaultQuestionCount;
+  const { bank, course } = await studyData();
+  const total = bank.questions.filter(
+    question => question.kind !== "lecture" && !course.optionalPapers?.includes(question.paper ?? "")
+  ).length;
   const calls: Request[] = [];
   page.on("request", call => {
     if (isProgressCall(call.url())) calls.push(call);
@@ -172,8 +186,9 @@ test("Start fresh clears all app localStorage and sessionStorage keys and issues
   await page.getByRole("button", { name: "Show sources" }).click();
   const oldKey = await deviceKey(page);
   const oldProfileKey = await progressKey(page);
+  const oldPreferencesKey = await preferencesKey(page);
   await expect.poll(async () => Object.keys((await serverProgress(request, oldKey)).records)).toEqual([card.id]);
-  expect(await localStorageKeys(page)).toEqual(expect.arrayContaining([KEYS.sources, oldProfileKey]));
+  await expect.poll(() => localStorageKeys(page)).toEqual(expect.arrayContaining([oldPreferencesKey, oldProfileKey]));
   expect(await sessionStorageKeys(page)).toContain(oldProfileKey);
 
   await confirmStartFreshDialog(page, oldKey);
@@ -182,7 +197,7 @@ test("Start fresh clears all app localStorage and sessionStorage keys and issues
   expect(newKey).not.toBe(oldKey);
   await expect(page.locator("#questions-done")).toHaveText(`0/${String(total)}`);
   expect(await localStorageKeys(page)).not.toContain(oldProfileKey);
-  expect(await localStorageKeys(page)).not.toContain(KEYS.sources);
+  expect(await localStorageKeys(page)).not.toContain(oldPreferencesKey);
   expect(await sessionStorageKeys(page)).not.toContain(oldProfileKey);
   expect((await serverProgress(request, newKey)).records).toEqual({});
   expect(Object.keys((await serverProgress(request, oldKey)).records)).toEqual([card.id]);

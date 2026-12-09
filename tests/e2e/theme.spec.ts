@@ -1,8 +1,14 @@
-import { expect, expectNoHorizontalOverflow, openApp, switchMode, test, type Page } from "./fixtures.ts";
-import { KEYS } from "./storage-helpers.ts";
+import {
+  expect,
+  expectNoHorizontalOverflow,
+  openApp,
+  savedPreference,
+  switchMode,
+  test,
+  type Page
+} from "./fixtures.ts";
 
 const html = (page: Page) => page.locator("html");
-const savedTheme = (page: Page) => page.evaluate(key => localStorage.getItem(key), KEYS.theme);
 
 test("the Theme setting follows the device, shares an override between tabs, and survives a reload", async ({
   page
@@ -35,6 +41,8 @@ test("the saved theme is applied even when the app script is blocked", async ({ 
   await switchMode(page, "settings");
   await page.getByLabel("Theme", { exact: true }).selectOption("dark");
 
+  await expect.poll(() => savedPreference(page, "theme")).toBe("dark");
+
   let blockedAppScripts = 0;
   await page.route(
     url => /\/static\/.+\.js$|\/main\.ts$/.test(url.pathname),
@@ -54,11 +62,11 @@ test("the header button switches the theme by keyboard and can restore the devic
   const button = page.getByRole("button", { name: "Switch to dark theme" });
   await button.press("Enter");
   await expect(html(page)).toHaveAttribute("data-theme", "dark");
-  expect(await savedTheme(page)).toBe("dark");
+  await expect.poll(() => savedPreference(page, "theme")).toBe("dark");
 
   await page.getByRole("button", { name: "Switch to light theme" }).click();
   await expect(html(page)).toHaveAttribute("data-theme", "light");
-  expect(await savedTheme(page)).toBeNull();
+  await expect.poll(() => savedPreference(page, "theme")).toBe("system");
 });
 
 test("the theme button fits beside the title on a phone @mobile", async ({ page }) => {

@@ -1,5 +1,4 @@
 import {
-  KEYS,
   answer,
   currentCard,
   expect,
@@ -12,7 +11,8 @@ import {
   switchMode,
   test,
   type Card,
-  type Page
+  type Page,
+  savedPreference
 } from "./fixtures.ts";
 
 async function studyThreeCards(page: Page) {
@@ -53,7 +53,7 @@ async function expectChartViewsAndPersistence(page: Page, generatedCount: number
   ]);
   await days.first().click();
   await expect(page.locator("#recall-day-detail")).toHaveText("25 Nov · No recorded attempts");
-  expect(await page.evaluate(key => localStorage.getItem(key), KEYS.chartView)).toBe("week");
+  await expect.poll(() => savedPreference(page, "chartView")).toBe("week");
 
   await chartButton(page, "activity").click();
   await expect(page.locator("#recall-trend-title")).toHaveText("Study activity over the last 7 days");

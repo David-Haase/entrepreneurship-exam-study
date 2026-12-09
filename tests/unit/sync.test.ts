@@ -8,7 +8,7 @@ import { storageKeys } from "../../src/client/state/storage-keys.ts";
 import { createSyncClient, hasSyncedCopy, syncStatusMessage, type SyncStatus } from "../../src/client/state/sync.ts";
 import { err, ok } from "../../src/shared/decode.ts";
 import { currentBank, currentProgressVersion, maxProgressBodyBytes } from "../../src/shared/progress.ts";
-import { course, indexOf, memoryStorage, testBank } from "./fakes.ts";
+import { course, indexOf, memoryStorage, testBank, testPreferences } from "./fakes.ts";
 
 const deviceKey = "b".repeat(64);
 const signature = (id: string) => indexOf().signatures[id] ?? "";
@@ -40,11 +40,13 @@ function scriptedService(replies: Reply[]) {
 
 function setup(replies: Reply[], bank: Bank = testBank) {
   const { storage } = memoryStorage();
+  const preferences = testPreferences(storage, deviceKey);
   const { store, studySession } = createProgressStore({
     storage,
     keys: storageKeys("unit", testBank.id),
     device: { key: () => deviceKey },
     course,
+    preferences,
     clock: { now: () => 1_000 },
     storedCustomBank: () => null,
     report: error => {
@@ -58,6 +60,8 @@ function setup(replies: Reply[], bank: Bank = testBank) {
   let merged = 0;
   const sync = createSyncClient({
     http: service.http,
+    courseBankId: testBank.id,
+    preferences,
     device: { key: () => deviceKey },
     store,
     pageUrl: () => "https://study.example/",
@@ -71,7 +75,7 @@ function setup(replies: Reply[], bank: Bank = testBank) {
   studySession.edit(study => {
     study.records["Q1"] = { recallAttempts: 1, syncReviewedAt: 900, lastResult: "correct" };
   });
-  return { store, studySession, sync, statuses, requests: service.requests, merges: () => merged };
+  return { store, studySession, preferences, sync, statuses, requests: service.requests, merges: () => merged };
 }
 
 const remoteQ2 = { Q2: { signature: signature("Q2"), record: { recallAttempts: 4, syncReviewedAt: 500 } } };
@@ -93,6 +97,30 @@ test("a 409 reads again, merges the other device's records and uploads both", as
   assert.deepEqual(Object.keys(upload.records).sort(), ["Q1", "Q2"]);
   assert.deepEqual(store.study()?.records["Q2"], { recallAttempts: 4, syncReviewedAt: 500 });
   assert.equal(merges(), 1);
+  assert.deepEqual(statuses.at(-1), { kind: "synced" });
+});
+
+test("settings edits on two devices merge by field after a conflict", async () => {
+  const remote = {
+    preferences: { theme: { value: "dark", updatedAt: 2_000 }, includeHistorical: { value: true, updatedAt: 800 } }
+  };
+  const { preferences, sync, requests, statuses } = setup([
+    { status: 200, body: { revision: 3, records: {} } },
+    { status: 409 },
+    { status: 200, body: { revision: 4, records: {}, ...remote } },
+    { status: 200, body: { revision: 5 } }
+  ]);
+  preferences.set("includeHistorical", false);
+  await sync.run();
+  assert.equal(preferences.get("theme"), "dark");
+  assert.equal(preferences.get("includeHistorical"), false);
+  assert.deepEqual(requests[3]?.body, {
+    revision: 4,
+    records: {
+      Q1: { signature: signature("Q1"), record: { recallAttempts: 1, syncReviewedAt: 900, lastResult: "correct" } }
+    },
+    preferences: { includeHistorical: { value: false, updatedAt: 1_000 }, theme: remote.preferences.theme }
+  });
   assert.deepEqual(statuses.at(-1), { kind: "synced" });
 });
 
@@ -221,6 +249,55 @@ test("the request names the active bank independently of the app release", async
     progressVersion: currentProgressVersion
   });
 });
+
+test("a custom bank syncs profile preferences through the course bank without changing its records", async () => {
+  const courseDoc = {
+    revision: 5,
+    records: remoteQ2,
+    preferences: { includeHistorical: { value: true, updatedAt: 2_000 } }
+  };
+  const { preferences, store, sync, requests } = setup(
+    [
+      { status: 200, body: { revision: 0, records: {} } },
+      { status: 200, body: { revision: 1 } },
+      { status: 200, body: courseDoc },
+      { status: 200, body: { revision: 6 } }
+    ],
+    { ...testBank, id: "custom-bank" }
+  );
+  preferences.set("theme", "dark");
+  await sync.run();
+  assert.equal(preferences.get("includeHistorical"), true);
+  assert.equal(store.study()?.records["Q2"], undefined);
+  assert.equal(new URL(requests[3]?.url ?? "").searchParams.get("bank"), testBank.id);
+  assert.deepEqual(requests[3]?.body, {
+    ...courseDoc,
+    preferences: { ...courseDoc.preferences, theme: { value: "dark", updatedAt: 1_000 } }
+  });
+  assert.ok(!JSON.stringify(requests[1]?.body).includes("preferences"));
+});
+
+for (const { replies, reason } of [
+  { replies: [{ status: 200, body: { revision: 0, records: {} } }, { status: 413 }], reason: "rejected" },
+  { replies: [{ status: 503 }], reason: "unavailable" }
+]) {
+  test(`settings still sync when the custom bank reports ${reason}`, async () => {
+    const { preferences, sync, requests, statuses } = setup(
+      [...replies, { status: 200, body: { revision: 0, records: {} } }, { status: 200, body: { revision: 1 } }],
+      { ...testBank, id: "custom-bank" }
+    );
+    preferences.set("theme", "dark");
+    await sync.run();
+    const upload = requests.at(-1);
+    assert.equal(new URL(upload?.url ?? "").searchParams.get("bank"), testBank.id);
+    assert.deepEqual(upload?.body, {
+      revision: 0,
+      records: {},
+      preferences: { theme: { value: "dark", updatedAt: 1_000 } }
+    });
+    assert.deepEqual(statuses.at(-1), { kind: "failed", reason });
+  });
+}
 
 test("an upload keeps the Study records and leaves out the oldest exams beyond the body limit", async () => {
   const { store, sync, requests } = setup([

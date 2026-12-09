@@ -14,6 +14,7 @@ import {
 import type { BankIndex } from "../core/bank.ts";
 import { stableStringify } from "../core/fingerprint.ts";
 import type { Http, HttpResponse } from "./ports.ts";
+import type { Preferences } from "./preferences.ts";
 import type { ProgressStore } from "./progress-store.ts";
 
 const maxAttempts = 4;
@@ -37,6 +38,8 @@ export interface SyncHooks {
 export interface SyncDeps {
   readonly http: Http;
   readonly device: { key(): string };
+  readonly courseBankId: string;
+  readonly preferences: Pick<Preferences, "merge" | "reconcile" | "snapshot">;
   readonly store: Pick<ProgressStore, "bank" | "reconcile" | "isStale" | "mergeRemote" | "snapshot">;
   pageUrl(): string;
   readonly hooks: SyncHooks;
@@ -101,7 +104,6 @@ interface Sync {
 interface Identity {
   readonly key: string;
   readonly bankId: string;
-  readonly revision: string;
 }
 
 interface SyncUpload extends ProgressSettings {
@@ -113,7 +115,7 @@ const failed = (reason: SyncFailure): SyncStatus => ({ kind: "failed", reason })
 
 function identityOf(deps: SyncDeps, bank: BankIndex | null): Identity | null {
   const key = deps.device.key();
-  return key && bank ? { key, bankId: bank.bank.id, revision: bank.revision } : null;
+  return key && bank ? { key, bankId: bank.bank.id } : null;
 }
 
 function endpoint(deps: SyncDeps, identity: Identity): string {
@@ -153,10 +155,35 @@ function remoteDocumentBody(remote: ProgressDocument): ProgressDocumentBody {
   return { records: { ...remote.records }, ...progressSettingsOf(remote) };
 }
 
-function nextDocumentBody(remote: ProgressDocument, store: SyncDeps["store"]): SyncUpload {
+function mergeProfilePreferences(deps: SyncDeps, remote: ProgressDocument): Pick<ProgressSettings, "preferences"> {
+  if (remote.preferences) deps.preferences.merge(remote.preferences);
+  else deps.preferences.reconcile();
+  const preferences = deps.preferences.snapshot();
+  return preferences === undefined ? {} : { preferences };
+}
+
+function mergeActiveBank(deps: SyncDeps, remote: ProgressDocument, isCurrent: () => boolean): SyncUpload | null {
+  const { store, hooks } = deps;
+  const localChanged = store.reconcile() !== "same";
+  if (!isCurrent() || store.isStale()) return null;
+  const { changed } = store.mergeRemote(remote);
+  if (changed || localChanged) hooks.progressMerged();
   const snap = store.snapshot();
   const records = { ...remote.records, ...snap.records };
-  return trimToBodyLimit(remote.revision, { records, ...progressSettingsOf(snap, remote) });
+  return { records, ...progressSettingsOf(snap, remote) };
+}
+
+function nextDocumentBody(
+  deps: SyncDeps,
+  identity: Identity,
+  remote: ProgressDocument,
+  isCurrent: () => boolean
+): SyncUpload | null {
+  const active = deps.store.bank()?.bank.id === identity.bankId;
+  const body = active ? mergeActiveBank(deps, remote, isCurrent) : remoteDocumentBody(remote);
+  if (!body || deps.store.isStale()) return null;
+  const settings = identity.bankId === deps.courseBankId ? mergeProfilePreferences(deps, remote) : {};
+  return trimToBodyLimit(remote.revision, { ...body, ...settings });
 }
 
 /** Drops the oldest exams until the upload fits the service's body limit, so Study records always sync. */
@@ -191,15 +218,11 @@ async function round(
   identity: Identity,
   isCurrent: () => boolean
 ): Promise<SyncStatus | "retry" | null> {
-  const { store, hooks } = deps;
   const remote = await readRemote(deps, identity);
   if (!remote.ok) return remote.error;
   if (!isCurrent()) return null;
-  const localChanged = store.reconcile() !== "same";
-  if (!isCurrent() || store.isStale()) return null;
-  const { changed } = store.mergeRemote(remote.value);
-  if (changed || localChanged) hooks.progressMerged();
-  const next = nextDocumentBody(remote.value, store);
+  const next = nextDocumentBody(deps, identity, remote.value, isCurrent);
+  if (!next) return null;
   if (stableStringify(next) === stableStringify(remoteDocumentBody(remote.value))) return synced;
   return upload(deps, identity, remote.value.revision, next);
 }
@@ -224,6 +247,13 @@ function queue(sync: Sync): void {
   }, 0);
 }
 
+function canSyncPreferences(status: SyncStatus): boolean {
+  return (
+    status.kind === "synced" ||
+    (status.kind === "failed" && status.reason !== "offline" && status.reason !== "unauthorized")
+  );
+}
+
 async function exchangeCurrent(deps: SyncDeps): Promise<void> {
   const bank = deps.store.bank();
   const identity = identityOf(deps, bank);
@@ -231,7 +261,13 @@ async function exchangeCurrent(deps: SyncDeps): Promise<void> {
   const isCurrent = () => deps.store.bank() === bank && deps.device.key() === identity.key;
   deps.hooks.status({ kind: "syncing" });
   const outcome = await exchange(deps, identity, isCurrent);
-  if (outcome && isCurrent()) deps.hooks.status(outcome);
+  if (!outcome || !isCurrent()) return;
+  const result =
+    identity.bankId !== deps.courseBankId && canSyncPreferences(outcome)
+      ? await exchange(deps, { ...identity, bankId: deps.courseBankId }, isCurrent)
+      : outcome;
+  if (!result || !isCurrent()) return;
+  deps.hooks.status(outcome.kind === "synced" || result.kind === "reload-required" ? result : outcome);
 }
 
 function takeQueuedRun(sync: Sync): boolean {

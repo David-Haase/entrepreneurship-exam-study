@@ -1,5 +1,4 @@
 import {
-  KEYS,
   answer,
   currentCard,
   expect,
@@ -17,7 +16,8 @@ import {
   test,
   toggleFilter,
   type Mode,
-  type Page
+  type Page,
+  savedPreference
 } from "./fixtures.ts";
 
 const views: Record<Mode, string> = {
@@ -90,14 +90,14 @@ test("modes switch views, filters narrow the queue, and collapsed sidebar persis
   await expect(toggle).toHaveAttribute("aria-label", "Expand sidebar");
   await expect(page.locator("#study-layout")).toHaveAttribute("data-sidebar-collapsed", "");
   await expect(page.locator("#sidebar-controls")).toBeHidden();
-  expect(await page.evaluate(key => localStorage.getItem(key), KEYS.sidebar)).toBe("true");
+  await expect.poll(() => savedPreference(page, "sidebarCollapsed")).toBe(true);
 
   await reloadApp(page);
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("#study-layout")).toHaveAttribute("data-sidebar-collapsed", "");
   await toggle.click();
   await expect(page.locator("#sidebar-controls")).toBeVisible();
-  expect(await page.evaluate(key => localStorage.getItem(key), KEYS.sidebar)).toBe("false");
+  await expect.poll(() => savedPreference(page, "sidebarCollapsed")).toBe(false);
 });
 
 test("a failed question bank request shows the load error without calling the progress API", async ({ page }) => {

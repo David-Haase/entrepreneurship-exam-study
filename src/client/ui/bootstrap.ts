@@ -2,9 +2,9 @@ import { noVariants } from "../core/bank.ts";
 import { shouldOpenFirstRunTour } from "../core/view-state.ts";
 import type { BankLoader, BankProblem, InitialBank } from "../state/bank-loader.ts";
 import type { DeviceKey } from "../state/device-key.ts";
-import { isStudyScopePreference, type Preferences } from "../state/preferences.ts";
+import type { Preferences } from "../state/preferences.ts";
 import type { ProgressStore } from "../state/progress-store.ts";
-import { classifyStorageChange, type StorageChange, type StorageKeys } from "../state/storage-keys.ts";
+import { classifyStorageChange, type StorageKeys } from "../state/storage-keys.ts";
 import type { StudyController } from "../state/study-controller.ts";
 import type { SyncClient } from "../state/sync.ts";
 import type { DevicesUi } from "./devices.ts";
@@ -22,7 +22,7 @@ export interface BootstrapDeps {
   readonly loader: Pick<BankLoader, "loadInitial" | "servedDefault" | "decodeCustomBank" | "defaults">;
   readonly store: Pick<ProgressStore, "bank" | "configure" | "reconcile" | "requireBankRecovery" | "isStale">;
   readonly sync: SyncClient;
-  readonly layout: Pick<LayoutUi, "applyExternalPreference" | "bindMediaEvents" | "adaptFilters" | "applyPreferences">;
+  readonly layout: Pick<LayoutUi, "bindMediaEvents" | "adaptFilters" | "applyPreferences">;
   readonly devices: Pick<DevicesUi, "connect" | "showCopyResumeButton">;
   readonly notice: Pick<
     NoticeUi,
@@ -36,7 +36,7 @@ export interface BootstrapDeps {
 
 interface BootstrapState {
   readonly deps: BootstrapDeps;
-  readonly invalidResumeLink: boolean;
+  invalidResumeLink: boolean;
   resumePending: boolean;
   ready: boolean;
   loadToken: number;
@@ -61,6 +61,7 @@ function bankProblemText(problem: BankProblem | null): string {
 }
 
 function refreshOnTabReturn({ deps, resumePending }: BootstrapState): void {
+  deps.preferences.reconcile();
   deps.study.refreshFromStorage("tab-return");
   deps.exam.refresh();
   if (!resumePending && !deps.store.isStale()) deps.sync.queue();
@@ -201,25 +202,17 @@ function handleClearedStorage(state: BootstrapState): void {
   switchBankFromOtherTab(state, null);
 }
 
-type ChangedPreference = Extract<StorageChange, { kind: "preference" }>["name"];
-
-function receivePreference(deps: BootstrapDeps, name: ChangedPreference, value: string | null): void {
-  deps.preferences.receive(name, value);
-  if (isStudyScopePreference(name)) deps.study.refreshStudy();
-  else deps.layout.applyExternalPreference(name);
-}
-
 function handleStorageEvent(state: BootstrapState, event: StorageEvent): void {
   const { deps } = state;
   const bank = deps.store.bank();
   const profile = bank ? deps.keys.profile(deps.device.key(), bank.bank.id) : null;
-  const change = classifyStorageChange(deps.keys, event.key, profile);
+  const change = classifyStorageChange(deps.keys, event.key, profile, deps.device.key());
   switch (change.kind) {
     case "cleared":
       handleClearedStorage(state);
       return;
-    case "preference":
-      receivePreference(deps, change.name, event.newValue);
+    case "preferences":
+      deps.preferences.reconcile();
       return;
     case "device":
       if (deps.device.isOtherKey(event.newValue)) deps.reloadPage();
@@ -258,19 +251,29 @@ function bindGlobalEvents(state: BootstrapState): void {
   });
 }
 
-export function startApp(deps: BootstrapDeps): () => boolean {
-  const link = deps.devices.connect();
-  const state: BootstrapState = {
-    deps,
-    loadToken: 0,
-    resumePending: link === "valid",
-    invalidResumeLink: link === "invalid",
-    ready: false
-  };
+async function initializeConnection(state: BootstrapState): Promise<void> {
+  const { deps } = state;
+  const link = await deps.devices.connect();
+  state.resumePending = link === "valid";
+  state.invalidResumeLink = link === "invalid";
   bindGlobalEvents(state);
   deps.layout.bindMediaEvents();
   deps.layout.adaptFilters();
   deps.layout.applyPreferences();
   runInitializeBank(state);
+}
+
+export function startApp(deps: BootstrapDeps): () => boolean {
+  const state: BootstrapState = {
+    deps,
+    loadToken: 0,
+    resumePending: true,
+    invalidResumeLink: false,
+    ready: false
+  };
+  void initializeConnection(state).catch((error: unknown) => {
+    console.error("Failed to connect study preferences.", error);
+    showLoadFailure(deps.dom);
+  });
   return () => state.resumePending;
 }
