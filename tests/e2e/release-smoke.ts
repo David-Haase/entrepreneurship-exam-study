@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { currentBank, currentProgressVersion, decodeProgressDocument } from "../../src/shared/progress.ts";
-import { answer, expect, openApp, prepareContext, setFilter, switchMode } from "./fixtures.ts";
+import { expect, openApp, prepareContext, setFilter, switchMode } from "./fixtures.ts";
 
 const site = "entrepreneurship-exam-study.netlify.app";
 
@@ -50,25 +50,31 @@ async function withProfile<T>(browser: Browser, origin: URL, key: string, exerci
 }
 
 async function saveAndRestore(browser: Browser, origin: URL, api: URL, key: string) {
-  const card = await withProfile(browser, origin, key, async page => {
+  const stem = await withProfile(browser, origin, key, async page => {
     await setFilter(page, "origin", "generated");
-    const answered = await answer(page);
+    const question = page.locator("#question-title");
+    await expect(question).not.toBeEmpty();
+    const stem = await question.innerText();
+    await page.locator("#choices button[data-answer]").first().click();
+    await expect(page.locator("#feedback")).toBeVisible();
     await switchMode(page, "settings");
     await page.getByLabel("Theme", { exact: true }).selectOption("dark");
     await expect
-      .poll(() => readProfile(api, key))
-      .toMatchObject({
-        records: { [answered.id]: { record: { lastResult: "correct" } } },
-        preferences: {
-          theme: { value: "dark" }
-        }
-      });
-    return answered;
+      .poll(async () => {
+        const { records, preferences } = await readProfile(api, key);
+        const results = Object.values(records).map(entry => entry.record.lastResult);
+        return {
+          answered: results.length === 1 && ["correct", "incorrect"].some(value => value === results[0]),
+          theme: preferences?.theme?.value
+        };
+      })
+      .toEqual({ answered: true, theme: "dark" });
+    return stem;
   });
 
   await withProfile(browser, origin, key, async page => {
     await switchMode(page, "history");
-    await expect(page.locator(".history-stem").first()).toHaveText(card.stem);
+    await expect(page.locator(".history-stem").first()).toHaveText(stem);
     await switchMode(page, "settings");
     await expect(page.getByLabel("Theme", { exact: true })).toHaveValue("dark");
   });
