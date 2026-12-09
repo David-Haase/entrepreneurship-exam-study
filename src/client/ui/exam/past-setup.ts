@@ -8,37 +8,22 @@ import {
   type PastExamConfig
 } from "../../core/exam/past.ts";
 import { examMinutesFor, optionOrders, paperQuestions, type ExamScope } from "../../core/exam/selection.ts";
-import { paperFilterLabel, plural, type CourseLabels } from "../../core/labels.ts";
-import type { Dom } from "../dom.ts";
-import type { SetupState } from "./setup.ts";
+import { paperFilterLabel, plural } from "../../core/labels.ts";
+import type { SetupDeps, SetupState } from "./setup.ts";
 
 export interface PastExamSetup {
   render(state: SetupState): void;
-}
-
-interface PastSetupDeps {
-  readonly dom: Dom;
-  readonly course: CourseLabels;
-  readonly examScope: (bank: BankIndex) => ExamScope;
-  start(config: PastExamConfig): void;
-  changed(): void;
 }
 
 function historicalNote(count: number, excluded: boolean, scope: ExamScope): string {
   const questions = `${String(count)} ${plural(count, "question")} on material the course no longer covers`;
   if (excluded) return `Leaves out ${questions}.`;
   return scope.historicalIncluded
-    ? `Keeps ${questions}.`
+    ? ""
     : `Keeps ${questions}. They are not scored, because historical questions are off in Settings.`;
 }
 
-function statusText(count: number, needsReload: boolean): string {
-  if (needsReload) return "Reload to continue your saved exam.";
-  if (count === 0) return "This paper has no questions for an exam.";
-  return `${String(count)} ${plural(count, "question")} · ${String(examMinutesFor(count))} min`;
-}
-
-export function createPastExamSetup(deps: PastSetupDeps): PastExamSetup {
+export function createPastExamSetup(deps: SetupDeps): PastExamSetup {
   const { dom, course } = deps;
   let config = defaultPastExamConfig;
   let shownBank: BankIndex | null = null;
@@ -58,19 +43,19 @@ export function createPastExamSetup(deps: PastSetupDeps): PastExamSetup {
     update({ excludeHistorical: dom["exam-past-exclude"].checked });
   });
   dom["exam-past-start"].addEventListener("click", () => {
-    deps.start(config);
+    deps.startPast(config);
   });
-
-  function showBank(bank: BankIndex, papers: readonly string[]): void {
-    config = defaultPastExamConfig;
-    shownBank = bank;
-    dom["exam-past-paper"].replaceChildren(...papers.map(paper => new Option(paperFilterLabel(course, paper), paper)));
-  }
 
   return {
     render: ({ bank, stale, needsReload }) => {
       const papers = pastExamPapers(bank);
-      if (bank !== shownBank) showBank(bank, papers);
+      if (bank !== shownBank) {
+        config = defaultPastExamConfig;
+        shownBank = bank;
+        dom["exam-past-paper"].replaceChildren(
+          ...papers.map(paper => new Option(paperFilterLabel(course, paper), paper))
+        );
+      }
       if (config.paper === null || !papers.includes(config.paper)) config = { ...config, paper: papers[0] ?? null };
       const scope = deps.examScope(bank);
       const { paper } = config;
@@ -82,8 +67,10 @@ export function createPastExamSetup(deps: PastSetupDeps): PastExamSetup {
       dom["exam-past-historical"].hidden = historical === 0;
       dom["exam-past-exclude"].checked = excluded;
       dom["exam-past-exclude-note"].textContent = historicalNote(historical, excluded, scope);
-      dom["exam-past-status"].textContent = statusText(count, needsReload);
-      dom["exam-past-status"].dataset["blocked"] = String(needsReload || count === 0);
+      dom["exam-past-status"].textContent = needsReload
+        ? "Reload to continue your saved exam."
+        : `${String(count)} ${plural(count, "question")} · ${String(examMinutesFor(count))} min`;
+      dom["exam-past-status"].dataset["blocked"] = String(needsReload);
       dom["exam-past-start"].disabled = stale || needsReload || count === 0;
     }
   };

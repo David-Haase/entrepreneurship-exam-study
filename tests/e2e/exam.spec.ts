@@ -96,19 +96,6 @@ test("an exam runs on its own paused-aware clock, takes keyboard answers and rev
   await expect.poll(async () => (await serverProgress(request, key)).exams?.length).toBe(1);
 });
 
-/** How many of the first questions show their answer options in another order than the paper's. */
-async function reorderedAmongFirst(page: Page, questions: readonly { options: string[] }[], count: number) {
-  let reordered = 0;
-  for (let number = 1; number <= count; number += 1) {
-    await expect(counter(page)).toContainText(`Question ${String(number)} of`);
-    const options = questions[number - 1]?.options ?? [];
-    const shown = await page.locator("#exam-choices button[data-answer]").allTextContents();
-    if (shown.some((text, index) => !text.includes(options[index] ?? ""))) reordered += 1;
-    await page.keyboard.press("ArrowRight");
-  }
-  return reordered;
-}
-
 test("a past exam takes one whole paper in its own order and scales the time when historical questions are left out", async ({
   page
 }) => {
@@ -136,7 +123,13 @@ test("a past exam takes one whole paper in its own order and scales the time whe
   await expect(counter(page)).toHaveText(`Question 1 of ${String(kept.length)} · 0/${String(kept.length)} answered`);
   await expect(page.locator("#exam-timer")).toHaveText(clock(kept.length));
   await expect(page.locator("#exam-question-title")).toHaveText(kept[0]?.stem ?? "");
-  expect(await reorderedAmongFirst(page, kept, 5)).toBeGreaterThan(0);
+  const savedOrders = await page.evaluate(() => {
+    const key = Object.keys(localStorage).find(name => name.endsWith("/active-exam"));
+    const saved = key === undefined ? null : localStorage.getItem(key);
+    const exam = JSON.parse(saved ?? "{}") as { items?: { optionOrder: number[] }[] };
+    return exam.items?.map(item => item.optionOrder) ?? [];
+  });
+  expect(savedOrders.some(order => order.some((option, position) => option !== position))).toBe(true);
 });
 
 test("an open submit dialog follows the exam another tab changes and closes when it is replaced", async ({

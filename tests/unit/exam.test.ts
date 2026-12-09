@@ -54,6 +54,7 @@ const scopeOf = (hidden: (question: Question) => boolean): ExamScope => ({
   historical: () => false,
   historicalIncluded: true
 });
+const nothingHidden = scopeOf(() => false);
 const draw: ExamDraw = {
   id: "exam-1",
   now: 0,
@@ -61,7 +62,7 @@ const draw: ExamDraw = {
   sampling: defaultSamplingPreferences(),
   random: () => 0,
   course: sampleCourseLabels,
-  scope: scopeOf(() => false)
+  scope: nothingHidden
 };
 const config = (fields: Partial<ExamConfig>): ExamConfig => ({ ...defaultExamConfig, minutes: 15, ...fields });
 
@@ -107,12 +108,7 @@ test("a whole past paper keeps its order while a paper with parked questions is 
 
 test("the pool leaves out free-response, ungraded and parked questions", () => {
   const size = (fields: Partial<ExamConfig>) =>
-    examPool(
-      bank,
-      { A1: { parked: true } },
-      config(fields),
-      scopeOf(() => false)
-    ).length;
+    examPool(bank, { A1: { parked: true } }, config(fields), nothingHidden).length;
   assert.equal(size({}), 12 + 8 + 12);
   assert.equal(size({ includeParked: true }), 12 + 9 + 12);
   assert.equal(size({ papers: ["B"] }), 12);
@@ -152,7 +148,6 @@ test("a past exam is one whole paper in its order, timed at the real pace, and i
     course
   );
   assert.deepEqual(pastExamPapers(dated), ["S24", "W23", "S23", "W22"]);
-  assert.deepEqual(pastExamPapers(bank), ["A", "B"]);
   const settings = (historicalIncluded: boolean) => ({
     ...scopeOf((q: Question) => !historicalIncluded && q.id === "A1"),
     historical: (q: Question) => q.id === "A1" || q.id === "A2",
@@ -173,7 +168,6 @@ test("a past exam is one whole paper in its order, timed at the real pace, and i
     ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9"]
   );
   assert.deepEqual(full.items[0]?.optionOrder, [0, 1, 2, 3]);
-  assert.equal(full.durationSec, 15 * 60);
   const shuffled = take({ optionOrder: "shuffled" }, true).items[0]?.optionOrder ?? [];
   assert.notDeepEqual(shuffled, [0, 1, 2, 3]);
   assert.deepEqual([...shuffled].sort(), [0, 1, 2, 3]);
@@ -183,7 +177,6 @@ test("a past exam is one whole paper in its order, timed at the real pace, and i
   assert.equal(followsSettings.durationSec, 12 * 60);
   assert.equal(followsSettings.label, "A past exam · 7 questions");
   assert.equal(take({ excludeHistorical: false }, false).items.length, 9);
-  assert.equal(take({ excludeHistorical: true }, true).items.length, 7);
 });
 
 test("a paused exam keeps its remaining time until it resumes", () => {

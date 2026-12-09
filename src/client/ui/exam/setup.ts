@@ -34,7 +34,7 @@ export interface ExamSetup {
   render(state: SetupState): void;
 }
 
-interface SetupDeps {
+export interface SetupDeps {
   readonly dom: Dom;
   readonly course: CourseLabels;
   readonly examScope: (bank: BankIndex) => ExamScope;
@@ -68,17 +68,7 @@ export function createExamSetup(deps: SetupDeps): ExamSetup {
   let config = defaultExamConfig;
   let shownBank: BankIndex | null = null;
   let mode: "build" | "past" = "build";
-  const past = createPastExamSetup({
-    dom,
-    course,
-    examScope: deps.examScope,
-    start: config => {
-      deps.startPast(config);
-    },
-    changed: () => {
-      deps.changed();
-    }
-  });
+  const past = createPastExamSetup(deps);
   const lectures = createFilterGroup(dom["exam-lecture-filter"], "All lectures");
   const origins = createFilterGroup(dom["exam-origin-filter"], "All question origins");
   const papers = createFilterGroup(dom["exam-paper-filter"], "All exam papers");
@@ -146,40 +136,37 @@ export function createExamSetup(deps: SetupDeps): ExamSetup {
     dom["exam-variant-field"].hidden = bank.variants.size === 0;
   }
 
-  function showMode(): void {
-    dom["exam-build"].hidden = mode !== "build";
-    dom["exam-past"].hidden = mode !== "past";
-    for (const button of dom["exam-mode"].querySelectorAll("button")) {
-      button.setAttribute("aria-pressed", String(button.dataset["examMode"] === mode));
-    }
-  }
-
-  function renderBuilder({ bank, records, stale, needsReload }: SetupState): void {
-    if (bank !== shownBank) showBank(bank);
-    for (const button of dom["exam-presets"].querySelectorAll("button")) {
-      button.setAttribute("aria-pressed", String(button.dataset["minutes"] === String(config.minutes)));
-    }
-    lectures.showSelection(config.lectures);
-    origins.showSelection(config.origins);
-    papers.showSelection(config.papers);
-    dom["exam-include-parked"].checked = config.includeParked;
-    dom["exam-variant-mode"].value = config.variantMode;
-    const scope = deps.examScope(bank);
-    const available = examPool(bank, records, config, scope).length;
-    const required = examQuestionCount(config.minutes);
-    const status = dom["exam-pool-status"];
-    status.textContent = needsReload
-      ? "Reload to continue your saved exam."
-      : poolStatus(available, required, config.minutes, examPool(bank, records, config, showAll).length > available);
-    status.dataset["blocked"] = String(needsReload || available < required);
-    dom["exam-start"].disabled = stale || needsReload || available < required;
-  }
-
   return {
     render: state => {
-      showMode();
-      if (mode === "past") past.render(state);
-      else renderBuilder(state);
+      for (const panel of dom["exam-setup"].querySelectorAll<HTMLElement>("[data-exam-panel]")) {
+        panel.hidden = panel.dataset["examPanel"] !== mode;
+      }
+      for (const button of dom["exam-mode"].querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button.dataset["examMode"] === mode));
+      }
+      if (mode === "past") {
+        past.render(state);
+        return;
+      }
+      const { bank, records, stale, needsReload } = state;
+      if (bank !== shownBank) showBank(bank);
+      for (const button of dom["exam-presets"].querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button.dataset["minutes"] === String(config.minutes)));
+      }
+      lectures.showSelection(config.lectures);
+      origins.showSelection(config.origins);
+      papers.showSelection(config.papers);
+      dom["exam-include-parked"].checked = config.includeParked;
+      dom["exam-variant-mode"].value = config.variantMode;
+      const scope = deps.examScope(bank);
+      const available = examPool(bank, records, config, scope).length;
+      const required = examQuestionCount(config.minutes);
+      const status = dom["exam-pool-status"];
+      status.textContent = needsReload
+        ? "Reload to continue your saved exam."
+        : poolStatus(available, required, config.minutes, examPool(bank, records, config, showAll).length > available);
+      status.dataset["blocked"] = String(needsReload || available < required);
+      dom["exam-start"].disabled = stale || needsReload || available < required;
     }
   };
 }

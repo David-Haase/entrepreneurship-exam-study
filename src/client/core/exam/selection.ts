@@ -83,9 +83,9 @@ function inScope(question: Question, config: ExamConfig): boolean {
 }
 
 export function paperQuestions(bank: BankIndex, paper: string): Question[] {
-  return bank.questions
-    .filter(question => question.kind === "original" && question.paper === paper && isExamQuestion(question))
-    .sort((a, b) => String(a.number ?? "").localeCompare(String(b.number ?? ""), undefined, { numeric: true }));
+  return bank.questions.filter(
+    question => question.kind === "original" && question.paper === paper && isExamQuestion(question)
+  );
 }
 
 /** One past paper at its full length: it keeps the bank's paper order and its hidden questions. */
