@@ -58,7 +58,7 @@ export function hasSyncedCopy(remote: ProgressDocument): boolean {
 const syncStatusText = {
   syncing: "Syncing…",
   synced: "Progress synced.",
-  reload: "Saved on this device. Reload to sync with the updated question bank.",
+  reload: "Saved on this device. Reload to sync with the current version.",
   retry: "Saved on this device. Sync will retry when you return.",
   unauthorized:
     "Saved on this device. Sync was rejected for this resume link. Copy a new link or start fresh to sync again.",

@@ -47,6 +47,7 @@ async function withProfile<T>(browser: Browser, origin: URL, key: string, exerci
     await openApp(page, url.href);
     return await exercise(page);
   } finally {
+    await context.unrouteAll({ behavior: "wait" });
     await context.close();
   }
 }

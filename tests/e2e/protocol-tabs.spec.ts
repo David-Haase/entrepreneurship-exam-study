@@ -118,7 +118,7 @@ test("a 409 retries with a fresh GET, merges the other device's record and syncs
 });
 
 test("410 on PUT and 410 on GET show the visible reload prompt while keeping local answers", async ({ page }) => {
-  const reloadText = "Saved on this device. Reload to sync with the updated question bank.";
+  const reloadText = "Saved on this device. Reload to sync with the current version.";
   const calls = await stubProgress(page, method =>
     method === "GET" ? { status: 200, body: { revision: 0, records: {} } } : { status: 410, body: {} }
   );
