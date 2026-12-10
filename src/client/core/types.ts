@@ -85,7 +85,6 @@ export interface ProgressRecord {
   lastResult?: ReviewResult;
   parked?: boolean;
   everIncorrect?: true;
-  firstRecallByDay?: Record<string, [number, boolean]>;
   activityByDay?: Record<string, Record<string, ActivityType>>;
   scoreHistory?: ScoreHistory;
 }

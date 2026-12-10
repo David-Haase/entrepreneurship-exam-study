@@ -123,10 +123,9 @@ export function recordAttempt(
   options: RecordAttemptOptions
 ): ProgressRecord | undefined {
   if (!isProgressQuestion(question)) return existing;
-  const id = options.nextAttemptId();
-  const seen = markAttemptSeen(existing, { ...options, nextAttemptId: () => id });
+  const seen = markAttemptSeen(existing, options);
   const correct = options.result === "correct" || options.result === "self-assessed";
-  addScoredAttempt(seen, options.day, id, [seen.syncReviewedAt || 1, correct]);
+  addScoredAttempt(seen, options.day, [seen.syncReviewedAt || 1, correct]);
   if (options.result === "incorrect") seen.everIncorrect = true;
   const scheduled = nextSchedule(seen, options.hard, options.plan);
   scheduled.lastResult = options.result;

@@ -13,7 +13,6 @@ import {
   defaultReviewSettings,
   defaultSamplingPreferences,
   latestReviewSettings,
-  mergeFirstRecalls,
   mergeProgressRecords,
   mergeSamplingPreferences,
   mergeStudyActivity,
@@ -92,17 +91,17 @@ test("a same-day failure on either side resets the streak and keeps the earlier 
 });
 
 test("merging never changes its inputs and never hands out an input object", () => {
-  const local: ProgressRecord = { recallAttempts: 1, firstRecallByDay: { "2026-12-01": [5, true] } };
+  const local: ProgressRecord = { recallAttempts: 1, activityByDay: { "2026-12-01": { a: "new" } } };
   const incoming: ProgressRecord = {
     recallAttempts: 2,
     syncReviewedAt: 10,
-    firstRecallByDay: { "2026-12-01": [4, false] }
+    scoreHistory: { carry: { attempts: 1, correct: 0 }, days: { "2026-12-01": [[4, false]] } }
   };
   const before = structuredClone({ local, incoming });
   const merged = mergeProgressRecords(local, incoming);
   assert.deepEqual({ local, incoming }, before);
   assert.notEqual(mergeProgressRecords(undefined, incoming), incoming);
-  merged.firstRecallByDay?.["2026-12-01"]?.splice(0, 2);
+  merged.scoreHistory?.days["2026-12-01"]?.pop();
   assert.deepEqual({ local, incoming }, before);
 });
 
@@ -215,19 +214,7 @@ test("normalizing keeps only valid known fields and strips legacy fields", () =>
   );
 });
 
-test("per-day maps keep 7 days, tie first recalls toward incorrect, and review settings enforce limits symmetrically", () => {
-  const days = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`2026-11-0${String(i + 1)}`, [100 + i, true]]));
-  const recalls = mergeFirstRecalls(days, { "2026-11-09": [108, false] });
-  assert.deepEqual(Object.keys(recalls), [
-    "2026-11-03",
-    "2026-11-04",
-    "2026-11-05",
-    "2026-11-06",
-    "2026-11-07",
-    "2026-11-08",
-    "2026-11-09"
-  ]);
-  assert.deepEqual(recalls["2026-11-09"], [108, false]);
+test("activity keeps seven days and review settings enforce limits symmetrically", () => {
   const activity = mergeStudyActivity(
     Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`2026-11-0${String(i + 1)}`, { "a-1": "new" }]))
   );

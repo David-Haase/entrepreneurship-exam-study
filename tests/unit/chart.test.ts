@@ -16,11 +16,15 @@ const at = (hour: number, minute: number) => new Date(2026, 11, 1, hour, minute)
 function scored(entries: readonly (readonly [string, number, boolean])[]): ProgressRecord {
   const days: ScoreHistory["days"] = {};
   let correct = 0;
-  for (const [index, [day, time, hit]] of entries.entries()) {
-    (days[day] ??= {})[`test-${String(index)}`] = [time, hit];
+  for (const [day, time, hit] of entries) {
+    (days[day] ??= []).push([time, hit]);
     if (hit) correct += 1;
   }
-  return { recallAttempts: entries.length, recallCorrect: correct, scoreHistory: { days } };
+  return {
+    recallAttempts: entries.length,
+    recallCorrect: correct,
+    scoreHistory: { days, carry: { attempts: 0, correct: 0 } }
+  };
 }
 
 function scoreAnswer(existing: ProgressRecord | undefined, id: string, day: string, correct: boolean, retry = false) {
@@ -50,13 +54,13 @@ test("overall and seven-day accuracy count the miss and the retry, then diverge 
   assert.equal(buildRecallTrend(cards, records, { day: next, preference: "week" }).totalLabel.value, "100%");
 });
 
-test("concurrent scored attempts merge once and date compaction retains both lifetime counters", () => {
+test("the latest review carries one coherent score history and compaction retains lifetime scores", () => {
   const base = scoreAnswer(undefined, "a-1", "2026-11-25", false);
   const left = scoreAnswer(base, "a-2", "2026-11-25", true, true);
   const right = scoreAnswer(base, "b-1", "2026-11-25", false);
   assert.ok(left && right);
   let merged = mergeProgressRecords(left, right);
-  assert.equal(merged.recallAttempts, 3);
+  assert.equal(merged.recallAttempts, 2);
   assert.equal(merged.recallCorrect, 1);
   assert.deepEqual(mergeProgressRecords(merged, right), merged);
   for (const day of ["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", today, "2026-12-02"]) {
@@ -65,9 +69,9 @@ test("concurrent scored attempts merge once and date compaction retains both lif
     merged = updated;
   }
   merged = mergeProgressRecords(merged, left);
-  assert.equal(merged.recallAttempts, 10);
+  assert.equal(merged.recallAttempts, 9);
   assert.equal(merged.recallCorrect, 8);
-  assert.equal(merged.scoreHistory?.archivedThrough, "2026-11-25");
+  assert.deepEqual(merged.scoreHistory?.carry, { attempts: 2, correct: 1, through: "2026-11-25" });
   assert.equal(
     buildRecallTrend(cards, { Q1: merged }, { day: "2026-12-02", preference: "week" }).totalLabel.detail,
     "7/7 correct"
@@ -79,8 +83,7 @@ test("earlier totals count when their full date range is in the week and show a 
     firstSeen: "2026-11-25",
     lastReviewed: "2026-11-30",
     recallAttempts: 3,
-    recallCorrect: 2,
-    firstRecallByDay: { "2026-11-25": [at(10, 0), false] }
+    recallCorrect: 2
   };
   const current = scoreAnswer(old, "a-1", today, false);
   assert.ok(current);
@@ -93,25 +96,15 @@ test("earlier totals count when their full date range is in the week and show a 
   assert.match(after.note, /older attempts lack dates/);
 });
 
-test("a legacy copy that already counted a dated practice attempt does not add it again on merge", () => {
-  const current = scoreAnswer(undefined, "a-1", today, true);
-  assert.ok(current);
-  const legacy: ProgressRecord = {
-    firstSeen: today,
-    lastReviewed: today,
-    syncReviewedAt: at(14, 0),
+test("normalization derives lifetime counters from the same score history as the chart", () => {
+  const record = normalizeProgressRecord({
+    ...scored([[today, at(10, 0), true]]),
     recallAttempts: 2,
-    recallCorrect: 1,
-    activityByDay: { [today]: { "a-1": "new", "b-1": "recall" } }
-  };
-  const merged = mergeProgressRecords(current, legacy);
-  assert.equal(merged.recallAttempts, 2);
-  assert.equal(merged.recallCorrect, 1);
-  assert.equal(
-    buildRecallTrend(cards, { Q1: merged }, { day: today, preference: "week" }).totalLabel.detail,
-    "1/2 correct"
-  );
-  assert.deepEqual(mergeProgressRecords(merged, legacy), merged);
+    recallCorrect: 0
+  });
+  const records = { Q1: record };
+  assert.equal(selectProgressSummary(cards, records, today).accuracyText, "100%");
+  assert.equal(buildRecallTrend(cards, records, { day: today, preference: "week" }).totalLabel.detail, "1/1 correct");
 });
 
 test("buildRecallTrend chooses today only when today is the sole day with attempts and honours preference", () => {

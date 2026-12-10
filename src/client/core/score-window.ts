@@ -1,5 +1,5 @@
 import { isProgressQuestion } from "./bank.ts";
-import { countScoredAttempts, scoreThrough, undatedScoreThrough, type Score } from "./score-history.ts";
+import { carriedScore, scoreForAttempts, type Score } from "./score-history.ts";
 import type { Question, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
 
 type TimedAttempt = readonly [number, boolean];
@@ -26,59 +26,33 @@ function addDated(window: ScoreWindow, day: string, score: Score): void {
   window.byDay.set(day, total);
 }
 
-function addTimed(window: ScoreWindow, today: string, day: string, attempts: readonly TimedAttempt[]): void {
-  addDated(window, day, countScoredAttempts(attempts));
-  if (day === today) window.timedToday.push(...attempts);
+function fitsInWindow(from: string, through: string | undefined, first: string, today: string): boolean {
+  return through !== undefined && from >= first && from <= through && through <= today;
 }
 
-function addUndated(
-  target: WindowScore,
-  score: Score,
-  from: string,
-  through: string,
-  first: string,
-  last: string
-): void {
-  if ((through && through < first) || from > last) return;
-  if (from >= first && from <= through && through <= last) addScore(target, score);
-  else target.incomplete = true;
-}
-
-function addCompleteFirstTries(
-  window: ScoreWindow,
-  record: ReadonlyRecord,
-  score: Score,
-  first: string,
-  today: string
-): boolean {
-  if (record.scoreHistory?.archivedThrough) return false;
-  const saved = Object.entries(record.firstRecallByDay ?? {});
-  const firstTries = countScoredAttempts(saved.map(([, result]) => result));
-  if (firstTries.attempts !== score.attempts || firstTries.correct !== score.correct) return false;
-  for (const [day, result] of saved) {
-    if (day >= first && day <= today) addTimed(window, today, day, [result]);
-  }
-  return true;
-}
-
-function addOlderScore(window: ScoreWindow, record: ReadonlyRecord, first: string, today: string): void {
-  const score = scoreThrough(record, "");
-  if (!score.attempts || addCompleteFirstTries(window, record, score, first, today)) return;
-  const firstSeen = record.firstSeen ?? "";
-  const through = undatedScoreThrough(record);
-  if (firstSeen && firstSeen === through && through >= first && through <= today) {
-    addDated(window, through, score);
+function addCarry(window: ScoreWindow, record: ReadonlyRecord, first: string, today: string): void {
+  const carry = carriedScore(record);
+  const from = record.firstSeen ?? "";
+  const through = carry.through ?? today;
+  if (!carry.attempts || through < first || from > today) return;
+  if (!fitsInWindow(from, carry.through, first, today)) {
+    window.week.incomplete = true;
+  } else if (from === through) {
+    addDated(window, from, carry);
     return;
+  } else {
+    addScore(window.week, carry);
   }
-  addUndated(window.week, score, firstSeen, through, first, today);
-  addUndated(window.today, score, firstSeen, through, today, today);
+  if (through >= today) window.today.incomplete = true;
 }
 
 function addRecord(window: ScoreWindow, record: ReadonlyRecord, first: string, today: string): void {
   for (const [day, attempts] of Object.entries(record.scoreHistory?.days ?? {})) {
-    if (day >= first && day <= today) addTimed(window, today, day, Object.values(attempts));
+    if (day < first || day > today) continue;
+    addDated(window, day, scoreForAttempts(attempts));
+    if (day === today) window.timedToday.push(...attempts);
   }
-  addOlderScore(window, record, first, today);
+  addCarry(window, record, first, today);
 }
 
 export function selectScoreWindow(

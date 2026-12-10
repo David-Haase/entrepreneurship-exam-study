@@ -10,7 +10,7 @@ import {
   reviewDaysLimit
 } from "../../shared/progress.ts";
 import { stableStringify } from "./fingerprint.ts";
-import { decodeScoreHistory, mergeScoreHistory, scoreHistoryDays } from "./score-history.ts";
+import { applyScoreHistory, decodeScoreHistory, scoreHistoryDays } from "./score-history.ts";
 import type { ActivityType, ProgressRecord, ReadonlyRecord, ReviewResult, ReviewSettings } from "./types.ts";
 
 export {
@@ -42,28 +42,12 @@ export function nextStamp(now: number, previous = 0, floor = 0): number {
   return Math.max(now, previous + 1, floor);
 }
 
-const isFirstRecall = (value: unknown): value is [number, boolean] =>
-  Array.isArray(value) && value.length === 2 && isCount(value[0]) && value[0] > 0 && isBoolean(value[1]);
-
 const lastDays = <T>(byDay: Dict<T>): Dict<T> =>
   Object.fromEntries(
     Object.entries(byDay)
       .sort(([left], [right]) => (left < right ? -1 : 1))
       .slice(-recallTrendDays)
   );
-
-export function mergeFirstRecalls(...sources: unknown[]): Dict<[number, boolean]> {
-  const byDay: Dict<[number, boolean]> = {};
-  for (const source of sources) {
-    for (const [day, attempt] of Object.entries(isObject(source) ? source : {})) {
-      if (!isCalendarDate(day) || !isFirstRecall(attempt)) continue;
-      const previous = byDay[day];
-      if (!previous || attempt[0] < previous[0] || (attempt[0] === previous[0] && !attempt[1]))
-        byDay[day] = [attempt[0], attempt[1]];
-    }
-  }
-  return lastDays(byDay);
-}
 
 function addActivity(byDay: Dict<Dict<ActivityType>>, day: string, events: Readonly<Dict<unknown>>): void {
   for (const [id, type] of Object.entries(events)) {
@@ -93,16 +77,14 @@ function copyScalars(record: ProgressRecord, source: Readonly<Dict<unknown>>): v
 }
 
 function copyHistory(record: ProgressRecord, source: Readonly<Dict<unknown>>): void {
-  const { lastResult, parked, firstRecallByDay, activityByDay } = source;
+  const { lastResult, parked, activityByDay } = source;
   if (isOneOf(reviewResults, lastResult)) record.lastResult = lastResult;
   if (isBoolean(parked)) record.parked = parked;
   if (source["everIncorrect"] === true) record.everIncorrect = true;
-  const recalls = firstRecallByDay ? mergeFirstRecalls(firstRecallByDay) : {};
-  if (Object.keys(recalls).length) record.firstRecallByDay = recalls;
   const activity = activityByDay ? mergeStudyActivity(activityByDay) : {};
   if (Object.keys(activity).length) record.activityByDay = activity;
   const scoreHistory = decodeScoreHistory(source["scoreHistory"]);
-  if (scoreHistory) record.scoreHistory = scoreHistory;
+  if (scoreHistory) applyScoreHistory(record, scoreHistory);
 }
 
 // Fixed field order keeps serialized records deterministic for sync comparisons.
@@ -157,8 +139,6 @@ function mergeRequestsAndMistakes(merged: ProgressRecord, local: ProgressRecord,
 }
 
 function mergeDays(merged: ProgressRecord, local: ProgressRecord, incoming: ProgressRecord): void {
-  if (local.firstRecallByDay || incoming.firstRecallByDay)
-    merged.firstRecallByDay = mergeFirstRecalls(local.firstRecallByDay, incoming.firstRecallByDay);
   if (local.activityByDay || incoming.activityByDay)
     merged.activityByDay = mergeStudyActivity(local.activityByDay, incoming.activityByDay);
   const practices = Math.max(local.practiceCount || 0, incoming.practiceCount || 0);
@@ -167,15 +147,12 @@ function mergeDays(merged: ProgressRecord, local: ProgressRecord, incoming: Prog
 
 export function mergeProgressRecords(local: ProgressRecord | undefined, incoming: ProgressRecord): ProgressRecord {
   if (!local) return structuredClone(incoming);
-  const winner = reviewWinner(local, incoming);
-  const other = winner === local ? incoming : local;
-  const merged = structuredClone(winner);
+  const merged = structuredClone(reviewWinner(local, incoming));
   mergeSameDay(merged, local, incoming);
   const firstSeen = earliest(local.firstSeen, incoming.firstSeen);
   if (firstSeen) merged.firstSeen = firstSeen;
   mergeParked(merged, local, incoming);
   mergeRequestsAndMistakes(merged, local, incoming);
-  mergeScoreHistory(merged, other);
   mergeDays(merged, local, incoming);
   return merged;
 }

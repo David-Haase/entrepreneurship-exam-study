@@ -7,7 +7,7 @@ export const progressApiPath = "/api/progress";
 export const maxProgressBodyBytes = 1024 * 1024;
 
 /** Only the app of this progress version may read or save; older tabs get a 410 and reload. */
-export const currentProgressVersion = "11";
+export const currentProgressVersion = "12";
 
 /**
  * The main bank of this release: every request needs this revision. Kept here rather than read from questions.json,

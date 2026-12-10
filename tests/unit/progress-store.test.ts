@@ -129,7 +129,7 @@ test("a realistic previous-version localStorage payload upgrades cleanly without
     records: Record<string, Record<string, unknown>>;
     bankRevision: string;
   };
-  assert.equal(upgraded.bankRevision, `${indexOf().revision}/progress-v11`);
+  assert.equal(upgraded.bankRevision, `${indexOf().revision}/progress-v12`);
   assert.equal(upgraded.records["Q1"]?.["firstSeenDay"], undefined);
   assert.equal(upgraded.records["Q1"]?.["stage"], undefined);
   assert.equal(upgraded.records["Q2"], undefined);
