@@ -4,7 +4,7 @@ import { buildRecallTrend, layoutChart, resolveSelectedKey, selectedDetailText }
 import { buildExamTrend } from "../../src/client/core/exam/trend.ts";
 import { selectProgressSummary } from "../../src/client/core/progress-view.ts";
 import { defaultReviewSettings, mergeProgressRecords, normalizeProgressRecord } from "../../src/client/core/records.ts";
-import { recordAttempt } from "../../src/client/core/scheduling.ts";
+import { recordAttempt, studyTotals } from "../../src/client/core/scheduling.ts";
 import type { ScoreHistory } from "../../src/client/core/score-history.ts";
 import type { ProgressRecord } from "../../src/client/core/types.ts";
 import { finishedExam, question } from "./fakes.ts";
@@ -52,6 +52,20 @@ test("overall and seven-day accuracy count the miss and the retry, then diverge 
   const next = "2026-12-02";
   assert.equal(selectProgressSummary(cards, records, next).accuracyText, "67%");
   assert.equal(buildRecallTrend(cards, records, { day: next, preference: "week" }).totalLabel.value, "100%");
+});
+
+test("sync keeps the newer review's score in either delivery order, even when the older review has more attempts", () => {
+  const common = scoreAnswer(undefined, "a-1", "2026-11-29", false);
+  const miss = scoreAnswer(common, "a-2", "2026-11-30", false);
+  const older = scoreAnswer(miss, "a-3", "2026-11-30", true, true);
+  const newer = scoreAnswer(common, "b-1", today, true);
+  assert.ok(older && newer);
+
+  for (const merged of [mergeProgressRecords(older, newer), mergeProgressRecords(newer, older)]) {
+    const { correct, attempts } = studyTotals(cards, { Q1: merged }, today);
+    assert.deepEqual({ correct, attempts }, { correct: 1, attempts: 2 });
+    assert.deepEqual(merged.scoreHistory, newer.scoreHistory);
+  }
 });
 
 test("the latest review carries one coherent score history and compaction retains lifetime scores", () => {
