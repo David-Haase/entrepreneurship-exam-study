@@ -32,7 +32,8 @@ test("changes that can affect release compatibility ask the operator to compare 
     "netlify.toml",
     "package-lock.json",
     "tsconfig.json",
-    "tsconfig.base.json"
+    "tsconfig.base.json",
+    "src/tsconfig.json"
   ]) {
     assert.deepEqual(checkScope([path]), { level: "browser", reviewRelease: true }, path);
   }

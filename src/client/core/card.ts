@@ -37,7 +37,7 @@ export function shuffle<T>(items: readonly T[], random: Random): T[] {
 }
 
 export function isPinnedOption(option: string): boolean {
-  return /^(All|None) of the above\b/i.test(option);
+  return /^(All|None) of the above\b/i.test(option.trimStart());
 }
 
 export function shuffleOptionOrder(options: readonly string[], random: Random): number[] {

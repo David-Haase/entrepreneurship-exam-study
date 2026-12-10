@@ -29,7 +29,7 @@ const variantPair: readonly ScenarioSample[] = [
 ];
 
 test("shuffleOptionOrder returns a permutation keeping All/None of the above last with exact unpinned - 1 random calls", () => {
-  const options = ["First", "All of the above", "Second", "None of the above are true", "Third"];
+  const options = ["First", " All of the above", "Second", "None of the above are true", "Third"];
   let calls = 0;
   const order = shuffleOptionOrder(options, () => {
     calls += 1;

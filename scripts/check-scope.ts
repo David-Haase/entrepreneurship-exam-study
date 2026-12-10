@@ -4,7 +4,7 @@ const documentation =
   /^(?:(?:docs|\.agents)\/.+\.md|AGENTS\.md|CLAUDE\.md|README\.md|aws\/README\.md|\.github\/pull_request_template\.md)$/u;
 const nodeTests = /^tests\/(?:unit|server|content)\/.+\.test\.ts$/u;
 const releaseInputs =
-  /^(?:aws\/(?!README\.md$)|netlify\/|src\/(?:server|shared)\/|scripts\/(?:build-lambda\.ts$|lib\/|netlify-progress\/|compare-release\.ts$)|content\/courses\/[^/]+\/questions\.json$|(?:package(?:-lock)?\.json|tsconfig(?:\.[^/]+)?\.json|netlify\.toml|\.nvmrc)$)/u;
+  /^(?:aws\/(?!README\.md$)|netlify\/|src\/(?:tsconfig\.json$|(?:server|shared)\/)|scripts\/(?:build-lambda\.ts$|lib\/|netlify-progress\/|compare-release\.ts$)|content\/courses\/[^/]+\/questions\.json$|(?:package(?:-lock)?\.json|tsconfig(?:\.[^/]+)?\.json|netlify\.toml|\.nvmrc)$)/u;
 
 function checkLevel(paths: readonly string[]): "docs" | "node" | "browser" {
   if (paths.length === 0) return "browser";
