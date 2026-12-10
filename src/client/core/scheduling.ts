@@ -1,6 +1,7 @@
-import { isProgressQuestion, isUnscored, questionFormat } from "./bank.ts";
+import { isProgressQuestion, isUnscored } from "./bank.ts";
 import { calendarDate, localDay } from "./dates.ts";
-import { intervals, mergeFirstRecalls, mergeStudyActivity, nextStamp, recordedPractices } from "./records.ts";
+import { intervals, mergeStudyActivity, nextStamp, recordedPractices } from "./records.ts";
+import { addScoredAttempt } from "./score-history.ts";
 import type {
   Mode,
   ProgressRecord,
@@ -122,17 +123,11 @@ export function recordAttempt(
   options: RecordAttemptOptions
 ): ProgressRecord | undefined {
   if (!isProgressQuestion(question)) return existing;
-  const seen = markAttemptSeen(existing, options);
-  seen.recallAttempts = (seen.recallAttempts || 0) + 1;
-  if (options.result === "correct" || options.result === "self-assessed") {
-    seen.recallCorrect = (seen.recallCorrect || 0) + 1;
-  }
+  const id = options.nextAttemptId();
+  const seen = markAttemptSeen(existing, { ...options, nextAttemptId: () => id });
+  const correct = options.result === "correct" || options.result === "self-assessed";
+  addScoredAttempt(seen, options.day, id, [seen.syncReviewedAt || 1, correct]);
   if (options.result === "incorrect") seen.everIncorrect = true;
-  if (questionFormat(question).kind === "choice" && !seen.firstRecallByDay?.[options.plan.day]) {
-    seen.firstRecallByDay = mergeFirstRecalls(seen.firstRecallByDay, {
-      [options.plan.day]: [seen.syncReviewedAt, options.result === "correct"]
-    });
-  }
   const scheduled = nextSchedule(seen, options.hard, options.plan);
   scheduled.lastResult = options.result;
   return scheduled;

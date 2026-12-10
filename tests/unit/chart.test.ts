@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildRecallTrend, layoutChart, resolveSelectedKey, selectedDetailText } from "../../src/client/core/chart.ts";
 import { buildExamTrend } from "../../src/client/core/exam/trend.ts";
+import { selectProgressSummary } from "../../src/client/core/progress-view.ts";
+import { defaultReviewSettings, mergeProgressRecords, normalizeProgressRecord } from "../../src/client/core/records.ts";
+import { recordAttempt } from "../../src/client/core/scheduling.ts";
+import type { ScoreHistory } from "../../src/client/core/score-history.ts";
 import type { ProgressRecord } from "../../src/client/core/types.ts";
 import { finishedExam, question } from "./fakes.ts";
 
@@ -9,16 +13,117 @@ const cards = [question("Q1"), question("Q2"), question("Q3")];
 const today = "2026-12-01";
 const at = (hour: number, minute: number) => new Date(2026, 11, 1, hour, minute).getTime();
 
+function scored(entries: readonly (readonly [string, number, boolean])[]): ProgressRecord {
+  const days: ScoreHistory["days"] = {};
+  let correct = 0;
+  for (const [index, [day, time, hit]] of entries.entries()) {
+    (days[day] ??= {})[`test-${String(index)}`] = [time, hit];
+    if (hit) correct += 1;
+  }
+  return { recallAttempts: entries.length, recallCorrect: correct, scoreHistory: { days } };
+}
+
+function scoreAnswer(existing: ProgressRecord | undefined, id: string, day: string, correct: boolean, retry = false) {
+  return recordAttempt(existing, question("Q1"), {
+    day,
+    mode: "practice",
+    now: new Date(`${day}T12:00:00`).getTime(),
+    retry,
+    nextAttemptId: () => id,
+    plan: { day, reviewSettings: defaultReviewSettings, consolidationDay: null },
+    hard: !correct,
+    result: correct ? "correct" : "incorrect"
+  });
+}
+
+test("overall and seven-day accuracy count the miss and the retry, then diverge when the miss ages out", () => {
+  const miss = scoreAnswer(undefined, "a-1", "2026-11-25", false);
+  const retry = scoreAnswer(miss, "a-2", "2026-11-25", true, true);
+  const later = scoreAnswer(retry, "a-3", today, true);
+  assert.ok(later);
+  const records = { Q1: normalizeProgressRecord({ ...later }) };
+  assert.equal(selectProgressSummary(cards, records, today).accuracyText, "67%");
+  assert.equal(buildRecallTrend(cards, records, { day: today, preference: "week" }).totalLabel.detail, "2/3 correct");
+  assert.equal(buildRecallTrend(cards, records, { day: today, preference: "today" }).totalLabel.detail, "1/1 correct");
+  const next = "2026-12-02";
+  assert.equal(selectProgressSummary(cards, records, next).accuracyText, "67%");
+  assert.equal(buildRecallTrend(cards, records, { day: next, preference: "week" }).totalLabel.value, "100%");
+});
+
+test("concurrent scored attempts merge once and date compaction retains both lifetime counters", () => {
+  const base = scoreAnswer(undefined, "a-1", "2026-11-25", false);
+  const left = scoreAnswer(base, "a-2", "2026-11-25", true, true);
+  const right = scoreAnswer(base, "b-1", "2026-11-25", false);
+  assert.ok(left && right);
+  let merged = mergeProgressRecords(left, right);
+  assert.equal(merged.recallAttempts, 3);
+  assert.equal(merged.recallCorrect, 1);
+  assert.deepEqual(mergeProgressRecords(merged, right), merged);
+  for (const day of ["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", today, "2026-12-02"]) {
+    const updated = scoreAnswer(merged, "a-daily", day, true);
+    assert.ok(updated);
+    merged = updated;
+  }
+  merged = mergeProgressRecords(merged, left);
+  assert.equal(merged.recallAttempts, 10);
+  assert.equal(merged.recallCorrect, 8);
+  assert.equal(merged.scoreHistory?.archivedThrough, "2026-11-25");
+  assert.equal(
+    buildRecallTrend(cards, { Q1: merged }, { day: "2026-12-02", preference: "week" }).totalLabel.detail,
+    "7/7 correct"
+  );
+});
+
+test("earlier totals count when their full date range is in the week and show a gap when it straddles the boundary", () => {
+  const old: ProgressRecord = {
+    firstSeen: "2026-11-25",
+    lastReviewed: "2026-11-30",
+    recallAttempts: 3,
+    recallCorrect: 2,
+    firstRecallByDay: { "2026-11-25": [at(10, 0), false] }
+  };
+  const current = scoreAnswer(old, "a-1", today, false);
+  assert.ok(current);
+  const records = { Q1: current };
+  const week = buildRecallTrend(cards, records, { day: today, preference: "week" });
+  assert.equal(week.totalLabel.detail, "2/4 correct");
+  assert.match(week.note, /exact time or day is unavailable/);
+  const after = buildRecallTrend(cards, records, { day: "2026-12-02", preference: "week" });
+  assert.equal(after.totalLabel.detail, "0/1 correct");
+  assert.match(after.note, /older attempts lack dates/);
+});
+
+test("a legacy copy that already counted a dated practice attempt does not add it again on merge", () => {
+  const current = scoreAnswer(undefined, "a-1", today, true);
+  assert.ok(current);
+  const legacy: ProgressRecord = {
+    firstSeen: today,
+    lastReviewed: today,
+    syncReviewedAt: at(14, 0),
+    recallAttempts: 2,
+    recallCorrect: 1,
+    activityByDay: { [today]: { "a-1": "new", "b-1": "recall" } }
+  };
+  const merged = mergeProgressRecords(current, legacy);
+  assert.equal(merged.recallAttempts, 2);
+  assert.equal(merged.recallCorrect, 1);
+  assert.equal(
+    buildRecallTrend(cards, { Q1: merged }, { day: today, preference: "week" }).totalLabel.detail,
+    "1/2 correct"
+  );
+  assert.deepEqual(mergeProgressRecords(merged, legacy), merged);
+});
+
 test("buildRecallTrend chooses today only when today is the sole day with attempts and honours preference", () => {
   const empty = buildRecallTrend(cards, {}, { day: today, preference: null });
   assert.equal(empty.view, "week");
   assert.equal(empty.series.length, 7);
   assert.equal(empty.recentAttempts, 0);
-  assert.equal(selectedDetailText(empty, ""), "The timeline starts with your first unassisted multiple-choice answer.");
+  assert.equal(selectedDetailText(empty, ""), "No scored attempts recorded for this period.");
 
   const todayOnlyRecords: Record<string, ProgressRecord> = {
-    Q1: { firstRecallByDay: { [today]: [at(10, 0), true] } },
-    Q2: { firstRecallByDay: { [today]: [at(10, 5), false] } }
+    Q1: scored([[today, at(10, 0), true]]),
+    Q2: scored([[today, at(10, 5), false]])
   };
   const autoToday = buildRecallTrend(cards, todayOnlyRecords, { day: today, preference: null });
   assert.equal(autoToday.view, "today");
@@ -35,7 +140,10 @@ test("buildRecallTrend chooses today only when today is the sole day with attemp
   assert.equal(forcedWeek.series.at(-1)?.key, today);
 
   const multiDayRecords: Record<string, ProgressRecord> = {
-    Q1: { firstRecallByDay: { "2026-11-30": [at(9, 0), true], [today]: [at(10, 0), false] } }
+    Q1: scored([
+      ["2026-11-30", at(9, 0), true],
+      [today, at(10, 0), false]
+    ])
   };
   const autoWeek = buildRecallTrend(cards, multiDayRecords, { day: today, preference: null });
   assert.equal(autoWeek.view, "week");
@@ -50,9 +158,7 @@ test("buildRecallTrend downsamples today attempts to at most 7 points including 
   for (let index = 0; index < 20; index += 1) {
     // Store timestamps out of card order to prove chronological sorting before running totals.
     const order = 19 - index;
-    records[`Q${String(index + 1)}`] = {
-      firstRecallByDay: { [today]: [at(9, order), order % 2 === 0] }
-    };
+    records[`Q${String(index + 1)}`] = scored([[today, at(9, order), order % 2 === 0]]);
   }
   const trend = buildRecallTrend(manyCards, records, { day: today, preference: "today" });
   assert.equal(trend.series.length, 7);
@@ -69,7 +175,7 @@ test("buildRecallTrend downsamples today attempts to at most 7 points including 
 
   const oneAttempt = buildRecallTrend(
     [question("Q1")],
-    { Q1: { firstRecallByDay: { [today]: [at(10, 15), false] } } },
+    { Q1: scored([[today, at(10, 15), false]]) },
     { day: today, preference: "today" }
   );
   assert.deepEqual(
@@ -115,7 +221,10 @@ test("buildRecallTrend aggregates 7-day activity counts, rounds scale to multipl
 
 test("resolveSelectedKey keeps a valid selected day on the same view and falls back on view switch or missing data", () => {
   const records: Record<string, ProgressRecord> = {
-    Q1: { firstRecallByDay: { "2026-11-28": [at(8, 0), true], [today]: [at(10, 0), false] } }
+    Q1: scored([
+      ["2026-11-28", at(8, 0), true],
+      [today, at(10, 0), false]
+    ])
   };
   const week = buildRecallTrend(cards, records, { day: today, preference: "week" });
   assert.equal(resolveSelectedKey(week, "2026-11-28", "week"), "2026-11-28");
@@ -127,13 +236,13 @@ test("resolveSelectedKey keeps a valid selected day on the same view and falls b
 test("layoutChart connects the line across days without attempts, places guide on selected column, and stacks activity bars", () => {
   const records: Record<string, ProgressRecord> = {
     Q1: {
-      firstRecallByDay: {
-        "2026-11-25": [at(8, 0), true],
-        "2026-11-26": [at(8, 0), false],
-        "2026-11-29": [at(8, 0), true],
-        "2026-11-30": [at(8, 0), true],
-        [today]: [at(8, 0), false]
-      },
+      ...scored([
+        ["2026-11-25", at(8, 0), true],
+        ["2026-11-26", at(8, 0), false],
+        ["2026-11-29", at(8, 0), true],
+        ["2026-11-30", at(8, 0), true],
+        [today, at(8, 0), false]
+      ]),
       activityByDay: {
         [today]: { a1: "new", a2: "recall", a3: "retry" }
       }
@@ -151,7 +260,7 @@ test("layoutChart connects the line across days without attempts, places guide o
 
   const single = buildRecallTrend(
     cards,
-    { Q1: { firstRecallByDay: { "2026-11-27": [at(8, 0), true] } } },
+    { Q1: scored([["2026-11-27", at(8, 0), true]]) },
     { day: today, preference: "week" }
   );
   const singleLayout = layoutChart(single, "", { width: 700, height: 114 });

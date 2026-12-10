@@ -40,7 +40,8 @@ async function expectChartViewsAndPersistence(page: Page, generatedCount: number
   await expect(page.locator("#recall-day-detail")).toHaveText("Attempt 3 at 10:00 · 67% · 2/3 correct");
 
   await chartButton(page, "week").click();
-  await expect(page.locator("#recall-trend-title")).toHaveText("Recall over the last 7 days");
+  await expect(page.locator("#recall-trend-title")).toHaveText("Accuracy over the last 7 days");
+  await expect(page.locator("#recall-recent-accuracy")).toHaveText("67%");
   const days = page.locator("#recall-chart button");
   await expect(days.locator(".recall-date")).toHaveText([
     "25 Nov",
@@ -109,9 +110,7 @@ async function expectLegendSortWrongAndSearch(page: Page, cards: Card[], generat
 test("empty activity copy is neutral, dashboard charts persist, and legend filters history", async ({ page }) => {
   await openApp(page);
   await switchMode(page, "history");
-  await expect(page.locator("#recall-day-detail")).toHaveText(
-    "The timeline starts with your first unassisted multiple-choice answer."
-  );
+  await expect(page.locator("#recall-day-detail")).toHaveText("No scored attempts recorded for this period.");
   await chartButton(page, "activity").click();
   await expect(page.locator("#recall-day-detail")).toHaveText("No study activity recorded yet.");
 
@@ -162,4 +161,10 @@ test("a card opened from Progress shows its answer and can be queued for review"
   await nextQuestion(page);
   expect((await currentCard(page)).id).toBe(missed.id);
   await expect(page.locator("#question-status")).toHaveText("Retry");
+  await answer(page, "correct");
+  await switchMode(page, "history");
+  await chartButton(page, "week").click();
+  await expect(page.locator("#history-accuracy")).toHaveText("80%");
+  await expect(page.locator("#recall-recent-accuracy")).toHaveText("80%");
+  await expect(page.locator("#recall-recent-attempts")).toHaveText("4/5 correct");
 });

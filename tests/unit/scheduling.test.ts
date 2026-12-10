@@ -117,7 +117,7 @@ test("recordAttempt updates recall metrics without mutating inputs, and studyTot
   assert.equal(updated.recallAttempts, 2);
   assert.equal(updated.recallCorrect, 2);
   assert.equal(updated.recallStreak, 2);
-  assert.deepEqual(updated.firstRecallByDay?.["2026-12-01"], [500, true]);
+  assert.deepEqual(updated.scoreHistory?.days["2026-12-01"], { "w-1": [500, true] });
   assert.deepEqual(updated.activityByDay?.["2026-12-01"], { "w-1": "recall" });
   assert.equal(
     recordAttempt(undefined, ungraded, {

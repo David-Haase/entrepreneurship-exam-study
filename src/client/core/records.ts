@@ -10,6 +10,7 @@ import {
   reviewDaysLimit
 } from "../../shared/progress.ts";
 import { stableStringify } from "./fingerprint.ts";
+import { decodeScoreHistory, mergeScoreHistory, scoreHistoryDays } from "./score-history.ts";
 import type { ActivityType, ProgressRecord, ReadonlyRecord, ReviewResult, ReviewSettings } from "./types.ts";
 
 export {
@@ -23,7 +24,7 @@ export {
   reviewDaysLimit
 };
 
-export const recallTrendDays = 7;
+export const recallTrendDays = scoreHistoryDays;
 export const activityTypes: readonly ActivityType[] = ["new", "recall", "retry"];
 const reviewResults: readonly ReviewResult[] = ["correct", "incorrect", "needs-review", "self-assessed", "assisted"];
 const dateFields = ["firstSeen", "lastReviewed", "due"] as const;
@@ -100,6 +101,8 @@ function copyHistory(record: ProgressRecord, source: Readonly<Dict<unknown>>): v
   if (Object.keys(recalls).length) record.firstRecallByDay = recalls;
   const activity = activityByDay ? mergeStudyActivity(activityByDay) : {};
   if (Object.keys(activity).length) record.activityByDay = activity;
+  const scoreHistory = decodeScoreHistory(source["scoreHistory"]);
+  if (scoreHistory) record.scoreHistory = scoreHistory;
 }
 
 // Fixed field order keeps serialized records deterministic for sync comparisons.
@@ -164,12 +167,15 @@ function mergeDays(merged: ProgressRecord, local: ProgressRecord, incoming: Prog
 
 export function mergeProgressRecords(local: ProgressRecord | undefined, incoming: ProgressRecord): ProgressRecord {
   if (!local) return structuredClone(incoming);
-  const merged = structuredClone(reviewWinner(local, incoming));
+  const winner = reviewWinner(local, incoming);
+  const other = winner === local ? incoming : local;
+  const merged = structuredClone(winner);
   mergeSameDay(merged, local, incoming);
   const firstSeen = earliest(local.firstSeen, incoming.firstSeen);
   if (firstSeen) merged.firstSeen = firstSeen;
   mergeParked(merged, local, incoming);
   mergeRequestsAndMistakes(merged, local, incoming);
+  mergeScoreHistory(merged, other);
   mergeDays(merged, local, incoming);
   return merged;
 }

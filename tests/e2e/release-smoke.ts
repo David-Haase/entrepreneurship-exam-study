@@ -77,6 +77,10 @@ async function saveAndRestore(browser: Browser, origin: URL, api: URL, key: stri
   await withProfile(browser, origin, key, async page => {
     await switchMode(page, "history");
     await expect(page.locator(".history-stem").first()).toHaveText(stem);
+    await page.getByRole("button", { name: "7-day accuracy" }).click();
+    const overall = page.locator("#history-accuracy");
+    await expect(overall).toHaveText(/^(?:0|100)%$/);
+    await expect(page.locator("#recall-recent-accuracy")).toHaveText(await overall.innerText());
     await switchMode(page, "settings");
     await expect(page.getByLabel("Theme", { exact: true })).toHaveValue("dark");
   });

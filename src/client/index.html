@@ -589,7 +589,7 @@
                   <button type="button" data-chart-view="exams" aria-pressed="false">Exams</button>
                 </div>
                 <div class="recall-trend-head">
-                  <h3 id="recall-trend-title">Recall over the last 7 days</h3>
+                  <h3 id="recall-trend-title">Accuracy over the last 7 days</h3>
                   <p class="recall-trend-total" id="recall-trend-total" hidden>
                     <strong id="recall-recent-accuracy"></strong><span id="recall-recent-attempts"></span>
                   </p>
@@ -605,13 +605,11 @@
                       <canvas id="recall-canvas"></canvas>
                     </div>
                     <div class="recall-date-space" aria-hidden="true"></div>
-                    <ol id="recall-chart" class="recall-chart" aria-label="Daily recall accuracy"></ol>
+                    <ol id="recall-chart" class="recall-chart" aria-label="Daily study accuracy"></ol>
                   </div>
                 </div>
                 <p id="recall-day-detail" class="recall-day-detail" aria-live="polite"></p>
-                <p id="recall-trend-note" class="recall-trend-note">
-                  First unassisted multiple-choice try per card each day.
-                </p>
+                <p id="recall-trend-note" class="recall-trend-note">Includes all scored study attempts and retries.</p>
                 <div id="activity-legend" class="activity-legend" hidden></div>
               </section>
               <section class="status-chart" aria-labelledby="status-chart-title">
