@@ -12,6 +12,7 @@ import {
   type ExamDraw
 } from "../../src/client/core/exam/selection.ts";
 import {
+  createActiveExam,
   examRemainingSec,
   goToQuestion,
   gradeExam,
@@ -184,6 +185,10 @@ test("whole imported papers can start only within the saved exam limit", () => {
   assert.ok(restored && restored !== "variants-missing");
   assert.equal(restored.items.length, maxExamItems);
   assert.equal(createPastExam(imported(maxExamItems + 1), config, draw), null);
+  const [first, ...rest] = restored.items;
+  assert.ok(first);
+  assert.equal(createActiveExam({ ...restored, items: [first, ...rest, { ...first, id: "extra" }] }, 0), null);
+  assert.equal(createActiveExam({ ...restored, items: [first, first] }, 0), null);
 });
 
 test("a paused exam keeps its remaining time until it resumes", () => {

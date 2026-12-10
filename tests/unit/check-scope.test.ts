@@ -2,15 +2,23 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkScope } from "../../scripts/check-scope.ts";
 
-test("the fast check only applies when every changed path is known documentation", () => {
+test("the PR runs the highest check level required by its changed files", () => {
   assert.deepEqual(checkScope(["AGENTS.md", "docs/deployment.md", ".agents/skills/correct/SKILL.md"]), {
-    docsOnly: true,
+    level: "docs",
     reviewRelease: false
   });
-  assert.equal(checkScope([]).docsOnly, false);
-  assert.equal(checkScope(["docs/fix.md", "src/client/core/chart.ts"]).docsOnly, false);
-  assert.equal(checkScope([".agents/tools/run.sh"]).docsOnly, false);
-  assert.equal(checkScope(["docs/data.md\nsrc/client/change.ts"]).docsOnly, false);
+  assert.equal(checkScope(["src/client/core/chart.ts", "tests/unit/chart.test.ts", "AGENTS.md"]).level, "node");
+  assert.equal(checkScope(["tests/content/bank.test.ts"]).level, "node");
+  for (const browser of [
+    "src/client/ui/progress/screen.ts",
+    "src/client/state/progress-store.ts",
+    "tests/e2e/fixtures.ts"
+  ]) {
+    assert.equal(checkScope(["src/client/core/chart.ts", browser]).level, "browser");
+  }
+  assert.equal(checkScope([]).level, "browser");
+  assert.equal(checkScope([".agents/tools/run.sh"]).level, "browser");
+  assert.equal(checkScope(["docs/data.md\nsrc/client/change.ts"]).level, "browser");
 });
 
 test("changes that can affect release compatibility ask the operator to compare artifacts", () => {
@@ -23,6 +31,6 @@ test("changes that can affect release compatibility ask the operator to compare 
     "netlify.toml",
     "package-lock.json"
   ]) {
-    assert.deepEqual(checkScope([path]), { docsOnly: false, reviewRelease: true }, path);
+    assert.deepEqual(checkScope([path]), { level: "browser", reviewRelease: true }, path);
   }
 });

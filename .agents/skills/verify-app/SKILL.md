@@ -1,9 +1,11 @@
 ---
 name: verify-app
-description: Prove a change works in the running exam-study app (browser UI plus the local /api/progress): launch a private production build, drive a user journey with Playwright, keep the evidence. Use when a change needs proof in the browser, when a feature must be checked live, or when the e2e suite's own sensitivity needs checking (mutation check).
+description: Prove a user journey or browser regression the existing CI does not establish, using an isolated exam-study build.
 ---
 
 # Verify the exam-study app
+
+Name the behavior and look for the matching assertion in [the feature map](features/README.md). If existing CI on the candidate proves it, use that result. For a gap that needs the browser, run or extend the nearest journey. Write a one-off drive when the evidence would be useful and a permanent case would overlap the suite. For Netlify, Lambda or S3 proof, follow the [release runbook](../../../docs/deployment.md).
 
 An **instance** is this checkout built by Vite into a private outDir and served by `vite preview` on one port, with the in-memory `/api/progress` from `scripts/vite/progress-api.ts`. A **drive** is a Playwright spec that walks one user path on an instance. A **run** is one `.evidence/<run-id>/` directory holding the drives and their proof.
 
@@ -47,11 +49,11 @@ For exploration (never proof), `agent-browser` drives a real browser with the re
 A **proof** shows the action, the resulting state and the side effects:
 
 - **Real user path:** clicks, keys, file choosers and links as in the feature files. Set up state the way a user would; internal functions, `localStorage.setItem` and direct API writes are off-limits as setup (the fixture's clock, random seed and tour key are the exception).
-- **Action and resulting state:** `page.screenshot({ path: testInfo.outputPath("1-before.png") })` before and after, plus `expect`s on visible text, `aria-*` state and focus.
+- **Action and resulting state:** Assert visible text, `aria-*` state or focus as the claim requires. Keep screenshots when layout is the evidence.
 - **Side effects:** the localStorage record (`savedProgress`), the request the app sent (`page.waitForRequest` with `isProgressCall`, then `expectProgressRequest` and `postDataJSON()`), what the server holds (`serverProgress(request, await deviceKey(page))`), downloads (`downloadJSON`). Write them with `testInfo.outputPath("side-effects.json")`.
 - **Mocks** only where production also isolates: the clipboard (`stubClipboard`). The local `/api/progress` runs the real proxy and API code over a memory store; the Netlify-to-Lambda transport and S3 stay unexercised, so a claim about them needs other proof.
 
-The run keeps: the drive spec, `doctor.txt` (one line per drive), `<name>.report.json`, and `artifacts/<name>/<test>/` with screenshots, `trace.zip` (`npx playwright show-trace <file>`) and the side-effect files. Done when every claim maps to an action, a resulting screen and a side-effect record in the run.
+The run keeps the drive, doctor result and test report. Retain the screenshots, traces or side-effect files that explain the result. Done when each claim maps to an action and the result a user or other caller can observe.
 
 ## 5. Cleanup
 

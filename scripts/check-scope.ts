@@ -2,12 +2,23 @@ import { execFileSync } from "node:child_process";
 
 const documentation =
   /^(?:(?:docs|\.agents)\/.+\.md|AGENTS\.md|CLAUDE\.md|README\.md|aws\/README\.md|\.github\/pull_request_template\.md)$/u;
+const nodeTests = /^tests\/(?:unit|server|content)\/.+\.test\.ts$/u;
+// This module produces render data only. chart.test.ts covers its layout and labels.
+const verifiedPureFiles = new Set(["src/client/core/chart.ts"]);
 const releaseInputs =
-  /^(?:aws\/(?!README\.md$)|netlify\/|src\/(?:server|shared)\/|scripts\/(?:build-lambda\.ts$|lib\/course\.ts$|netlify-progress\/)|content\/courses\/[^/]+\/questions\.json$|(?:package(?:-lock)?\.json|netlify\.toml|\.nvmrc)$)/u;
+  /^(?:aws\/(?!README\.md$)|netlify\/|src\/(?:server|shared)\/|scripts\/(?:build-lambda\.ts$|lib\/|netlify-progress\/|compare-release\.ts$)|content\/courses\/[^/]+\/questions\.json$|(?:package(?:-lock)?\.json|netlify\.toml|\.nvmrc)$)/u;
+
+function checkLevel(paths: readonly string[]): "docs" | "node" | "browser" {
+  if (paths.length === 0) return "browser";
+  if (paths.every(path => documentation.test(path))) return "docs";
+  return paths.every(path => documentation.test(path) || nodeTests.test(path) || verifiedPureFiles.has(path))
+    ? "node"
+    : "browser";
+}
 
 export function checkScope(paths: readonly string[]) {
   return {
-    docsOnly: paths.length > 0 && paths.every(path => documentation.test(path)),
+    level: checkLevel(paths),
     reviewRelease: paths.some(path => releaseInputs.test(path))
   };
 }
@@ -21,8 +32,6 @@ if (import.meta.main) {
     .split("\0")
     .filter(Boolean);
   const scope = checkScope(paths);
-  console.log(`docs-only=${String(scope.docsOnly)}`);
-  if (scope.reviewRelease) {
-    console.error("Release inputs changed. Check the bank, protocol and Lambda artifact before merging.");
-  }
+  console.log(`level=${scope.level}`);
+  console.log(`compare_release=${String(scope.reviewRelease)}`);
 }
