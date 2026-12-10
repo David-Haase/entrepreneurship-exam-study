@@ -36,7 +36,7 @@ test("reads need the current protocol and app release and return the stored prog
         signature: "v1",
         record: {
           everIncorrect: true,
-          firstRecallByDay: { "2026-12-02": [1796217600000, false] },
+          scoreHistory: { carry: { attempts: 0, correct: 0 }, days: { "2026-12-02": [[1796217600000, false]] } },
           activityByDay: { "2026-12-02": { a: "recall" } }
         }
       }
