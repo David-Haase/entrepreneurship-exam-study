@@ -26,7 +26,7 @@ AWS runs one ESM Lambda bundle. The build prefers ESM SDK modules and supplies `
 
 David chose one live release and stored format so every tab follows the same rules. Reads and writes require the current progress version and course release revision even for uploaded question sets. The proxy checks the browser's release and Lambda checks the invoking deployment's release before accessing storage. Stale requests return 410 and the app asks the learner to reload.
 
-Stable keys, conditional writes and per-question signatures preserve progress across reloads. A format change uses a one-time migration with writers paused. The app reads the current bank format and offers the original file when an upload cannot be read. The offline converters still recover older uploads and progress exports. [Release and recovery steps](deployment.md) · [Lambda release checks](../tests/server/lambda-bundle.test.ts).
+Stable keys, conditional writes and per-question signatures preserve progress across reloads. When existing data needs conversion, use a one-time migration with writers paused. Additive fields that accept existing documents can still require a coordinated rollout and a plan for rollback after new writes. The app offers the original file when an uploaded bank cannot be read. [Release and recovery steps](deployment.md) · [Lambda release checks](../tests/server/lambda-bundle.test.ts).
 
 The synced starting sample raised the progress version to 9. An absent choice means Sample 1, so stored progress needs no migration. Roll out Lambda and Netlify together before enabling writes from the new client. If a rollback to v8 is needed after v9 saves, remove `sampling.startSample` from the latest affected documents while writers are paused.
 

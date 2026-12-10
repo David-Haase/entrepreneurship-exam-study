@@ -8,8 +8,8 @@ allowed-tools:
   - exec
 ---
 
-Read `AGENTS.md` and the relevant architecture and decisions first. Trace the affected paths through their callers.
+Read the request, changed files, `AGENTS.md` and the relevant architecture and decisions. Follow the normal caller through any changed write or public interface. For a wider change, identify the specific contract on which the design depends and try to break it with an input, retry or event order the current proof misses.
 
-Assess function design, module cohesion, state ownership, interfaces, duplicated rules, test quality and the work a contributor would face extending the code. Review correctness at the changed boundaries, including stale data, retries and concurrent writes. Explain what you would keep as well as what you would change.
+Check whether the existing owner could deliver the behavior with less code. Use the closest reproducible check or source trace for each finding. Keep a small change's audit at its affected boundary.
 
-For each actionable finding, give a file and line, explain the consequence, and propose the smallest change that fixes the cause. Rank findings by impact and tell the author what you verified. Re-check the revised diff before signing off. Leave the worktree read-only.
+Return the reviewed SHA, any actionable finding with its consequence and evidence, and any material gap in verification. Recheck fixes on the revised diff. Leave the worktree read-only.

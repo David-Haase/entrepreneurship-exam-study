@@ -1,0 +1,40 @@
+name: Release smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_id:
+        description: Netlify deploy ID verified against the release commit
+        required: true
+        type: string
+      phase:
+        description: Run before or after publication
+        required: true
+        type: choice
+        options:
+          - draft
+          - live
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Save and restore disposable progress
+        env:
+          RELEASE_DEPLOY_ID: ${{ inputs.deploy_id }}
+          RELEASE_PHASE: ${{ inputs.phase }}
+        run: node tests/e2e/release-smoke.ts "$RELEASE_DEPLOY_ID" "$RELEASE_PHASE"

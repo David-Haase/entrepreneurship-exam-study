@@ -1,20 +1,16 @@
-# Feature map
+# Browser test entry points
 
-One file per user-facing feature of the exam-study app, written from the user's point of view and derived from `src/client/index.html`, `src/client/` and the specs in `tests/e2e/`. Each file has `Sub-features` (each with the end state that proves it), `How to get to it (user POV)`, `Driving it with Playwright` and `Gotchas`.
+Copy the preconditions and assertions from the existing spec. Read [fixtures.ts](../../../../tests/e2e/fixtures.ts) for the clock, seeded answers and tour setup.
 
-Drives import `test`, `expect` and helpers from `tests/e2e/fixtures.ts`, so the clock reads Tuesday 1 Dec 2026 10:00 Berlin (exam 11 Dec) and dates below assume it.
+| Behavior                                      | Begin with                                                                                                                                                                                  |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Study, answers, shortcuts and review          | [Study](../../../../tests/e2e/study.spec.ts), [review pause](../../../../tests/e2e/review-pause.spec.ts)                                                                                    |
+| Exam timer, past papers and saved attempts    | [Exam](../../../../tests/e2e/exam.spec.ts)                                                                                                                                                  |
+| Modes, filters, parking and mobile controls   | [Navigation and parking](../../../../tests/e2e/navigation-parked.spec.ts), [filters](../../../../tests/e2e/multi-select-filters.spec.ts)                                                    |
+| Progress history and charts                   | [Progress](../../../../tests/e2e/progress.spec.ts)                                                                                                                                          |
+| Settings, exports and custom banks            | [Settings and data](../../../../tests/e2e/settings-data.spec.ts)                                                                                                                            |
+| Tour and first-run focus                      | [Tour](../../../../tests/e2e/tour.spec.ts)                                                                                                                                                  |
+| Slide links, scenario samples and transcripts | [Slides and variants](../../../../tests/e2e/slides-variants.spec.ts), [recordings](../../../../tests/e2e/recordings.spec.ts)                                                                |
+| Resume links, tabs and stale or corrupt data  | [Sync](../../../../tests/e2e/sync.spec.ts), [protocol and tabs](../../../../tests/e2e/protocol-tabs.spec.ts), [resume during bank switch](../../../../tests/e2e/resume-bank-switch.spec.ts) |
 
-| Feature                                                                        | File                                       | Suite coverage                                         |
-| ------------------------------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------ |
-| Study: multiple choice, self-assessed, feedback, review again, park, shortcuts | [study.md](study.md)                       | `study.spec.ts`, `navigation-parked.spec.ts`, `sync`   |
-| Parked list                                                                    | [parked.md](parked.md)                     | `navigation-parked.spec.ts`                            |
-| Progress dashboard and history                                                 | [progress.md](progress.md)                 | `progress.spec.ts`                                     |
-| Settings: review schedule, sources, slide preview, shortcuts, question order   | [settings.md](settings.md)                 | `settings-data.spec.ts`, `study.spec.ts` (shortcuts)   |
-| Quick tour                                                                     | [quick-tour.md](quick-tour.md)             | `tour.spec.ts`                                         |
-| Slides: preview, peek, viewer, PDF links                                       | [slides.md](slides.md)                     | `slides-variants.spec.ts`, `navigation-parked.spec.ts` |
-| Scenario samples                                                               | [scenario-samples.md](scenario-samples.md) | `slides-variants.spec.ts`                              |
-| Sync: device key, resume link, start fresh, sync status, notices, tabs         | [sync.md](sync.md)                         | `sync.spec.ts`, `protocol-tabs.spec.ts`                |
-| Data: progress and bank export/import, custom bank, restore default            | [data.md](data.md)                         | `settings-data.spec.ts`                                |
-| Navigation and layout: modes, filters, mobile panel, sidebar                   | [navigation.md](navigation.md)             | `navigation-parked.spec.ts`                            |
-
-Storage keys a proof reads (constants in `fixtures.ts` `KEYS`): progress lives in localStorage under `tum-entrepreneurship-study-profile-v2/<device key>/<hex bank id>` (`progressKey`, `savedProgress`); the tab's view (mode, filters, queue, sorts, drafts) lives in sessionStorage under the same key; preferences (including `questionOrder`) have their own `tum-entrepreneurship-*-v1` keys in localStorage.
+For a chart behavior, assert the selected view and its labels or details. Use a screenshot for a visual change to the canvas. For keyboard journeys, move focus through the UI before pressing the key. Exercise imports through the file chooser, and inspect PDF links through their destinations.
