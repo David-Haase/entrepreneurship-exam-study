@@ -7,14 +7,15 @@ test("the PR runs the highest check level required by its changed files", () => 
     level: "docs",
     reviewRelease: false
   });
-  assert.equal(checkScope(["src/client/core/chart.ts", "tests/unit/chart.test.ts", "AGENTS.md"]).level, "node");
+  assert.equal(checkScope(["tests/unit/chart.test.ts", "AGENTS.md"]).level, "node");
   assert.equal(checkScope(["tests/content/bank.test.ts"]).level, "node");
   for (const browser of [
+    "src/client/core/chart.ts",
     "src/client/ui/progress/screen.ts",
     "src/client/state/progress-store.ts",
     "tests/e2e/fixtures.ts"
   ]) {
-    assert.equal(checkScope(["src/client/core/chart.ts", browser]).level, "browser");
+    assert.equal(checkScope(["tests/unit/chart.test.ts", browser]).level, "browser");
   }
   assert.equal(checkScope([]).level, "browser");
   assert.equal(checkScope([".agents/tools/run.sh"]).level, "browser");
