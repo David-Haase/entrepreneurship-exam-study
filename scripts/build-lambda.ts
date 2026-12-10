@@ -30,6 +30,8 @@ await build({
   format: "esm",
   // Prefer the SDK's ES module builds; CommonJS left in an ES module bundle cannot require() Node built-ins.
   mainFields: ["module", "main"],
+  // Module paths are embedded in the bundle; a symlinked node_modules must not change the release fingerprint.
+  preserveSymlinks: true,
   banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' },
   logLevel: "warning"
 });

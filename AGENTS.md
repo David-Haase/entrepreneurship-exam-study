@@ -1,6 +1,7 @@
 # Working on the exam-study app
 
 - Before changing storage, sync, course content, a public URL or a module boundary, follow the caller to its [existing owner](docs/architecture.md). Name the behavior that must survive the change. Reuse an existing writer or control when it already does the job.
+- When a fix needs a parallel path or reconciliation, identify the assumption that made it necessary. Change the owning model or rule so callers derive their results from it. Keep an extra mechanism only for a required case that this simpler design gets wrong.
 - For a behavior change, check the relevant [design decision](docs/decisions.md). Record lasting constraints there and unresolved, reproduced problems in [findings](docs/findings.md). Remove resolved findings.
 - For question-bank or scenario edits, follow [the question-writing guide](.agents/skills/author-questions/SKILL.md).
 - Choose the smallest test that fails on the reported mistake and passes on a valid case. Use the [browser guide](.agents/skills/verify-app/SKILL.md) when input timing, focus or interaction between tabs needs a real browser. For a requested audit of repeated review feedback, use [correct](.agents/skills/correct/SKILL.md).
@@ -8,6 +9,7 @@
 
 ## Permissions and release
 
+- When the user questions complexity during a release, pause at a safe point and revisit the design before advancing the rollout.
 - Work on a branch and open a PR. Get David's approval to push, merge, rewrite history, delete branches, add runtime dependencies or change user-visible behavior. Pin new development dependencies to a version published at least seven days ago.
 - Read-only AWS and Netlify inspection is allowed. Get approval for manual production deploys, Lambda updates, S3 writes or migrations, environment variables and credentials. Dry-run irreversible steps and identify the rollback point. Reuse approval when resuming the same scope.
 - Coordinate bank revision, progress protocol or Lambda changes before merge. For authorized releases, follow the [runbook](docs/deployment.md) through live verification. If blocked, record the last verified step.
