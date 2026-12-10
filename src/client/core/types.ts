@@ -1,6 +1,7 @@
 import type { QuestionOrder } from "../../shared/preferences.ts";
 import type { ReviewSettings, SamplingPreference, SamplingPreferences } from "../../shared/progress.ts";
 import type { TranscriptRange } from "../../shared/transcript.ts";
+import type { ScoreHistory } from "./score-history.ts";
 
 export { chartViews, questionOrders, type ChartView, type QuestionOrder } from "../../shared/preferences.ts";
 export type { ReviewSettings, SamplingPreference, SamplingPreferences };
@@ -86,6 +87,7 @@ export interface ProgressRecord {
   everIncorrect?: true;
   firstRecallByDay?: Record<string, [number, boolean]>;
   activityByDay?: Record<string, Record<string, ActivityType>>;
+  scoreHistory?: ScoreHistory;
 }
 
 export type ReadonlyRecord = DeepReadonly<ProgressRecord>;

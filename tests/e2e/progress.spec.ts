@@ -40,7 +40,8 @@ async function expectChartViewsAndPersistence(page: Page, generatedCount: number
   await expect(page.locator("#recall-day-detail")).toHaveText("Attempt 3 at 10:00 · 67% · 2/3 correct");
 
   await chartButton(page, "week").click();
-  await expect(page.locator("#recall-trend-title")).toHaveText("Recall over the last 7 days");
+  await expect(page.locator("#recall-trend-title")).toHaveText("Accuracy over the last 7 days");
+  await expect(page.locator("#recall-recent-accuracy")).toHaveText("67%");
   const days = page.locator("#recall-chart button");
   await expect(days.locator(".recall-date")).toHaveText([
     "25 Nov",
@@ -162,4 +163,10 @@ test("a card opened from Progress shows its answer and can be queued for review"
   await nextQuestion(page);
   expect((await currentCard(page)).id).toBe(missed.id);
   await expect(page.locator("#question-status")).toHaveText("Retry");
+  await answer(page, "correct");
+  await switchMode(page, "history");
+  await chartButton(page, "week").click();
+  await expect(page.locator("#history-accuracy")).toHaveText("80%");
+  await expect(page.locator("#recall-recent-accuracy")).toHaveText("80%");
+  await expect(page.locator("#recall-recent-attempts")).toHaveText("4/5 correct");
 });

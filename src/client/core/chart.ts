@@ -1,6 +1,7 @@
 import { calendarDate, localDay, shortDayFormatter, timeFormatter, weekdayFormatter } from "./dates.ts";
 import { chartViewTitles, plural, recallAccuracy } from "./labels.ts";
 import { activityTypes, recallTrendDays } from "./records.ts";
+import { selectScoreWindow } from "./score-window.ts";
 import type { ActivityType, ChartView, Question, ReadonlyRecord, ReadonlyRecords } from "./types.ts";
 
 export interface DayActivityStats {
@@ -143,28 +144,6 @@ function addCardActivity(record: ReadonlyRecord | undefined, byDay: ReadonlyMap<
   return added;
 }
 
-function addCardRecalls(
-  record: ReadonlyRecord | undefined,
-  byDay: ReadonlyMap<string, MutableDayStats>,
-  todayDay: string,
-  today: [number, boolean][]
-): { attempts: number; correct: number } {
-  let attempts = 0;
-  let correct = 0;
-  for (const [day, entry] of Object.entries(record?.firstRecallByDay ?? {})) {
-    const stats = byDay.get(day);
-    if (!stats) continue;
-    stats.attempts += 1;
-    attempts += 1;
-    if (entry[1]) {
-      stats.correct += 1;
-      correct += 1;
-    }
-    if (day === todayDay) today.push([entry[0], entry[1]]);
-  }
-  return { attempts, correct };
-}
-
 function samplePositions(total: number, maxSamples: number): Set<number> {
   const count = Math.min(total, maxSamples);
   return new Set(
@@ -174,7 +153,7 @@ function samplePositions(total: number, maxSamples: number): Set<number> {
 
 function buildTodayPoints(
   day: string,
-  today: readonly [number, boolean][],
+  today: readonly (readonly [number, boolean])[],
   maxSamples: number
 ): { points: ChartPoint[]; attempts: number; correct: number } {
   const ordered = [...today].sort(([left], [right]) => left - right);
@@ -212,21 +191,16 @@ function buildDayPoints(byDay: ReadonlyMap<string, DayActivityStats>, view: Char
 function aggregateWindow(cards: readonly Question[], records: ReadonlyRecords, options: RecallTrendOptions) {
   const days = options.days ?? recallTrendDays;
   const byDay = emptyWindow(options.day, days);
-  const activity = options.preference === "activity";
-  const today: [number, boolean][] = [];
-  let recentAttempts = 0;
-  let recentCorrect = 0;
-  for (const question of cards) {
-    const record = records[question.id];
-    if (activity) {
-      recentAttempts += addCardActivity(record, byDay);
-    } else {
-      const added = addCardRecalls(record, byDay, options.day, today);
-      recentAttempts += added.attempts;
-      recentCorrect += added.correct;
-    }
+  const first = localDay(calendarDate(options.day, 1 - days));
+  const score = selectScoreWindow(options.preference === "activity" ? [] : cards, records, first, options.day);
+  for (const [day, totals] of score.byDay) {
+    const stats = byDay.get(day);
+    if (stats) Object.assign(stats, totals);
   }
-  return { byDay, today, recentAttempts, recentCorrect, days, activity };
+  if (options.preference === "activity") {
+    for (const { id } of cards) score.week.attempts += addCardActivity(records[id], byDay);
+  }
+  return { byDay, score, days };
 }
 
 function resolveView(
@@ -256,15 +230,14 @@ function buildTrendMeta(view: ChartView, recentAttempts: number, recentCorrect: 
         ? plural(recentAttempts, "attempt")
         : `${String(recentCorrect)}/${String(recentAttempts)} correct`
     },
-    note:
-      view === "today"
-        ? "Running accuracy by attempt. First unassisted multiple-choice tries."
-        : "First unassisted multiple-choice try per card each day.",
-    ariaLabel: isActivity ? "Daily study activity" : "Recall accuracy",
-    emptyDetail: isActivity
-      ? "No study activity recorded yet."
-      : "The timeline starts with your first unassisted multiple-choice answer."
+    ariaLabel: isActivity ? "Daily study activity" : "Study accuracy"
   };
+}
+
+function scoreTrendNote(incomplete: boolean, unplotted: boolean): string {
+  if (incomplete) return "Some older attempts lack dates for this period. Totals reflect the attempts we can place.";
+  if (unplotted) return "The total includes older attempts whose exact time or day is unavailable.";
+  return "Includes all scored study attempts and retries.";
 }
 
 export function buildRecallTrend(
@@ -273,11 +246,12 @@ export function buildRecallTrend(
   options: RecallTrendOptions
 ): RecallTrend {
   const window = aggregateWindow(cards, records, options);
-  const view = resolveView(options.preference, window.byDay, window.today.length);
-  const todaySeries = view === "today" ? buildTodayPoints(options.day, window.today, window.days) : null;
+  const view = resolveView(options.preference, window.byDay, window.score.timedToday.length);
+  const todaySeries = view === "today" ? buildTodayPoints(options.day, window.score.timedToday, window.days) : null;
   const series = todaySeries ? todaySeries.points : buildDayPoints(window.byDay, view);
-  const recentAttempts = todaySeries ? todaySeries.attempts : window.recentAttempts;
-  const recentCorrect = todaySeries ? todaySeries.correct : window.recentCorrect;
+  const total = view === "today" ? window.score.today : window.score.week;
+  const { attempts: recentAttempts, correct: recentCorrect, incomplete } = total;
+  const plotted = todaySeries?.attempts ?? series.reduce((sum, point) => sum + point.stats.attempts, 0);
   const maxAttempts = Math.max(...series.map(point => point.stats.attempts), 0);
   const activityMax = Math.max(4, Math.ceil(maxAttempts / 4) * 4);
   return {
@@ -285,8 +259,17 @@ export function buildRecallTrend(
     series,
     recentAttempts,
     recentCorrect,
-    ...buildTrendMeta(view, recentAttempts, recentCorrect, activityMax)
+    ...buildTrendMeta(view, recentAttempts, recentCorrect, activityMax),
+    note: scoreTrendNote(incomplete, plotted < recentAttempts),
+    emptyDetail: trendEmptyDetail(view, incomplete, recentAttempts)
   };
+}
+
+function trendEmptyDetail(view: StudyChartView, incomplete: boolean, attempts: number): string {
+  if (view === "activity") return "No study activity recorded yet.";
+  if (incomplete) return "Some older attempts lack dates for this period.";
+  if (attempts) return "The total includes older attempts whose exact time or day is unavailable.";
+  return "No scored attempts recorded for this period.";
 }
 
 export function resolveSelectedKey(
