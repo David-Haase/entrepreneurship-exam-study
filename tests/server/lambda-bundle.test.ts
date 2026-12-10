@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test, { type TestContext } from "node:test";
@@ -99,6 +99,20 @@ test("the Lambda build fails instead of skipping the archive when zip is missing
   assert.equal(build.status, 1);
   assert.match(build.stderr, /zip is unavailable/);
   assert.equal(existsSync(path.join(outRoot, "lambda.zip")), false);
+});
+
+test("a checkout with symlinked dependencies builds the same Lambda bundle", t => {
+  const linked = temporaryDirectory(t);
+  for (const entry of readdirSync(root)) {
+    if (entry === "scripts") cpSync(path.join(root, entry), path.join(linked, entry), { recursive: true });
+    else if (entry !== ".git" && entry !== "dist") symlinkSync(path.join(root, entry), path.join(linked, entry));
+  }
+  const bundles = [root, linked].map(cwd => {
+    const outRoot = temporaryDirectory(t);
+    execFileSync(process.execPath, ["scripts/build-lambda.ts", "--no-zip", outRoot], { cwd, stdio: "pipe" });
+    return readFileSync(path.join(outRoot, "lambda/aws/progress.mjs"));
+  });
+  assert.ok(bundles[0]?.equals(bundles[1] ?? Buffer.alloc(0)), "The release fingerprint depends on the checkout");
 });
 
 test("the bundled Lambda saves revisions in S3 with conditional writes", async t => {
