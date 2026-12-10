@@ -1,7 +1,7 @@
 # Working on the exam-study app
 
 - Before changing storage, sync, course content, a public URL or a module boundary, follow the caller to its [existing owner](docs/architecture.md). Name the behavior that must survive the change. Reuse an existing writer or control when it already does the job.
-- When a fix needs a parallel path or reconciliation, identify the assumption that made it necessary. Change the owning model or rule so callers derive their results from it. Keep an extra mechanism only for a required case that this simpler design gets wrong.
+- Before designing a fix, step back as the codebase's architect. Name the class of problem behind this instance and the structure or assumption that produces it. Prefer the change that makes the whole class impossible: one owner that callers derive from, a type, a lint or test check, or deleting the path. Patch locally when the cause is local. Keep a compensating mechanism, such as a parallel path, sync hook or reconciliation, only for a required case the structural fix gets wrong.
 - For a behavior change, check the relevant [design decision](docs/decisions.md). Record lasting constraints there and unresolved, reproduced problems in [findings](docs/findings.md). Remove resolved findings.
 - For question-bank or scenario edits, follow [the question-writing guide](.agents/skills/author-questions/SKILL.md).
 - Choose the smallest test that fails on the reported mistake and passes on a valid case. Use the [browser guide](.agents/skills/verify-app/SKILL.md) when input timing, focus or interaction between tabs needs a real browser. For a requested audit of repeated review feedback, use [correct](.agents/skills/correct/SKILL.md).
