@@ -74,6 +74,13 @@ function addOlderScore(window: ScoreWindow, record: ReadonlyRecord, first: strin
   addUndated(window.today, score, firstSeen, through, today, today);
 }
 
+function addRecord(window: ScoreWindow, record: ReadonlyRecord, first: string, today: string): void {
+  for (const [day, attempts] of Object.entries(record.scoreHistory?.days ?? {})) {
+    if (day >= first && day <= today) addTimed(window, today, day, Object.values(attempts));
+  }
+  addOlderScore(window, record, first, today);
+}
+
 export function selectScoreWindow(
   cards: readonly Question[],
   records: ReadonlyRecords,
@@ -88,11 +95,7 @@ export function selectScoreWindow(
   };
   for (const card of cards) {
     const record = records[card.id];
-    if (!record || !isProgressQuestion(card)) continue;
-    for (const [day, attempts] of Object.entries(record.scoreHistory?.days ?? {})) {
-      if (day >= first && day <= today) addTimed(window, today, day, Object.values(attempts));
-    }
-    addOlderScore(window, record, first, today);
+    if (record && isProgressQuestion(card)) addRecord(window, record, first, today);
   }
   for (const [day, score] of window.byDay) {
     addScore(window.week, score);

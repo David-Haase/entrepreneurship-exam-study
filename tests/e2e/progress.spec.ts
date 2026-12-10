@@ -110,9 +110,7 @@ async function expectLegendSortWrongAndSearch(page: Page, cards: Card[], generat
 test("empty activity copy is neutral, dashboard charts persist, and legend filters history", async ({ page }) => {
   await openApp(page);
   await switchMode(page, "history");
-  await expect(page.locator("#recall-day-detail")).toHaveText(
-    "The timeline starts with your first unassisted multiple-choice answer."
-  );
+  await expect(page.locator("#recall-day-detail")).toHaveText("No scored attempts recorded for this period.");
   await chartButton(page, "activity").click();
   await expect(page.locator("#recall-day-detail")).toHaveText("No study activity recorded yet.");
 

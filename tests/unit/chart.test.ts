@@ -93,6 +93,27 @@ test("earlier totals count when their full date range is in the week and show a 
   assert.match(after.note, /older attempts lack dates/);
 });
 
+test("a legacy copy that already counted a dated practice attempt does not add it again on merge", () => {
+  const current = scoreAnswer(undefined, "a-1", today, true);
+  assert.ok(current);
+  const legacy: ProgressRecord = {
+    firstSeen: today,
+    lastReviewed: today,
+    syncReviewedAt: at(14, 0),
+    recallAttempts: 2,
+    recallCorrect: 1,
+    activityByDay: { [today]: { "a-1": "new", "b-1": "recall" } }
+  };
+  const merged = mergeProgressRecords(current, legacy);
+  assert.equal(merged.recallAttempts, 2);
+  assert.equal(merged.recallCorrect, 1);
+  assert.equal(
+    buildRecallTrend(cards, { Q1: merged }, { day: today, preference: "week" }).totalLabel.detail,
+    "1/2 correct"
+  );
+  assert.deepEqual(mergeProgressRecords(merged, legacy), merged);
+});
+
 test("buildRecallTrend chooses today only when today is the sole day with attempts and honours preference", () => {
   const empty = buildRecallTrend(cards, {}, { day: today, preference: null });
   assert.equal(empty.view, "week");

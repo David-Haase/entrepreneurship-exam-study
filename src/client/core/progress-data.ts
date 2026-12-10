@@ -10,6 +10,7 @@ import {
 } from "../../shared/decode.ts";
 import { mergeExamAttempts, type ExamAttempt } from "../../shared/exams.ts";
 import {
+  currentProgressVersion,
   decodeProgressSettings,
   decodeSamplingPreferences,
   decodeSavedReviewSettings,
@@ -98,6 +99,7 @@ export function mergeProgressData(local: ProgressData, incoming: IncomingProgres
 }
 
 const isAbsent = (value: unknown): value is null | undefined => value === undefined || value === null;
+const storedProgressSuffix = `/progress-v${currentProgressVersion}`;
 
 function storedRecords(value: unknown): Result<Readonly<Dict<Readonly<Dict<unknown>>>>> {
   if (isAbsent(value)) return ok(emptyDict());
@@ -116,7 +118,8 @@ function storedSignatures(value: unknown): Result<Readonly<Dict<string>>> {
 
 function storedRevision(value: unknown): Result<string | null> {
   if (isAbsent(value) || value === "") return ok(null);
-  return isString(value) ? ok(value) : invalid("The stored bank revision is not a string.", "bankRevision");
+  if (!isString(value)) return invalid("The stored bank revision is not a string.", "bankRevision");
+  return ok(value.endsWith(storedProgressSuffix) ? value.slice(0, -storedProgressSuffix.length) : value);
 }
 
 function storedReviewSettings(value: unknown): Result<ReviewSettings | null> {
@@ -191,7 +194,9 @@ export function progressSnapshot(data: ProgressData, bank: BankIndex): ProgressS
 // Tabs compare localStorage text directly to skip re-reads, so the top-level key order must stay fixed.
 export function storedProgressText(data: Pick<ProgressData, "records" | "reviewSettings">, bank: BankIndex): string {
   const { records, reviewSettings } = data;
-  return JSON.stringify({ records, reviewSettings, questionSignatures: bank.signatures, bankRevision: bank.revision });
+  // An open tab from an older release treats a changed stored revision as stale.
+  const bankRevision = bank.revision + storedProgressSuffix;
+  return JSON.stringify({ records, reviewSettings, questionSignatures: bank.signatures, bankRevision });
 }
 
 export interface ProgressFile extends RemoteProgress {

@@ -123,12 +123,29 @@ function hasMoreRecordedAttempts(left: Score, right: Score): boolean {
   return left.attempts > right.attempts || (left.attempts === right.attempts && left.correct > right.correct);
 }
 
+function legacyPrefix(record: ProgressRecord, history: ScoreHistory, archive: string): Score {
+  const score = scoreThrough(record, archive);
+  if (record.scoreHistory || !record.activityByDay) return score;
+  for (const [day, attempts] of Object.entries(history.days)) {
+    const activity = record.activityByDay[day];
+    if (!activity) continue;
+    const shared = countScoredAttempts(
+      Object.entries(attempts)
+        .filter(([id]) => Object.hasOwn(activity, id))
+        .map(([, attempt]) => attempt)
+    );
+    score.attempts = Math.max(0, score.attempts - shared.attempts);
+    score.correct = Math.max(0, Math.min(score.attempts, score.correct - shared.correct));
+  }
+  return score;
+}
+
 export function mergeScoreHistory(merged: ProgressRecord, other: ProgressRecord): void {
   if (!merged.scoreHistory && !other.scoreHistory) return;
   const archive = latestDay(merged.scoreHistory?.archivedThrough, other.scoreHistory?.archivedThrough);
   const history = combineDays(merged, other, archive);
-  const base = scoreThrough(merged, archive);
-  const otherBase = scoreThrough(other, archive);
+  const base = legacyPrefix(merged, history, archive);
+  const otherBase = legacyPrefix(other, history, archive);
   // Archived records no longer carry event IDs. Prefer the larger cumulative
   // prefix, then add each retained event exactly once.
   const useOther = hasMoreRecordedAttempts(otherBase, base);

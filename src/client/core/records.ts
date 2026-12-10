@@ -175,8 +175,8 @@ export function mergeProgressRecords(local: ProgressRecord | undefined, incoming
   if (firstSeen) merged.firstSeen = firstSeen;
   mergeParked(merged, local, incoming);
   mergeRequestsAndMistakes(merged, local, incoming);
-  mergeDays(merged, local, incoming);
   mergeScoreHistory(merged, other);
+  mergeDays(merged, local, incoming);
   return merged;
 }
 
