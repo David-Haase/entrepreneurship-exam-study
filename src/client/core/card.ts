@@ -36,11 +36,15 @@ export function shuffle<T>(items: readonly T[], random: Random): T[] {
   return copy;
 }
 
+export function isPinnedOption(option: string): boolean {
+  return /^(All|None) of the above\b/i.test(option);
+}
+
 export function shuffleOptionOrder(options: readonly string[], random: Random): number[] {
   const order: number[] = [];
   const pinned: number[] = [];
   for (const [index, option] of options.entries()) {
-    (/^(All|None) of the above\b/i.test(option) ? pinned : order).push(index);
+    (isPinnedOption(option) ? pinned : order).push(index);
   }
   return [...shuffle(order, random), ...pinned];
 }

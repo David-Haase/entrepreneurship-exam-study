@@ -1,3 +1,6 @@
 # Open findings
 
+- **A stale discard can delete a replacement exam.** In two tabs sharing storage, show exam A in the first tab. In the second, discard A and start B. Confirm the old discard before the first tab receives the storage event. The [exam store](../src/client/state/exam-store.ts) refreshes inside the lock and deletes B. Submission already checks the displayed attempt ID. A regression should verify that B and its answers survive a stale confirmation and reload.
+- **A failed history write can look like a completed submission.** With sync offline, fail the history write while submitting an exam. The store returns a grade and keeps the draft. A fresh store sees the unfinished exam and no completed attempt. Verify the learner sees the save failure and can retry without losing the draft or recording two results.
+
 The [resolved v7 findings](https://github.com/Loligplayer33/entrepreneurship-exam-study/blob/25f5d184e63ddb1ce297846ead5195049d9f857d/docs/findings.md#resolved) link the regression evidence. The [original inventory](https://github.com/Loligplayer33/entrepreneurship-exam-study/blob/7de4b69ee681dac95383d7173e11800d6d4cda26/docs/findings.md#compatibility-inventory-d15) records what the release removed.

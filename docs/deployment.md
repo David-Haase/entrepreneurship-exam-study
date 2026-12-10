@@ -1,10 +1,10 @@
 # Release runbook
 
-Netlify serves the app and forwards progress requests to a private AWS Lambda. The Lambda stores progress in versioned S3 objects under `profiles/`. See the [adapter configuration](../aws/README.md).
+See the [adapter configuration](../aws/README.md) for deployment settings.
 
 ## Routine releases from main
 
-GitHub requires a PR and the `check` job. Every merge into `main` triggers the production Netlify build. The build checks that its Lambda bundle matches the AWS rollout approved by the release operator. It gives the candidate its own invoke credential, then checks a progress read and a write-shaped request that stops before saving. A failed check blocks publication. Verify the published Netlify deploy serves the merged commit and the live progress read works. Retain the previous verified Netlify deploy ID as the rollback point. Routine releases leave Lambda and saved profiles in place.
+Merging to `main` starts the production build. [The build plugin](../scripts/netlify-progress/index.js) checks the Lambda fingerprint and probes sync before publication. Verify the published deploy serves the merged commit and the live progress read works. Record the previous verified deploy ID for rollback. Routine releases leave Lambda and saved profiles in place.
 
 The production site builds `main` only. It receives GitHub push events, and branch deploys and PR previews stay off. Use the private local preview for feature testing. To roll back a Netlify-only release, lock publishing, restore the last verified deploy and verify sync. Fix or revert through a PR before unlocking.
 
@@ -39,9 +39,9 @@ The v7 converter takes `--source-dir` pointing at the snapshot or its `profiles/
 
 ### Hosted browser smoke
 
-From GitHub Actions, dispatch **Release smoke** on `main` at the release commit. Pass the approved Netlify deploy ID, first with `draft` once the staged function can sync, and then with `live` after publication. The live phase compares the public HTML with the approved deploy. Each phase creates its own disposable profile, verifies a saved Study answer and Theme change through the API, and reopens them in a fresh browser. Keep the two run links with the release. Use the same prepublication profile on the public URL when testing continuity across a cutover, and test stale protocol rejection separately.
+Dispatch [Release smoke](../.github/workflows/release-smoke.yml) on `main` at the release commit with the approved Netlify deploy ID. Run `draft` once the draft can sync, then `live` after publication. The runs use separate disposable profiles. To prove continuity across a cutover, open the prepublication profile on the public deploy. Check stale protocol rejection separately.
 
-The workflow writes one disposable profile per run. It uses no AWS or Netlify management credentials and leaves publication to the operator. Save the commit, deploy ID, last verified phase and next action in the release handoff so the work can resume after an interruption.
+Record the commit, deploy ID, run links, last verified phase and next action.
 
 ## Rollback
 

@@ -5,6 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { assertReleasedBank, coursePaths, courseProblems, loadCourse, type Course } from "../../scripts/lib/course.ts";
 import { decodeBank, decodeVariants } from "../../src/client/core/bank-schema.ts";
+import { isPinnedOption } from "../../src/client/core/card.ts";
 import { bankIdentity, questionSignatures } from "../../src/client/core/fingerprint.ts";
 import { decodeCourseMeta } from "../../src/shared/course.ts";
 import { formatDecodeError } from "../../src/shared/decode.ts";
@@ -15,6 +16,25 @@ import { parseTranscript } from "../../src/shared/transcript.ts";
 // together with a planned release step.
 const course = loadCourse();
 const { bankJson, bank: served } = course;
+
+test("authored questions and samples use distinct answer choices and task-focused stems", () => {
+  const generated = served.questions.filter(question => question.kind === "generated");
+  for (const { id, options } of generated) {
+    assert.ok(!options.some(isPinnedOption), `${id} needs four concrete choices`);
+  }
+  const samples = [...course.variants].flatMap(([id, variants]) =>
+    variants.map(sample => ({ ...sample, id: `${id}:${sample.id}` }))
+  );
+  for (const { id, options, stem } of [...generated, ...samples]) {
+    const choices = options.map(option => option.trim().toLowerCase());
+    assert.ok(choices.every(Boolean) && new Set(choices).size === 4, `${id} needs four distinct, non-empty options`);
+    assert.ok(
+      options.every((option, index) => !isPinnedOption(option) || index === 3),
+      `${id} must put All or None of the above last`
+    );
+    assert.doesNotMatch(stem, /\b(slide|lecture|table|page)\s*\d+\b/i, `${id} cites course material in its stem`);
+  }
+});
 
 test("the served bank keeps its bytes, its content revision and its fingerprint", () => {
   // dist/client/questions.json

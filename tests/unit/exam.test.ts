@@ -185,10 +185,19 @@ test("whole imported papers can start only within the saved exam limit", () => {
   assert.ok(restored && restored !== "variants-missing");
   assert.equal(restored.items.length, maxExamItems);
   assert.equal(createPastExam(imported(maxExamItems + 1), config, draw), null);
-  const [first, ...rest] = restored.items;
+});
+
+test("a new active exam rejects attempts the saved format cannot load", () => {
+  const exam = drawnExam({});
+  const [first] = exam.items;
   assert.ok(first);
-  assert.equal(createActiveExam({ ...restored, items: [first, ...rest, { ...first, id: "extra" }] }, 0), null);
-  assert.equal(createActiveExam({ ...restored, items: [first, first] }, 0), null);
+  const oversized = Array.from({ length: maxExamItems + 1 }, (_, index) => ({ ...first, id: `Q${String(index)}` }));
+  const malformed = { ...first, selected: first.optionOrder.length };
+  assert.equal(createActiveExam({ ...exam, items: oversized }, 0), null);
+  assert.equal(createActiveExam({ ...exam, items: [first, first] }, 0), null);
+  assert.equal(createActiveExam({ ...exam, items: [malformed] }, 0), null);
+  assert.equal(createActiveExam(exam, -1), null);
+  assert.deepEqual(readActiveExam(JSON.stringify(createActiveExam(exam, 0)), bank), exam);
 });
 
 test("a paused exam keeps its remaining time until it resumes", () => {
