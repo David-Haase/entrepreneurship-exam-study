@@ -54,6 +54,8 @@ export interface ExamKeyContext {
   readonly dialogOpen: boolean;
   readonly editableTarget: boolean;
   readonly interactiveTarget: boolean;
+  /** Position of the answer option holding focus, e.g. after a pointer click selected it. */
+  readonly focusedChoice: number | null;
   readonly index: number;
   readonly count: number;
   readonly optionCount: number;
@@ -61,6 +63,7 @@ export interface ExamKeyContext {
 
 export type ExamKeyCommand =
   | { readonly kind: "answer"; readonly position: number }
+  | { readonly kind: "submit"; readonly position: number }
   | { readonly kind: "go"; readonly index: number }
   | { readonly kind: "next" };
 
@@ -160,10 +163,15 @@ function resolveExamArrow(key: "ArrowLeft" | "ArrowRight", context: ExamKeyConte
   return index >= 0 && index < context.count ? { kind: "go", index } : null;
 }
 
+function resolveExamContinue({ focusedChoice, interactiveTarget }: ExamKeyContext): ExamKeyCommand | null {
+  if (focusedChoice !== null) return { kind: "submit", position: focusedChoice };
+  return interactiveTarget ? null : { kind: "next" };
+}
+
 export function resolveExamKey(input: KeyInput, context: ExamKeyContext): ExamKeyCommand | null {
   if (examKeysOff(context) || ignoredKey(input)) return null;
   const { key } = input;
-  if (isContinueKey(key)) return context.interactiveTarget ? null : { kind: "next" };
+  if (isContinueKey(key)) return resolveExamContinue(context);
   if (key === "ArrowLeft" || key === "ArrowRight") return resolveExamArrow(key, context);
   const position = Number(key);
   return choiceShortcutKey(position) === key && position <= context.optionCount ? { kind: "answer", position } : null;

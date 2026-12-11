@@ -96,6 +96,26 @@ test("an exam runs on its own paused-aware clock, takes keyboard answers and rev
   await expect.poll(async () => (await serverProgress(request, key)).exams?.length).toBe(1);
 });
 
+test("Space or Enter after clicking an exam answer submits it and moves on", async ({ page }) => {
+  await openApp(page);
+  await startExam(page, 15);
+  const choices = page.locator("#exam-choices button[data-answer]");
+
+  await choices.nth(1).click();
+  await expect(choices.nth(1)).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(counter(page)).toHaveText("Question 2 of 9 · 1/9 answered");
+
+  await choices.nth(2).click();
+  await page.keyboard.press("Enter");
+  await expect(counter(page)).toHaveText("Question 3 of 9 · 2/9 answered");
+
+  await page.getByRole("button", { name: "Question 9, unanswered" }).click();
+  await choices.first().click();
+  await page.keyboard.press("Space");
+  await expect(page.locator("#exam-submit-message")).toContainText("answered 3 of 9");
+});
+
 test("past exams leave retained historical questions unscored and reset the exclusion for the next attempt", async ({
   page
 }) => {

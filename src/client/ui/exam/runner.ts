@@ -77,10 +77,14 @@ function syncDialog({ dom, dialogExamId }: Runner, exam: ActiveExam | null): voi
   else dom["exam-submit-dialog"].close();
 }
 
-function next(runner: Runner, exam: ActiveExam): void {
+function next(runner: Runner, exam: ActiveExam, option?: number): void {
+  const select = (stored: ActiveExam) => (option === undefined ? stored : selectAnswer(stored, option));
   if (exam.index < exam.items.length - 1)
-    runner.commands.update(stored => goToQuestion(stored, stored.index + 1), true);
-  else openDialog(runner, exam);
+    runner.commands.update(stored => goToQuestion(select(stored), stored.index + 1), true);
+  else {
+    if (option !== undefined) runner.commands.update(select);
+    openDialog(runner, exam);
+  }
 }
 
 function renderChoices(runner: Runner, exam: ActiveExam, question: Question, shortcuts: boolean): void {
@@ -165,12 +169,24 @@ function runKey(runner: Runner, exam: ActiveExam, command: ExamKeyCommand): void
       if (option !== undefined) runner.commands.update(stored => selectAnswer(stored, option));
       return;
     }
+    case "submit": {
+      const option = exam.items[exam.index]?.optionOrder[command.position - 1];
+      if (option !== undefined) next(runner, exam, option);
+      return;
+    }
     case "go":
       runner.commands.update(stored => goToQuestion(stored, command.index), true);
       return;
     case "next":
       next(runner, exam);
   }
+}
+
+function focusedChoice({ dom }: Runner, target: Element | null): number | null {
+  const choice = target?.closest("button[data-answer]");
+  return choice instanceof HTMLButtonElement && dom["exam-choices"].contains(choice)
+    ? Number(choice.dataset["position"])
+    : null;
 }
 
 function handleKey(runner: Runner, event: KeyboardEvent, exam: ActiveExam | null, shortcuts: boolean): void {
@@ -181,6 +197,7 @@ function handleKey(runner: Runner, event: KeyboardEvent, exam: ActiveExam | null
     dialogOpen: Boolean(runner.dom["exam-view"].ownerDocument.querySelector("dialog[open]")),
     editableTarget: Boolean(target?.closest("input, textarea, select, [contenteditable]")),
     interactiveTarget: Boolean(target?.closest("button, a[href], summary")),
+    focusedChoice: focusedChoice(runner, target),
     index: exam.index,
     count: exam.items.length,
     optionCount: exam.items[exam.index]?.optionOrder.length ?? 0

@@ -212,12 +212,13 @@ test("resolveTourKey shares shortcut rules with Study and obeys the shortcuts-of
   assert.equal(resolveTourKey(keyEvent("Enter"), { ...step1, enabled: false }), null);
 });
 
-test("resolveExamKey answers by digit, moves with Space, Enter and arrows, and leaves focused controls alone", () => {
+test("resolveExamKey answers by digit, moves with Space, Enter and arrows, submits a focused choice and leaves other focused controls alone", () => {
   const exam: ExamKeyContext = {
     enabled: true,
     dialogOpen: false,
     editableTarget: false,
     interactiveTarget: false,
+    focusedChoice: null,
     index: 0,
     count: 9,
     optionCount: 4
@@ -227,6 +228,10 @@ test("resolveExamKey answers by digit, moves with Space, Enter and arrows, and l
   assert.deepEqual(resolveExamKey(keyEvent(" "), exam), { kind: "next" });
   assert.deepEqual(resolveExamKey(keyEvent("Enter"), { ...exam, index: 8 }), { kind: "next" });
   assert.equal(resolveExamKey(keyEvent(" "), { ...exam, interactiveTarget: true }), null);
+  const onChoice = { ...exam, interactiveTarget: true, focusedChoice: 2 };
+  assert.deepEqual(resolveExamKey(keyEvent(" "), onChoice), { kind: "submit", position: 2 });
+  assert.deepEqual(resolveExamKey(keyEvent("Enter"), onChoice), { kind: "submit", position: 2 });
+  assert.equal(resolveExamKey(keyEvent(" "), { ...onChoice, enabled: false }), null);
   assert.deepEqual(resolveExamKey(keyEvent("ArrowRight"), exam), { kind: "go", index: 1 });
   assert.equal(resolveExamKey(keyEvent("ArrowLeft"), exam), null);
   assert.equal(resolveExamKey(keyEvent("1"), { ...exam, enabled: false }), null);
