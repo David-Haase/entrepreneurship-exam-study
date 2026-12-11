@@ -46,6 +46,8 @@ Malte proposed timed mock exams and David chose to keep them apart from Study: e
 
 Adding `exams` raised the progress version to 8. Version 7 tabs could not decode such a document, so the proxy and Lambda now refuse stale reads as well as writes. Lambda and Netlify must be rolled out together. Saved v7 documents need no migration. [Exam tests](../tests/unit/exam.test.ts).
 
+David wants Space and Enter to submit in every question mode. A click leaves focus on the exam answer, so Space or Enter on a focused answer selects it and moves on. Other focused exam controls keep their own Space and Enter for keyboard users. [Shortcut tests](../tests/unit/card-view-shortcuts.test.ts).
+
 ## Production builds from main
 
 David chose PRs for collaboration and automatic Netlify publication from `main`. The Netlify site holds the approved Lambda fingerprint and invoke credential. A production build copies the credential into its own deploy store only after matching the AWS bundle. This keeps credential access in Netlify and preserves the deploy-specific runtime setup. Use this site only for builds from trusted `main`.
