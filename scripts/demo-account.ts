@@ -69,7 +69,9 @@ async function upload(site: URL, document: ProgressDocument): Promise<string> {
   const body = JSON.stringify({ revision: 0, records: document.records, ...progressSettingsOf(document) });
   const saved = await fetch(endpoint(site), { method: "PUT", headers, body });
   if (!saved.ok) fail(`upload failed with HTTP ${String(saved.status)}: ${await saved.text()}`);
-  const read = decodeProgressDocument(await (await fetch(endpoint(site), { headers })).json());
+  const response = await fetch(endpoint(site), { headers });
+  if (!response.ok) fail(`reading the new profile back failed with HTTP ${String(response.status)}`);
+  const read = decodeProgressDocument(await response.json());
   const records = (value: ProgressDocument) => Object.keys(value.records).length;
   if (!read.ok || read.value.revision !== 1 || records(read.value) !== records(document)) {
     fail("the new profile did not read back as uploaded");
