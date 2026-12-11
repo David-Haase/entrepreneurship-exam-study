@@ -83,7 +83,7 @@ function next(runner: Runner, exam: ActiveExam, option?: number): void {
     runner.commands.update(stored => goToQuestion(select(stored), stored.index + 1), true);
   else {
     if (option !== undefined) runner.commands.update(select);
-    openDialog(runner, exam);
+    openDialog(runner, select(exam));
   }
 }
 
