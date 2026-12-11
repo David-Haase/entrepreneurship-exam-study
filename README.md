@@ -24,6 +24,15 @@ The [CI workflow](.github/workflows/ci.yml) and [PR check selection](scripts/che
 
 ESLint loads `eslint.config.ts` through Node's built-in type stripping (`--flag unstable_native_nodejs_ts_config`, set in `npm run lint`); configure that flag in editor ESLint extensions if needed.
 
+## Create a showcase account
+
+```sh
+npm run demo:account                 # a new seeded learner, uploaded to the live site
+npm run demo:account -- --dry-run    # simulate only; nothing is uploaded
+```
+
+A seeded learner works through the last 12 days (`--days 7-30`) in a private local build: varying daily volume and accuracy, days off, reviews, parked cards, past papers and mock exams with rising scores. The script saves the synced result as a new profile and prints its resume link. `--seed N` repeats a learner. Output and the link go to `.evidence/demo-account/`. It drives Chromium, so run it on the MacBook or CI rather than the VPS. Open the link in a private window: in your usual browser it switches that device to the demo profile.
+
 ## How it is built
 
 - **Client:** TypeScript and plain DOM modules built by Vite (`src/client`).
