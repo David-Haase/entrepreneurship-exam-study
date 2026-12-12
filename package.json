@@ -17,6 +17,7 @@
     "verify:doctor": "node scripts/verify/doctor.ts",
     "verify:drive": "node scripts/verify/drive.ts",
     "verify:mutations": "node scripts/verify/mutation-check.ts",
+    "demo:account": "node scripts/demo-account.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p tsconfig.e2e.json",
     "lint": "eslint --flag unstable_native_nodejs_ts_config .",
     "format": "prettier --write .",

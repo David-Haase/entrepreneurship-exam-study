@@ -146,17 +146,21 @@ function matchCardByOrigin(matches: Card[], origin: string, paperNames: Record<s
   );
 }
 
-export async function currentCard(page: Page): Promise<Card> {
-  await expect(page.locator("#question-view")).toBeVisible();
-  await expect(page.locator("#question-title")).not.toBeEmpty();
-  const shown = await page.evaluate(() => ({
-    stem: document.getElementById("question-title")?.textContent ?? "",
-    origin: document.getElementById("origin")?.textContent ?? "",
-    options: [...document.querySelectorAll<HTMLElement>("#choices button[data-answer]")].map(button => ({
-      index: Number(button.dataset.answer),
-      text: button.querySelector(".choice-text")?.textContent ?? ""
-    }))
-  }));
+export async function currentCard(page: Page, mode: "study" | "exam" = "study"): Promise<Card> {
+  const prefix = mode === "exam" ? "exam-" : "";
+  await expect(page.locator(mode === "exam" ? "#exam-question" : "#question-view")).toBeVisible();
+  await expect(page.locator(`#${prefix}question-title`)).not.toBeEmpty();
+  const shown = await page.evaluate(
+    prefix => ({
+      stem: document.getElementById(`${prefix}question-title`)?.textContent ?? "",
+      origin: document.getElementById(`${prefix}origin`)?.textContent ?? "",
+      options: [...document.querySelectorAll<HTMLElement>(`#${prefix}choices button[data-answer]`)].map(button => ({
+        index: Number(button.dataset.answer),
+        text: button.querySelector(".choice-text")?.textContent ?? ""
+      }))
+    }),
+    prefix
+  );
   const { cards, course } = await studyData();
   const byContent = cards.filter(
     card =>
@@ -164,7 +168,7 @@ export async function currentCard(page: Page): Promise<Card> {
       shown.options.length === card.options.length &&
       shown.options.every(({ index, text }) => card.options[index] === text)
   );
-  const matches = matchCardByOrigin(byContent, shown.origin, course.paperNames);
+  const matches = mode === "exam" ? byContent : matchCardByOrigin(byContent, shown.origin, course.paperNames);
   const [card] = matches;
   if (!card || new Set(matches.map(match => match.answer)).size > 1) {
     throw new Error(`Cannot identify displayed card "${shown.stem}" (${String(matches.length)} candidates)`);
