@@ -1,76 +1,54 @@
-import { seededRandom, type Random, type StudyDay } from "./plan.ts";
+import type { Card } from "../e2e/fixtures.ts";
+import { pick, seededRandom, type StudyDay } from "./plan.ts";
 
-export type AttemptKind = "new" | "review" | "retry";
+export type Learner = ReturnType<typeof createLearner>;
 
-interface Memory {
-  right: number;
-  wrong: number;
-  lastRight: boolean;
-}
-
-export interface Learner {
-  readonly random: Random;
-  startSession(day: StudyDay): void;
-  /** The chance this learner answers the card correctly now. */
-  chance(id: string, lecture: number, kind: AttemptKind): number;
-  /** Exam scores follow the overall skill more than single cards, so they rise over the plan with daily dips. */
-  examChance(id: string, lecture: number): number;
-  remember(id: string, correct: boolean): void;
-  seen(id: string): boolean;
-}
-
-function hash(text: string): number {
-  let value = 2_166_136_261;
-  for (let index = 0; index < text.length; index += 1) value = Math.imul(value ^ text.charCodeAt(index), 16_777_619);
-  return (value >>> 0) / 4_294_967_296;
-}
-
-/**
- * Skill grows over the plan. Each day has its own form, lectures and cards differ in difficulty, cards answered
- * correctly before are easier, a recent miss makes a card harder, and long sessions get tiring.
- */
-export function createLearner(seed: number): Learner {
+export function createLearner(seed: number) {
   const random = seededRandom(seed ^ 0x5bd1e995);
-  const lectureDifficulty = new Map<number, number>();
-  const memory = new Map<string, Memory>();
-  let day: StudyDay | undefined;
+  const lectures = new Map<number, number>();
+  const cards = new Map<string, number>();
+  const memory = new Map<string, { right: number; lastRight: boolean }>();
+  let progress = 0;
+  let form = 0;
   let answered = 0;
 
-  const difficulty = (lecture: number) => {
-    if (!lectureDifficulty.has(lecture)) lectureDifficulty.set(lecture, (random() - 0.5) * 0.16);
-    return lectureDifficulty.get(lecture) ?? 0;
-  };
-  const recall = (card: Memory | undefined) =>
-    card ? 0.1 + 0.04 * Math.min(card.right, 4) - (card.lastRight ? 0 : 0.08) : 0;
+  function chance({ id, question }: Card, kind: "study" | "retry" | "exam") {
+    const { lecture } = question;
+    if (!lectures.has(lecture)) lectures.set(lecture, (random() - 0.5) * 0.16);
+    if (!cards.has(id)) cards.set(id, (random() - 0.5) * 0.24);
+    const difficulty = (lectures.get(lecture) ?? 0) + (cards.get(id) ?? 0);
+    const card = memory.get(id);
+    if (kind === "exam") {
+      const known = card ? 0.04 + 0.02 * Math.min(card.right, 3) : 0;
+      const skill = 0.52 + 0.36 * progress + 0.6 * form;
+      return Math.min(0.95, Math.max(0.2, skill + known - difficulty / 2));
+    }
+    const recall = card ? 0.1 + 0.04 * Math.min(card.right, 4) - (card.lastRight ? 0 : 0.08) : 0;
+    const skill = 0.48 + 0.32 * progress + form + (kind === "retry" ? 0.1 : 0);
+    const fatigue = Math.max(0, answered - 35) * 0.002;
+    answered += 1;
+    return Math.min(0.96, Math.max(0.12, skill + recall - difficulty - fatigue));
+  }
 
   return {
     random,
-    startSession(next) {
-      day = next;
+    chance,
+    startSession(day: StudyDay) {
+      progress = day.progress;
+      form = day.form;
       answered = 0;
     },
-    chance(id, lecture, kind) {
-      const skill = 0.48 + 0.32 * (day?.progress ?? 0) + (day?.form ?? 0);
-      const card = (hash(id) - 0.5) * 0.24 - difficulty(lecture) + recall(memory.get(id));
-      const situation = kind === "retry" ? 0.1 : 0;
-      const fatigue = Math.max(0, answered - 35) * 0.002;
-      answered += 1;
-      return Math.min(0.96, Math.max(0.12, skill + card + situation - fatigue));
+    remember(id: string, correct: boolean) {
+      memory.set(id, { right: (memory.get(id)?.right ?? 0) + Number(correct), lastRight: correct });
     },
-    examChance(id, lecture) {
-      const skill = 0.52 + 0.36 * (day?.progress ?? 0) + 0.6 * (day?.form ?? 0);
-      const card = memory.get(id);
-      const known = card ? 0.04 + 0.02 * Math.min(card.right, 3) : 0;
-      const difficultyShare = 0.5 * ((hash(id) - 0.5) * 0.24 - difficulty(lecture));
-      return Math.min(0.95, Math.max(0.2, skill + known + difficultyShare));
-    },
-    remember(id, correct) {
-      const card = memory.get(id) ?? { right: 0, wrong: 0, lastRight: false };
-      if (correct) card.right += 1;
-      else card.wrong += 1;
-      card.lastRight = correct;
-      memory.set(id, card);
-    },
-    seen: id => memory.has(id)
+    option({ answer, options }: Card, correct: boolean) {
+      if (answer !== null && correct) return answer;
+      return (
+        pick(
+          random,
+          options.map((_, i) => i).filter(i => i !== answer)
+        ) ?? 0
+      );
+    }
   };
 }

@@ -1,44 +1,15 @@
 import { expect, type Page } from "@playwright/test";
-import { studyData, switchMode } from "../e2e/fixtures.ts";
-import { between, type Scope } from "./plan.ts";
+import { currentCard, requireValue, switchMode } from "../e2e/fixtures.ts";
+import type { Scope } from "./plan.ts";
 import { think, type Run } from "./study.ts";
 
-interface ShownItem {
-  readonly id: string | null;
-  readonly lecture: number;
-  readonly answer: number | null;
-  readonly options: number[];
-}
-
-async function shownItem(page: Page): Promise<ShownItem> {
-  const shown = await page.evaluate(() => ({
-    stem: document.getElementById("exam-question-title")?.textContent ?? "",
-    options: [...document.querySelectorAll<HTMLElement>("#exam-choices button[data-answer]")].map(button => ({
-      index: Number(button.dataset["answer"]),
-      text: button.querySelector(".choice-text")?.textContent ?? ""
-    }))
-  }));
-  const { cards } = await studyData();
-  const card = cards.find(
-    candidate =>
-      candidate.stem === shown.stem &&
-      candidate.options.length === shown.options.length &&
-      shown.options.every(({ index, text }) => candidate.options[index] === text)
-  );
-  return {
-    id: card?.id ?? null,
-    lecture: card?.question.lecture ?? 0,
-    answer: card?.answer ?? null,
-    options: shown.options.map(({ index }) => index)
-  };
-}
-
-async function answerItem(run: Run, item: ShownItem): Promise<void> {
-  const { page, learner } = run;
-  const right = item.answer !== null && learner.random() < learner.examChance(item.id ?? "", item.lecture);
-  const wrong = item.options.filter(option => option !== item.answer);
-  const pick = right ? item.answer : (wrong[between(learner.random, 0, wrong.length - 1)] ?? 0);
-  await page.locator(`#exam-choices button[data-answer="${String(pick)}"]`).click();
+async function answerItem({ page, learner }: Run): Promise<void> {
+  const card = await currentCard(page, "exam");
+  const right = learner.random() < learner.chance(card, "exam");
+  const option = learner.option(card, right);
+  const choice = page.locator(`#exam-choices button[data-answer="${String(option)}"]`);
+  await page.keyboard.press(requireValue(await choice.getAttribute("aria-keyshortcuts"), "exam option shortcut"));
+  await expect(choice).toHaveAttribute("aria-pressed", "true");
   if (!right && learner.random() < 0.25) await page.locator("#exam-flag").click();
 }
 
@@ -66,10 +37,9 @@ async function sitExam(run: Run, unanswered: number): Promise<string> {
   const pace = (minutes * 60_000 * (0.6 + learner.random() * 0.2)) / total;
   for (let index = 0; index < total; index += 1) {
     await expect(counter).toContainText(`Question ${String(index + 1)} of`);
-    const item = await shownItem(page);
     await page.clock.fastForward(Math.round(pace * (0.5 + learner.random())));
-    if (index < total - unanswered) await answerItem(run, item);
-    if (index < total - 1) await page.locator("#exam-next").click();
+    if (index < total - unanswered) await answerItem(run);
+    if (index < total - 1) await page.keyboard.press("ArrowRight");
   }
   await page.locator("#exam-submit").click();
   await page.locator("#exam-confirm-submit").click();

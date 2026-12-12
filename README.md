@@ -31,7 +31,9 @@ npm run demo:account                 # a new seeded learner, uploaded to the liv
 npm run demo:account -- --dry-run    # simulate only; nothing is uploaded
 ```
 
-A seeded learner works through the last 12 days (`--days 7-30`) in a private local build: varying daily volume and accuracy, days off, reviews, parked cards, past papers and mock exams with rising scores. The script saves the synced result as a new profile and prints its resume link. `--seed N` repeats a learner. Output and the link go to `.evidence/demo-account/`. It drives Chromium, so run it on the MacBook or CI rather than the VPS. Open the link in a private window: in your usual browser it switches that device to the demo profile.
+A seeded learner works through 12 days (`--days 7-30`) in a private local build: varying daily volume and accuracy, days off, reviews, parked cards, past papers and mock exams. From 08:00 Berlin time the plan includes this morning; earlier runs end yesterday. `--seed N` repeats a learner. Run on the MacBook or CI, not the VPS, because it drives Chromium.
+
+Each live run creates a separate profile, verifies the saved progress and prints its resume link. Output goes to `.evidence/demo-account/`. Open the link in a private window: in your usual browser it switches that device to the demo profile.
 
 ## How it is built
 

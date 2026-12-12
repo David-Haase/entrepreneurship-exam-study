@@ -3,22 +3,17 @@ import { randomBytes, randomInt } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { isIPv4 } from "node:net";
 import path from "node:path";
-import { parseArgs } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import {
   currentBank,
   currentProgressVersion,
   decodeProgressDocument,
   progressApiPath,
-  progressSettingsOf,
   type ProgressDocument
 } from "../src/shared/progress.ts";
 import { readJson } from "./lib/json.ts";
 import { baseUrl, parsePort, playwrightCli, repoRoot } from "./verify/lib.ts";
 
-/**
- * Creates a showcase profile: a seeded learner studies in a private local build over the last days, and the synced
- * result is saved under a new resume key on the site. Run it where browser work is allowed (CI or the MacBook).
- */
 const usage = "usage: node scripts/demo-account.ts [--seed N] [--days 7-30] [--port N] [--site URL] [--dry-run]";
 const { values } = parseArgs({
   options: {
@@ -54,26 +49,20 @@ function node(args: readonly string[], env: Record<string, string> = {}): boolea
   return result.status === 0;
 }
 
-function endpoint(site: URL): URL {
+/** Only create new profiles, even when the preview document has already synced many times. */
+async function upload(site: URL, document: ProgressDocument): Promise<string> {
   const url = new URL(progressApiPath, site);
   url.searchParams.set("bank", currentBank.id);
   url.searchParams.set("bankRevision", currentBank.revision);
   url.searchParams.set("progressVersion", currentProgressVersion);
-  return url;
-}
-
-/** Saves the document as the first revision of a new profile; the conditional write never replaces a profile. */
-async function upload(site: URL, document: ProgressDocument): Promise<string> {
   const key = randomBytes(32).toString("hex");
   const headers = { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
-  const body = JSON.stringify({ revision: 0, records: document.records, ...progressSettingsOf(document) });
-  const saved = await fetch(endpoint(site), { method: "PUT", headers, body });
+  const body = JSON.stringify({ ...document, revision: 0 });
+  const saved = await fetch(url, { method: "PUT", headers, body });
   if (!saved.ok) fail(`upload failed with HTTP ${String(saved.status)}: ${await saved.text()}`);
-  const response = await fetch(endpoint(site), { headers });
+  const response = await fetch(url, { headers });
   if (!response.ok) fail(`reading the new profile back failed with HTTP ${String(response.status)}`);
-  const read = decodeProgressDocument(await response.json());
-  const records = (value: ProgressDocument) => Object.keys(value.records).length;
-  if (!read.ok || read.value.revision !== 1 || records(read.value) !== records(document)) {
+  if (!isDeepStrictEqual(await response.json(), { ...document, revision: 1 })) {
     fail("the new profile did not read back as uploaded");
   }
   const link = new URL("/", site);
@@ -83,14 +72,13 @@ async function upload(site: URL, document: ProgressDocument): Promise<string> {
 
 function simulate(outDir: string, seed: number, days: number, port: number): ProgressDocument {
   const portArg = ["--port", String(port)];
-  node(["scripts/verify/serve.ts", "stop", ...portArg]);
   if (!node(["scripts/verify/serve.ts", "start", ...portArg])) fail("the private preview did not start");
   const env = {
     E2E_BASE_URL: baseUrl(port),
     DEMO_OUT: outDir,
     DEMO_SEED: String(seed),
     DEMO_DAYS: String(days),
-    DEMO_NOW: String(Date.now())
+    TZ: "Europe/Berlin"
   };
   const passed = node([playwrightCli, "test", "--config", "tests/demo/playwright.config.ts"], env);
   node(["scripts/verify/serve.ts", "stop", ...portArg]);

@@ -1,53 +1,34 @@
 import { expect, type Page } from "@playwright/test";
-import { choice, currentCard, nextQuestion, setFilter, switchMode, toggleFilter, type Card } from "../e2e/fixtures.ts";
-import type { AttemptKind, Learner } from "./learner.ts";
-import { between, type ChartView, type Feature, type Scope } from "./plan.ts";
+import type { ChartView } from "../../src/shared/preferences.ts";
+import { choice, currentCard, nextQuestion, switchMode, toggleFilter, type Card } from "../e2e/fixtures.ts";
+import type { Learner } from "./learner.ts";
+import { between, type Feature, type Scope } from "./plan.ts";
 
-export interface Tally {
-  answers: number;
-  correct: number;
-  assisted: number;
-  revealed: number;
-  selfRated: number;
-  reviewAgain: number;
-  parked: number;
+export function startRun(page: Page, learner: Learner) {
+  const tally = { answers: 0, correct: 0, assisted: 0, revealed: 0, selfRated: 0, reviewAgain: 0, parked: 0 };
+  return { page, learner, tally };
 }
 
-export interface Run {
-  readonly page: Page;
-  readonly learner: Learner;
-  readonly tally: Tally;
-}
+export type Run = ReturnType<typeof startRun>;
 
 export async function think(run: Run, low = 12, high = 45): Promise<void> {
   await run.page.clock.fastForward(between(run.learner.random, low, high) * 1000);
 }
 
-async function identify(page: Page): Promise<Card | null> {
-  try {
-    return await currentCard(page);
-  } catch {
-    return null;
-  }
-}
-
 async function selectFilter(page: Page, name: "lecture" | "origin" | "paper", values: readonly string[] = []) {
-  const [first, ...rest] = values;
-  await setFilter(page, name, first ?? "all");
-  for (const value of rest) await toggleFilter(page, name, value);
+  const selected = await page
+    .locator(`#${name}-filter input:checked`)
+    .evaluateAll((boxes: HTMLInputElement[]) => boxes.map(box => box.value));
+  for (const value of selected) if (!values.includes(value)) await toggleFilter(page, name, value);
+  for (const value of values) if (!selected.includes(value)) await toggleFilter(page, name, value);
 }
 
-export async function applyScope(page: Page, scope: Scope): Promise<void> {
+async function applyScope(page: Page, scope: Scope): Promise<void> {
   await switchMode(page, "practice");
   await selectFilter(page, "paper", scope.papers);
   await selectFilter(page, "origin", scope.origins);
   await selectFilter(page, "lecture", scope.lectures);
   for (const open of await page.locator(".filter-group[open]").all()) await open.locator("summary").click();
-}
-
-function attemptKind(status: string, card: Card, learner: Learner): AttemptKind {
-  if (/Retry/i.test(status)) return "retry";
-  return /Review|Due/i.test(status) || learner.seen(card.id) ? "review" : "new";
 }
 
 async function selfAssess(run: Run, card: Card, chance: number): Promise<void> {
@@ -92,18 +73,15 @@ async function usedHelp(run: Run, answer: number, assistRate: number): Promise<b
 
 /** Answers the displayed choice card and reports whether a scored answer was correct. */
 async function answerChoice(run: Run, card: Card, chance: number, assistRate: number): Promise<boolean> {
-  const { page, learner, tally } = run;
+  const { page, learner } = run;
   if (card.answer === null) {
     await page.locator("#choices button[data-answer]").first().click();
     return false;
   }
   if (await usedHelp(run, card.answer, assistRate)) return false;
   const correct = learner.random() < chance;
-  const wrong = card.options.map((_, index) => index).filter(index => index !== card.answer);
-  await choice(page, correct ? card.answer : (wrong[between(learner.random, 0, wrong.length - 1)] ?? 0)).click();
+  await choice(page, learner.option(card, correct)).press("Enter");
   learner.remember(card.id, correct);
-  tally.answers += 1;
-  if (correct) tally.correct += 1;
   return correct;
 }
 
@@ -117,21 +95,17 @@ async function finishCard(run: Run, correct: boolean): Promise<void> {
     run.tally.reviewAgain += 1;
     return;
   }
-  await nextQuestion(page);
+  await page.keyboard.press("Space");
+  await expect(page.locator("#feedback")).toBeHidden();
 }
 
 async function studyOne(run: Run, assistRate: number): Promise<boolean> {
   const { page, learner } = run;
   if (!(await page.locator("#question-view").isVisible())) return false;
   const status = (await page.locator("#question-status").textContent())?.trim() ?? "";
-  const card = await identify(page);
+  const card = await currentCard(page);
   await think(run);
-  if (!card) {
-    await page.locator("#choices button[data-answer]").first().click();
-    await finishCard(run, false);
-    return true;
-  }
-  const chance = learner.chance(card.id, card.question.lecture, attemptKind(status, card, learner));
+  const chance = learner.chance(card, /Retry/i.test(status) ? "retry" : "study");
   if (!card.options.length) await selfAssess(run, card, chance);
   else await finishCard(run, await answerChoice(run, card, chance, assistRate));
   return true;
@@ -145,7 +119,7 @@ export async function study(run: Run, count: number, scope: Scope, assistRate = 
   return done;
 }
 
-export async function park(run: Run): Promise<void> {
+async function park(run: Run): Promise<void> {
   const { page } = run;
   if (!(await page.locator("#question-view").isVisible()) || (await page.locator("#feedback").isVisible())) return;
   await think(run, 5, 20);
@@ -222,6 +196,7 @@ async function queueTomorrow(run: Run, lectures: readonly string[]): Promise<voi
 export async function useFeature(run: Run, feature: Feature, scope: Scope, lectures: readonly string[]) {
   const sources = run.page.getByRole("button", { name: "Show sources" });
   const actions: Record<Feature, () => Promise<unknown>> = {
+    park: () => park(run),
     "open-sources": async () => (await sources.isVisible()) && sources.click(),
     recordings: () => study(run, between(run.learner.random, 4, 8), { origins: ["recording"] }, 0.35),
     "pause-reviews": () => pauseReviews(run, scope),
